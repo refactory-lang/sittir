@@ -78,6 +78,7 @@ const facts: ModelFacts = {
 	subtypes: {},
 	slotRequired: { attributed: { attrs: false, expression: true } },
 	slotMultiple: { block: { statements: true } },
+	slotsRefusingBare: {},
 	slotDefaults: { choice: { value: 'arguments' } },
 	bareAccepts: {
 		wrapper: ['identifier', 'comma'],

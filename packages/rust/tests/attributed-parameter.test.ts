@@ -65,12 +65,16 @@ describe("a parameter's attributes are a list, read and built through its attrib
 	it('refuses a parameter that states neither a name nor attributes, which reads as its type', () => {
 		const taking = (held: unknown) => () => runtime.build({ $path: 'type.expression.function', parameters: [held] } as never);
 		expect(taking({ $path: 'declaration.parameter', type: 'u8' })).toThrow('type.expression.function.parameters takes no declaration.parameter');
-		expect(taking({ $path: 'declaration.parameter', type: 'u8', attributes: [] })).toThrow('no rust form of declaration.parameter builds this structure');
 	});
 
-	it('refuses two attributes on one parameter, which tree-sitter-rust parses one of', () => {
-		expect(() => runtime.build(parameter([attribute('a'), attribute('b')]) as never)).toThrow(
-			'declaration.parameter.attributes holds one value, not 2'
-		);
+	it('builds a parameter with no name and an empty attribute list as its type, as a call argument builds as its expression', () => {
+		const held = { $path: 'declaration.parameter', type: 'u8', attributes: [] };
+		expect(String(runtime.engine.render(runtime.build({ $path: 'type.expression.function', parameters: [held] } as never) as never))).toBe('fn(u8)');
+	});
+
+	it('reads several attributes on one parameter, and builds each on a line of its own as everywhere else', () => {
+		const source = 'fn g(#[a] #[b] y: u8) {}\n';
+		expect((readOf(source) as { readonly statements: unknown }).statements).toMatchObject([parameter([attribute('a'), attribute('b')])]);
+		expect(rebuilt(source)).toBe('fn g(#[a]\n#[b] y: u8) {}\n');
 	});
 });

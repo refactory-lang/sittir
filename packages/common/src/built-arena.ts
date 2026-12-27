@@ -2652,10 +2652,11 @@ export class Arena {
 			if (Math.max(before.length, after.length) >= 2 ** this.format.nodeId.itemBits) return false;
 			const runs = standingRuns(itemRuns(given as readonly unknown[] | ListChange, this.#itemsIn(from, word, before), known), before.length, after.length);
 			for (const run of runs) {
-				if (run.untouched) continue;
+				if (run.untouched && !run.others) continue;
 				for (let n = 0; n < run.length; n++) {
 					const [stood, stands] = [before[run.from + n]!, after[run.item + n]!];
-					if ((run.others && decodeCell(this, stands).form === 'unit') || !this.#noteCell(from, word, run.from + n, stood, stands, base, rows, noted, true)) return false;
+					if (run.others && decodeCell(this, stands).form === 'unit') return false;
+					if (!run.untouched && !this.#noteCell(from, word, run.from + n, stood, stands, base, rows, noted, true)) return false;
 				}
 			}
 			if (!rows.noteItems(word, before.length, after.length, runs, (item) => this.#formerCell(from, word, item, decodeCell(this, before[item]!), base, rows), noted)) return false;

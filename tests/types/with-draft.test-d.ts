@@ -108,7 +108,7 @@ editPython<ReturnStatement>((draft, build) => {
 });
 editPython<Call>((draft) => {
 	for (const argument of Array.isArray(draft.arguments) ? draft.arguments : []) {
-		if (argument.$type !== python.kinds.LambdaExpression) continue;
+		if (argument.$type !== python.kinds.Lambda) continue;
 		const { body } = argument;
 		argument.body = body;
 	}

@@ -43,7 +43,7 @@ describe.each(['object', 'arena'] as const)('an edit of a node with something in
 
 	it.each([
 		['typescript', 'StatementBlock', 'statements', 'function f() {/* c */}\n'],
-		['rust', 'Block', 'label', 'fn f() {/* c */}\n']
+		['rust', 'Block', 'trailingExpression', 'fn f() {/* c */}\n']
 	])('%s: keeps it where the kind has an inner side and nothing comes in', async (grammar, kind, slot, source) => {
 		using engine = (await createEngine(await languageByName(grammar), { nodeStorage })) as any;
 		const [node] = [...engine.query(engine.parse(source)).$descendants.ofType(engine.kinds[kind])] as any[];

@@ -154,6 +154,10 @@
         "named": true
       },
       {
+        "type": "labeled_block",
+        "named": true
+      },
+      {
         "type": "loop_expression",
         "named": true
       },
@@ -1487,51 +1491,69 @@
   {
     "type": "attributed_parameter",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "_type",
-          "named": true
-        },
-        {
-          "type": "attribute_item",
-          "named": true
-        },
-        {
-          "type": "parameter",
-          "named": true
-        },
-        {
-          "type": "variadic_parameter",
-          "named": true
-        }
-      ]
+    "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_item",
+            "named": true
+          }
+        ]
+      },
+      "content": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_",
+            "named": false
+          },
+          {
+            "type": "_type",
+            "named": true
+          },
+          {
+            "type": "parameter",
+            "named": true
+          },
+          {
+            "type": "variadic_parameter",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
     "type": "attributed_parameter_receiver",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "attribute_item",
-          "named": true
-        },
-        {
-          "type": "receiver_parameter_declaration",
-          "named": true
-        },
-        {
-          "type": "self_parameter",
-          "named": true
-        }
-      ]
+    "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_item",
+            "named": true
+          }
+        ]
+      },
+      "content": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "receiver_parameter_declaration",
+            "named": true
+          },
+          {
+            "type": "self_parameter",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1701,16 +1723,6 @@
     "type": "block",
     "named": true,
     "fields": {
-      "label": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "label",
-            "named": true
-          }
-        ]
-      },
       "statements": {
         "multiple": true,
         "required": false,
@@ -2114,6 +2126,10 @@
             "named": true
           },
           {
+            "type": "labeled_block",
+            "named": true
+          },
+          {
             "type": "loop_expression",
             "named": true
           },
@@ -2350,11 +2366,11 @@
       "required": true,
       "types": [
         {
-          "type": "_pattern_no_top_alt",
+          "type": "_pattern_without_range",
           "named": true
         },
         {
-          "type": "or_pattern",
+          "type": "range_pattern",
           "named": true
         }
       ]
@@ -2365,8 +2381,24 @@
     "named": true,
     "fields": {
       "parameters": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
+        "types": [
+          {
+            "type": "closure_parameters_elements",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "closure_parameters_elements",
+    "named": true,
+    "fields": {
+      "item": {
+        "multiple": true,
+        "required": true,
         "types": [
           {
             "type": "closure_parameter",
@@ -2532,6 +2564,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "labeled_block",
             "named": true
           },
           {
@@ -3026,6 +3062,10 @@
           "named": true
         },
         {
+          "type": "labeled_block",
+          "named": true
+        },
+        {
           "type": "loop_expression",
           "named": true
         },
@@ -3408,6 +3448,16 @@
     "type": "field_pattern_named",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_item",
+            "named": true
+          }
+        ]
+      },
       "by_reference": {
         "multiple": false,
         "required": false,
@@ -3454,6 +3504,16 @@
     "type": "field_pattern_shorthand",
     "named": true,
     "fields": {
+      "attributes": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "attribute_item",
+            "named": true
+          }
+        ]
+      },
       "by_reference": {
         "multiple": false,
         "required": false,
@@ -3770,6 +3830,16 @@
           {
             "type": "_type",
             "named": true
+          }
+        ]
+      },
+      "safe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "safe",
+            "named": false
           }
         ]
       },
@@ -4318,6 +4388,32 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "labeled_block",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "block",
+            "named": true
+          }
+        ]
+      },
+      "label": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "label",
             "named": true
           }
         ]
@@ -4915,6 +5011,10 @@
           },
           {
             "type": "if_expression",
+            "named": true
+          },
+          {
+            "type": "labeled_block",
             "named": true
           },
           {
@@ -5920,6 +6020,10 @@
           {
             "type": "..",
             "named": false
+          },
+          {
+            "type": "..=",
+            "named": false
           }
         ]
       }
@@ -6572,6 +6676,16 @@
           }
         ]
       },
+      "safe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "safe",
+            "named": false
+          }
+        ]
+      },
       "type_parameters": {
         "multiple": false,
         "required": false,
@@ -6707,6 +6821,16 @@
           }
         ]
       },
+      "safe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "safe",
+            "named": false
+          }
+        ]
+      },
       "static": {
         "multiple": false,
         "required": true,
@@ -6724,6 +6848,16 @@
           {
             "type": "_type",
             "named": true
+          }
+        ]
+      },
+      "unsafe": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "unsafe",
+            "named": false
           }
         ]
       },
@@ -6959,6 +7093,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "where_clause",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -7573,7 +7717,7 @@
     "fields": {
       "elements": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "type_arguments_elements",
@@ -8957,6 +9101,10 @@
     "named": false
   },
   {
+    "type": "safe",
+    "named": false
+  },
+  {
     "type": "self",
     "named": true
   },
@@ -9094,6 +9242,10 @@
   },
   {
     "type": "}",
+    "named": false
+  },
+  {
+    "type": "~",
     "named": false
   }
 ]

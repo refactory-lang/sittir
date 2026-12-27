@@ -53524,92 +53524,365 @@
     "wrappedText": "if (s is 1) {}\n"
   },
   {
+    "expectedOutput": "\nvoid b()\n{\n  var x = new { };\n}\n",
+    "grammar": "csharp",
+    "input": {
+      "$_layout": {},
+      "$errors": [],
+      "$type": 253,
+      "_top_level_items": [
+        {
+          "$type": 255,
+          "_statement": {
+            "$type": 379,
+            "_attribute_lists": [],
+            "_body": {
+              "$type": 316,
+              "_statements": [
+                {
+                  "$type": 378,
+                  "_await": false,
+                  "_modifier": [],
+                  "_using": false,
+                  "_variable_declaration": {
+                    "$type": 319,
+                    "_type": 331,
+                    "_variable_declarator": [
+                      {
+                        "$type": 321,
+                        "_content": {
+                          "$text": "x",
+                          "$type": 1
+                        },
+                        "_expression": {
+                          "$type": 454
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "_modifier": [],
+            "_name": {
+              "$text": "b",
+              "$type": 1
+            },
+            "_parameters": {
+              "$type": 309,
+              "_element": []
+            },
+            "_type": 93,
+            "_type_parameter_constraints_clause": []
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "compilation_unit",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
+  },
+  {
     "edits": [],
     "expectedReparseTree": "(compilation_unit top_level_items: (global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (anonymous_object_creation_expression))))))))",
-    "expectedSourceOut": "\nvoid b()\n{\n  var x = new {\n  };\n}\n",
+    "expectedSourceOut": "\nvoid b()\n{\n  var x = new { };\n}\n",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "compilation_unit",
     "sourceIn": "\nvoid b() {\n  var x = new {\n  };\n}\n",
     "wrappedOffset": 0,
-    "wrappedText": "\nvoid b()\n{\n  var x = new {\n  };\n}\n"
+    "wrappedText": "\nvoid b()\n{\n  var x = new { };\n}\n"
+  },
+  {
+    "expectedOutput": "void b()\n{\n  var x = new { };\n}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 255,
+      "_statement": {
+        "$type": 379,
+        "_attribute_lists": [],
+        "_body": {
+          "$type": 316,
+          "_statements": [
+            {
+              "$type": 378,
+              "_await": false,
+              "_modifier": [],
+              "_using": false,
+              "_variable_declaration": {
+                "$type": 319,
+                "_type": 331,
+                "_variable_declarator": [
+                  {
+                    "$type": 321,
+                    "_content": {
+                      "$text": "x",
+                      "$type": 1
+                    },
+                    "_expression": {
+                      "$type": 454
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "_modifier": [],
+        "_name": {
+          "$text": "b",
+          "$type": 1
+        },
+        "_parameters": {
+          "$type": 309,
+          "_element": []
+        },
+        "_type": 93,
+        "_type_parameter_constraints_clause": []
+      }
+    },
+    "kind": "render",
+    "pattern": "global_statement",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(global_statement (local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (anonymous_object_creation_expression)))))))",
-    "expectedSourceOut": "void b()\n{\n  var x = new {\n  };\n}",
+    "expectedSourceOut": "void b()\n{\n  var x = new { };\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "global_statement",
     "sourceIn": "void b() {\n  var x = new {\n  };\n}",
     "wrappedOffset": 0,
-    "wrappedText": "void b()\n{\n  var x = new {\n  };\n}\n"
+    "wrappedText": "void b()\n{\n  var x = new { };\n}\n"
+  },
+  {
+    "expectedOutput": "void b()\n{\n  var x = new { };\n}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 379,
+      "_attribute_lists": [],
+      "_body": {
+        "$type": 316,
+        "_statements": [
+          {
+            "$type": 378,
+            "_await": false,
+            "_modifier": [],
+            "_using": false,
+            "_variable_declaration": {
+              "$type": 319,
+              "_type": 331,
+              "_variable_declarator": [
+                {
+                  "$type": 321,
+                  "_content": {
+                    "$text": "x",
+                    "$type": 1
+                  },
+                  "_expression": {
+                    "$type": 454
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "_modifier": [],
+      "_name": {
+        "$text": "b",
+        "$type": 1
+      },
+      "_parameters": {
+        "$type": 309,
+        "_element": []
+      },
+      "_type": 93,
+      "_type_parameter_constraints_clause": []
+    },
+    "kind": "render",
+    "pattern": "local_function_statement",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(local_function_statement type: (predefined_type) name: (identifier) parameters: (parameter_list) body: (block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (anonymous_object_creation_expression))))))",
-    "expectedSourceOut": "void b()\n{\n  var x = new {\n  };\n}",
+    "expectedSourceOut": "void b()\n{\n  var x = new { };\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "local_function_statement",
     "sourceIn": "void b() {\n  var x = new {\n  };\n}",
     "wrappedOffset": 0,
-    "wrappedText": "void b()\n{\n  var x = new {\n  };\n}\n"
+    "wrappedText": "void b()\n{\n  var x = new { };\n}\n"
+  },
+  {
+    "expectedOutput": "{\n  var x = new { };\n}",
+    "grammar": "csharp",
+    "input": {
+      "$type": 316,
+      "_statements": [
+        {
+          "$type": 378,
+          "_await": false,
+          "_modifier": [],
+          "_using": false,
+          "_variable_declaration": {
+            "$type": 319,
+            "_type": 331,
+            "_variable_declarator": [
+              {
+                "$type": 321,
+                "_content": {
+                  "$text": "x",
+                  "$type": 1
+                },
+                "_expression": {
+                  "$type": 454
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "block",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(block statements: (local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (anonymous_object_creation_expression)))))",
-    "expectedSourceOut": "{\n  var x = new {\n  };\n}",
+    "expectedSourceOut": "{\n  var x = new { };\n}",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "block",
     "sourceIn": "{\n  var x = new {\n  };\n}",
     "wrappedOffset": 8,
-    "wrappedText": "for(;;) {\n  var x = new {\n  };\n}\n"
+    "wrappedText": "for(;;) {\n  var x = new { };\n}\n"
+  },
+  {
+    "expectedOutput": "var x = new { };",
+    "grammar": "csharp",
+    "input": {
+      "$type": 378,
+      "_await": false,
+      "_modifier": [],
+      "_using": false,
+      "_variable_declaration": {
+        "$type": 319,
+        "_type": 331,
+        "_variable_declarator": [
+          {
+            "$type": 321,
+            "_content": {
+              "$text": "x",
+              "$type": 1
+            },
+            "_expression": {
+              "$type": 454
+            }
+          }
+        ]
+      }
+    },
+    "kind": "render",
+    "pattern": "local_declaration_statement",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(local_declaration_statement variable_declaration: (variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (anonymous_object_creation_expression))))",
-    "expectedSourceOut": "var x = new {\n};",
+    "expectedSourceOut": "var x = new { };",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "local_declaration_statement",
     "sourceIn": "var x = new {\n  };",
     "wrappedOffset": 0,
-    "wrappedText": "var x = new {\n};\n"
+    "wrappedText": "var x = new { };\n"
+  },
+  {
+    "expectedOutput": "var x = new { }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 319,
+      "_type": 331,
+      "_variable_declarator": [
+        {
+          "$type": 321,
+          "_content": {
+            "$text": "x",
+            "$type": 1
+          },
+          "_expression": {
+            "$type": 454
+          }
+        }
+      ]
+    },
+    "kind": "render",
+    "pattern": "variable_declaration",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(variable_declaration type: (implicit_type) variable_declarator: (variable_declarator name: (identifier) expression: (anonymous_object_creation_expression)))",
-    "expectedSourceOut": "var x = new {\n}",
+    "expectedSourceOut": "var x = new { }",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declaration",
     "sourceIn": "var x = new {\n  }",
     "wrappedOffset": 0,
-    "wrappedText": "var x = new {\n};\n"
+    "wrappedText": "var x = new { };\n"
+  },
+  {
+    "expectedOutput": "x = new { }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 321,
+      "_content": {
+        "$text": "x",
+        "$type": 1
+      },
+      "_expression": {
+        "$type": 454
+      }
+    },
+    "kind": "render",
+    "pattern": "variable_declarator",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(variable_declarator name: (identifier) expression: (anonymous_object_creation_expression))",
-    "expectedSourceOut": "x = new {\n}",
+    "expectedSourceOut": "x = new { }",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "variable_declarator",
     "sourceIn": "x = new {\n  }",
     "wrappedOffset": 4,
-    "wrappedText": "int x = new {\n};\n"
+    "wrappedText": "int x = new { };\n"
+  },
+  {
+    "expectedOutput": "new { }",
+    "grammar": "csharp",
+    "input": {
+      "$type": 454
+    },
+    "kind": "render",
+    "pattern": "anonymous_object_creation_expression",
+    "source": "\nvoid b() {\n  var x = new {\n  };\n}\n"
   },
   {
     "edits": [],
     "expectedReparseTree": "(anonymous_object_creation_expression)",
-    "expectedSourceOut": "new {\n}",
+    "expectedSourceOut": "new { }",
     "grammar": "csharp",
     "kind": "roundtrip",
     "pattern": "anonymous_object_creation_expression",
     "sourceIn": "new {\n  }",
     "wrappedOffset": 8,
-    "wrappedText": "int x = new {\n};\n"
+    "wrappedText": "int x = new { };\n"
   },
   {
     "expectedOutput": "\nvoid b()\n{\n  Friend friend = new(\"hi\");\n}\n",

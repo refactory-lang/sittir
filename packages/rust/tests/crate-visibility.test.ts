@@ -22,8 +22,9 @@ describe('a bare crate visibility is the crate_visibility_modifier alias', () =>
 		).toBe('crate fn f() {}');
 	});
 
-	it("takes the crate keyword's id as the keyword inside pub(crate), not as the display", () => {
-		expect(rs.build.visibilityModifier(rust.kinds.Crate).$render()).toBe('pub(crate)');
-		expect(rs.build.visibilityModifier(rust.kinds.Crate).$render()).toBe('pub(crate)');
+	it("refuses the crate keyword's id, which only pub(crate) holds, and takes it where pub is named", () => {
+		// @ts-expect-error the caller writes pub(…) by naming its kind
+		expect(() => rs.build.visibilityModifier(rust.kinds.Crate)).toThrow('VisibilityModifier.content');
+		expect(rs.build.visibilityModifier.public.scope(rust.kinds.Crate).$render()).toBe('pub(crate)');
 	});
 });

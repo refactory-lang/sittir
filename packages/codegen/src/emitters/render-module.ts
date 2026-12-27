@@ -147,7 +147,7 @@ import {
 	whitespaceTextOf,
 	type RenderRules
 } from '../compiler/model/render-rules.ts';
-import { escapeBraces, doubledFlanks, joinArmMember, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, slotsPickingTokens, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
+import { escapeBraces, doubledFlanks, joinArmInput, liftGates, mentions, references, renderStatements, isWhitespaceOnly, templateOf, bodyEdgeParts, bodySlotOrder, slotsPickingTokens, writesDepth, type ArmSeams, type EdgePartSpec, type Flanks, type KindEdge, type ViewKind } from './render-body.ts';
 import { type Body } from '@sittir/model/render-body';
 import { generatedFieldIds, type GeneratedIdTables } from '../dsl/symbol-table.ts';
 import { findEntryForLiteralText } from '@sittir/model/symbol-table';
@@ -755,7 +755,7 @@ function renderTypedBranchFn(
 					...(separatedList?.singleElementNeedsTrailing === true ? { singleElement: { exceptKindIds: gated(separatedList.singleElementNoTrailingKinds) } } : {}),
 					...(exceptLastKindIds.length === 0 ? {} : { exceptLastKindIds })
 				},
-				join: joinArmMember(joinArmOf(joins, slotByName.get(f.name)?.sourceRuleIds ?? []))
+				join: joinArmInput(joinArmOf(joins, slotByName.get(f.name)?.sourceRuleIds ?? []))
 			};
 		}
 		if (f.required) return f.hasNodeField ? { ...at, tag: 'read', read } : { ...at, tag: 'empty' };

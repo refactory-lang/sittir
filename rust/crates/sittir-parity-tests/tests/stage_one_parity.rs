@@ -110,10 +110,12 @@ fn edge_levels_agree_from_render_bodies() {
 /// of one holder's set flags than its body writes first, as many as the
 /// fixtures the validators count as rendering their flags in the body's
 /// order: typescript's `readonly abstract` field, written `abstract
-/// readonly`, at the edge of the member and of the field.
+/// readonly`, at the edge of the member and of the field, and its `in const`
+/// type parameter, written `const in`, at the edge of the parameter and of
+/// the list.
 fn reordered_chains(name: &str) -> usize {
     match name {
-        "typescript" => 4,
+        "typescript" => 8,
         _ => 0,
     }
 }

@@ -145,14 +145,17 @@ export function buildFunctionDeclaration(config: T.FunctionDeclaration.Config): 
 }
 
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
-	const { _receiver, _name, _parameters, _results, _body } = D.buildMethodDeclaration$data(
+	const { _receiver, _name, _type_parameters, _parameters, _results, _body } = D.buildMethodDeclaration$data(
 		config,
 		buildParameterList,
-		buildParameterListElements
+		buildParameterListElements,
+		buildTypeParameterList,
+		buildTypeParameterDeclarations
 	);
 	return stageNode(TSKindId.MethodDeclaration as const, {
 		_receiver,
 		_name,
+		_type_parameters,
 		_parameters,
 		_results,
 		_body
@@ -1900,7 +1903,7 @@ export function buildRuneLiteralEscapedUnicodeWide(
 }
 
 export function buildRuneLiteralEscapedSimple(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">
 ): T.RuneLiteralEscapedSimple.Bound {
 	const { _content } = D.buildRuneLiteralEscapedSimple$data(value);
 	return stageNode(TSKindId.RuneLiteralEscapedSimple as const, {
@@ -2081,6 +2084,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildMethodDeclaration({
 				receiver: slots._receiver,
 				name: slots._name,
+				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
 				results: slots._results,
 				body: slots._body
@@ -2915,7 +2919,11 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 					? 161 /* ParameterList */
 					: undefined;
 		case 158 /* MethodDeclaration */:
-			return slot === 'receiver' || slot === 'parameters' ? 161 /* ParameterList */ : undefined;
+			return slot === 'receiver' || slot === 'parameters'
+				? 161 /* ParameterList */
+				: slot === 'typeParameters'
+					? 159 /* TypeParameterList */
+					: undefined;
 		case 159 /* TypeParameterList */:
 			return slot === 'typeParameterDeclarations' ? 251 /* TypeParameterDeclarations */ : undefined;
 		case 160 /* TypeParameterDeclaration */:

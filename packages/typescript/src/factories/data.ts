@@ -121,11 +121,11 @@ export function buildExportClause$data(
 
 export function buildExportSpecifier$data(
 	config: T.ExportSpecifier.Config
-): Pick<T.ExportSpecifier, '_type_only' | '_name' | '_alias'> {
+): Pick<T.ExportSpecifier, '_type_only' | '_local' | '_name'> {
 	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _local = kindIdStorage<NonNullable<T.ExportSpecifier['_local']>>(config.local);
 	const _name = kindIdStorage<NonNullable<T.ExportSpecifier['_name']>>(config.name);
-	const _alias = kindIdStorage<NonNullable<T.ExportSpecifier['_alias']>>(config.alias);
-	return { _type_only, _name, _alias } as unknown as Pick<T.ExportSpecifier, '_type_only' | '_name' | '_alias'>;
+	return { _type_only, _local, _name } as unknown as Pick<T.ExportSpecifier, '_type_only' | '_local' | '_name'>;
 }
 
 export function buildImportStatement$data(
@@ -161,6 +161,15 @@ export function buildNamedImports$data(
 ): Pick<T.NamedImports, '_import_specifiers'> {
 	const _import_specifiers = hydrateStored(value);
 	return { _import_specifiers } as unknown as Pick<T.NamedImports, '_import_specifiers'>;
+}
+
+export function buildImportSpecifier$data(
+	config: T.ImportSpecifier.Config
+): Pick<T.ImportSpecifier, '_type_only' | '_export' | '_name'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export = kindIdStorage<NonNullable<T.ImportSpecifier['_export']>>(config.export);
+	const _name = config.name;
+	return { _type_only, _export, _name } as unknown as Pick<T.ImportSpecifier, '_type_only' | '_export' | '_name'>;
 }
 
 export function buildImportAttribute$data(
@@ -665,7 +674,7 @@ export function buildFunctionExpression$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -702,7 +711,7 @@ export function buildFunctionDeclaration$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -739,7 +748,7 @@ export function buildGeneratorFunction$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -776,7 +785,7 @@ export function buildGeneratorFunctionDeclaration$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -1172,7 +1181,7 @@ export function buildFunctionSignature$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -1261,7 +1270,7 @@ export function buildImplementsClause$data(children: NonEmptyArgs<Admit<T.Type>>
 }
 
 export function buildAmbientDeclaration$data(
-	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.GlobalModuleDeclaration>
 ): Pick<T.AmbientDeclaration, '_content'> {
 	const _content = value;
 	return { _content } as unknown as Pick<T.AmbientDeclaration, '_content'>;
@@ -1325,7 +1334,9 @@ export function buildInterfaceDeclaration$data(
 	config: T.InterfaceDeclaration.Config,
 	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
 	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
-	buildExtendsTypeClause: (...args: any[]) => T.ExtendsTypeClause.Bound
+	buildExtendsTypeClause: (...args: any[]) => T.ExtendsTypeClause.Bound,
+	buildInterfaceBody: (...args: any[]) => T.InterfaceBody.Bound,
+	buildObjectTypeContent: (...args: any[]) => T.ObjectTypeContent.Bound
 ): Pick<T.InterfaceDeclaration, '_name' | '_type_parameters' | '_extends_type_clause' | '_body'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -1348,7 +1359,21 @@ export function buildInterfaceDeclaration$data(
 				: (buildExtendsTypeClause as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExtendsTypeClause
 	);
-	const _body = config.body;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildInterfaceBody()
+					: buildInterfaceBody(
+							isNodeOfKind(v, TSKindId.ObjectTypeContent)
+								? (v as never)
+								: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.InterfaceBody
+		),
+		() => buildInterfaceBody()
+	);
 	return { _name, _type_parameters, _extends_type_clause, _body } as unknown as Pick<
 		T.InterfaceDeclaration,
 		'_name' | '_type_parameters' | '_extends_type_clause' | '_body'
@@ -1468,7 +1493,7 @@ export function buildOptionalParameter$data(
 	);
 	const _override = strictBooleanStorage(config.override);
 	const _readonly = strictBooleanStorage(config.readonly);
-	const _name = kindIdStorage<NonNullable<T.OptionalParameter['_name']>>(config.name);
+	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
 	const _value = kindIdStorage<NonNullable<T.OptionalParameter['_value']>>(config.value);
 	return { _attributes, _accessibility_modifier, _override, _readonly, _name, _type, _value } as unknown as Pick<
@@ -1541,7 +1566,7 @@ export function buildConstructorType$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -1713,35 +1738,9 @@ export function buildTypeArguments$data(value: Admit<T.Types>): Pick<T.TypeArgum
 	return { _types } as unknown as Pick<T.TypeArguments, '_types'>;
 }
 
-export function buildObjectType$data(
-	config:
-		| (OmitEach<ConfigOf<T.ObjectType>, 'opening' | 'closing'> & { readonly opening?: never; readonly closing?: never })
-		| ConfigOf<T.ObjectType>,
-	buildObjectTypeContent: (...args: any[]) => T.ObjectTypeContent.Bound
-): Pick<T.ObjectType, '_opening' | '_members' | '_closing'> {
-	const _pinned: Partial<ConfigOf<T.ObjectType>> = config;
-	if (
-		[_pinned.opening, _pinned.closing].some((v) => v !== undefined) &&
-		[_pinned.opening, _pinned.closing].some((v) => v === undefined)
-	)
-		throw new TypeError("refine(object_type): give 'opening' and 'closing', or neither");
-	const _opening =
-		_pinned.opening === undefined
-			? (TSKindId.Lbrace as const)
-			: kindIdStorage<NonNullable<T.ObjectType['_opening']>>(_pinned.opening);
-	const _members = wrapHoisted(
-		config.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing =
-		_pinned.closing === undefined
-			? (TSKindId.Rbrace as const)
-			: kindIdStorage<NonNullable<T.ObjectType['_closing']>>(_pinned.closing);
-	return { _opening, _members, _closing } as unknown as Pick<T.ObjectType, '_opening' | '_members' | '_closing'>;
+export function buildObjectType$data(value: Admit<T.ObjectTypeContent> | undefined): Pick<T.ObjectType, '_members'> {
+	const _members = hydrateStored(value);
+	return { _members } as unknown as Pick<T.ObjectType, '_members'>;
 }
 
 export function buildCallSignature$data(
@@ -1762,7 +1761,7 @@ export function buildCallSignature$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -1803,14 +1802,16 @@ export function buildTypeParameters$data(value: Admit<T.TypeParametersElements>)
 export function buildTypeParameter$data(
 	config: T.TypeParameter.Config,
 	buildDefaultType: (...args: any[]) => T.DefaultType.Bound
-): Pick<T.TypeParameter, '_const' | '_name' | '_constraint' | '_default'> {
+): Pick<T.TypeParameter, '_const' | '_contravariant' | '_covariant' | '_name' | '_constraint' | '_default'> {
 	const _const = strictBooleanStorage(config.const);
+	const _contravariant = strictBooleanStorage(config.contravariant);
+	const _covariant = strictBooleanStorage(config.covariant);
 	const _name = config.name;
 	const _constraint = config.constraint;
 	const _default = wrapHoisted(config.default, (v: never) => buildDefaultType(v), TSKindId.DefaultType);
-	return { _const, _name, _constraint, _default } as unknown as Pick<
+	return { _const, _contravariant, _covariant, _name, _constraint, _default } as unknown as Pick<
 		T.TypeParameter,
-		'_const' | '_name' | '_constraint' | '_default'
+		'_const' | '_contravariant' | '_covariant' | '_name' | '_constraint' | '_default'
 	>;
 }
 
@@ -1848,7 +1849,7 @@ export function buildConstructSignature$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -1910,7 +1911,7 @@ export function buildFunctionType$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -1939,10 +1940,18 @@ export function buildExportSpecifiers$data(
 }
 
 export function buildImportSpecifiers$data(
-	elements: NonEmptyArray<Admit<T.ImportSpecifier>>,
-	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+	elements: NonEmptyArray<Admit<T.ImportSpecifier | T.Identifier>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+	buildImportSpecifier: (...args: any[]) => T.ImportSpecifier.Bound
 ): Pick<T.ImportSpecifiers, '_item' | '_delimiter'> {
-	const _item = rejectBareText(elements, 'ImportSpecifiers.items', 'a built ImportSpecifier');
+	const _mapped = elements.map(
+		(e): T.ImportSpecifier =>
+			toElement(e, {
+				make: buildImportSpecifier,
+				wrapper: { kind: TSKindId.ImportSpecifier, content: 'name' }
+			}) as T.ImportSpecifier
+	);
+	const _item = _mapped;
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.ImportSpecifiers, '_item' | '_delimiter'>;
 }
@@ -2038,6 +2047,25 @@ export function buildGetAccessorSignature$data(
 	return { _type } as unknown as Pick<T.GetAccessorSignature, '_type'>;
 }
 
+export function buildGlobalModuleDeclaration$data(
+	value: Admit<T.StatementBlock> | undefined
+): Pick<T.GlobalModuleDeclaration, '_body'> {
+	const _body = value;
+	return { _body } as unknown as Pick<T.GlobalModuleDeclaration, '_body'>;
+}
+
+export function buildModuleBlock$data(
+	children: Admit<(T.Statement | T.GlobalModuleDeclaration)[]>,
+	options: T.ModuleBlock.Options
+): Pick<T.ModuleBlock, '_statements' | '_terminator'> {
+	const _statements = rejectBareText(children, 'ModuleBlock.statements', 'a built Statement / GlobalModuleDeclaration');
+	const _terminator = _resolve_automatic_semicolon(
+		blankArmStored(options?.terminator),
+		'ModuleBlock.terminator'
+	) as NonNullable<T.ModuleBlock['_terminator']>;
+	return { _statements, _terminator } as unknown as Pick<T.ModuleBlock, '_statements' | '_terminator'>;
+}
+
 export function buildImportAttributeElements$data(
 	elements: NonEmptyArray<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
@@ -2045,6 +2073,39 @@ export function buildImportAttributeElements$data(
 	const _item = rejectBareText(elements, 'ImportAttributeElements.items', 'a built Pair');
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.ImportAttributeElements, '_item' | '_delimiter'>;
+}
+
+export function buildReexportSpecifier$data(
+	config: T.ReexportSpecifier.Config
+): Pick<T.ReexportSpecifier, '_type_only' | '_export' | '_name'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export = kindIdStorage<NonNullable<T.ReexportSpecifier['_export']>>(config.export);
+	const _name = kindIdStorage<NonNullable<T.ReexportSpecifier['_name']>>(config.name);
+	return { _type_only, _export, _name } as unknown as Pick<T.ReexportSpecifier, '_type_only' | '_export' | '_name'>;
+}
+
+export function buildReexportSpecifiers$data(
+	elements: NonEmptyArray<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+	buildReexportSpecifier: (...args: any[]) => T.ReexportSpecifier.Bound
+): Pick<T.ReexportSpecifiers, '_item' | '_delimiter'> {
+	const _mapped = elements.map(
+		(e): T.ReexportSpecifier =>
+			toElement(e, {
+				make: buildReexportSpecifier,
+				wrapper: { kind: TSKindId.ReexportSpecifier, content: 'name' }
+			}) as T.ReexportSpecifier
+	);
+	const _item = _mapped;
+	const _delimiter = options.delimiter;
+	return { _item, _delimiter } as unknown as Pick<T.ReexportSpecifiers, '_item' | '_delimiter'>;
+}
+
+export function buildReexportClause$data(
+	value: Admit<T.ReexportSpecifiers> | undefined
+): Pick<T.ReexportClause, '_specifiers'> {
+	const _specifiers = hydrateStored(value);
+	return { _specifiers } as unknown as Pick<T.ReexportClause, '_specifiers'>;
 }
 
 export function buildImportTypeAttributes$data(
@@ -2146,6 +2207,54 @@ export function buildMappedType$data(
 	>;
 }
 
+export function buildConstructorDeclaration$data(
+	config: Partial<T.ConstructorDeclaration.Config>,
+	buildDecorator: (...args: any[]) => T.Decorator.Bound,
+	buildFormalParameters: (...args: any[]) => T.FormalParameters.Bound,
+	buildStatementBlock: (...args: any[]) => T.StatementBlock.Bound
+): Pick<T.ConstructorDeclaration, '_attributes' | '_accessibility_modifier' | '_parameters' | '_body'> {
+	const _attributes = listStorage<NonNullable<T.ConstructorDeclaration['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
+		config.accessibilityModifier
+	);
+	const _parameters = orDefault<T.FormalParameters.Bound>(
+		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
+		() => buildFormalParameters()
+	);
+	const _body = orDefault(config.body, () => buildStatementBlock());
+	return { _attributes, _accessibility_modifier, _parameters, _body } as unknown as Pick<
+		T.ConstructorDeclaration,
+		'_attributes' | '_accessibility_modifier' | '_parameters' | '_body'
+	>;
+}
+
+export function buildConstructorSignature$data(
+	config: Partial<T.ConstructorSignature.Config>,
+	options: T.ConstructorSignature.Options | undefined,
+	buildDecorator: (...args: any[]) => T.Decorator.Bound,
+	buildFormalParameters: (...args: any[]) => T.FormalParameters.Bound
+): Pick<T.ConstructorSignature, '_attributes' | '_accessibility_modifier' | '_parameters' | '_terminator'> {
+	const _attributes = listStorage<NonNullable<T.ConstructorSignature['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorSignature['_accessibility_modifier']>>(
+		config.accessibilityModifier
+	);
+	const _parameters = orDefault<T.FormalParameters.Bound>(
+		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
+		() => buildFormalParameters()
+	);
+	const _terminator = _resolve1(options?.terminator, 'ConstructorSignature.terminator') as NonNullable<
+		T.ConstructorSignature['_terminator']
+	>;
+	return { _attributes, _accessibility_modifier, _parameters, _terminator } as unknown as Pick<
+		T.ConstructorSignature,
+		'_attributes' | '_accessibility_modifier' | '_parameters' | '_terminator'
+	>;
+}
+
 export function buildForBinding$data(
 	value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>
 ): Pick<T.ForBinding, '_name'> {
@@ -2155,14 +2264,7 @@ export function buildForBinding$data(
 
 export function buildObjectTypeContent$data(
 	elements: NonEmptyArray<
-		Admit<
-			| T.ExportStatement
-			| T.PropertySignature
-			| T.CallSignature
-			| T.ConstructSignature
-			| T.IndexSignature
-			| T.MethodSignature
-		>
+		Admit<T.PropertySignature | T.CallSignature | T.ConstructSignature | T.IndexSignature | T.MethodSignature>
 	>,
 	options: {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
@@ -2172,7 +2274,7 @@ export function buildObjectTypeContent$data(
 	const _item = rejectBareText(
 		elements,
 		'ObjectTypeContent.items',
-		'a built ExportStatement / PropertySignature / CallSignature / ConstructSignature / IndexSignature / MethodSignature'
+		'a built PropertySignature / CallSignature / ConstructSignature / IndexSignature / MethodSignature'
 	);
 	const _separator = options.separator;
 	const _delimiter = options.delimiter;
@@ -2545,13 +2647,6 @@ export function buildClassBodyMemberDeclaration$data(
 	return { _member, _terminator } as unknown as Pick<T.ClassBodyMemberDeclaration, '_member' | '_terminator'>;
 }
 
-export function buildAmbientDeclarationGlobal$data(
-	value: Admit<T.StatementBlock> | undefined
-): Pick<T.AmbientDeclarationGlobal, '_body'> {
-	const _body = value;
-	return { _body } as unknown as Pick<T.AmbientDeclarationGlobal, '_body'>;
-}
-
 export function buildImportStatementClause$data(
 	config: T.ImportStatementClause.Config,
 	buildImportClause: (...args: any[]) => T.ImportClause.Bound
@@ -2566,37 +2661,6 @@ export function buildYieldExpressionDelegate$data(
 ): Pick<T.YieldExpressionDelegate, '_expression'> {
 	const _expression = kindIdStorage<NonNullable<T.YieldExpressionDelegate['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.YieldExpressionDelegate, '_expression'>;
-}
-
-export function buildImportSpecifierName$data(
-	config: T.ImportSpecifierName.Config
-): Pick<T.ImportSpecifierName, '_type_only' | '_name'> {
-	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _name = config.name;
-	return { _type_only, _name } as unknown as Pick<T.ImportSpecifierName, '_type_only' | '_name'>;
-}
-
-export function buildImportSpecifierRenamed$data(
-	config: T.ImportSpecifierRenamed.Config
-): Pick<T.ImportSpecifierRenamed, '_type_only' | '_export' | '_name'> {
-	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _export = kindIdStorage<NonNullable<T.ImportSpecifierRenamed['_export']>>(config.export);
-	const _name = config.name;
-	return { _type_only, _export, _name } as unknown as Pick<
-		T.ImportSpecifierRenamed,
-		'_type_only' | '_export' | '_name'
-	>;
-}
-
-export function buildExportStatementAssignment$data(
-	value: Admit<T.Expression>,
-	options: T.ExportStatementAssignment.Options | undefined
-): Pick<T.ExportStatementAssignment, '_value' | '_terminator'> {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
-	const _terminator = _resolve0(options?.terminator, 'ExportStatementAssignment.terminator') as NonNullable<
-		T.ExportStatementAssignment['_terminator']
-	>;
-	return { _value, _terminator } as unknown as Pick<T.ExportStatementAssignment, '_value' | '_terminator'>;
 }
 
 export function buildExportStatementNamespaceExport$data(
@@ -2778,113 +2842,6 @@ export function buildImportClauseDefaultImport$data(
 	>;
 }
 
-export function buildExportStatementDefaultFrom$data(
-	config: T.ExportStatementDefaultFrom.Config,
-	options: T.ExportStatementDefaultFrom.Options | undefined
-): Pick<T.ExportStatementDefaultFrom, '_type_only' | '_content' | '_terminator'> {
-	const _type_only = strictBooleanStorage(config.typeOnly);
-	const _content = config.content;
-	const _terminator = _resolve0(options?.terminator, 'ExportStatementDefaultFrom.terminator') as NonNullable<
-		T.ExportStatementDefaultFrom['_terminator']
-	>;
-	return { _type_only, _content, _terminator } as unknown as Pick<
-		T.ExportStatementDefaultFrom,
-		'_type_only' | '_content' | '_terminator'
-	>;
-}
-
-export function buildExportStatementDefaultDeclaration$data(
-	config: T.ExportStatementDefaultDeclaration.Config,
-	buildDecorator: (...args: any[]) => T.Decorator.Bound
-): Pick<T.ExportStatementDefaultDeclaration, '_attributes' | '_content'> {
-	const _attributes = listStorage<NonNullable<T.ExportStatementDefaultDeclaration['_attributes']>>(
-		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
-	);
-	const _content = config.content;
-	return { _attributes, _content } as unknown as Pick<T.ExportStatementDefaultDeclaration, '_attributes' | '_content'>;
-}
-
-export function buildExportStatementDefaultFromAll$data(
-	value: Admit<T.String>
-): Pick<T.ExportStatementDefaultFromAll, '_source'> {
-	const _source = value;
-	return { _source } as unknown as Pick<T.ExportStatementDefaultFromAll, '_source'>;
-}
-
-export function buildExportStatementDefaultFromNamespace$data(
-	config: T.ExportStatementDefaultFromNamespace.Config
-): Pick<T.ExportStatementDefaultFromNamespace, '_namespace_export' | '_source'> {
-	const _namespace_export = config.namespaceExport;
-	const _source = config.source;
-	return { _namespace_export, _source } as unknown as Pick<
-		T.ExportStatementDefaultFromNamespace,
-		'_namespace_export' | '_source'
-	>;
-}
-
-export function buildExportStatementDefaultFromNamed$data(
-	config: Partial<T.ExportStatementDefaultFromNamed.Config>,
-	buildExportClause: (...args: any[]) => T.ExportClause.Bound,
-	buildExportSpecifiers: (...args: any[]) => T.ExportSpecifiers.Bound
-): Pick<T.ExportStatementDefaultFromNamed, '_export_clause' | '_source'> {
-	const _export_clause = orDefault(
-		wrapHoisted(
-			config.exportClause,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildExportClause()
-					: buildExportClause(
-							isNodeOfKind(v, TSKindId.ExportSpecifiers)
-								? (v as never)
-								: (buildExportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
-						),
-			TSKindId.ExportClause
-		),
-		() => buildExportClause()
-	);
-	const _source = config.source;
-	return { _export_clause, _source } as unknown as Pick<
-		T.ExportStatementDefaultFromNamed,
-		'_export_clause' | '_source'
-	>;
-}
-
-export function buildExportStatementDefaultDeclarationDefault$data(
-	value: Admit<
-		| Exclude<
-				T.Declaration,
-				| T.AmbientDeclaration
-				| T.EnumDeclaration
-				| T.ImportAlias
-				| T.InternalModule
-				| T.LexicalDeclaration
-				| T.Module
-				| T.TypeAliasDeclaration
-				| T.UsingDeclaration
-				| T.VariableDeclaration
-		  >
-		| T.ExportStatementDefaultDeclarationDefaultValue
-	>
-): Pick<T.ExportStatementDefaultDeclarationDefault, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.ExportStatementDefaultDeclarationDefault, '_content'>;
-}
-
-export function buildExportStatementDefaultDeclarationDefaultValue$data(
-	value: Admit<T.Expression>,
-	options: T.ExportStatementDefaultDeclarationDefaultValue.Options | undefined
-): Pick<T.ExportStatementDefaultDeclarationDefaultValue, '_value' | '_automatic_semicolon'> {
-	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
-	const _automatic_semicolon = _resolve0(
-		options?.automaticSemicolon,
-		'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon'
-	) as NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>;
-	return { _value, _automatic_semicolon } as unknown as Pick<
-		T.ExportStatementDefaultDeclarationDefaultValue,
-		'_value' | '_automatic_semicolon'
-	>;
-}
-
 export function buildVariableDeclaratorPlain$data(
 	config: T.VariableDeclaratorPlain.Config,
 	buildTypeAnnotation: (...args: any[]) => T.TypeAnnotation.Bound
@@ -3051,7 +3008,7 @@ export function buildMethodDefinitionPlain$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -3168,7 +3125,7 @@ export function buildMethodSignaturePlain$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -3297,7 +3254,7 @@ export function buildAbstractMethodSignaturePlain$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.FormalParameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
 		() => buildFormalParameters()
 	);
@@ -3492,6 +3449,151 @@ export function buildObjectPatternProperties$data(
 	return { _item, _delimiter } as unknown as Pick<T.ObjectPatternProperties, '_item' | '_delimiter'>;
 }
 
+export function buildExportDeclarationNamed$data(
+	config: Partial<T.ExportDeclarationNamed.Config>,
+	options: T.ExportDeclarationNamed.Options | undefined,
+	buildExportClause: (...args: any[]) => T.ExportClause.Bound,
+	buildExportSpecifiers: (...args: any[]) => T.ExportSpecifiers.Bound
+): Pick<T.ExportDeclarationNamed, '_type_only' | '_export_clause' | '_terminator'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export_clause = orDefault(
+		wrapHoisted(
+			config.exportClause,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildExportClause()
+					: buildExportClause(
+							isNodeOfKind(v, TSKindId.ExportSpecifiers)
+								? (v as never)
+								: (buildExportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.ExportClause
+		),
+		() => buildExportClause()
+	);
+	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamed.terminator') as NonNullable<
+		T.ExportDeclarationNamed['_terminator']
+	>;
+	return { _type_only, _export_clause, _terminator } as unknown as Pick<
+		T.ExportDeclarationNamed,
+		'_type_only' | '_export_clause' | '_terminator'
+	>;
+}
+
+export function buildExportDeclarationFrom$data(
+	config: T.ExportDeclarationFrom.Config,
+	options: T.ExportDeclarationFrom.Options | undefined,
+	buildReexportClause: (...args: any[]) => T.ReexportClause.Bound,
+	buildReexportSpecifiers: (...args: any[]) => T.ReexportSpecifiers.Bound
+): Pick<T.ExportDeclarationFrom, '_type_only' | '_export_clause' | '_source' | '_terminator'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _export_clause = orDefault(
+		wrapHoisted(
+			config.exportClause,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildReexportClause()
+					: buildReexportClause(
+							isNodeOfKind(v, TSKindId.ReexportSpecifiers)
+								? (v as never)
+								: (buildReexportSpecifiers as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.ReexportClause
+		),
+		() => buildReexportClause()
+	);
+	const _source = config.source;
+	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationFrom.terminator') as NonNullable<
+		T.ExportDeclarationFrom['_terminator']
+	>;
+	return { _type_only, _export_clause, _source, _terminator } as unknown as Pick<
+		T.ExportDeclarationFrom,
+		'_type_only' | '_export_clause' | '_source' | '_terminator'
+	>;
+}
+
+export function buildExportDeclarationNamespace$data(
+	config: T.ExportDeclarationNamespace.Config,
+	options: T.ExportDeclarationNamespace.Options | undefined
+): Pick<T.ExportDeclarationNamespace, '_type_only' | '_names' | '_source' | '_terminator'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _names = config.names;
+	const _source = config.source;
+	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationNamespace.terminator') as NonNullable<
+		T.ExportDeclarationNamespace['_terminator']
+	>;
+	return { _type_only, _names, _source, _terminator } as unknown as Pick<
+		T.ExportDeclarationNamespace,
+		'_type_only' | '_names' | '_source' | '_terminator'
+	>;
+}
+
+export function buildExportDeclarationAll$data(
+	config: T.ExportDeclarationAll.Config,
+	options: T.ExportDeclarationAll.Options | undefined
+): Pick<T.ExportDeclarationAll, '_type_only' | '_source' | '_terminator'> {
+	const _type_only = strictBooleanStorage(config.typeOnly);
+	const _source = config.source;
+	const _terminator = _resolve0(options?.terminator, 'ExportDeclarationAll.terminator') as NonNullable<
+		T.ExportDeclarationAll['_terminator']
+	>;
+	return { _type_only, _source, _terminator } as unknown as Pick<
+		T.ExportDeclarationAll,
+		'_type_only' | '_source' | '_terminator'
+	>;
+}
+
+export function buildExportAssignmentDefault$data(
+	config: T.ExportAssignmentDefault.Config,
+	options: T.ExportAssignmentDefault.Options | undefined,
+	buildDecorator: (...args: any[]) => T.Decorator.Bound
+): Pick<T.ExportAssignmentDefault, '_attributes' | '_value' | '_terminator'> {
+	const _attributes = listStorage<NonNullable<T.ExportAssignmentDefault['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _value = kindIdStorage<NonNullable<T.ExportAssignmentDefault['_value']>>(config.value);
+	const _terminator = _resolve0(options?.terminator, 'ExportAssignmentDefault.terminator') as NonNullable<
+		T.ExportAssignmentDefault['_terminator']
+	>;
+	return { _attributes, _value, _terminator } as unknown as Pick<
+		T.ExportAssignmentDefault,
+		'_attributes' | '_value' | '_terminator'
+	>;
+}
+
+export function buildExportAssignmentEquals$data(
+	value: Admit<T.Expression>,
+	options: T.ExportAssignmentEquals.Options | undefined
+): Pick<T.ExportAssignmentEquals, '_value' | '_terminator'> {
+	const _value = kindIdStorage<NonNullable<T.ExportAssignmentEquals['_value']>>(value);
+	const _terminator = _resolve0(options?.terminator, 'ExportAssignmentEquals.terminator') as NonNullable<
+		T.ExportAssignmentEquals['_terminator']
+	>;
+	return { _value, _terminator } as unknown as Pick<T.ExportAssignmentEquals, '_value' | '_terminator'>;
+}
+
+export function buildExportedDeclarationPlain$data(
+	config: T.ExportedDeclarationPlain.Config,
+	buildDecorator: (...args: any[]) => T.Decorator.Bound
+): Pick<T.ExportedDeclarationPlain, '_attributes' | '_declaration'> {
+	const _attributes = listStorage<NonNullable<T.ExportedDeclarationPlain['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _declaration = config.declaration;
+	return { _attributes, _declaration } as unknown as Pick<T.ExportedDeclarationPlain, '_attributes' | '_declaration'>;
+}
+
+export function buildExportedDeclarationDefault$data(
+	config: T.ExportedDeclarationDefault.Config,
+	buildDecorator: (...args: any[]) => T.Decorator.Bound
+): Pick<T.ExportedDeclarationDefault, '_attributes' | '_declaration'> {
+	const _attributes = listStorage<NonNullable<T.ExportedDeclarationDefault['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
+	);
+	const _declaration = config.declaration;
+	return { _attributes, _declaration } as unknown as Pick<T.ExportedDeclarationDefault, '_attributes' | '_declaration'>;
+}
+
 export function buildHtmlComment$text(text: string): string {
 	if (typeof text !== 'string') throw new Error(`html_comment: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`html_comment: text must be non-empty`);
@@ -3514,25 +3616,6 @@ export function buildTemplateChars$text(text: string): string {
 	if (!_leafRe_buildTemplateChars.test(text))
 		throw new Error(`_template_chars: text does not match pattern: ${describeValue(text)}`);
 	return text;
-}
-
-export function buildConstructorDeclaration$data(
-	config: Partial<T.ConstructorDeclaration.Config>,
-	buildFormalParameters: (...args: any[]) => T.FormalParameters.Bound,
-	buildStatementBlock: (...args: any[]) => T.StatementBlock.Bound
-): Pick<T.ConstructorDeclaration, '_accessibility_modifier' | '_parameters' | '_body'> {
-	const _accessibility_modifier = kindIdStorage<NonNullable<T.ConstructorDeclaration['_accessibility_modifier']>>(
-		config.accessibilityModifier
-	);
-	const _parameters = orDefault(
-		wrapHoisted(config.parameters, (v: never) => buildFormalParameters(v), TSKindId.FormalParameters),
-		() => buildFormalParameters()
-	);
-	const _body = orDefault(config.body, () => buildStatementBlock());
-	return { _accessibility_modifier, _parameters, _body } as unknown as Pick<
-		T.ConstructorDeclaration,
-		'_accessibility_modifier' | '_parameters' | '_body'
-	>;
 }
 
 export function buildReceiverParameterDeclaration$data(
@@ -3599,37 +3682,10 @@ export function buildQualifiedIdentifier$data(
 }
 
 export function buildInterfaceBody$data(
-	config:
-		| (OmitEach<ConfigOf<T.InterfaceBody>, 'opening' | 'closing'> & {
-				readonly opening?: never;
-				readonly closing?: never;
-		  })
-		| ConfigOf<T.InterfaceBody>,
-	buildObjectTypeContent: (...args: any[]) => T.ObjectTypeContent.Bound
-): Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'> {
-	const _pinned: Partial<ConfigOf<T.InterfaceBody>> = config;
-	if (
-		[_pinned.opening, _pinned.closing].some((v) => v !== undefined) &&
-		[_pinned.opening, _pinned.closing].some((v) => v === undefined)
-	)
-		throw new TypeError("refine(interface_body): give 'opening' and 'closing', or neither");
-	const _opening =
-		_pinned.opening === undefined
-			? (TSKindId.Lbrace as const)
-			: kindIdStorage<NonNullable<T.InterfaceBody['_opening']>>(_pinned.opening);
-	const _members = wrapHoisted(
-		config.members,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: (buildObjectTypeContent as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ObjectTypeContent
-	);
-	const _closing =
-		_pinned.closing === undefined
-			? (TSKindId.Rbrace as const)
-			: kindIdStorage<NonNullable<T.InterfaceBody['_closing']>>(_pinned.closing);
-	return { _opening, _members, _closing } as unknown as Pick<T.InterfaceBody, '_opening' | '_members' | '_closing'>;
+	value: Admit<T.ObjectTypeContent> | undefined
+): Pick<T.InterfaceBody, '_members'> {
+	const _members = value;
+	return { _members } as unknown as Pick<T.InterfaceBody, '_members'>;
 }
 
 export function buildOrTypeExpression$data(

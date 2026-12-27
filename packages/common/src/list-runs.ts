@@ -32,7 +32,8 @@ export function standingRuns(runs: readonly ItemRun[], before: number, after: nu
 		const length = Math.min(nextFrom - from, nextItem - item);
 		if (length > 0) standing.push({ from, item, length, untouched: false, others: true });
 	};
-	for (const run of inOrder ? runs : changePlaces ? runs.filter((run) => run.from === run.item) : mostInOrder(runs)) {
+	const standsStill = changePlaces ? runs.flatMap((run) => (run.from === run.item ? [{ ...run, others: true as const }] : [])) : undefined;
+	for (const run of inOrder ? runs : (standsStill ?? mostInOrder(runs))) {
 		takePlaces(run.from, run.item);
 		standing.push(run);
 		[from, item] = [endOf(run), run.item + run.length];

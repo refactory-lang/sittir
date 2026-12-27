@@ -18,7 +18,8 @@ describe('the items of a list that stand where one of the list before stood', ()
 	it('are all of them, each in its own place, when they only change places', () => {
 		expect(standing(3, 3, [2, 0, 1], [1, 1, 1], [0, 2, 1])).toEqual([[0, 0, 1], [1, 1, 1], [2, 2, 1]]);
 		expect(standing(5, 5, [3, 0, 2], [0, 2, 3])).toEqual([[0, 0, 5]]);
-		expect(standingRuns(runsOf([0, 0, 1], [2, 1, 1], [1, 2, 1], [3, 3, 2]), 5, 5).filter(({ others }) => others)).toEqual([{ from: 1, item: 1, length: 2, untouched: false, others: true }]);
+		const own = (from: number, length: number) => ({ from, item: from, length, untouched: true, others: true });
+		expect(standingRuns([[0, 0, 1], [2, 1, 1], [1, 2, 1], [3, 3, 2]].map(([from, item, length]) => ({ from: from!, item: item!, length: length!, untouched: true })), 5, 5)).toEqual([own(0, 1), { ...own(1, 2), untouched: false }, own(3, 2)]);
 	});
 
 	it('are the most that stay in order when others are put in or taken out as well', () => {

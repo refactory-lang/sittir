@@ -577,8 +577,19 @@ arm. With it, a `..` before an operator that can also start an expression is
 reduced first, so `a[..*n]`, `a[..-1]` and `a[..&n]` parse as a binary
 expression on a bare range; rustc reads each as a range up to the operand. An
 entry on the minted hidden rule can't drop it, because the precedence wraps the
-arm from outside and a path passes through it. A bare `..` before a block still
-takes the block as its end, which rustc doesn't.
+arm from outside and a path passes through it.
+
+rustc takes what follows the dots as the end wherever it can begin an
+expression, except `{` where a struct literal can't stand. Two parts of the
+rule say so. Before an operand that starts like an operator (`*n`, `-1`, `&n`,
+`|x| x`, `<T>::X`), or like a call or an index (`(`, `[`), or another range
+(`..a`), the scanner emits
+`_range_before_operand`, an optional token of no width that only the arms with
+an end hold, so the dots can't end the range there. The scanner gives no such
+token before `{`. The arm that starts with the dots stands below the bare one
+(`prec(-1)`) instead: where a block can follow, the bare arm wins, and
+everywhere else the block is the end. `sittir`'s readings are compared with
+rustc's in `packages/tools/tests/rust-ranges.test.ts`.
 
 ### `reference_pattern` (`packages/rust/grammar.sittir.ts:681`)
 

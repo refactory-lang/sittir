@@ -139,7 +139,7 @@ export const _slotRe_buildRuneLiteralEscapedHex_content = _slotRe_buildEscapeSeq
 export const _slotRe_buildRuneLiteralEscapedOctal_content = _slotRe_buildEscapeSequenceOctal_content;
 export const _slotRe_buildRuneLiteralEscapedUnicodeFixed_content = _slotRe_buildEscapeSequenceUnicodeFixed_content;
 export const _slotRe_buildRuneLiteralEscapedUnicodeWide_content = _slotRe_buildEscapeSequenceUnicodeWide_content;
-export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
+export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|')$/u;
 export const _delimited_buildCommentBlock: DelimitedSpec = {
 	kind: 'comment_block',
 	id: TSKindId.CommentBlock as const,
@@ -269,8 +269,10 @@ export function buildFunctionDeclaration$data(
 export function buildMethodDeclaration$data(
 	config: T.MethodDeclaration.Config,
 	buildParameterList: (...args: any[]) => T.ParameterList.Bound,
-	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound
-): Pick<T.MethodDeclaration, '_receiver' | '_name' | '_parameters' | '_results' | '_body'> {
+	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound,
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildTypeParameterDeclarations: (...args: any[]) => T.TypeParameterDeclarations.Bound
+): Pick<T.MethodDeclaration, '_receiver' | '_name' | '_type_parameters' | '_parameters' | '_results' | '_body'> {
 	const _receiver = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.receiver,
@@ -287,6 +289,18 @@ export function buildMethodDeclaration$data(
 		() => buildParameterList()
 	);
 	const _name = config.name;
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameterList(
+						isNodeOfKind(v, TSKindId.TypeParameterDeclarations)
+							? (v as never)
+							: (buildTypeParameterDeclarations as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameterList
+	);
 	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
@@ -304,9 +318,9 @@ export function buildMethodDeclaration$data(
 	);
 	const _results = config.results;
 	const _body = config.body;
-	return { _receiver, _name, _parameters, _results, _body } as unknown as Pick<
+	return { _receiver, _name, _type_parameters, _parameters, _results, _body } as unknown as Pick<
 		T.MethodDeclaration,
-		'_receiver' | '_name' | '_parameters' | '_results' | '_body'
+		'_receiver' | '_name' | '_type_parameters' | '_parameters' | '_results' | '_body'
 	>;
 }
 
@@ -2110,7 +2124,7 @@ export function buildRuneLiteralEscapedUnicodeWide$data(
 }
 
 export function buildRuneLiteralEscapedSimple$data(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">
 ): Pick<T.RuneLiteralEscapedSimple, '_content'> {
 	const _content = value;
 	if (typeof _content !== 'string')

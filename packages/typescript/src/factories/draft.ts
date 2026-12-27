@@ -71,11 +71,11 @@ function _buildExportClause(value?: Admit<T.ExportSpecifiers>): T.ExportClause.B
 }
 
 export function buildExportSpecifier(config: T.ExportSpecifier.Config): T.ExportSpecifier.Bound {
-	const { _type_only, _name, _alias } = D.buildExportSpecifier$data(config);
+	const { _type_only, _local, _name } = D.buildExportSpecifier$data(config);
 	return stageNode(TSKindId.ExportSpecifier as const, {
 		_type_only,
-		_name,
-		_alias
+		_local,
+		_name
 	}) as unknown as T.ExportSpecifier.Bound;
 }
 
@@ -136,6 +136,15 @@ export function buildNamedImports(...args: unknown[]) {
 function _buildNamedImports(value?: Admit<T.ImportSpecifiers>): T.NamedImports.Bound {
 	const { _import_specifiers } = D.buildNamedImports$data(value);
 	return stageNode(TSKindId.NamedImports as const, { _import_specifiers }) as unknown as T.NamedImports.Bound;
+}
+
+export function buildImportSpecifier(config: T.ImportSpecifier.Config): T.ImportSpecifier.Bound {
+	const { _type_only, _export, _name } = D.buildImportSpecifier$data(config);
+	return stageNode(TSKindId.ImportSpecifier as const, {
+		_type_only,
+		_export,
+		_name
+	}) as unknown as T.ImportSpecifier.Bound;
 }
 
 export function buildImportAttribute(config: T.ImportAttribute.Config): T.ImportAttribute.Bound {
@@ -1033,7 +1042,7 @@ export function buildImplementsClause(...args: unknown[]): T.ImplementsClause.Bo
 }
 
 export function buildAmbientDeclaration(
-	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.AmbientDeclarationGlobal>
+	value: Admit<Exclude<T.Declaration, T.AmbientDeclaration | T.UsingDeclaration> | T.GlobalModuleDeclaration>
 ): T.AmbientDeclaration.Bound {
 	const { _content } = D.buildAmbientDeclaration$data(value);
 	return stageNode(TSKindId.AmbientDeclaration as const, { _content }) as unknown as T.AmbientDeclaration.Bound;
@@ -1074,7 +1083,9 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 		config,
 		buildTypeParameters,
 		buildTypeParametersElements,
-		buildExtendsTypeClause
+		buildExtendsTypeClause,
+		buildInterfaceBody,
+		buildObjectTypeContent
 	);
 	return stageNode(TSKindId.InterfaceDeclaration as const, {
 		_name,
@@ -1447,13 +1458,36 @@ function _buildTypeArguments(value: Admit<T.Types>): T.TypeArguments.Bound {
 	return stageNode(TSKindId.TypeArguments as const, { _types }) as unknown as T.TypeArguments.Bound;
 }
 
-export function buildObjectType(
-	config:
-		| (OmitEach<ConfigOf<T.ObjectType>, 'opening' | 'closing'> & { readonly opening?: never; readonly closing?: never })
-		| ConfigOf<T.ObjectType>
-): T.ObjectType.Bound {
-	const { _opening, _members, _closing } = D.buildObjectType$data(config, buildObjectTypeContent);
-	return stageNode(TSKindId.ObjectType as const, { _opening, _members, _closing }) as unknown as T.ObjectType.Bound;
+export function buildObjectType(): T.EmptyObjectType;
+export function buildObjectType(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildObjectType(args[0] as Parameters<typeof _buildObjectType>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectTypeContent as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectType as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('ObjectType: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildObjectType(args[0] as Parameters<typeof _buildObjectType>[0])
+		: _buildObjectType(
+				(buildObjectTypeContent as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildObjectType>[0]
+			);
+}
+function _buildObjectType(value?: Admit<T.ObjectTypeContent>): T.ObjectType.Bound {
+	const { _members } = D.buildObjectType$data(value);
+	return stageNode(TSKindId.ObjectType as const, { _members }) as unknown as T.ObjectType.Bound;
 }
 
 export function buildCallSignature(config: Partial<T.CallSignature.Config> = {}): T.CallSignature.Bound {
@@ -1518,9 +1552,14 @@ function _buildTypeParameters(value: Admit<T.TypeParametersElements>): T.TypePar
 }
 
 export function buildTypeParameter(config: T.TypeParameter.Config): T.TypeParameter.Bound {
-	const { _const, _name, _constraint, _default } = D.buildTypeParameter$data(config, buildDefaultType);
+	const { _const, _contravariant, _covariant, _name, _constraint, _default } = D.buildTypeParameter$data(
+		config,
+		buildDefaultType
+	);
 	return stageNode(TSKindId.TypeParameter as const, {
 		_const,
+		_contravariant,
+		_covariant,
 		_name,
 		_constraint,
 		_default
@@ -1655,15 +1694,15 @@ export function buildImportSpecifiers(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<T.ImportSpecifier>
+		Admit<T.ImportSpecifier | T.Identifier>
 	>;
 	return _buildImportSpecifiers(elements, options);
 }
 function _buildImportSpecifiers(
-	elements: NonEmptyArray<Admit<T.ImportSpecifier>>,
+	elements: NonEmptyArray<Admit<T.ImportSpecifier | T.Identifier>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ImportSpecifiers.Bound {
-	const { _item, _delimiter } = D.buildImportSpecifiers$data(elements, options);
+	const { _item, _delimiter } = D.buildImportSpecifiers$data(elements, options, buildImportSpecifier);
 	return stageNode(TSKindId.ImportSpecifiers as const, { _item, _delimiter }) as unknown as T.ImportSpecifiers.Bound;
 }
 
@@ -1815,6 +1854,64 @@ export function buildGetAccessorSignature(
 	return stageNode(TSKindId.GetAccessorSignature as const, { _type }) as unknown as T.GetAccessorSignature.Bound;
 }
 
+export function buildGlobalModuleDeclaration(...args: unknown[]) {
+	if (args.length === 0 || args[0] === undefined) {
+		return _buildGlobalModuleDeclaration(
+			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
+				typeof _buildGlobalModuleDeclaration
+			>[0]
+		);
+	}
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildGlobalModuleDeclaration(args[0] as Parameters<typeof _buildGlobalModuleDeclaration>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.GlobalModuleDeclaration as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError(
+			'GlobalModuleDeclaration: a built node carries its own options; pass them when the node is built'
+		);
+	}
+	return built && args[1] === undefined
+		? _buildGlobalModuleDeclaration(args[0] as Parameters<typeof _buildGlobalModuleDeclaration>[0])
+		: _buildGlobalModuleDeclaration(
+				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
+					typeof _buildGlobalModuleDeclaration
+				>[0]
+			);
+}
+function _buildGlobalModuleDeclaration(value?: Admit<T.StatementBlock>): T.GlobalModuleDeclaration.Bound {
+	const { _body } = D.buildGlobalModuleDeclaration$data(value);
+	return stageNode(TSKindId.GlobalModuleDeclaration as const, { _body }) as unknown as T.GlobalModuleDeclaration.Bound;
+}
+
+export function buildModuleBlock(...args: unknown[]): T.ModuleBlock.Bound {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.ModuleBlock.Options;
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const children = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as Admit<
+		(T.Statement | T.GlobalModuleDeclaration)[]
+	>;
+	const { _statements, _terminator } = D.buildModuleBlock$data(children, options);
+	return stageNode(TSKindId.ModuleBlock as const, { _statements, _terminator }) as unknown as T.ModuleBlock.Bound;
+}
+
 export function buildImportAttributeElements(...args: unknown[]) {
 	const _optsFirst =
 		typeof args[0] === 'object' &&
@@ -1840,6 +1937,74 @@ function _buildImportAttributeElements(
 		_item,
 		_delimiter
 	}) as unknown as T.ImportAttributeElements.Bound;
+}
+
+export function buildReexportSpecifier(config: T.ReexportSpecifier.Config): T.ReexportSpecifier.Bound {
+	const { _type_only, _export, _name } = D.buildReexportSpecifier$data(config);
+	return stageNode(TSKindId.ReexportSpecifier as const, {
+		_type_only,
+		_export,
+		_name
+	}) as unknown as T.ReexportSpecifier.Bound;
+}
+
+export function buildReexportSpecifiers(...args: unknown[]) {
+	const _optsFirst =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		!Array.isArray(args[0]) &&
+		!('$type' in (args[0] as object)) &&
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
+	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	};
+	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
+	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
+		Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>
+	>;
+	return _buildReexportSpecifiers(elements, options);
+}
+function _buildReexportSpecifiers(
+	elements: NonEmptyArray<Admit<T.ReexportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
+): T.ReexportSpecifiers.Bound {
+	const { _item, _delimiter } = D.buildReexportSpecifiers$data(elements, options, buildReexportSpecifier);
+	return stageNode(TSKindId.ReexportSpecifiers as const, {
+		_item,
+		_delimiter
+	}) as unknown as T.ReexportSpecifiers.Bound;
+}
+
+export function buildReexportClause(): T.EmptyReexportClause;
+export function buildReexportClause(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildReexportClause(args[0] as Parameters<typeof _buildReexportClause>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ReexportSpecifiers as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ReexportClause as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('ReexportClause: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildReexportClause(args[0] as Parameters<typeof _buildReexportClause>[0])
+		: _buildReexportClause(
+				(buildReexportSpecifiers as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildReexportClause>[0]
+			);
+}
+function _buildReexportClause(value?: Admit<T.ReexportSpecifiers>): T.ReexportClause.Bound {
+	const { _specifiers } = D.buildReexportClause$data(value);
+	return stageNode(TSKindId.ReexportClause as const, { _specifiers }) as unknown as T.ReexportClause.Bound;
 }
 
 export function buildImportTypeAttributes(): T.EmptyImportTypeAttributes;
@@ -1934,6 +2099,41 @@ export function buildMappedType(config: T.MappedType.Config, options?: T.MappedT
 	}) as unknown as T.MappedType.Bound;
 }
 
+export function buildConstructorDeclaration(
+	config: Partial<T.ConstructorDeclaration.Config> = {}
+): T.ConstructorDeclaration.Bound {
+	const { _attributes, _accessibility_modifier, _parameters, _body } = D.buildConstructorDeclaration$data(
+		config,
+		buildDecorator,
+		buildFormalParameters,
+		buildStatementBlock
+	);
+	return stageNode(TSKindId.ConstructorDeclaration as const, {
+		_attributes,
+		_accessibility_modifier,
+		_parameters,
+		_body
+	}) as unknown as T.ConstructorDeclaration.Bound;
+}
+
+export function buildConstructorSignature(
+	config: Partial<T.ConstructorSignature.Config> = {},
+	options?: T.ConstructorSignature.Options
+): T.ConstructorSignature.Bound {
+	const { _attributes, _accessibility_modifier, _parameters, _terminator } = D.buildConstructorSignature$data(
+		config,
+		options,
+		buildDecorator,
+		buildFormalParameters
+	);
+	return stageNode(TSKindId.ConstructorSignature as const, {
+		_attributes,
+		_accessibility_modifier,
+		_parameters,
+		_terminator
+	}) as unknown as T.ConstructorSignature.Bound;
+}
+
 export function buildForBinding(value: Admit<T.Identifier | T.ObjectPattern | T.ArrayPattern>): T.ForBinding.Bound {
 	const { _name } = D.buildForBinding$data(value);
 	return stageNode(TSKindId.ForBinding as const, { _name }) as unknown as T.ForBinding.Bound;
@@ -1952,27 +2152,13 @@ export function buildObjectTypeContent(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = (isNodeValue(given[0]) ? given : restItems(given)) as unknown as NonEmptyArray<
-		Admit<
-			| T.ExportStatement
-			| T.PropertySignature
-			| T.CallSignature
-			| T.ConstructSignature
-			| T.IndexSignature
-			| T.MethodSignature
-		>
+		Admit<T.PropertySignature | T.CallSignature | T.ConstructSignature | T.IndexSignature | T.MethodSignature>
 	>;
 	return _buildObjectTypeContent(elements, options);
 }
 function _buildObjectTypeContent(
 	elements: NonEmptyArray<
-		Admit<
-			| T.ExportStatement
-			| T.PropertySignature
-			| T.CallSignature
-			| T.ConstructSignature
-			| T.IndexSignature
-			| T.MethodSignature
-		>
+		Admit<T.PropertySignature | T.CallSignature | T.ConstructSignature | T.IndexSignature | T.MethodSignature>
 	>,
 	options: {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
@@ -2187,50 +2373,6 @@ export function buildClassBodyMemberDeclaration(
 	}) as unknown as T.ClassBodyMemberDeclaration.Bound;
 }
 
-export function buildAmbientDeclarationGlobal(...args: unknown[]) {
-	if (args.length === 0 || args[0] === undefined) {
-		return _buildAmbientDeclarationGlobal(
-			(buildStatementBlock as (...a: unknown[]) => unknown)(...args.slice(1)) as Parameters<
-				typeof _buildAmbientDeclarationGlobal
-			>[0]
-		);
-	}
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.StatementBlock as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.AmbientDeclarationGlobal as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError(
-			'AmbientDeclarationGlobal: a built node carries its own options; pass them when the node is built'
-		);
-	}
-	return built && args[1] === undefined
-		? _buildAmbientDeclarationGlobal(args[0] as Parameters<typeof _buildAmbientDeclarationGlobal>[0])
-		: _buildAmbientDeclarationGlobal(
-				(buildStatementBlock as (...a: unknown[]) => unknown)(...args) as Parameters<
-					typeof _buildAmbientDeclarationGlobal
-				>[0]
-			);
-}
-function _buildAmbientDeclarationGlobal(value?: Admit<T.StatementBlock>): T.AmbientDeclarationGlobal.Bound {
-	const { _body } = D.buildAmbientDeclarationGlobal$data(value);
-	return stageNode(TSKindId.AmbientDeclarationGlobal as const, {
-		_body
-	}) as unknown as T.AmbientDeclarationGlobal.Bound;
-}
-
 export function buildImportStatementClause(config: T.ImportStatementClause.Config): T.ImportStatementClause.Bound {
 	const { _import_clause, _source } = D.buildImportStatementClause$data(config, buildImportClause);
 	return stageNode(TSKindId.ImportStatementClause as const, {
@@ -2247,34 +2389,6 @@ export function buildYieldExpressionDelegate(value: Admit<T.Expression>): T.Yiel
 }
 
 export const buildOptionalChainMarker: TSKindId.OptionalChainMarker = TSKindId.OptionalChainMarker;
-
-export function buildImportSpecifierName(config: T.ImportSpecifierName.Config): T.ImportSpecifierName.Bound {
-	const { _type_only, _name } = D.buildImportSpecifierName$data(config);
-	return stageNode(TSKindId.ImportSpecifierName as const, {
-		_type_only,
-		_name
-	}) as unknown as T.ImportSpecifierName.Bound;
-}
-
-export function buildImportSpecifierRenamed(config: T.ImportSpecifierRenamed.Config): T.ImportSpecifierRenamed.Bound {
-	const { _type_only, _export, _name } = D.buildImportSpecifierRenamed$data(config);
-	return stageNode(TSKindId.ImportSpecifierRenamed as const, {
-		_type_only,
-		_export,
-		_name
-	}) as unknown as T.ImportSpecifierRenamed.Bound;
-}
-
-export function buildExportStatementAssignment(
-	value: Admit<T.Expression>,
-	options?: T.ExportStatementAssignment.Options
-): T.ExportStatementAssignment.Bound {
-	const { _value, _terminator } = D.buildExportStatementAssignment$data(value, options);
-	return stageNode(TSKindId.ExportStatementAssignment as const, {
-		_value,
-		_terminator
-	}) as unknown as T.ExportStatementAssignment.Bound;
-}
 
 export function buildExportStatementNamespaceExport(
 	value: Admit<T.Identifier>,
@@ -2388,93 +2502,6 @@ export function buildImportClauseDefaultImport(
 		_identifier,
 		_import_clause_group
 	}) as unknown as T.ImportClauseDefaultImport.Bound;
-}
-
-export function buildExportStatementDefaultFrom(
-	config: T.ExportStatementDefaultFrom.Config,
-	options?: T.ExportStatementDefaultFrom.Options
-): T.ExportStatementDefaultFrom.Bound {
-	const { _type_only, _content, _terminator } = D.buildExportStatementDefaultFrom$data(config, options);
-	return stageNode(TSKindId.ExportStatementDefaultFrom as const, {
-		_type_only,
-		_content,
-		_terminator
-	}) as unknown as T.ExportStatementDefaultFrom.Bound;
-}
-
-export function buildExportStatementDefaultDeclaration(
-	config: T.ExportStatementDefaultDeclaration.Config
-): T.ExportStatementDefaultDeclaration.Bound {
-	const { _attributes, _content } = D.buildExportStatementDefaultDeclaration$data(config, buildDecorator);
-	return stageNode(TSKindId.ExportStatementDefaultDeclaration as const, {
-		_attributes,
-		_content
-	}) as unknown as T.ExportStatementDefaultDeclaration.Bound;
-}
-
-export function buildExportStatementDefaultFromAll(value: Admit<T.String>): T.ExportStatementDefaultFromAll.Bound {
-	const { _source } = D.buildExportStatementDefaultFromAll$data(value);
-	return stageNode(TSKindId.ExportStatementDefaultFromAll as const, {
-		_source
-	}) as unknown as T.ExportStatementDefaultFromAll.Bound;
-}
-
-export function buildExportStatementDefaultFromNamespace(
-	config: T.ExportStatementDefaultFromNamespace.Config
-): T.ExportStatementDefaultFromNamespace.Bound {
-	const { _namespace_export, _source } = D.buildExportStatementDefaultFromNamespace$data(config);
-	return stageNode(TSKindId.ExportStatementDefaultFromNamespace as const, {
-		_namespace_export,
-		_source
-	}) as unknown as T.ExportStatementDefaultFromNamespace.Bound;
-}
-
-export function buildExportStatementDefaultFromNamed(
-	config: Partial<T.ExportStatementDefaultFromNamed.Config> = {}
-): T.ExportStatementDefaultFromNamed.Bound {
-	const { _export_clause, _source } = D.buildExportStatementDefaultFromNamed$data(
-		config,
-		buildExportClause,
-		buildExportSpecifiers
-	);
-	return stageNode(TSKindId.ExportStatementDefaultFromNamed as const, {
-		_export_clause,
-		_source
-	}) as unknown as T.ExportStatementDefaultFromNamed.Bound;
-}
-
-export function buildExportStatementDefaultDeclarationDefault(
-	value: Admit<
-		| Exclude<
-				T.Declaration,
-				| T.AmbientDeclaration
-				| T.EnumDeclaration
-				| T.ImportAlias
-				| T.InternalModule
-				| T.LexicalDeclaration
-				| T.Module
-				| T.TypeAliasDeclaration
-				| T.UsingDeclaration
-				| T.VariableDeclaration
-		  >
-		| T.ExportStatementDefaultDeclarationDefaultValue
-	>
-): T.ExportStatementDefaultDeclarationDefault.Bound {
-	const { _content } = D.buildExportStatementDefaultDeclarationDefault$data(value);
-	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefault as const, {
-		_content
-	}) as unknown as T.ExportStatementDefaultDeclarationDefault.Bound;
-}
-
-export function buildExportStatementDefaultDeclarationDefaultValue(
-	value: Admit<T.Expression>,
-	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
-): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
-	const { _value, _automatic_semicolon } = D.buildExportStatementDefaultDeclarationDefaultValue$data(value, options);
-	return stageNode(TSKindId.ExportStatementDefaultDeclarationDefaultValue as const, {
-		_value,
-		_automatic_semicolon
-	}) as unknown as T.ExportStatementDefaultDeclarationDefaultValue.Bound;
 }
 
 export function buildVariableDeclaratorPlain(
@@ -2958,6 +2985,109 @@ function _buildObjectPatternProperties(
 	}) as unknown as T.ObjectPatternProperties.Bound;
 }
 
+export function buildExportDeclarationNamed(
+	config: Partial<T.ExportDeclarationNamed.Config> = {},
+	options?: T.ExportDeclarationNamed.Options
+): T.ExportDeclarationNamed.Bound {
+	const { _type_only, _export_clause, _terminator } = D.buildExportDeclarationNamed$data(
+		config,
+		options,
+		buildExportClause,
+		buildExportSpecifiers
+	);
+	return stageNode(TSKindId.ExportDeclarationNamed as const, {
+		_type_only,
+		_export_clause,
+		_terminator
+	}) as unknown as T.ExportDeclarationNamed.Bound;
+}
+
+export function buildExportDeclarationFrom(
+	config: T.ExportDeclarationFrom.Config,
+	options?: T.ExportDeclarationFrom.Options
+): T.ExportDeclarationFrom.Bound {
+	const { _type_only, _export_clause, _source, _terminator } = D.buildExportDeclarationFrom$data(
+		config,
+		options,
+		buildReexportClause,
+		buildReexportSpecifiers
+	);
+	return stageNode(TSKindId.ExportDeclarationFrom as const, {
+		_type_only,
+		_export_clause,
+		_source,
+		_terminator
+	}) as unknown as T.ExportDeclarationFrom.Bound;
+}
+
+export function buildExportDeclarationNamespace(
+	config: T.ExportDeclarationNamespace.Config,
+	options?: T.ExportDeclarationNamespace.Options
+): T.ExportDeclarationNamespace.Bound {
+	const { _type_only, _names, _source, _terminator } = D.buildExportDeclarationNamespace$data(config, options);
+	return stageNode(TSKindId.ExportDeclarationNamespace as const, {
+		_type_only,
+		_names,
+		_source,
+		_terminator
+	}) as unknown as T.ExportDeclarationNamespace.Bound;
+}
+
+export function buildExportDeclarationAll(
+	config: T.ExportDeclarationAll.Config,
+	options?: T.ExportDeclarationAll.Options
+): T.ExportDeclarationAll.Bound {
+	const { _type_only, _source, _terminator } = D.buildExportDeclarationAll$data(config, options);
+	return stageNode(TSKindId.ExportDeclarationAll as const, {
+		_type_only,
+		_source,
+		_terminator
+	}) as unknown as T.ExportDeclarationAll.Bound;
+}
+
+export function buildExportAssignmentDefault(
+	config: T.ExportAssignmentDefault.Config,
+	options?: T.ExportAssignmentDefault.Options
+): T.ExportAssignmentDefault.Bound {
+	const { _attributes, _value, _terminator } = D.buildExportAssignmentDefault$data(config, options, buildDecorator);
+	return stageNode(TSKindId.ExportAssignmentDefault as const, {
+		_attributes,
+		_value,
+		_terminator
+	}) as unknown as T.ExportAssignmentDefault.Bound;
+}
+
+export function buildExportAssignmentEquals(
+	value: Admit<T.Expression>,
+	options?: T.ExportAssignmentEquals.Options
+): T.ExportAssignmentEquals.Bound {
+	const { _value, _terminator } = D.buildExportAssignmentEquals$data(value, options);
+	return stageNode(TSKindId.ExportAssignmentEquals as const, {
+		_value,
+		_terminator
+	}) as unknown as T.ExportAssignmentEquals.Bound;
+}
+
+export function buildExportedDeclarationPlain(
+	config: T.ExportedDeclarationPlain.Config
+): T.ExportedDeclarationPlain.Bound {
+	const { _attributes, _declaration } = D.buildExportedDeclarationPlain$data(config, buildDecorator);
+	return stageNode(TSKindId.ExportedDeclarationPlain as const, {
+		_attributes,
+		_declaration
+	}) as unknown as T.ExportedDeclarationPlain.Bound;
+}
+
+export function buildExportedDeclarationDefault(
+	config: T.ExportedDeclarationDefault.Config
+): T.ExportedDeclarationDefault.Bound {
+	const { _attributes, _declaration } = D.buildExportedDeclarationDefault$data(config, buildDecorator);
+	return stageNode(TSKindId.ExportedDeclarationDefault as const, {
+		_attributes,
+		_declaration
+	}) as unknown as T.ExportedDeclarationDefault.Bound;
+}
+
 export function buildHtmlComment(text: string): LeafLiteral<T.HtmlComment.Bound['$type']> {
 	return stageLeaf(TSKindId.HtmlComment as const, D.buildHtmlComment$text(text)) as unknown as LeafLiteral<
 		T.HtmlComment.Bound['$type']
@@ -2978,6 +3108,8 @@ export function buildTemplateChars(text: string): LeafLiteral<T.TemplateChars.Bo
 
 export const buildAutomaticSemicolon: TSKindId.AutomaticSemicolon = TSKindId.AutomaticSemicolon;
 
+export const buildOutModifier: TSKindId.OutModifier = TSKindId.OutModifier;
+
 export const buildFunctionSignatureAutomaticSemicolon: TSKindId.FunctionSignatureAutomaticSemicolon =
 	TSKindId.FunctionSignatureAutomaticSemicolon;
 
@@ -2996,21 +3128,6 @@ export const buildDoubleBlankline: TSKindId.DoubleBlankline = TSKindId.DoubleBla
 export const buildIndent: TSKindId.Indent = TSKindId.Indent;
 
 export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
-
-export function buildConstructorDeclaration(
-	config: Partial<T.ConstructorDeclaration.Config> = {}
-): T.ConstructorDeclaration.Bound {
-	const { _accessibility_modifier, _parameters, _body } = D.buildConstructorDeclaration$data(
-		config,
-		buildFormalParameters,
-		buildStatementBlock
-	);
-	return stageNode(TSKindId.ConstructorDeclaration as const, {
-		_accessibility_modifier,
-		_parameters,
-		_body
-	}) as unknown as T.ConstructorDeclaration.Bound;
-}
 
 export function buildReceiverParameterDeclaration(
 	config: Partial<T.ReceiverParameterDeclaration.Config> = {}
@@ -3103,20 +3220,36 @@ export function buildQualifiedIdentifier(config: T.QualifiedIdentifier.Config): 
 	}) as unknown as T.QualifiedIdentifier.Bound;
 }
 
-export function buildInterfaceBody(
-	config:
-		| (OmitEach<ConfigOf<T.InterfaceBody>, 'opening' | 'closing'> & {
-				readonly opening?: never;
-				readonly closing?: never;
-		  })
-		| ConfigOf<T.InterfaceBody>
-): T.InterfaceBody.Bound {
-	const { _opening, _members, _closing } = D.buildInterfaceBody$data(config, buildObjectTypeContent);
-	return stageNode(TSKindId.InterfaceBody as const, {
-		_opening,
-		_members,
-		_closing
-	}) as unknown as T.InterfaceBody.Bound;
+export function buildInterfaceBody(): T.EmptyInterfaceBody;
+export function buildInterfaceBody(...args: unknown[]) {
+	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+		return _buildInterfaceBody(args[0] as Parameters<typeof _buildInterfaceBody>[0]);
+	}
+	const built =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.ObjectTypeContent as const);
+	const builtSelf =
+		typeof args[0] === 'object' &&
+		args[0] !== null &&
+		(args[0] as { $type?: unknown }).$type === (TSKindId.InterfaceBody as const);
+	if (
+		(built || builtSelf) &&
+		typeof args[1] === 'object' &&
+		args[1] !== null &&
+		(args[1] as { $type?: unknown }).$type === undefined
+	) {
+		throw new TypeError('InterfaceBody: a built node carries its own options; pass them when the node is built');
+	}
+	return built && args[1] === undefined
+		? _buildInterfaceBody(args[0] as Parameters<typeof _buildInterfaceBody>[0])
+		: _buildInterfaceBody(
+				(buildObjectTypeContent as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildInterfaceBody>[0]
+			);
+}
+function _buildInterfaceBody(value?: Admit<T.ObjectTypeContent>): T.InterfaceBody.Bound {
+	const { _members } = D.buildInterfaceBody$data(value);
+	return stageNode(TSKindId.InterfaceBody as const, { _members }) as unknown as T.InterfaceBody.Bound;
 }
 
 export const buildThisType: TSKindId.ThisType = TSKindId.ThisType;
@@ -3167,17 +3300,17 @@ function _buildAndTypeExpression(
 
 export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, options: object): unknown {
 	switch (kind) {
-		case 188 /* Program */:
+		case 192 /* Program */:
 			return R.buildProgram({ shebang: slots._shebang, statements: slots._statements } as never);
 		case 2 /* HashBangLine */:
 			return R.buildHashBangLine(slots._content as never);
-		case 190 /* NamespaceExport */:
+		case 194 /* NamespaceExport */:
 			return R.buildNamespaceExport(slots._module_export_name as never);
-		case 191 /* ExportClause */:
+		case 195 /* ExportClause */:
 			return R.buildExportClause(slots._export_specifiers as never);
-		case 192 /* ExportSpecifier */:
-			return R.buildExportSpecifier({ typeOnly: slots._type_only, name: slots._name, alias: slots._alias } as never);
-		case 196 /* ImportStatement */:
+		case 196 /* ExportSpecifier */:
+			return R.buildExportSpecifier({ typeOnly: slots._type_only, local: slots._local, name: slots._name } as never);
+		case 200 /* ImportStatement */:
 			return R.buildImportStatement(
 				{
 					typeOnly: slots._type_only,
@@ -3186,57 +3319,59 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 197 /* ImportClause */:
+		case 201 /* ImportClause */:
 			return R.buildImportClause(slots._content as never);
-		case 199 /* NamespaceImport */:
+		case 203 /* NamespaceImport */:
 			return R.buildNamespaceImport(slots._name as never);
-		case 200 /* NamedImports */:
+		case 204 /* NamedImports */:
 			return R.buildNamedImports(slots._import_specifiers as never);
-		case 202 /* ImportAttribute */:
+		case 205 /* ImportSpecifier */:
+			return R.buildImportSpecifier({ typeOnly: slots._type_only, export: slots._export, name: slots._name } as never);
+		case 206 /* ImportAttribute */:
 			return R.buildImportAttribute({ operator: slots._operator, elements: slots._elements } as never);
-		case 204 /* ExpressionStatement */:
+		case 208 /* ExpressionStatement */:
 			return R.buildExpressionStatement(
 				slots._expression as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 205 /* VariableDeclaration */:
+		case 209 /* VariableDeclaration */:
 			return R.buildVariableDeclaration(
 				{ terminator: slots._terminator, ...options } as never,
 				(slots._declarators ?? []) as never
 			);
-		case 206 /* LexicalDeclaration */:
+		case 210 /* LexicalDeclaration */:
 			return R.buildLexicalDeclaration(
 				{ kind: slots._kind, declarators: slots._declarators } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 207 /* UsingDeclaration */:
+		case 211 /* UsingDeclaration */:
 			return R.buildUsingDeclaration(
 				{ async: slots._async, declarators: slots._declarators } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 209 /* StatementBlock */:
+		case 213 /* StatementBlock */:
 			return R.buildStatementBlock(
 				{ terminator: slots._terminator, ...options } as never,
 				(slots._statements ?? []) as never
 			);
-		case 210 /* ElseClause */:
+		case 214 /* ElseClause */:
 			return R.buildElseClause(slots._body as never);
-		case 211 /* IfStatement */:
+		case 215 /* IfStatement */:
 			return R.buildIfStatement({
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never);
-		case 212 /* SwitchStatement */:
+		case 216 /* SwitchStatement */:
 			return R.buildSwitchStatement({ value: slots._value, body: slots._body } as never);
-		case 213 /* ForStatement */:
+		case 217 /* ForStatement */:
 			return R.buildForStatement({
 				initializer: slots._initializer,
 				condition: slots._condition,
 				increment: slots._increment,
 				body: slots._body
 			} as never);
-		case 214 /* ForInStatement */:
+		case 218 /* ForInStatement */:
 			return R.buildForInStatement({
 				async: slots._async,
 				target: slots._target,
@@ -3244,60 +3379,60 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				iterable: slots._iterable,
 				body: slots._body
 			} as never);
-		case 216 /* WhileStatement */:
+		case 220 /* WhileStatement */:
 			return R.buildWhileStatement({ condition: slots._condition, body: slots._body } as never);
-		case 217 /* DoStatement */:
+		case 221 /* DoStatement */:
 			return R.buildDoStatement(
 				{ body: slots._body, condition: slots._condition } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 218 /* TryStatement */:
+		case 222 /* TryStatement */:
 			return R.buildTryStatement({
 				body: slots._body,
 				handlers: slots._handlers,
 				finalizer: slots._finalizer
 			} as never);
-		case 219 /* WithStatement */:
+		case 223 /* WithStatement */:
 			return R.buildWithStatement({ object: slots._object, body: slots._body } as never);
-		case 220 /* BreakStatement */:
+		case 224 /* BreakStatement */:
 			return R.buildBreakStatement(slots._label as never, { terminator: slots._terminator, ...options } as never);
-		case 221 /* ContinueStatement */:
+		case 225 /* ContinueStatement */:
 			return R.buildContinueStatement(slots._label as never, { terminator: slots._terminator, ...options } as never);
-		case 222 /* DebuggerStatement */:
+		case 226 /* DebuggerStatement */:
 			return R.buildDebuggerStatement({} as never, { terminator: slots._terminator, ...options } as never);
-		case 223 /* ReturnStatement */:
+		case 227 /* ReturnStatement */:
 			return R.buildReturnStatement(slots._expression as never, { terminator: slots._terminator, ...options } as never);
-		case 224 /* ThrowStatement */:
+		case 228 /* ThrowStatement */:
 			return R.buildThrowStatement(slots._expression as never, { terminator: slots._terminator, ...options } as never);
-		case 226 /* LabeledStatement */:
+		case 230 /* LabeledStatement */:
 			return R.buildLabeledStatement({ label: slots._label, body: slots._body } as never);
-		case 227 /* SwitchBody */:
+		case 231 /* SwitchBody */:
 			return R.buildSwitchBody(...((slots._cases ?? []) as unknown as Parameters<typeof R.buildSwitchBody>));
-		case 228 /* SwitchCase */:
+		case 232 /* SwitchCase */:
 			return R.buildSwitchCase({ labels: slots._labels, statements: slots._statements } as never);
-		case 229 /* SwitchDefault */:
+		case 233 /* SwitchDefault */:
 			return R.buildSwitchDefault(...((slots._statements ?? []) as unknown as Parameters<typeof R.buildSwitchDefault>));
-		case 230 /* CatchClause */:
+		case 234 /* CatchClause */:
 			return R.buildCatchClause({ catchClauseGroup: slots._catch_clause_group, body: slots._body } as never);
-		case 231 /* FinallyClause */:
+		case 235 /* FinallyClause */:
 			return R.buildFinallyClause(slots._body as never);
-		case 232 /* ParenthesizedExpression */:
+		case 236 /* ParenthesizedExpression */:
 			return R.buildParenthesizedExpression(slots._expression as never);
-		case 235 /* YieldExpression */:
+		case 239 /* YieldExpression */:
 			return R.buildYieldExpression(slots._expression as never);
-		case 236 /* Object */:
+		case 240 /* Object */:
 			return R.buildObject(slots._properties as never);
-		case 237 /* ObjectPattern */:
+		case 241 /* ObjectPattern */:
 			return R.buildObjectPattern(slots._properties as never);
-		case 238 /* AssignmentPattern */:
+		case 242 /* AssignmentPattern */:
 			return R.buildAssignmentPattern({ name: slots._name, default: slots._default } as never);
-		case 239 /* ObjectAssignmentPattern */:
+		case 243 /* ObjectAssignmentPattern */:
 			return R.buildObjectAssignmentPattern({ name: slots._name, default: slots._default } as never);
-		case 240 /* Array */:
+		case 244 /* Array */:
 			return R.buildArray(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildArray>));
-		case 241 /* ArrayPattern */:
+		case 245 /* ArrayPattern */:
 			return R.buildArrayPattern(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildArrayPattern>));
-		case 243 /* Class */:
+		case 247 /* Class */:
 			return R.buildClass({
 				attributes: slots._attributes,
 				name: slots._name,
@@ -3305,7 +3440,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				heritage: slots._heritage,
 				body: slots._body
 			} as never);
-		case 244 /* ClassDeclaration */:
+		case 248 /* ClassDeclaration */:
 			return R.buildClassDeclaration(
 				{
 					attributes: slots._attributes,
@@ -3316,9 +3451,9 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 245 /* ClassHeritage */:
+		case 249 /* ClassHeritage */:
 			return R.buildClassHeritage(slots._content as never);
-		case 246 /* FunctionExpression */:
+		case 250 /* FunctionExpression */:
 			return R.buildFunctionExpression({
 				async: slots._async,
 				name: slots._name,
@@ -3327,7 +3462,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				returnType: slots._return_type,
 				body: slots._body
 			} as never);
-		case 247 /* FunctionDeclaration */:
+		case 251 /* FunctionDeclaration */:
 			return R.buildFunctionDeclaration(
 				{
 					async: slots._async,
@@ -3339,7 +3474,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 248 /* GeneratorFunction */:
+		case 252 /* GeneratorFunction */:
 			return R.buildGeneratorFunction({
 				async: slots._async,
 				name: slots._name,
@@ -3348,7 +3483,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				returnType: slots._return_type,
 				body: slots._body
 			} as never);
-		case 249 /* GeneratorFunctionDeclaration */:
+		case 253 /* GeneratorFunctionDeclaration */:
 			return R.buildGeneratorFunctionDeclaration(
 				{
 					async: slots._async,
@@ -3360,89 +3495,89 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 250 /* ArrowFunction */:
+		case 254 /* ArrowFunction */:
 			return R.buildArrowFunction({ async: slots._async, content: slots._content, body: slots._body } as never);
-		case 255 /* NewExpression */:
+		case 259 /* NewExpression */:
 			return R.buildNewExpression({
 				callee: slots._callee,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never);
-		case 256 /* AwaitExpression */:
+		case 260 /* AwaitExpression */:
 			return R.buildAwaitExpression(slots._expression as never);
-		case 257 /* MemberExpression */:
+		case 261 /* MemberExpression */:
 			return R.buildMemberExpression({
 				object: slots._object,
 				operator: slots._operator,
 				property: slots._property
 			} as never);
-		case 258 /* SubscriptExpression */:
+		case 262 /* SubscriptExpression */:
 			return R.buildSubscriptExpression({
 				object: slots._object,
 				optionalChain: slots._optional_chain,
 				index: slots._index
 			} as never);
-		case 259 /* LhsExpression */:
+		case 263 /* LhsExpression */:
 			return R.buildLhsExpression(slots._content as never);
-		case 260 /* AssignmentExpression */:
+		case 264 /* AssignmentExpression */:
 			return R.buildAssignmentExpression({ left: slots._left, right: slots._right } as never);
-		case 262 /* AugmentedAssignmentExpression */:
+		case 266 /* AugmentedAssignmentExpression */:
 			return R.buildAugmentedAssignmentExpression({
 				left: slots._left,
 				operator: slots._operator,
 				right: slots._right
 			} as never);
-		case 265 /* SpreadElement */:
+		case 269 /* SpreadElement */:
 			return R.buildSpreadElement(slots._expression as never);
-		case 266 /* TernaryExpression */:
+		case 270 /* TernaryExpression */:
 			return R.buildTernaryExpression({
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never);
-		case 268 /* UnaryExpression */:
+		case 272 /* UnaryExpression */:
 			return R.buildUnaryExpression({ operator: slots._operator, argument: slots._argument } as never);
-		case 270 /* SequenceExpression */:
+		case 274 /* SequenceExpression */:
 			return R.buildSequenceExpression(
 				...((slots._expression ?? []) as unknown as Parameters<typeof R.buildSequenceExpression>)
 			);
-		case 104 /* EscapeSequence */:
+		case 109 /* EscapeSequence */:
 			return R.buildEscapeSequence(slots._content as never);
-		case 272 /* TemplateString */:
+		case 276 /* TemplateString */:
 			return R.buildTemplateString(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildTemplateString>));
-		case 273 /* TemplateSubstitution */:
+		case 277 /* TemplateSubstitution */:
 			return R.buildTemplateSubstitution(slots._expression as never);
-		case 274 /* Regex */:
+		case 278 /* Regex */:
 			return R.buildRegex({ pattern: slots._pattern, flags: slots._flags } as never);
-		case 111 /* PrivatePropertyIdentifier */:
+		case 116 /* PrivatePropertyIdentifier */:
 			return R.buildPrivatePropertyIdentifier(slots._content as never);
-		case 282 /* Arguments */:
+		case 286 /* Arguments */:
 			return R.buildArguments(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildArguments>));
-		case 283 /* Decorator */:
+		case 287 /* Decorator */:
 			return R.buildDecorator(slots._expression as never);
-		case 284 /* DecoratorCallExpression */:
+		case 288 /* DecoratorCallExpression */:
 			return R.buildDecoratorCallExpression({
 				function: slots._function,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never);
-		case 285 /* ClassBody */:
+		case 289 /* ClassBody */:
 			return R.buildClassBody(...((slots._members ?? []) as unknown as Parameters<typeof R.buildClassBody>));
-		case 286 /* FormalParameters */:
+		case 290 /* FormalParameters */:
 			return R.buildFormalParameters(slots._elements as never);
-		case 287 /* ClassStaticBlock */:
+		case 291 /* ClassStaticBlock */:
 			return R.buildClassStaticBlock(slots._body as never, { terminator: slots._terminator, ...options } as never);
-		case 289 /* RestPattern */:
+		case 293 /* RestPattern */:
 			return R.buildRestPattern(slots._lhs_expression as never);
-		case 291 /* Pair */:
+		case 295 /* Pair */:
 			return R.buildPair({ key: slots._key, value: slots._value } as never);
-		case 292 /* PairPattern */:
+		case 296 /* PairPattern */:
 			return R.buildPairPattern({ key: slots._key, value: slots._value } as never);
-		case 294 /* ComputedPropertyName */:
+		case 298 /* ComputedPropertyName */:
 			return R.buildComputedPropertyName(slots._expression as never);
-		case 297 /* NonNullExpression */:
+		case 301 /* NonNullExpression */:
 			return R.buildNonNullExpression(slots._expression as never);
-		case 300 /* FunctionSignature */:
+		case 304 /* FunctionSignature */:
 			return R.buildFunctionSignature(
 				{
 					async: slots._async,
@@ -3453,26 +3588,26 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 301 /* TypeAssertion */:
+		case 305 /* TypeAssertion */:
 			return R.buildTypeAssertion({ type: slots._type, expression: slots._expression } as never);
-		case 302 /* AsExpression */:
+		case 306 /* AsExpression */:
 			return R.buildAsExpression({ expression: slots._expression, type: slots._type } as never);
-		case 303 /* SatisfiesExpression */:
+		case 307 /* SatisfiesExpression */:
 			return R.buildSatisfiesExpression({ expression: slots._expression, type: slots._type } as never);
-		case 304 /* InstantiationExpression */:
+		case 308 /* InstantiationExpression */:
 			return R.buildInstantiationExpression({
 				function: slots._function,
 				typeArguments: slots._type_arguments
 			} as never);
-		case 305 /* ExtendsClause */:
+		case 309 /* ExtendsClause */:
 			return R.buildExtendsClause(...((slots._types ?? []) as unknown as Parameters<typeof R.buildExtendsClause>));
-		case 306 /* ExtendsClauseSingle */:
+		case 310 /* ExtendsClauseSingle */:
 			return R.buildExtendsClauseSingle({ value: slots._value, typeArguments: slots._type_arguments } as never);
-		case 307 /* ImplementsClause */:
+		case 311 /* ImplementsClause */:
 			return R.buildImplementsClause(...((slots._type ?? []) as unknown as Parameters<typeof R.buildImplementsClause>));
-		case 308 /* AmbientDeclaration */:
+		case 312 /* AmbientDeclaration */:
 			return R.buildAmbientDeclaration(slots._content as never);
-		case 309 /* AbstractClassDeclaration */:
+		case 313 /* AbstractClassDeclaration */:
 			return R.buildAbstractClassDeclaration({
 				attributes: slots._attributes,
 				name: slots._name,
@@ -3480,33 +3615,33 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				heritage: slots._heritage,
 				body: slots._body
 			} as never);
-		case 310 /* Module */:
+		case 314 /* Module */:
 			return R.buildModule({ name: slots._name, body: slots._body } as never);
-		case 311 /* InternalModule */:
+		case 315 /* InternalModule */:
 			return R.buildInternalModule({ name: slots._name, body: slots._body } as never);
-		case 315 /* InterfaceDeclaration */:
+		case 319 /* InterfaceDeclaration */:
 			return R.buildInterfaceDeclaration({
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				extendsTypeClause: slots._extends_type_clause,
 				body: slots._body
 			} as never);
-		case 316 /* ExtendsTypeClause */:
+		case 320 /* ExtendsTypeClause */:
 			return R.buildExtendsTypeClause(
 				...((slots._type ?? []) as unknown as Parameters<typeof R.buildExtendsTypeClause>)
 			);
-		case 317 /* EnumDeclaration */:
+		case 321 /* EnumDeclaration */:
 			return R.buildEnumDeclaration({ const: slots._const, name: slots._name, body: slots._body } as never);
-		case 318 /* EnumBody */:
+		case 322 /* EnumBody */:
 			return R.buildEnumBody(slots._elements as never);
-		case 319 /* EnumAssignment */:
+		case 323 /* EnumAssignment */:
 			return R.buildEnumAssignment({ name: slots._name, value: slots._value } as never);
-		case 320 /* TypeAliasDeclaration */:
+		case 324 /* TypeAliasDeclaration */:
 			return R.buildTypeAliasDeclaration(
 				{ name: slots._name, typeParameters: slots._type_parameters, value: slots._value } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 323 /* RequiredParameter */:
+		case 327 /* RequiredParameter */:
 			return R.buildRequiredParameter({
 				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
@@ -3516,7 +3651,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				type: slots._type,
 				value: slots._value
 			} as never);
-		case 324 /* OptionalParameter */:
+		case 328 /* OptionalParameter */:
 			return R.buildOptionalParameter({
 				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
@@ -3526,86 +3661,86 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				type: slots._type,
 				value: slots._value
 			} as never);
-		case 326 /* TypeAnnotation */:
+		case 330 /* TypeAnnotation */:
 			return R.buildTypeAnnotation(slots._type as never);
-		case 327 /* Asserts */:
+		case 331 /* Asserts */:
 			return R.buildAsserts(slots._content as never);
-		case 328 /* AssertsAnnotation */:
+		case 332 /* AssertsAnnotation */:
 			return R.buildAssertsAnnotation(slots._asserts as never);
-		case 330 /* TupleParameter */:
+		case 334 /* TupleParameter */:
 			return R.buildTupleParameter({ name: slots._name, type: slots._type } as never);
-		case 331 /* OptionalTupleParameter */:
+		case 335 /* OptionalTupleParameter */:
 			return R.buildOptionalTupleParameter({ name: slots._name, type: slots._type } as never);
-		case 332 /* OptionalType */:
+		case 336 /* OptionalType */:
 			return R.buildOptionalType(slots._type as never);
-		case 333 /* RestType */:
+		case 337 /* RestType */:
 			return R.buildRestType(slots._type as never);
-		case 335 /* ConstructorType */:
+		case 339 /* ConstructorType */:
 			return R.buildConstructorType({
 				abstract: slots._abstract,
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
 				type: slots._type
 			} as never);
-		case 337 /* TemplateType */:
+		case 341 /* TemplateType */:
 			return R.buildTemplateType(slots._type as never);
-		case 338 /* TemplateLiteralType */:
+		case 342 /* TemplateLiteralType */:
 			return R.buildTemplateLiteralType(
 				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildTemplateLiteralType>)
 			);
-		case 339 /* InferType */:
+		case 343 /* InferType */:
 			return R.buildInferType({ name: slots._name, bounds: slots._bounds } as never);
-		case 340 /* ConditionalType */:
+		case 344 /* ConditionalType */:
 			return R.buildConditionalType({
 				checkType: slots._check_type,
 				extendsType: slots._extends_type,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never);
-		case 341 /* GenericType */:
+		case 345 /* GenericType */:
 			return R.buildGenericType({ type: slots._type, typeArguments: slots._type_arguments } as never);
-		case 342 /* TypePredicate */:
+		case 346 /* TypePredicate */:
 			return R.buildTypePredicate({ parameter: slots._parameter, type: slots._type } as never);
-		case 343 /* TypePredicateAnnotation */:
+		case 347 /* TypePredicateAnnotation */:
 			return R.buildTypePredicateAnnotation(slots._type_predicate as never);
-		case 344 /* TypeQueryMemberExpression */:
+		case 348 /* TypeQueryMemberExpression */:
 			return R.buildTypeQueryMemberExpression({
 				object: slots._object,
 				operator: slots._operator,
 				property: slots._property
 			} as never);
-		case 345 /* TypeQuerySubscriptExpression */:
+		case 349 /* TypeQuerySubscriptExpression */:
 			return R.buildTypeQuerySubscriptExpression({
 				object: slots._object,
 				optionalChain: slots._optional_chain,
 				index: slots._index
 			} as never);
-		case 346 /* TypeQueryInstantiationExpression */:
+		case 350 /* TypeQueryInstantiationExpression */:
 			return R.buildTypeQueryInstantiationExpression({
 				function: slots._function,
 				typeArguments: slots._type_arguments
 			} as never);
-		case 347 /* TypeQuery */:
+		case 351 /* TypeQuery */:
 			return R.buildTypeQuery(slots._expression as never);
-		case 348 /* IndexTypeQuery */:
+		case 352 /* IndexTypeQuery */:
 			return R.buildIndexTypeQuery(slots._type as never);
-		case 349 /* LookupType */:
+		case 353 /* LookupType */:
 			return R.buildLookupType({ objectType: slots._object_type, indexType: slots._index_type } as never);
-		case 350 /* LiteralType */:
+		case 354 /* LiteralType */:
 			return R.buildLiteralType(slots._content as never);
-		case 352 /* ParenthesizedType */:
+		case 356 /* ParenthesizedType */:
 			return R.buildParenthesizedType(slots._type as never);
-		case 354 /* TypeArguments */:
+		case 358 /* TypeArguments */:
 			return R.buildTypeArguments(slots._types as never);
-		case 355 /* ObjectType */:
-			return R.buildObjectType({ opening: slots._opening, members: slots._members, closing: slots._closing } as never);
-		case 356 /* CallSignature */:
+		case 359 /* ObjectType */:
+			return R.buildObjectType(slots._members as never);
+		case 360 /* CallSignature */:
 			return R.buildCallSignature({
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
 				returnType: slots._return_type
 			} as never);
-		case 357 /* PropertySignature */:
+		case 361 /* PropertySignature */:
 			return R.buildPropertySignature({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3615,109 +3750,131 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				optional: slots._optional,
 				type: slots._type
 			} as never);
-		case 358 /* TypeParameters */:
+		case 362 /* TypeParameters */:
 			return R.buildTypeParameters(slots._elements as never);
-		case 359 /* TypeParameter */:
+		case 363 /* TypeParameter */:
 			return R.buildTypeParameter({
 				const: slots._const,
+				contravariant: slots._contravariant,
+				covariant: slots._covariant,
 				name: slots._name,
 				constraint: slots._constraint,
 				default: slots._default
 			} as never);
-		case 360 /* DefaultType */:
+		case 364 /* DefaultType */:
 			return R.buildDefaultType(slots._type as never);
-		case 361 /* Constraint */:
+		case 365 /* Constraint */:
 			return R.buildConstraint(slots._type as never, { operator: slots._operator, ...options } as never);
-		case 362 /* ConstructSignature */:
+		case 366 /* ConstructSignature */:
 			return R.buildConstructSignature({
 				abstract: slots._abstract,
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
 				type: slots._type
 			} as never);
-		case 363 /* IndexSignature */:
+		case 367 /* IndexSignature */:
 			return R.buildIndexSignature({
 				readonly: slots._readonly,
 				name: slots._name,
 				indexType: slots._index_type,
 				type: slots._type
 			} as never);
-		case 364 /* ArrayType */:
+		case 368 /* ArrayType */:
 			return R.buildArrayType(slots._element as never);
-		case 365 /* TupleType */:
+		case 369 /* TupleType */:
 			return R.buildTupleType(slots._tuple_type_members as never);
-		case 366 /* ReadonlyType */:
+		case 370 /* ReadonlyType */:
 			return R.buildReadonlyType(slots._type as never);
-		case 369 /* FunctionType */:
+		case 373 /* FunctionType */:
 			return R.buildFunctionType({
 				typeParameters: slots._type_parameters,
 				parameters: slots._parameters,
 				returnType: slots._return_type
 			} as never);
-		case 370 /* ExportSpecifiers */:
+		case 374 /* ExportSpecifiers */:
 			return R.buildExportSpecifiers(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 371 /* ImportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
 			return R.buildImportSpecifiers(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 373 /* FormalParametersElements */:
+		case 377 /* FormalParametersElements */:
 			return R.buildFormalParametersElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 374 /* EnumBodyElementName */:
+		case 378 /* EnumBodyElementName */:
 			return R.buildEnumBodyElementName(slots._name as never);
-		case 376 /* EnumBodyElements */:
+		case 380 /* EnumBodyElements */:
 			return R.buildEnumBodyElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 377 /* Types */:
+		case 381 /* Types */:
 			return R.buildTypes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 378 /* TypeParametersElements */:
+		case 382 /* TypeParametersElements */:
 			return R.buildTypeParametersElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 379 /* TupleTypeMembers */:
+		case 383 /* TupleTypeMembers */:
 			return R.buildTupleTypeMembers(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 380 /* ImportClauseGroup */:
+		case 384 /* ImportClauseGroup */:
 			return R.buildImportClauseGroup(slots._content as never);
-		case 381 /* CatchClauseGroup */:
+		case 385 /* CatchClauseGroup */:
 			return R.buildCatchClauseGroup({ parameter: slots._parameter, type: slots._type } as never);
-		case 382 /* GetAccessorSignature */:
+		case 386 /* GetAccessorSignature */:
 			return R.buildGetAccessorSignature({ type: slots._type } as never);
-		case 385 /* ImportAttributeElements */:
+		case 388 /* GlobalModuleDeclaration */:
+			return R.buildGlobalModuleDeclaration(slots._body as never);
+		case 389 /* ModuleBlock */:
+			return R.buildModuleBlock(
+				{ terminator: slots._terminator, ...options } as never,
+				(slots._statements ?? []) as never
+			);
+		case 391 /* ImportAttributeElements */:
 			return R.buildImportAttributeElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 388 /* ImportTypeAttributes */:
+		case 392 /* ReexportSpecifier */:
+			return R.buildReexportSpecifier({
+				typeOnly: slots._type_only,
+				export: slots._export,
+				name: slots._name
+			} as never);
+		case 395 /* ReexportSpecifiers */:
+			return R.buildReexportSpecifiers(
+				{ delimiter: slots._delimiter, ...options } as never,
+				(slots._item ?? []) as never
+			);
+		case 396 /* ReexportClause */:
+			return R.buildReexportClause(slots._specifiers as never);
+		case 399 /* ImportTypeAttributes */:
 			return R.buildImportTypeAttributes(
 				slots._elements as never,
 				{ trailingComma: slots._trailing_comma, ...options } as never
 			);
-		case 391 /* ImportType */:
+		case 402 /* ImportType */:
 			return R.buildImportType({
 				source: slots._source,
 				attributes: slots._attributes,
 				qualifier: slots._qualifier,
 				typeArguments: slots._type_arguments
 			} as never);
-		case 392 /* MappedTypeTypeParameter */:
+		case 403 /* MappedTypeTypeParameter */:
 			return R.buildMappedTypeTypeParameter({ name: slots._name, bounds: slots._bounds } as never);
-		case 394 /* MappedTypeReadonlyToken */:
+		case 405 /* MappedTypeReadonlyToken */:
 			return R.buildMappedTypeReadonlyToken(slots._sign as never);
-		case 395 /* MappedTypeQuestionToken */:
+		case 406 /* MappedTypeQuestionToken */:
 			return R.buildMappedTypeQuestionToken(slots._sign as never);
-		case 396 /* MappedType */:
+		case 407 /* MappedType */:
 			return R.buildMappedType(
 				{
 					readonlyToken: slots._readonly_token,
@@ -3729,22 +3886,38 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 399 /* ForBinding */:
+		case 408 /* ConstructorDeclaration */:
+			return R.buildConstructorDeclaration({
+				attributes: slots._attributes,
+				accessibilityModifier: slots._accessibility_modifier,
+				parameters: slots._parameters,
+				body: slots._body
+			} as never);
+		case 409 /* ConstructorSignature */:
+			return R.buildConstructorSignature(
+				{
+					attributes: slots._attributes,
+					accessibilityModifier: slots._accessibility_modifier,
+					parameters: slots._parameters
+				} as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 418 /* ForBinding */:
 			return R.buildForBinding(slots._name as never);
-		case 400 /* ObjectTypeContent */:
+		case 419 /* ObjectTypeContent */:
 			return R.buildObjectTypeContent(
 				{ separator: slots._separator, delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 129 /* CommentLine */:
+		case 132 /* CommentLine */:
 			return R.buildCommentLine(slots._content as never);
-		case 130 /* CommentBlock */:
+		case 133 /* CommentBlock */:
 			return R.buildCommentBlock(slots._content as never);
-		case 401 /* LiteralTypeNegativeNumber */:
+		case 420 /* LiteralTypeNegativeNumber */:
 			return R.buildLiteralTypeNegativeNumber(slots._value as never);
-		case 131 /* NumberHex */:
+		case 134 /* NumberHex */:
 			return R.buildNumberHex(slots._content as never, { radixPrefix: slots._radix_prefix, ...options } as never);
-		case 132 /* NumberFloatPoint */:
+		case 135 /* NumberFloatPoint */:
 			return R.buildNumberFloatPoint(
 				{
 					integer: slots._integer,
@@ -3754,170 +3927,126 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ marker: slots._marker, ...options } as never
 			);
-		case 133 /* NumberFloatLeadingPoint */:
+		case 136 /* NumberFloatLeadingPoint */:
 			return R.buildNumberFloatLeadingPoint(
 				{ fraction: slots._fraction, exponentSign: slots._exponent_sign, exponent: slots._exponent } as never,
 				{ marker: slots._marker, ...options } as never
 			);
-		case 134 /* NumberFloatScientific */:
+		case 137 /* NumberFloatScientific */:
 			return R.buildNumberFloatScientific(
 				{ integer: slots._integer, exponentSign: slots._exponent_sign, exponent: slots._exponent } as never,
 				{ marker: slots._marker, ...options } as never
 			);
-		case 135 /* NumberLegacyOctal */:
+		case 138 /* NumberLegacyOctal */:
 			return R.buildNumberLegacyOctal(slots._content as never);
-		case 137 /* NumberBinary */:
+		case 140 /* NumberBinary */:
 			return R.buildNumberBinary(slots._content as never, { radixPrefix: slots._radix_prefix, ...options } as never);
-		case 138 /* NumberOctal */:
+		case 141 /* NumberOctal */:
 			return R.buildNumberOctal(slots._content as never, { radixPrefix: slots._radix_prefix, ...options } as never);
-		case 139 /* NumberBigintHex */:
+		case 142 /* NumberBigintHex */:
 			return R.buildNumberBigintHex(slots._content as never);
-		case 140 /* NumberBigintBinary */:
+		case 143 /* NumberBigintBinary */:
 			return R.buildNumberBigintBinary(slots._content as never);
-		case 141 /* NumberBigintOctal */:
+		case 144 /* NumberBigintOctal */:
 			return R.buildNumberBigintOctal(slots._content as never);
-		case 142 /* NumberBigintDecimal */:
+		case 145 /* NumberBigintDecimal */:
 			return R.buildNumberBigintDecimal(slots._content as never);
-		case 403 /* BinaryExpressionIn */:
+		case 422 /* BinaryExpressionIn */:
 			return R.buildBinaryExpressionIn({ left: slots._left, right: slots._right } as never);
-		case 404 /* BinaryExpressionDefault */:
+		case 423 /* BinaryExpressionDefault */:
 			return R.buildBinaryExpressionDefault({
 				left: slots._left,
 				operator: slots._operator,
 				right: slots._right
 			} as never);
-		case 407 /* ClassBodyMemberMethod */:
+		case 426 /* ClassBodyMemberMethod */:
 			return R.buildClassBodyMemberMethod(
 				{ decorators: slots._decorator, methodDefinition: slots._method_definition } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 408 /* ClassBodyMemberMethodSig */:
+		case 427 /* ClassBodyMemberMethodSig */:
 			return R.buildClassBodyMemberMethodSig(
 				slots._method_signature as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 409 /* ClassBodyMemberDeclaration */:
+		case 428 /* ClassBodyMemberDeclaration */:
 			return R.buildClassBodyMemberDeclaration(
 				slots._member as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 410 /* AmbientDeclarationGlobal */:
-			return R.buildAmbientDeclarationGlobal(slots._body as never);
-		case 411 /* ImportStatementClause */:
+		case 429 /* ImportStatementClause */:
 			return R.buildImportStatementClause({ importClause: slots._import_clause, source: slots._source } as never);
-		case 412 /* YieldExpressionDelegate */:
+		case 430 /* YieldExpressionDelegate */:
 			return R.buildYieldExpressionDelegate(slots._expression as never);
-		case 414 /* ImportSpecifierName */:
-			return R.buildImportSpecifierName({ typeOnly: slots._type_only, name: slots._name } as never);
-		case 415 /* ImportSpecifierRenamed */:
-			return R.buildImportSpecifierRenamed({
-				typeOnly: slots._type_only,
-				export: slots._export,
-				name: slots._name
-			} as never);
-		case 417 /* ExportStatementAssignment */:
-			return R.buildExportStatementAssignment(
-				slots._value as never,
-				{ terminator: slots._terminator, ...options } as never
-			);
-		case 418 /* ExportStatementNamespaceExport */:
+		case 432 /* ExportStatementNamespaceExport */:
 			return R.buildExportStatementNamespaceExport(
 				slots._name as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 419 /* CallExpressionCall */:
+		case 433 /* CallExpressionCall */:
 			return R.buildCallExpressionCall({
 				callee: slots._callee,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never);
-		case 420 /* CallExpressionTemplateCall */:
+		case 434 /* CallExpressionTemplateCall */:
 			return R.buildCallExpressionTemplateCall({ callee: slots._callee, arguments: slots._arguments } as never);
-		case 421 /* CallExpressionMember */:
+		case 435 /* CallExpressionMember */:
 			return R.buildCallExpressionMember({
 				callee: slots._callee,
 				typeArguments: slots._type_arguments,
 				arguments: slots._arguments
 			} as never);
-		case 422 /* StringDouble */:
+		case 436 /* StringDouble */:
 			return R.buildStringDouble(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildStringDouble>));
-		case 423 /* StringSingle */:
+		case 437 /* StringSingle */:
 			return R.buildStringSingle(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildStringSingle>));
-		case 424 /* UpdateExpressionPostfix */:
+		case 438 /* UpdateExpressionPostfix */:
 			return R.buildUpdateExpressionPostfix({ argument: slots._argument, operator: slots._operator } as never);
-		case 425 /* UpdateExpressionPrefix */:
+		case 439 /* UpdateExpressionPrefix */:
 			return R.buildUpdateExpressionPrefix({ operator: slots._operator, argument: slots._argument } as never);
-		case 426 /* ArrowFunctionParameter */:
+		case 440 /* ArrowFunctionParameter */:
 			return R.buildArrowFunctionParameter(slots._parameter as never);
-		case 427 /* ClassHeritageExtendsClause */:
+		case 441 /* ClassHeritageExtendsClause */:
 			return R.buildClassHeritageExtendsClause({
 				extendsClause: slots._extends_clause,
 				implementsClause: slots._implements_clause
 			} as never);
-		case 428 /* ImportClauseDefaultImport */:
+		case 442 /* ImportClauseDefaultImport */:
 			return R.buildImportClauseDefaultImport({
 				identifier: slots._identifier,
 				importClauseGroup: slots._import_clause_group
 			} as never);
-		case 429 /* ExportStatementDefaultFrom */:
-			return R.buildExportStatementDefaultFrom(
-				{ typeOnly: slots._type_only, content: slots._content } as never,
-				{ terminator: slots._terminator, ...options } as never
-			);
-		case 430 /* ExportStatementDefaultDeclaration */:
-			return R.buildExportStatementDefaultDeclaration({
-				attributes: slots._attributes,
-				content: slots._content
-			} as never);
-		case 431 /* ExportStatementDefaultFromAll */:
-			return R.buildExportStatementDefaultFromAll(slots._source as never);
-		case 432 /* ExportStatementDefaultFromNamespace */:
-			return R.buildExportStatementDefaultFromNamespace({
-				namespaceExport: slots._namespace_export,
-				source: slots._source
-			} as never);
-		case 433 /* ExportStatementDefaultFromNamed */:
-			return R.buildExportStatementDefaultFromNamed({
-				exportClause: slots._export_clause,
-				source: slots._source
-			} as never);
-		case 434 /* ExportStatementDefaultDeclarationDefault */:
-			return R.buildExportStatementDefaultDeclarationDefault(slots._content as never);
-		case 435 /* ExportStatementDefaultDeclarationDefaultValue */:
-			return R.buildExportStatementDefaultDeclarationDefaultValue(
-				slots._value as never,
-				{ automaticSemicolon: slots._automatic_semicolon, ...options } as never
-			);
-		case 436 /* VariableDeclaratorPlain */:
+		case 443 /* VariableDeclaratorPlain */:
 			return R.buildVariableDeclaratorPlain({ name: slots._name, type: slots._type, value: slots._value } as never);
-		case 437 /* VariableDeclaratorDefinite */:
+		case 444 /* VariableDeclaratorDefinite */:
 			return R.buildVariableDeclaratorDefinite({ name: slots._name, type: slots._type } as never);
-		case 440 /* ForDeclarationFunctionScoped */:
+		case 447 /* ForDeclarationFunctionScoped */:
 			return R.buildForDeclarationFunctionScoped(slots._declarators as never);
-		case 441 /* ForDeclarationBlockScoped */:
+		case 448 /* ForDeclarationBlockScoped */:
 			return R.buildForDeclarationBlockScoped(
 				{ kind: slots._kind, declarators: slots._declarators } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 442 /* ForDeclarationDisposable */:
+		case 449 /* ForDeclarationDisposable */:
 			return R.buildForDeclarationDisposable(
 				{ async: slots._async, declarators: slots._declarators } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 443 /* ForInitializerBlockScoped */:
+		case 450 /* ForInitializerBlockScoped */:
 			return R.buildForInitializerBlockScoped({ kind: slots._kind, declarators: slots._declarators } as never);
-		case 444 /* ForInitializerFunctionScoped */:
+		case 451 /* ForInitializerFunctionScoped */:
 			return R.buildForInitializerFunctionScoped(
 				...((slots._declarators ?? []) as unknown as Parameters<typeof R.buildForInitializerFunctionScoped>)
 			);
-		case 445 /* ForInitializerDisposable */:
+		case 452 /* ForInitializerDisposable */:
 			return R.buildForInitializerDisposable({ async: slots._async, declarators: slots._declarators } as never);
-		case 452 /* SetterParameters */:
+		case 459 /* SetterParameters */:
 			return R.buildSetterParameters(
 				slots._parameter as never,
 				{ trailingComma: slots._trailing_comma, ...options } as never
 			);
-		case 453 /* SetterParameter */:
+		case 460 /* SetterParameter */:
 			return R.buildSetterParameter({
 				decorators: slots._decorator,
 				accessibilityModifier: slots._accessibility_modifier,
@@ -3926,7 +4055,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				pattern: slots._pattern,
 				type: slots._type
 			} as never);
-		case 469 /* MethodDefinitionPlain */:
+		case 483 /* MethodDefinitionPlain */:
 			return R.buildMethodDefinitionPlain({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3941,7 +4070,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				returnType: slots._return_type,
 				body: slots._body
 			} as never);
-		case 470 /* MethodDefinitionGetter */:
+		case 484 /* MethodDefinitionGetter */:
 			return R.buildMethodDefinitionGetter({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3950,7 +4079,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				type: slots._type,
 				body: slots._body
 			} as never);
-		case 471 /* MethodDefinitionSetter */:
+		case 485 /* MethodDefinitionSetter */:
 			return R.buildMethodDefinitionSetter({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3959,7 +4088,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				parameter: slots._parameter,
 				body: slots._body
 			} as never);
-		case 472 /* MethodSignaturePlain */:
+		case 486 /* MethodSignaturePlain */:
 			return R.buildMethodSignaturePlain({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3973,7 +4102,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				parameters: slots._parameters,
 				returnType: slots._return_type
 			} as never);
-		case 473 /* MethodSignatureGetter */:
+		case 487 /* MethodSignatureGetter */:
 			return R.buildMethodSignatureGetter({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3981,7 +4110,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				name: slots._name,
 				type: slots._type
 			} as never);
-		case 474 /* MethodSignatureSetter */:
+		case 488 /* MethodSignatureSetter */:
 			return R.buildMethodSignatureSetter({
 				accessibilityModifier: slots._accessibility_modifier,
 				static: slots._static,
@@ -3989,17 +4118,17 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				name: slots._name,
 				parameter: slots._parameter
 			} as never);
-		case 475 /* ImportAliasEntityName */:
+		case 490 /* ImportAliasEntityName */:
 			return R.buildImportAliasEntityName(
 				{ name: slots._name, path: slots._path } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 476 /* ImportAliasExternalModuleReference */:
+		case 491 /* ImportAliasExternalModuleReference */:
 			return R.buildImportAliasExternalModuleReference(
 				{ typeOnly: slots._type_only, name: slots._name, module: slots._module } as never,
 				{ terminator: slots._terminator, ...options } as never
 			);
-		case 477 /* AbstractMethodSignaturePlain */:
+		case 492 /* AbstractMethodSignaturePlain */:
 			return R.buildAbstractMethodSignaturePlain({
 				accessibilityModifier: slots._accessibility_modifier,
 				override: slots._override,
@@ -4010,21 +4139,21 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				parameters: slots._parameters,
 				returnType: slots._return_type
 			} as never);
-		case 478 /* AbstractMethodSignatureGetter */:
+		case 493 /* AbstractMethodSignatureGetter */:
 			return R.buildAbstractMethodSignatureGetter({
 				accessibilityModifier: slots._accessibility_modifier,
 				override: slots._override,
 				name: slots._name,
 				type: slots._type
 			} as never);
-		case 479 /* AbstractMethodSignatureSetter */:
+		case 494 /* AbstractMethodSignatureSetter */:
 			return R.buildAbstractMethodSignatureSetter({
 				accessibilityModifier: slots._accessibility_modifier,
 				override: slots._override,
 				name: slots._name,
 				parameter: slots._parameter
 			} as never);
-		case 480 /* PublicFieldDefinitionPlain */:
+		case 495 /* PublicFieldDefinitionPlain */:
 			return R.buildPublicFieldDefinitionPlain({
 				attributes: slots._attributes,
 				ambient: slots._ambient,
@@ -4038,7 +4167,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				type: slots._type,
 				value: slots._value
 			} as never);
-		case 481 /* PublicFieldDefinitionAccessor */:
+		case 496 /* PublicFieldDefinitionAccessor */:
 			return R.buildPublicFieldDefinitionAccessor({
 				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
@@ -4049,7 +4178,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				type: slots._type,
 				value: slots._value
 			} as never);
-		case 482 /* PublicFieldDefinitionAccessorDefinite */:
+		case 497 /* PublicFieldDefinitionAccessorDefinite */:
 			return R.buildPublicFieldDefinitionAccessorDefinite({
 				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
@@ -4057,23 +4186,57 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				name: slots._name,
 				type: slots._type
 			} as never);
-		case 483 /* ObjectProperties */:
+		case 498 /* ObjectProperties */:
 			return R.buildObjectProperties(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 484 /* ObjectPatternProperties */:
+		case 499 /* ObjectPatternProperties */:
 			return R.buildObjectPatternProperties(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 489 /* ConstructorDeclaration */:
-			return R.buildConstructorDeclaration({
-				accessibilityModifier: slots._accessibility_modifier,
-				parameters: slots._parameters,
-				body: slots._body
+		case 500 /* ExportDeclarationNamed */:
+			return R.buildExportDeclarationNamed(
+				{ typeOnly: slots._type_only, exportClause: slots._export_clause } as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 501 /* ExportDeclarationFrom */:
+			return R.buildExportDeclarationFrom(
+				{ typeOnly: slots._type_only, exportClause: slots._export_clause, source: slots._source } as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 502 /* ExportDeclarationNamespace */:
+			return R.buildExportDeclarationNamespace(
+				{ typeOnly: slots._type_only, names: slots._names, source: slots._source } as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 503 /* ExportDeclarationAll */:
+			return R.buildExportDeclarationAll(
+				{ typeOnly: slots._type_only, source: slots._source } as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 504 /* ExportAssignmentDefault */:
+			return R.buildExportAssignmentDefault(
+				{ attributes: slots._attributes, value: slots._value } as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 505 /* ExportAssignmentEquals */:
+			return R.buildExportAssignmentEquals(
+				slots._value as never,
+				{ terminator: slots._terminator, ...options } as never
+			);
+		case 506 /* ExportedDeclarationPlain */:
+			return R.buildExportedDeclarationPlain({
+				attributes: slots._attributes,
+				declaration: slots._declaration
 			} as never);
-		case 493 /* ReceiverParameterDeclaration */:
+		case 507 /* ExportedDeclarationDefault */:
+			return R.buildExportedDeclarationDefault({
+				attributes: slots._attributes,
+				declaration: slots._declaration
+			} as never);
+		case 513 /* ReceiverParameterDeclaration */:
 			return R.buildReceiverParameterDeclaration({
 				attributes: slots._attributes,
 				accessibilityModifier: slots._accessibility_modifier,
@@ -4082,27 +4245,23 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				type: slots._type,
 				value: slots._value
 			} as never);
-		case 495 /* FormalParametersElementsReceiver */:
+		case 514 /* FormalParametersElementsReceiver */:
 			return R.buildFormalParametersElementsReceiver({
 				receiver: slots._receiver,
 				formalParametersElementsReceiverGroup: slots._formal_parameters_elements_receiver_group
 			} as never);
-		case 496 /* FormalParametersElementsReceiverGroup */:
+		case 515 /* FormalParametersElementsReceiverGroup */:
 			return R.buildFormalParametersElementsReceiverGroup(slots._elements as never);
-		case 242 /* QualifiedIdentifier */:
+		case 246 /* QualifiedIdentifier */:
 			return R.buildQualifiedIdentifier({ qualifier: slots._qualifier, name: slots._name } as never);
-		case 527 /* InterfaceBody */:
-			return R.buildInterfaceBody({
-				opening: slots._opening,
-				members: slots._members,
-				closing: slots._closing
-			} as never);
-		case 446 /* OrTypeExpression */:
+		case 549 /* InterfaceBody */:
+			return R.buildInterfaceBody(slots._members as never);
+		case 453 /* OrTypeExpression */:
 			return R.buildOrTypeExpression(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._types ?? []) as never
 			);
-		case 448 /* AndTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return R.buildAndTypeExpression(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._types ?? []) as never
@@ -4113,238 +4272,242 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 
 export function hasDraft(kind: number): boolean {
 	switch (kind) {
-		case 188 /* Program */:
+		case 192 /* Program */:
 		case 2 /* HashBangLine */:
-		case 190 /* NamespaceExport */:
-		case 191 /* ExportClause */:
-		case 192 /* ExportSpecifier */:
-		case 196 /* ImportStatement */:
-		case 197 /* ImportClause */:
-		case 199 /* NamespaceImport */:
-		case 200 /* NamedImports */:
-		case 202 /* ImportAttribute */:
-		case 204 /* ExpressionStatement */:
-		case 205 /* VariableDeclaration */:
-		case 206 /* LexicalDeclaration */:
-		case 207 /* UsingDeclaration */:
-		case 209 /* StatementBlock */:
-		case 210 /* ElseClause */:
-		case 211 /* IfStatement */:
-		case 212 /* SwitchStatement */:
-		case 213 /* ForStatement */:
-		case 214 /* ForInStatement */:
-		case 216 /* WhileStatement */:
-		case 217 /* DoStatement */:
-		case 218 /* TryStatement */:
-		case 219 /* WithStatement */:
-		case 220 /* BreakStatement */:
-		case 221 /* ContinueStatement */:
-		case 222 /* DebuggerStatement */:
-		case 223 /* ReturnStatement */:
-		case 224 /* ThrowStatement */:
-		case 226 /* LabeledStatement */:
-		case 227 /* SwitchBody */:
-		case 228 /* SwitchCase */:
-		case 229 /* SwitchDefault */:
-		case 230 /* CatchClause */:
-		case 231 /* FinallyClause */:
-		case 232 /* ParenthesizedExpression */:
-		case 235 /* YieldExpression */:
-		case 236 /* Object */:
-		case 237 /* ObjectPattern */:
-		case 238 /* AssignmentPattern */:
-		case 239 /* ObjectAssignmentPattern */:
-		case 240 /* Array */:
-		case 241 /* ArrayPattern */:
-		case 243 /* Class */:
-		case 244 /* ClassDeclaration */:
-		case 245 /* ClassHeritage */:
-		case 246 /* FunctionExpression */:
-		case 247 /* FunctionDeclaration */:
-		case 248 /* GeneratorFunction */:
-		case 249 /* GeneratorFunctionDeclaration */:
-		case 250 /* ArrowFunction */:
-		case 255 /* NewExpression */:
-		case 256 /* AwaitExpression */:
-		case 257 /* MemberExpression */:
-		case 258 /* SubscriptExpression */:
-		case 259 /* LhsExpression */:
-		case 260 /* AssignmentExpression */:
-		case 262 /* AugmentedAssignmentExpression */:
-		case 265 /* SpreadElement */:
-		case 266 /* TernaryExpression */:
-		case 268 /* UnaryExpression */:
-		case 270 /* SequenceExpression */:
-		case 104 /* EscapeSequence */:
-		case 272 /* TemplateString */:
-		case 273 /* TemplateSubstitution */:
-		case 274 /* Regex */:
-		case 111 /* PrivatePropertyIdentifier */:
-		case 282 /* Arguments */:
-		case 283 /* Decorator */:
-		case 284 /* DecoratorCallExpression */:
-		case 285 /* ClassBody */:
-		case 286 /* FormalParameters */:
-		case 287 /* ClassStaticBlock */:
-		case 289 /* RestPattern */:
-		case 291 /* Pair */:
-		case 292 /* PairPattern */:
-		case 294 /* ComputedPropertyName */:
-		case 297 /* NonNullExpression */:
-		case 300 /* FunctionSignature */:
-		case 301 /* TypeAssertion */:
-		case 302 /* AsExpression */:
-		case 303 /* SatisfiesExpression */:
-		case 304 /* InstantiationExpression */:
-		case 305 /* ExtendsClause */:
-		case 306 /* ExtendsClauseSingle */:
-		case 307 /* ImplementsClause */:
-		case 308 /* AmbientDeclaration */:
-		case 309 /* AbstractClassDeclaration */:
-		case 310 /* Module */:
-		case 311 /* InternalModule */:
-		case 315 /* InterfaceDeclaration */:
-		case 316 /* ExtendsTypeClause */:
-		case 317 /* EnumDeclaration */:
-		case 318 /* EnumBody */:
-		case 319 /* EnumAssignment */:
-		case 320 /* TypeAliasDeclaration */:
-		case 323 /* RequiredParameter */:
-		case 324 /* OptionalParameter */:
-		case 326 /* TypeAnnotation */:
-		case 327 /* Asserts */:
-		case 328 /* AssertsAnnotation */:
-		case 330 /* TupleParameter */:
-		case 331 /* OptionalTupleParameter */:
-		case 332 /* OptionalType */:
-		case 333 /* RestType */:
-		case 335 /* ConstructorType */:
-		case 337 /* TemplateType */:
-		case 338 /* TemplateLiteralType */:
-		case 339 /* InferType */:
-		case 340 /* ConditionalType */:
-		case 341 /* GenericType */:
-		case 342 /* TypePredicate */:
-		case 343 /* TypePredicateAnnotation */:
-		case 344 /* TypeQueryMemberExpression */:
-		case 345 /* TypeQuerySubscriptExpression */:
-		case 346 /* TypeQueryInstantiationExpression */:
-		case 347 /* TypeQuery */:
-		case 348 /* IndexTypeQuery */:
-		case 349 /* LookupType */:
-		case 350 /* LiteralType */:
-		case 352 /* ParenthesizedType */:
-		case 354 /* TypeArguments */:
-		case 355 /* ObjectType */:
-		case 356 /* CallSignature */:
-		case 357 /* PropertySignature */:
-		case 358 /* TypeParameters */:
-		case 359 /* TypeParameter */:
-		case 360 /* DefaultType */:
-		case 361 /* Constraint */:
-		case 362 /* ConstructSignature */:
-		case 363 /* IndexSignature */:
-		case 364 /* ArrayType */:
-		case 365 /* TupleType */:
-		case 366 /* ReadonlyType */:
-		case 369 /* FunctionType */:
-		case 370 /* ExportSpecifiers */:
-		case 371 /* ImportSpecifiers */:
-		case 373 /* FormalParametersElements */:
-		case 374 /* EnumBodyElementName */:
-		case 376 /* EnumBodyElements */:
-		case 377 /* Types */:
-		case 378 /* TypeParametersElements */:
-		case 379 /* TupleTypeMembers */:
-		case 380 /* ImportClauseGroup */:
-		case 381 /* CatchClauseGroup */:
-		case 382 /* GetAccessorSignature */:
-		case 385 /* ImportAttributeElements */:
-		case 388 /* ImportTypeAttributes */:
-		case 391 /* ImportType */:
-		case 392 /* MappedTypeTypeParameter */:
-		case 394 /* MappedTypeReadonlyToken */:
-		case 395 /* MappedTypeQuestionToken */:
-		case 396 /* MappedType */:
-		case 399 /* ForBinding */:
-		case 400 /* ObjectTypeContent */:
-		case 129 /* CommentLine */:
-		case 130 /* CommentBlock */:
-		case 401 /* LiteralTypeNegativeNumber */:
-		case 131 /* NumberHex */:
-		case 132 /* NumberFloatPoint */:
-		case 133 /* NumberFloatLeadingPoint */:
-		case 134 /* NumberFloatScientific */:
-		case 135 /* NumberLegacyOctal */:
-		case 137 /* NumberBinary */:
-		case 138 /* NumberOctal */:
-		case 139 /* NumberBigintHex */:
-		case 140 /* NumberBigintBinary */:
-		case 141 /* NumberBigintOctal */:
-		case 142 /* NumberBigintDecimal */:
-		case 403 /* BinaryExpressionIn */:
-		case 404 /* BinaryExpressionDefault */:
-		case 407 /* ClassBodyMemberMethod */:
-		case 408 /* ClassBodyMemberMethodSig */:
-		case 409 /* ClassBodyMemberDeclaration */:
-		case 410 /* AmbientDeclarationGlobal */:
-		case 411 /* ImportStatementClause */:
-		case 412 /* YieldExpressionDelegate */:
-		case 414 /* ImportSpecifierName */:
-		case 415 /* ImportSpecifierRenamed */:
-		case 417 /* ExportStatementAssignment */:
-		case 418 /* ExportStatementNamespaceExport */:
-		case 419 /* CallExpressionCall */:
-		case 420 /* CallExpressionTemplateCall */:
-		case 421 /* CallExpressionMember */:
-		case 422 /* StringDouble */:
-		case 423 /* StringSingle */:
-		case 424 /* UpdateExpressionPostfix */:
-		case 425 /* UpdateExpressionPrefix */:
-		case 426 /* ArrowFunctionParameter */:
-		case 427 /* ClassHeritageExtendsClause */:
-		case 428 /* ImportClauseDefaultImport */:
-		case 429 /* ExportStatementDefaultFrom */:
-		case 430 /* ExportStatementDefaultDeclaration */:
-		case 431 /* ExportStatementDefaultFromAll */:
-		case 432 /* ExportStatementDefaultFromNamespace */:
-		case 433 /* ExportStatementDefaultFromNamed */:
-		case 434 /* ExportStatementDefaultDeclarationDefault */:
-		case 435 /* ExportStatementDefaultDeclarationDefaultValue */:
-		case 436 /* VariableDeclaratorPlain */:
-		case 437 /* VariableDeclaratorDefinite */:
-		case 440 /* ForDeclarationFunctionScoped */:
-		case 441 /* ForDeclarationBlockScoped */:
-		case 442 /* ForDeclarationDisposable */:
-		case 443 /* ForInitializerBlockScoped */:
-		case 444 /* ForInitializerFunctionScoped */:
-		case 445 /* ForInitializerDisposable */:
-		case 452 /* SetterParameters */:
-		case 453 /* SetterParameter */:
-		case 469 /* MethodDefinitionPlain */:
-		case 470 /* MethodDefinitionGetter */:
-		case 471 /* MethodDefinitionSetter */:
-		case 472 /* MethodSignaturePlain */:
-		case 473 /* MethodSignatureGetter */:
-		case 474 /* MethodSignatureSetter */:
-		case 475 /* ImportAliasEntityName */:
-		case 476 /* ImportAliasExternalModuleReference */:
-		case 477 /* AbstractMethodSignaturePlain */:
-		case 478 /* AbstractMethodSignatureGetter */:
-		case 479 /* AbstractMethodSignatureSetter */:
-		case 480 /* PublicFieldDefinitionPlain */:
-		case 481 /* PublicFieldDefinitionAccessor */:
-		case 482 /* PublicFieldDefinitionAccessorDefinite */:
-		case 483 /* ObjectProperties */:
-		case 484 /* ObjectPatternProperties */:
-		case 489 /* ConstructorDeclaration */:
-		case 493 /* ReceiverParameterDeclaration */:
-		case 495 /* FormalParametersElementsReceiver */:
-		case 496 /* FormalParametersElementsReceiverGroup */:
-		case 242 /* QualifiedIdentifier */:
-		case 527 /* InterfaceBody */:
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
+		case 194 /* NamespaceExport */:
+		case 195 /* ExportClause */:
+		case 196 /* ExportSpecifier */:
+		case 200 /* ImportStatement */:
+		case 201 /* ImportClause */:
+		case 203 /* NamespaceImport */:
+		case 204 /* NamedImports */:
+		case 205 /* ImportSpecifier */:
+		case 206 /* ImportAttribute */:
+		case 208 /* ExpressionStatement */:
+		case 209 /* VariableDeclaration */:
+		case 210 /* LexicalDeclaration */:
+		case 211 /* UsingDeclaration */:
+		case 213 /* StatementBlock */:
+		case 214 /* ElseClause */:
+		case 215 /* IfStatement */:
+		case 216 /* SwitchStatement */:
+		case 217 /* ForStatement */:
+		case 218 /* ForInStatement */:
+		case 220 /* WhileStatement */:
+		case 221 /* DoStatement */:
+		case 222 /* TryStatement */:
+		case 223 /* WithStatement */:
+		case 224 /* BreakStatement */:
+		case 225 /* ContinueStatement */:
+		case 226 /* DebuggerStatement */:
+		case 227 /* ReturnStatement */:
+		case 228 /* ThrowStatement */:
+		case 230 /* LabeledStatement */:
+		case 231 /* SwitchBody */:
+		case 232 /* SwitchCase */:
+		case 233 /* SwitchDefault */:
+		case 234 /* CatchClause */:
+		case 235 /* FinallyClause */:
+		case 236 /* ParenthesizedExpression */:
+		case 239 /* YieldExpression */:
+		case 240 /* Object */:
+		case 241 /* ObjectPattern */:
+		case 242 /* AssignmentPattern */:
+		case 243 /* ObjectAssignmentPattern */:
+		case 244 /* Array */:
+		case 245 /* ArrayPattern */:
+		case 247 /* Class */:
+		case 248 /* ClassDeclaration */:
+		case 249 /* ClassHeritage */:
+		case 250 /* FunctionExpression */:
+		case 251 /* FunctionDeclaration */:
+		case 252 /* GeneratorFunction */:
+		case 253 /* GeneratorFunctionDeclaration */:
+		case 254 /* ArrowFunction */:
+		case 259 /* NewExpression */:
+		case 260 /* AwaitExpression */:
+		case 261 /* MemberExpression */:
+		case 262 /* SubscriptExpression */:
+		case 263 /* LhsExpression */:
+		case 264 /* AssignmentExpression */:
+		case 266 /* AugmentedAssignmentExpression */:
+		case 269 /* SpreadElement */:
+		case 270 /* TernaryExpression */:
+		case 272 /* UnaryExpression */:
+		case 274 /* SequenceExpression */:
+		case 109 /* EscapeSequence */:
+		case 276 /* TemplateString */:
+		case 277 /* TemplateSubstitution */:
+		case 278 /* Regex */:
+		case 116 /* PrivatePropertyIdentifier */:
+		case 286 /* Arguments */:
+		case 287 /* Decorator */:
+		case 288 /* DecoratorCallExpression */:
+		case 289 /* ClassBody */:
+		case 290 /* FormalParameters */:
+		case 291 /* ClassStaticBlock */:
+		case 293 /* RestPattern */:
+		case 295 /* Pair */:
+		case 296 /* PairPattern */:
+		case 298 /* ComputedPropertyName */:
+		case 301 /* NonNullExpression */:
+		case 304 /* FunctionSignature */:
+		case 305 /* TypeAssertion */:
+		case 306 /* AsExpression */:
+		case 307 /* SatisfiesExpression */:
+		case 308 /* InstantiationExpression */:
+		case 309 /* ExtendsClause */:
+		case 310 /* ExtendsClauseSingle */:
+		case 311 /* ImplementsClause */:
+		case 312 /* AmbientDeclaration */:
+		case 313 /* AbstractClassDeclaration */:
+		case 314 /* Module */:
+		case 315 /* InternalModule */:
+		case 319 /* InterfaceDeclaration */:
+		case 320 /* ExtendsTypeClause */:
+		case 321 /* EnumDeclaration */:
+		case 322 /* EnumBody */:
+		case 323 /* EnumAssignment */:
+		case 324 /* TypeAliasDeclaration */:
+		case 327 /* RequiredParameter */:
+		case 328 /* OptionalParameter */:
+		case 330 /* TypeAnnotation */:
+		case 331 /* Asserts */:
+		case 332 /* AssertsAnnotation */:
+		case 334 /* TupleParameter */:
+		case 335 /* OptionalTupleParameter */:
+		case 336 /* OptionalType */:
+		case 337 /* RestType */:
+		case 339 /* ConstructorType */:
+		case 341 /* TemplateType */:
+		case 342 /* TemplateLiteralType */:
+		case 343 /* InferType */:
+		case 344 /* ConditionalType */:
+		case 345 /* GenericType */:
+		case 346 /* TypePredicate */:
+		case 347 /* TypePredicateAnnotation */:
+		case 348 /* TypeQueryMemberExpression */:
+		case 349 /* TypeQuerySubscriptExpression */:
+		case 350 /* TypeQueryInstantiationExpression */:
+		case 351 /* TypeQuery */:
+		case 352 /* IndexTypeQuery */:
+		case 353 /* LookupType */:
+		case 354 /* LiteralType */:
+		case 356 /* ParenthesizedType */:
+		case 358 /* TypeArguments */:
+		case 359 /* ObjectType */:
+		case 360 /* CallSignature */:
+		case 361 /* PropertySignature */:
+		case 362 /* TypeParameters */:
+		case 363 /* TypeParameter */:
+		case 364 /* DefaultType */:
+		case 365 /* Constraint */:
+		case 366 /* ConstructSignature */:
+		case 367 /* IndexSignature */:
+		case 368 /* ArrayType */:
+		case 369 /* TupleType */:
+		case 370 /* ReadonlyType */:
+		case 373 /* FunctionType */:
+		case 374 /* ExportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
+		case 377 /* FormalParametersElements */:
+		case 378 /* EnumBodyElementName */:
+		case 380 /* EnumBodyElements */:
+		case 381 /* Types */:
+		case 382 /* TypeParametersElements */:
+		case 383 /* TupleTypeMembers */:
+		case 384 /* ImportClauseGroup */:
+		case 385 /* CatchClauseGroup */:
+		case 386 /* GetAccessorSignature */:
+		case 388 /* GlobalModuleDeclaration */:
+		case 389 /* ModuleBlock */:
+		case 391 /* ImportAttributeElements */:
+		case 392 /* ReexportSpecifier */:
+		case 395 /* ReexportSpecifiers */:
+		case 396 /* ReexportClause */:
+		case 399 /* ImportTypeAttributes */:
+		case 402 /* ImportType */:
+		case 403 /* MappedTypeTypeParameter */:
+		case 405 /* MappedTypeReadonlyToken */:
+		case 406 /* MappedTypeQuestionToken */:
+		case 407 /* MappedType */:
+		case 408 /* ConstructorDeclaration */:
+		case 409 /* ConstructorSignature */:
+		case 418 /* ForBinding */:
+		case 419 /* ObjectTypeContent */:
+		case 132 /* CommentLine */:
+		case 133 /* CommentBlock */:
+		case 420 /* LiteralTypeNegativeNumber */:
+		case 134 /* NumberHex */:
+		case 135 /* NumberFloatPoint */:
+		case 136 /* NumberFloatLeadingPoint */:
+		case 137 /* NumberFloatScientific */:
+		case 138 /* NumberLegacyOctal */:
+		case 140 /* NumberBinary */:
+		case 141 /* NumberOctal */:
+		case 142 /* NumberBigintHex */:
+		case 143 /* NumberBigintBinary */:
+		case 144 /* NumberBigintOctal */:
+		case 145 /* NumberBigintDecimal */:
+		case 422 /* BinaryExpressionIn */:
+		case 423 /* BinaryExpressionDefault */:
+		case 426 /* ClassBodyMemberMethod */:
+		case 427 /* ClassBodyMemberMethodSig */:
+		case 428 /* ClassBodyMemberDeclaration */:
+		case 429 /* ImportStatementClause */:
+		case 430 /* YieldExpressionDelegate */:
+		case 432 /* ExportStatementNamespaceExport */:
+		case 433 /* CallExpressionCall */:
+		case 434 /* CallExpressionTemplateCall */:
+		case 435 /* CallExpressionMember */:
+		case 436 /* StringDouble */:
+		case 437 /* StringSingle */:
+		case 438 /* UpdateExpressionPostfix */:
+		case 439 /* UpdateExpressionPrefix */:
+		case 440 /* ArrowFunctionParameter */:
+		case 441 /* ClassHeritageExtendsClause */:
+		case 442 /* ImportClauseDefaultImport */:
+		case 443 /* VariableDeclaratorPlain */:
+		case 444 /* VariableDeclaratorDefinite */:
+		case 447 /* ForDeclarationFunctionScoped */:
+		case 448 /* ForDeclarationBlockScoped */:
+		case 449 /* ForDeclarationDisposable */:
+		case 450 /* ForInitializerBlockScoped */:
+		case 451 /* ForInitializerFunctionScoped */:
+		case 452 /* ForInitializerDisposable */:
+		case 459 /* SetterParameters */:
+		case 460 /* SetterParameter */:
+		case 483 /* MethodDefinitionPlain */:
+		case 484 /* MethodDefinitionGetter */:
+		case 485 /* MethodDefinitionSetter */:
+		case 486 /* MethodSignaturePlain */:
+		case 487 /* MethodSignatureGetter */:
+		case 488 /* MethodSignatureSetter */:
+		case 490 /* ImportAliasEntityName */:
+		case 491 /* ImportAliasExternalModuleReference */:
+		case 492 /* AbstractMethodSignaturePlain */:
+		case 493 /* AbstractMethodSignatureGetter */:
+		case 494 /* AbstractMethodSignatureSetter */:
+		case 495 /* PublicFieldDefinitionPlain */:
+		case 496 /* PublicFieldDefinitionAccessor */:
+		case 497 /* PublicFieldDefinitionAccessorDefinite */:
+		case 498 /* ObjectProperties */:
+		case 499 /* ObjectPatternProperties */:
+		case 500 /* ExportDeclarationNamed */:
+		case 501 /* ExportDeclarationFrom */:
+		case 502 /* ExportDeclarationNamespace */:
+		case 503 /* ExportDeclarationAll */:
+		case 504 /* ExportAssignmentDefault */:
+		case 505 /* ExportAssignmentEquals */:
+		case 506 /* ExportedDeclarationPlain */:
+		case 507 /* ExportedDeclarationDefault */:
+		case 513 /* ReceiverParameterDeclaration */:
+		case 514 /* FormalParametersElementsReceiver */:
+		case 515 /* FormalParametersElementsReceiverGroup */:
+		case 246 /* QualifiedIdentifier */:
+		case 549 /* InterfaceBody */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return true;
 	}
 	return false;
@@ -4352,63 +4515,69 @@ export function hasDraft(kind: number): boolean {
 
 export function isRepeated(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 188 /* Program */:
-		case 209 /* StatementBlock */:
-		case 228 /* SwitchCase */:
-		case 229 /* SwitchDefault */:
+		case 192 /* Program */:
+		case 213 /* StatementBlock */:
+		case 232 /* SwitchCase */:
+		case 233 /* SwitchDefault */:
+		case 389 /* ModuleBlock */:
 			return slot === 'statements';
-		case 205 /* VariableDeclaration */:
-		case 206 /* LexicalDeclaration */:
-		case 207 /* UsingDeclaration */:
-		case 443 /* ForInitializerBlockScoped */:
-		case 444 /* ForInitializerFunctionScoped */:
-		case 445 /* ForInitializerDisposable */:
+		case 209 /* VariableDeclaration */:
+		case 210 /* LexicalDeclaration */:
+		case 211 /* UsingDeclaration */:
+		case 450 /* ForInitializerBlockScoped */:
+		case 451 /* ForInitializerFunctionScoped */:
+		case 452 /* ForInitializerDisposable */:
 			return slot === 'declarators';
-		case 227 /* SwitchBody */:
+		case 231 /* SwitchBody */:
 			return slot === 'cases';
-		case 240 /* Array */:
-		case 241 /* ArrayPattern */:
-		case 272 /* TemplateString */:
-		case 282 /* Arguments */:
-		case 338 /* TemplateLiteralType */:
-		case 422 /* StringDouble */:
-		case 423 /* StringSingle */:
+		case 244 /* Array */:
+		case 245 /* ArrayPattern */:
+		case 276 /* TemplateString */:
+		case 286 /* Arguments */:
+		case 342 /* TemplateLiteralType */:
+		case 436 /* StringDouble */:
+		case 437 /* StringSingle */:
 			return slot === 'elements';
-		case 243 /* Class */:
-		case 244 /* ClassDeclaration */:
-		case 309 /* AbstractClassDeclaration */:
-		case 323 /* RequiredParameter */:
-		case 324 /* OptionalParameter */:
-		case 430 /* ExportStatementDefaultDeclaration */:
-		case 480 /* PublicFieldDefinitionPlain */:
-		case 481 /* PublicFieldDefinitionAccessor */:
-		case 482 /* PublicFieldDefinitionAccessorDefinite */:
-		case 493 /* ReceiverParameterDeclaration */:
+		case 247 /* Class */:
+		case 248 /* ClassDeclaration */:
+		case 313 /* AbstractClassDeclaration */:
+		case 327 /* RequiredParameter */:
+		case 328 /* OptionalParameter */:
+		case 408 /* ConstructorDeclaration */:
+		case 409 /* ConstructorSignature */:
+		case 495 /* PublicFieldDefinitionPlain */:
+		case 496 /* PublicFieldDefinitionAccessor */:
+		case 497 /* PublicFieldDefinitionAccessorDefinite */:
+		case 504 /* ExportAssignmentDefault */:
+		case 506 /* ExportedDeclarationPlain */:
+		case 507 /* ExportedDeclarationDefault */:
+		case 513 /* ReceiverParameterDeclaration */:
 			return slot === 'attributes';
-		case 270 /* SequenceExpression */:
+		case 274 /* SequenceExpression */:
 			return slot === 'expressions';
-		case 285 /* ClassBody */:
+		case 289 /* ClassBody */:
 			return slot === 'members';
-		case 305 /* ExtendsClause */:
-		case 307 /* ImplementsClause */:
-		case 316 /* ExtendsTypeClause */:
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
+		case 309 /* ExtendsClause */:
+		case 311 /* ImplementsClause */:
+		case 320 /* ExtendsTypeClause */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return slot === 'types';
-		case 370 /* ExportSpecifiers */:
-		case 371 /* ImportSpecifiers */:
-		case 373 /* FormalParametersElements */:
-		case 376 /* EnumBodyElements */:
-		case 377 /* Types */:
-		case 378 /* TypeParametersElements */:
-		case 379 /* TupleTypeMembers */:
-		case 385 /* ImportAttributeElements */:
-		case 400 /* ObjectTypeContent */:
-		case 483 /* ObjectProperties */:
-		case 484 /* ObjectPatternProperties */:
+		case 374 /* ExportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
+		case 377 /* FormalParametersElements */:
+		case 380 /* EnumBodyElements */:
+		case 381 /* Types */:
+		case 382 /* TypeParametersElements */:
+		case 383 /* TupleTypeMembers */:
+		case 391 /* ImportAttributeElements */:
+		case 395 /* ReexportSpecifiers */:
+		case 419 /* ObjectTypeContent */:
+		case 498 /* ObjectProperties */:
+		case 499 /* ObjectPatternProperties */:
 			return slot === 'items';
-		case 407 /* ClassBodyMemberMethod */:
-		case 453 /* SetterParameter */:
+		case 426 /* ClassBodyMemberMethod */:
+		case 460 /* SetterParameter */:
 			return slot === 'decorators';
 	}
 	return false;
@@ -4416,138 +4585,140 @@ export function isRepeated(kind: number, slot: string): boolean {
 
 export function holdsUnits(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 188 /* Program */:
-		case 209 /* StatementBlock */:
-		case 229 /* SwitchDefault */:
+		case 192 /* Program */:
+		case 213 /* StatementBlock */:
+		case 233 /* SwitchDefault */:
+		case 389 /* ModuleBlock */:
 			return slot === 'statements';
-		case 190 /* NamespaceExport */:
+		case 194 /* NamespaceExport */:
 			return slot === 'moduleExportName';
-		case 192 /* ExportSpecifier */:
-			return slot === 'name' || slot === 'alias';
-		case 204 /* ExpressionStatement */:
-		case 223 /* ReturnStatement */:
-		case 224 /* ThrowStatement */:
-		case 232 /* ParenthesizedExpression */:
-		case 235 /* YieldExpression */:
-		case 256 /* AwaitExpression */:
-		case 265 /* SpreadElement */:
-		case 273 /* TemplateSubstitution */:
-		case 294 /* ComputedPropertyName */:
-		case 297 /* NonNullExpression */:
-		case 347 /* TypeQuery */:
-		case 412 /* YieldExpressionDelegate */:
-			return slot === 'expression';
-		case 210 /* ElseClause */:
-		case 216 /* WhileStatement */:
-		case 217 /* DoStatement */:
-		case 219 /* WithStatement */:
-		case 226 /* LabeledStatement */:
-		case 250 /* ArrowFunction */:
-			return slot === 'body';
-		case 213 /* ForStatement */:
-			return slot === 'initializer' || slot === 'condition' || slot === 'increment' || slot === 'body';
-		case 214 /* ForInStatement */:
-			return slot === 'iterable' || slot === 'body';
-		case 228 /* SwitchCase */:
-			return slot === 'labels' || slot === 'statements';
-		case 238 /* AssignmentPattern */:
-		case 239 /* ObjectAssignmentPattern */:
-			return slot === 'default';
-		case 240 /* Array */:
-		case 282 /* Arguments */:
-			return slot === 'elements';
-		case 255 /* NewExpression */:
-		case 419 /* CallExpressionCall */:
-		case 420 /* CallExpressionTemplateCall */:
-		case 421 /* CallExpressionMember */:
-			return slot === 'callee';
-		case 257 /* MemberExpression */:
-		case 344 /* TypeQueryMemberExpression */:
-			return slot === 'object';
-		case 258 /* SubscriptExpression */:
-		case 345 /* TypeQuerySubscriptExpression */:
-			return slot === 'object' || slot === 'index';
-		case 259 /* LhsExpression */:
-		case 327 /* Asserts */:
-		case 350 /* LiteralType */:
-			return slot === 'content';
-		case 260 /* AssignmentExpression */:
-		case 262 /* AugmentedAssignmentExpression */:
-			return slot === 'right';
-		case 266 /* TernaryExpression */:
-			return slot === 'condition' || slot === 'consequence' || slot === 'alternative';
-		case 268 /* UnaryExpression */:
-		case 424 /* UpdateExpressionPostfix */:
-		case 425 /* UpdateExpressionPrefix */:
-			return slot === 'argument';
-		case 270 /* SequenceExpression */:
-			return slot === 'expressions';
-		case 285 /* ClassBody */:
-			return slot === 'members';
-		case 289 /* RestPattern */:
-			return slot === 'lhsExpression';
-		case 291 /* Pair */:
-		case 306 /* ExtendsClauseSingle */:
-		case 319 /* EnumAssignment */:
-		case 320 /* TypeAliasDeclaration */:
-		case 323 /* RequiredParameter */:
-		case 417 /* ExportStatementAssignment */:
-		case 435 /* ExportStatementDefaultDeclarationDefaultValue */:
-		case 436 /* VariableDeclaratorPlain */:
-		case 480 /* PublicFieldDefinitionPlain */:
-		case 481 /* PublicFieldDefinitionAccessor */:
-		case 493 /* ReceiverParameterDeclaration */:
-			return slot === 'value';
-		case 301 /* TypeAssertion */:
-			return slot === 'type' || slot === 'expression';
-		case 302 /* AsExpression */:
-		case 303 /* SatisfiesExpression */:
-			return slot === 'expression' || slot === 'type';
-		case 304 /* InstantiationExpression */:
-			return slot === 'function';
-		case 307 /* ImplementsClause */:
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
-			return slot === 'types';
-		case 324 /* OptionalParameter */:
-			return slot === 'name' || slot === 'value';
-		case 326 /* TypeAnnotation */:
-		case 332 /* OptionalType */:
-		case 333 /* RestType */:
-		case 335 /* ConstructorType */:
-		case 337 /* TemplateType */:
-		case 348 /* IndexTypeQuery */:
-		case 352 /* ParenthesizedType */:
-		case 360 /* DefaultType */:
-		case 361 /* Constraint */:
-		case 366 /* ReadonlyType */:
-			return slot === 'type';
-		case 339 /* InferType */:
-		case 392 /* MappedTypeTypeParameter */:
-			return slot === 'bounds';
-		case 340 /* ConditionalType */:
-			return slot === 'checkType' || slot === 'extendsType' || slot === 'consequence' || slot === 'alternative';
-		case 342 /* TypePredicate */:
-			return slot === 'parameter' || slot === 'type';
-		case 349 /* LookupType */:
-			return slot === 'objectType' || slot === 'indexType';
-		case 363 /* IndexSignature */:
-			return slot === 'indexType';
-		case 364 /* ArrayType */:
-			return slot === 'element';
-		case 369 /* FunctionType */:
-			return slot === 'returnType';
-		case 377 /* Types */:
-		case 379 /* TupleTypeMembers */:
-			return slot === 'items';
-		case 396 /* MappedType */:
-			return slot === 'nameType';
-		case 403 /* BinaryExpressionIn */:
-		case 404 /* BinaryExpressionDefault */:
-			return slot === 'left' || slot === 'right';
-		case 415 /* ImportSpecifierRenamed */:
+		case 196 /* ExportSpecifier */:
+			return slot === 'local' || slot === 'name';
+		case 205 /* ImportSpecifier */:
 			return slot === 'export';
-		case 453 /* SetterParameter */:
+		case 208 /* ExpressionStatement */:
+		case 227 /* ReturnStatement */:
+		case 228 /* ThrowStatement */:
+		case 236 /* ParenthesizedExpression */:
+		case 239 /* YieldExpression */:
+		case 260 /* AwaitExpression */:
+		case 269 /* SpreadElement */:
+		case 277 /* TemplateSubstitution */:
+		case 298 /* ComputedPropertyName */:
+		case 301 /* NonNullExpression */:
+		case 351 /* TypeQuery */:
+		case 430 /* YieldExpressionDelegate */:
+			return slot === 'expression';
+		case 214 /* ElseClause */:
+		case 220 /* WhileStatement */:
+		case 221 /* DoStatement */:
+		case 223 /* WithStatement */:
+		case 230 /* LabeledStatement */:
+		case 254 /* ArrowFunction */:
+			return slot === 'body';
+		case 217 /* ForStatement */:
+			return slot === 'initializer' || slot === 'condition' || slot === 'increment' || slot === 'body';
+		case 218 /* ForInStatement */:
+			return slot === 'iterable' || slot === 'body';
+		case 232 /* SwitchCase */:
+			return slot === 'labels' || slot === 'statements';
+		case 242 /* AssignmentPattern */:
+		case 243 /* ObjectAssignmentPattern */:
+			return slot === 'default';
+		case 244 /* Array */:
+		case 286 /* Arguments */:
+			return slot === 'elements';
+		case 259 /* NewExpression */:
+		case 433 /* CallExpressionCall */:
+		case 434 /* CallExpressionTemplateCall */:
+		case 435 /* CallExpressionMember */:
+			return slot === 'callee';
+		case 261 /* MemberExpression */:
+		case 348 /* TypeQueryMemberExpression */:
+			return slot === 'object';
+		case 262 /* SubscriptExpression */:
+		case 349 /* TypeQuerySubscriptExpression */:
+			return slot === 'object' || slot === 'index';
+		case 263 /* LhsExpression */:
+		case 331 /* Asserts */:
+		case 354 /* LiteralType */:
+			return slot === 'content';
+		case 264 /* AssignmentExpression */:
+		case 266 /* AugmentedAssignmentExpression */:
+			return slot === 'right';
+		case 270 /* TernaryExpression */:
+			return slot === 'condition' || slot === 'consequence' || slot === 'alternative';
+		case 272 /* UnaryExpression */:
+		case 438 /* UpdateExpressionPostfix */:
+		case 439 /* UpdateExpressionPrefix */:
+			return slot === 'argument';
+		case 274 /* SequenceExpression */:
+			return slot === 'expressions';
+		case 289 /* ClassBody */:
+			return slot === 'members';
+		case 293 /* RestPattern */:
+			return slot === 'lhsExpression';
+		case 295 /* Pair */:
+		case 310 /* ExtendsClauseSingle */:
+		case 323 /* EnumAssignment */:
+		case 324 /* TypeAliasDeclaration */:
+		case 327 /* RequiredParameter */:
+		case 328 /* OptionalParameter */:
+		case 443 /* VariableDeclaratorPlain */:
+		case 495 /* PublicFieldDefinitionPlain */:
+		case 496 /* PublicFieldDefinitionAccessor */:
+		case 504 /* ExportAssignmentDefault */:
+		case 505 /* ExportAssignmentEquals */:
+		case 513 /* ReceiverParameterDeclaration */:
+			return slot === 'value';
+		case 305 /* TypeAssertion */:
+			return slot === 'type' || slot === 'expression';
+		case 306 /* AsExpression */:
+		case 307 /* SatisfiesExpression */:
+			return slot === 'expression' || slot === 'type';
+		case 308 /* InstantiationExpression */:
+			return slot === 'function';
+		case 311 /* ImplementsClause */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
+			return slot === 'types';
+		case 330 /* TypeAnnotation */:
+		case 336 /* OptionalType */:
+		case 337 /* RestType */:
+		case 339 /* ConstructorType */:
+		case 341 /* TemplateType */:
+		case 352 /* IndexTypeQuery */:
+		case 356 /* ParenthesizedType */:
+		case 364 /* DefaultType */:
+		case 365 /* Constraint */:
+		case 370 /* ReadonlyType */:
+			return slot === 'type';
+		case 343 /* InferType */:
+		case 403 /* MappedTypeTypeParameter */:
+			return slot === 'bounds';
+		case 344 /* ConditionalType */:
+			return slot === 'checkType' || slot === 'extendsType' || slot === 'consequence' || slot === 'alternative';
+		case 346 /* TypePredicate */:
+			return slot === 'parameter' || slot === 'type';
+		case 353 /* LookupType */:
+			return slot === 'objectType' || slot === 'indexType';
+		case 367 /* IndexSignature */:
+			return slot === 'indexType';
+		case 368 /* ArrayType */:
+			return slot === 'element';
+		case 373 /* FunctionType */:
+			return slot === 'returnType';
+		case 381 /* Types */:
+		case 383 /* TupleTypeMembers */:
+			return slot === 'items';
+		case 392 /* ReexportSpecifier */:
+			return slot === 'export' || slot === 'name';
+		case 407 /* MappedType */:
+			return slot === 'nameType';
+		case 422 /* BinaryExpressionIn */:
+		case 423 /* BinaryExpressionDefault */:
+			return slot === 'left' || slot === 'right';
+		case 460 /* SetterParameter */:
 			return slot === 'pattern';
 	}
 	return false;
@@ -4556,27 +4727,27 @@ export function holdsUnits(kind: number, slot: string): boolean {
 export function holdsText(kind: number, slot: string): boolean {
 	switch (kind) {
 		case 2 /* HashBangLine */:
-		case 104 /* EscapeSequence */:
-		case 111 /* PrivatePropertyIdentifier */:
-		case 129 /* CommentLine */:
-		case 130 /* CommentBlock */:
-		case 135 /* NumberLegacyOctal */:
-		case 139 /* NumberBigintHex */:
-		case 140 /* NumberBigintBinary */:
-		case 141 /* NumberBigintOctal */:
-		case 142 /* NumberBigintDecimal */:
+		case 109 /* EscapeSequence */:
+		case 116 /* PrivatePropertyIdentifier */:
+		case 132 /* CommentLine */:
+		case 133 /* CommentBlock */:
+		case 138 /* NumberLegacyOctal */:
+		case 142 /* NumberBigintHex */:
+		case 143 /* NumberBigintBinary */:
+		case 144 /* NumberBigintOctal */:
+		case 145 /* NumberBigintDecimal */:
 			return slot === 'content';
-		case 131 /* NumberHex */:
-		case 137 /* NumberBinary */:
-		case 138 /* NumberOctal */:
+		case 134 /* NumberHex */:
+		case 140 /* NumberBinary */:
+		case 141 /* NumberOctal */:
 			return slot === 'radixPrefix' || slot === 'content';
-		case 132 /* NumberFloatPoint */:
+		case 135 /* NumberFloatPoint */:
 			return (
 				slot === 'integer' || slot === 'fraction' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent'
 			);
-		case 133 /* NumberFloatLeadingPoint */:
+		case 136 /* NumberFloatLeadingPoint */:
 			return slot === 'fraction' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent';
-		case 134 /* NumberFloatScientific */:
+		case 137 /* NumberFloatScientific */:
 			return slot === 'integer' || slot === 'marker' || slot === 'exponentSign' || slot === 'exponent';
 	}
 	return false;
@@ -4585,37 +4756,37 @@ export function holdsText(kind: number, slot: string): boolean {
 export function restaged(kind: number, again: (slot: string) => void): void {
 	switch (kind) {
 		case 2 /* HashBangLine */:
-		case 104 /* EscapeSequence */:
-		case 111 /* PrivatePropertyIdentifier */:
-		case 129 /* CommentLine */:
-		case 130 /* CommentBlock */:
-		case 135 /* NumberLegacyOctal */:
-		case 139 /* NumberBigintHex */:
-		case 140 /* NumberBigintBinary */:
-		case 141 /* NumberBigintOctal */:
-		case 142 /* NumberBigintDecimal */:
+		case 109 /* EscapeSequence */:
+		case 116 /* PrivatePropertyIdentifier */:
+		case 132 /* CommentLine */:
+		case 133 /* CommentBlock */:
+		case 138 /* NumberLegacyOctal */:
+		case 142 /* NumberBigintHex */:
+		case 143 /* NumberBigintBinary */:
+		case 144 /* NumberBigintOctal */:
+		case 145 /* NumberBigintDecimal */:
 			again('content');
 			return;
-		case 131 /* NumberHex */:
-		case 137 /* NumberBinary */:
-		case 138 /* NumberOctal */:
+		case 134 /* NumberHex */:
+		case 140 /* NumberBinary */:
+		case 141 /* NumberOctal */:
 			again('radixPrefix');
 			again('content');
 			return;
-		case 132 /* NumberFloatPoint */:
+		case 135 /* NumberFloatPoint */:
 			again('integer');
 			again('fraction');
 			again('marker');
 			again('exponentSign');
 			again('exponent');
 			return;
-		case 133 /* NumberFloatLeadingPoint */:
+		case 136 /* NumberFloatLeadingPoint */:
 			again('fraction');
 			again('marker');
 			again('exponentSign');
 			again('exponent');
 			return;
-		case 134 /* NumberFloatScientific */:
+		case 137 /* NumberFloatScientific */:
 			again('integer');
 			again('marker');
 			again('exponentSign');
@@ -4626,164 +4797,177 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 
 export function wrapperAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
-		case 191 /* ExportClause */:
-			return slot === 'exportSpecifiers' ? 370 /* ExportSpecifiers */ : undefined;
-		case 200 /* NamedImports */:
-			return slot === 'importSpecifiers' ? 371 /* ImportSpecifiers */ : undefined;
-		case 202 /* ImportAttribute */:
-		case 388 /* ImportTypeAttributes */:
-			return slot === 'elements' ? 385 /* ImportAttributeElements */ : undefined;
-		case 211 /* IfStatement */:
+		case 195 /* ExportClause */:
+			return slot === 'exportSpecifiers' ? 374 /* ExportSpecifiers */ : undefined;
+		case 204 /* NamedImports */:
+			return slot === 'importSpecifiers' ? 375 /* ImportSpecifiers */ : undefined;
+		case 206 /* ImportAttribute */:
+		case 399 /* ImportTypeAttributes */:
+			return slot === 'elements' ? 391 /* ImportAttributeElements */ : undefined;
+		case 215 /* IfStatement */:
 			return slot === 'condition'
-				? 232 /* ParenthesizedExpression */
+				? 236 /* ParenthesizedExpression */
 				: slot === 'alternative'
-					? 210 /* ElseClause */
+					? 214 /* ElseClause */
 					: undefined;
-		case 212 /* SwitchStatement */:
-			return slot === 'value' ? 232 /* ParenthesizedExpression */ : slot === 'body' ? 227 /* SwitchBody */ : undefined;
-		case 216 /* WhileStatement */:
-		case 217 /* DoStatement */:
-			return slot === 'condition' ? 232 /* ParenthesizedExpression */ : undefined;
-		case 218 /* TryStatement */:
-			return slot === 'finalizer' ? 231 /* FinallyClause */ : undefined;
-		case 219 /* WithStatement */:
-			return slot === 'object' ? 232 /* ParenthesizedExpression */ : undefined;
-		case 230 /* CatchClause */:
-			return slot === 'parameter' || slot === 'type' ? 381 /* CatchClauseGroup */ : undefined;
-		case 236 /* Object */:
-			return slot === 'properties' ? 483 /* ObjectProperties */ : undefined;
-		case 237 /* ObjectPattern */:
-			return slot === 'properties' ? 484 /* ObjectPatternProperties */ : undefined;
-		case 243 /* Class */:
-		case 244 /* ClassDeclaration */:
-		case 309 /* AbstractClassDeclaration */:
+		case 216 /* SwitchStatement */:
+			return slot === 'value' ? 236 /* ParenthesizedExpression */ : slot === 'body' ? 231 /* SwitchBody */ : undefined;
+		case 220 /* WhileStatement */:
+		case 221 /* DoStatement */:
+			return slot === 'condition' ? 236 /* ParenthesizedExpression */ : undefined;
+		case 222 /* TryStatement */:
+			return slot === 'finalizer' ? 235 /* FinallyClause */ : undefined;
+		case 223 /* WithStatement */:
+			return slot === 'object' ? 236 /* ParenthesizedExpression */ : undefined;
+		case 234 /* CatchClause */:
+			return slot === 'parameter' || slot === 'type' ? 385 /* CatchClauseGroup */ : undefined;
+		case 240 /* Object */:
+			return slot === 'properties' ? 498 /* ObjectProperties */ : undefined;
+		case 241 /* ObjectPattern */:
+			return slot === 'properties' ? 499 /* ObjectPatternProperties */ : undefined;
+		case 247 /* Class */:
+		case 248 /* ClassDeclaration */:
+		case 313 /* AbstractClassDeclaration */:
 			return slot === 'attributes'
-				? 283 /* Decorator */
+				? 287 /* Decorator */
 				: slot === 'typeParameters'
-					? 358 /* TypeParameters */
+					? 362 /* TypeParameters */
 					: slot === 'heritage'
-						? 245 /* ClassHeritage */
+						? 249 /* ClassHeritage */
 						: slot === 'body'
-							? 285 /* ClassBody */
+							? 289 /* ClassBody */
 							: undefined;
-		case 246 /* FunctionExpression */:
-		case 247 /* FunctionDeclaration */:
-		case 248 /* GeneratorFunction */:
-		case 249 /* GeneratorFunctionDeclaration */:
-		case 300 /* FunctionSignature */:
-		case 335 /* ConstructorType */:
-		case 356 /* CallSignature */:
-		case 369 /* FunctionType */:
-		case 469 /* MethodDefinitionPlain */:
-		case 472 /* MethodSignaturePlain */:
-		case 477 /* AbstractMethodSignaturePlain */:
+		case 250 /* FunctionExpression */:
+		case 251 /* FunctionDeclaration */:
+		case 252 /* GeneratorFunction */:
+		case 253 /* GeneratorFunctionDeclaration */:
+		case 304 /* FunctionSignature */:
+		case 339 /* ConstructorType */:
+		case 360 /* CallSignature */:
+		case 373 /* FunctionType */:
+		case 483 /* MethodDefinitionPlain */:
+		case 486 /* MethodSignaturePlain */:
+		case 492 /* AbstractMethodSignaturePlain */:
 			return slot === 'typeParameters'
-				? 358 /* TypeParameters */
+				? 362 /* TypeParameters */
 				: slot === 'parameters'
-					? 286 /* FormalParameters */
+					? 290 /* FormalParameters */
 					: undefined;
-		case 255 /* NewExpression */:
-		case 304 /* InstantiationExpression */:
-		case 306 /* ExtendsClauseSingle */:
-		case 341 /* GenericType */:
-		case 346 /* TypeQueryInstantiationExpression */:
-		case 391 /* ImportType */:
-			return slot === 'typeArguments' ? 354 /* TypeArguments */ : undefined;
-		case 284 /* DecoratorCallExpression */:
-		case 419 /* CallExpressionCall */:
-		case 421 /* CallExpressionMember */:
+		case 259 /* NewExpression */:
+		case 308 /* InstantiationExpression */:
+		case 310 /* ExtendsClauseSingle */:
+		case 345 /* GenericType */:
+		case 350 /* TypeQueryInstantiationExpression */:
+		case 402 /* ImportType */:
+			return slot === 'typeArguments' ? 358 /* TypeArguments */ : undefined;
+		case 288 /* DecoratorCallExpression */:
+		case 433 /* CallExpressionCall */:
+		case 435 /* CallExpressionMember */:
 			return slot === 'typeArguments'
-				? 354 /* TypeArguments */
+				? 358 /* TypeArguments */
 				: slot === 'arguments'
-					? 282 /* Arguments */
+					? 286 /* Arguments */
 					: undefined;
-		case 315 /* InterfaceDeclaration */:
+		case 319 /* InterfaceDeclaration */:
 			return slot === 'typeParameters'
-				? 358 /* TypeParameters */
+				? 362 /* TypeParameters */
 				: slot === 'extendsTypeClause'
-					? 316 /* ExtendsTypeClause */
-					: undefined;
-		case 317 /* EnumDeclaration */:
-			return slot === 'body' ? 318 /* EnumBody */ : undefined;
-		case 318 /* EnumBody */:
-			return slot === 'elements' ? 376 /* EnumBodyElements */ : undefined;
-		case 320 /* TypeAliasDeclaration */:
-			return slot === 'typeParameters' ? 358 /* TypeParameters */ : undefined;
-		case 323 /* RequiredParameter */:
-		case 324 /* OptionalParameter */:
-		case 480 /* PublicFieldDefinitionPlain */:
-		case 481 /* PublicFieldDefinitionAccessor */:
-		case 482 /* PublicFieldDefinitionAccessorDefinite */:
-		case 493 /* ReceiverParameterDeclaration */:
-			return slot === 'attributes' ? 283 /* Decorator */ : slot === 'type' ? 326 /* TypeAnnotation */ : undefined;
-		case 330 /* TupleParameter */:
-		case 331 /* OptionalTupleParameter */:
-		case 357 /* PropertySignature */:
-		case 363 /* IndexSignature */:
-		case 381 /* CatchClauseGroup */:
-		case 436 /* VariableDeclaratorPlain */:
-		case 437 /* VariableDeclaratorDefinite */:
-			return slot === 'type' ? 326 /* TypeAnnotation */ : undefined;
-		case 354 /* TypeArguments */:
-			return slot === 'types' ? 377 /* Types */ : undefined;
-		case 355 /* ObjectType */:
-		case 527 /* InterfaceBody */:
-			return slot === 'members' ? 400 /* ObjectTypeContent */ : undefined;
-		case 358 /* TypeParameters */:
-			return slot === 'elements' ? 378 /* TypeParametersElements */ : undefined;
-		case 359 /* TypeParameter */:
-			return slot === 'default' ? 360 /* DefaultType */ : undefined;
-		case 362 /* ConstructSignature */:
-			return slot === 'typeParameters'
-				? 358 /* TypeParameters */
-				: slot === 'parameters'
-					? 286 /* FormalParameters */
-					: slot === 'type'
-						? 326 /* TypeAnnotation */
+					? 320 /* ExtendsTypeClause */
+					: slot === 'body'
+						? 549 /* InterfaceBody */
 						: undefined;
-		case 365 /* TupleType */:
-			return slot === 'tupleTypeMembers' ? 379 /* TupleTypeMembers */ : undefined;
-		case 396 /* MappedType */:
-			return slot === 'type' ? 326 /* TypeAnnotation */ : slot === 'members' ? 400 /* ObjectTypeContent */ : undefined;
-		case 407 /* ClassBodyMemberMethod */:
-			return slot === 'decorators' ? 283 /* Decorator */ : undefined;
-		case 411 /* ImportStatementClause */:
-			return slot === 'importClause' ? 197 /* ImportClause */ : undefined;
-		case 420 /* CallExpressionTemplateCall */:
-			return slot === 'arguments' ? 272 /* TemplateString */ : undefined;
-		case 427 /* ClassHeritageExtendsClause */:
-			return slot === 'extendsClause'
-				? 305 /* ExtendsClause */
-				: slot === 'implementsClause'
-					? 307 /* ImplementsClause */
+		case 321 /* EnumDeclaration */:
+			return slot === 'body' ? 322 /* EnumBody */ : undefined;
+		case 322 /* EnumBody */:
+			return slot === 'elements' ? 380 /* EnumBodyElements */ : undefined;
+		case 324 /* TypeAliasDeclaration */:
+			return slot === 'typeParameters' ? 362 /* TypeParameters */ : undefined;
+		case 327 /* RequiredParameter */:
+		case 328 /* OptionalParameter */:
+		case 495 /* PublicFieldDefinitionPlain */:
+		case 496 /* PublicFieldDefinitionAccessor */:
+		case 497 /* PublicFieldDefinitionAccessorDefinite */:
+		case 513 /* ReceiverParameterDeclaration */:
+			return slot === 'attributes' ? 287 /* Decorator */ : slot === 'type' ? 330 /* TypeAnnotation */ : undefined;
+		case 334 /* TupleParameter */:
+		case 335 /* OptionalTupleParameter */:
+		case 361 /* PropertySignature */:
+		case 367 /* IndexSignature */:
+		case 385 /* CatchClauseGroup */:
+		case 443 /* VariableDeclaratorPlain */:
+		case 444 /* VariableDeclaratorDefinite */:
+			return slot === 'type' ? 330 /* TypeAnnotation */ : undefined;
+		case 358 /* TypeArguments */:
+			return slot === 'types' ? 381 /* Types */ : undefined;
+		case 359 /* ObjectType */:
+		case 549 /* InterfaceBody */:
+			return slot === 'members' ? 419 /* ObjectTypeContent */ : undefined;
+		case 362 /* TypeParameters */:
+			return slot === 'elements' ? 382 /* TypeParametersElements */ : undefined;
+		case 363 /* TypeParameter */:
+			return slot === 'default' ? 364 /* DefaultType */ : undefined;
+		case 366 /* ConstructSignature */:
+			return slot === 'typeParameters'
+				? 362 /* TypeParameters */
+				: slot === 'parameters'
+					? 290 /* FormalParameters */
+					: slot === 'type'
+						? 330 /* TypeAnnotation */
+						: undefined;
+		case 369 /* TupleType */:
+			return slot === 'tupleTypeMembers' ? 383 /* TupleTypeMembers */ : undefined;
+		case 396 /* ReexportClause */:
+			return slot === 'specifiers' ? 395 /* ReexportSpecifiers */ : undefined;
+		case 407 /* MappedType */:
+			return slot === 'type' ? 330 /* TypeAnnotation */ : slot === 'members' ? 419 /* ObjectTypeContent */ : undefined;
+		case 408 /* ConstructorDeclaration */:
+		case 409 /* ConstructorSignature */:
+			return slot === 'attributes'
+				? 287 /* Decorator */
+				: slot === 'parameters'
+					? 290 /* FormalParameters */
 					: undefined;
-		case 428 /* ImportClauseDefaultImport */:
-			return slot === 'importClauseGroup' ? 380 /* ImportClauseGroup */ : undefined;
-		case 430 /* ExportStatementDefaultDeclaration */:
-			return slot === 'attributes' ? 283 /* Decorator */ : undefined;
-		case 433 /* ExportStatementDefaultFromNamed */:
-			return slot === 'exportClause' ? 191 /* ExportClause */ : undefined;
-		case 440 /* ForDeclarationFunctionScoped */:
-		case 441 /* ForDeclarationBlockScoped */:
-		case 442 /* ForDeclarationDisposable */:
-			return slot === 'declarators' ? 399 /* ForBinding */ : undefined;
-		case 453 /* SetterParameter */:
-			return slot === 'decorators' ? 283 /* Decorator */ : slot === 'type' ? 326 /* TypeAnnotation */ : undefined;
-		case 471 /* MethodDefinitionSetter */:
-		case 474 /* MethodSignatureSetter */:
-		case 479 /* AbstractMethodSignatureSetter */:
-			return slot === 'parameter' ? 452 /* SetterParameters */ : undefined;
-		case 489 /* ConstructorDeclaration */:
-			return slot === 'parameters' ? 286 /* FormalParameters */ : undefined;
-		case 496 /* FormalParametersElementsReceiverGroup */:
-			return slot === 'elements' ? 373 /* FormalParametersElements */ : undefined;
+		case 426 /* ClassBodyMemberMethod */:
+			return slot === 'decorators' ? 287 /* Decorator */ : undefined;
+		case 429 /* ImportStatementClause */:
+			return slot === 'importClause' ? 201 /* ImportClause */ : undefined;
+		case 434 /* CallExpressionTemplateCall */:
+			return slot === 'arguments' ? 276 /* TemplateString */ : undefined;
+		case 441 /* ClassHeritageExtendsClause */:
+			return slot === 'extendsClause'
+				? 309 /* ExtendsClause */
+				: slot === 'implementsClause'
+					? 311 /* ImplementsClause */
+					: undefined;
+		case 442 /* ImportClauseDefaultImport */:
+			return slot === 'importClauseGroup' ? 384 /* ImportClauseGroup */ : undefined;
+		case 447 /* ForDeclarationFunctionScoped */:
+		case 448 /* ForDeclarationBlockScoped */:
+		case 449 /* ForDeclarationDisposable */:
+			return slot === 'declarators' ? 418 /* ForBinding */ : undefined;
+		case 460 /* SetterParameter */:
+			return slot === 'decorators' ? 287 /* Decorator */ : slot === 'type' ? 330 /* TypeAnnotation */ : undefined;
+		case 485 /* MethodDefinitionSetter */:
+		case 488 /* MethodSignatureSetter */:
+		case 494 /* AbstractMethodSignatureSetter */:
+			return slot === 'parameter' ? 459 /* SetterParameters */ : undefined;
+		case 500 /* ExportDeclarationNamed */:
+			return slot === 'exportClause' ? 195 /* ExportClause */ : undefined;
+		case 501 /* ExportDeclarationFrom */:
+			return slot === 'exportClause' ? 396 /* ReexportClause */ : undefined;
+		case 504 /* ExportAssignmentDefault */:
+		case 506 /* ExportedDeclarationPlain */:
+		case 507 /* ExportedDeclarationDefault */:
+			return slot === 'attributes' ? 287 /* Decorator */ : undefined;
+		case 515 /* FormalParametersElementsReceiverGroup */:
+			return slot === 'elements' ? 377 /* FormalParametersElements */ : undefined;
 	}
 	return undefined;
 }
 
 export function groupAt(kind: number, slot: string): string | undefined {
 	switch (kind) {
-		case 230 /* CatchClause */:
+		case 234 /* CatchClause */:
 			return slot === 'parameter' || slot === 'type' ? 'catchClauseGroup' : undefined;
 	}
 	return undefined;
@@ -4791,74 +4975,77 @@ export function groupAt(kind: number, slot: string): string | undefined {
 
 export function listAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
-		case 190 /* NamespaceExport */:
-			return slot === 'moduleExportName' ? 422 /* StringDouble */ : undefined;
-		case 192 /* ExportSpecifier */:
-			return slot === 'name' || slot === 'alias' ? 422 /* StringDouble */ : undefined;
-		case 196 /* ImportStatement */:
-			return slot === 'moduleSpecifier' ? 422 /* StringDouble */ : undefined;
-		case 197 /* ImportClause */:
-		case 380 /* ImportClauseGroup */:
-			return slot === 'content' ? 200 /* NamedImports */ : undefined;
-		case 218 /* TryStatement */:
-		case 230 /* CatchClause */:
-		case 231 /* FinallyClause */:
-		case 246 /* FunctionExpression */:
-		case 247 /* FunctionDeclaration */:
-		case 248 /* GeneratorFunction */:
-		case 249 /* GeneratorFunctionDeclaration */:
-		case 287 /* ClassStaticBlock */:
-		case 410 /* AmbientDeclarationGlobal */:
-		case 489 /* ConstructorDeclaration */:
-			return slot === 'body' ? 209 /* StatementBlock */ : undefined;
-		case 255 /* NewExpression */:
-			return slot === 'arguments' ? 282 /* Arguments */ : undefined;
-		case 286 /* FormalParameters */:
-			return slot === 'elements' ? 373 /* FormalParametersElements */ : undefined;
-		case 291 /* Pair */:
-		case 292 /* PairPattern */:
-			return slot === 'key' ? 422 /* StringDouble */ : undefined;
-		case 310 /* Module */:
-		case 311 /* InternalModule */:
-		case 469 /* MethodDefinitionPlain */:
-		case 470 /* MethodDefinitionGetter */:
-		case 471 /* MethodDefinitionSetter */:
-			return slot === 'name' ? 422 /* StringDouble */ : slot === 'body' ? 209 /* StatementBlock */ : undefined;
-		case 319 /* EnumAssignment */:
-		case 357 /* PropertySignature */:
-		case 374 /* EnumBodyElementName */:
-		case 472 /* MethodSignaturePlain */:
-		case 473 /* MethodSignatureGetter */:
-		case 474 /* MethodSignatureSetter */:
-		case 477 /* AbstractMethodSignaturePlain */:
-		case 478 /* AbstractMethodSignatureGetter */:
-		case 479 /* AbstractMethodSignatureSetter */:
-		case 480 /* PublicFieldDefinitionPlain */:
-		case 481 /* PublicFieldDefinitionAccessor */:
-		case 482 /* PublicFieldDefinitionAccessorDefinite */:
-			return slot === 'name' ? 422 /* StringDouble */ : undefined;
-		case 345 /* TypeQuerySubscriptExpression */:
-			return slot === 'index' ? 422 /* StringDouble */ : undefined;
-		case 350 /* LiteralType */:
-			return slot === 'content' ? 422 /* StringDouble */ : undefined;
-		case 391 /* ImportType */:
+		case 194 /* NamespaceExport */:
+			return slot === 'moduleExportName' ? 436 /* StringDouble */ : undefined;
+		case 196 /* ExportSpecifier */:
+			return slot === 'local' || slot === 'name' ? 436 /* StringDouble */ : undefined;
+		case 200 /* ImportStatement */:
+			return slot === 'moduleSpecifier' ? 436 /* StringDouble */ : undefined;
+		case 201 /* ImportClause */:
+		case 384 /* ImportClauseGroup */:
+			return slot === 'content' ? 204 /* NamedImports */ : undefined;
+		case 205 /* ImportSpecifier */:
+			return slot === 'export' ? 436 /* StringDouble */ : undefined;
+		case 222 /* TryStatement */:
+		case 234 /* CatchClause */:
+		case 235 /* FinallyClause */:
+		case 250 /* FunctionExpression */:
+		case 251 /* FunctionDeclaration */:
+		case 252 /* GeneratorFunction */:
+		case 253 /* GeneratorFunctionDeclaration */:
+		case 291 /* ClassStaticBlock */:
+		case 388 /* GlobalModuleDeclaration */:
+		case 408 /* ConstructorDeclaration */:
+			return slot === 'body' ? 213 /* StatementBlock */ : undefined;
+		case 259 /* NewExpression */:
+			return slot === 'arguments' ? 286 /* Arguments */ : undefined;
+		case 290 /* FormalParameters */:
+			return slot === 'elements' ? 377 /* FormalParametersElements */ : undefined;
+		case 295 /* Pair */:
+		case 296 /* PairPattern */:
+			return slot === 'key' ? 436 /* StringDouble */ : undefined;
+		case 314 /* Module */:
+			return slot === 'name' ? 436 /* StringDouble */ : slot === 'body' ? 389 /* ModuleBlock */ : undefined;
+		case 315 /* InternalModule */:
+		case 483 /* MethodDefinitionPlain */:
+		case 484 /* MethodDefinitionGetter */:
+		case 485 /* MethodDefinitionSetter */:
+			return slot === 'name' ? 436 /* StringDouble */ : slot === 'body' ? 213 /* StatementBlock */ : undefined;
+		case 323 /* EnumAssignment */:
+		case 361 /* PropertySignature */:
+		case 378 /* EnumBodyElementName */:
+		case 486 /* MethodSignaturePlain */:
+		case 487 /* MethodSignatureGetter */:
+		case 488 /* MethodSignatureSetter */:
+		case 492 /* AbstractMethodSignaturePlain */:
+		case 493 /* AbstractMethodSignatureGetter */:
+		case 494 /* AbstractMethodSignatureSetter */:
+		case 495 /* PublicFieldDefinitionPlain */:
+		case 496 /* PublicFieldDefinitionAccessor */:
+		case 497 /* PublicFieldDefinitionAccessorDefinite */:
+			return slot === 'name' ? 436 /* StringDouble */ : undefined;
+		case 349 /* TypeQuerySubscriptExpression */:
+			return slot === 'index' ? 436 /* StringDouble */ : undefined;
+		case 354 /* LiteralType */:
+			return slot === 'content' ? 436 /* StringDouble */ : undefined;
+		case 392 /* ReexportSpecifier */:
+			return slot === 'export' || slot === 'name' ? 436 /* StringDouble */ : undefined;
+		case 402 /* ImportType */:
 			return slot === 'source'
-				? 422 /* StringDouble */
+				? 436 /* StringDouble */
 				: slot === 'attributes'
-					? 388 /* ImportTypeAttributes */
+					? 399 /* ImportTypeAttributes */
 					: undefined;
-		case 411 /* ImportStatementClause */:
-		case 431 /* ExportStatementDefaultFromAll */:
-		case 432 /* ExportStatementDefaultFromNamespace */:
-		case 433 /* ExportStatementDefaultFromNamed */:
-			return slot === 'source' ? 422 /* StringDouble */ : undefined;
-		case 415 /* ImportSpecifierRenamed */:
-			return slot === 'export' ? 422 /* StringDouble */ : undefined;
-		case 476 /* ImportAliasExternalModuleReference */:
-			return slot === 'module' ? 422 /* StringDouble */ : undefined;
-		case 495 /* FormalParametersElementsReceiver */:
+		case 429 /* ImportStatementClause */:
+		case 501 /* ExportDeclarationFrom */:
+		case 502 /* ExportDeclarationNamespace */:
+		case 503 /* ExportDeclarationAll */:
+			return slot === 'source' ? 436 /* StringDouble */ : undefined;
+		case 491 /* ImportAliasExternalModuleReference */:
+			return slot === 'module' ? 436 /* StringDouble */ : undefined;
+		case 514 /* FormalParametersElementsReceiver */:
 			return slot === 'formalParametersElementsReceiverGroup'
-				? 496 /* FormalParametersElementsReceiverGroup */
+				? 515 /* FormalParametersElementsReceiverGroup */
 				: undefined;
 	}
 	return undefined;
@@ -4868,8 +5055,8 @@ export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string
 
 export function clearBranch(kind: number, slot: string, clear: (slot: string) => void): void {
 	switch (kind) {
-		case 132 /* NumberFloatPoint */:
-		case 133 /* NumberFloatLeadingPoint */:
+		case 135 /* NumberFloatPoint */:
+		case 136 /* NumberFloatLeadingPoint */:
 			if (slot === 'marker' || slot === 'exponent') {
 				clear('exponentSign');
 				clear('exponent');
@@ -4881,8 +5068,8 @@ export function clearBranch(kind: number, slot: string, clear: (slot: string) =>
 
 export function branchSlots(kind: number): readonly string[] {
 	switch (kind) {
-		case 132 /* NumberFloatPoint */:
-		case 133 /* NumberFloatLeadingPoint */:
+		case 135 /* NumberFloatPoint */:
+		case 136 /* NumberFloatLeadingPoint */:
 			return ['exponentSign', 'exponent', 'marker'];
 	}
 	return [];
@@ -4890,20 +5077,21 @@ export function branchSlots(kind: number): readonly string[] {
 
 export function settingKey(kind: number, slot: string): string | undefined {
 	switch (kind) {
-		case 370 /* ExportSpecifiers */:
-		case 371 /* ImportSpecifiers */:
-		case 373 /* FormalParametersElements */:
-		case 376 /* EnumBodyElements */:
-		case 377 /* Types */:
-		case 378 /* TypeParametersElements */:
-		case 379 /* TupleTypeMembers */:
-		case 385 /* ImportAttributeElements */:
-		case 483 /* ObjectProperties */:
-		case 484 /* ObjectPatternProperties */:
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
+		case 374 /* ExportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
+		case 377 /* FormalParametersElements */:
+		case 380 /* EnumBodyElements */:
+		case 381 /* Types */:
+		case 382 /* TypeParametersElements */:
+		case 383 /* TupleTypeMembers */:
+		case 391 /* ImportAttributeElements */:
+		case 395 /* ReexportSpecifiers */:
+		case 498 /* ObjectProperties */:
+		case 499 /* ObjectPatternProperties */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return slot === 'delimiter' ? '_delimiter' : undefined;
-		case 400 /* ObjectTypeContent */:
+		case 419 /* ObjectTypeContent */:
 			return slot === 'separator' ? '_separator' : slot === 'delimiter' ? '_delimiter' : undefined;
 	}
 	return undefined;
@@ -4911,57 +5099,78 @@ export function settingKey(kind: number, slot: string): string | undefined {
 
 export function itemsSlot(kind: number): string | undefined {
 	switch (kind) {
-		case 191 /* ExportClause */:
+		case 195 /* ExportClause */:
 			return 'exportSpecifiers';
-		case 200 /* NamedImports */:
+		case 204 /* NamedImports */:
 			return 'importSpecifiers';
-		case 236 /* Object */:
-		case 237 /* ObjectPattern */:
+		case 240 /* Object */:
+		case 241 /* ObjectPattern */:
 			return 'properties';
-		case 318 /* EnumBody */:
-		case 358 /* TypeParameters */:
-		case 388 /* ImportTypeAttributes */:
-		case 496 /* FormalParametersElementsReceiverGroup */:
+		case 322 /* EnumBody */:
+		case 362 /* TypeParameters */:
+		case 399 /* ImportTypeAttributes */:
+		case 515 /* FormalParametersElementsReceiverGroup */:
 			return 'elements';
-		case 354 /* TypeArguments */:
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
+		case 358 /* TypeArguments */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return 'types';
-		case 365 /* TupleType */:
+		case 359 /* ObjectType */:
+			return 'members';
+		case 369 /* TupleType */:
 			return 'tupleTypeMembers';
-		case 370 /* ExportSpecifiers */:
-		case 371 /* ImportSpecifiers */:
-		case 373 /* FormalParametersElements */:
-		case 376 /* EnumBodyElements */:
-		case 377 /* Types */:
-		case 378 /* TypeParametersElements */:
-		case 379 /* TupleTypeMembers */:
-		case 385 /* ImportAttributeElements */:
-		case 400 /* ObjectTypeContent */:
-		case 483 /* ObjectProperties */:
-		case 484 /* ObjectPatternProperties */:
+		case 374 /* ExportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
+		case 377 /* FormalParametersElements */:
+		case 380 /* EnumBodyElements */:
+		case 381 /* Types */:
+		case 382 /* TypeParametersElements */:
+		case 383 /* TupleTypeMembers */:
+		case 391 /* ImportAttributeElements */:
+		case 395 /* ReexportSpecifiers */:
+		case 419 /* ObjectTypeContent */:
+		case 498 /* ObjectProperties */:
+		case 499 /* ObjectPatternProperties */:
 			return 'items';
+		case 396 /* ReexportClause */:
+			return 'specifiers';
 	}
 	return undefined;
 }
 
 export function itemWrapper(kind: number): ListViewWrapper | undefined {
 	switch (kind) {
-		case 370 /* ExportSpecifiers */:
+		case 374 /* ExportSpecifiers */:
 			return {
-				kind: 192 /* ExportSpecifier */,
+				kind: 196 /* ExportSpecifier */,
 				content: 'name',
 				decorated: (node, holds) =>
-					holds(node, 'typeOnly', '_type_only', false) || holds(node, 'alias', '_alias', false)
+					holds(node, 'typeOnly', '_type_only', false) || holds(node, 'local', '_local', false)
 			};
-		case 378 /* TypeParametersElements */:
+		case 375 /* ImportSpecifiers */:
 			return {
-				kind: 359 /* TypeParameter */,
+				kind: 205 /* ImportSpecifier */,
+				content: 'name',
+				decorated: (node, holds) =>
+					holds(node, 'typeOnly', '_type_only', false) || holds(node, 'export', '_export', false)
+			};
+		case 382 /* TypeParametersElements */:
+			return {
+				kind: 363 /* TypeParameter */,
 				content: 'name',
 				decorated: (node, holds) =>
 					holds(node, 'const', '_const', false) ||
+					holds(node, 'contravariant', '_contravariant', false) ||
+					holds(node, 'covariant', '_covariant', false) ||
 					holds(node, 'constraint', '_constraint', false) ||
 					holds(node, 'default', '_default', false)
+			};
+		case 395 /* ReexportSpecifiers */:
+			return {
+				kind: 392 /* ReexportSpecifier */,
+				content: 'name',
+				decorated: (node, holds) =>
+					holds(node, 'typeOnly', '_type_only', false) || holds(node, 'export', '_export', false)
 			};
 	}
 	return undefined;
@@ -4969,8 +5178,8 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 
 export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined {
 	switch (kind) {
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return ['types', 'leading'];
 	}
 	return undefined;
@@ -4978,22 +5187,23 @@ export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 
 
 export function shownNames(kind: number): readonly string[] {
 	switch (kind) {
-		case 230 /* CatchClause */:
+		case 234 /* CatchClause */:
 			return ['parameter', 'type'];
-		case 370 /* ExportSpecifiers */:
-		case 371 /* ImportSpecifiers */:
-		case 373 /* FormalParametersElements */:
-		case 376 /* EnumBodyElements */:
-		case 377 /* Types */:
-		case 378 /* TypeParametersElements */:
-		case 379 /* TupleTypeMembers */:
-		case 385 /* ImportAttributeElements */:
-		case 483 /* ObjectProperties */:
-		case 484 /* ObjectPatternProperties */:
-		case 446 /* OrTypeExpression */:
-		case 448 /* AndTypeExpression */:
+		case 374 /* ExportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
+		case 377 /* FormalParametersElements */:
+		case 380 /* EnumBodyElements */:
+		case 381 /* Types */:
+		case 382 /* TypeParametersElements */:
+		case 383 /* TupleTypeMembers */:
+		case 391 /* ImportAttributeElements */:
+		case 395 /* ReexportSpecifiers */:
+		case 498 /* ObjectProperties */:
+		case 499 /* ObjectPatternProperties */:
+		case 453 /* OrTypeExpression */:
+		case 455 /* AndTypeExpression */:
 			return ['delimiter'];
-		case 400 /* ObjectTypeContent */:
+		case 419 /* ObjectTypeContent */:
 			return ['separator', 'delimiter'];
 	}
 	return [];
@@ -5001,7 +5211,7 @@ export function shownNames(kind: number): readonly string[] {
 
 export function checkDraft(kind: number, node: Readonly<Record<string, () => unknown>>, handle: EngineHandle): void {
 	switch (kind) {
-		case 130 /* CommentBlock */:
+		case 133 /* CommentBlock */:
 			checkDelimited(handle, node, _delimited_buildCommentBlock, [node.content!()]);
 			return;
 	}
@@ -5009,82 +5219,87 @@ export function checkDraft(kind: number, node: Readonly<Record<string, () => unk
 
 export function contentSlot(kind: number): string | undefined {
 	switch (kind) {
-		case 370 /* ExportSpecifiers */:
-		case 371 /* ImportSpecifiers */:
-		case 385 /* ImportAttributeElements */:
-		case 483 /* ObjectProperties */:
-		case 484 /* ObjectPatternProperties */:
-		case 378 /* TypeParametersElements */:
-		case 377 /* Types */:
-		case 376 /* EnumBodyElements */:
-		case 400 /* ObjectTypeContent */:
-		case 379 /* TupleTypeMembers */:
-		case 373 /* FormalParametersElements */:
+		case 374 /* ExportSpecifiers */:
+		case 375 /* ImportSpecifiers */:
+		case 391 /* ImportAttributeElements */:
+		case 498 /* ObjectProperties */:
+		case 499 /* ObjectPatternProperties */:
+		case 382 /* TypeParametersElements */:
+		case 381 /* Types */:
+		case 419 /* ObjectTypeContent */:
+		case 380 /* EnumBodyElements */:
+		case 383 /* TupleTypeMembers */:
+		case 395 /* ReexportSpecifiers */:
+		case 377 /* FormalParametersElements */:
 			return 'items';
-		case 422 /* StringDouble */:
-		case 358 /* TypeParameters */:
-		case 286 /* FormalParameters */:
-		case 282 /* Arguments */:
-		case 318 /* EnumBody */:
-		case 272 /* TemplateString */:
+		case 436 /* StringDouble */:
+		case 362 /* TypeParameters */:
+		case 290 /* FormalParameters */:
+		case 286 /* Arguments */:
+		case 322 /* EnumBody */:
+		case 276 /* TemplateString */:
 			return 'elements';
-		case 232 /* ParenthesizedExpression */:
-		case 283 /* Decorator */:
+		case 236 /* ParenthesizedExpression */:
+		case 287 /* Decorator */:
 			return 'expression';
-		case 210 /* ElseClause */:
-		case 231 /* FinallyClause */:
+		case 214 /* ElseClause */:
+		case 235 /* FinallyClause */:
 			return 'body';
-		case 227 /* SwitchBody */:
+		case 231 /* SwitchBody */:
 			return 'cases';
-		case 245 /* ClassHeritage */:
-		case 197 /* ImportClause */:
-		case 380 /* ImportClauseGroup */:
+		case 249 /* ClassHeritage */:
+		case 201 /* ImportClause */:
+		case 384 /* ImportClauseGroup */:
 			return 'content';
-		case 285 /* ClassBody */:
+		case 289 /* ClassBody */:
+		case 549 /* InterfaceBody */:
 			return 'members';
-		case 354 /* TypeArguments */:
-		case 316 /* ExtendsTypeClause */:
-		case 305 /* ExtendsClause */:
-		case 307 /* ImplementsClause */:
+		case 358 /* TypeArguments */:
+		case 320 /* ExtendsTypeClause */:
+		case 309 /* ExtendsClause */:
+		case 311 /* ImplementsClause */:
 			return 'types';
-		case 209 /* StatementBlock */:
+		case 389 /* ModuleBlock */:
+		case 213 /* StatementBlock */:
 			return 'statements';
-		case 326 /* TypeAnnotation */:
-		case 360 /* DefaultType */:
+		case 330 /* TypeAnnotation */:
+		case 364 /* DefaultType */:
 			return 'type';
-		case 191 /* ExportClause */:
-			return 'exportSpecifiers';
-		case 399 /* ForBinding */:
+		case 418 /* ForBinding */:
 			return 'name';
-		case 452 /* SetterParameters */:
+		case 459 /* SetterParameters */:
 			return 'parameter';
+		case 195 /* ExportClause */:
+			return 'exportSpecifiers';
+		case 396 /* ReexportClause */:
+			return 'specifiers';
 	}
 	return undefined;
 }
 
 export function leafText(kind: number, text: string): string | undefined {
 	switch (kind) {
-		case 102 /* UnescapedDoubleStringFragment */:
+		case 107 /* UnescapedDoubleStringFragment */:
 			return D.buildUnescapedDoubleStringFragment$text(text);
-		case 103 /* UnescapedSingleStringFragment */:
+		case 108 /* UnescapedSingleStringFragment */:
 			return D.buildUnescapedSingleStringFragment$text(text);
-		case 109 /* RegexPattern */:
+		case 114 /* RegexPattern */:
 			return D.buildRegexPattern$text(text);
-		case 110 /* RegexFlags */:
+		case 115 /* RegexFlags */:
 			return D.buildRegexFlags$text(text);
 		case 1 /* Identifier */:
 			return D.buildIdentifier$text(text);
-		case 136 /* NumberDecimal */:
+		case 139 /* NumberDecimal */:
 			return D.buildNumberDecimal$text(text);
-		case 174 /* HtmlComment */:
+		case 173 /* HtmlComment */:
 			return D.buildHtmlComment$text(text);
-		case 175 /* JsxText */:
+		case 174 /* JsxText */:
 			return D.buildJsxText$text(text);
-		case 172 /* TemplateChars */:
+		case 171 /* TemplateChars */:
 			return D.buildTemplateChars$text(text);
-		case 173 /* TernaryQmark */:
+		case 172 /* TernaryQmark */:
 			return D.buildTernaryQmark$text(text);
-		case 177 /* ErrorRecovery */:
+		case 176 /* ErrorRecovery */:
 			return D.buildErrorRecovery$text(text);
 	}
 	return undefined;
@@ -5092,9 +5307,9 @@ export function leafText(kind: number, text: string): string | undefined {
 
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
-		case 129 /* CommentLine */:
-		case 130 /* CommentBlock */:
-		case 174 /* HtmlComment */:
+		case 132 /* CommentLine */:
+		case 133 /* CommentBlock */:
+		case 173 /* HtmlComment */:
 			return true;
 	}
 	return false;

@@ -12,8 +12,8 @@ const ts = await createEngine(typescript);
 
 describe('a boolean slot compared after a type-guard filter', () => {
 	const root = ts.parse('export type * from "a";\nexport * from "b";\n');
-	const guarded = () => root.$query().$descendants.filter(ts.is.exportStatementDefaultFrom);
-	const ofType = () => root.$query().$descendants.ofType(ts.kinds.ExportStatementDefaultFrom);
+	const guarded = () => root.$query().$descendants.filter(ts.is.exportDeclaration);
+	const ofType = () => root.$query().$descendants.ofType(ts.kinds.ExportDeclarationAll);
 	const count = (view: Iterable<unknown>) => [...view].length;
 
 	it('selects what the ofType query selects, for eq(true) and eq(false)', () => {
@@ -27,7 +27,7 @@ describe('a boolean slot compared after a type-guard filter', () => {
 			// @ts-expect-error the runtime rejects a token string in a boolean comparison
 			return c.typeOnly.eq('type');
 		});
-		expect(() => [...loose]).toThrow(/export_statement_default_from\.typeOnly/);
+		expect(() => [...loose]).toThrow(/export_declaration_all\.typeOnly/);
 	});
 });
 
@@ -36,7 +36,7 @@ describe.each(['arena', 'object'] as const)('a keyword over the forms of an expo
 	const root = engine.parse('export type * from "a";\nexport * from "b";\nexport default c;\n');
 	const forms = [...root.$query().statements] as readonly { readonly $type: number }[];
 	const subject = slotSubjects(hooks.querySlots);
-	const typeOnly = subject(ts.kinds.ExportStatementDefaultFrom, 'typeOnly');
+	const typeOnly = subject(ts.kinds.ExportDeclarationAll, 'typeOnly');
 	const set: QueryPlan = { op: 'present', ...typeOnly };
 	const plans: readonly QueryPlan[] = [set, { op: 'absent', ...typeOnly }, { op: 'not', of: set }];
 	const answers = [

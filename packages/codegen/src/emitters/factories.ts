@@ -3500,7 +3500,7 @@ function listMakeText(holder: AssembledNonterminal, kind: AssembledNode, nodeMap
 
 function arrayMakeText({ holder, kind, through }: ArrayBuild, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string {
 	const make = listMakeText(holder, kind, nodeMap, kindEntries);
-	return through.length === 0 ? make : `(...items: never[]) => ${through.reduceRight((held, wrapper) => `${wrapper.rawFactoryName}(${held})`, `(${make} as unknown as (...items: never[]) => never)(...items)`)}`;
+	return through.length === 0 ? make : `(...items: never[]) => ${through.reduceRight((held, wrapper) => `${wrapper.rawFactoryName}(${held})`, `((${make}) as unknown as (...items: never[]) => never)(...items)`)}`;
 }
 
 function itemsNameOf(kind: AssembledNode, nodeMap: NodeMap): string {

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, refersTo, references, renderStatements, repeat, seam, slotsPickingTokens, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
+import { doubledFlanks, ADJACENT, DEDENT, DYNAMIC_EDGE, INDENT, MARKER_EDGE, SPACE, bodyEdgeParts, bodySlotOrder, branches, duplicateSlots, edgeChar, equalBodies, gateKeywordSlotSeams, gateOptionalSlotSeams, WORD_SEAM, isExpression, liftGates, mentions, refersTo, references, renderStatements, repeat, seam, sharedBody, slotsPickingTokens, templateOf, tokenSeam, weight, withJoinArm, writesDepth } from '../render-body.ts';
 import { EMPTY, concat, gate, slot, text } from '@sittir/model/render-body';
-import type { Body, IfNode } from '@sittir/model/render-body';
+import type { Body, IfNode, JoinArm } from '@sittir/model/render-body';
 import { DEDENT_TEXT, INDENT_TEXT } from '@sittir/model/spacing';
 
 const bodyOf = (grammar: string, kind: string): Body => {
@@ -540,6 +540,31 @@ describe('join arms', () => {
 	it('keeps the outer arms of two texts it merges and tells armed texts apart', () => {
 		expect(concat(withJoinArm(text('-'), PREVIOUS), withJoinArm(text('>'), NEXT))).toEqual([{ kind: 'text', text: '->', join: { previous: true, next: true } }]);
 		expect(equalBodies(withJoinArm(text('-'), PREVIOUS), text('-'))).toBe(false);
+	});
+
+	it('gives alternatives that differ in the marks of their slots one body with all of them, and other ones none', () => {
+		const chain = (right: Body): Body => concat(slot('left'), text('&&'), right);
+		expect(sharedBody([chain(slot('right')), chain(withJoinArm(slot('right'), NEXT)), chain(withJoinArm(slot('right'), PREVIOUS))])).toEqual(chain(withJoinArm(slot('right'), { previous: true, next: true })));
+		expect(sharedBody([chain(slot('right')), chain(slot('other'))])).toBeUndefined();
+		expect(sharedBody([text('-'), withJoinArm(text('-'), NEXT)])).toBeUndefined();
+	});
+
+	it('gives a text the next side only when it ends in a character the arm names, and a slot the characters themselves', () => {
+		const dots = { previous: true, next: true, ends: '.' } as const;
+		expect(withJoinArm(text('&'), dots)).toEqual([{ kind: 'text', text: '&', join: PREVIOUS }]);
+		expect(withJoinArm(text('&'), { ...NEXT, ends: '.' })).toEqual(text('&'));
+		expect(withJoinArm(text('..'), dots)).toEqual([{ kind: 'text', text: '..', join: { previous: true, next: true } }]);
+		expect(renderStatements(withJoinArm(slot('x'), dots), facts)).toEqual([
+			{ tag: 'joinArm', arm: 'BOTH', ends: '.' },
+			{ tag: 'slot', field: 'x' }
+		]);
+	});
+
+	it('puts two arms together with the characters of both, or with every character when one names none', () => {
+		const armed = (one: JoinArm, other: JoinArm) => withJoinArm(withJoinArm(slot('x'), one), other);
+		expect(armed({ ...NEXT, ends: '.' }, { ...NEXT, ends: '&' })).toEqual([{ kind: 'slot', name: 'x', join: { ...NEXT, ends: '&.' } }]);
+		expect(armed({ ...NEXT, ends: '.' }, PREVIOUS)).toEqual([{ kind: 'slot', name: 'x', join: { previous: true, next: true, ends: '.' } }]);
+		expect(armed({ ...NEXT, ends: '.' }, NEXT)).toEqual([{ kind: 'slot', name: 'x', join: NEXT }]);
 	});
 
 	it('arms a text write from its first text and its last before writing it', () => {

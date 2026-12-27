@@ -368,21 +368,21 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
     let written = |layout: &mut NodeLayout<_>| layout.trivia = Some(sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// node")), ..Default::default() });
     let cases: [(&str, Edit, &str); 3] = [
         ("binary_expression:0", |layout| layout.units.push(UnitSides { slot: "_operator".into(), item: sittir_core::types::ItemIndex(0), trivia: sittir_core::trivia::NodeTrivia { leading: Some(line_comment("// unit")), ..Default::default() } }), "// unit"),
-        ("closure_parameters:0", |layout| assert!(layout.slots.is_empty(), "a read stores no slot layout: the options decide its gaps"), "|p: A, q: B|"),
+        ("closure_parameters_elements:0", |layout| assert!(layout.slots.is_empty(), "a read stores no slot layout: the options decide its gaps"), "p: A, q: B"),
         (
-            "closure_parameters:0",
+            "closure_parameters_elements:0",
             |layout| {
                 let (space, tight) = (sittir_rust::render::kind_ids::_SPACE, sittir_rust::render::kind_ids::_TIGHT);
-                layout.slots = vec![sittir_core::layout::SlotLayout { slot: "_parameters".into(), before: Some(space), after: Some(tight), ..Default::default() }];
+                layout.slots = vec![sittir_core::layout::SlotLayout { slot: "_item".into(), before: Some(space), after: Some(tight), ..Default::default() }];
             },
-            "|p: A ,q: B|",
+            "p: A ,q: B",
         ),
     ];
     let options = sittir_rust::render::options::defaults();
     for (kind, edit, expected) in cases {
         let tree = parsed(sittir_rust::RustGrammar, options.clone(), REBUILT);
         let mut node: AnyNode = tree.read(nth_of_kind(&tree, kind), Depth::ONE).expect("a node");
-        let (AnyNode::BinaryExpression(sittir_rust::render::node::BinaryExpressionNode { layout, .. }) | AnyNode::ClosureParameters(sittir_rust::render::node::ClosureParametersNode { layout, .. })) = &mut node else { panic!("a node of {kind}") };
+        let (AnyNode::BinaryExpression(sittir_rust::render::node::BinaryExpressionNode { layout, .. }) | AnyNode::ClosureParametersElements(sittir_rust::render::node::ClosureParametersElementsNode { layout, .. })) = &mut node else { panic!("a node of {kind}") };
         rebuilt_layout(layout);
         let layout = layout.as_mut().expect("a read node names itself");
         written(layout);

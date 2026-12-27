@@ -102,6 +102,7 @@ export function buildExpressionStatement$data(
 		| T.LoopExpression
 		| T.ForExpression
 		| T.ConstBlock
+		| T.LabeledBlock
 	>
 ): Pick<T.ExpressionStatement, '_content'> {
 	const _content = value;
@@ -204,6 +205,7 @@ export function buildNonSpecialToken$data(
 		| TSKindId.EqGt
 		| TSKindId.Pound
 		| TSKindId.Qmark
+		| TSKindId.Tilde
 		| TSKindId.Squote
 		| TSKindId.AsKeyword
 		| TSKindId.AsyncKeyword
@@ -479,20 +481,25 @@ export function buildConstItem$data(
 export function buildStaticItem$data(
 	config: T.StaticItem.Config,
 	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
-): Pick<T.StaticItem, '_visibility_modifier' | '_by_reference' | '_mutable' | '_name' | '_type' | '_value'> {
+): Pick<
+	T.StaticItem,
+	'_visibility_modifier' | '_unsafe' | '_safe' | '_by_reference' | '_mutable' | '_name' | '_type' | '_value'
+> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
 		(v: never) => buildVisibilityModifier(v),
 		TSKindId.VisibilityModifier
 	);
+	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _safe = strictBooleanStorage(config.safe);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _name = config.name;
 	const _type = kindIdStorage<NonNullable<T.StaticItem['_type']>>(config.type);
 	const _value = kindIdStorage<NonNullable<T.StaticItem['_value']>>(config.value);
-	return { _visibility_modifier, _by_reference, _mutable, _name, _type, _value } as unknown as Pick<
+	return { _visibility_modifier, _unsafe, _safe, _by_reference, _mutable, _name, _type, _value } as unknown as Pick<
 		T.StaticItem,
-		'_visibility_modifier' | '_by_reference' | '_mutable' | '_name' | '_type' | '_value'
+		'_visibility_modifier' | '_unsafe' | '_safe' | '_by_reference' | '_mutable' | '_name' | '_type' | '_value'
 	>;
 }
 
@@ -584,7 +591,7 @@ export function buildFunctionItem$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.Parameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
@@ -634,6 +641,7 @@ export function buildFunctionSignatureItem$data(
 	| '_const'
 	| '_async'
 	| '_unsafe'
+	| '_safe'
 	| '_extern'
 	| '_name'
 	| '_type_parameters'
@@ -650,6 +658,7 @@ export function buildFunctionSignatureItem$data(
 	const _const = strictBooleanStorage(config.const);
 	const _async = strictBooleanStorage(config.async);
 	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _safe = strictBooleanStorage(config.safe);
 	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -664,7 +673,7 @@ export function buildFunctionSignatureItem$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.Parameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
@@ -676,6 +685,7 @@ export function buildFunctionSignatureItem$data(
 		_const,
 		_async,
 		_unsafe,
+		_safe,
 		_extern,
 		_name,
 		_type_parameters,
@@ -689,6 +699,7 @@ export function buildFunctionSignatureItem$data(
 		| '_const'
 		| '_async'
 		| '_unsafe'
+		| '_safe'
 		| '_extern'
 		| '_name'
 		| '_type_parameters'
@@ -1060,15 +1071,20 @@ export function buildGenericFunction$data(
 	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericFunction, '_function' | '_type_arguments'> {
 	const _function = config.function;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	return { _function, _type_arguments } as unknown as Pick<T.GenericFunction, '_function' | '_type_arguments'>;
 }
@@ -1079,15 +1095,20 @@ export function buildGenericType$data(
 	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericType, '_type' | '_type_arguments'> {
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	return { _type, _type_arguments } as unknown as Pick<T.GenericType, '_type' | '_type_arguments'>;
 }
@@ -1098,15 +1119,20 @@ export function buildGenericTypeWithTurbofish$data(
 	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericTypeWithTurbofish, '_type' | '_type_arguments'> {
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	return { _type, _type_arguments } as unknown as Pick<T.GenericTypeWithTurbofish, '_type' | '_type_arguments'>;
 }
@@ -1121,29 +1147,18 @@ export function buildUseBounds$data(value: Admit<T.UseBoundsElements> | undefine
 	return { _bounds } as unknown as Pick<T.UseBounds, '_bounds'>;
 }
 
-export function buildTypeArguments$data(value: Admit<T.TypeArgumentsElements>): Pick<T.TypeArguments, '_elements'> {
+export function buildTypeArguments$data(
+	value: Admit<T.TypeArgumentsElements> | undefined
+): Pick<T.TypeArguments, '_elements'> {
 	const _elements = hydrateStored(value);
 	return { _elements } as unknown as Pick<T.TypeArguments, '_elements'>;
 }
 
 export function buildTypeBinding$data(
-	config: T.TypeBinding.Config,
-	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
-	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
+	config: T.TypeBinding.Config
 ): Pick<T.TypeBinding, '_associated_type' | '_type_arguments' | '_type'> {
 	const _associated_type = config.associatedType;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-							? (v as never)
-							: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeArguments
-	);
+	const _type_arguments = config.typeArguments;
 	const _type = kindIdStorage<NonNullable<T.TypeBinding['_type']>>(config.type);
 	return { _associated_type, _type_arguments, _type } as unknown as Pick<
 		T.TypeBinding,
@@ -1465,56 +1480,9 @@ export function buildConstBlock$data(value: Admit<T.Block> | undefined): Pick<T.
 }
 
 export function buildClosureParameters$data(
-	children: Admit<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]>,
-	buildClosureParameter: (...args: any[]) => T.ClosureParameter.Bound
+	value: Admit<T.ClosureParametersElements> | undefined
 ): Pick<T.ClosureParameters, '_parameters'> {
-	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(
-		rejectBareText(children, 'ClosureParameters.parameters', 'a built ClosureParameter / Parameter'),
-		(kind, v) => {
-			switch (kind) {
-				case 329:
-				case 330:
-				case 147:
-				case 148:
-				case 149:
-				case 150:
-				case 145:
-				case 146:
-				case 118:
-				case 119:
-				case 141:
-				case 142:
-				case 143:
-				case 144:
-				case 162:
-				case 327:
-				case 1:
-				case 260:
-				case 312:
-				case 313:
-				case 315:
-				case 316:
-				case 321:
-				case 314:
-				case 322:
-				case 323:
-				case 318:
-				case 319:
-				case 487:
-				case 490:
-				case 438:
-				case 439:
-				case 423:
-				case 424:
-				case 422:
-				case 441:
-				case 442:
-					return buildClosureParameter(v as never);
-				default:
-					return v;
-			}
-		}
-	);
+	const _parameters = hydrateStored(value);
 	return { _parameters } as unknown as Pick<T.ClosureParameters, '_parameters'>;
 }
 
@@ -1587,14 +1555,10 @@ export function buildTryBlock$data(value: Admit<T.Block> | undefined): Pick<T.Tr
 
 export function buildBlock$data(
 	config: Partial<T.Block.Config>
-): Pick<T.Block, '_label' | '_statements' | '_trailing_expression'> {
-	const _label = config.label;
+): Pick<T.Block, '_statements' | '_trailing_expression'> {
 	const _statements = listStorage<NonNullable<T.Block['_statements']>>(config.statements ?? [], kindIdStorage);
 	const _trailing_expression = kindIdStorage<NonNullable<T.Block['_trailing_expression']>>(config.trailingExpression);
-	return { _label, _statements, _trailing_expression } as unknown as Pick<
-		T.Block,
-		'_label' | '_statements' | '_trailing_expression'
-	>;
+	return { _statements, _trailing_expression } as unknown as Pick<T.Block, '_statements' | '_trailing_expression'>;
 }
 
 export function buildGenericPattern$data(
@@ -1603,15 +1567,20 @@ export function buildGenericPattern$data(
 	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericPattern, '_type' | '_type_arguments'> {
 	const _type = config.type;
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			buildTypeArguments(
-				isNodeOfKind(v, TSKindId.TypeArgumentsElements)
-					? (v as never)
-					: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
-			),
-		TSKindId.TypeArguments
+	const _type_arguments = orDefault(
+		wrapHoisted(
+			config.typeArguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildTypeArguments()
+					: buildTypeArguments(
+							isNodeOfKind(v, TSKindId.TypeArgumentsElements)
+								? (v as never)
+								: (buildTypeArgumentsElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.TypeArguments
+		),
+		() => buildTypeArguments()
 	);
 	return { _type, _type_arguments } as unknown as Pick<T.GenericPattern, '_type' | '_type_arguments'>;
 }
@@ -2064,6 +2033,69 @@ export function buildSliceType$data(value: Admit<T.Type>): Pick<T.SliceType, '_e
 	return { _element } as unknown as Pick<T.SliceType, '_element'>;
 }
 
+export function buildClosureParametersElements$data(
+	elements: NonEmptyArray<Admit<T.ClosureParameter | T.Parameter | T.ClosureParameter.Types>>,
+	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
+	buildClosureParameter: (...args: any[]) => T.ClosureParameter.Bound
+): Pick<T.ClosureParametersElements, '_item' | '_delimiter'> {
+	const _item = admitAliasContent<NonEmptyArray<T.ClosureParameter | T.Parameter>>(
+		rejectBareText(elements, 'ClosureParametersElements.items', 'a built ClosureParameter / Parameter'),
+		(kind, v) => {
+			switch (kind) {
+				case 332:
+				case 333:
+				case 149:
+				case 150:
+				case 151:
+				case 152:
+				case 147:
+				case 148:
+				case 118:
+				case 119:
+				case 143:
+				case 144:
+				case 145:
+				case 146:
+				case 164:
+				case 330:
+				case 1:
+				case 263:
+				case 315:
+				case 316:
+				case 318:
+				case 319:
+				case 324:
+				case 317:
+				case 325:
+				case 326:
+				case 321:
+				case 322:
+				case 497:
+				case 500:
+				case 440:
+				case 441:
+				case 429:
+				case 430:
+				case 428:
+					return buildClosureParameter(v as never);
+				default:
+					return v;
+			}
+		}
+	);
+	const _delimiter = options.delimiter;
+	return { _item, _delimiter } as unknown as Pick<T.ClosureParametersElements, '_item' | '_delimiter'>;
+}
+
+export function buildLabeledBlock$data(
+	config: T.LabeledBlock.Config,
+	buildBlock: (...args: any[]) => T.Block.Bound
+): Pick<T.LabeledBlock, '_label' | '_body'> {
+	const _label = config.label;
+	const _body = orDefault(config.body, () => buildBlock());
+	return { _label, _body } as unknown as Pick<T.LabeledBlock, '_label' | '_body'>;
+}
+
 export function buildAttributedElement$data(
 	config: T.AttributedElement.Config,
 	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
@@ -2093,6 +2125,17 @@ export function buildTupleExpressionElements$data(
 	if (elements.length === 1 && _delimiter === Delimiter.None)
 		refuseLoneDelimiter('tuple_expression_elements', 'trailing');
 	return { _item, _delimiter } as unknown as Pick<T.TupleExpressionElements, '_item' | '_delimiter'>;
+}
+
+export function buildAttributedParameter$data(
+	config: T.AttributedParameter.Config,
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
+): Pick<T.AttributedParameter, '_attributes' | '_content'> {
+	const _attributes = listStorage<NonNullable<T.AttributedParameter['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
+	const _content = kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content);
+	return { _attributes, _content } as unknown as Pick<T.AttributedParameter, '_attributes' | '_content'>;
 }
 
 export function buildIntegerLiteralDecimal$data(
@@ -2311,6 +2354,7 @@ export function buildAttributeInput$data(
 export function buildClosureExpressionBlock$data(
 	config: Partial<T.ClosureExpressionBlock.Config>,
 	buildClosureParameters: (...args: any[]) => T.ClosureParameters.Bound,
+	buildClosureParametersElements: (...args: any[]) => T.ClosureParametersElements.Bound,
 	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.ClosureExpressionBlock, '_static' | '_async' | '_move' | '_parameters' | '_return_type' | '_body'> {
 	const _static = strictBooleanStorage(config.static);
@@ -2322,7 +2366,11 @@ export function buildClosureExpressionBlock$data(
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildClosureParameters()
-					: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+					: buildClosureParameters(
+							isNodeOfKind(v, TSKindId.ClosureParametersElements)
+								? (v as never)
+								: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.ClosureParameters
 		),
 		() => buildClosureParameters()
@@ -2337,7 +2385,8 @@ export function buildClosureExpressionBlock$data(
 
 export function buildClosureExpressionExpr$data(
 	config: T.ClosureExpressionExpr.Config,
-	buildClosureParameters: (...args: any[]) => T.ClosureParameters.Bound
+	buildClosureParameters: (...args: any[]) => T.ClosureParameters.Bound,
+	buildClosureParametersElements: (...args: any[]) => T.ClosureParametersElements.Bound
 ): Pick<T.ClosureExpressionExpr, '_static' | '_async' | '_move' | '_parameters' | '_body'> {
 	const _static = strictBooleanStorage(config.static);
 	const _async = strictBooleanStorage(config.async);
@@ -2348,7 +2397,11 @@ export function buildClosureExpressionExpr$data(
 			(v: readonly never[]) =>
 				v.length === 0
 					? buildClosureParameters()
-					: (buildClosureParameters as unknown as (...items: never[]) => never)(...(v as never[])),
+					: buildClosureParameters(
+							isNodeOfKind(v, TSKindId.ClosureParametersElements)
+								? (v as never)
+								: (buildClosureParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.ClosureParameters
 		),
 		() => buildClosureParameters()
@@ -2431,7 +2484,7 @@ export function buildFunctionTypeTrait$data(
 	buildParameters: (...args: any[]) => T.Parameters.Bound
 ): Pick<T.FunctionTypeTrait, '_trait' | '_parameters' | '_return_type'> {
 	const _trait = config.trait;
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.Parameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
@@ -2462,7 +2515,7 @@ export function buildFunctionTypePointer$data(
 	);
 	const _unsafe = strictBooleanStorage(config.unsafe);
 	const _extern = config.extern;
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.Parameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
@@ -2590,10 +2643,17 @@ export function buildRangeExpressionLowerBounded$data(
 }
 
 export function buildRangeExpressionUpperBounded$data(
-	value: Admit<T.Expression>
-): Pick<T.RangeExpressionUpperBounded, '_end'> {
-	const _end = kindIdStorage<NonNullable<T.RangeExpressionUpperBounded['_end']>>(value);
-	return { _end } as unknown as Pick<T.RangeExpressionUpperBounded, '_end'>;
+	config:
+		| (OmitEach<ConfigOf<T.RangeExpressionUpperBounded>, 'operator'> & { readonly operator?: never })
+		| ConfigOf<T.RangeExpressionUpperBounded>
+): Pick<T.RangeExpressionUpperBounded, '_operator' | '_end'> {
+	const _pinned: Partial<ConfigOf<T.RangeExpressionUpperBounded>> = config;
+	const _operator =
+		_pinned.operator === undefined
+			? (TSKindId.DotDot as const)
+			: kindIdStorage<NonNullable<T.RangeExpressionUpperBounded['_operator']>>(_pinned.operator);
+	const _end = kindIdStorage<NonNullable<T.RangeExpressionUpperBounded['_end']>>(config.end);
+	return { _operator, _end } as unknown as Pick<T.RangeExpressionUpperBounded, '_operator' | '_end'>;
 }
 
 export function buildExpressionStatementTerminated$data(
@@ -2690,27 +2750,35 @@ export function buildDelimTokenTreeBrace$data(
 }
 
 export function buildFieldPatternShorthand$data(
-	config: T.FieldPatternShorthand.Config
-): Pick<T.FieldPatternShorthand, '_by_reference' | '_mutable' | '_member'> {
+	config: T.FieldPatternShorthand.Config,
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
+): Pick<T.FieldPatternShorthand, '_attributes' | '_by_reference' | '_mutable' | '_member'> {
+	const _attributes = listStorage<NonNullable<T.FieldPatternShorthand['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _member = config.member;
-	return { _by_reference, _mutable, _member } as unknown as Pick<
+	return { _attributes, _by_reference, _mutable, _member } as unknown as Pick<
 		T.FieldPatternShorthand,
-		'_by_reference' | '_mutable' | '_member'
+		'_attributes' | '_by_reference' | '_mutable' | '_member'
 	>;
 }
 
 export function buildFieldPatternNamed$data(
-	config: T.FieldPatternNamed.Config
-): Pick<T.FieldPatternNamed, '_by_reference' | '_mutable' | '_member' | '_pattern'> {
+	config: T.FieldPatternNamed.Config,
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
+): Pick<T.FieldPatternNamed, '_attributes' | '_by_reference' | '_mutable' | '_member' | '_pattern'> {
+	const _attributes = listStorage<NonNullable<T.FieldPatternNamed['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
+	);
 	const _by_reference = strictBooleanStorage(config.byReference);
 	const _mutable = strictBooleanStorage(config.mutable);
 	const _member = config.member;
 	const _pattern = kindIdStorage<NonNullable<T.FieldPatternNamed['_pattern']>>(config.pattern);
-	return { _by_reference, _mutable, _member, _pattern } as unknown as Pick<
+	return { _attributes, _by_reference, _mutable, _member, _pattern } as unknown as Pick<
 		T.FieldPatternNamed,
-		'_by_reference' | '_mutable' | '_member' | '_pattern'
+		'_attributes' | '_by_reference' | '_mutable' | '_member' | '_pattern'
 	>;
 }
 
@@ -2794,134 +2862,6 @@ export function buildRangePatternLowerBounded$data(
 	return { _start } as unknown as Pick<T.RangePatternLowerBounded, '_start'>;
 }
 
-export function buildStructItemNamed$data(
-	config: T.StructItemNamed.Config,
-	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
-	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
-	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
-	buildFieldDeclarationList: (...args: any[]) => T.FieldDeclarationList.Bound,
-	buildFieldDeclarationListElements: (...args: any[]) => T.FieldDeclarationListElements.Bound
-): Pick<T.StructItemNamed, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
-	const _visibility_modifier = wrapHoisted(
-		config.visibilityModifier,
-		(v: never) => buildVisibilityModifier(v),
-		TSKindId.VisibilityModifier
-	);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						isNodeOfKind(v, TSKindId.TypeParametersElements)
-							? (v as never)
-							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _where_clause = config.whereClause;
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildFieldDeclarationList()
-					: buildFieldDeclarationList(
-							isNodeOfKind(v, TSKindId.FieldDeclarationListElements)
-								? (v as never)
-								: (buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						),
-			TSKindId.FieldDeclarationList
-		),
-		() => buildFieldDeclarationList()
-	);
-	return { _visibility_modifier, _name, _type_parameters, _where_clause, _body } as unknown as Pick<
-		T.StructItemNamed,
-		'_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'
-	>;
-}
-
-export function buildStructItemTuple$data(
-	config: T.StructItemTuple.Config,
-	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
-	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
-	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
-	buildOrderedFieldDeclarationList: (...args: any[]) => T.OrderedFieldDeclarationList.Bound,
-	buildOrderedFieldDeclarationListElements: (...args: any[]) => T.OrderedFieldDeclarationListElements.Bound
-): Pick<T.StructItemTuple, '_visibility_modifier' | '_name' | '_type_parameters' | '_body' | '_where_clause'> {
-	const _visibility_modifier = wrapHoisted(
-		config.visibilityModifier,
-		(v: never) => buildVisibilityModifier(v),
-		TSKindId.VisibilityModifier
-	);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						isNodeOfKind(v, TSKindId.TypeParametersElements)
-							? (v as never)
-							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildOrderedFieldDeclarationList()
-					: buildOrderedFieldDeclarationList(
-							isNodeOfKind(v, TSKindId.OrderedFieldDeclarationListElements)
-								? (v as never)
-								: (buildOrderedFieldDeclarationListElements as unknown as (...items: never[]) => never)(
-										...(v as never[])
-									)
-						),
-			TSKindId.OrderedFieldDeclarationList
-		),
-		() => buildOrderedFieldDeclarationList()
-	);
-	const _where_clause = config.whereClause;
-	return { _visibility_modifier, _name, _type_parameters, _body, _where_clause } as unknown as Pick<
-		T.StructItemTuple,
-		'_visibility_modifier' | '_name' | '_type_parameters' | '_body' | '_where_clause'
-	>;
-}
-
-export function buildStructItemUnit$data(
-	config: T.StructItemUnit.Config,
-	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
-	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
-	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound
-): Pick<T.StructItemUnit, '_visibility_modifier' | '_name' | '_type_parameters'> {
-	const _visibility_modifier = wrapHoisted(
-		config.visibilityModifier,
-		(v: never) => buildVisibilityModifier(v),
-		TSKindId.VisibilityModifier
-	);
-	const _name = config.name;
-	const _type_parameters = wrapHoisted(
-		config.typeParameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeParameters(
-						isNodeOfKind(v, TSKindId.TypeParametersElements)
-							? (v as never)
-							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeParameters
-	);
-	return { _visibility_modifier, _name, _type_parameters } as unknown as Pick<
-		T.StructItemUnit,
-		'_visibility_modifier' | '_name' | '_type_parameters'
-	>;
-}
-
 export function buildAttributedFieldDeclaration$data(
 	config: T.AttributedFieldDeclaration.Config,
 	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
@@ -2948,19 +2888,6 @@ export function buildAttributedEnumVariant$data(
 		T.AttributedEnumVariant,
 		'_attribute_item' | '_enum_variant'
 	>;
-}
-
-export function buildAttributedParameter$data(
-	config: T.AttributedParameter.Config,
-	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
-): Pick<T.AttributedParameter, '_attribute_item' | '_content'> {
-	const _attribute_item = wrapHoisted(
-		config.attributeItem,
-		(v: never) => buildAttributeItem(v),
-		TSKindId.AttributeItem
-	);
-	const _content = kindIdStorage<NonNullable<T.AttributedParameter['_content']>>(config.content);
-	return { _attribute_item, _content } as unknown as Pick<T.AttributedParameter, '_attribute_item' | '_content'>;
 }
 
 export function buildArgument$data(
@@ -3068,6 +2995,135 @@ export function buildArrayExpressionList$data(
 ): Pick<T.ArrayExpressionList, '_elements'> {
 	const _elements = hydrateStored(value);
 	return { _elements } as unknown as Pick<T.ArrayExpressionList, '_elements'>;
+}
+
+export function buildStructItemNamed$data(
+	config: T.StructItemNamed.Config,
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildFieldDeclarationList: (...args: any[]) => T.FieldDeclarationList.Bound,
+	buildFieldDeclarationListElements: (...args: any[]) => T.FieldDeclarationListElements.Bound
+): Pick<T.StructItemNamed, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
+	const _visibility_modifier = wrapHoisted(
+		config.visibilityModifier,
+		(v: never) => buildVisibilityModifier(v),
+		TSKindId.VisibilityModifier
+	);
+	const _name = config.name;
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _where_clause = config.whereClause;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildFieldDeclarationList()
+					: buildFieldDeclarationList(
+							isNodeOfKind(v, TSKindId.FieldDeclarationListElements)
+								? (v as never)
+								: (buildFieldDeclarationListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.FieldDeclarationList
+		),
+		() => buildFieldDeclarationList()
+	);
+	return { _visibility_modifier, _name, _type_parameters, _where_clause, _body } as unknown as Pick<
+		T.StructItemNamed,
+		'_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'
+	>;
+}
+
+export function buildStructItemTuple$data(
+	config: T.StructItemTuple.Config,
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildOrderedFieldDeclarationList: (...args: any[]) => T.OrderedFieldDeclarationList.Bound,
+	buildOrderedFieldDeclarationListElements: (...args: any[]) => T.OrderedFieldDeclarationListElements.Bound
+): Pick<T.StructItemTuple, '_visibility_modifier' | '_name' | '_type_parameters' | '_body' | '_where_clause'> {
+	const _visibility_modifier = wrapHoisted(
+		config.visibilityModifier,
+		(v: never) => buildVisibilityModifier(v),
+		TSKindId.VisibilityModifier
+	);
+	const _name = config.name;
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildOrderedFieldDeclarationList()
+					: buildOrderedFieldDeclarationList(
+							isNodeOfKind(v, TSKindId.OrderedFieldDeclarationListElements)
+								? (v as never)
+								: (buildOrderedFieldDeclarationListElements as unknown as (...items: never[]) => never)(
+										...(v as never[])
+									)
+						),
+			TSKindId.OrderedFieldDeclarationList
+		),
+		() => buildOrderedFieldDeclarationList()
+	);
+	const _where_clause = config.whereClause;
+	return { _visibility_modifier, _name, _type_parameters, _body, _where_clause } as unknown as Pick<
+		T.StructItemTuple,
+		'_visibility_modifier' | '_name' | '_type_parameters' | '_body' | '_where_clause'
+	>;
+}
+
+export function buildStructItemUnit$data(
+	config: T.StructItemUnit.Config,
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound
+): Pick<T.StructItemUnit, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause'> {
+	const _visibility_modifier = wrapHoisted(
+		config.visibilityModifier,
+		(v: never) => buildVisibilityModifier(v),
+		TSKindId.VisibilityModifier
+	);
+	const _name = config.name;
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeParameters(
+						isNodeOfKind(v, TSKindId.TypeParametersElements)
+							? (v as never)
+							: (buildTypeParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.TypeParameters
+	);
+	const _where_clause = config.whereClause;
+	return { _visibility_modifier, _name, _type_parameters, _where_clause } as unknown as Pick<
+		T.StructItemUnit,
+		'_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause'
+	>;
 }
 
 export function buildAttributedTypeParameter$data(
@@ -3195,17 +3251,12 @@ export function buildReceiverParameterDeclaration$data(
 export function buildAttributedParameterReceiver$data(
 	config: T.AttributedParameterReceiver.Config,
 	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
-): Pick<T.AttributedParameterReceiver, '_attribute_item' | '_content'> {
-	const _attribute_item = wrapHoisted(
-		config.attributeItem,
-		(v: never) => buildAttributeItem(v),
-		TSKindId.AttributeItem
+): Pick<T.AttributedParameterReceiver, '_attributes' | '_content'> {
+	const _attributes = listStorage<NonNullable<T.AttributedParameterReceiver['_attributes']>>(
+		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
 	);
 	const _content = config.content;
-	return { _attribute_item, _content } as unknown as Pick<
-		T.AttributedParameterReceiver,
-		'_attribute_item' | '_content'
-	>;
+	return { _attributes, _content } as unknown as Pick<T.AttributedParameterReceiver, '_attributes' | '_content'>;
 }
 
 export function buildParametersElementsReceiver$data(
@@ -3309,7 +3360,7 @@ export function buildMacroType$data(config: T.MacroType.Config): Pick<T.MacroTyp
 	return { _callee, _arguments } as unknown as Pick<T.MacroType, '_callee' | '_arguments'>;
 }
 
-export function buildClosureParameter$data(value: Admit<T.Pattern>): Pick<T.ClosureParameter, '_content'> {
+export function buildClosureParameter$data(value: Admit<T.PatternNoTopAlt>): Pick<T.ClosureParameter, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.ClosureParameter['_content']>>(value);
 	return { _content } as unknown as Pick<T.ClosureParameter, '_content'>;
 }
@@ -3370,7 +3421,7 @@ export function buildMethodDeclaration$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.Parameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
@@ -3420,6 +3471,7 @@ export function buildSignatureMethodDeclaration$data(
 	| '_const'
 	| '_async'
 	| '_unsafe'
+	| '_safe'
 	| '_extern'
 	| '_name'
 	| '_type_parameters'
@@ -3436,6 +3488,7 @@ export function buildSignatureMethodDeclaration$data(
 	const _const = strictBooleanStorage(config.const);
 	const _async = strictBooleanStorage(config.async);
 	const _unsafe = strictBooleanStorage(config.unsafe);
+	const _safe = strictBooleanStorage(config.safe);
 	const _extern = config.extern;
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -3450,7 +3503,7 @@ export function buildSignatureMethodDeclaration$data(
 					),
 		TSKindId.TypeParameters
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.Parameters.Bound>(
 		wrapHoisted(config.parameters, (v: never) => buildParameters(v), TSKindId.Parameters),
 		() => buildParameters()
 	);
@@ -3462,6 +3515,7 @@ export function buildSignatureMethodDeclaration$data(
 		_const,
 		_async,
 		_unsafe,
+		_safe,
 		_extern,
 		_name,
 		_type_parameters,
@@ -3475,6 +3529,7 @@ export function buildSignatureMethodDeclaration$data(
 		| '_const'
 		| '_async'
 		| '_unsafe'
+		| '_safe'
 		| '_extern'
 		| '_name'
 		| '_type_parameters'

@@ -106,8 +106,6 @@ export function place0<T>(value: T): T {
 
 export function place1<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ImmediateIdentifier:
-			return buildCapture(value as never) as T;
 		case TSKindId.StringContent:
 			return buildString(value as never) as T;
 		default:
@@ -120,8 +118,6 @@ export function placeListElement<T>(value: T): T {
 		case TSKindId.Capture:
 		case TSKindId.ListElementQuantifier:
 			return value;
-		case TSKindId.ImmediateIdentifier:
-			return buildCapture(value as never) as T;
 		case TSKindId.Star:
 		case TSKindId.Plus:
 		case TSKindId.Qmark:
@@ -183,7 +179,6 @@ export function place5<T>(value: T): T {
 		case TSKindId.Parameters:
 			return value;
 		case TSKindId.Identifier:
-		case TSKindId.ImmediateIdentifier:
 		case TSKindId.Capture:
 		case TSKindId.String:
 		case TSKindId.StringContent:
@@ -206,8 +201,6 @@ export function place7<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.String:
 			return buildAnonymousNode({ name: value } as never) as T;
-		case TSKindId.Identifier:
-			return buildNegatedField(value as never) as T;
 		default:
 			return value;
 	}

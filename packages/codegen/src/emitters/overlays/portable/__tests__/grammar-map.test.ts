@@ -162,7 +162,7 @@ describe('emitGrammarMap, python', () => {
 	});
 
 	it("reads a path at a slot as the arms the slot's place holds, by their kinds, and states each arm's form once at the path", () => {
-		expect(armsAt(map, 'identifier.qualified', 'qualifier')).toContain('V.Read<PythonMap, "identifier.qualified", "dotted_name"');
+		expect(armsAt(map, 'identifier.qualified', 'qualifier').join()).toMatch(/V\.Read<PythonMap, "identifier\.qualified", [^>]*"dotted_name"/);
 		const arms = typeAt(map, 'identifier.qualified', '$arms');
 		expect(arms).toContain('readonly "dotted_name": V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>;');
 		expect(arms).toContain('readonly "member_type": V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> |');

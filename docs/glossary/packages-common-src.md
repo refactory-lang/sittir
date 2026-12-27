@@ -4222,7 +4222,7 @@ The base slice of a root less the end of its file whose blank space an edit gave
 
 ### `packages/common/src/list-runs.ts::ItemRun`
 
-`length` items of an edited list, from `item` on, that stand where those from `from` on stood in the list before. `untouched` says that they are the very items, so nothing about them needs a look.
+`length` items of an edited list, from `item` on, that stand where those from `from` on stood in the list before. `untouched` says that they are the very items, so nothing about them needs a look. `others` says that items changed places here: a keyword among them can't be told from its equals, whose comments moved with their neighbours, so the caller has the node laid out anew.
 
 ### `packages/common/src/list-runs.ts::addRun`
 

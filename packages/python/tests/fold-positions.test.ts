@@ -38,7 +38,7 @@ const FOLDS = {
 		}),
 		places: ({ build: ir }: Engine) =>
 			places({
-				target: (value) => ir.forInClause({ target: value, iterables: 'x' }),
+				target: (value) => ir.forInClause({ target: value, iterable: 'x' }),
 				casePattern: (value) => ir.caseClause({ pattern: value, body: ir.suiteEmpty() as never })
 			})
 	}

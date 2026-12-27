@@ -160,7 +160,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 
 		nodeMap.scc = computeNodeSCC(nodeMap);
 
-		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated.rules, generatedIdTables, cfg.grammar);
+		const joinInput = joinSeamInputOf(nodeMap, compilation.evaluated, generatedIdTables, cfg.grammar);
 		const settled = settleJoinSeams(
 			readJoinSeams(joinInput.parser.sittirDir),
 			joinStampOf(joinInput),

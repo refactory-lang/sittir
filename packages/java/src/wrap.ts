@@ -394,7 +394,7 @@ function viewCastExpression(data: RecordPosition, tree: TreeHandle): T.CastExpre
 }
 
 function viewAssignmentExpression$left(this: RecordHandle) {
-	return viewSlot<T.Identifier | T.FieldAccess | T.ArrayAccess>(this, 2);
+	return viewSlot<T.Identifier | T.FieldAccess | T.ArrayAccess | T.ParenthesizedExpression>(this, 2);
 }
 function viewAssignmentExpression$operator(this: RecordHandle) {
 	return childSlot(this, 3);
@@ -5800,6 +5800,39 @@ function viewSwitchStatementRule(data: RecordPosition, tree: TreeHandle): T.Swit
 	return node as unknown as T.SwitchStatementRule.Parsed;
 }
 
+function viewModuleImportDeclaration$argument(this: RecordHandle) {
+	return viewSlot<T.Identifier | T.ScopedIdentifier>(this, 2);
+}
+function viewModuleImportDeclaration(data: RecordPosition, tree: TreeHandle): T.ModuleImportDeclaration.Parsed {
+	const node = {
+		$type: TSKindId.ModuleImportDeclaration as const,
+		$tree: tree,
+		$at: data.$at,
+		$link: data.$link,
+		$cellWord: data.$cellWord,
+		$item: data.$item,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		argument: viewModuleImportDeclaration$argument,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { argument: O.$with$argument, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	return node as unknown as T.ModuleImportDeclaration.Parsed;
+}
+
 function viewWildcardBound$upperBound(this: RecordHandle) {
 	return viewSlot<T.Type | undefined>(this, 2);
 }
@@ -7753,7 +7786,7 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewMethodReference(data, tree);
 		case 190 /* TypeArguments */:
 			return viewTypeArguments(data, tree);
-		case 340 /* TypeArguments */:
+		case 341 /* TypeArguments */:
 			return viewTypeArguments(data, tree);
 		case 191 /* Wildcard */:
 			return viewWildcard(data, tree);
@@ -7907,7 +7940,7 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewArrayInitializer(data, tree);
 		case 282 /* AnnotatedType */:
 			return viewAnnotatedType(data, tree);
-		case 339 /* AnnotatedType */:
+		case 340 /* AnnotatedType */:
 			return viewAnnotatedType(data, tree);
 		case 283 /* ScopedTypeIdentifier */:
 			return viewScopedTypeIdentifier(data, tree);
@@ -7917,7 +7950,7 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewArrayType(data, tree);
 		case 290 /* FormalParameters */:
 			return viewFormalParameters(data, tree);
-		case 344 /* FormalParameters */:
+		case 345 /* FormalParameters */:
 			return viewFormalParameters(data, tree);
 		case 291 /* FormalParameter */:
 			return viewFormalParameter(data, tree);
@@ -7949,33 +7982,35 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewSwitchExpressionRule(data, tree);
 		case 307 /* SwitchStatementRule */:
 			return viewSwitchStatementRule(data, tree);
-		case 311 /* WildcardBound */:
+		case 311 /* ModuleImportDeclaration */:
+			return viewModuleImportDeclaration(data, tree);
+		case 312 /* WildcardBound */:
 			return viewWildcardBound(data, tree);
-		case 312 /* QualifiedSuperConstructor */:
+		case 313 /* QualifiedSuperConstructor */:
 			return viewQualifiedSuperConstructor(data, tree);
-		case 313 /* FormalParametersElements */:
+		case 314 /* FormalParametersElements */:
 			return viewFormalParametersElements(data, tree);
-		case 345 /* FormalParametersElements */:
+		case 346 /* FormalParametersElements */:
 			return viewFormalParametersElements(data, tree);
-		case 315 /* Dimension */:
+		case 316 /* Dimension */:
 			return viewDimension(data, tree);
-		case 316 /* EnhancedForVariable */:
+		case 317 /* EnhancedForVariable */:
 			return viewEnhancedForVariable(data, tree);
-		case 317 /* IntersectionType */:
+		case 318 /* IntersectionType */:
 			return viewIntersectionType(data, tree);
-		case 318 /* UnionType */:
+		case 319 /* UnionType */:
 			return viewUnionType(data, tree);
-		case 319 /* QualifiedSuper */:
+		case 320 /* QualifiedSuper */:
 			return viewQualifiedSuper(data, tree);
-		case 320 /* QualifiedThis */:
+		case 321 /* QualifiedThis */:
 			return viewQualifiedThis(data, tree);
-		case 322 /* ArrayCreationExpressionSized */:
+		case 323 /* ArrayCreationExpressionSized */:
 			return viewArrayCreationExpressionSized(data, tree);
-		case 323 /* ArrayCreationExpressionInitialized */:
+		case 324 /* ArrayCreationExpressionInitialized */:
 			return viewArrayCreationExpressionInitialized(data, tree);
-		case 324 /* CaseLabelConstant */:
+		case 325 /* CaseLabelConstant */:
 			return viewCaseLabelConstant(data, tree);
-		case 325 /* CaseLabelPattern */:
+		case 326 /* CaseLabelPattern */:
 			return viewCaseLabelPattern(data, tree);
 		case 134 /* CharacterLiteralPlain */:
 			return viewCharacterLiteralPlain(data, tree);
@@ -7985,11 +8020,11 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewCharacterLiteralEscapedOctal(data, tree);
 		case 137 /* CharacterLiteralEscapedUnicodeFixed */:
 			return viewCharacterLiteralEscapedUnicodeFixed(data, tree);
-		case 327 /* MethodInvocationMember */:
+		case 328 /* MethodInvocationMember */:
 			return viewMethodInvocationMember(data, tree);
-		case 328 /* ExplicitConstructorInvocationUnqualified */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
 			return viewExplicitConstructorInvocationUnqualified(data, tree);
-		case 329 /* ExplicitConstructorInvocationQualified */:
+		case 330 /* ExplicitConstructorInvocationQualified */:
 			return viewExplicitConstructorInvocationQualified(data, tree);
 		case 138 /* DecimalFloatingPointLiteralPoint */:
 			return viewDecimalFloatingPointLiteralPoint(data, tree);
@@ -8007,33 +8042,33 @@ function viewRecord(data: RecordPosition, tree: TreeHandle): object | undefined 
 			return viewEscapeSequenceUnicodeFixed(data, tree);
 		case 145 /* EscapeSequenceLineBreak */:
 			return viewEscapeSequenceLineBreak(data, tree);
-		case 330 /* ForStatementExpressions */:
+		case 331 /* ForStatementExpressions */:
 			return viewForStatementExpressions(data, tree);
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return viewObjectCreationExpressionQualified(data, tree);
-		case 332 /* ResourceDeclaration */:
+		case 333 /* ResourceDeclaration */:
 			return viewResourceDeclaration(data, tree);
-		case 333 /* StringLiteralLine */:
+		case 334 /* StringLiteralLine */:
 			return viewStringLiteralLine(data, tree);
-		case 334 /* StringLiteralTextBlock */:
+		case 335 /* StringLiteralTextBlock */:
 			return viewStringLiteralTextBlock(data, tree);
-		case 335 /* TryStatementCatches */:
+		case 336 /* TryStatementCatches */:
 			return viewTryStatementCatches(data, tree);
-		case 336 /* TryStatementFinally */:
+		case 337 /* TryStatementFinally */:
 			return viewTryStatementFinally(data, tree);
-		case 337 /* UpdateExpressionPostfix */:
+		case 338 /* UpdateExpressionPostfix */:
 			return viewUpdateExpressionPostfix(data, tree);
-		case 338 /* UpdateExpressionPrefix */:
+		case 339 /* UpdateExpressionPrefix */:
 			return viewUpdateExpressionPrefix(data, tree);
-		case 341 /* SwitchStatement */:
+		case 342 /* SwitchStatement */:
 			return viewSwitchStatement(data, tree);
-		case 342 /* SwitchExpressionBlock */:
+		case 343 /* SwitchExpressionBlock */:
 			return viewSwitchExpressionBlock(data, tree);
-		case 343 /* SwitchStatementBlock */:
+		case 344 /* SwitchStatementBlock */:
 			return viewSwitchStatementBlock(data, tree);
-		case 346 /* FormalParametersElementsReceiver */:
+		case 347 /* FormalParametersElementsReceiver */:
 			return viewFormalParametersElementsReceiver(data, tree);
-		case 347 /* FormalParametersElementsReceiverGroup */:
+		case 348 /* FormalParametersElementsReceiverGroup */:
 			return viewFormalParametersElementsReceiverGroup(data, tree);
 	}
 	return undefined;

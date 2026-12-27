@@ -690,12 +690,12 @@ describe('node read facts', () => {
 	});
 
 	it('gives a parameter branch its tokens and no list forwarding depth or named inner gap', () => {
-		expect(args('ParametersNode')).toBe('kind = kind::PARAMETERS, layout = [kind::LPAREN, kind::RPAREN]');
+		expect(args('ParametersNode')).toBe('kind = kind::PARAMETERS, stamp = kind::decided_kind, layout = [kind::LPAREN, kind::RPAREN]');
 	});
 
 	it('selects list reading from its item slot and preserves its separator and optional flank', () => {
 		const list = node('ParametersElementsNode') as AssembledList;
-		expect(args('ParametersElementsNode')).toBe('kind = kind::PARAMETERS_ELEMENTS, item = item, wrapped_items');
+		expect(args('ParametersElementsNode')).toBe('kind = kind::PARAMETERS_ELEMENTS, stamp = kind::decided_kind, item = item, wrapped_items');
 		expect(argumentsText(slotArgs(slot('ParametersElementsNode', 'item'), list, shape(slot('ParametersElementsNode', 'item')), ctx))).toBe('field = field::ITEM, separator = kind::COMMA');
 		expect(argumentsText(flankArgs(list)!)).toBe('trailing = 0');
 	});
@@ -996,7 +996,7 @@ describe('node attributes', () => {
 			.filter(hasBlankArm);
 		const blankChoices = [...src.matchAll(/pub enum (\w+) \{[^}]*\n    #\[node\(blank\)\]\n    Blank,/g)].map((m) => m[1]!);
 		const heldByBlankChoices = [...src.matchAll(/pub \w+: Option<::sittir_core::SlotValue<(\w+)>>,/g)].filter((m) => blankChoices.includes(m[1]!));
-		expect(blankOptions).toHaveLength(11);
+		expect(blankOptions).toHaveLength(12);
 		expect(heldByBlankChoices).toHaveLength(blankOptions.length);
 		expect(blankChoices).toHaveLength(3);
 	});
@@ -1142,7 +1142,7 @@ describe('list storage', () => {
 		const rust = await getNodeRsForGrammar('python');
 		expect(rust).toContain('pub handlers: Vec<::sittir_core::SlotValue<ExceptClauseNode>>');
 		expect(rust).not.toMatch(/Option<Vec</);
-		expect(rust).toContain('pub decorator: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<DecoratorNode>>');
+		expect(rust).toContain('pub decorators: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<DecoratorNode>>');
 	}, 120_000);
 });
 

@@ -130,6 +130,7 @@ export interface KindMembers {
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.AnnotationTypeDeclaration
 		| TSKindId.EnumDeclaration
+		| TSKindId.ModuleImportDeclaration
 		| TSKindId.ExpressionStatement
 		| TSKindId.LabeledStatement
 		| TSKindId.IfStatement
@@ -173,7 +174,8 @@ export interface KindMembers {
 		| TSKindId.RecordDeclaration
 		| TSKindId.InterfaceDeclaration
 		| TSKindId.AnnotationTypeDeclaration
-		| TSKindId.EnumDeclaration;
+		| TSKindId.EnumDeclaration
+		| TSKindId.ModuleImportDeclaration;
 	[TSKindId.ModuleDirective]:
 		| TSKindId.RequiresModuleDirective
 		| TSKindId.ExportsModuleDirective
@@ -2340,6 +2342,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.SwitchStatementRule;
 	};
+	moduleImportDeclaration<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.ModuleImportDeclaration;
+	};
 	wildcardBound<
 		T extends
 			| {
@@ -4329,6 +4347,22 @@ export interface IsGuards {
 		> & {
 			readonly $type: TSKindId.EnumDeclaration;
 		};
+		moduleImport<
+			T extends
+				| {
+						readonly $type: number;
+				  }
+				| number
+		>(
+			v: T
+		): v is Extract<
+			T,
+			{
+				readonly $type: number;
+			}
+		> & {
+			readonly $type: TSKindId.ModuleImportDeclaration;
+		};
 	};
 	readonly moduleDirective: {
 		<
@@ -4911,7 +4945,7 @@ export interface IsGuards {
 function _holds_literal(kind: number): boolean {
 	return kind < 134
 		? (kind >= 2 && kind <= 8) || kind === 16
-		: (kind >= 134 && kind <= 141) || kind === 333 || kind === 334;
+		: (kind >= 134 && kind <= 141) || kind === 334 || kind === 335;
 }
 
 function _holds_decimalFloatingPointLiteral(kind: number): boolean {
@@ -4923,7 +4957,7 @@ function _holds_characterLiteral(kind: number): boolean {
 }
 
 function _holds_stringLiteral(kind: number): boolean {
-	return kind === 333 || kind === 334;
+	return kind === 334 || kind === 335;
 }
 
 function _holds_escapeSequence(kind: number): boolean {
@@ -4937,15 +4971,15 @@ function _holds_expression(kind: number): boolean {
 			: kind < 174
 				? (kind >= 134 && kind <= 141) || (kind >= 168 && kind <= 172)
 				: kind === 174 || kind === 175 || (kind >= 180 && kind <= 182)
-		: kind < 320
+		: kind < 321
 			? (kind >= 184 && kind <= 187) || kind === 189 || kind === 193
-			: kind < 333
-				? kind === 320 || kind === 322 || kind === 323
-				: kind === 333 || kind === 334 || kind === 337 || kind === 338;
+			: kind < 334
+				? kind === 321 || kind === 323 || kind === 324
+				: kind === 334 || kind === 335 || kind === 338 || kind === 339;
 }
 
 function _holds_updateExpression(kind: number): boolean {
-	return kind === 337 || kind === 338;
+	return kind === 338 || kind === 339;
 }
 
 function _holds_primaryExpression(kind: number): boolean {
@@ -4953,43 +4987,47 @@ function _holds_primaryExpression(kind: number): boolean {
 		? kind < 115
 			? (kind >= 1 && kind <= 8) || kind === 16
 			: kind === 115 || (kind >= 134 && kind <= 141) || (kind >= 180 && kind <= 182)
-		: kind < 320
+		: kind < 321
 			? (kind >= 184 && kind <= 187) || kind === 189
-			: kind === 320 || kind === 322 || kind === 323 || kind === 333 || kind === 334;
+			: kind === 321 || kind === 323 || kind === 324 || kind === 334 || kind === 335;
 }
 
 function _holds_arrayCreationExpression(kind: number): boolean {
-	return kind === 322 || kind === 323;
+	return kind === 323 || kind === 324;
 }
 
 function _holds_switchLabel(kind: number): boolean {
-	return kind === 310 || kind === 324 || kind === 325;
+	return kind === 310 || kind === 325 || kind === 326;
 }
 
 function _holds_statement(kind: number): boolean {
-	return kind < 250
+	return kind < 267
 		? kind < 234
 			? (kind >= 203 && kind <= 213) || kind === 219 || (kind >= 222 && kind <= 225)
-			: kind === 234 || kind === 244 || kind === 246
-		: kind < 295
-			? kind === 250 || kind === 267 || kind === 268 || kind === 272
-			: kind < 335
-				? kind === 295 || kind === 305
-				: kind === 335 || kind === 336 || kind === 341;
+			: kind < 246
+				? kind === 234 || kind === 244
+				: kind === 246 || kind === 250
+		: kind < 305
+			? kind === 267 || kind === 268 || kind === 272 || kind === 295
+			: kind < 336
+				? kind === 305 || kind === 311
+				: kind === 336 || kind === 337 || kind === 342;
 }
 
 function _holds_tryStatement(kind: number): boolean {
-	return kind === 335 || kind === 336;
+	return kind === 336 || kind === 337;
 }
 
 function _holds_catchType(kind: number): boolean {
-	return kind < 283 ? kind === 1 || (kind >= 102 && kind <= 109) : (kind >= 283 && kind <= 285) || kind === 318;
+	return kind < 283 ? kind === 1 || (kind >= 102 && kind <= 109) : (kind >= 283 && kind <= 285) || kind === 319;
 }
 
 function _holds_declaration(kind: number): boolean {
 	return kind < 250
 		? kind === 234 || kind === 244 || kind === 246
-		: kind === 250 || kind === 267 || kind === 268 || kind === 272;
+		: kind < 272
+			? kind === 250 || kind === 267 || kind === 268
+			: kind === 272 || kind === 311;
 }
 
 function _holds_moduleDirective(kind: number): boolean {
@@ -4997,7 +5035,7 @@ function _holds_moduleDirective(kind: number): boolean {
 }
 
 function _holds_explicitConstructorInvocation(kind: number): boolean {
-	return kind === 328 || kind === 329;
+	return kind === 329 || kind === 330;
 }
 
 function _holds_type(kind: number): boolean {
@@ -5013,11 +5051,11 @@ function _holds_simpleType(kind: number): boolean {
 }
 
 function _holds_statementExpression(kind: number): boolean {
-	return kind < 187 ? kind === 169 || kind === 182 : kind === 187 || kind === 337 || kind === 338;
+	return kind < 187 ? kind === 169 || kind === 182 : kind === 187 || kind === 338 || kind === 339;
 }
 
 function _holds_caseLabel(kind: number): boolean {
-	return kind === 324 || kind === 325;
+	return kind === 325 || kind === 326;
 }
 
 function _holds_characterLiteralEscaped(kind: number): boolean {
@@ -5099,54 +5137,54 @@ export function isMember(kind: number, type: number): boolean {
 export function membersOf(kind: number): readonly number[] {
 	switch (kind) {
 		case TSKindId.Literal:
-			return [2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 333, 334, 16];
+			return [2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 334, 335, 16];
 		case TSKindId.DecimalFloatingPointLiteral:
 			return [138, 139, 140, 141];
 		case TSKindId.CharacterLiteral:
 			return [134, 135, 136, 137];
 		case TSKindId.StringLiteral:
-			return [333, 334];
+			return [334, 335];
 		case TSKindId.EscapeSequence:
 			return [142, 143, 144, 145];
 		case TSKindId.Expression:
 			return [
-				169, 170, 171, 172, 174, 337, 338, 2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 333, 334, 16,
-				181, 115, 320, 1, 180, 182, 184, 186, 187, 189, 322, 323, 185, 175, 168, 193
+				169, 170, 171, 172, 174, 338, 339, 2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 334, 335, 16,
+				181, 115, 321, 1, 180, 182, 184, 186, 187, 189, 323, 324, 185, 175, 168, 193
 			];
 		case TSKindId.UpdateExpression:
-			return [337, 338];
+			return [338, 339];
 		case TSKindId.PrimaryExpression:
 			return [
-				2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 333, 334, 16, 181, 115, 320, 1, 180, 182, 184, 186,
-				187, 189, 322, 323, 185
+				2, 3, 4, 5, 138, 139, 140, 141, 6, 7, 8, 134, 135, 136, 137, 334, 335, 16, 181, 115, 321, 1, 180, 182, 184, 186,
+				187, 189, 323, 324, 185
 			];
 		case TSKindId.ArrayCreationExpression:
-			return [322, 323];
+			return [323, 324];
 		case TSKindId.SwitchLabel:
-			return [324, 325, 310];
+			return [325, 326, 310];
 		case TSKindId.Statement:
 			return [
-				234, 244, 250, 267, 272, 268, 246, 204, 205, 222, 223, 224, 225, 203, 305, 206, 207, 208, 209, 210, 211, 341,
-				212, 295, 213, 335, 336, 219
+				234, 244, 250, 267, 272, 268, 246, 311, 204, 205, 222, 223, 224, 225, 203, 305, 206, 207, 208, 209, 210, 211,
+				342, 212, 295, 213, 336, 337, 219
 			];
 		case TSKindId.TryStatement:
-			return [335, 336];
+			return [336, 337];
 		case TSKindId.CatchType:
-			return [102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285, 318];
+			return [102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285, 319];
 		case TSKindId.Declaration:
-			return [234, 244, 250, 267, 272, 268, 246];
+			return [234, 244, 250, 267, 272, 268, 246, 311];
 		case TSKindId.ModuleDirective:
 			return [237, 239, 240, 241, 242];
 		case TSKindId.ExplicitConstructorInvocation:
-			return [328, 329];
+			return [329, 330];
 		case TSKindId.Type:
 			return [102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285, 282];
 		case TSKindId.UnannotatedType:
 			return [102, 103, 104, 105, 106, 107, 108, 109, 1, 283, 284, 285];
 		case TSKindId.StatementExpression:
-			return [187, 182, 169, 337, 338];
+			return [187, 182, 169, 338, 339];
 		case TSKindId.CaseLabel:
-			return [324, 325];
+			return [325, 326];
 		case TSKindId.CharacterLiteralEscaped:
 			return [135, 136, 137];
 		case TSKindId.RequiresModifier:
@@ -5269,6 +5307,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_InterfaceDeclaration_guard = _g(TSKindId.InterfaceDeclaration);
 	const _kind_AnnotationTypeDeclaration_guard = _g(TSKindId.AnnotationTypeDeclaration);
 	const _kind_EnumDeclaration_guard = _g(TSKindId.EnumDeclaration);
+	const _kind_ModuleImportDeclaration_guard = _g(TSKindId.ModuleImportDeclaration);
 	const _kind_RequiresModuleDirective_guard = _g(TSKindId.RequiresModuleDirective);
 	const _kind_ExportsModuleDirective_guard = _g(TSKindId.ExportsModuleDirective);
 	const _kind_OpensModuleDirective_guard = _g(TSKindId.OpensModuleDirective);
@@ -5452,7 +5491,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		record: _kind_RecordDeclaration_guard,
 		interface: _kind_InterfaceDeclaration_guard,
 		annotationType: _kind_AnnotationTypeDeclaration_guard,
-		enum: _kind_EnumDeclaration_guard
+		enum: _kind_EnumDeclaration_guard,
+		moduleImport: _kind_ModuleImportDeclaration_guard
 	});
 	const _supertype_moduleDirective_guard = _vg(_sg(_holds_moduleDirective), {
 		requires: _kind_RequiresModuleDirective_guard,
@@ -5674,6 +5714,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		variableInitializers: _kind_VariableInitializers_guard,
 		switchExpressionRule: _kind_SwitchExpressionRule_guard,
 		switchStatementRule: _kind_SwitchStatementRule_guard,
+		moduleImportDeclaration: _kind_ModuleImportDeclaration_guard,
 		wildcardBound: _kind_WildcardBound_guard,
 		qualifiedSuperConstructor: _kind_QualifiedSuperConstructor_guard,
 		formalParametersElements: _kind_FormalParametersElements_guard,

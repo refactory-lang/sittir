@@ -577,7 +577,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				using checking = await rust.createEngine({ nodeStorage, verifyStructure: 'runtime' });
 				const root = checking.parse(source) as any;
 				expect(() => root.statements()[0].$update((draft: any, build: any) => void (draft.parameters[3200] = build.block()))).toThrow(
-					'AttributedParameter.content: a strict factory takes a built Parameter / VariadicParameter / Type, not a node of kind 310 (block); the slot admits variadic_parameter / parameter / _type'
+					`AttributedParameter.content: a strict factory takes a built Parameter / VariadicParameter / Type, not a node of kind ${rust.kinds.Block} (block); the slot admits variadic_parameter / parameter / _type`
 				);
 				expect(root.statements()[0].parameters().map((item: any) => item.name().$text())).toEqual(original);
 			});

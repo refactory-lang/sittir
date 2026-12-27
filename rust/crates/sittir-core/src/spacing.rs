@@ -310,9 +310,9 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     join_pending: crate::render::JoinArm,
     /// The join arms of the write in progress, which `write_text` tests.
     join_at: crate::render::JoinArm,
-    /// Whether the last token written joins what follows it
-    /// (`JoinArm::next`).
-    joins_next: bool,
+    /// The last characters after which the last token written joins what
+    /// follows it (`JoinArm::next`).
+    joins_next: crate::render::TokenEnds,
     /// The in-line run after the last verbatim text, written ahead of the
     /// next text unless that text breaks the line. It is layout: its breaks
     /// are spelled `\n` as it enters.
@@ -707,7 +707,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             tight: false,
             join_pending: crate::render::JoinArm::NONE,
             join_at: crate::render::JoinArm::NONE,
-            joins_next: false,
+            joins_next: crate::render::TokenEnds::NONE,
             tail: None,
             open_before: 0,
             edge_levels: Vec::new(),
@@ -1390,7 +1390,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         if let Some(last) = self.last {
             if !adjacent && !last.is_whitespace() && !first.is_whitespace() {
                 let word_seam = self.word.is_word(last) && self.word.is_word(first);
-                let join_seam = self.joins_next && self.join_at.previous && self.word.is_join_pair(last, first);
+                let join_seam = self.join_at.previous && self.joins_next.hold(last) && self.word.is_join_pair(last, first);
                 if word_seam || join_seam {
                     self.emit(b" ");
                 }
@@ -1642,11 +1642,16 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn close_leaf(&mut self, kind: Option<crate::types::KindId>, text: &[u8], how: Write<'_>) {
         self.write_chunk(text, how);
         if !text.is_empty() {
+            use crate::render::TokenEnds;
             self.joins_next = match kind {
                 Some(kind) if kind != crate::types::KindId::ERROR && self.options.is_some() => {
-                    crate::render::RenderSink::kind_has(self, kind, crate::options::KindFlags::JOINS_NEXT)
+                    if crate::render::RenderSink::kind_has(self, kind, crate::options::KindFlags::JOINS_NEXT) {
+                        TokenEnds::ANY
+                    } else {
+                        TokenEnds::NONE
+                    }
                 }
-                _ => true,
+                _ => TokenEnds::ANY,
             };
         }
         self.probe_kind = None;
@@ -1984,7 +1989,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             crate::render::RenderSink::text_bytes(self, &s)?;
         }
         if !s.is_empty() {
-            self.joins_next = true;
+            self.joins_next = crate::render::TokenEnds::ANY;
         }
         self.glued = (!s.is_empty()).then_some(Glued::of(after));
         self.tail = after.filter(|run| !run.is_empty()).map(|run| crate::line_endings::to_internal(run).into_owned());
@@ -2588,6 +2593,18 @@ mod word_matcher_tests {
         assert_eq!(joined(&word, (JoinArm::NONE, ".."), (JoinArm::PREVIOUS, "=>")), "..=>");
         assert_eq!(joined(&word, (JoinArm::NEXT, ".."), (JoinArm::NONE, "=>")), "..=>");
         assert_eq!(joined(&word, (JoinArm::PREVIOUS, ".."), (JoinArm::NEXT, "=>")), "..=>");
+    }
+
+    #[test]
+    fn an_arm_that_names_its_tokens_ends_joins_next_only_after_them() {
+        use crate::render::JoinArm;
+        let word = with_range_arrow_pairs().with_join_pairs(&[(b'.', b'='), (b'&', b'&')]);
+        let dots = JoinArm::NEXT.ending(".");
+        assert_eq!(joined(&word, (dots, ".."), (JoinArm::PREVIOUS, "=>")), ".. =>");
+        assert_eq!(joined(&word, (dots, "&"), (JoinArm::PREVIOUS, "&")), "&&");
+        assert_eq!(joined(&word, (JoinArm::NEXT, "&"), (JoinArm::PREVIOUS, "&")), "& &");
+        assert_eq!(joined(&word, (dots.or(JoinArm::NEXT.ending("&")), "&"), (JoinArm::PREVIOUS, "&")), "& &");
+        assert_eq!(joined(&word, (JoinArm::BOTH.ending("&"), ".."), (JoinArm::PREVIOUS, "=>")), "..=>");
     }
 
     #[test]

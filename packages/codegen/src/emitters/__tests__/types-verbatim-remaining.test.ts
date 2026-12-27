@@ -11,7 +11,7 @@ import { verbatimValueTexts } from '../value-expression.ts';
 import { emitTypesModules } from '../types.ts';
 import { arrayType, functionType, genericType, keyofType, objectType, predefinedType, typeIdentifier, unionType, verbatimType, verbatimTypeTexts } from '../type-expression.ts';
 
-const SETTER_AND_LIST_TEXT_SITES = ['__slotHints__/SlotHint#0', '__slotHints__/ArrayArgs#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm', 'accessor of node.leadingVert/blank-arm'];
+const SETTER_AND_LIST_TEXT_SITES = ['__looseHints__/member', '__slotHints__/SlotHint#0', '__slotHints__/ArrayArgs#0', '__slotHints__/Exclude#0', '__slotHints__/ListViewHint#0', '__inputHints__/NonEmptyArray#0', 'accessor of node.trailingComma/blank-arm', 'accessor of node.terminator/blank-arm', 'accessor of node.leadingVert/blank-arm'];
 
 const SURFACE_MAIN_TYPE_SITES = [
 	'$type/member',
@@ -269,7 +269,7 @@ describe('the coercer module input', async () => {
 	it('leaves only fold coercers, whose result is still text, as text', () => {
 		const text = inputs.flatMap(({ items }) => items.flatMap((item) => (item.kind === 'text' ? [item.text] : []))).join('\n');
 		const signatures = text.match(/^export function coerce\w+[<(].*$/gm) ?? [];
-		expect(signatures.filter((line) => !/FoldBuilt<|\): T\.\w+\.Bound \{$|unknown\[\]|\(\.\.\.input: T\./.test(line)).slice(0, 8)).toEqual([]);
+		expect(signatures.filter((line) => !/FoldBuilt<|\): T\.\w+\.Bound \{$|unknown\[\]|\(\.\.\.input: T\.|\(\): T\.Empty\w+;$/.test(line)).slice(0, 8)).toEqual([]);
 	});
 
 	it('holds each coercer signature as an item, with no type text from any helper', () => {

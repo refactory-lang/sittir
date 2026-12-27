@@ -680,10 +680,11 @@ export class ObjectStorage {
 		const [stood, stands] = [itemsOf(was), itemsOf(is)];
 		const runs = standingRuns(itemRuns(given instanceof ListChange ? given : itemsOf(given), this.#itemsIn(stood, base), known), stood.length, stands.length);
 		for (const run of runs) {
-			if (run.untouched) continue;
+			if (run.untouched && !run.others) continue;
 			for (let n = 0; n < run.length; n++) {
 				const [was, is] = [stood[run.from + n], stands[run.item + n]];
-				if ((run.others && isUnitItem(is)) || !this.#noteItem(rows, base, word, run.from + n, was, is, noted, true)) return false;
+				if (run.others && isUnitItem(is)) return false;
+				if (!run.untouched && !this.#noteItem(rows, base, word, run.from + n, was, is, noted, true)) return false;
 			}
 		}
 		return rows.noteItems(word, stood.length, stands.length, runs, (item) => this.#formerItem(stood[item], undefined, base), noted);

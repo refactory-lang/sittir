@@ -58,7 +58,7 @@ export const hooks: LanguageHooks<PythonAPI> = Object.freeze<LanguageHooks<Pytho
 	setters: () => import('./factories/setters.js'),
 	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
-	rootKinds: Object.freeze([133]),
+	rootKinds: Object.freeze([134]),
 	querySlots,
 	nativeSlots,
 	structure,

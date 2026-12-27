@@ -8,7 +8,7 @@ use crate::layout::{BaseSlice, ReplacedPart, ReplacedRows};
 use crate::layout_kinds::LayoutKinds;
 use crate::options::{EdgeArm, KindFlags, Side};
 use crate::output::{ListPlace, Output};
-use crate::render::{HeldSeam, JoinArm, LineHold, RenderError, RenderResult, RenderSink, SourceTable};
+use crate::render::{HeldSeam, JoinArm, LineHold, RenderError, RenderResult, RenderSink, SourceTable, TokenEnds};
 use crate::slot::{NodeIdOrCoordinate, NodeIdOrOwnedCoordinate, SeamArm};
 use crate::spacing::SeamStrength;
 use crate::types::{ItemIndex, KindId, SiteId, Span};
@@ -242,8 +242,9 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     /// and the layout its kind takes before it.
     joins: Option<JoinArm>,
     leading: Option<LayoutKinds>,
-    /// Whether the last token passed joins what follows it.
-    joins_next: bool,
+    /// The last characters after which the last token passed joins what
+    /// follows it (`JoinArm::next`).
+    joins_next: TokenEnds,
     leaf_edges: Option<(LayoutKinds, LayoutKinds)>,
     /// Whether a token was written into the range being filled.
     wrote: bool,
@@ -319,7 +320,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             arm: JoinArm::NONE,
             joins: None,
             leading: None,
-            joins_next: true,
+            joins_next: TokenEnds::ANY,
             leaf_edges: None,
             wrote: false,
             breaks_after: None,
@@ -480,7 +481,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             return None;
         }
         if self.drops() {
-            self.pass(true);
+            self.pass(TokenEnds::ANY);
             return None;
         }
         self.enter_unframed();
@@ -490,7 +491,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
 
     /// A token, or a value with no replaced range, passes: its bytes are
     /// copied with what is written next.
-    fn pass(&mut self, joins_next: bool) {
+    fn pass(&mut self, joins_next: TokenEnds) {
         self.leave_start();
         self.pass_gap();
         self.settle_lines();
@@ -564,7 +565,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
             self.w.join_pending = JoinArm::NONE;
             self.w.leaf_leading = None;
             if run.gap.as_ref().is_none_or(|&(_, alone)| !alone) {
-                self.w.joins_next = part == ReplacedPart::Leading || self.joins_next;
+                self.w.joins_next = if part == ReplacedPart::Leading { TokenEnds::ANY } else { self.joins_next };
             }
         }
         if matches!(self.added, Some(Added::After | Added::With)) {

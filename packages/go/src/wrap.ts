@@ -587,9 +587,20 @@ function viewMethodDeclaration$receiver(this: RecordHandle) {
 function viewMethodDeclaration$name(this: RecordHandle) {
 	return viewSlot<T.Identifier>(this, 3);
 }
+function viewMethodDeclaration$typeParameters(this: RecordHandle) {
+	return hoistRead(
+		viewSlot<T.TypeParameterList | undefined>(this, 4),
+		function (this: RecordHandle): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['typeParameterDeclarations']!(), 'items')
+			);
+		},
+		true
+	);
+}
 function viewMethodDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<T.ParameterList>(this, 4),
+		viewSlot<T.ParameterList>(this, 5),
 		function (this: RecordHandle): unknown {
 			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
 		},
@@ -608,10 +619,10 @@ function viewMethodDeclaration$results(this: RecordHandle) {
 				readonly type: () => T.SimpleType;
 		  }
 		| undefined
-	>(this, 5);
+	>(this, 6);
 }
 function viewMethodDeclaration$body(this: RecordHandle) {
-	return viewSlot<T.Block | undefined>(this, 6);
+	return viewSlot<T.Block | undefined>(this, 7);
 }
 function viewMethodDeclaration$receiver$native(this: RecordHandle) {
 	return viewSlot<{
@@ -619,8 +630,11 @@ function viewMethodDeclaration$receiver$native(this: RecordHandle) {
 		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
 	}>(this, 2);
 }
+function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
+	return viewSlot<T.TypeParameterList | undefined>(this, 4);
+}
 function viewMethodDeclaration$parameters$native(this: RecordHandle) {
-	return viewSlot<T.ParameterList>(this, 4);
+	return viewSlot<T.ParameterList>(this, 5);
 }
 function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.MethodDeclaration.Parsed {
 	const node = {
@@ -635,6 +649,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 		$_layout: data.$_layout,
 		receiver: viewMethodDeclaration$receiver,
 		name: viewMethodDeclaration$name,
+		typeParameters: viewMethodDeclaration$typeParameters,
 		parameters: viewMethodDeclaration$parameters,
 		results: viewMethodDeclaration$results,
 		body: viewMethodDeclaration$body,
@@ -654,6 +669,7 @@ function viewMethodDeclaration(data: RecordPosition, tree: TreeHandle): T.Method
 	node.$with = {
 		receiver: O.$with$receiver,
 		name: O.$with$name,
+		typeParameters: O.$with$typeParameters,
 		parameters: O.$with$parameters,
 		results: O.$with$results,
 		body: O.$with$body,
@@ -7057,7 +7073,7 @@ function viewRuneLiteralEscapedUnicodeWide(
 }
 
 function viewRuneLiteralEscapedSimple$content(this: RecordHandle) {
-	return readInterior(this, 'content', viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>(this, 2));
+	return readInterior(this, 'content', viewSlot<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">(this, 2));
 }
 function viewRuneLiteralEscapedSimple(data: RecordPosition, tree: TreeHandle): T.RuneLiteralEscapedSimple.Parsed {
 	const node = {
@@ -7943,6 +7959,9 @@ export const nativeSlots: NativeSlots = Object.freeze({
 	[TSKindId.MethodDeclaration]: Object.freeze({
 		receiver(this: object) {
 			return viewMethodDeclaration$receiver$native.call(this as RecordHandle);
+		},
+		typeParameters(this: object) {
+			return viewMethodDeclaration$typeParameters$native.call(this as RecordHandle);
 		},
 		parameters(this: object) {
 			return viewMethodDeclaration$parameters$native.call(this as RecordHandle);

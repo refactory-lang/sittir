@@ -572,6 +572,7 @@ Nothing in the vocabulary is language-specific; it is feature-specific. A langua
 | const-generics | a type parameter that is a value |  |  | ✓ |  |  | ✓ |  |
 | module-declarations | a module declared in a file, `mod`, `namespace`; extends `modules` |  | ✓ | ✓ | ✓ |  | ✓ |  |
 | type-only-imports | the `typeOnly` modifier, `import type` and `export type`; extends `modules` and `type-annotations` |  | ✓ |  |  |  |  |  |
+| lazy-imports | the `lazy` modifier of an import, python's `lazy import json`; extends `modules` | ✓ |  |  |  |  |  |  |
 | foreign-function-interface | functions another language defines, `extern` |  |  | ✓ | ✓ | † | ✓ |  |
 | unsafe-code | the `unsafe` modifier, and `unsafe` blocks |  |  | ✓ | ✓ |  |  |  |
 | compile-time-evaluation | the `const` modifier of functions, and `const` blocks; `const fn`, `constexpr` |  |  | ✓ |  |  | ✓ |  |

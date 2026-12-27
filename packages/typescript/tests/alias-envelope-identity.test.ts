@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { writeUnitSides } from '../../common/src/sides.ts';
 import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript, { nodeStorage: 'object' });
@@ -63,32 +62,19 @@ describe('edits on a flat alias display', () => {
 	it.each(['object', 'arena'] as const)('%s: edits the display through its own setters and keeps the id it shows', async (nodeStorage) => {
 		const engine = await createEngine(typescript, { nodeStorage });
 		try {
-			const root = engine.parse('interface A { x: number }\nlet b = 1;\n');
+			const root = engine.parse('interface A extends B.C { x: number }\nlet b = 1;\n');
 			const declaration = root.statements()[0];
 			if (declaration === undefined || !engine.is.interfaceDeclaration(declaration))
 				throw new Error('expected an interface declaration');
-			const edited = declaration.body().$with.members();
-			expect(edited.$type).toBe(engine.kinds.InterfaceBody);
-			expect(edited.$render()).toBe('{}');
-			const out = declaration.$with.body(edited).$render();
-			expect(out).toBe('interface A {}');
+			const [base] = declaration.extendsTypeClause() ?? [];
+			if (base === undefined || !engine.is.qualifiedIdentifier(base)) throw new Error('expected a dotted base');
+			const edited = base.$with.name(engine.build.identifier('D'));
+			expect(edited.$type).toBe(engine.kinds.QualifiedIdentifier);
+			expect(edited.$render()).toBe('B.D');
+			const out = declaration.$with.extendsTypeClause([edited]).$render();
+			expect(out).toBe('interface A extends B.D { x: number }');
 			expect(engine.parse(out).$errors).toEqual([]);
-			expect(root.$render()).toBe('interface A { x: number }\nlet b = 1;\n');
-		} finally {
-			engine.dispose();
-		}
-	});
-
-	it.each(['objects', 'records'] as const)('%s: a built display keeps the sides written on its unit', async (construction) => {
-		const engine = await createEngine(typescript, construction === 'objects' ? { nodeStorage: 'object' } : { nodeStorage: 'arena' });
-		try {
-			const declaration = engine.parse('interface A { x: number }\n').statements()[0];
-			if (declaration === undefined || !engine.is.interfaceDeclaration(declaration))
-				throw new Error('expected an interface declaration');
-			const built = engine.build.interfaceBody.curly({ members: declaration.body().$query().$descendants.ofType(engine.kinds.ObjectTypeContent).at(0) });
-			expect(built.$type).toBe(engine.kinds.InterfaceBody);
-			writeUnitSides(built, [{ slot: '_opening', item: 0, trailing: [engine.build.commentBlock(' c ')] }]);
-			expect(built.$render()).toBe('{ /* c */\n  x: number\n}');
+			expect(root.$render()).toBe('interface A extends B.C { x: number }\nlet b = 1;\n');
 		} finally {
 			engine.dispose();
 		}

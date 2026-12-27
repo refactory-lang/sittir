@@ -9134,6 +9134,57 @@ function objectSwitchStatementRule$view(
 
 export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
+export function buildModuleImportDeclaration<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ModuleImportDeclaration, 'argument'>>
+): T.ModuleImportDeclaration.Bound;
+export function buildModuleImportDeclaration(
+	value: Admit<T.Identifier | T.ScopedIdentifier>
+): T.ModuleImportDeclaration.Bound {
+	const { _argument } = D.buildModuleImportDeclaration$data(value);
+	const handle = currentHandle();
+	const start = startOf(handle);
+	return objectModuleImportDeclaration$view(
+		{
+			$type: TSKindId.ModuleImportDeclaration as const,
+			_argument: placeSlot(handle, 'module_import_declaration', 'argument', start, '_argument', _argument),
+			$_layout: undefined
+		},
+		handle,
+		start
+	) as unknown as T.ModuleImportDeclaration.Bound;
+}
+
+function objectModuleImportDeclaration$argument(this: Held): unknown {
+	return objectSlot(this, '_argument', viewNode);
+}
+function objectModuleImportDeclaration$view(
+	data: NodeData,
+	handle: EngineHandle | undefined,
+	route: ObjectLink | null
+): object {
+	const node = {
+		$type: TSKindId.ModuleImportDeclaration as const,
+		$link: route,
+		$with: undefined as unknown as object,
+		argument: objectModuleImportDeclaration$argument,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		$update: handleUpdate,
+		$withEdits: handleWithEdits,
+		[HANDLE]: handle,
+		[INPUT]: data,
+		[Symbol.dispose]: objectDispose
+	};
+	node.$with = { argument: $with$argument, [RECEIVER]: node };
+	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
+	if (data.$_layout?.at !== undefined) showPosition(node);
+	return node;
+}
+
 export function buildWildcardBound<
 	UpperBoundSlot extends T.WildcardBound.Config['upperBound'],
 	LowerBoundSlot extends T.WildcardBound.Config['lowerBound']
@@ -12372,6 +12423,7 @@ export type FluentKindMap = {
 	switch_expression_rule: T.SwitchExpressionRule.Bound;
 	switch_statement_rule: T.SwitchStatementRule.Bound;
 	default_case_label: T.DefaultCaseLabel;
+	module_import_declaration: T.ModuleImportDeclaration.Bound;
 	wildcard_bound: T.WildcardBound.Bound;
 	native_modifier: T.NativeModifier;
 	qualified_super_constructor: T.QualifiedSuperConstructor.Bound;
@@ -12562,6 +12614,7 @@ export const _factoryMap = {
 	switch_expression_rule: buildSwitchExpressionRule,
 	switch_statement_rule: buildSwitchStatementRule,
 	default_case_label: buildDefaultCaseLabel,
+	module_import_declaration: buildModuleImportDeclaration,
 	wildcard_bound: buildWildcardBound,
 	native_modifier: buildNativeModifier,
 	qualified_super_constructor: buildQualifiedSuperConstructor,
@@ -12942,7 +12995,7 @@ export function viewNode(
 		case 189 /* MethodReference */:
 			return objectMethodReference$view(data, handle, route);
 		case 190 /* TypeArguments */:
-		case 340 /* TypeArguments */:
+		case 341 /* TypeArguments */:
 			return objectTypeArguments$view(data, handle, route);
 		case 191 /* Wildcard */:
 			return objectWildcard$view(data, handle, route);
@@ -13095,7 +13148,7 @@ export function viewNode(
 		case 279 /* ArrayInitializer */:
 			return objectArrayInitializer$view(data, handle, route, given);
 		case 282 /* AnnotatedType */:
-		case 339 /* AnnotatedType */:
+		case 340 /* AnnotatedType */:
 			return objectAnnotatedType$view(data, handle, route);
 		case 283 /* ScopedTypeIdentifier */:
 			return objectScopedTypeIdentifier$view(data, handle, route);
@@ -13104,7 +13157,7 @@ export function viewNode(
 		case 285 /* ArrayType */:
 			return objectArrayType$view(data, handle, route);
 		case 290 /* FormalParameters */:
-		case 344 /* FormalParameters */:
+		case 345 /* FormalParameters */:
 			return objectFormalParameters$view(data, handle, route);
 		case 291 /* FormalParameter */:
 			return objectFormalParameter$view(data, handle, route);
@@ -13136,32 +13189,34 @@ export function viewNode(
 			return objectSwitchExpressionRule$view(data, handle, route);
 		case 307 /* SwitchStatementRule */:
 			return objectSwitchStatementRule$view(data, handle, route);
-		case 311 /* WildcardBound */:
+		case 311 /* ModuleImportDeclaration */:
+			return objectModuleImportDeclaration$view(data, handle, route);
+		case 312 /* WildcardBound */:
 			return objectWildcardBound$view(data, handle, route);
-		case 312 /* QualifiedSuperConstructor */:
+		case 313 /* QualifiedSuperConstructor */:
 			return objectQualifiedSuperConstructor$view(data, handle, route);
-		case 313 /* FormalParametersElements */:
-		case 345 /* FormalParametersElements */:
+		case 314 /* FormalParametersElements */:
+		case 346 /* FormalParametersElements */:
 			return objectFormalParametersElements$view(data, handle, route);
-		case 315 /* Dimension */:
+		case 316 /* Dimension */:
 			return objectDimension$view(data, handle, route);
-		case 316 /* EnhancedForVariable */:
+		case 317 /* EnhancedForVariable */:
 			return objectEnhancedForVariable$view(data, handle, route);
-		case 317 /* IntersectionType */:
+		case 318 /* IntersectionType */:
 			return objectIntersectionType$view(data, handle, route);
-		case 318 /* UnionType */:
+		case 319 /* UnionType */:
 			return objectUnionType$view(data, handle, route);
-		case 319 /* QualifiedSuper */:
+		case 320 /* QualifiedSuper */:
 			return objectQualifiedSuper$view(data, handle, route);
-		case 320 /* QualifiedThis */:
+		case 321 /* QualifiedThis */:
 			return objectQualifiedThis$view(data, handle, route);
-		case 322 /* ArrayCreationExpressionSized */:
+		case 323 /* ArrayCreationExpressionSized */:
 			return objectArrayCreationExpressionSized$view(data, handle, route);
-		case 323 /* ArrayCreationExpressionInitialized */:
+		case 324 /* ArrayCreationExpressionInitialized */:
 			return objectArrayCreationExpressionInitialized$view(data, handle, route);
-		case 324 /* CaseLabelConstant */:
+		case 325 /* CaseLabelConstant */:
 			return objectCaseLabelConstant$view(data, handle, route);
-		case 325 /* CaseLabelPattern */:
+		case 326 /* CaseLabelPattern */:
 			return objectCaseLabelPattern$view(data, handle, route);
 		case 134 /* CharacterLiteralPlain */:
 			return objectCharacterLiteralPlain$view(data, handle, route);
@@ -13171,11 +13226,11 @@ export function viewNode(
 			return objectCharacterLiteralEscapedOctal$view(data, handle, route);
 		case 137 /* CharacterLiteralEscapedUnicodeFixed */:
 			return objectCharacterLiteralEscapedUnicodeFixed$view(data, handle, route);
-		case 327 /* MethodInvocationMember */:
+		case 328 /* MethodInvocationMember */:
 			return objectMethodInvocationMember$view(data, handle, route);
-		case 328 /* ExplicitConstructorInvocationUnqualified */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
 			return objectExplicitConstructorInvocationUnqualified$view(data, handle, route);
-		case 329 /* ExplicitConstructorInvocationQualified */:
+		case 330 /* ExplicitConstructorInvocationQualified */:
 			return objectExplicitConstructorInvocationQualified$view(data, handle, route);
 		case 138 /* DecimalFloatingPointLiteralPoint */:
 			return objectDecimalFloatingPointLiteralPoint$view(data, handle, route);
@@ -13193,33 +13248,33 @@ export function viewNode(
 			return objectEscapeSequenceUnicodeFixed$view(data, handle, route);
 		case 145 /* EscapeSequenceLineBreak */:
 			return objectEscapeSequenceLineBreak$view(data, handle, route);
-		case 330 /* ForStatementExpressions */:
+		case 331 /* ForStatementExpressions */:
 			return objectForStatementExpressions$view(data, handle, route);
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return objectObjectCreationExpressionQualified$view(data, handle, route);
-		case 332 /* ResourceDeclaration */:
+		case 333 /* ResourceDeclaration */:
 			return objectResourceDeclaration$view(data, handle, route);
-		case 333 /* StringLiteralLine */:
+		case 334 /* StringLiteralLine */:
 			return objectStringLiteralLine$view(data, handle, route);
-		case 334 /* StringLiteralTextBlock */:
+		case 335 /* StringLiteralTextBlock */:
 			return objectStringLiteralTextBlock$view(data, handle, route);
-		case 335 /* TryStatementCatches */:
+		case 336 /* TryStatementCatches */:
 			return objectTryStatementCatches$view(data, handle, route);
-		case 336 /* TryStatementFinally */:
+		case 337 /* TryStatementFinally */:
 			return objectTryStatementFinally$view(data, handle, route);
-		case 337 /* UpdateExpressionPostfix */:
+		case 338 /* UpdateExpressionPostfix */:
 			return objectUpdateExpressionPostfix$view(data, handle, route);
-		case 338 /* UpdateExpressionPrefix */:
+		case 339 /* UpdateExpressionPrefix */:
 			return objectUpdateExpressionPrefix$view(data, handle, route);
-		case 341 /* SwitchStatement */:
+		case 342 /* SwitchStatement */:
 			return objectSwitchStatement$view(data, handle, route);
-		case 342 /* SwitchExpressionBlock */:
+		case 343 /* SwitchExpressionBlock */:
 			return objectSwitchExpressionBlock$view(data, handle, route);
-		case 343 /* SwitchStatementBlock */:
+		case 344 /* SwitchStatementBlock */:
 			return objectSwitchStatementBlock$view(data, handle, route);
-		case 346 /* FormalParametersElementsReceiver */:
+		case 347 /* FormalParametersElementsReceiver */:
 			return objectFormalParametersElementsReceiver$view(data, handle, route);
-		case 347 /* FormalParametersElementsReceiverGroup */:
+		case 348 /* FormalParametersElementsReceiverGroup */:
 			return objectFormalParametersElementsReceiverGroup$view(data, handle, route);
 		case 11 /* StringFragment */:
 		case 164 /* MultilineStringFragment */:

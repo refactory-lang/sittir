@@ -30,6 +30,7 @@
 ((method_declaration name: (identifier) @_n) @declaration.member.method.public (#match? @_n "^[A-Z]"))
 ((method_declaration name: (identifier) @_n) @declaration.member.method.private (#match? @_n "^[a-z_]"))
 (method_declaration receiver: (parameter_list (parameter_list_elements item: (_) @receiver)))
+(method_declaration type_parameters: (_) @typeParameters)
 (method_declaration parameters: (parameter_list (parameter_list_elements item: (_) @parameters)))
 (method_declaration result: (_) @results)
 (method_declaration result: (parameter_declaration) @results)

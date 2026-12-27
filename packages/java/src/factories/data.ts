@@ -1869,6 +1869,13 @@ export function buildSwitchStatementRule$data(
 	return { _switch_label, _body } as unknown as Pick<T.SwitchStatementRule, '_switch_label' | '_body'>;
 }
 
+export function buildModuleImportDeclaration$data(
+	value: Admit<T.Identifier | T.ScopedIdentifier>
+): Pick<T.ModuleImportDeclaration, '_argument'> {
+	const _argument = value;
+	return { _argument } as unknown as Pick<T.ModuleImportDeclaration, '_argument'>;
+}
+
 export function buildWildcardBound$data(
 	config: Partial<T.WildcardBound.Config>
 ): Pick<T.WildcardBound, '_upper_bound' | '_lower_bound'> {

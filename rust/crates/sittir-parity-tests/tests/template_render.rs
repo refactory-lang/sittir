@@ -171,75 +171,53 @@ enum Outcome {
     Unread,
 }
 
-/// How many of a grammar's sources render from its templates in neither
-/// storage. Each is an exact count: a count above its pin is a regression,
-/// and a pin only goes down.
-#[derive(Debug, Clone, Copy)]
-struct Pins {
-    /// Sources whose render panics in both storages.
-    panicking: usize,
-    /// Sources the parser rejects whole.
-    unread: usize,
-}
-
-/// Why `found` (each source with what it shows) differs from its pin, if it does.
-fn against_pin(name: &str, what: &str, found: &[String], pin: usize) -> Option<String> {
-    match found.len().cmp(&pin) {
-        std::cmp::Ordering::Equal => None,
-        std::cmp::Ordering::Greater => Some(format!("{name}: {} sources {what}, over its pin of {pin}:\n  {}", found.len(), found.join("\n  "))),
-        std::cmp::Ordering::Less => Some(format!("{name}: {} sources {what}, under its pin of {pin}; lower its pin to {}", found.len(), found.len())),
-    }
-}
-
-fn corpus<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells>(name: &str, grammar: &Renders<G, N>, pins: Pins) {
+fn corpus<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells>(name: &str, grammar: &Renders<G, N>) {
     let sources: Vec<String> = load_fixtures(name)
         .into_iter()
         .filter_map(|fixture| match fixture {
-            ParityFixture::RoundTrip(fixture) => Some(fixture.source_in),
+            ParityFixture::RoundTrip(fixture) => Some(if fixture.wrapped_text.is_empty() { fixture.source_in } else { fixture.wrapped_text }),
             ParityFixture::Render { .. } => None,
         })
         .collect();
     assert!(!sources.is_empty(), "{name} has round-trip fixtures");
     let mut differ = Vec::new();
-    let (mut panicking, mut unread, mut rendered) = (Vec::new(), Vec::new(), 0);
+    let mut rendered = 0;
     for (i, source) in sources.iter().enumerate() {
         let named = format!("source {i} ({:?})", source.lines().next().unwrap_or_default());
         match grammar.alike(name, source) {
             Ok(Outcome::AsSource | Outcome::Rendered) => rendered += 1,
-            Ok(Outcome::Panicking(message)) => panicking.push(format!("{named}: {message}")),
-            Ok(Outcome::Unread) => unread.push(named),
+            Ok(Outcome::Panicking(message)) => differ.push(format!("{name} {named}: panics in both storages: {message}")),
+            Ok(Outcome::Unread) => differ.push(format!("{name} {named}: parses to an ERROR root")),
             Err(e) => differ.push(format!("{name} {named}: {e}")),
         }
     }
-    eprintln!("{name}: {rendered} rendered, {} panicking, {} unread, {} apart of {} sources", panicking.len(), unread.len(), differ.len(), sources.len());
-    differ.extend(against_pin(name, "panic in both storages", &panicking, pins.panicking));
-    differ.extend(against_pin(name, "parse to an ERROR root", &unread, pins.unread));
-    assert!(differ.is_empty(), "{} of {} sources render apart from their pins or between the two storages:\n{}", differ.len(), sources.len(), differ.join("\n"));
+    eprintln!("{name}: {rendered} of {} sources rendered", sources.len());
+    assert!(differ.is_empty(), "{} of {} sources don't render alike from their templates:\n{}", differ.len(), sources.len(), differ.join("\n"));
 }
 
 #[test]
 fn every_rust_source_renders_alike_from_its_templates() {
-    corpus("rust", &Renders { grammar: sittir_rust::RustGrammar, options: sittir_rust::render::options::defaults, native: sittir_rust::render::render_node_parts }, Pins { panicking: 0, unread: 2 });
+    corpus("rust", &Renders { grammar: sittir_rust::RustGrammar, options: sittir_rust::render::options::defaults, native: sittir_rust::render::render_node_parts });
 }
 
 #[test]
 fn every_typescript_source_renders_alike_from_its_templates() {
-    corpus("typescript", &Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts }, Pins { panicking: 0, unread: 3 });
+    corpus("typescript", &Renders { grammar: sittir_typescript::TypeScriptGrammar, options: sittir_typescript::render::options::defaults, native: sittir_typescript::render::render_node_parts });
 }
 
 #[test]
 fn every_python_source_renders_alike_from_its_templates() {
-    corpus("python", &Renders { grammar: sittir_python::PythonGrammar, options: sittir_python::render::options::defaults, native: sittir_python::render::render_node_parts }, Pins { panicking: 0, unread: 0 });
+    corpus("python", &Renders { grammar: sittir_python::PythonGrammar, options: sittir_python::render::options::defaults, native: sittir_python::render::render_node_parts });
 }
 
 #[test]
 fn every_regex_source_renders_alike_from_its_templates() {
-    corpus("regex", &Renders { grammar: sittir_regex::RegexGrammar, options: sittir_regex::render::options::defaults, native: sittir_regex::render::render_node_parts }, Pins { panicking: 0, unread: 10 });
+    corpus("regex", &Renders { grammar: sittir_regex::RegexGrammar, options: sittir_regex::render::options::defaults, native: sittir_regex::render::render_node_parts });
 }
 
 #[test]
 fn every_scm_source_renders_alike_from_its_templates() {
-    corpus("scm", &Renders { grammar: sittir_scm::ScmGrammar, options: sittir_scm::render::options::defaults, native: sittir_scm::render::render_node_parts }, Pins { panicking: 0, unread: 0 });
+    corpus("scm", &Renders { grammar: sittir_scm::ScmGrammar, options: sittir_scm::render::options::defaults, native: sittir_scm::render::render_node_parts });
 }
 
 fn children_alike<G: RecordGrammar, N: ReadNode + HydrateNode + RecordCells>(name: &str, grammar: &Renders<G, N>) {

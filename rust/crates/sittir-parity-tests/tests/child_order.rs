@@ -635,9 +635,9 @@ fn a_query_answers_each_slot_as_slot_into_reads_it() {
 }
 
 /// An absent optional slot and an empty list are each held as nothing and
-/// answered as available: in Rust's `fn f() {}` the block's `label` cell
-/// decodes to `Cell::Absent` and its `statements` list cell is word 0, no
-/// run; `slot_into` visits nothing in either, the record shape has both by
+/// answered as available: in Rust's `fn f() {}` the cell of the block's
+/// trailing expression decodes to `Cell::Absent` and its `statements` list
+/// cell is word 0, no run; `slot_into` visits nothing in either, the record shape has both by
 /// number and none past its slots, and a query over either slot finds a
 /// count of at least 0 and nothing present, on the records and on the
 /// object tree.
@@ -669,11 +669,11 @@ fn an_absent_slot_and_an_empty_list_hold_nothing_and_are_available() {
         BodySlot::Cell(cell) => shape.cells[usize::from(cell)],
         other => panic!("slot {number} is a cell: {other:?}"),
     };
-    let (label, statements) = (cell_of(0), cell_of(1));
-    assert_eq!((label.key, statements.key), ("_label", "_statements"));
-    assert!(!label.run && matches!(Cell::decode(sittir_core::arena::CellWord(words[label.word as usize]), arena), Ok(Cell::Absent)), "the label is absent");
+    let (statements, trailing) = (cell_of(0), cell_of(1));
+    assert_eq!((statements.key, trailing.key), ("_statements", "_trailing_expression"));
+    assert!(!trailing.run && matches!(Cell::decode(sittir_core::arena::CellWord(words[trailing.word as usize]), arena), Ok(Cell::Absent)), "the trailing expression is absent");
     assert!(statements.run && words[statements.word as usize] == 0, "the statements are an empty list, no run");
-    assert!(shape.slots.get(3).is_none(), "the block has three slots");
+    assert!(shape.slots.get(2).is_none(), "the block has two slots");
     let tree = parsed(sittir_rust::RustGrammar, options(), source);
     let in_tree = tree_nodes(&tree, &over)[&index];
     for number in [0, 1] {

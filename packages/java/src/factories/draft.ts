@@ -1380,6 +1380,15 @@ export function buildSwitchStatementRule(config: T.SwitchStatementRule.Config): 
 
 export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
+export function buildModuleImportDeclaration(
+	value: Admit<T.Identifier | T.ScopedIdentifier>
+): T.ModuleImportDeclaration.Bound {
+	const { _argument } = D.buildModuleImportDeclaration$data(value);
+	return stageNode(TSKindId.ModuleImportDeclaration as const, {
+		_argument
+	}) as unknown as T.ModuleImportDeclaration.Bound;
+}
+
 export function buildWildcardBound(config: Partial<T.WildcardBound.Config> = {}): T.WildcardBound.Bound {
 	const { _upper_bound, _lower_bound } = D.buildWildcardBound$data(config);
 	return stageNode(TSKindId.WildcardBound as const, { _upper_bound, _lower_bound }) as unknown as T.WildcardBound.Bound;
@@ -2279,50 +2288,52 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildSwitchExpressionRule({ switchLabel: slots._switch_label, body: slots._body } as never);
 		case 307 /* SwitchStatementRule */:
 			return R.buildSwitchStatementRule({ switchLabel: slots._switch_label, body: slots._body } as never);
-		case 311 /* WildcardBound */:
+		case 311 /* ModuleImportDeclaration */:
+			return R.buildModuleImportDeclaration(slots._argument as never);
+		case 312 /* WildcardBound */:
 			return R.buildWildcardBound({ upperBound: slots._upper_bound, lowerBound: slots._lower_bound } as never);
-		case 312 /* QualifiedSuperConstructor */:
+		case 313 /* QualifiedSuperConstructor */:
 			return R.buildQualifiedSuperConstructor({ object: slots._object, typeArguments: slots._type_arguments } as never);
-		case 313 /* FormalParametersElements */:
+		case 314 /* FormalParametersElements */:
 			return R.buildFormalParametersElements(
 				...((slots._item ?? []) as unknown as Parameters<typeof R.buildFormalParametersElements>)
 			);
-		case 315 /* Dimension */:
+		case 316 /* Dimension */:
 			return R.buildDimension(...((slots._attributes ?? []) as unknown as Parameters<typeof R.buildDimension>));
-		case 316 /* EnhancedForVariable */:
+		case 317 /* EnhancedForVariable */:
 			return R.buildEnhancedForVariable({
 				modifiers: slots._modifiers,
 				type: slots._type,
 				name: slots._name,
 				dimensions: slots._dimensions
 			} as never);
-		case 317 /* IntersectionType */:
+		case 318 /* IntersectionType */:
 			return R.buildIntersectionType(
 				...((slots._types ?? []) as unknown as Parameters<typeof R.buildIntersectionType>)
 			);
-		case 318 /* UnionType */:
+		case 319 /* UnionType */:
 			return R.buildUnionType(...((slots._types ?? []) as unknown as Parameters<typeof R.buildUnionType>));
-		case 319 /* QualifiedSuper */:
+		case 320 /* QualifiedSuper */:
 			return R.buildQualifiedSuper(slots._object as never);
-		case 320 /* QualifiedThis */:
+		case 321 /* QualifiedThis */:
 			return R.buildQualifiedThis(slots._object as never);
-		case 322 /* ArrayCreationExpressionSized */:
+		case 323 /* ArrayCreationExpressionSized */:
 			return R.buildArrayCreationExpressionSized({
 				attributes: slots._attributes,
 				type: slots._type,
 				lengths: slots._lengths,
 				dimensions: slots._dimensions
 			} as never);
-		case 323 /* ArrayCreationExpressionInitialized */:
+		case 324 /* ArrayCreationExpressionInitialized */:
 			return R.buildArrayCreationExpressionInitialized({
 				attributes: slots._attributes,
 				type: slots._type,
 				dimensions: slots._dimensions,
 				value: slots._value
 			} as never);
-		case 324 /* CaseLabelConstant */:
+		case 325 /* CaseLabelConstant */:
 			return R.buildCaseLabelConstant({ labels: slots._labels, defaultLabel: slots._default_label } as never);
-		case 325 /* CaseLabelPattern */:
+		case 326 /* CaseLabelPattern */:
 			return R.buildCaseLabelPattern({ labels: slots._labels, guard: slots._guard } as never);
 		case 134 /* CharacterLiteralPlain */:
 			return R.buildCharacterLiteralPlain(slots._content as never);
@@ -2332,19 +2343,19 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildCharacterLiteralEscapedOctal(slots._content as never);
 		case 137 /* CharacterLiteralEscapedUnicodeFixed */:
 			return R.buildCharacterLiteralEscapedUnicodeFixed(slots._content as never);
-		case 327 /* MethodInvocationMember */:
+		case 328 /* MethodInvocationMember */:
 			return R.buildMethodInvocationMember({
 				object: slots._object,
 				typeArguments: slots._type_arguments,
 				property: slots._property
 			} as never);
-		case 328 /* ExplicitConstructorInvocationUnqualified */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
 			return R.buildExplicitConstructorInvocationUnqualified({
 				typeArguments: slots._type_arguments,
 				callee: slots._callee,
 				arguments: slots._arguments
 			} as never);
-		case 329 /* ExplicitConstructorInvocationQualified */:
+		case 330 /* ExplicitConstructorInvocationQualified */:
 			return R.buildExplicitConstructorInvocationQualified({
 				callee: slots._callee,
 				arguments: slots._arguments
@@ -2390,11 +2401,11 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildEscapeSequenceUnicodeFixed(slots._content as never);
 		case 145 /* EscapeSequenceLineBreak */:
 			return R.buildEscapeSequenceLineBreak(slots._content as never);
-		case 330 /* ForStatementExpressions */:
+		case 331 /* ForStatementExpressions */:
 			return R.buildForStatementExpressions(
 				...((slots._init ?? []) as unknown as Parameters<typeof R.buildForStatementExpressions>)
 			);
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return R.buildObjectCreationExpressionQualified({
 				object: slots._object,
 				typeArguments: slots._type_arguments,
@@ -2403,7 +2414,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				arguments: slots._arguments,
 				body: slots._body
 			} as never);
-		case 332 /* ResourceDeclaration */:
+		case 333 /* ResourceDeclaration */:
 			return R.buildResourceDeclaration({
 				modifiers: slots._modifiers,
 				type: slots._type,
@@ -2411,40 +2422,40 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				dimensions: slots._dimensions,
 				value: slots._value
 			} as never);
-		case 333 /* StringLiteralLine */:
+		case 334 /* StringLiteralLine */:
 			return R.buildStringLiteralLine(
 				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildStringLiteralLine>)
 			);
-		case 334 /* StringLiteralTextBlock */:
+		case 335 /* StringLiteralTextBlock */:
 			return R.buildStringLiteralTextBlock({ whiteSpace: slots._white_space, elements: slots._elements } as never);
-		case 335 /* TryStatementCatches */:
+		case 336 /* TryStatementCatches */:
 			return R.buildTryStatementCatches({ body: slots._body, handlers: slots._handlers } as never);
-		case 336 /* TryStatementFinally */:
+		case 337 /* TryStatementFinally */:
 			return R.buildTryStatementFinally({
 				body: slots._body,
 				handlers: slots._handlers,
 				finallyClause: slots._finally_clause
 			} as never);
-		case 337 /* UpdateExpressionPostfix */:
+		case 338 /* UpdateExpressionPostfix */:
 			return R.buildUpdateExpressionPostfix({ argument: slots._argument, operator: slots._operator } as never);
-		case 338 /* UpdateExpressionPrefix */:
+		case 339 /* UpdateExpressionPrefix */:
 			return R.buildUpdateExpressionPrefix({ operator: slots._operator, argument: slots._argument } as never);
-		case 341 /* SwitchStatement */:
+		case 342 /* SwitchStatement */:
 			return R.buildSwitchStatement({ value: slots._value, body: slots._body } as never);
-		case 342 /* SwitchExpressionBlock */:
+		case 343 /* SwitchExpressionBlock */:
 			return R.buildSwitchExpressionBlock(
 				...((slots._content ?? []) as unknown as Parameters<typeof R.buildSwitchExpressionBlock>)
 			);
-		case 343 /* SwitchStatementBlock */:
+		case 344 /* SwitchStatementBlock */:
 			return R.buildSwitchStatementBlock(
 				...((slots._content ?? []) as unknown as Parameters<typeof R.buildSwitchStatementBlock>)
 			);
-		case 346 /* FormalParametersElementsReceiver */:
+		case 347 /* FormalParametersElementsReceiver */:
 			return R.buildFormalParametersElementsReceiver({
 				receiver: slots._receiver,
 				formalParametersElementsReceiverGroup: slots._formal_parameters_elements_receiver_group
 			} as never);
-		case 347 /* FormalParametersElementsReceiverGroup */:
+		case 348 /* FormalParametersElementsReceiverGroup */:
 			return R.buildFormalParametersElementsReceiverGroup(slots._elements as never);
 	}
 	return undefined;
@@ -2574,26 +2585,27 @@ export function hasDraft(kind: number): boolean {
 		case 303 /* VariableInitializers */:
 		case 306 /* SwitchExpressionRule */:
 		case 307 /* SwitchStatementRule */:
-		case 311 /* WildcardBound */:
-		case 312 /* QualifiedSuperConstructor */:
-		case 313 /* FormalParametersElements */:
-		case 315 /* Dimension */:
-		case 316 /* EnhancedForVariable */:
-		case 317 /* IntersectionType */:
-		case 318 /* UnionType */:
-		case 319 /* QualifiedSuper */:
-		case 320 /* QualifiedThis */:
-		case 322 /* ArrayCreationExpressionSized */:
-		case 323 /* ArrayCreationExpressionInitialized */:
-		case 324 /* CaseLabelConstant */:
-		case 325 /* CaseLabelPattern */:
+		case 311 /* ModuleImportDeclaration */:
+		case 312 /* WildcardBound */:
+		case 313 /* QualifiedSuperConstructor */:
+		case 314 /* FormalParametersElements */:
+		case 316 /* Dimension */:
+		case 317 /* EnhancedForVariable */:
+		case 318 /* IntersectionType */:
+		case 319 /* UnionType */:
+		case 320 /* QualifiedSuper */:
+		case 321 /* QualifiedThis */:
+		case 323 /* ArrayCreationExpressionSized */:
+		case 324 /* ArrayCreationExpressionInitialized */:
+		case 325 /* CaseLabelConstant */:
+		case 326 /* CaseLabelPattern */:
 		case 134 /* CharacterLiteralPlain */:
 		case 135 /* CharacterLiteralEscapedSimple */:
 		case 136 /* CharacterLiteralEscapedOctal */:
 		case 137 /* CharacterLiteralEscapedUnicodeFixed */:
-		case 327 /* MethodInvocationMember */:
-		case 328 /* ExplicitConstructorInvocationUnqualified */:
-		case 329 /* ExplicitConstructorInvocationQualified */:
+		case 328 /* MethodInvocationMember */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
+		case 330 /* ExplicitConstructorInvocationQualified */:
 		case 138 /* DecimalFloatingPointLiteralPoint */:
 		case 139 /* DecimalFloatingPointLiteralLeadingPoint */:
 		case 140 /* DecimalFloatingPointLiteralScientific */:
@@ -2602,20 +2614,20 @@ export function hasDraft(kind: number): boolean {
 		case 143 /* EscapeSequenceOctal */:
 		case 144 /* EscapeSequenceUnicodeFixed */:
 		case 145 /* EscapeSequenceLineBreak */:
-		case 330 /* ForStatementExpressions */:
-		case 331 /* ObjectCreationExpressionQualified */:
-		case 332 /* ResourceDeclaration */:
-		case 333 /* StringLiteralLine */:
-		case 334 /* StringLiteralTextBlock */:
-		case 335 /* TryStatementCatches */:
-		case 336 /* TryStatementFinally */:
-		case 337 /* UpdateExpressionPostfix */:
-		case 338 /* UpdateExpressionPrefix */:
-		case 341 /* SwitchStatement */:
-		case 342 /* SwitchExpressionBlock */:
-		case 343 /* SwitchStatementBlock */:
-		case 346 /* FormalParametersElementsReceiver */:
-		case 347 /* FormalParametersElementsReceiverGroup */:
+		case 331 /* ForStatementExpressions */:
+		case 332 /* ObjectCreationExpressionQualified */:
+		case 333 /* ResourceDeclaration */:
+		case 334 /* StringLiteralLine */:
+		case 335 /* StringLiteralTextBlock */:
+		case 336 /* TryStatementCatches */:
+		case 337 /* TryStatementFinally */:
+		case 338 /* UpdateExpressionPostfix */:
+		case 339 /* UpdateExpressionPrefix */:
+		case 342 /* SwitchStatement */:
+		case 343 /* SwitchExpressionBlock */:
+		case 344 /* SwitchStatementBlock */:
+		case 347 /* FormalParametersElementsReceiver */:
+		case 348 /* FormalParametersElementsReceiverGroup */:
 			return true;
 	}
 	return false;
@@ -2634,8 +2646,8 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 251 /* Modifiers */:
 		case 269 /* AnnotationTypeBody */:
 		case 274 /* InterfaceBody */:
-		case 333 /* StringLiteralLine */:
-		case 334 /* StringLiteralTextBlock */:
+		case 334 /* StringLiteralLine */:
+		case 335 /* StringLiteralTextBlock */:
 			return slot === 'elements';
 		case 179 /* DimensionsExpr */:
 		case 183 /* UnqualifiedObjectCreationExpression */:
@@ -2648,23 +2660,23 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 292 /* ReceiverParameter */:
 		case 293 /* SpreadParameter */:
 		case 296 /* MethodDeclaration */:
-		case 315 /* Dimension */:
-		case 323 /* ArrayCreationExpressionInitialized */:
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 316 /* Dimension */:
+		case 324 /* ArrayCreationExpressionInitialized */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return slot === 'attributes';
 		case 188 /* ArgumentList */:
 			return slot === 'expressions';
 		case 192 /* Dimensions */:
 			return slot === 'dimensions';
 		case 219 /* TryWithResourcesStatement */:
-		case 335 /* TryStatementCatches */:
-		case 336 /* TryStatementFinally */:
+		case 336 /* TryStatementCatches */:
+		case 337 /* TryStatementFinally */:
 			return slot === 'handlers';
 		case 224 /* ForStatement */:
 			return slot === 'increments';
 		case 229 /* AnnotationArgumentList */:
-		case 342 /* SwitchExpressionBlock */:
-		case 343 /* SwitchStatementBlock */:
+		case 343 /* SwitchExpressionBlock */:
+		case 344 /* SwitchStatementBlock */:
 			return slot === 'contents';
 		case 235 /* ModuleBody */:
 			return slot === 'moduleDirectives';
@@ -2683,8 +2695,8 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 254 /* TypeBound */:
 		case 257 /* TypeList */:
 		case 294 /* Throws */:
-		case 317 /* IntersectionType */:
-		case 318 /* UnionType */:
+		case 318 /* IntersectionType */:
+		case 319 /* UnionType */:
 			return slot === 'types';
 		case 266 /* FieldDeclaration */:
 		case 275 /* ConstantDeclaration */:
@@ -2694,14 +2706,14 @@ export function isRepeated(kind: number, slot: string): boolean {
 		case 301 /* ElementValues */:
 		case 302 /* EnumConstants */:
 		case 303 /* VariableInitializers */:
-		case 313 /* FormalParametersElements */:
+		case 314 /* FormalParametersElements */:
 			return slot === 'items';
-		case 322 /* ArrayCreationExpressionSized */:
+		case 323 /* ArrayCreationExpressionSized */:
 			return slot === 'attributes' || slot === 'lengths';
-		case 324 /* CaseLabelConstant */:
-		case 325 /* CaseLabelPattern */:
+		case 325 /* CaseLabelConstant */:
+		case 326 /* CaseLabelPattern */:
 			return slot === 'labels';
-		case 330 /* ForStatementExpressions */:
+		case 331 /* ForStatementExpressions */:
 			return slot === 'inits';
 	}
 	return false;
@@ -2735,8 +2747,8 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 174 /* TernaryExpression */:
 			return slot === 'condition' || slot === 'consequence' || slot === 'alternative';
 		case 175 /* UnaryExpression */:
-		case 337 /* UpdateExpressionPostfix */:
-		case 338 /* UpdateExpressionPrefix */:
+		case 338 /* UpdateExpressionPostfix */:
+		case 339 /* UpdateExpressionPrefix */:
 			return slot === 'argument';
 		case 179 /* DimensionsExpr */:
 			return slot === 'length';
@@ -2749,15 +2761,15 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 292 /* ReceiverParameter */:
 		case 293 /* SpreadParameter */:
 		case 295 /* LocalVariableDeclaration */:
-		case 322 /* ArrayCreationExpressionSized */:
-		case 323 /* ArrayCreationExpressionInitialized */:
+		case 323 /* ArrayCreationExpressionSized */:
+		case 324 /* ArrayCreationExpressionInitialized */:
 			return slot === 'type';
 		case 183 /* UnqualifiedObjectCreationExpression */:
 		case 185 /* TemplateExpression */:
 			return slot === 'callee';
 		case 184 /* FieldAccess */:
-		case 312 /* QualifiedSuperConstructor */:
-		case 327 /* MethodInvocationMember */:
+		case 313 /* QualifiedSuperConstructor */:
+		case 328 /* MethodInvocationMember */:
 			return slot === 'object';
 		case 186 /* ArrayAccess */:
 			return slot === 'object' || slot === 'index';
@@ -2778,7 +2790,7 @@ export function holdsUnits(kind: number, slot: string): boolean {
 			return slot === 'condition' || slot === 'message';
 		case 216 /* CatchFormalParameter */:
 		case 291 /* FormalParameter */:
-		case 316 /* EnhancedForVariable */:
+		case 317 /* EnhancedForVariable */:
 			return slot === 'type' || slot === 'name';
 		case 222 /* IfStatement */:
 			return slot === 'consequence' || slot === 'alternative';
@@ -2796,8 +2808,8 @@ export function holdsUnits(kind: number, slot: string): boolean {
 		case 254 /* TypeBound */:
 		case 257 /* TypeList */:
 		case 294 /* Throws */:
-		case 317 /* IntersectionType */:
-		case 318 /* UnionType */:
+		case 318 /* IntersectionType */:
+		case 319 /* UnionType */:
 			return slot === 'types';
 		case 270 /* AnnotationTypeElementDeclaration */:
 			return slot === 'returnType' || slot === 'defaultValue';
@@ -2814,13 +2826,13 @@ export function holdsUnits(kind: number, slot: string): boolean {
 			return slot === 'switchLabel' || slot === 'body';
 		case 307 /* SwitchStatementRule */:
 			return slot === 'switchLabel';
-		case 311 /* WildcardBound */:
+		case 312 /* WildcardBound */:
 			return slot === 'upperBound' || slot === 'lowerBound';
-		case 324 /* CaseLabelConstant */:
+		case 325 /* CaseLabelConstant */:
 			return slot === 'labels';
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return slot === 'object' || slot === 'callee';
-		case 332 /* ResourceDeclaration */:
+		case 333 /* ResourceDeclaration */:
 			return slot === 'type' || slot === 'name' || slot === 'value';
 	}
 	return false;
@@ -2923,15 +2935,15 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 export function wrapperAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
 		case 187 /* MethodInvocation */:
-		case 328 /* ExplicitConstructorInvocationUnqualified */:
-		case 329 /* ExplicitConstructorInvocationQualified */:
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
+		case 330 /* ExplicitConstructorInvocationQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return slot === 'arguments' ? 188 /* ArgumentList */ : undefined;
 		case 193 /* SwitchExpression */:
 			return slot === 'value'
 				? 180 /* ParenthesizedExpression */
 				: slot === 'body'
-					? 342 /* SwitchExpressionBlock */
+					? 343 /* SwitchExpressionBlock */
 					: undefined;
 		case 198 /* RecordPattern */:
 			return slot === 'arguments' ? 199 /* RecordPatternBody */ : undefined;
@@ -2945,15 +2957,15 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 		case 218 /* FinallyClause */:
 		case 260 /* StaticInitializer */:
 		case 297 /* CompactConstructorDeclaration */:
-		case 335 /* TryStatementCatches */:
+		case 336 /* TryStatementCatches */:
 			return slot === 'body' ? 203 /* Block */ : undefined;
 		case 216 /* CatchFormalParameter */:
 		case 270 /* AnnotationTypeElementDeclaration */:
 		case 277 /* VariableDeclarator */:
 		case 291 /* FormalParameter */:
-		case 316 /* EnhancedForVariable */:
-		case 322 /* ArrayCreationExpressionSized */:
-		case 332 /* ResourceDeclaration */:
+		case 317 /* EnhancedForVariable */:
+		case 323 /* ArrayCreationExpressionSized */:
+		case 333 /* ResourceDeclaration */:
 			return slot === 'dimensions' ? 192 /* Dimensions */ : undefined;
 		case 219 /* TryWithResourcesStatement */:
 			return slot === 'resources' ? 220 /* ResourceSpecification */ : slot === 'body' ? 203 /* Block */ : undefined;
@@ -3035,24 +3047,24 @@ export function wrapperAt(kind: number, slot: string): number | undefined {
 							: undefined;
 		case 300 /* Resources */:
 			return slot === 'items' ? 221 /* Resource */ : undefined;
-		case 323 /* ArrayCreationExpressionInitialized */:
+		case 324 /* ArrayCreationExpressionInitialized */:
 			return slot === 'dimensions' ? 192 /* Dimensions */ : slot === 'value' ? 279 /* ArrayInitializer */ : undefined;
-		case 325 /* CaseLabelPattern */:
+		case 326 /* CaseLabelPattern */:
 			return slot === 'labels' ? 196 /* Pattern */ : slot === 'guard' ? 201 /* Guard */ : undefined;
-		case 336 /* TryStatementFinally */:
+		case 337 /* TryStatementFinally */:
 			return slot === 'body' ? 203 /* Block */ : slot === 'finallyClause' ? 218 /* FinallyClause */ : undefined;
-		case 341 /* SwitchStatement */:
+		case 342 /* SwitchStatement */:
 			return slot === 'value'
 				? 180 /* ParenthesizedExpression */
 				: slot === 'body'
-					? 343 /* SwitchStatementBlock */
+					? 344 /* SwitchStatementBlock */
 					: undefined;
-		case 346 /* FormalParametersElementsReceiver */:
+		case 347 /* FormalParametersElementsReceiver */:
 			return slot === 'formalParametersElementsReceiverGroup'
-				? 347 /* FormalParametersElementsReceiverGroup */
+				? 348 /* FormalParametersElementsReceiverGroup */
 				: undefined;
-		case 347 /* FormalParametersElementsReceiverGroup */:
-			return slot === 'elements' ? 313 /* FormalParametersElements */ : undefined;
+		case 348 /* FormalParametersElementsReceiverGroup */:
+			return slot === 'elements' ? 314 /* FormalParametersElements */ : undefined;
 	}
 	return undefined;
 }
@@ -3072,11 +3084,11 @@ export function listAt(kind: number, slot: string): number | undefined {
 						? 259 /* ClassBody */
 						: undefined;
 		case 185 /* TemplateExpression */:
-			return slot === 'arguments' ? 333 /* StringLiteralLine */ : undefined;
+			return slot === 'arguments' ? 334 /* StringLiteralLine */ : undefined;
 		case 189 /* MethodReference */:
-		case 312 /* QualifiedSuperConstructor */:
-		case 327 /* MethodInvocationMember */:
-		case 328 /* ExplicitConstructorInvocationUnqualified */:
+		case 313 /* QualifiedSuperConstructor */:
+		case 328 /* MethodInvocationMember */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
 			return slot === 'typeArguments' ? 190 /* TypeArguments */ : undefined;
 		case 216 /* CatchFormalParameter */:
 		case 246 /* EnumDeclaration */:
@@ -3091,8 +3103,8 @@ export function listAt(kind: number, slot: string): number | undefined {
 		case 293 /* SpreadParameter */:
 		case 295 /* LocalVariableDeclaration */:
 		case 297 /* CompactConstructorDeclaration */:
-		case 316 /* EnhancedForVariable */:
-		case 332 /* ResourceDeclaration */:
+		case 317 /* EnhancedForVariable */:
+		case 333 /* ResourceDeclaration */:
 			return slot === 'modifiers' ? 251 /* Modifiers */ : undefined;
 		case 230 /* ElementValuePair */:
 			return slot === 'value' ? 232 /* ElementValueArrayInitializer */ : undefined;
@@ -3115,10 +3127,10 @@ export function listAt(kind: number, slot: string): number | undefined {
 		case 277 /* VariableDeclarator */:
 			return slot === 'value' ? 279 /* ArrayInitializer */ : undefined;
 		case 290 /* FormalParameters */:
-			return slot === 'elements' ? 313 /* FormalParametersElements */ : undefined;
+			return slot === 'elements' ? 314 /* FormalParametersElements */ : undefined;
 		case 296 /* MethodDeclaration */:
 			return slot === 'modifiers' ? 251 /* Modifiers */ : slot === 'body' ? 203 /* Block */ : undefined;
-		case 331 /* ObjectCreationExpressionQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
 			return slot === 'typeArguments' ? 190 /* TypeArguments */ : slot === 'body' ? 259 /* ClassBody */ : undefined;
 	}
 	return undefined;
@@ -3126,7 +3138,7 @@ export function listAt(kind: number, slot: string): number | undefined {
 
 export function clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void {
 	switch (kind) {
-		case 311 /* WildcardBound */:
+		case 312 /* WildcardBound */:
 			if (slot === 'upperBound') {
 				clear('lowerBound');
 			}
@@ -3225,7 +3237,7 @@ export function checkDraft(kind: number, node: Readonly<Record<string, () => unk
 		case 135 /* CharacterLiteralEscapedSimple */:
 			checkDelimited(handle, node, _delimited_buildCharacterLiteralEscapedSimple, [node.content!()]);
 			return;
-		case 334 /* StringLiteralTextBlock */:
+		case 335 /* StringLiteralTextBlock */:
 			checkDelimited(handle, node, _delimited_buildStringLiteralTextBlock, [node.whiteSpace!(), node.elements!()]);
 			return;
 	}
@@ -3239,7 +3251,7 @@ export function contentSlot(kind: number): string | undefined {
 		case 290 /* FormalParameters */:
 		case 269 /* AnnotationTypeBody */:
 		case 274 /* InterfaceBody */:
-		case 347 /* FormalParametersElementsReceiverGroup */:
+		case 348 /* FormalParametersElementsReceiverGroup */:
 			return 'elements';
 		case 259 /* ClassBody */:
 		case 248 /* EnumBodyDeclarations */:
@@ -3249,9 +3261,9 @@ export function contentSlot(kind: number): string | undefined {
 		case 180 /* ParenthesizedExpression */:
 		case 201 /* Guard */:
 			return 'expression';
-		case 342 /* SwitchExpressionBlock */:
+		case 343 /* SwitchExpressionBlock */:
 		case 229 /* AnnotationArgumentList */:
-		case 343 /* SwitchStatementBlock */:
+		case 344 /* SwitchStatementBlock */:
 			return 'contents';
 		case 203 /* Block */:
 		case 263 /* ConstructorBody */:
@@ -3264,7 +3276,7 @@ export function contentSlot(kind: number): string | undefined {
 		case 301 /* ElementValues */:
 		case 302 /* EnumConstants */:
 		case 303 /* VariableInitializers */:
-		case 313 /* FormalParametersElements */:
+		case 314 /* FormalParametersElements */:
 			return 'items';
 		case 221 /* Resource */:
 		case 196 /* Pattern */:

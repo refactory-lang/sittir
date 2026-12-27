@@ -4019,6 +4019,25 @@ export function buildSwitchStatementRule(config: T.SwitchStatementRule.Config): 
 
 export const buildDefaultCaseLabel: TSKindId.DefaultCaseLabel = TSKindId.DefaultCaseLabel;
 
+export function buildModuleImportDeclaration<V extends Admit<T.Identifier | T.ScopedIdentifier>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ModuleImportDeclaration, 'argument'>>
+): T.ModuleImportDeclaration.Bound;
+export function buildModuleImportDeclaration(
+	value: Admit<T.Identifier | T.ScopedIdentifier>
+): T.ModuleImportDeclaration.Bound {
+	const { _argument } = D.buildModuleImportDeclaration$data(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'module_import_declaration', { argument: _argument });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.ModuleImportDeclaration as const, { _argument });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.ModuleImportDeclaration as const);
+		storeCell(arena, record, 2, _argument);
+		const node = arena.view(record);
+		return node as unknown as T.ModuleImportDeclaration.Bound;
+	});
+}
+
 export function buildWildcardBound<
 	UpperBoundSlot extends T.WildcardBound.Config['upperBound'],
 	LowerBoundSlot extends T.WildcardBound.Config['lowerBound']
@@ -5550,6 +5569,7 @@ export type FluentKindMap = {
 	switch_expression_rule: T.SwitchExpressionRule.Bound;
 	switch_statement_rule: T.SwitchStatementRule.Bound;
 	default_case_label: T.DefaultCaseLabel;
+	module_import_declaration: T.ModuleImportDeclaration.Bound;
 	wildcard_bound: T.WildcardBound.Bound;
 	native_modifier: T.NativeModifier;
 	qualified_super_constructor: T.QualifiedSuperConstructor.Bound;
@@ -5740,6 +5760,7 @@ export const _factoryMap = {
 	switch_expression_rule: buildSwitchExpressionRule,
 	switch_statement_rule: buildSwitchStatementRule,
 	default_case_label: buildDefaultCaseLabel,
+	module_import_declaration: buildModuleImportDeclaration,
 	wildcard_bound: buildWildcardBound,
 	native_modifier: buildNativeModifier,
 	qualified_super_constructor: buildQualifiedSuperConstructor,
@@ -5931,36 +5952,37 @@ export const builtViews: BuiltViews = Object.freeze({
 		303: 3,
 		306: 4,
 		307: 4,
-		311: 4,
+		311: 3,
 		312: 4,
-		313: 3,
-		315: 3,
-		316: 6,
-		317: 3,
+		313: 4,
+		314: 3,
+		316: 3,
+		317: 6,
 		318: 3,
 		319: 3,
 		320: 3,
-		322: 6,
+		321: 3,
 		323: 6,
-		324: 4,
+		324: 6,
 		325: 4,
-		327: 5,
+		326: 4,
 		328: 5,
-		329: 4,
-		330: 3,
-		331: 8,
-		332: 7,
-		333: 3,
-		334: 4,
+		329: 5,
+		330: 4,
+		331: 3,
+		332: 8,
+		333: 7,
+		334: 3,
 		335: 4,
-		336: 5,
-		337: 4,
+		336: 4,
+		337: 5,
 		338: 4,
-		341: 4,
-		342: 3,
+		339: 4,
+		342: 4,
 		343: 3,
-		346: 4,
-		347: 3
+		344: 3,
+		347: 4,
+		348: 3
 	}),
 	places: Object.freeze({
 		2: [
@@ -6407,62 +6429,63 @@ export const builtViews: BuiltViews = Object.freeze({
 			[2, false, '_switch_label'],
 			[3, false, '_body']
 		],
-		311: [
+		311: [[2, false, '_argument']],
+		312: [
 			[2, false, '_upper_bound'],
 			[3, false, '_lower_bound']
 		],
-		312: [
+		313: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments']
 		],
-		313: [[2, true, '_item']],
-		315: [[2, true, '_attributes']],
-		316: [
+		314: [[2, true, '_item']],
+		316: [[2, true, '_attributes']],
+		317: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions']
 		],
-		317: [[2, true, '_types']],
 		318: [[2, true, '_types']],
-		319: [[2, false, '_object']],
+		319: [[2, true, '_types']],
 		320: [[2, false, '_object']],
-		322: [
+		321: [[2, false, '_object']],
+		323: [
 			[2, true, '_attributes'],
 			[3, false, '_type'],
 			[4, true, '_lengths'],
 			[5, false, '_dimensions']
 		],
-		323: [
+		324: [
 			[2, true, '_attributes'],
 			[3, false, '_type'],
 			[4, false, '_dimensions'],
 			[5, false, '_value']
 		],
-		324: [
+		325: [
 			[3, true, '_labels'],
 			[2, 0, '_default_label']
 		],
-		325: [
+		326: [
 			[2, true, '_labels'],
 			[3, false, '_guard']
 		],
-		327: [
+		328: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments'],
 			[4, false, '_property']
 		],
-		328: [
+		329: [
 			[2, false, '_type_arguments'],
 			[3, false, '_callee'],
 			[4, false, '_arguments']
 		],
-		329: [
+		330: [
 			[2, false, '_callee'],
 			[3, false, '_arguments']
 		],
-		330: [[2, true, '_init']],
-		331: [
+		331: [[2, true, '_init']],
+		332: [
 			[2, false, '_object'],
 			[3, false, '_type_arguments'],
 			[4, true, '_attributes'],
@@ -6470,46 +6493,46 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_arguments'],
 			[7, false, '_body']
 		],
-		332: [
+		333: [
 			[2, false, '_modifiers'],
 			[3, false, '_type'],
 			[4, false, '_name'],
 			[5, false, '_dimensions'],
 			[6, false, '_value']
 		],
-		333: [[2, true, '_elements']],
-		334: [
+		334: [[2, true, '_elements']],
+		335: [
 			[2, false, '_white_space'],
 			[3, true, '_elements']
 		],
-		335: [
+		336: [
 			[2, false, '_body'],
 			[3, true, '_handlers']
 		],
-		336: [
+		337: [
 			[2, false, '_body'],
 			[3, true, '_handlers'],
 			[4, false, '_finally_clause']
 		],
-		337: [
+		338: [
 			[2, false, '_argument'],
 			[3, false, '_operator']
 		],
-		338: [
+		339: [
 			[2, false, '_operator'],
 			[3, false, '_argument']
 		],
-		341: [
+		342: [
 			[2, false, '_value'],
 			[3, false, '_body']
 		],
-		342: [[2, true, '_content']],
 		343: [[2, true, '_content']],
-		346: [
+		344: [[2, true, '_content']],
+		347: [
 			[2, false, '_receiver'],
 			[3, false, '_formal_parameters_elements_receiver_group']
 		],
-		347: [[2, false, '_elements']]
+		348: [[2, false, '_elements']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,

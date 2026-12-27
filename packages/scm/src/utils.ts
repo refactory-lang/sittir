@@ -25,7 +25,7 @@ export const triviaFacts = Object.freeze({
 		[33, ['_definitions']],
 		[46, ['_name']]
 	]),
-	namedUnits: new Set<number>([60]),
+	namedUnits: new Set<number>([2, 3, 4, 19, 60]),
 	whitespace: Object.freeze({
 		run: /^(?:[\x09-\x0D\x20]+)$/u,
 		kindIdByText: Object.freeze({ '': 25, ' ': 26, '\t': 27, '\n': 28, '\n\n': 29, '\n\n\n': 30 })
@@ -245,7 +245,7 @@ export const structure: StructureTable = Object.freeze({
 			['_prefix', 'Predicate.prefix', [20, 21]],
 			['_type', 'Predicate.type', [4, 19]]
 		],
-		hoisted: [['parameters', 'Predicate.parameters', 'a built Parameters', [5, 6, 39, 40, 42, 43]]],
+		hoisted: [['parameters', 'Predicate.parameters', 'a built Parameters', [5, 39, 40, 42, 43]]],
 		config: ['prefix', 'name', 'type', 'parameters']
 	},
 	54: {

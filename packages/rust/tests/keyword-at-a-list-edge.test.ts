@@ -17,12 +17,12 @@ describe.each(['object', 'arena'] as const)('a keyword at the edge of a list ite
 		['after, and before a comma that ends the list,', 'type A = Vec<u8 /* bits */,>;\n', '<u8 /* bits */, T,>']
 	])('keeps the comment %s in a list with one item more', (_, source, expected) => {
 		const list = typeArguments(source);
-		expect(list.$with.elements([...list.elements(), rs.build.identifier('T')]).$render()).toBe(expected);
+		expect(list.$with.elements([...list.elements()!, rs.build.identifier('T')]).$render()).toBe(expected);
 	});
 
 	it('keeps a parse error before it, as the item reads and in the rebuilt list', () => {
 		const list = typeArguments('type A = Vec<$ u8>;\n');
-		expect(list.$with.elements([...list.elements()]).$render()).toBe('<$ u8>');
+		expect(list.$with.elements([...list.elements()!]).$render()).toBe('<$ u8>');
 		const parameter = first(rs.parse('fn f(: u8, b: i32) {}\n').$query().$descendants.ofType(rs.kinds.AttributedParameter).at(0));
 		expect(parameter.$render()).toBe(': u8');
 	});

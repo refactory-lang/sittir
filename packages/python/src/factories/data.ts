@@ -3,16 +3,13 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import { _resolve0 } from './option-slots.js';
 import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import {
 	wrapHoisted,
-	wrapHoistedEach,
 	isNodeOfKind,
 	hydrateStored,
 	refuseLoneDelimiter,
 	describeValue,
-	blankArmStored,
 	admitAliasContent,
 	admitSplicedEnvelope,
 	countStorage,
@@ -106,7 +103,7 @@ export const _isReserved_buildIdentifier = (text: string): boolean => {
 export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
-export const _leafRe_buildIntegerDecimalPlain = /^(?:[0-9](?:_?[0-9])*_?)$/u;
+export const _leafRe_buildIntegerDecimalPlain = /^(?:(?:[1-9](_?[0-9])*|0(_?0)*))$/u;
 export const _leafRe_buildLineContinuationNewline = /^(?:\\(?:\r)?\n)$/u;
 export const _leafRe_buildStringFragment = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u;
 export const _leafRe_buildEscapeInterpolation = /^(?:(?:\{\{|\}\}))$/u;
@@ -131,24 +128,24 @@ export const _slotRe_buildIntegerLegacyOctalLong_marker = _slotRe_buildIntegerHe
 export const _slotRe_buildIntegerLegacyOctalPlain_content = _slotRe_buildIntegerLegacyOctalLong_content;
 export const _slotRe_buildIntegerDecimalLong_content = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildIntegerDecimalLong_marker = _slotRe_buildIntegerHexLong_marker;
-export const _slotRe_buildIntegerDecimalImaginary_content = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildIntegerDecimalImaginary_content = /^(?:(?:[0-9](_?[0-9])*))$/u;
 export const _slotRe_buildIntegerDecimalImaginary_marker = /^(?:j|J)$/u;
-export const _slotRe_buildFloatPoint_integer = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatPoint_fraction = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildFloatPoint_integer = /^(?:[0-9](?:_?[0-9])*_?)$/u;
+export const _slotRe_buildFloatPoint_fraction = _slotRe_buildFloatPoint_integer;
 export const _slotRe_buildFloatPoint_marker = /^(?:e|E)$/u;
 export const _slotRe_buildFloatPoint_exponent_sign = /^(?:-|\+)$/u;
-export const _slotRe_buildFloatPoint_exponent = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildFloatPoint_exponent = _slotRe_buildFloatPoint_integer;
 export const _slotRe_buildFloatPoint_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
-export const _slotRe_buildFloatLeadingPoint_integer = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatLeadingPoint_fraction = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildFloatLeadingPoint_integer = _slotRe_buildFloatPoint_integer;
+export const _slotRe_buildFloatLeadingPoint_fraction = _slotRe_buildFloatPoint_integer;
 export const _slotRe_buildFloatLeadingPoint_marker = _slotRe_buildFloatPoint_marker;
 export const _slotRe_buildFloatLeadingPoint_exponent_sign = _slotRe_buildFloatPoint_exponent_sign;
-export const _slotRe_buildFloatLeadingPoint_exponent = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildFloatLeadingPoint_exponent = _slotRe_buildFloatPoint_integer;
 export const _slotRe_buildFloatLeadingPoint_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
-export const _slotRe_buildFloatScientific_integer = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildFloatScientific_integer = _slotRe_buildFloatPoint_integer;
 export const _slotRe_buildFloatScientific_marker = _slotRe_buildFloatPoint_marker;
 export const _slotRe_buildFloatScientific_exponent_sign = _slotRe_buildFloatPoint_exponent_sign;
-export const _slotRe_buildFloatScientific_exponent = _leafRe_buildIntegerDecimalPlain;
+export const _slotRe_buildFloatScientific_exponent = _slotRe_buildFloatPoint_integer;
 export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u[a-fA-F0-9]{4}))$/u;
 export const _slotRe_buildEscapeSequenceUnicodeWide_content = /^(?:(?:U[a-fA-F0-9]{8}))$/u;
@@ -176,9 +173,17 @@ export function buildSimpleStatements$data(
 	return { _statements } as unknown as Pick<T.SimpleStatements, '_statements'>;
 }
 
-export function buildImportStatement$data(value: Admit<T.Names>): Pick<T.ImportStatement, '_names'> {
-	const _names = hydrateStored(value);
-	return { _names } as unknown as Pick<T.ImportStatement, '_names'>;
+export function buildImportStatement$data(
+	config: T.ImportStatement.Config,
+	buildNames: (...args: any[]) => T.Names.Bound
+): Pick<T.ImportStatement, '_lazy' | '_names'> {
+	const _lazy = strictBooleanStorage(config.lazy);
+	const _names = wrapHoisted(
+		config.names,
+		(v: readonly never[]) => (buildNames as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.Names
+	);
+	return { _lazy, _names } as unknown as Pick<T.ImportStatement, '_lazy' | '_names'>;
 }
 
 export function buildImportPrefix$data(config: T.ImportPrefix.Config): Pick<T.ImportPrefix, '_dot'> {
@@ -203,10 +208,11 @@ export function buildFutureImportStatement$data(
 
 export function buildImportFromStatement$data(
 	config: T.ImportFromStatement.Config
-): Pick<T.ImportFromStatement, '_module' | '_content'> {
+): Pick<T.ImportFromStatement, '_lazy' | '_module' | '_content'> {
+	const _lazy = strictBooleanStorage(config.lazy);
 	const _module = config.module;
 	const _content = kindIdStorage<NonNullable<T.ImportFromStatement['_content']>>(config.content);
-	return { _module, _content } as unknown as Pick<T.ImportFromStatement, '_module' | '_content'>;
+	return { _lazy, _module, _content } as unknown as Pick<T.ImportFromStatement, '_lazy' | '_module' | '_content'>;
 }
 
 export function buildImportList$data(
@@ -595,19 +601,11 @@ export function buildArgumentList$data(
 }
 
 export function buildDecoratedDefinition$data(
-	config: T.DecoratedDefinition.Config,
-	buildDecorator: (...args: any[]) => T.Decorator.Bound
-): Pick<T.DecoratedDefinition, '_decorator' | '_definition'> {
-	const _decorator = listStorage<NonNullable<T.DecoratedDefinition['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
-	);
+	config: T.DecoratedDefinition.Config
+): Pick<T.DecoratedDefinition, '_decorators' | '_definition'> {
+	const _decorators = listStorage<NonNullable<T.DecoratedDefinition['_decorators']>>(config.decorators);
 	const _definition = config.definition;
-	return { _decorator, _definition } as unknown as Pick<T.DecoratedDefinition, '_decorator' | '_definition'>;
-}
-
-export function buildDecorator$data(value: Admit<T.Expression>): Pick<T.Decorator, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.Decorator['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.Decorator, '_expression'>;
+	return { _decorators, _definition } as unknown as Pick<T.DecoratedDefinition, '_decorators' | '_definition'>;
 }
 
 export function buildBlock$data(children: Admit<T.Statement[]>): Pick<T.Block, '_statements'> {
@@ -851,12 +849,11 @@ export function buildAsPattern$data(
 			case 211:
 			case 212:
 			case 218:
-			case 261:
+			case 260:
 			case 213:
 			case 1:
-			case 252:
 			case 251:
-			case 90:
+			case 250:
 			case 91:
 			case 92:
 			case 93:
@@ -870,25 +867,26 @@ export function buildAsPattern$data(
 			case 101:
 			case 102:
 			case 103:
-			case 68:
+			case 104:
 			case 69:
 			case 70:
+			case 71:
 			case 214:
+			case 224:
 			case 225:
-			case 226:
-			case 228:
-			case 237:
+			case 227:
+			case 236:
+			case 241:
+			case 239:
 			case 242:
-			case 240:
+			case 237:
 			case 243:
 			case 238:
-			case 244:
-			case 239:
-			case 246:
 			case 245:
+			case 244:
 			case 63:
-			case 250:
-			case 148:
+			case 249:
+			case 149:
 				return buildAsPatternTarget(v as never);
 			default:
 				return v;
@@ -934,6 +932,27 @@ export function buildComparisonOperator$data(
 	const _left = kindIdStorage<NonNullable<T.ComparisonOperator['_left']>>(config.left);
 	const _comparators = listStorage<NonNullable<T.ComparisonOperator['_comparators']>>(config.comparators);
 	return { _left, _comparators } as unknown as Pick<T.ComparisonOperator, '_left' | '_comparators'>;
+}
+
+export function buildLambda$data(
+	config: T.Lambda.Config,
+	buildLambdaParameters: (...args: any[]) => T.LambdaParameters.Bound,
+	buildParametersElements: (...args: any[]) => T.ParametersElements.Bound
+): Pick<T.Lambda, '_parameters' | '_body'> {
+	const _parameters = wrapHoisted(
+		config.parameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildLambdaParameters(
+						isNodeOfKind(v, TSKindId.ParametersElements)
+							? (v as never)
+							: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
+					),
+		TSKindId.LambdaParameters
+	);
+	const _body = kindIdStorage<NonNullable<T.Lambda['_body']>>(config.body);
+	return { _parameters, _body } as unknown as Pick<T.Lambda, '_parameters' | '_body'>;
 }
 
 export function buildAugmentedAssignment$data(
@@ -1030,9 +1049,11 @@ export function buildGenericType$data(
 }
 
 export function buildUnionType$data(
-	children: TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>
+	children: TwoOrMoreArgs<
+		Admit<{ readonly $type: TSKindId.Type; readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType }>
+	>
 ): Pick<T.UnionType, '_types'> {
-	const _types = rejectBareText(children, 'UnionType.types', 'a built PrimaryExpression / GenericType / MemberType');
+	const _types = rejectBareText(children, 'UnionType.types', 'a built Type');
 	return { _types } as unknown as Pick<T.UnionType, '_types'>;
 }
 
@@ -1158,19 +1179,12 @@ export function buildCollectionElements$data(
 }
 
 export function buildForInClause$data(
-	config: T.ForInClause.Config,
-	options: T.ForInClause.Options | undefined
-): Pick<T.ForInClause, '_async' | '_target' | '_iterables' | '_trailing_comma'> {
+	config: T.ForInClause.Config
+): Pick<T.ForInClause, '_async' | '_target' | '_iterable'> {
 	const _async = strictBooleanStorage(config.async);
 	const _target = config.target;
-	const _iterables = listStorage<NonNullable<T.ForInClause['_iterables']>>(config.iterables, kindIdStorage);
-	const _trailing_comma = _resolve0(blankArmStored(options?.trailingComma), 'ForInClause.trailingComma') as NonNullable<
-		T.ForInClause['_trailing_comma']
-	>;
-	return { _async, _target, _iterables, _trailing_comma } as unknown as Pick<
-		T.ForInClause,
-		'_async' | '_target' | '_iterables' | '_trailing_comma'
-	>;
+	const _iterable = kindIdStorage<NonNullable<T.ForInClause['_iterable']>>(config.iterable);
+	return { _async, _target, _iterable } as unknown as Pick<T.ForInClause, '_async' | '_target' | '_iterable'>;
 }
 
 export function buildIfClause$data(value: Admit<T.Expression>): Pick<T.IfClause, '_condition'> {
@@ -2119,30 +2133,40 @@ export function buildCaseParenthesizedPattern$data(
 	return { _pattern } as unknown as Pick<T.CaseParenthesizedPattern, '_pattern'>;
 }
 
-export function buildTypeParamTypeVar$data(
-	config: T.TypeParamTypeVar.Config,
-	buildType: (...args: any[]) => T.Type.Bound
-): Pick<T.TypeParamTypeVar, '_name' | '_bounds'> {
-	const _name = config.name;
-	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
-	return { _name, _bounds } as unknown as Pick<T.TypeParamTypeVar, '_name' | '_bounds'>;
+export function buildDecoratorPlain$data(
+	value: Admit<T.Identifier | { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }>
+): Pick<T.DecoratorPlain, '_path'> {
+	const _path = value;
+	return { _path } as unknown as Pick<T.DecoratorPlain, '_path'>;
 }
 
-export function buildTypeParamTypeVarTuple$data(value: Admit<T.Identifier>): Pick<T.TypeParamTypeVarTuple, '_name'> {
-	const _name = value;
-	return { _name } as unknown as Pick<T.TypeParamTypeVarTuple, '_name'>;
+export function buildDecoratorCall$data(
+	config: T.DecoratorCall.Config,
+	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound,
+	buildArgumentListElements: (...args: any[]) => T.ArgumentListElements.Bound
+): Pick<T.DecoratorCall, '_path' | '_arguments'> {
+	const _path = config.path;
+	const _arguments = orDefault(
+		wrapHoisted(
+			config.arguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildArgumentList()
+					: buildArgumentList(
+							isNodeOfKind(v, TSKindId.ArgumentListElements)
+								? (v as never)
+								: (buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.ArgumentList
+		),
+		() => buildArgumentList()
+	);
+	return { _path, _arguments } as unknown as Pick<T.DecoratorCall, '_path' | '_arguments'>;
 }
 
-export function buildTypeParamParamSpec$data(value: Admit<T.Identifier>): Pick<T.TypeParamParamSpec, '_name'> {
-	const _name = value;
-	return { _name } as unknown as Pick<T.TypeParamParamSpec, '_name'>;
-}
-
-export function buildParenthesizedPattern$data(
-	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
-): Pick<T.ParenthesizedPattern, '_pattern'> {
-	const _pattern = value;
-	return { _pattern } as unknown as Pick<T.ParenthesizedPattern, '_pattern'>;
+export function buildDecoratorExpression$data(value: Admit<T.Expression>): Pick<T.DecoratorExpression, '_expression'> {
+	const _expression = kindIdStorage<NonNullable<T.DecoratorExpression['_expression']>>(value);
+	return { _expression } as unknown as Pick<T.DecoratorExpression, '_expression'>;
 }
 
 export function buildNames$data(
@@ -2152,6 +2176,41 @@ export function buildNames$data(
 	const _name = rejectBareText(elements, 'Names.names', 'a built DottedName / NamespaceImportDeclaration');
 	const _delimiter = options.delimiter;
 	return { _name, _delimiter } as unknown as Pick<T.Names, '_name' | '_delimiter'>;
+}
+
+export function buildTypeParamTypeVar$data(
+	config: T.TypeParamTypeVar.Config,
+	buildType: (...args: any[]) => T.Type.Bound
+): Pick<T.TypeParamTypeVar, '_name' | '_bounds' | '_default'> {
+	const _name = config.name;
+	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
+	return { _name, _bounds, _default } as unknown as Pick<T.TypeParamTypeVar, '_name' | '_bounds' | '_default'>;
+}
+
+export function buildTypeParamTypeVarTuple$data(
+	config: T.TypeParamTypeVarTuple.Config,
+	buildType: (...args: any[]) => T.Type.Bound
+): Pick<T.TypeParamTypeVarTuple, '_name' | '_default'> {
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
+	return { _name, _default } as unknown as Pick<T.TypeParamTypeVarTuple, '_name' | '_default'>;
+}
+
+export function buildTypeParamParamSpec$data(
+	config: T.TypeParamParamSpec.Config,
+	buildType: (...args: any[]) => T.Type.Bound
+): Pick<T.TypeParamParamSpec, '_name' | '_default'> {
+	const _name = config.name;
+	const _default = wrapHoisted(config.default, (v: never) => buildType(v), TSKindId.Type);
+	return { _name, _default } as unknown as Pick<T.TypeParamParamSpec, '_name' | '_default'>;
+}
+
+export function buildParenthesizedPattern$data(
+	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
+): Pick<T.ParenthesizedPattern, '_pattern'> {
+	const _pattern = value;
+	return { _pattern } as unknown as Pick<T.ParenthesizedPattern, '_pattern'>;
 }
 
 export function buildStringStart$data(
@@ -2273,16 +2332,13 @@ export function buildSuiteBlockClassDeclaration$data(
 }
 
 export function buildDecoratedDefinitionClassDeclaration$data(
-	config: T.DecoratedDefinitionClassDeclaration.Config,
-	buildDecorator: (...args: any[]) => T.Decorator.Bound
-): Pick<T.DecoratedDefinitionClassDeclaration, '_decorator' | '_definition'> {
-	const _decorator = listStorage<NonNullable<T.DecoratedDefinitionClassDeclaration['_decorator']>>(
-		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
-	);
+	config: T.DecoratedDefinitionClassDeclaration.Config
+): Pick<T.DecoratedDefinitionClassDeclaration, '_decorators' | '_definition'> {
+	const _decorators = listStorage<NonNullable<T.DecoratedDefinitionClassDeclaration['_decorators']>>(config.decorators);
 	const _definition = config.definition;
-	return { _decorator, _definition } as unknown as Pick<
+	return { _decorators, _definition } as unknown as Pick<
 		T.DecoratedDefinitionClassDeclaration,
-		'_decorator' | '_definition'
+		'_decorators' | '_definition'
 	>;
 }
 
@@ -2317,27 +2373,6 @@ export function buildMapSpreadPattern$data(
 export function buildAsPatternTarget$data(value: Admit<T.Expression>): Pick<T.AsPatternTarget, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.AsPatternTarget['_content']>>(value);
 	return { _content } as unknown as Pick<T.AsPatternTarget, '_content'>;
-}
-
-export function buildLambdaExpression$data(
-	config: T.LambdaExpression.Config,
-	buildLambdaParameters: (...args: any[]) => T.LambdaParameters.Bound,
-	buildParametersElements: (...args: any[]) => T.ParametersElements.Bound
-): Pick<T.LambdaExpression, '_parameters' | '_body'> {
-	const _parameters = wrapHoisted(
-		config.parameters,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildLambdaParameters(
-						isNodeOfKind(v, TSKindId.ParametersElements)
-							? (v as never)
-							: (buildParametersElements as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.LambdaParameters
-	);
-	const _body = kindIdStorage<NonNullable<T.LambdaExpression['_body']>>(config.body);
-	return { _parameters, _body } as unknown as Pick<T.LambdaExpression, '_parameters' | '_body'>;
 }
 
 export function buildFormatExpression$data(

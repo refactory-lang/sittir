@@ -102,7 +102,8 @@ describe('the portable read', () => {
 	it.each([
 		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32' }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8' }], typeParameters: [], bounds: [] }],
 		['struct T(i32);\n', { $path: 'declaration.type.struct.tuple', name: 'T', fields: [{ $path: 'declaration.member.field', type: 'i32', attributes: [] }], typeParameters: [], bounds: [] }],
-		['struct U;\n', { $path: 'declaration.type.struct.unit', name: 'U', typeParameters: [] }]
+		['struct U;\n', { $path: 'declaration.type.struct.unit', name: 'U', typeParameters: [], bounds: [] }],
+		['struct V<T> where T: Copy;\n', { $path: 'declaration.type.struct.unit', name: 'V', typeParameters: [{ $path: 'declaration.type_parameter', name: 'T', bounds: [] }], bounds: [{ $path: 'element.predicate', typeParameters: [], bounded: 'T', bounds: ['Copy'] }] }]
 	] as const)('reads the struct %j with its fields in fields, and builds it back', (source, read) => {
 		expect(readFirst(source)).toEqual(read);
 		expect(roundTrip(source)).toBe(source);

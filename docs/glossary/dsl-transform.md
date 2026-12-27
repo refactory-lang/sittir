@@ -60,6 +60,10 @@ elsewhere. It is what a literal segment matches against.
  */
 ```
 
+### `packages/codegen/src/dsl/transform/transform-path.ts::patchedUnderPrec`
+
+Applies a patch that lands at the prec wrapper itself, where no path segment is left. The patch gets the rule below every wrapper there, and the wrappers go back around the result, except one that sets what the result's own wrapper sets: a static precedence or associativity stands in place of the static one there, and a dynamic one in place of the dynamic one (`precedenceOf`). Tree-sitter reads only the outermost of two static wrappers around one rule, so a precedence written inside the old one would change nothing and say nothing about it. Python's decorator name is a copy of `dotted_name` that drops its precedence this way, since with it the parser would never read `@a.b[0]` as an expression.
+
 ### `packages/codegen/src/dsl/transform/transform-path.ts::isEnrichGroupLiftSymbol`
 
 True when `rule` is an enrich-synthesized group-lift symbol: a SYMBOL whose
@@ -1379,14 +1383,13 @@ A replacing function (`ReplacingFn`) is called with the callback's `$` (`replaci
 // Deposit under the NESTED polymorph's own hidden name (not the
 // original enrich group-lift name) and repoint the alias's
 // `content` there too — a nested `variant()` patch entry keyed on
-// this exact deposit name (e.g. typescript's cascaded
-// `_export_statement_default_from_arm: {...}`) further splits the
+// this exact deposit name (one patch entry per level
+// of a cascade) further splits the
 // deposited body IN PLACE under that name. Leaving `content`
 // pointing at the original group-lift symbol would strand this
 // alias on the pre-split raw mint while the real, fully-split
 // content lives — unreferenced by this alias — under the deposit
-// name (`_export_statement_group2` vs. the properly split
-// `_export_statement_default_from_arm`, two kinds that would then
+// name (the raw mint and the split body, two kinds that would then
 // collide on one storage name).
 ```
 

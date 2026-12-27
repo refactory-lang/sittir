@@ -3,6 +3,7 @@ import type { SeamRole } from './spacing.ts';
 
 export interface JoinFacts {
 	readonly joinsNext: ReadonlySet<RuleId>;
+	readonly nextEnds: ReadonlyMap<RuleId, string>;
 	readonly joinsPrevious: ReadonlySet<RuleId>;
 	readonly joinsNextKinds: ReadonlySet<string>;
 	readonly pairs: readonly string[];
@@ -13,6 +14,7 @@ export interface JoinFacts {
 
 export const NO_JOINS: JoinFacts = {
 	joinsNext: new Set(),
+	nextEnds: new Map(),
 	joinsPrevious: new Set(),
 	joinsNextKinds: new Set(),
 	pairs: [],

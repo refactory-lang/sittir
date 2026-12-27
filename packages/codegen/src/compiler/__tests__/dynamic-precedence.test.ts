@@ -71,9 +71,11 @@ describe('python dynamic precedence', () => {
 		python = await evaluatePackage(grammarPackage('python'));
 	}, FULL_PIPELINE_TIMEOUT);
 
-	it('loses nothing upstream declared, and records the authored generic_type and union_type additions', () => {
+	it('loses nothing upstream declared, and records the authored additions', () => {
 		expect(python.derivationRecords?.upstreamDynamicPrecedence).toEqual({ print_statement: [-1], type_alias_statement: [1], with_item: [1] });
 		expect(dynamicPrecedenceRecords(python)).toMatchObject([
+			{ code: 'conflict-dynamic-precedence-authored', details: { rule: '_right_hand_side', upstream: [], landed: [-1] } },
+			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'decorator', upstream: [], landed: [1, 1] } },
 			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'generic_type', upstream: [], landed: [1] } },
 			{ code: 'conflict-dynamic-precedence-authored', details: { rule: 'union_type', upstream: [], landed: [1] } }
 		]);

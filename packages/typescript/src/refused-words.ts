@@ -13,6 +13,7 @@ export const refusedWords0 = (text: string): string | undefined => {
 		case 'do':
 		case 'else':
 		case 'enum':
+		case 'export':
 		case 'extends':
 		case 'false':
 		case 'finally':
@@ -22,6 +23,7 @@ export const refusedWords0 = (text: string): string | undefined => {
 		case 'import':
 		case 'in':
 		case 'instanceof':
+		case 'new':
 		case 'null':
 		case 'return':
 		case 'super':
@@ -62,7 +64,6 @@ export const refusedWords1 = (text: string): string | undefined => {
 		case 'for':
 		case 'function':
 		case 'if':
-		case 'import':
 		case 'in':
 		case 'instanceof':
 		case 'new':
@@ -91,7 +92,6 @@ export const refusedWords2 = (text: string): string | undefined => {
 		case 'case':
 		case 'catch':
 		case 'class':
-		case 'const':
 		case 'continue':
 		case 'debugger':
 		case 'default':
@@ -99,14 +99,17 @@ export const refusedWords2 = (text: string): string | undefined => {
 		case 'do':
 		case 'else':
 		case 'enum':
+		case 'export':
 		case 'extends':
 		case 'false':
 		case 'finally':
 		case 'for':
 		case 'function':
 		case 'if':
+		case 'import':
 		case 'in':
 		case 'instanceof':
+		case 'new':
 		case 'null':
 		case 'return':
 		case 'super':
@@ -132,6 +135,7 @@ export const refusedWords3 = (text: string): string | undefined => {
 		case 'case':
 		case 'catch':
 		case 'class':
+		case 'const':
 		case 'continue':
 		case 'debugger':
 		case 'default':
@@ -154,7 +158,6 @@ export const refusedWords3 = (text: string): string | undefined => {
 		case 'return':
 		case 'super':
 		case 'switch':
-		case 'this':
 		case 'throw':
 		case 'true':
 		case 'try':
@@ -203,7 +206,6 @@ export const refusedWords4 = (text: string): string | undefined => {
 		case 'try':
 		case 'typeof':
 		case 'var':
-		case 'void':
 		case 'while':
 		case 'with':
 			return 'is a reserved word';
@@ -213,6 +215,15 @@ export const refusedWords4 = (text: string): string | undefined => {
 };
 
 export const refusedWords5 = (text: string): string | undefined => {
+	switch (text) {
+		case 'default':
+			return "is this slot's keyword";
+		default:
+			return undefined;
+	}
+};
+
+export const refusedWords6 = (text: string): string | undefined => {
 	switch (text) {
 		case 'break':
 		case 'case':
@@ -237,55 +248,6 @@ export const refusedWords5 = (text: string): string | undefined => {
 		case 'in':
 		case 'instanceof':
 		case 'new':
-		case 'null':
-		case 'return':
-		case 'super':
-		case 'switch':
-		case 'throw':
-		case 'true':
-		case 'try':
-		case 'typeof':
-		case 'var':
-		case 'while':
-		case 'with':
-			return 'is a reserved word';
-		default:
-			return undefined;
-	}
-};
-
-export const refusedWords6 = (text: string): string | undefined => {
-	switch (text) {
-		case 'default':
-			return "is this slot's keyword";
-		default:
-			return undefined;
-	}
-};
-
-export const refusedWords7 = (text: string): string | undefined => {
-	switch (text) {
-		case 'break':
-		case 'case':
-		case 'catch':
-		case 'class':
-		case 'const':
-		case 'continue':
-		case 'debugger':
-		case 'default':
-		case 'delete':
-		case 'do':
-		case 'else':
-		case 'enum':
-		case 'extends':
-		case 'false':
-		case 'finally':
-		case 'for':
-		case 'function':
-		case 'if':
-		case 'import':
-		case 'in':
-		case 'instanceof':
 		case 'null':
 		case 'return':
 		case 'super':
@@ -307,7 +269,7 @@ export const refusedWords7 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords8 = (text: string): string | undefined => {
+export const refusedWords7 = (text: string): string | undefined => {
 	switch (text) {
 		case 'break':
 		case 'case':
@@ -352,9 +314,10 @@ export const refusedWords8 = (text: string): string | undefined => {
 	}
 };
 
-export const refusedWords9 = (text: string): string | undefined => {
+export const refusedWords8 = (text: string): string | undefined => {
 	switch (text) {
 		case 'any':
+		case 'bigint':
 		case 'boolean':
 		case 'never':
 		case 'number':

@@ -1,6 +1,7 @@
 {
-	"grammarHash": "cea2955db1dff774d3c048a9cd2f730bc335a6e1abfa679691066203dbea52fc",
+	"grammarHash": "62d1f304e0073b5d7066c81e800ddebb0dfcd90a31273598068ec410044723da",
 	"resolutions": [
+		{"resolution":{"kind":"AddConflict","symbols":["_expression","call_expression_allocation"]},"step":"default","sourceChains":[["_expression"],["call_expression_allocation","call_expression"]],"conflict":{"symbolSequence":["'new'"],"lookahead":"'('","interpretations":["_expression","call_expression_allocation"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_expression","identifier_list","range_clause_define"]},"step":"default","sourceChains":[["_expression"],["identifier_list"],["range_clause_define","range_clause"]],"conflict":{"symbolSequence":["'for'","'bool'"],"lookahead":"','","interpretations":["_expression","identifier_list","range_clause_define"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_expression","identifier_list"]},"step":"default","sourceChains":[["_expression"],["identifier_list"]],"conflict":{"symbolSequence":["'bool'"],"lookahead":"','","interpretations":["_expression","identifier_list"]}},
 		{"resolution":{"kind":"AddConflict","symbols":["_expression","primitive_type"]},"step":"upstream-declared","sourceChains":[["_expression"],["primitive_type","_simple_type"]],"conflict":{"symbolSequence":["'bool'"],"lookahead":"'['","interpretations":["_expression","primitive_type"]}},
@@ -32,7 +33,7 @@
 		{"resolution":{"kind":"AddConflict","symbols":["type_parameter_declaration","_simple_type","generic_type","_expression"]},"step":"upstream-declared","sourceChains":[["type_parameter_declaration"],["_simple_type"],["generic_type"],["_expression"]],"conflict":{"symbolSequence":["'type'","identifier","'['","identifier"],"lookahead":"'['","interpretations":["type_parameter_declaration","_simple_type","generic_type","_expression"]}}
 	],
 	"bound": {
-		"grammarHash": "f5baadbb8c34bb4f1325fae371332aff7e59ffe6893f50dd19dffb8270af1f23",
+		"grammarHash": "075cc71b343f2a9266892310dca69a6f2a567701343223a3ea30336bb19ee830",
 		"resolutions": []
 	}
 }

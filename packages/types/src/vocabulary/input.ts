@@ -27,12 +27,12 @@ type MemberInput<T, G extends GrammarMap, D, S, N, W, B> = T extends readonly un
 		? AtMostOneInput<MemberInput<T[number], G, D, S, N, W, B>>
 		: { readonly [I in keyof T]: MemberInput<T[I], G, D, S, N, W, B> }
 	: T extends { readonly $path: infer P }
-		? T | Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>) | W
+		? T | _Inputs<T, G> | (P extends D ? Pathless<T, G> : never) | (P extends keyof S ? Tailed<T, G, S[P]> : never) | Extra<G, P> | (P extends B ? string : never) | (P extends keyof N ? N[P] : NodesAt<G, P>) | W
 		: T;
 
 type Member<R, G extends GrammarMap, M extends keyof R> = MemberInput<R[M], G, Decided<G, R, M>, Tails<G, R, M>, Narrowings<G, R, M>, Wrappers<G, R, M>, BareText<G, R, M>>;
 
-type Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M> };
+type _Inputs<R, G extends GrammarMap> = { readonly [M in keyof R]: Member<R, G, M> };
 
 type Members<R, G extends GrammarMap> = { readonly [M in keyof R as M extends '$path' ? never : M]: Member<R, G, M> };
 
@@ -44,9 +44,9 @@ type Pathless<R, G extends GrammarMap> = R extends { readonly $path: infer P }
 
 type Tailed<R, G extends GrammarMap, S> = [S] extends [never] ? never : R extends { readonly $path: unknown } ? Members<R, G> & { readonly $path: S } : never;
 
-export type InputOf<R, G extends GrammarMap> = Inputs<NamedModifiers<G, Formed<G, R>>, G> | Valued<G, R>;
+export type InputOf<R, G extends GrammarMap> = _Inputs<NamedModifiers<G, Formed<G, R>>, G> | Valued<G, R>;
 
-export type StructureInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G>;
+export type StructureInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = _Inputs<NamedModifiers<G, FormsRead<G, P, A>>, G>;
 
 export type BuildInput<G extends GrammarMap, P extends keyof Paths<G>, A extends string = never> = StructureInput<G, P, A> | Valued<G, Paths<G>[P]> | OnlyText<G, P>;
 

@@ -90,6 +90,7 @@ export type LeafStringMap = {
 	[TSKindId.KeywordSeparator]: '*';
 	[TSKindId.WildcardPattern]: '_';
 	[TSKindId.LineContinuationNul]: '\\\u0000';
+	[TSKindId.LazyKeyword]: 'lazy';
 	[TSKindId.ImportKeyword]: 'import';
 	[TSKindId.Dot]: '.';
 	[TSKindId.FromKeyword]: 'from';
@@ -133,7 +134,6 @@ export type LeafStringMap = {
 	[TSKindId.ClassKeyword]: 'class';
 	[TSKindId.Lbrack]: '[';
 	[TSKindId.Rbrack]: ']';
-	[TSKindId.At]: '@';
 	[TSKindId.Lbrace]: '{';
 	[TSKindId.Rbrace]: '}';
 	[TSKindId.Dash]: '-';
@@ -141,6 +141,7 @@ export type LeafStringMap = {
 	[TSKindId.NotKeyword]: 'not';
 	[TSKindId.AndKeyword]: 'and';
 	[TSKindId.OrKeyword]: 'or';
+	[TSKindId.At]: '@';
 	[TSKindId.Slash]: '/';
 	[TSKindId.Percent]: '%';
 	[TSKindId.SlashSlash]: '//';
@@ -225,15 +226,15 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[41, 'class_keyword'],
 	[42, 'lbrack'],
 	[43, 'rbrack'],
-	[44, 'at'],
-	[45, 'pipe'],
-	[46, 'lbrace'],
-	[47, 'rbrace'],
-	[48, 'plus'],
-	[49, 'dash'],
-	[50, 'not_keyword'],
-	[51, 'and_keyword'],
-	[52, 'or_keyword'],
+	[44, 'pipe'],
+	[45, 'lbrace'],
+	[46, 'rbrace'],
+	[47, 'plus'],
+	[48, 'dash'],
+	[49, 'not_keyword'],
+	[50, 'and_keyword'],
+	[51, 'or_keyword'],
+	[52, 'at'],
 	[53, 'slash'],
 	[54, 'percent'],
 	[55, 'slash_slash'],
@@ -249,149 +250,149 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[65, 'format_specifier_text'],
 	[66, 'type_conversion'],
 	[67, 'print_keyword'],
-	[68, 'true'],
-	[69, 'false'],
-	[70, 'none'],
-	[71, 'await_keyword'],
-	[72, 'comment'],
-	[73, 'async_keyword'],
-	[74, 'semi'],
-	[75, 'dash_gt'],
-	[76, 'plus_eq'],
-	[77, 'dash_eq'],
-	[78, 'star_eq'],
-	[79, 'slash_eq'],
-	[80, 'at_eq'],
-	[81, 'slash_slash_eq'],
-	[82, 'percent_eq'],
-	[83, 'star_star_eq'],
-	[84, 'gt_gt_eq'],
-	[85, 'lt_lt_eq'],
-	[86, 'amp_eq'],
-	[87, 'caret_eq'],
-	[88, 'pipe_eq'],
-	[89, 'underscore'],
-	[90, 'integer_hex_long'],
-	[91, 'integer_hex_plain'],
-	[92, 'integer_octal_long'],
-	[93, 'integer_octal_plain'],
-	[94, 'integer_binary_long'],
-	[95, 'integer_binary_plain'],
-	[96, 'integer_legacy_octal_long'],
-	[97, 'integer_legacy_octal_plain'],
-	[98, 'integer_decimal_long'],
-	[99, 'integer_decimal_imaginary'],
-	[100, 'integer_decimal_plain'],
-	[101, 'float_point'],
-	[102, 'float_leading_point'],
-	[103, 'float_scientific'],
-	[104, 'escape_sequence_unicode_fixed'],
-	[105, 'escape_sequence_unicode_wide'],
-	[106, 'escape_sequence_hex'],
-	[107, 'escape_sequence_octal'],
-	[108, 'escape_sequence_line_break'],
-	[109, 'escape_sequence_simple'],
-	[110, 'escape_sequence_named'],
-	[111, 'line_continuation_newline'],
-	[112, 'line_continuation_nul'],
-	[113, 'lt'],
-	[114, 'lt_eq'],
-	[115, 'eq_eq'],
-	[116, 'bang_eq'],
-	[117, 'gt_eq'],
-	[118, 'gt'],
-	[119, 'lt_gt'],
-	[120, '__init___keyword'],
-	[121, '_newline'],
-	[122, '_indent'],
-	[123, '_dedent'],
-	[124, 'string_start'],
-	[125, 'string_fragment'],
-	[126, 'escape_interpolation'],
-	[127, 'string_end'],
-	[128, '_tight'],
-	[129, '_space'],
-	[130, '_tab'],
-	[131, '_blankline'],
-	[132, '_double_blankline'],
-	[133, 'module'],
-	[134, '_statement'],
-	[135, '_simple_statements'],
-	[375, '_simple_statements'],
-	[136, 'import_statement'],
-	[137, 'import_prefix'],
-	[138, 'relative_import'],
-	[139, 'future_import_statement'],
-	[140, 'import_from_statement'],
-	[141, 'import_list'],
-	[142, 'aliased_import'],
-	[143, 'wildcard_import'],
-	[144, 'print_statement'],
-	[145, 'chevron'],
-	[146, 'assert_statement'],
-	[147, 'expression_statement'],
-	[148, 'named_expression'],
-	[149, '_named_expression_lhs'],
-	[150, 'return_statement'],
-	[151, 'delete_statement'],
-	[152, 'raise_statement'],
-	[153, 'pass_statement'],
-	[154, 'break_statement'],
-	[155, 'continue_statement'],
-	[156, 'if_statement'],
-	[157, 'elif_clause'],
-	[158, 'else_clause'],
-	[159, 'match_statement'],
-	[160, 'match_block'],
-	[161, 'case_clause'],
-	[162, 'for_statement'],
-	[163, 'while_statement'],
-	[164, 'try_statement'],
-	[165, 'except_clause'],
-	[166, 'finally_clause'],
-	[167, 'with_statement'],
-	[168, 'with_clause'],
-	[169, 'with_item'],
-	[170, 'function_definition'],
-	[171, 'parameters'],
-	[172, 'lambda_parameters'],
-	[173, 'list_splat'],
-	[174, 'dictionary_splat'],
-	[175, 'global_statement'],
-	[176, 'nonlocal_statement'],
-	[177, 'exec_statement'],
-	[178, 'type_alias_statement'],
-	[179, 'class_definition'],
-	[180, 'type_parameter'],
-	[181, 'parenthesized_list_splat'],
-	[182, 'argument_list'],
-	[183, 'decorated_definition'],
-	[184, 'decorator'],
-	[185, 'block'],
-	[186, 'expression_list'],
-	[187, 'dotted_name'],
-	[188, 'case_pattern'],
-	[189, '_simple_pattern'],
-	[374, '_simple_pattern'],
-	[190, 'case_as_pattern'],
-	[191, 'union_pattern'],
-	[192, 'dict_pattern'],
-	[193, 'key_value_pattern'],
-	[194, 'keyword_pattern'],
-	[195, 'class_pattern'],
-	[196, 'complex_pattern'],
-	[197, 'parameters_elements'],
-	[198, 'patterns'],
-	[199, 'parameter'],
-	[200, 'pattern'],
-	[201, 'tuple_pattern'],
-	[202, 'list_pattern'],
-	[203, 'default_parameter'],
-	[204, 'typed_default_parameter'],
-	[205, 'spread_pattern'],
-	[206, 'map_spread_pattern'],
-	[207, 'as_pattern'],
-	[208, '_expression_within_for_in_clause'],
+	[68, 'lazy_keyword'],
+	[69, 'true'],
+	[70, 'false'],
+	[71, 'none'],
+	[72, 'await_keyword'],
+	[73, 'comment'],
+	[74, 'async_keyword'],
+	[75, 'semi'],
+	[76, 'dash_gt'],
+	[77, 'plus_eq'],
+	[78, 'dash_eq'],
+	[79, 'star_eq'],
+	[80, 'slash_eq'],
+	[81, 'at_eq'],
+	[82, 'slash_slash_eq'],
+	[83, 'percent_eq'],
+	[84, 'star_star_eq'],
+	[85, 'gt_gt_eq'],
+	[86, 'lt_lt_eq'],
+	[87, 'amp_eq'],
+	[88, 'caret_eq'],
+	[89, 'pipe_eq'],
+	[90, 'underscore'],
+	[91, 'integer_hex_long'],
+	[92, 'integer_hex_plain'],
+	[93, 'integer_octal_long'],
+	[94, 'integer_octal_plain'],
+	[95, 'integer_binary_long'],
+	[96, 'integer_binary_plain'],
+	[97, 'integer_legacy_octal_long'],
+	[98, 'integer_legacy_octal_plain'],
+	[99, 'integer_decimal_long'],
+	[100, 'integer_decimal_imaginary'],
+	[101, 'integer_decimal_plain'],
+	[102, 'float_point'],
+	[103, 'float_leading_point'],
+	[104, 'float_scientific'],
+	[105, 'escape_sequence_unicode_fixed'],
+	[106, 'escape_sequence_unicode_wide'],
+	[107, 'escape_sequence_hex'],
+	[108, 'escape_sequence_octal'],
+	[109, 'escape_sequence_line_break'],
+	[110, 'escape_sequence_simple'],
+	[111, 'escape_sequence_named'],
+	[112, 'line_continuation_newline'],
+	[113, 'line_continuation_nul'],
+	[114, 'lt'],
+	[115, 'lt_eq'],
+	[116, 'eq_eq'],
+	[117, 'bang_eq'],
+	[118, 'gt_eq'],
+	[119, 'gt'],
+	[120, 'lt_gt'],
+	[121, '__init___keyword'],
+	[122, '_newline'],
+	[123, '_indent'],
+	[124, '_dedent'],
+	[125, 'string_start'],
+	[126, 'string_fragment'],
+	[127, 'escape_interpolation'],
+	[128, 'string_end'],
+	[129, '_tight'],
+	[130, '_space'],
+	[131, '_tab'],
+	[132, '_blankline'],
+	[133, '_double_blankline'],
+	[134, 'module'],
+	[135, '_statement'],
+	[136, '_simple_statements'],
+	[382, '_simple_statements'],
+	[137, 'import_statement'],
+	[138, 'import_prefix'],
+	[139, 'relative_import'],
+	[140, 'future_import_statement'],
+	[141, 'import_from_statement'],
+	[142, 'import_list'],
+	[143, 'aliased_import'],
+	[144, 'wildcard_import'],
+	[145, 'print_statement'],
+	[146, 'chevron'],
+	[147, 'assert_statement'],
+	[148, 'expression_statement'],
+	[149, 'named_expression'],
+	[150, '_named_expression_lhs'],
+	[151, 'return_statement'],
+	[152, 'delete_statement'],
+	[153, 'raise_statement'],
+	[154, 'pass_statement'],
+	[155, 'break_statement'],
+	[156, 'continue_statement'],
+	[157, 'if_statement'],
+	[158, 'elif_clause'],
+	[159, 'else_clause'],
+	[160, 'match_statement'],
+	[161, 'match_block'],
+	[162, 'case_clause'],
+	[163, 'for_statement'],
+	[164, 'while_statement'],
+	[165, 'try_statement'],
+	[166, 'except_clause'],
+	[167, 'finally_clause'],
+	[168, 'with_statement'],
+	[169, 'with_clause'],
+	[170, 'with_item'],
+	[171, 'function_definition'],
+	[172, 'parameters'],
+	[173, 'lambda_parameters'],
+	[174, 'list_splat'],
+	[175, 'dictionary_splat'],
+	[176, 'global_statement'],
+	[177, 'nonlocal_statement'],
+	[178, 'exec_statement'],
+	[179, 'type_alias_statement'],
+	[180, 'class_definition'],
+	[181, 'type_parameter'],
+	[182, 'parenthesized_list_splat'],
+	[183, 'argument_list'],
+	[184, 'decorated_definition'],
+	[185, 'decorator'],
+	[186, 'block'],
+	[187, 'expression_list'],
+	[188, 'dotted_name'],
+	[189, 'case_pattern'],
+	[190, '_simple_pattern'],
+	[381, '_simple_pattern'],
+	[191, 'case_as_pattern'],
+	[192, 'union_pattern'],
+	[193, 'dict_pattern'],
+	[194, 'key_value_pattern'],
+	[195, 'keyword_pattern'],
+	[196, 'class_pattern'],
+	[197, 'complex_pattern'],
+	[198, 'parameters_elements'],
+	[199, 'patterns'],
+	[200, 'parameter'],
+	[201, 'pattern'],
+	[202, 'tuple_pattern'],
+	[203, 'list_pattern'],
+	[204, 'default_parameter'],
+	[205, 'typed_default_parameter'],
+	[206, 'spread_pattern'],
+	[207, 'map_spread_pattern'],
+	[208, 'as_pattern'],
 	[209, 'expression'],
 	[210, 'primary_expression'],
 	[211, 'not_operator'],
@@ -401,65 +402,65 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[215, '_not_in'],
 	[216, '_is_not'],
 	[217, 'comparison_operator'],
-	[218, 'lambda_expression'],
-	[219, 'lambda_within_for_in_clause'],
-	[220, 'assignment'],
-	[221, 'augmented_assignment'],
-	[222, 'bare_tuple_pattern'],
-	[223, '_right_hand_side'],
-	[224, 'yield'],
-	[225, 'attribute'],
-	[226, 'subscript'],
-	[227, 'slice'],
-	[228, 'call'],
-	[229, 'typed_parameter'],
-	[230, 'type'],
-	[231, 'splat_type'],
-	[232, 'generic_type'],
-	[233, 'union_type'],
-	[234, 'constrained_type'],
-	[235, 'member_type'],
-	[236, 'keyword_argument'],
-	[237, 'list'],
-	[238, 'set'],
-	[239, 'tuple'],
-	[240, 'dictionary'],
-	[241, 'pair'],
-	[242, 'list_comprehension'],
-	[243, 'dictionary_comprehension'],
-	[244, 'set_comprehension'],
-	[245, 'generator_expression'],
-	[246, 'parenthesized_expression'],
-	[247, 'collection_elements'],
-	[248, 'for_in_clause'],
-	[249, 'if_clause'],
-	[250, 'conditional_expression'],
-	[251, 'concatenated_string'],
-	[252, 'string'],
-	[253, 'string_content'],
-	[254, 'interpolation'],
-	[255, '_f_expression'],
-	[256, 'escape_sequence'],
-	[257, 'not_escape_sequence'],
-	[258, 'format_specifier'],
-	[259, 'integer'],
-	[260, 'float'],
-	[261, 'await'],
-	[262, 'positional_separator'],
-	[263, 'keyword_separator'],
-	[264, 'simple_statements_elements'],
-	[265, 'with_clause_with_items'],
-	[266, 'types'],
-	[267, 'argument_list_elements'],
-	[268, 'list_pattern_case_patterns'],
-	[269, 'dict_pattern_elements'],
-	[270, 'subscripts'],
-	[271, 'dictionary_elements'],
-	[272, 'slice_group'],
-	[273, '__exec_statement_optional1_optional1'],
-	[274, '_assert_statement_optional1'],
-	[275, 'type_param'],
-	[276, '_type_param_optional1'],
+	[218, 'lambda'],
+	[219, 'assignment'],
+	[220, 'augmented_assignment'],
+	[221, 'bare_tuple_pattern'],
+	[222, '_right_hand_side'],
+	[223, 'yield'],
+	[224, 'attribute'],
+	[225, 'subscript'],
+	[226, 'slice'],
+	[227, 'call'],
+	[228, 'typed_parameter'],
+	[229, 'type'],
+	[230, 'splat_type'],
+	[231, 'generic_type'],
+	[232, 'union_type'],
+	[233, 'constrained_type'],
+	[234, 'member_type'],
+	[235, 'keyword_argument'],
+	[236, 'list'],
+	[237, 'set'],
+	[238, 'tuple'],
+	[239, 'dictionary'],
+	[240, 'pair'],
+	[241, 'list_comprehension'],
+	[242, 'dictionary_comprehension'],
+	[243, 'set_comprehension'],
+	[244, 'generator_expression'],
+	[245, 'parenthesized_expression'],
+	[246, 'collection_elements'],
+	[247, 'for_in_clause'],
+	[248, 'if_clause'],
+	[249, 'conditional_expression'],
+	[250, 'concatenated_string'],
+	[251, 'string'],
+	[252, 'string_content'],
+	[253, 'interpolation'],
+	[254, '_f_expression'],
+	[255, 'escape_sequence'],
+	[256, 'not_escape_sequence'],
+	[257, 'format_specifier'],
+	[258, 'integer'],
+	[259, 'float'],
+	[260, 'await'],
+	[261, 'positional_separator'],
+	[262, 'keyword_separator'],
+	[263, 'simple_statements_elements'],
+	[264, 'with_clause_with_items'],
+	[265, 'types'],
+	[266, 'argument_list_elements'],
+	[267, 'list_pattern_case_patterns'],
+	[268, 'dict_pattern_elements'],
+	[269, 'subscripts'],
+	[270, 'dictionary_elements'],
+	[271, 'slice_group'],
+	[272, '__exec_statement_optional1_optional1'],
+	[273, '_assert_statement_optional1'],
+	[274, 'type_param'],
+	[275, '_type_param_optional1'],
+	[276, '_type_param_default'],
 	[277, 'type_params'],
 	[278, 'type_params_items'],
 	[279, 'tuple_pattern_elements'],
@@ -497,58 +498,60 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[311, 'namespace_import_declaration'],
 	[312, 'comparison_operator_comparator'],
 	[313, 'yield_from_clause'],
-	[315, 'case_list_pattern'],
-	[316, 'case_tuple_pattern'],
-	[317, 'case_parenthesized_pattern'],
-	[321, 'type_param_type_var'],
-	[322, 'type_param_type_var_tuple'],
-	[323, 'type_param_param_spec'],
-	[325, 'parenthesized_pattern'],
-	[326, 'names'],
-	[327, 'constructor_declaration'],
-	[329, 'block_class_declaration'],
-	[330, 'suite_block_class_declaration'],
-	[331, 'decorated_definition_class_declaration'],
-	[332, 'module_repeat1'],
-	[333, 'import_prefix_repeat1'],
-	[334, '_import_list_repeat1'],
-	[335, '_match_block_repeat1'],
-	[336, 'try_statement_repeat1'],
-	[337, 'global_statement_repeat1'],
-	[338, 'decorated_definition_repeat1'],
-	[339, 'expression_list_repeat1'],
-	[340, 'union_pattern_repeat1'],
-	[341, '_parameters_repeat1'],
-	[342, '_patterns_repeat1'],
-	[343, 'comparison_operator_repeat1'],
-	[344, 'pattern_list_repeat1'],
-	[345, 'union_type_repeat1'],
-	[346, '_collection_elements_repeat1'],
-	[347, 'for_in_clause_repeat1'],
-	[348, 'concatenated_string_repeat1'],
-	[349, 'string_repeat1'],
-	[350, 'string_content_repeat1'],
-	[351, 'format_specifier_repeat1'],
-	[352, 'simple_statements_elements_repeat1'],
-	[353, 'with_clause_with_items_repeat1'],
-	[354, 'types_repeat1'],
-	[355, 'argument_list_elements_repeat1'],
-	[356, 'list_pattern_case_patterns_repeat1'],
-	[357, 'dict_pattern_elements_repeat1'],
-	[358, 'subscripts_repeat1'],
-	[359, 'dictionary_elements_repeat1'],
-	[360, 'type_params_items_repeat1'],
-	[361, '_tuple_pattern_elements_repeat1'],
-	[362, 'case_pattern_list_repeat1'],
-	[363, '_tuple_elements_repeat1'],
-	[364, 'case_tuple_pattern_elements_repeat1'],
-	[365, '_print_arguments_repeat1'],
-	[366, 'class_pattern_arguments_repeat1'],
-	[367, 'comprehension_clauses_repeat1'],
-	[368, 'except_clause_exception_list_repeat1'],
-	[371, 'as_pattern_target'],
-	[372, 'format_expression'],
-	[373, 'method_declaration'],
+	[321, 'case_list_pattern'],
+	[322, 'case_tuple_pattern'],
+	[323, 'case_parenthesized_pattern'],
+	[326, 'decorator_plain'],
+	[327, 'decorator_call'],
+	[328, 'decorator_expression'],
+	[329, 'names'],
+	[331, 'type_param_type_var'],
+	[332, 'type_param_type_var_tuple'],
+	[333, 'type_param_param_spec'],
+	[334, 'parenthesized_pattern'],
+	[335, 'constructor_declaration'],
+	[337, 'block_class_declaration'],
+	[338, 'suite_block_class_declaration'],
+	[339, 'decorated_definition_class_declaration'],
+	[340, 'module_repeat1'],
+	[341, 'import_prefix_repeat1'],
+	[342, '_import_list_repeat1'],
+	[343, '_match_block_repeat1'],
+	[344, 'try_statement_repeat1'],
+	[345, 'global_statement_repeat1'],
+	[346, 'decorated_definition_repeat1'],
+	[347, 'expression_list_repeat1'],
+	[348, 'union_pattern_repeat1'],
+	[349, '_parameters_repeat1'],
+	[350, '_patterns_repeat1'],
+	[351, 'comparison_operator_repeat1'],
+	[352, 'pattern_list_repeat1'],
+	[353, 'union_type_repeat1'],
+	[354, '_collection_elements_repeat1'],
+	[355, 'concatenated_string_repeat1'],
+	[356, 'string_repeat1'],
+	[357, 'string_content_repeat1'],
+	[358, 'format_specifier_repeat1'],
+	[359, 'simple_statements_elements_repeat1'],
+	[360, 'with_clause_with_items_repeat1'],
+	[361, 'types_repeat1'],
+	[362, 'argument_list_elements_repeat1'],
+	[363, 'list_pattern_case_patterns_repeat1'],
+	[364, 'dict_pattern_elements_repeat1'],
+	[365, 'subscripts_repeat1'],
+	[366, 'dictionary_elements_repeat1'],
+	[367, 'type_params_items_repeat1'],
+	[368, '_tuple_pattern_elements_repeat1'],
+	[369, 'case_pattern_list_repeat1'],
+	[370, '_tuple_elements_repeat1'],
+	[371, 'case_tuple_pattern_elements_repeat1'],
+	[372, '_print_arguments_repeat1'],
+	[373, 'class_pattern_arguments_repeat1'],
+	[374, 'comprehension_clauses_repeat1'],
+	[375, 'except_clause_exception_list_repeat1'],
+	[378, 'as_pattern_target'],
+	[379, 'format_expression'],
+	[380, 'method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -599,15 +602,15 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[41, 'class'],
 	[42, '['],
 	[43, ']'],
-	[44, '@'],
-	[45, '|'],
-	[46, '{'],
-	[47, '}'],
-	[48, '+'],
-	[49, '-'],
-	[50, 'not'],
-	[51, 'and'],
-	[52, 'or'],
+	[44, '|'],
+	[45, '{'],
+	[46, '}'],
+	[47, '+'],
+	[48, '-'],
+	[49, 'not'],
+	[50, 'and'],
+	[51, 'or'],
+	[52, '@'],
 	[53, '/'],
 	[54, '%'],
 	[55, '//'],
@@ -623,149 +626,149 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[65, 'format_specifier_text'],
 	[66, 'type_conversion'],
 	[67, 'print'],
-	[68, 'true'],
-	[69, 'false'],
-	[70, 'none'],
-	[71, 'await'],
-	[72, 'comment'],
-	[73, 'async'],
-	[74, ';'],
-	[75, '->'],
-	[76, '+='],
-	[77, '-='],
-	[78, '*='],
-	[79, '/='],
-	[80, '@='],
-	[81, '//='],
-	[82, '%='],
-	[83, '**='],
-	[84, '>>='],
-	[85, '<<='],
-	[86, '&='],
-	[87, '^='],
-	[88, '|='],
-	[89, '_'],
-	[90, 'integer_hex_long'],
-	[91, 'integer_hex_plain'],
-	[92, 'integer_octal_long'],
-	[93, 'integer_octal_plain'],
-	[94, 'integer_binary_long'],
-	[95, 'integer_binary_plain'],
-	[96, 'integer_legacy_octal_long'],
-	[97, 'integer_legacy_octal_plain'],
-	[98, 'integer_decimal_long'],
-	[99, 'integer_decimal_imaginary'],
-	[100, 'integer_decimal_plain'],
-	[101, 'float_point'],
-	[102, 'float_leading_point'],
-	[103, 'float_scientific'],
-	[104, 'escape_sequence_unicode_fixed'],
-	[105, 'escape_sequence_unicode_wide'],
-	[106, 'escape_sequence_hex'],
-	[107, 'escape_sequence_octal'],
-	[108, 'escape_sequence_line_break'],
-	[109, 'escape_sequence_simple'],
-	[110, 'escape_sequence_named'],
-	[111, 'line_continuation_newline'],
-	[112, 'line_continuation_nul'],
-	[113, '<'],
-	[114, '<='],
-	[115, '=='],
-	[116, '!='],
-	[117, '>='],
-	[118, '>'],
-	[119, '<>'],
-	[120, 'identifier'],
-	[121, 'newline'],
-	[122, 'indent'],
-	[123, 'dedent'],
-	[124, 'string_start'],
-	[125, 'string_fragment'],
-	[126, 'escape_interpolation'],
-	[127, 'string_end'],
-	[128, '_tight'],
-	[129, '_space'],
-	[130, '_tab'],
-	[131, '_blankline'],
-	[132, '_double_blankline'],
-	[133, 'module'],
-	[134, '_statement'],
-	[135, '_simple_statements'],
-	[375, 'simple_statements'],
-	[136, 'import_statement'],
-	[137, 'import_prefix'],
-	[138, 'relative_import'],
-	[139, 'future_import_statement'],
-	[140, 'import_from_statement'],
-	[141, 'import_list'],
-	[142, 'aliased_import'],
-	[143, 'wildcard_import'],
-	[144, 'print_statement'],
-	[145, 'chevron'],
-	[146, 'assert_statement'],
-	[147, 'expression_statement'],
-	[148, 'named_expression'],
-	[149, '_named_expression_lhs'],
-	[150, 'return_statement'],
-	[151, 'delete_statement'],
-	[152, 'raise_statement'],
-	[153, 'pass_statement'],
-	[154, 'break_statement'],
-	[155, 'continue_statement'],
-	[156, 'if_statement'],
-	[157, 'elif_clause'],
-	[158, 'else_clause'],
-	[159, 'match_statement'],
-	[160, 'match_block'],
-	[161, 'case_clause'],
-	[162, 'for_statement'],
-	[163, 'while_statement'],
-	[164, 'try_statement'],
-	[165, 'except_clause'],
-	[166, 'finally_clause'],
-	[167, 'with_statement'],
-	[168, 'with_clause'],
-	[169, 'with_item'],
-	[170, 'function_definition'],
-	[171, 'parameters'],
-	[172, 'lambda_parameters'],
-	[173, 'list_splat'],
-	[174, 'dictionary_splat'],
-	[175, 'global_statement'],
-	[176, 'nonlocal_statement'],
-	[177, 'exec_statement'],
-	[178, 'type_alias_statement'],
-	[179, 'class_definition'],
-	[180, 'type_parameter'],
-	[181, 'parenthesized_list_splat'],
-	[182, 'argument_list'],
-	[183, 'decorated_definition'],
-	[184, 'decorator'],
-	[185, 'block'],
-	[186, 'expression_list'],
-	[187, 'dotted_name'],
-	[188, 'case_pattern'],
-	[189, '_simple_pattern'],
-	[374, 'simple_pattern'],
-	[190, 'case_as_pattern'],
-	[191, 'union_pattern'],
-	[192, 'dict_pattern'],
-	[193, 'key_value_pattern'],
-	[194, 'keyword_pattern'],
-	[195, 'class_pattern'],
-	[196, 'complex_pattern'],
-	[197, 'parameters_elements'],
-	[198, 'patterns'],
-	[199, 'parameter'],
-	[200, 'pattern'],
-	[201, 'tuple_pattern'],
-	[202, 'list_pattern'],
-	[203, 'default_parameter'],
-	[204, 'typed_default_parameter'],
-	[205, 'spread_pattern'],
-	[206, 'map_spread_pattern'],
-	[207, 'as_pattern'],
-	[208, '_expression_within_for_in_clause'],
+	[68, 'lazy'],
+	[69, 'true'],
+	[70, 'false'],
+	[71, 'none'],
+	[72, 'await'],
+	[73, 'comment'],
+	[74, 'async'],
+	[75, ';'],
+	[76, '->'],
+	[77, '+='],
+	[78, '-='],
+	[79, '*='],
+	[80, '/='],
+	[81, '@='],
+	[82, '//='],
+	[83, '%='],
+	[84, '**='],
+	[85, '>>='],
+	[86, '<<='],
+	[87, '&='],
+	[88, '^='],
+	[89, '|='],
+	[90, '_'],
+	[91, 'integer_hex_long'],
+	[92, 'integer_hex_plain'],
+	[93, 'integer_octal_long'],
+	[94, 'integer_octal_plain'],
+	[95, 'integer_binary_long'],
+	[96, 'integer_binary_plain'],
+	[97, 'integer_legacy_octal_long'],
+	[98, 'integer_legacy_octal_plain'],
+	[99, 'integer_decimal_long'],
+	[100, 'integer_decimal_imaginary'],
+	[101, 'integer_decimal_plain'],
+	[102, 'float_point'],
+	[103, 'float_leading_point'],
+	[104, 'float_scientific'],
+	[105, 'escape_sequence_unicode_fixed'],
+	[106, 'escape_sequence_unicode_wide'],
+	[107, 'escape_sequence_hex'],
+	[108, 'escape_sequence_octal'],
+	[109, 'escape_sequence_line_break'],
+	[110, 'escape_sequence_simple'],
+	[111, 'escape_sequence_named'],
+	[112, 'line_continuation_newline'],
+	[113, 'line_continuation_nul'],
+	[114, '<'],
+	[115, '<='],
+	[116, '=='],
+	[117, '!='],
+	[118, '>='],
+	[119, '>'],
+	[120, '<>'],
+	[121, 'identifier'],
+	[122, 'newline'],
+	[123, 'indent'],
+	[124, 'dedent'],
+	[125, 'string_start'],
+	[126, 'string_fragment'],
+	[127, 'escape_interpolation'],
+	[128, 'string_end'],
+	[129, '_tight'],
+	[130, '_space'],
+	[131, '_tab'],
+	[132, '_blankline'],
+	[133, '_double_blankline'],
+	[134, 'module'],
+	[135, '_statement'],
+	[136, '_simple_statements'],
+	[382, 'simple_statements'],
+	[137, 'import_statement'],
+	[138, 'import_prefix'],
+	[139, 'relative_import'],
+	[140, 'future_import_statement'],
+	[141, 'import_from_statement'],
+	[142, 'import_list'],
+	[143, 'aliased_import'],
+	[144, 'wildcard_import'],
+	[145, 'print_statement'],
+	[146, 'chevron'],
+	[147, 'assert_statement'],
+	[148, 'expression_statement'],
+	[149, 'named_expression'],
+	[150, '_named_expression_lhs'],
+	[151, 'return_statement'],
+	[152, 'delete_statement'],
+	[153, 'raise_statement'],
+	[154, 'pass_statement'],
+	[155, 'break_statement'],
+	[156, 'continue_statement'],
+	[157, 'if_statement'],
+	[158, 'elif_clause'],
+	[159, 'else_clause'],
+	[160, 'match_statement'],
+	[161, 'match_block'],
+	[162, 'case_clause'],
+	[163, 'for_statement'],
+	[164, 'while_statement'],
+	[165, 'try_statement'],
+	[166, 'except_clause'],
+	[167, 'finally_clause'],
+	[168, 'with_statement'],
+	[169, 'with_clause'],
+	[170, 'with_item'],
+	[171, 'function_definition'],
+	[172, 'parameters'],
+	[173, 'lambda_parameters'],
+	[174, 'list_splat'],
+	[175, 'dictionary_splat'],
+	[176, 'global_statement'],
+	[177, 'nonlocal_statement'],
+	[178, 'exec_statement'],
+	[179, 'type_alias_statement'],
+	[180, 'class_definition'],
+	[181, 'type_parameter'],
+	[182, 'parenthesized_list_splat'],
+	[183, 'argument_list'],
+	[184, 'decorated_definition'],
+	[185, 'decorator'],
+	[186, 'block'],
+	[187, 'expression_list'],
+	[188, 'dotted_name'],
+	[189, 'case_pattern'],
+	[190, '_simple_pattern'],
+	[381, 'simple_pattern'],
+	[191, 'case_as_pattern'],
+	[192, 'union_pattern'],
+	[193, 'dict_pattern'],
+	[194, 'key_value_pattern'],
+	[195, 'keyword_pattern'],
+	[196, 'class_pattern'],
+	[197, 'complex_pattern'],
+	[198, 'parameters_elements'],
+	[199, 'patterns'],
+	[200, 'parameter'],
+	[201, 'pattern'],
+	[202, 'tuple_pattern'],
+	[203, 'list_pattern'],
+	[204, 'default_parameter'],
+	[205, 'typed_default_parameter'],
+	[206, 'spread_pattern'],
+	[207, 'map_spread_pattern'],
+	[208, 'as_pattern'],
 	[209, 'expression'],
 	[210, 'primary_expression'],
 	[211, 'not_operator'],
@@ -775,65 +778,65 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[215, 'not in'],
 	[216, 'is not'],
 	[217, 'comparison_operator'],
-	[218, 'lambda_expression'],
-	[219, 'lambda_expression'],
-	[220, 'assignment'],
-	[221, 'augmented_assignment'],
-	[222, 'bare_tuple_pattern'],
-	[223, '_right_hand_side'],
-	[224, 'yield'],
-	[225, 'attribute'],
-	[226, 'subscript'],
-	[227, 'slice'],
-	[228, 'call'],
-	[229, 'typed_parameter'],
-	[230, 'type'],
-	[231, 'splat_type'],
-	[232, 'generic_type'],
-	[233, 'union_type'],
-	[234, 'constrained_type'],
-	[235, 'member_type'],
-	[236, 'keyword_argument'],
-	[237, 'list'],
-	[238, 'set'],
-	[239, 'tuple'],
-	[240, 'dictionary'],
-	[241, 'pair'],
-	[242, 'list_comprehension'],
-	[243, 'dictionary_comprehension'],
-	[244, 'set_comprehension'],
-	[245, 'generator_expression'],
-	[246, 'parenthesized_expression'],
-	[247, 'collection_elements'],
-	[248, 'for_in_clause'],
-	[249, 'if_clause'],
-	[250, 'conditional_expression'],
-	[251, 'concatenated_string'],
-	[252, 'string'],
-	[253, 'string_content'],
-	[254, 'interpolation'],
-	[255, '_f_expression'],
-	[256, 'escape_sequence'],
-	[257, 'not_escape_sequence'],
-	[258, 'format_specifier'],
-	[259, 'integer'],
-	[260, 'float'],
-	[261, 'await'],
-	[262, 'positional_separator'],
-	[263, 'keyword_separator'],
-	[264, 'simple_statements_elements'],
-	[265, 'with_clause_with_items'],
-	[266, 'types'],
-	[267, 'argument_list_elements'],
-	[268, 'list_pattern_case_patterns'],
-	[269, 'dict_pattern_elements'],
-	[270, 'subscripts'],
-	[271, 'dictionary_elements'],
-	[272, 'slice_group'],
-	[273, '__exec_statement_optional1_optional1'],
-	[274, '_assert_statement_optional1'],
-	[275, 'type_param'],
-	[276, '_type_param_optional1'],
+	[218, 'lambda'],
+	[219, 'assignment'],
+	[220, 'augmented_assignment'],
+	[221, 'bare_tuple_pattern'],
+	[222, '_right_hand_side'],
+	[223, 'yield'],
+	[224, 'attribute'],
+	[225, 'subscript'],
+	[226, 'slice'],
+	[227, 'call'],
+	[228, 'typed_parameter'],
+	[229, 'type'],
+	[230, 'splat_type'],
+	[231, 'generic_type'],
+	[232, 'union_type'],
+	[233, 'constrained_type'],
+	[234, 'member_type'],
+	[235, 'keyword_argument'],
+	[236, 'list'],
+	[237, 'set'],
+	[238, 'tuple'],
+	[239, 'dictionary'],
+	[240, 'pair'],
+	[241, 'list_comprehension'],
+	[242, 'dictionary_comprehension'],
+	[243, 'set_comprehension'],
+	[244, 'generator_expression'],
+	[245, 'parenthesized_expression'],
+	[246, 'collection_elements'],
+	[247, 'for_in_clause'],
+	[248, 'if_clause'],
+	[249, 'conditional_expression'],
+	[250, 'concatenated_string'],
+	[251, 'string'],
+	[252, 'string_content'],
+	[253, 'interpolation'],
+	[254, '_f_expression'],
+	[255, 'escape_sequence'],
+	[256, 'not_escape_sequence'],
+	[257, 'format_specifier'],
+	[258, 'integer'],
+	[259, 'float'],
+	[260, 'await'],
+	[261, 'positional_separator'],
+	[262, 'keyword_separator'],
+	[263, 'simple_statements_elements'],
+	[264, 'with_clause_with_items'],
+	[265, 'types'],
+	[266, 'argument_list_elements'],
+	[267, 'list_pattern_case_patterns'],
+	[268, 'dict_pattern_elements'],
+	[269, 'subscripts'],
+	[270, 'dictionary_elements'],
+	[271, 'slice_group'],
+	[272, '__exec_statement_optional1_optional1'],
+	[273, '_assert_statement_optional1'],
+	[274, 'type_param'],
+	[275, '_type_param_optional1'],
+	[276, '_type_param_default'],
 	[277, 'type_params'],
 	[278, 'type_params_items'],
 	[279, 'tuple_pattern_elements'],
@@ -871,58 +874,60 @@ export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
 	[311, 'namespace_import_declaration'],
 	[312, 'comparison_operator_comparator'],
 	[313, 'yield_from_clause'],
-	[315, 'case_list_pattern'],
-	[316, 'case_tuple_pattern'],
-	[317, 'case_parenthesized_pattern'],
-	[321, 'type_param_type_var'],
-	[322, 'type_param_type_var_tuple'],
-	[323, 'type_param_param_spec'],
-	[325, 'parenthesized_pattern'],
-	[326, 'names'],
-	[327, 'constructor_declaration'],
-	[329, 'block_class_declaration'],
-	[330, 'suite_block_class_declaration'],
-	[331, 'decorated_definition_class_declaration'],
-	[332, 'module_repeat1'],
-	[333, 'import_prefix_repeat1'],
-	[334, '_import_list_repeat1'],
-	[335, '_match_block_repeat1'],
-	[336, 'try_statement_repeat1'],
-	[337, 'global_statement_repeat1'],
-	[338, 'decorated_definition_repeat1'],
-	[339, 'expression_list_repeat1'],
-	[340, 'union_pattern_repeat1'],
-	[341, '_parameters_repeat1'],
-	[342, '_patterns_repeat1'],
-	[343, 'comparison_operator_repeat1'],
-	[344, 'pattern_list_repeat1'],
-	[345, 'union_type_repeat1'],
-	[346, '_collection_elements_repeat1'],
-	[347, 'for_in_clause_repeat1'],
-	[348, 'concatenated_string_repeat1'],
-	[349, 'string_repeat1'],
-	[350, 'string_content_repeat1'],
-	[351, 'format_specifier_repeat1'],
-	[352, 'simple_statements_elements_repeat1'],
-	[353, 'with_clause_with_items_repeat1'],
-	[354, 'types_repeat1'],
-	[355, 'argument_list_elements_repeat1'],
-	[356, 'list_pattern_case_patterns_repeat1'],
-	[357, 'dict_pattern_elements_repeat1'],
-	[358, 'subscripts_repeat1'],
-	[359, 'dictionary_elements_repeat1'],
-	[360, 'type_params_items_repeat1'],
-	[361, '_tuple_pattern_elements_repeat1'],
-	[362, 'case_pattern_list_repeat1'],
-	[363, '_tuple_elements_repeat1'],
-	[364, 'case_tuple_pattern_elements_repeat1'],
-	[365, '_print_arguments_repeat1'],
-	[366, 'class_pattern_arguments_repeat1'],
-	[367, 'comprehension_clauses_repeat1'],
-	[368, 'except_clause_exception_list_repeat1'],
-	[371, 'as_pattern_target'],
-	[372, 'format_expression'],
-	[373, 'method_declaration'],
+	[321, 'case_list_pattern'],
+	[322, 'case_tuple_pattern'],
+	[323, 'case_parenthesized_pattern'],
+	[326, 'decorator_plain'],
+	[327, 'decorator_call'],
+	[328, 'decorator_expression'],
+	[329, 'names'],
+	[331, 'type_param_type_var'],
+	[332, 'type_param_type_var_tuple'],
+	[333, 'type_param_param_spec'],
+	[334, 'parenthesized_pattern'],
+	[335, 'constructor_declaration'],
+	[337, 'block_class_declaration'],
+	[338, 'suite_block_class_declaration'],
+	[339, 'decorated_definition_class_declaration'],
+	[340, 'module_repeat1'],
+	[341, 'import_prefix_repeat1'],
+	[342, '_import_list_repeat1'],
+	[343, '_match_block_repeat1'],
+	[344, 'try_statement_repeat1'],
+	[345, 'global_statement_repeat1'],
+	[346, 'decorated_definition_repeat1'],
+	[347, 'expression_list_repeat1'],
+	[348, 'union_pattern_repeat1'],
+	[349, '_parameters_repeat1'],
+	[350, '_patterns_repeat1'],
+	[351, 'comparison_operator_repeat1'],
+	[352, 'pattern_list_repeat1'],
+	[353, 'union_type_repeat1'],
+	[354, '_collection_elements_repeat1'],
+	[355, 'concatenated_string_repeat1'],
+	[356, 'string_repeat1'],
+	[357, 'string_content_repeat1'],
+	[358, 'format_specifier_repeat1'],
+	[359, 'simple_statements_elements_repeat1'],
+	[360, 'with_clause_with_items_repeat1'],
+	[361, 'types_repeat1'],
+	[362, 'argument_list_elements_repeat1'],
+	[363, 'list_pattern_case_patterns_repeat1'],
+	[364, 'dict_pattern_elements_repeat1'],
+	[365, 'subscripts_repeat1'],
+	[366, 'dictionary_elements_repeat1'],
+	[367, 'type_params_items_repeat1'],
+	[368, '_tuple_pattern_elements_repeat1'],
+	[369, 'case_pattern_list_repeat1'],
+	[370, '_tuple_elements_repeat1'],
+	[371, 'case_tuple_pattern_elements_repeat1'],
+	[372, '_print_arguments_repeat1'],
+	[373, 'class_pattern_arguments_repeat1'],
+	[374, 'comprehension_clauses_repeat1'],
+	[375, 'except_clause_exception_list_repeat1'],
+	[378, 'as_pattern_target'],
+	[379, 'format_expression'],
+	[380, 'method_declaration'],
 	[65535, 'ERROR']
 ]);
 
@@ -1019,8 +1024,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Lbrack;
 		case 'rbrack':
 			return TSKindId.Rbrack;
-		case 'at':
-			return TSKindId.At;
 		case 'pipe':
 			return TSKindId.Pipe;
 		case 'lbrace':
@@ -1037,6 +1040,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.AndKeyword;
 		case 'or_keyword':
 			return TSKindId.OrKeyword;
+		case 'at':
+			return TSKindId.At;
 		case 'slash':
 			return TSKindId.Slash;
 		case 'percent':
@@ -1067,6 +1072,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeConversion;
 		case 'print_keyword':
 			return TSKindId.PrintKeyword;
+		case 'lazy_keyword':
+			return TSKindId.LazyKeyword;
 		case 'true':
 			return TSKindId.True;
 		case 'false':
@@ -1347,8 +1354,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.MapSpreadPattern;
 		case 'as_pattern':
 			return TSKindId.AsPattern;
-		case '_expression_within_for_in_clause':
-			return TSKindId.ExpressionWithinForInClause;
 		case 'expression':
 			return TSKindId.Expression;
 		case 'primary_expression':
@@ -1367,10 +1372,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.IsNot;
 		case 'comparison_operator':
 			return TSKindId.ComparisonOperator;
-		case 'lambda_expression':
-			return TSKindId.LambdaExpression;
-		case 'lambda_within_for_in_clause':
-			return TSKindId.LambdaWithinForInClause;
+		case 'lambda':
+			return TSKindId.Lambda;
 		case 'assignment':
 			return TSKindId.Assignment;
 		case 'augmented_assignment':
@@ -1485,6 +1488,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeParam;
 		case '_type_param_optional1':
 			return TSKindId._TypeParamOptional1;
+		case '_type_param_default':
+			return TSKindId._TypeParamDefault;
 		case 'type_params':
 			return TSKindId.TypeParams;
 		case 'type_params_items':
@@ -1565,6 +1570,14 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.CaseTuplePattern;
 		case 'case_parenthesized_pattern':
 			return TSKindId.CaseParenthesizedPattern;
+		case 'decorator_plain':
+			return TSKindId.DecoratorPlain;
+		case 'decorator_call':
+			return TSKindId.DecoratorCall;
+		case 'decorator_expression':
+			return TSKindId.DecoratorExpression;
+		case 'names':
+			return TSKindId.Names;
 		case 'type_param_type_var':
 			return TSKindId.TypeParamTypeVar;
 		case 'type_param_type_var_tuple':
@@ -1573,8 +1586,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.TypeParamParamSpec;
 		case 'parenthesized_pattern':
 			return TSKindId.ParenthesizedPattern;
-		case 'names':
-			return TSKindId.Names;
 		case 'constructor_declaration':
 			return TSKindId.ConstructorDeclaration;
 		case 'block_class_declaration':
@@ -1613,8 +1624,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.UnionTypeRepeat1;
 		case '_collection_elements_repeat1':
 			return TSKindId._CollectionElementsRepeat1;
-		case 'for_in_clause_repeat1':
-			return TSKindId.ForInClauseRepeat1;
 		case 'concatenated_string_repeat1':
 			return TSKindId.ConcatenatedStringRepeat1;
 		case 'string_repeat1':
@@ -1745,8 +1754,6 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Lbrack;
 		case ']':
 			return TSKindId.Rbrack;
-		case '@':
-			return TSKindId.At;
 		case '|':
 			return TSKindId.Pipe;
 		case '{':
@@ -1763,6 +1770,8 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.AndKeyword;
 		case 'or':
 			return TSKindId.OrKeyword;
+		case '@':
+			return TSKindId.At;
 		case '/':
 			return TSKindId.Slash;
 		case '%':
@@ -1779,12 +1788,12 @@ export function kindIdFromName(kindName: string): TSKindId {
 			return TSKindId.Tilde;
 		case 'is':
 			return TSKindId.IsKeyword;
-		case 'lambda':
-			return TSKindId.LambdaKeyword;
 		case '\\':
 			return TSKindId.Bslash;
 		case 'print':
 			return TSKindId.PrintKeyword;
+		case 'lazy':
+			return TSKindId.LazyKeyword;
 		case 'async':
 			return TSKindId.AsyncKeyword;
 		case ';':
@@ -1919,6 +1928,12 @@ export enum WithClauseKind {
 	WithClauseParenthesized = 'with_clause_parenthesized'
 }
 
+export enum DecoratorKind {
+	DecoratorPlain = 'decorator_plain',
+	DecoratorCall = 'decorator_call',
+	DecoratorExpression = 'decorator_expression'
+}
+
 export enum SuiteKind {
 	SuiteInline = 'suite_inline',
 	SuiteBlock = 'suite_block',
@@ -1952,16 +1967,11 @@ export enum PatternKind {
 	ParenthesizedPattern = 'parenthesized_pattern'
 }
 
-export enum ExpressionWithinForInClauseKind {
-	Expression = 'expression',
-	LambdaExpression = 'lambda_expression'
-}
-
 export enum ExpressionKind {
 	ComparisonOperator = 'comparison_operator',
 	NotOperator = 'not_operator',
 	BooleanOperator = 'boolean_operator',
-	LambdaExpression = 'lambda_expression',
+	Lambda = 'lambda',
 	PrimaryExpression = 'primary_expression',
 	ConditionalExpression = 'conditional_expression',
 	NamedExpression = 'named_expression'
@@ -2149,11 +2159,14 @@ export interface SimpleStatements {
 
 export interface ImportStatement {
 	readonly $type: TSKindId.ImportStatement;
+	readonly _lazy: boolean;
 	readonly _names: Names;
 	readonly __slotNames__?: {
+		readonly _lazy: 'lazy';
 		readonly _names: 'names';
 	};
 	readonly __inputHints__?: {
+		readonly lazy?: BaseBooleanKeyword<'lazy'>;
 		readonly names: NonEmptyArray<DottedName | NamespaceImportDeclaration>;
 	};
 	readonly __wrapperHints__?: {
@@ -2166,21 +2179,17 @@ export interface ImportStatement {
 		readonly names: _N4;
 	};
 	readonly __slotHints__?: {
-		readonly names: SlotHint<NonNullable<T.Names>>;
+		readonly lazy: SlotHint<NonNullable<T.ImportStatement.Config>['lazy'], true>;
+		readonly names: SlotHint<NonNullable<T.ImportStatement.Config>['names']>;
 		readonly $placed: {
 			readonly names: PlacedHint<T.ImportStatement.LooseConfig['names'], never, never>;
 		};
-		readonly $listView: ListViewHint<
-			T.DottedName | T.NamespaceImportDeclaration,
-			{
-				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
-			}
-		>;
 		readonly $listSlots: {
 			readonly names: ListSlotHint<T.Names.BuildArgs>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ImportStatement>;
+	readonly lazy: () => boolean;
 	readonly names: () => NonEmptyArray<DottedName | NamespaceImportDeclaration>;
 }
 
@@ -2244,13 +2253,16 @@ export interface FutureImportStatement {
 
 export interface ImportFromStatement {
 	readonly $type: TSKindId.ImportFromStatement;
+	readonly _lazy: boolean;
 	readonly _module: RelativeImport | DottedName;
 	readonly _content: TSKindId.WildcardImport | ImportList | ParenthesizedImportList;
 	readonly __slotNames__?: {
+		readonly _lazy: 'lazy';
 		readonly _module: 'module';
 		readonly _content: 'content';
 	};
 	readonly __inputHints__?: {
+		readonly lazy?: BaseBooleanKeyword<'lazy'>;
 		readonly content: KindEnum<'*', TSKindId.WildcardImport> | ImportList | ParenthesizedImportList;
 	};
 	readonly __bareNodes__?: {
@@ -2258,6 +2270,7 @@ export interface ImportFromStatement {
 		readonly content: _N5;
 	};
 	readonly __slotHints__?: {
+		readonly lazy: SlotHint<NonNullable<T.ImportFromStatement.Config>['lazy'], true>;
 		readonly module: SlotHint<T.RelativeImport | T.DottedName>;
 		readonly content: SlotHint<NonNullable<T.ImportFromStatement.Config>['content']>;
 		readonly $placed: {
@@ -2266,6 +2279,7 @@ export interface ImportFromStatement {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ImportFromStatement>;
+	readonly lazy: () => boolean;
 	readonly module: () => RelativeImport | DottedName;
 	readonly content: () => TSKindId.WildcardImport | ImportList | ParenthesizedImportList;
 }
@@ -2326,6 +2340,9 @@ export interface PrintStatement {
 	readonly __slotNames__?: {
 		readonly _content: 'content';
 	};
+	readonly __looseHints__?: {
+		readonly content: BareArray<PrintStatementPlain, 'arguments'>;
+	};
 	readonly __bareNodes__?: {
 		readonly content: _N8;
 	};
@@ -2336,6 +2353,9 @@ export interface PrintStatement {
 		readonly content: SlotHint<T.PrintStatementChevron | T.PrintStatementPlain>;
 		readonly $placed: {
 			readonly content: PlacedHint<T.PrintStatement.LooseConfig['content'], _N3, never>;
+		};
+		readonly $listSlots: {
+			readonly content: ListSlotHint<ArrayArgs<T.PrintStatementPlain.BuildArgs>>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<PrintStatement>;
@@ -2578,6 +2598,7 @@ export interface IfStatement {
 	};
 	readonly __looseHints__?: {
 		readonly consequence: BareArray<SuiteBlock, 'block'>;
+		readonly alternative?: BareArray<SuiteBlock, 'block'> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
@@ -2597,10 +2618,11 @@ export interface IfStatement {
 		readonly alternative: SlotHint<T.ElifClause | T.ElseClause, true>;
 		readonly $placed: {
 			readonly consequence: PlacedHint<T.IfStatement.LooseConfig['consequence'], _N12, _N1>;
-			readonly alternative: PlacedHint<T.IfStatement.LooseConfig['alternative'], _N12, never>;
+			readonly alternative: PlacedHint<T.IfStatement.LooseConfig['alternative'], _N12, _N1>;
 		};
 		readonly $listSlots: {
 			readonly consequence: ListSlotHint<ArrayArgs<T.SuiteBlock.BuildArgs> | [readonly []]>;
+			readonly alternative: ListSlotHint<ArrayArgs<T.SuiteBlock.BuildArgs>, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<IfStatement>;
@@ -2626,6 +2648,7 @@ export interface ElifClause {
 	};
 	readonly __looseHints__?: {
 		readonly consequence: BareArray<SuiteBlock, 'block'>;
+		readonly alternative?: BareArray<SuiteBlock, 'block'> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
@@ -2645,10 +2668,11 @@ export interface ElifClause {
 		readonly alternative: SlotHint<T.ElifClause | T.ElseClause, true>;
 		readonly $placed: {
 			readonly consequence: PlacedHint<T.ElifClause.LooseConfig['consequence'], _N12, _N1>;
-			readonly alternative: PlacedHint<T.ElifClause.LooseConfig['alternative'], _N12, never>;
+			readonly alternative: PlacedHint<T.ElifClause.LooseConfig['alternative'], _N12, _N1>;
 		};
 		readonly $listSlots: {
 			readonly consequence: ListSlotHint<ArrayArgs<T.SuiteBlock.BuildArgs> | [readonly []]>;
+			readonly alternative: ListSlotHint<ArrayArgs<T.SuiteBlock.BuildArgs>, true>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ElifClause>;
@@ -3642,68 +3666,29 @@ export interface ArgumentList {
 
 export interface DecoratedDefinition {
 	readonly $type: TSKindId.DecoratedDefinition;
-	readonly _decorator: NonEmptyArray<Decorator>;
+	readonly _decorators: NonEmptyArray<Decorator>;
 	readonly _definition: ClassDefinition | FunctionDefinition;
 	readonly __slotNames__?: {
-		readonly _decorator: 'decorators';
+		readonly _decorators: 'decorators';
 		readonly _definition: 'definition';
 	};
-	readonly __inputHints__?: {
-		readonly decorator: NonEmptyArray<Expression>;
-	};
-	readonly __wrapperHints__?: {
-		readonly decorator: Decorator;
-	};
-	readonly __looseHints__?: {
-		readonly decorator: NonEmptyArray<Expression | Decorator>;
-	};
 	readonly __bareNodes__?: {
-		readonly decorator: _N14;
+		readonly decorators: _N25;
 		readonly definition: never;
 	};
 	readonly __placedIds__?: {
-		readonly decorator: _N3;
+		readonly decorators: _N3;
 	};
 	readonly __slotHints__?: {
-		readonly decorators: SlotHint<
-			NonEmptyArray<
-				Extract<NonNullable<NonNullable<T.DecoratedDefinition.Config>['decorators']>, readonly unknown[]>[number]
-			>,
-			false,
-			true
-		>;
+		readonly decorators: SlotHint<NonEmptyArray<T.Decorator>, false, true>;
 		readonly definition: SlotHint<T.ClassDefinition | T.FunctionDefinition>;
 		readonly $placed: {
 			readonly decorators: PlacedHint<T.DecoratedDefinition.LooseConfig['decorators'], _N3, _N3>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<DecoratedDefinition>;
-	readonly decorators: () => NonEmptyArray<Expression>;
+	readonly decorators: () => NonEmptyArray<Decorator>;
 	readonly definition: () => ClassDefinition | FunctionDefinition;
-}
-
-export interface Decorator {
-	readonly $type: TSKindId.Decorator;
-	readonly _expression: Expression;
-	readonly __slotNames__?: {
-		readonly _expression: 'expression';
-	};
-	readonly __inputHints__?: {
-		readonly expression:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
-			| Expression;
-	};
-	readonly __bareNodes__?: {
-		readonly expression: never;
-	};
-	readonly __refusedWords__?: {
-		readonly expression: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly expression: SlotHint<NonNullable<T.Expression>>;
-	};
-	readonly __draftSlots__?: DraftSlots<Decorator>;
-	readonly expression: () => Expression;
 }
 
 export interface Block {
@@ -3785,7 +3770,7 @@ export interface CasePattern {
 		readonly _content: 'content';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N25;
+		readonly content: _N26;
 	};
 	readonly __placedIds__?: {
 		readonly content: _N15;
@@ -4053,7 +4038,7 @@ export interface DictPattern {
 			| DictPatternElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N26;
+		readonly elements: _N27;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -4317,7 +4302,7 @@ export interface ParametersElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N27;
+		readonly item: _N28;
 	};
 	readonly __refusedWords__?: {
 		readonly items: _W0;
@@ -4382,7 +4367,7 @@ export interface TuplePattern {
 		readonly elements?: NonEmptyArray<Pattern> | TuplePatternElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N28;
+		readonly elements: _N29;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -4422,7 +4407,7 @@ export interface ListPattern {
 		readonly elements?: NonEmptyArray<Pattern> | Patterns;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N28;
+		readonly elements: _N29;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -4460,7 +4445,7 @@ export interface DefaultParameter {
 			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly name: _N29;
+		readonly name: _N30;
 		readonly default: never;
 	};
 	readonly __refusedWords__?: {
@@ -4763,6 +4748,56 @@ export interface ComparisonOperator {
 	readonly comparators: () => NonEmptyArray<ComparisonOperatorComparator>;
 }
 
+export interface Lambda {
+	readonly $type: TSKindId.Lambda;
+	readonly _parameters?: LambdaParameters;
+	readonly _body: Expression;
+	readonly __slotNames__?: {
+		readonly _parameters: 'parameters';
+		readonly _body: 'body';
+	};
+	readonly __inputHints__?: {
+		readonly parameters?: readonly Parameter[] | undefined;
+		readonly body:
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
+			| Expression;
+	};
+	readonly __wrapperHints__?: {
+		readonly parameters: LambdaParameters;
+	};
+	readonly __looseHints__?: {
+		readonly parameters?:
+			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
+			| ParametersElements;
+	};
+	readonly __bareNodes__?: {
+		readonly parameters: _N19;
+		readonly body: never;
+	};
+	readonly __placedIds__?: {
+		readonly parameters: _N21;
+	};
+	readonly __refusedWords__?: {
+		readonly body: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly parameters: SlotHint<
+			Exclude<NonNullable<T.Lambda.Config>['parameters'], readonly unknown[]> | ReturnType<T.Lambda['parameters']>,
+			true
+		>;
+		readonly body: SlotHint<NonNullable<T.Lambda.Config>['body']>;
+		readonly $placed: {
+			readonly parameters: PlacedHint<T.Lambda.LooseConfig['parameters'], _N21, _N21>;
+		};
+		readonly $listSlots: {
+			readonly parameters: ListSlotHint<T.LambdaParameters.BuildArgs, true>;
+		};
+	};
+	readonly __draftSlots__?: DraftSlots<Lambda>;
+	readonly parameters: () => NonEmptyArray<Parameter> | undefined;
+	readonly body: () => Expression;
+}
+
 export interface AugmentedAssignment {
 	readonly $type: TSKindId.AugmentedAssignment;
 	readonly _left: Pattern | BareTuplePattern.PatternElements;
@@ -4812,7 +4847,7 @@ export interface AugmentedAssignment {
 	};
 	readonly __bareNodes__?: {
 		readonly left: never;
-		readonly right: _N30;
+		readonly right: _N31;
 	};
 	readonly __refusedWords__?: {
 		readonly left: _W0;
@@ -4932,7 +4967,7 @@ export interface Subscript {
 	};
 	readonly __bareNodes__?: {
 		readonly object: never;
-		readonly index: _N31;
+		readonly index: _N32;
 	};
 	readonly __placedIds__?: {
 		readonly index: _N3;
@@ -5024,7 +5059,7 @@ export interface Call {
 	};
 	readonly __bareNodes__?: {
 		readonly callee: never;
-		readonly arguments: _N32;
+		readonly arguments: _N33;
 	};
 	readonly __placedIds__?: {
 		readonly arguments: _N3;
@@ -5187,26 +5222,57 @@ export interface GenericType {
 
 export interface UnionType {
 	readonly $type: TSKindId.UnionType;
-	readonly _types: TwoOrMoreArray<PrimaryExpression | GenericType | MemberType>;
+	readonly _types: TwoOrMoreArray<{
+		readonly $type: TSKindId.Type;
+		readonly __slotHints__?: Type['__slotHints__'];
+		readonly __draftSlots__?: Type['__draftSlots__'];
+		readonly content: () => PrimaryExpression | GenericType | MemberType;
+	}>;
 	readonly __slotNames__?: {
 		readonly _types: 'types';
 	};
 	readonly __inputHints__?: {
+		readonly types: TwoOrMoreArray<PrimaryExpression | GenericType | MemberType>;
+	};
+	readonly __wrapperHints__?: {
+		readonly types: {
+			readonly $type: TSKindId.Type;
+			readonly __slotHints__?: Type['__slotHints__'];
+			readonly __draftSlots__?: Type['__draftSlots__'];
+			readonly content: () => PrimaryExpression | GenericType | MemberType;
+		};
+	};
+	readonly __looseHints__?: {
 		readonly types: TwoOrMoreArray<
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
 			| PrimaryExpression
 			| GenericType
 			| MemberType
+			| {
+					readonly $type: TSKindId.Type;
+					readonly __slotHints__?: Type['__slotHints__'];
+					readonly __draftSlots__?: Type['__draftSlots__'];
+					readonly content: () => PrimaryExpression | GenericType | MemberType;
+			  }
 		>;
 	};
 	readonly __bareNodes__?: {
-		readonly types: never;
+		readonly types: _N34;
 	};
-	readonly __refusedWords__?: {
-		readonly types: _W0;
+	readonly __placedIds__?: {
+		readonly types: _N3;
 	};
 	readonly __slotHints__?: {
-		readonly types: SlotHint<TwoOrMoreArray<T.PrimaryExpression | T.GenericType | T.MemberType>, false, true>;
+		readonly types: SlotHint<
+			TwoOrMoreArray<{
+				readonly $type: TSKindId.Type;
+				readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
+			}>,
+			false,
+			true
+		>;
+		readonly $placed: {
+			readonly types: PlacedHint<T.UnionType.LooseConfig['types'], _N3, _N3>;
+		};
 	};
 	readonly __draftSlots__?: DraftSlots<UnionType>;
 	readonly types: () => TwoOrMoreArray<PrimaryExpression | GenericType | MemberType>;
@@ -5328,7 +5394,7 @@ export interface List {
 			| CollectionElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N33;
+		readonly elements: _N35;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N3;
@@ -5382,7 +5448,7 @@ export interface Set {
 			| CollectionElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N33;
+		readonly elements: _N35;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N3;
@@ -5433,7 +5499,7 @@ export interface Tuple {
 			| TupleElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N33;
+		readonly elements: _N35;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N3;
@@ -5476,10 +5542,7 @@ export interface Dictionary {
 		readonly elements?: NonEmptyArray<Pair | DictionarySplat> | DictionaryElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N34;
-	};
-	readonly __placedIds__?: {
-		readonly elements: _N3;
+		readonly elements: _N36;
 	};
 	readonly __slotHints__?: {
 		readonly elements: SlotHint<
@@ -5487,7 +5550,7 @@ export interface Dictionary {
 			true
 		>;
 		readonly $placed: {
-			readonly elements: PlacedHint<T.Dictionary.LooseConfig['elements'], _N3, _N3>;
+			readonly elements: PlacedHint<T.Dictionary.LooseConfig['elements'], never, never>;
 		};
 		readonly $listView: ListViewHint<
 			T.Pair | T.DictionarySplat,
@@ -5559,10 +5622,7 @@ export interface ListComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N35;
-	};
-	readonly __placedIds__?: {
-		readonly clauses: _N3;
+		readonly clauses: _N37;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5571,7 +5631,7 @@ export interface ListComprehension {
 		readonly body: SlotHint<NonNullable<T.ListComprehension.Config>['body']>;
 		readonly clauses: SlotHint<NonNullable<T.ListComprehension.Config>['clauses']>;
 		readonly $placed: {
-			readonly clauses: PlacedHint<T.ListComprehension.LooseConfig['clauses'], _N3, _N3>;
+			readonly clauses: PlacedHint<T.ListComprehension.LooseConfig['clauses'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly clauses: ListSlotHint<T.ComprehensionClauses.BuildArgs>;
@@ -5600,19 +5660,14 @@ export interface DictionaryComprehension {
 		readonly clauses: NonEmptyArray<ForInClause | IfClause>;
 	};
 	readonly __bareNodes__?: {
-		readonly body: _N14;
-		readonly clauses: _N35;
-	};
-	readonly __placedIds__?: {
-		readonly body: _N3;
-		readonly clauses: _N3;
+		readonly body: never;
+		readonly clauses: _N37;
 	};
 	readonly __slotHints__?: {
 		readonly body: SlotHint<T.Pair | T.DictionarySplat>;
 		readonly clauses: SlotHint<NonNullable<T.DictionaryComprehension.Config>['clauses']>;
 		readonly $placed: {
-			readonly body: PlacedHint<T.DictionaryComprehension.LooseConfig['body'], _N3, never>;
-			readonly clauses: PlacedHint<T.DictionaryComprehension.LooseConfig['clauses'], _N3, _N3>;
+			readonly clauses: PlacedHint<T.DictionaryComprehension.LooseConfig['clauses'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly clauses: ListSlotHint<T.ComprehensionClauses.BuildArgs>;
@@ -5646,10 +5701,7 @@ export interface SetComprehension {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N35;
-	};
-	readonly __placedIds__?: {
-		readonly clauses: _N3;
+		readonly clauses: _N37;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5658,7 +5710,7 @@ export interface SetComprehension {
 		readonly body: SlotHint<NonNullable<T.SetComprehension.Config>['body']>;
 		readonly clauses: SlotHint<NonNullable<T.SetComprehension.Config>['clauses']>;
 		readonly $placed: {
-			readonly clauses: PlacedHint<T.SetComprehension.LooseConfig['clauses'], _N3, _N3>;
+			readonly clauses: PlacedHint<T.SetComprehension.LooseConfig['clauses'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly clauses: ListSlotHint<T.ComprehensionClauses.BuildArgs>;
@@ -5692,10 +5744,7 @@ export interface GeneratorExpression {
 	};
 	readonly __bareNodes__?: {
 		readonly body: never;
-		readonly clauses: _N35;
-	};
-	readonly __placedIds__?: {
-		readonly clauses: _N3;
+		readonly clauses: _N37;
 	};
 	readonly __refusedWords__?: {
 		readonly body: _W0;
@@ -5704,7 +5753,7 @@ export interface GeneratorExpression {
 		readonly body: SlotHint<NonNullable<T.GeneratorExpression.Config>['body']>;
 		readonly clauses: SlotHint<NonNullable<T.GeneratorExpression.Config>['clauses']>;
 		readonly $placed: {
-			readonly clauses: PlacedHint<T.GeneratorExpression.LooseConfig['clauses'], _N3, _N3>;
+			readonly clauses: PlacedHint<T.GeneratorExpression.LooseConfig['clauses'], never, never>;
 		};
 		readonly $listSlots: {
 			readonly clauses: ListSlotHint<T.ComprehensionClauses.BuildArgs>;
@@ -5775,49 +5824,35 @@ export interface ForInClause {
 	readonly $type: TSKindId.ForInClause;
 	readonly _async: boolean;
 	readonly _target: Pattern | BareTuplePattern.PatternElements;
-	readonly _iterables: NonEmptyArray<Expression | LambdaExpression>;
-	readonly _trailing_comma?: TSKindId.Comma | 0;
+	readonly _iterable: Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>;
 	readonly __slotNames__?: {
 		readonly _async: 'async';
 		readonly _target: 'target';
-		readonly _iterables: 'iterables';
-		readonly _trailing_comma: 'trailingComma';
+		readonly _iterable: 'iterable';
 	};
 	readonly __inputHints__?: {
 		readonly async?: BaseBooleanKeyword<'async'>;
-		readonly iterables: NonEmptyArray<
+		readonly iterable:
 			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
-			| Expression
-			| LambdaExpression
-		>;
-		readonly trailing_comma?: KindEnum<',', TSKindId.Comma>;
-	};
-	readonly __looseHints__?: {
-		readonly trailing_comma?: TSKindId.Comma | 0 | null;
+			| Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>;
 	};
 	readonly __bareNodes__?: {
 		readonly target: never;
-		readonly iterables: never;
+		readonly iterable: never;
 	};
 	readonly __refusedWords__?: {
 		readonly target: _W0;
-		readonly iterables: _W0;
+		readonly iterable: _W0;
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ForInClause.Config>['async'], true>;
 		readonly target: SlotHint<T.Pattern | T.BareTuplePattern.PatternElements>;
-		readonly iterables: SlotHint<
-			NonEmptyArray<Extract<NonNullable<NonNullable<T.ForInClause.Config>['iterables']>, readonly unknown[]>[number]>,
-			false,
-			true
-		>;
-		readonly trailingComma: SlotHint<NonNullable<T.ForInClause.Options>['trailingComma'], true>;
+		readonly iterable: SlotHint<NonNullable<T.ForInClause.Config>['iterable']>;
 	};
 	readonly __draftSlots__?: DraftSlots<ForInClause>;
 	readonly async: () => boolean;
 	readonly target: () => Pattern | BareTuplePattern.PatternElements;
-	readonly iterables: () => NonEmptyArray<Expression | LambdaExpression>;
-	readonly trailingComma: () => NonNullable<T.ForInClause.Options>['trailingComma'] | undefined;
+	readonly iterable: () => Exclude<Expression, ConditionalExpression | Lambda | NamedExpression>;
 }
 
 export interface IfClause {
@@ -5985,8 +6020,8 @@ export interface Interpolation {
 		readonly format_spec?: readonly (FormatSpecifierText | FormatExpression)[];
 	};
 	readonly __bareNodes__?: {
-		readonly expression: _N30;
-		readonly format_spec: _N36;
+		readonly expression: _N31;
+		readonly format_spec: _N38;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -6072,7 +6107,7 @@ export interface SimpleStatementsElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N37;
+		readonly item: _N39;
 	};
 	readonly __placedIds__?: {
 		readonly item: _N3;
@@ -6111,7 +6146,7 @@ export interface WithClauseWithItems {
 		readonly item: NonEmptyArray<(Exclude<Expression, NamedExpression> | AsPattern) | WithItem>;
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N38;
+		readonly item: _N40;
 	};
 	readonly __placedIds__?: {
 		readonly item: _N3;
@@ -6252,7 +6287,7 @@ export interface DictPatternElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N7;
+		readonly item: never;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
@@ -6262,9 +6297,6 @@ export interface DictPatternElements {
 			true
 		>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
-		readonly $placed: {
-			readonly items: PlacedHint<T.DictPatternElements.LooseConfig['items'], never, never>;
-		};
 		readonly $listView: ListViewHint<
 			T.KeyValuePattern | T.MapSpreadPattern.Case,
 			{
@@ -6313,17 +6345,11 @@ export interface DictionaryElements {
 		readonly _item: 'items';
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N14;
-	};
-	readonly __placedIds__?: {
-		readonly item: _N3;
+		readonly item: never;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<NonEmptyArray<T.Pair | T.DictionarySplat>, false, true>;
 		readonly delimiter: SlotHint<Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken, true>;
-		readonly $placed: {
-			readonly items: PlacedHint<T.DictionaryElements.LooseConfig['items'], _N3, _N3>;
-		};
 		readonly $listView: ListViewHint<
 			T.Pair | T.DictionarySplat,
 			{
@@ -6719,16 +6745,10 @@ export interface ComprehensionClauses {
 		readonly _content: 'contents';
 	};
 	readonly __bareNodes__?: {
-		readonly content: _N14;
-	};
-	readonly __placedIds__?: {
-		readonly content: _N3;
+		readonly content: never;
 	};
 	readonly __slotHints__?: {
 		readonly contents: SlotHint<NonEmptyArray<T.ForInClause | T.IfClause>, false, true>;
-		readonly $placed: {
-			readonly contents: PlacedHint<T.ComprehensionClauses.LooseConfig['contents'], _N3, _N3>;
-		};
 	};
 	readonly __draftSlots__?: DraftSlots<ComprehensionClauses>;
 	readonly contents: () => NonEmptyArray<ForInClause | IfClause>;
@@ -7291,7 +7311,7 @@ export interface AssignmentUntyped {
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
-		readonly value: _N30;
+		readonly value: _N31;
 	};
 	readonly __refusedWords__?: {
 		readonly name: _W0;
@@ -7370,7 +7390,7 @@ export interface AssignmentTyped {
 	readonly __bareNodes__?: {
 		readonly name: never;
 		readonly type: _N20;
-		readonly value: _N30;
+		readonly value: _N31;
 	};
 	readonly __placedIds__?: {
 		readonly type: _N3;
@@ -7438,7 +7458,7 @@ export interface WithClauseBare {
 		readonly item: NonEmptyArray<(Exclude<Expression, NamedExpression> | AsPattern) | WithItem>;
 	};
 	readonly __bareNodes__?: {
-		readonly item: _N38;
+		readonly item: _N40;
 	};
 	readonly __placedIds__?: {
 		readonly item: _N3;
@@ -7476,7 +7496,7 @@ export interface WithClauseParenthesized {
 		readonly with_items: NonEmptyArray<WithItem> | WithClauseWithItems;
 	};
 	readonly __bareNodes__?: {
-		readonly with_items: _N38;
+		readonly with_items: _N40;
 	};
 	readonly __placedIds__?: {
 		readonly with_items: _N3;
@@ -7524,7 +7544,7 @@ export interface SuiteInline {
 			| SimpleStatementsElements;
 	};
 	readonly __bareNodes__?: {
-		readonly statements: _N39;
+		readonly statements: _N41;
 	};
 	readonly __placedIds__?: {
 		readonly statements: _N1;
@@ -7564,7 +7584,7 @@ export interface SuiteBlock {
 		readonly block: readonly Statement[];
 	};
 	readonly __bareNodes__?: {
-		readonly block: _N40;
+		readonly block: _N42;
 	};
 	readonly __placedIds__?: {
 		readonly block: _N1;
@@ -7725,7 +7745,7 @@ export interface CaseListPattern {
 		readonly elements?: NonEmptyArray<CasePattern | SpreadPattern.Case> | ListPatternCasePatterns;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N41;
+		readonly elements: _N43;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N15;
@@ -7768,7 +7788,7 @@ export interface CaseTuplePattern {
 		readonly elements?: NonEmptyArray<CasePattern | SpreadPattern.Case> | CaseTuplePatternElements;
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N41;
+		readonly elements: _N43;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N15;
@@ -7823,90 +7843,145 @@ export interface CaseParenthesizedPattern {
 	readonly pattern: () => CaseAsPattern | KeywordPattern | SimplePattern;
 }
 
-export interface TypeParamTypeVar {
-	readonly $type: TSKindId.TypeParamTypeVar;
-	readonly _name: Identifier;
-	readonly _bounds?: Type;
+export interface DecoratorPlain {
+	readonly $type: TSKindId.DecoratorPlain;
+	readonly _path:
+		| Identifier
+		| {
+				readonly $type: TSKindId.DottedName;
+				readonly __slotHints__?: DottedName['__slotHints__'];
+				readonly __draftSlots__?: DottedName['__draftSlots__'];
+				readonly qualifier: () => DottedName;
+		  };
 	readonly __slotNames__?: {
-		readonly _name: 'name';
-		readonly _bounds: 'bounds';
+		readonly _path: 'path';
+	};
+	readonly __bareNodes__?: {
+		readonly path: never;
+	};
+	readonly __refusedWords__?: {
+		readonly path: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly path: SlotHint<
+			T.Identifier | { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }
+		>;
+	};
+	readonly __draftSlots__?: DraftSlots<DecoratorPlain>;
+	readonly path: () =>
+		| Identifier
+		| {
+				readonly $type: TSKindId.DottedName;
+				readonly __slotHints__?: DottedName['__slotHints__'];
+				readonly __draftSlots__?: DottedName['__draftSlots__'];
+				readonly qualifier: () => DottedName;
+		  };
+}
+
+export interface DecoratorCall {
+	readonly $type: TSKindId.DecoratorCall;
+	readonly _path:
+		| Identifier
+		| {
+				readonly $type: TSKindId.DottedName;
+				readonly __slotHints__?: DottedName['__slotHints__'];
+				readonly __draftSlots__?: DottedName['__draftSlots__'];
+				readonly qualifier: () => DottedName;
+		  };
+	readonly _arguments: ArgumentList;
+	readonly __slotNames__?: {
+		readonly _path: 'path';
+		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly bounds?: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+		readonly arguments: readonly (
+			| Expression
+			| ListSplat
+			| DictionarySplat
+			| ParenthesizedListSplat
+			| KeywordArgument
+		)[];
 	};
 	readonly __wrapperHints__?: {
-		readonly bounds: Type;
+		readonly arguments: ArgumentList;
+	};
+	readonly __looseHints__?: {
+		readonly arguments:
+			| NonEmptyArray<
+					| KindEnum<
+							'True' | 'False' | 'None' | '...',
+							TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None
+					  >
+					| Expression
+					| ListSplat
+					| DictionarySplat
+					| ParenthesizedListSplat
+					| KeywordArgument
+			  >
+			| ArgumentListElements;
 	};
 	readonly __bareNodes__?: {
-		readonly bounds: _N20;
+		readonly path: never;
+		readonly arguments: _N24;
 	};
 	readonly __placedIds__?: {
-		readonly bounds: _N3;
+		readonly arguments: _N3;
 	};
 	readonly __refusedWords__?: {
-		readonly name: _W0;
+		readonly path: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
-		readonly bounds: SlotHint<NonNullable<T.TypeParamTypeVar.Config>['bounds'], true>;
+		readonly path: SlotHint<
+			T.Identifier | { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }
+		>;
+		readonly arguments: SlotHint<NonNullable<T.DecoratorCall.Config>['arguments']>;
 		readonly $placed: {
-			readonly bounds: PlacedHint<T.TypeParamTypeVar.LooseConfig['bounds'], _N3, never>;
+			readonly arguments: PlacedHint<T.DecoratorCall.LooseConfig['arguments'], _N3, _N3>;
+		};
+		readonly $listSlots: {
+			readonly arguments: ListSlotHint<T.ArgumentList.BuildArgs | [readonly []]>;
 		};
 	};
-	readonly __draftSlots__?: DraftSlots<TypeParamTypeVar>;
-	readonly name: () => Identifier;
-	readonly bounds: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+	readonly __draftSlots__?: DraftSlots<DecoratorCall>;
+	readonly path: () =>
+		| Identifier
+		| {
+				readonly $type: TSKindId.DottedName;
+				readonly __slotHints__?: DottedName['__slotHints__'];
+				readonly __draftSlots__?: DottedName['__draftSlots__'];
+				readonly qualifier: () => DottedName;
+		  };
+	readonly arguments: () => readonly (
+		| Expression
+		| ListSplat
+		| DictionarySplat
+		| ParenthesizedListSplat
+		| KeywordArgument
+	)[];
 }
 
-export interface TypeParamTypeVarTuple {
-	readonly $type: TSKindId.TypeParamTypeVarTuple;
-	readonly _name: Identifier;
+export interface DecoratorExpression {
+	readonly $type: TSKindId.DecoratorExpression;
+	readonly _expression: Expression;
 	readonly __slotNames__?: {
-		readonly _name: 'name';
+		readonly _expression: 'expression';
 	};
-	readonly __refusedWords__?: {
-		readonly name: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
-	};
-	readonly __draftSlots__?: DraftSlots<TypeParamTypeVarTuple>;
-	readonly name: () => Identifier;
-}
-
-export interface TypeParamParamSpec {
-	readonly $type: TSKindId.TypeParamParamSpec;
-	readonly _name: Identifier;
-	readonly __slotNames__?: {
-		readonly _name: 'name';
-	};
-	readonly __refusedWords__?: {
-		readonly name: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly name: SlotHint<T.Identifier>;
-	};
-	readonly __draftSlots__?: DraftSlots<TypeParamParamSpec>;
-	readonly name: () => Identifier;
-}
-
-export interface ParenthesizedPattern {
-	readonly $type: TSKindId.ParenthesizedPattern;
-	readonly _pattern: Exclude<Pattern, SpreadPattern.Assignable>;
-	readonly __slotNames__?: {
-		readonly _pattern: 'pattern';
+	readonly __inputHints__?: {
+		readonly expression:
+			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
+			| Expression;
 	};
 	readonly __bareNodes__?: {
-		readonly pattern: never;
+		readonly expression: never;
 	};
 	readonly __refusedWords__?: {
-		readonly pattern: _W0;
+		readonly expression: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly pattern: SlotHint<Exclude<T.Pattern, T.SpreadPattern.Assignable>>;
+		readonly expression: SlotHint<NonNullable<T.Expression>>;
 	};
-	readonly __draftSlots__?: DraftSlots<ParenthesizedPattern>;
-	readonly pattern: () => Exclude<Pattern, SpreadPattern.Assignable>;
+	readonly __draftSlots__?: DraftSlots<DecoratorExpression>;
+	readonly expression: () => Expression;
 }
 
 export interface Names {
@@ -7934,6 +8009,139 @@ export interface Names {
 	};
 	readonly __draftSlots__?: DraftSlots<Names>;
 	readonly names: () => NonEmptyArray<DottedName | NamespaceImportDeclaration>;
+}
+
+export interface TypeParamTypeVar {
+	readonly $type: TSKindId.TypeParamTypeVar;
+	readonly _name: Identifier;
+	readonly _bounds?: Type;
+	readonly _default?: Type;
+	readonly __slotNames__?: {
+		readonly _name: 'name';
+		readonly _bounds: 'bounds';
+		readonly _default: 'default';
+	};
+	readonly __inputHints__?: {
+		readonly bounds?: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+		readonly default?: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly bounds: Type;
+		readonly default: Type;
+	};
+	readonly __bareNodes__?: {
+		readonly bounds: _N20;
+		readonly default: _N20;
+	};
+	readonly __placedIds__?: {
+		readonly bounds: _N3;
+		readonly default: _N3;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly name: SlotHint<T.Identifier>;
+		readonly bounds: SlotHint<NonNullable<T.TypeParamTypeVar.Config>['bounds'], true>;
+		readonly default: SlotHint<NonNullable<T.TypeParamTypeVar.Config>['default'], true>;
+		readonly $placed: {
+			readonly bounds: PlacedHint<T.TypeParamTypeVar.LooseConfig['bounds'], _N3, never>;
+			readonly default: PlacedHint<T.TypeParamTypeVar.LooseConfig['default'], _N3, never>;
+		};
+	};
+	readonly __draftSlots__?: DraftSlots<TypeParamTypeVar>;
+	readonly name: () => Identifier;
+	readonly bounds: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+	readonly default: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+}
+
+export interface TypeParamTypeVarTuple {
+	readonly $type: TSKindId.TypeParamTypeVarTuple;
+	readonly _name: Identifier;
+	readonly _default?: Type;
+	readonly __slotNames__?: {
+		readonly _name: 'name';
+		readonly _default: 'default';
+	};
+	readonly __inputHints__?: {
+		readonly default?: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly default: Type;
+	};
+	readonly __bareNodes__?: {
+		readonly default: _N20;
+	};
+	readonly __placedIds__?: {
+		readonly default: _N3;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly name: SlotHint<T.Identifier>;
+		readonly default: SlotHint<NonNullable<T.TypeParamTypeVarTuple.Config>['default'], true>;
+		readonly $placed: {
+			readonly default: PlacedHint<T.TypeParamTypeVarTuple.LooseConfig['default'], _N3, never>;
+		};
+	};
+	readonly __draftSlots__?: DraftSlots<TypeParamTypeVarTuple>;
+	readonly name: () => Identifier;
+	readonly default: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+}
+
+export interface TypeParamParamSpec {
+	readonly $type: TSKindId.TypeParamParamSpec;
+	readonly _name: Identifier;
+	readonly _default?: Type;
+	readonly __slotNames__?: {
+		readonly _name: 'name';
+		readonly _default: 'default';
+	};
+	readonly __inputHints__?: {
+		readonly default?: Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+	};
+	readonly __wrapperHints__?: {
+		readonly default: Type;
+	};
+	readonly __bareNodes__?: {
+		readonly default: _N20;
+	};
+	readonly __placedIds__?: {
+		readonly default: _N3;
+	};
+	readonly __refusedWords__?: {
+		readonly name: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly name: SlotHint<T.Identifier>;
+		readonly default: SlotHint<NonNullable<T.TypeParamParamSpec.Config>['default'], true>;
+		readonly $placed: {
+			readonly default: PlacedHint<T.TypeParamParamSpec.LooseConfig['default'], _N3, never>;
+		};
+	};
+	readonly __draftSlots__?: DraftSlots<TypeParamParamSpec>;
+	readonly name: () => Identifier;
+	readonly default: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType | undefined;
+}
+
+export interface ParenthesizedPattern {
+	readonly $type: TSKindId.ParenthesizedPattern;
+	readonly _pattern: Exclude<Pattern, SpreadPattern.Assignable>;
+	readonly __slotNames__?: {
+		readonly _pattern: 'pattern';
+	};
+	readonly __bareNodes__?: {
+		readonly pattern: never;
+	};
+	readonly __refusedWords__?: {
+		readonly pattern: _W0;
+	};
+	readonly __slotHints__?: {
+		readonly pattern: SlotHint<Exclude<T.Pattern, T.SpreadPattern.Assignable>>;
+	};
+	readonly __draftSlots__?: DraftSlots<ParenthesizedPattern>;
+	readonly pattern: () => Exclude<Pattern, SpreadPattern.Assignable>;
 }
 
 export interface StringStart {
@@ -8158,7 +8366,7 @@ export interface SuiteBlockClassDeclaration {
 		)[];
 	};
 	readonly __bareNodes__?: {
-		readonly block_class_declaration: _N42;
+		readonly block_class_declaration: _N44;
 	};
 	readonly __placedIds__?: {
 		readonly block_class_declaration: _N1;
@@ -8187,46 +8395,28 @@ export interface SuiteBlockClassDeclaration {
 
 export interface DecoratedDefinitionClassDeclaration {
 	readonly $type: TSKindId.DecoratedDefinitionClassDeclaration;
-	readonly _decorator: NonEmptyArray<Decorator>;
+	readonly _decorators: NonEmptyArray<Decorator>;
 	readonly _definition: ClassDefinition | MethodDeclaration | ConstructorDeclaration;
 	readonly __slotNames__?: {
-		readonly _decorator: 'decorators';
+		readonly _decorators: 'decorators';
 		readonly _definition: 'definition';
 	};
-	readonly __inputHints__?: {
-		readonly decorator: NonEmptyArray<Expression>;
-	};
-	readonly __wrapperHints__?: {
-		readonly decorator: Decorator;
-	};
-	readonly __looseHints__?: {
-		readonly decorator: NonEmptyArray<Expression | Decorator>;
-	};
 	readonly __bareNodes__?: {
-		readonly decorator: _N14;
+		readonly decorators: _N25;
 		readonly definition: never;
 	};
 	readonly __placedIds__?: {
-		readonly decorator: _N3;
+		readonly decorators: _N3;
 	};
 	readonly __slotHints__?: {
-		readonly decorators: SlotHint<
-			NonEmptyArray<
-				Extract<
-					NonNullable<NonNullable<T.DecoratedDefinitionClassDeclaration.Config>['decorators']>,
-					readonly unknown[]
-				>[number]
-			>,
-			false,
-			true
-		>;
+		readonly decorators: SlotHint<NonEmptyArray<T.Decorator>, false, true>;
 		readonly definition: SlotHint<T.ClassDefinition | T.MethodDeclaration | T.ConstructorDeclaration>;
 		readonly $placed: {
 			readonly decorators: PlacedHint<T.DecoratedDefinitionClassDeclaration.LooseConfig['decorators'], _N3, _N3>;
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<DecoratedDefinitionClassDeclaration>;
-	readonly decorators: () => NonEmptyArray<Expression>;
+	readonly decorators: () => NonEmptyArray<Decorator>;
 	readonly definition: () => ClassDefinition | MethodDeclaration | ConstructorDeclaration;
 }
 
@@ -8238,7 +8428,7 @@ export interface BareTuplePattern {
 		readonly _elements: 'elements';
 	};
 	readonly __bareNodes__?: {
-		readonly elements: _N43;
+		readonly elements: _N45;
 	};
 	readonly __placedIds__?: {
 		readonly elements: _N15;
@@ -8334,58 +8524,6 @@ export interface AsPatternTarget {
 	readonly content: () => Expression;
 }
 
-export interface LambdaExpression {
-	readonly $type: TSKindId.LambdaExpression;
-	readonly _parameters?: LambdaParameters;
-	readonly _body: Expression | LambdaExpression;
-	readonly __slotNames__?: {
-		readonly _parameters: 'parameters';
-		readonly _body: 'body';
-	};
-	readonly __inputHints__?: {
-		readonly parameters?: readonly Parameter[] | undefined;
-		readonly body:
-			| KindEnum<'True' | 'False' | 'None' | '...', TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None>
-			| Expression
-			| LambdaExpression;
-	};
-	readonly __wrapperHints__?: {
-		readonly parameters: LambdaParameters;
-	};
-	readonly __looseHints__?: {
-		readonly parameters?:
-			| NonEmptyArray<KindEnum<'*' | '/', TSKindId.PositionalSeparator | TSKindId.KeywordSeparator> | Parameter>
-			| ParametersElements;
-	};
-	readonly __bareNodes__?: {
-		readonly parameters: _N19;
-		readonly body: never;
-	};
-	readonly __placedIds__?: {
-		readonly parameters: _N21;
-	};
-	readonly __refusedWords__?: {
-		readonly body: _W0;
-	};
-	readonly __slotHints__?: {
-		readonly parameters: SlotHint<
-			| Exclude<NonNullable<T.LambdaExpression.Config>['parameters'], readonly unknown[]>
-			| ReturnType<T.LambdaExpression['parameters']>,
-			true
-		>;
-		readonly body: SlotHint<NonNullable<T.LambdaExpression.Config>['body']>;
-		readonly $placed: {
-			readonly parameters: PlacedHint<T.LambdaExpression.LooseConfig['parameters'], _N21, _N21>;
-		};
-		readonly $listSlots: {
-			readonly parameters: ListSlotHint<T.LambdaParameters.BuildArgs, true>;
-		};
-	};
-	readonly __draftSlots__?: DraftSlots<LambdaExpression>;
-	readonly parameters: () => NonEmptyArray<Parameter> | undefined;
-	readonly body: () => Expression | LambdaExpression;
-}
-
 export interface FormatExpression {
 	readonly $type: TSKindId.FormatExpression;
 	readonly _expression: Expression | ExpressionList | BareTuplePattern.PatternElements | Yield;
@@ -8411,8 +8549,8 @@ export interface FormatExpression {
 		readonly format_spec?: readonly (FormatSpecifierText | FormatExpression)[];
 	};
 	readonly __bareNodes__?: {
-		readonly expression: _N30;
-		readonly format_spec: _N36;
+		readonly expression: _N31;
+		readonly format_spec: _N38;
 	};
 	readonly __refusedWords__?: {
 		readonly expression: _W0;
@@ -8583,8 +8721,6 @@ type _N0 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -8605,7 +8741,7 @@ type _N0 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8628,13 +8764,10 @@ type _N0 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
-	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
+	| TSKindId.ExpressionStatementTuple;
 type _N1 =
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -8663,8 +8796,6 @@ type _N2 =
 	| TSKindId.FloatPoint
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.NamedExpression
 	| TSKindId.ListSplat
 	| TSKindId.NotOperator
@@ -8672,7 +8803,7 @@ type _N2 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8695,13 +8826,10 @@ type _N2 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
-	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
+	| TSKindId.ExpressionStatementTuple;
 type _N3 = TSKindId.Ellipsis | TSKindId.True | TSKindId.False | TSKindId.None;
 type _N4 = TSKindId.Identifier | TSKindId.DottedName | TSKindId.NamespaceImportDeclaration;
 type _N5 = TSKindId.Identifier | TSKindId.AliasedImport | TSKindId.DottedName;
@@ -8733,7 +8861,7 @@ type _N8 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -8777,8 +8905,6 @@ type _N10 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -8809,7 +8935,7 @@ type _N10 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8832,13 +8958,10 @@ type _N10 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
-	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
+	| TSKindId.ExpressionStatementTuple;
 type _N11 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
@@ -8864,8 +8987,6 @@ type _N11 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -8896,7 +9017,7 @@ type _N11 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -8919,16 +9040,13 @@ type _N11 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
 	| TSKindId.ExpressionStatementTuple
 	| TSKindId.SuiteInline
 	| TSKindId.SuiteBlock
-	| TSKindId.SuiteEmpty
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
+	| TSKindId.SuiteEmpty;
 type _N12 =
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -8998,7 +9116,7 @@ type _N14 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9042,7 +9160,7 @@ type _N16 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9088,7 +9206,7 @@ type _N17 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9150,7 +9268,7 @@ type _N20 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9199,8 +9317,6 @@ type _N23 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -9228,7 +9344,7 @@ type _N23 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9251,13 +9367,10 @@ type _N23 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
 	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names
 	| TSKindId.ConstructorDeclaration
 	| TSKindId.BlockClassDeclaration
 	| TSKindId.DecoratedDefinitionClassDeclaration
@@ -9291,7 +9404,7 @@ type _N24 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9310,6 +9423,50 @@ type _N24 =
 	| TSKindId.String
 	| TSKindId.Await;
 type _N25 =
+	| TSKindId.Identifier
+	| TSKindId.Ellipsis
+	| TSKindId.True
+	| TSKindId.False
+	| TSKindId.None
+	| TSKindId.IntegerHexLong
+	| TSKindId.IntegerHexPlain
+	| TSKindId.IntegerOctalLong
+	| TSKindId.IntegerOctalPlain
+	| TSKindId.IntegerBinaryLong
+	| TSKindId.IntegerBinaryPlain
+	| TSKindId.IntegerLegacyOctalLong
+	| TSKindId.IntegerLegacyOctalPlain
+	| TSKindId.IntegerDecimalLong
+	| TSKindId.IntegerDecimalImaginary
+	| TSKindId.IntegerDecimalPlain
+	| TSKindId.FloatPoint
+	| TSKindId.FloatLeadingPoint
+	| TSKindId.FloatScientific
+	| TSKindId.NamedExpression
+	| TSKindId.DottedName
+	| TSKindId.NotOperator
+	| TSKindId.BooleanOperator
+	| TSKindId.BinaryOperator
+	| TSKindId.UnaryOperator
+	| TSKindId.ComparisonOperator
+	| TSKindId.Lambda
+	| TSKindId.Attribute
+	| TSKindId.Subscript
+	| TSKindId.Call
+	| TSKindId.List
+	| TSKindId.Set
+	| TSKindId.Tuple
+	| TSKindId.Dictionary
+	| TSKindId.ListComprehension
+	| TSKindId.DictionaryComprehension
+	| TSKindId.SetComprehension
+	| TSKindId.GeneratorExpression
+	| TSKindId.ParenthesizedExpression
+	| TSKindId.ConditionalExpression
+	| TSKindId.ConcatenatedString
+	| TSKindId.String
+	| TSKindId.Await;
+type _N26 =
 	| TSKindId.Identifier
 	| TSKindId.True
 	| TSKindId.False
@@ -9340,9 +9497,9 @@ type _N25 =
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern;
-type _N26 = TSKindId.Identifier | TSKindId.KeyValuePattern | TSKindId.MapSpreadPattern;
-type _N27 = TSKindId.ListPattern | TSKindId.TuplePatternElements | TSKindId.ParenthesizedPattern;
-type _N28 =
+type _N27 = TSKindId.KeyValuePattern | TSKindId.MapSpreadPattern;
+type _N28 = TSKindId.ListPattern | TSKindId.TuplePatternElements | TSKindId.ParenthesizedPattern;
+type _N29 =
 	| TSKindId.Identifier
 	| TSKindId.TuplePattern
 	| TSKindId.ListPattern
@@ -9350,59 +9507,14 @@ type _N28 =
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.ParenthesizedPattern;
-type _N29 =
+type _N30 =
 	| TSKindId.ListPattern
 	| TSKindId.SpreadPattern
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.TuplePatternElements
 	| TSKindId.ParenthesizedPattern;
-type _N30 = TSKindId.TuplePattern | TSKindId.ListPattern | TSKindId.SpreadPattern | TSKindId.ParenthesizedPattern;
-type _N31 =
-	| TSKindId.Identifier
-	| TSKindId.Ellipsis
-	| TSKindId.True
-	| TSKindId.False
-	| TSKindId.None
-	| TSKindId.IntegerHexLong
-	| TSKindId.IntegerHexPlain
-	| TSKindId.IntegerOctalLong
-	| TSKindId.IntegerOctalPlain
-	| TSKindId.IntegerBinaryLong
-	| TSKindId.IntegerBinaryPlain
-	| TSKindId.IntegerLegacyOctalLong
-	| TSKindId.IntegerLegacyOctalPlain
-	| TSKindId.IntegerDecimalLong
-	| TSKindId.IntegerDecimalImaginary
-	| TSKindId.IntegerDecimalPlain
-	| TSKindId.FloatPoint
-	| TSKindId.FloatLeadingPoint
-	| TSKindId.FloatScientific
-	| TSKindId.NamedExpression
-	| TSKindId.ListSplat
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
-	| TSKindId.BinaryOperator
-	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
-	| TSKindId.Attribute
-	| TSKindId.Subscript
-	| TSKindId.Slice
-	| TSKindId.Call
-	| TSKindId.List
-	| TSKindId.Set
-	| TSKindId.Tuple
-	| TSKindId.Dictionary
-	| TSKindId.ListComprehension
-	| TSKindId.DictionaryComprehension
-	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
-	| TSKindId.ParenthesizedExpression
-	| TSKindId.ConditionalExpression
-	| TSKindId.ConcatenatedString
-	| TSKindId.String
-	| TSKindId.Await;
+type _N31 = TSKindId.TuplePattern | TSKindId.ListPattern | TSKindId.SpreadPattern | TSKindId.ParenthesizedPattern;
 type _N32 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
@@ -9425,18 +9537,16 @@ type _N32 =
 	| TSKindId.FloatScientific
 	| TSKindId.NamedExpression
 	| TSKindId.ListSplat
-	| TSKindId.DictionarySplat
-	| TSKindId.ParenthesizedListSplat
 	| TSKindId.NotOperator
 	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
+	| TSKindId.Slice
 	| TSKindId.Call
-	| TSKindId.KeywordArgument
 	| TSKindId.List
 	| TSKindId.Set
 	| TSKindId.Tuple
@@ -9444,12 +9554,12 @@ type _N32 =
 	| TSKindId.ListComprehension
 	| TSKindId.DictionaryComprehension
 	| TSKindId.SetComprehension
+	| TSKindId.GeneratorExpression
 	| TSKindId.ParenthesizedExpression
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.Await
-	| TSKindId.ArgumentListElements;
+	| TSKindId.Await;
 type _N33 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
@@ -9472,17 +9582,18 @@ type _N33 =
 	| TSKindId.FloatScientific
 	| TSKindId.NamedExpression
 	| TSKindId.ListSplat
+	| TSKindId.DictionarySplat
 	| TSKindId.ParenthesizedListSplat
 	| TSKindId.NotOperator
 	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
-	| TSKindId.Yield
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
+	| TSKindId.KeywordArgument
 	| TSKindId.List
 	| TSKindId.Set
 	| TSKindId.Tuple
@@ -9490,12 +9601,12 @@ type _N33 =
 	| TSKindId.ListComprehension
 	| TSKindId.DictionaryComprehension
 	| TSKindId.SetComprehension
-	| TSKindId.GeneratorExpression
 	| TSKindId.ParenthesizedExpression
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
-	| TSKindId.Await;
+	| TSKindId.Await
+	| TSKindId.ArgumentListElements;
 type _N34 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
@@ -9516,28 +9627,22 @@ type _N34 =
 	| TSKindId.FloatPoint
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
-	| TSKindId.NamedExpression
-	| TSKindId.DictionarySplat
-	| TSKindId.NotOperator
-	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
-	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
+	| TSKindId.GenericType
+	| TSKindId.MemberType
 	| TSKindId.List
 	| TSKindId.Set
 	| TSKindId.Tuple
 	| TSKindId.Dictionary
-	| TSKindId.Pair
 	| TSKindId.ListComprehension
 	| TSKindId.DictionaryComprehension
 	| TSKindId.SetComprehension
 	| TSKindId.GeneratorExpression
 	| TSKindId.ParenthesizedExpression
-	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
 	| TSKindId.Await;
@@ -9562,12 +9667,15 @@ type _N35 =
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
 	| TSKindId.NamedExpression
+	| TSKindId.ListSplat
+	| TSKindId.ParenthesizedListSplat
 	| TSKindId.NotOperator
 	| TSKindId.BooleanOperator
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
+	| TSKindId.Yield
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9580,14 +9688,14 @@ type _N35 =
 	| TSKindId.SetComprehension
 	| TSKindId.GeneratorExpression
 	| TSKindId.ParenthesizedExpression
-	| TSKindId.ForInClause
-	| TSKindId.IfClause
 	| TSKindId.ConditionalExpression
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
 	| TSKindId.Await;
-type _N36 = TSKindId.FormatSpecifier;
-type _N37 =
+type _N36 = TSKindId.DictionarySplat | TSKindId.Pair;
+type _N37 = TSKindId.ForInClause | TSKindId.IfClause;
+type _N38 = TSKindId.FormatSpecifier;
+type _N39 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -9607,8 +9715,6 @@ type _N37 =
 	| TSKindId.FloatPoint
 	| TSKindId.FloatLeadingPoint
 	| TSKindId.FloatScientific
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.NamedExpression
 	| TSKindId.ListSplat
 	| TSKindId.NotOperator
@@ -9616,7 +9722,7 @@ type _N37 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9638,14 +9744,11 @@ type _N37 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
-	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
-type _N38 =
+	| TSKindId.ExpressionStatementTuple;
+type _N40 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -9671,7 +9774,7 @@ type _N38 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.Attribute
 	| TSKindId.Subscript
 	| TSKindId.Call
@@ -9688,7 +9791,7 @@ type _N38 =
 	| TSKindId.ConcatenatedString
 	| TSKindId.String
 	| TSKindId.Await;
-type _N39 =
+type _N41 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -9711,8 +9814,6 @@ type _N39 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -9733,7 +9834,7 @@ type _N39 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9755,14 +9856,11 @@ type _N39 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
-	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
-type _N40 =
+	| TSKindId.ExpressionStatementTuple;
+type _N42 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -9786,8 +9884,6 @@ type _N40 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -9817,7 +9913,7 @@ type _N40 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9840,14 +9936,11 @@ type _N40 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
-	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names;
-type _N41 =
+	| TSKindId.ExpressionStatementTuple;
+type _N43 =
 	| TSKindId.Identifier
 	| TSKindId.True
 	| TSKindId.False
@@ -9883,7 +9976,7 @@ type _N41 =
 	| TSKindId.CaseListPattern
 	| TSKindId.CaseTuplePattern
 	| TSKindId.CaseParenthesizedPattern;
-type _N42 =
+type _N44 =
 	| TSKindId.Identifier
 	| TSKindId.Ellipsis
 	| TSKindId.True
@@ -9907,8 +10000,6 @@ type _N42 =
 	| TSKindId.ImportStatement
 	| TSKindId.FutureImportStatement
 	| TSKindId.ImportFromStatement
-	| TSKindId.ImportList
-	| TSKindId.AliasedImport
 	| TSKindId.PrintStatement
 	| TSKindId.AssertStatement
 	| TSKindId.ExpressionStatement
@@ -9936,7 +10027,7 @@ type _N42 =
 	| TSKindId.BinaryOperator
 	| TSKindId.UnaryOperator
 	| TSKindId.ComparisonOperator
-	| TSKindId.LambdaExpression
+	| TSKindId.Lambda
 	| TSKindId.AugmentedAssignment
 	| TSKindId.Yield
 	| TSKindId.Attribute
@@ -9959,17 +10050,14 @@ type _N42 =
 	| TSKindId.PrintArguments
 	| TSKindId.PrintStatementChevron
 	| TSKindId.PrintStatementPlain
-	| TSKindId.ParenthesizedImportList
 	| TSKindId.AssignmentUntyped
 	| TSKindId.AssignmentUninitialized
 	| TSKindId.AssignmentTyped
 	| TSKindId.ExpressionStatementTuple
-	| TSKindId.NamespaceImportDeclaration
-	| TSKindId.Names
 	| TSKindId.ConstructorDeclaration
 	| TSKindId.DecoratedDefinitionClassDeclaration
 	| TSKindId.MethodDeclaration;
-type _N43 =
+type _N45 =
 	| TSKindId.True
 	| TSKindId.False
 	| TSKindId.None
@@ -10102,6 +10190,8 @@ export type CompoundStatement =
 
 export type WithClause = WithClauseBare | WithClauseParenthesized;
 
+export type Decorator = DecoratorPlain | DecoratorCall | DecoratorExpression;
+
 export type Suite = SuiteInline | SuiteBlock | SuiteEmpty;
 
 export type SplatPattern = SpreadPattern.Case | MapSpreadPattern.Case;
@@ -10130,7 +10220,7 @@ export type Expression =
 	| ComparisonOperator
 	| NotOperator
 	| BooleanOperator
-	| LambdaExpression.ExpressionBody
+	| Lambda
 	| PrimaryExpression
 	| ConditionalExpression
 	| NamedExpression;
@@ -10214,6 +10304,12 @@ export namespace WithClause {
 	export type Kind = 'with_clause';
 	export type Bound = SupertypeSurface<WithClause, BoundByKindId>;
 	export type Parsed = SupertypeSurface<WithClause, ParsedByKindId>;
+}
+
+export namespace Decorator {
+	export type Kind = 'decorator';
+	export type Bound = SupertypeSurface<Decorator, BoundByKindId>;
+	export type Parsed = SupertypeSurface<Decorator, ParsedByKindId>;
 }
 
 export namespace Suite {
@@ -10369,7 +10465,6 @@ export interface OptionsHintMap {
 	parenthesizedListSplat: ParenthesizedListSplat.Hints;
 	argumentList: ArgumentList.Hints;
 	decoratedDefinition: DecoratedDefinition.Hints;
-	decorator: Decorator.Hints;
 	block: Block.Hints;
 	expressionList: ExpressionList.Hints;
 	dottedName: DottedName.Hints;
@@ -10392,6 +10487,7 @@ export interface OptionsHintMap {
 	binaryOperator: BinaryOperator.Hints;
 	unaryOperator: UnaryOperator.Hints;
 	comparisonOperator: ComparisonOperator.Hints;
+	lambda: Lambda.Hints;
 	augmentedAssignment: AugmentedAssignment.Hints;
 	yield: Yield.Hints;
 	attribute: Attribute.Hints;
@@ -10462,11 +10558,14 @@ export interface OptionsHintMap {
 	caseListPattern: CaseListPattern.Hints;
 	caseTuplePattern: CaseTuplePattern.Hints;
 	caseParenthesizedPattern: CaseParenthesizedPattern.Hints;
+	decoratorPlain: DecoratorPlain.Hints;
+	decoratorCall: DecoratorCall.Hints;
+	decoratorExpression: DecoratorExpression.Hints;
+	names: Names.Hints;
 	typeParamTypeVar: TypeParamTypeVar.Hints;
 	typeParamTypeVarTuple: TypeParamTypeVarTuple.Hints;
 	typeParamParamSpec: TypeParamParamSpec.Hints;
 	parenthesizedPattern: ParenthesizedPattern.Hints;
-	names: Names.Hints;
 	constructorDeclaration: ConstructorDeclaration.Hints;
 	blockClassDeclaration: BlockClassDeclaration.Hints;
 	suiteBlockClassDeclaration: SuiteBlockClassDeclaration.Hints;
@@ -10474,7 +10573,6 @@ export interface OptionsHintMap {
 	bareTuplePattern: BareTuplePattern.Hints;
 	spreadPattern: SpreadPattern.Hints;
 	mapSpreadPattern: MapSpreadPattern.Hints;
-	lambdaExpression: LambdaExpression.Hints;
 }
 
 export namespace Module {
@@ -10535,6 +10633,10 @@ export namespace ImportStatement {
 			readonly before?: WhitespaceKindId;
 			readonly importKeyword?: {
 				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly lazyKeyword?: {
+				readonly after?: WhitespaceKindId;
 			};
 		};
 	}
@@ -10576,10 +10678,14 @@ export namespace ImportFromStatement {
 			readonly before?: WhitespaceKindId;
 			readonly fromKeyword?: {
 				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
 			};
 			readonly importKeyword?: {
 				readonly after?: WhitespaceKindId;
 				readonly before?: WhitespaceKindId;
+			};
+			readonly lazyKeyword?: {
+				readonly after?: WhitespaceKindId;
 			};
 			readonly star?: {
 				readonly before?: WhitespaceKindId;
@@ -11122,24 +11228,18 @@ export namespace DecoratedDefinition {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly decorator?: {
-				readonly decorator?: {
+			readonly decorators?: {
+				readonly decoratorCall?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratorPlain?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly separator?: WhitespaceKindId;
 			};
-		};
-	}
-}
-
-export namespace Decorator {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly at?: {
-				readonly after?: WhitespaceKindId;
-			};
-			readonly before?: WhitespaceKindId;
 		};
 	}
 }
@@ -11230,7 +11330,7 @@ export namespace ExpressionList {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -11663,6 +11763,22 @@ export namespace ComparisonOperator {
 	}
 }
 
+export namespace Lambda {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly lambdaKeyword?: {
+				readonly after?: WhitespaceKindId;
+			};
+		};
+	}
+}
+
 export namespace AugmentedAssignment {
 	export interface Hints {
 		readonly __optionsHint__?: {
@@ -11786,10 +11902,22 @@ export namespace UnionType {
 				readonly binaryOperator?: {
 					readonly after?: WhitespaceKindId;
 				};
+				readonly booleanOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly call?: {
 					readonly after?: WhitespaceKindId;
 				};
+				readonly comparisonOperator?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly concatenatedString?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly conditionalExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly constrainedType?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly dictionary?: {
@@ -11810,6 +11938,9 @@ export namespace UnionType {
 				readonly genericType?: {
 					readonly after?: WhitespaceKindId;
 				};
+				readonly lambda?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly list?: {
 					readonly after?: WhitespaceKindId;
 				};
@@ -11819,7 +11950,13 @@ export namespace UnionType {
 				readonly memberType?: {
 					readonly after?: WhitespaceKindId;
 				};
+				readonly namedExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
 				readonly none?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly notOperator?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly parenthesizedExpression?: {
@@ -11835,6 +11972,9 @@ export namespace UnionType {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly setComprehension?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly splatType?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly string?: {
@@ -12088,7 +12228,7 @@ export namespace CollectionElements {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12158,9 +12298,6 @@ export namespace ForInClause {
 				readonly after?: WhitespaceKindId;
 			};
 			readonly before?: WhitespaceKindId;
-			readonly comma?: {
-				readonly before?: WhitespaceKindId;
-			};
 			readonly forKeyword?: {
 				readonly after?: WhitespaceKindId;
 				readonly before?: WhitespaceKindId;
@@ -12169,96 +12306,6 @@ export namespace ForInClause {
 				readonly after?: WhitespaceKindId;
 				readonly before?: WhitespaceKindId;
 			};
-			readonly iterables?: {
-				readonly attribute?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly await?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly binaryOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly booleanOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly call?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly comparisonOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly concatenatedString?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly conditionalExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly dictionary?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly dictionaryComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly ellipsis?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly false?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly generatorExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly lambdaExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly list?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly listComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly namedExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly none?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly notOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly parenthesizedExpression?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly separator?: {
-					readonly comma?: {
-						readonly after?: WhitespaceKindId;
-						readonly before?: WhitespaceKindId;
-					};
-				};
-				readonly set?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly setComprehension?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly string?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly subscript?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly true?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly tuple?: {
-					readonly after?: WhitespaceKindId;
-				};
-				readonly unaryOperator?: {
-					readonly after?: WhitespaceKindId;
-				};
-			};
-			readonly trailingComma?: TSKindId.Comma | null;
 		};
 	}
 }
@@ -12436,7 +12483,7 @@ export namespace SimpleStatementsElements {
 				readonly importStatement?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12579,7 +12626,7 @@ export namespace Types {
 				readonly genericType?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12688,7 +12735,7 @@ export namespace ArgumentListElements {
 				readonly keywordArgument?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -12838,7 +12885,7 @@ export namespace Subscripts {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13049,7 +13096,7 @@ export namespace TupleElements {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13180,7 +13227,7 @@ export namespace PrintArguments {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13277,7 +13324,7 @@ export namespace PrintChevronArguments {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13462,7 +13509,7 @@ export namespace ExceptClauseExceptionList {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13617,7 +13664,7 @@ export namespace ExpressionStatementTuple {
 				readonly generatorExpression?: {
 					readonly after?: WhitespaceKindId;
 				};
-				readonly lambdaExpression?: {
+				readonly lambda?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly list?: {
@@ -13837,54 +13884,38 @@ export namespace CaseParenthesizedPattern {
 	}
 }
 
-export namespace TypeParamTypeVar {
+export namespace DecoratorPlain {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly colon?: {
+			readonly at?: {
 				readonly after?: WhitespaceKindId;
-				readonly before?: WhitespaceKindId;
 			};
+			readonly before?: WhitespaceKindId;
 		};
 	}
 }
 
-export namespace TypeParamTypeVarTuple {
+export namespace DecoratorCall {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly star?: {
+			readonly at?: {
 				readonly after?: WhitespaceKindId;
 			};
+			readonly before?: WhitespaceKindId;
 		};
 	}
 }
 
-export namespace TypeParamParamSpec {
+export namespace DecoratorExpression {
 	export interface Hints {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly starStar?: {
+			readonly at?: {
 				readonly after?: WhitespaceKindId;
 			};
-		};
-	}
-}
-
-export namespace ParenthesizedPattern {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly lparen?: {
-				readonly after?: WhitespaceKindId;
-			};
-			readonly rparen?: {
-				readonly before?: WhitespaceKindId;
-			};
 		};
 	}
 }
@@ -13906,6 +13937,70 @@ export namespace Names {
 						readonly before?: WhitespaceKindId;
 					};
 				};
+			};
+		};
+	}
+}
+
+export namespace TypeParamTypeVar {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly colon?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+		};
+	}
+}
+
+export namespace TypeParamTypeVarTuple {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly star?: {
+				readonly after?: WhitespaceKindId;
+			};
+		};
+	}
+}
+
+export namespace TypeParamParamSpec {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly eq?: {
+				readonly after?: WhitespaceKindId;
+				readonly before?: WhitespaceKindId;
+			};
+			readonly starStar?: {
+				readonly after?: WhitespaceKindId;
+			};
+		};
+	}
+}
+
+export namespace ParenthesizedPattern {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: WhitespaceKindId;
+			readonly before?: WhitespaceKindId;
+			readonly lparen?: {
+				readonly after?: WhitespaceKindId;
+			};
+			readonly rparen?: {
+				readonly before?: WhitespaceKindId;
 			};
 		};
 	}
@@ -13991,8 +14086,14 @@ export namespace DecoratedDefinitionClassDeclaration {
 		readonly __optionsHint__?: {
 			readonly after?: WhitespaceKindId;
 			readonly before?: WhitespaceKindId;
-			readonly decorator?: {
-				readonly decorator?: {
+			readonly decorators?: {
+				readonly decoratorCall?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratorExpression?: {
+					readonly after?: WhitespaceKindId;
+				};
+				readonly decoratorPlain?: {
 					readonly after?: WhitespaceKindId;
 				};
 				readonly separator?: WhitespaceKindId;
@@ -14065,22 +14166,6 @@ export namespace MapSpreadPattern {
 	}
 }
 
-export namespace LambdaExpression {
-	export interface Hints {
-		readonly __optionsHint__?: {
-			readonly after?: WhitespaceKindId;
-			readonly before?: WhitespaceKindId;
-			readonly colon?: {
-				readonly after?: WhitespaceKindId;
-				readonly before?: WhitespaceKindId;
-			};
-			readonly lambdaKeyword?: {
-				readonly after?: WhitespaceKindId;
-			};
-		};
-	}
-}
-
 // Per-kind namespace interfaces: one computed base per kind
 export interface ModuleNs extends NodeNs<
 	Module,
@@ -14118,7 +14203,7 @@ export interface ImportStatementNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	ImportStatement.Bound,
-	'names',
+	never,
 	TSKindId.ImportStatement,
 	ImportStatement.Parsed,
 	never
@@ -14758,21 +14843,6 @@ export interface DecoratedDefinitionNs extends NodeNs<
 	readonly LooseArgs: DecoratedDefinition.LooseArgs;
 }
 
-export interface DecoratorNs extends NodeNs<
-	Decorator,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	Decorator.Bound,
-	'expression',
-	TSKindId.Decorator,
-	Decorator.Parsed,
-	never
-> {
-	readonly BuildArgs: Decorator.BuildArgs;
-	readonly LooseArgs: Decorator.LooseArgs;
-}
-
 export interface BlockNs extends NodeNs<
 	Block,
 	LeafScalarMap,
@@ -15132,6 +15202,21 @@ export interface ComparisonOperatorNs extends NodeNs<
 > {
 	readonly BuildArgs: ComparisonOperator.BuildArgs;
 	readonly LooseArgs: ComparisonOperator.LooseArgs;
+}
+
+export interface LambdaNs extends NodeNs<
+	Lambda,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	Lambda.Bound,
+	never,
+	TSKindId.Lambda,
+	Lambda.Parsed,
+	never
+> {
+	readonly BuildArgs: Lambda.BuildArgs;
+	readonly LooseArgs: Lambda.LooseArgs;
 }
 
 export interface AugmentedAssignmentNs extends NodeNs<
@@ -16570,6 +16655,66 @@ export interface CaseParenthesizedPatternNs extends NodeNs<
 	readonly LooseArgs: CaseParenthesizedPattern.LooseArgs;
 }
 
+export interface DecoratorPlainNs extends NodeNs<
+	DecoratorPlain,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	DecoratorPlain.Bound,
+	'path',
+	TSKindId.DecoratorPlain,
+	DecoratorPlain.Parsed,
+	never
+> {
+	readonly BuildArgs: DecoratorPlain.BuildArgs;
+	readonly LooseArgs: DecoratorPlain.LooseArgs;
+}
+
+export interface DecoratorCallNs extends NodeNs<
+	DecoratorCall,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	DecoratorCall.Bound,
+	never,
+	TSKindId.DecoratorCall,
+	DecoratorCall.Parsed,
+	never
+> {
+	readonly BuildArgs: DecoratorCall.BuildArgs;
+	readonly LooseArgs: DecoratorCall.LooseArgs;
+}
+
+export interface DecoratorExpressionNs extends NodeNs<
+	DecoratorExpression,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	DecoratorExpression.Bound,
+	'expression',
+	TSKindId.DecoratorExpression,
+	DecoratorExpression.Parsed,
+	never
+> {
+	readonly BuildArgs: DecoratorExpression.BuildArgs;
+	readonly LooseArgs: DecoratorExpression.LooseArgs;
+}
+
+export interface NamesNs extends NodeNs<
+	Names,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	Names.Bound,
+	'name',
+	TSKindId.Names,
+	Names.Parsed,
+	never
+> {
+	readonly BuildArgs: Names.BuildArgs;
+	readonly LooseArgs: Names.LooseArgs;
+}
+
 export interface TypeParamTypeVarNs extends NodeNs<
 	TypeParamTypeVar,
 	LeafScalarMap,
@@ -16592,7 +16737,7 @@ export interface TypeParamTypeVarTupleNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	TypeParamTypeVarTuple.Bound,
-	'name',
+	never,
 	TSKindId.TypeParamTypeVarTuple,
 	TypeParamTypeVarTuple.Parsed,
 	never
@@ -16607,7 +16752,7 @@ export interface TypeParamParamSpecNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	TypeParamParamSpec.Bound,
-	'name',
+	never,
 	TSKindId.TypeParamParamSpec,
 	TypeParamParamSpec.Parsed,
 	never
@@ -16629,21 +16774,6 @@ export interface ParenthesizedPatternNs extends NodeNs<
 > {
 	readonly BuildArgs: ParenthesizedPattern.BuildArgs;
 	readonly LooseArgs: ParenthesizedPattern.LooseArgs;
-}
-
-export interface NamesNs extends NodeNs<
-	Names,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	Names.Bound,
-	'name',
-	TSKindId.Names,
-	Names.Parsed,
-	never
-> {
-	readonly BuildArgs: Names.BuildArgs;
-	readonly LooseArgs: Names.LooseArgs;
 }
 
 export interface StringStartNs extends NodeNs<
@@ -16794,21 +16924,6 @@ export interface AsPatternTargetNs extends NodeNs<
 > {
 	readonly BuildArgs: AsPatternTarget.BuildArgs;
 	readonly LooseArgs: AsPatternTarget.LooseArgs;
-}
-
-export interface LambdaExpressionNs extends NodeNs<
-	LambdaExpression,
-	LeafScalarMap,
-	LeafStringMap,
-	NamespaceMap,
-	LambdaExpression.Bound,
-	never,
-	TSKindId.LambdaExpression,
-	LambdaExpression.Parsed,
-	never
-> {
-	readonly BuildArgs: LambdaExpression.BuildArgs;
-	readonly LooseArgs: LambdaExpression.LooseArgs;
 }
 
 export interface FormatExpressionNs extends NodeNs<
@@ -16979,7 +17094,6 @@ export interface NamespaceMap {
 	[TSKindId.ParenthesizedListSplat]: ParenthesizedListSplatNs;
 	[TSKindId.ArgumentList]: ArgumentListNs;
 	[TSKindId.DecoratedDefinition]: DecoratedDefinitionNs;
-	[TSKindId.Decorator]: DecoratorNs;
 	[TSKindId.Block]: BlockNs;
 	[TSKindId.ExpressionList]: ExpressionListNs;
 	[TSKindId.DottedName]: DottedNameNs;
@@ -17004,6 +17118,7 @@ export interface NamespaceMap {
 	[TSKindId.BinaryOperator]: BinaryOperatorNs;
 	[TSKindId.UnaryOperator]: UnaryOperatorNs;
 	[TSKindId.ComparisonOperator]: ComparisonOperatorNs;
+	[TSKindId.Lambda]: LambdaNs;
 	[TSKindId.AugmentedAssignment]: AugmentedAssignmentNs;
 	[TSKindId.Yield]: YieldNs;
 	[TSKindId.Attribute]: AttributeNs;
@@ -17099,11 +17214,14 @@ export interface NamespaceMap {
 	[TSKindId.CaseListPattern]: CaseListPatternNs;
 	[TSKindId.CaseTuplePattern]: CaseTuplePatternNs;
 	[TSKindId.CaseParenthesizedPattern]: CaseParenthesizedPatternNs;
+	[TSKindId.DecoratorPlain]: DecoratorPlainNs;
+	[TSKindId.DecoratorCall]: DecoratorCallNs;
+	[TSKindId.DecoratorExpression]: DecoratorExpressionNs;
+	[TSKindId.Names]: NamesNs;
 	[TSKindId.TypeParamTypeVar]: TypeParamTypeVarNs;
 	[TSKindId.TypeParamTypeVarTuple]: TypeParamTypeVarTupleNs;
 	[TSKindId.TypeParamParamSpec]: TypeParamParamSpecNs;
 	[TSKindId.ParenthesizedPattern]: ParenthesizedPatternNs;
-	[TSKindId.Names]: NamesNs;
 	[TSKindId.StringStart]: StringStartNs;
 	[TSKindId.StringEnd]: StringEndNs;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclarationNs;
@@ -17114,7 +17232,6 @@ export interface NamespaceMap {
 	[TSKindId.SpreadPattern]: SpreadPatternNs;
 	[TSKindId.MapSpreadPattern]: MapSpreadPatternNs;
 	[TSKindId.AsPatternTarget]: AsPatternTargetNs;
-	[TSKindId.LambdaExpression]: LambdaExpressionNs;
 	[TSKindId.FormatExpression]: FormatExpressionNs;
 	[TSKindId.MethodDeclaration]: MethodDeclarationNs;
 	[TSKindId.WildcardImport]: WildcardImportNs;
@@ -17192,7 +17309,6 @@ export interface BoundByKindId {
 	[TSKindId.ParenthesizedListSplat]: ParenthesizedListSplat.Bound;
 	[TSKindId.ArgumentList]: ArgumentList.Bound;
 	[TSKindId.DecoratedDefinition]: DecoratedDefinition.Bound;
-	[TSKindId.Decorator]: Decorator.Bound;
 	[TSKindId.Block]: Block.Bound;
 	[TSKindId.ExpressionList]: ExpressionList.Bound;
 	[TSKindId.DottedName]: DottedName.Bound;
@@ -17217,6 +17333,7 @@ export interface BoundByKindId {
 	[TSKindId.BinaryOperator]: BinaryOperator.Bound;
 	[TSKindId.UnaryOperator]: UnaryOperator.Bound;
 	[TSKindId.ComparisonOperator]: ComparisonOperator.Bound;
+	[TSKindId.Lambda]: Lambda.Bound;
 	[TSKindId.AugmentedAssignment]: AugmentedAssignment.Bound;
 	[TSKindId.Yield]: Yield.Bound;
 	[TSKindId.Attribute]: Attribute.Bound;
@@ -17312,11 +17429,14 @@ export interface BoundByKindId {
 	[TSKindId.CaseListPattern]: CaseListPattern.Bound;
 	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Bound;
 	[TSKindId.CaseParenthesizedPattern]: CaseParenthesizedPattern.Bound;
+	[TSKindId.DecoratorPlain]: DecoratorPlain.Bound;
+	[TSKindId.DecoratorCall]: DecoratorCall.Bound;
+	[TSKindId.DecoratorExpression]: DecoratorExpression.Bound;
+	[TSKindId.Names]: Names.Bound;
 	[TSKindId.TypeParamTypeVar]: TypeParamTypeVar.Bound;
 	[TSKindId.TypeParamTypeVarTuple]: TypeParamTypeVarTuple.Bound;
 	[TSKindId.TypeParamParamSpec]: TypeParamParamSpec.Bound;
 	[TSKindId.ParenthesizedPattern]: ParenthesizedPattern.Bound;
-	[TSKindId.Names]: Names.Bound;
 	[TSKindId.StringStart]: StringStart.Bound;
 	[TSKindId.StringEnd]: StringEnd.Bound;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclaration.Bound;
@@ -17327,7 +17447,6 @@ export interface BoundByKindId {
 	[TSKindId.SpreadPattern]: SpreadPattern.Bound;
 	[TSKindId.MapSpreadPattern]: MapSpreadPattern.Bound;
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Bound;
-	[TSKindId.LambdaExpression]: LambdaExpression.Bound;
 	[TSKindId.FormatExpression]: FormatExpression.Bound;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Bound;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Bound;
@@ -17385,7 +17504,6 @@ export interface ParsedByKindId {
 	[TSKindId.ParenthesizedListSplat]: ParenthesizedListSplat.Parsed;
 	[TSKindId.ArgumentList]: ArgumentList.Parsed;
 	[TSKindId.DecoratedDefinition]: DecoratedDefinition.Parsed;
-	[TSKindId.Decorator]: Decorator.Parsed;
 	[TSKindId.Block]: Block.Parsed;
 	[TSKindId.ExpressionList]: ExpressionList.Parsed;
 	[TSKindId.DottedName]: DottedName.Parsed;
@@ -17410,6 +17528,7 @@ export interface ParsedByKindId {
 	[TSKindId.BinaryOperator]: BinaryOperator.Parsed;
 	[TSKindId.UnaryOperator]: UnaryOperator.Parsed;
 	[TSKindId.ComparisonOperator]: ComparisonOperator.Parsed;
+	[TSKindId.Lambda]: Lambda.Parsed;
 	[TSKindId.AugmentedAssignment]: AugmentedAssignment.Parsed;
 	[TSKindId.Yield]: Yield.Parsed;
 	[TSKindId.Attribute]: Attribute.Parsed;
@@ -17505,11 +17624,14 @@ export interface ParsedByKindId {
 	[TSKindId.CaseListPattern]: CaseListPattern.Parsed;
 	[TSKindId.CaseTuplePattern]: CaseTuplePattern.Parsed;
 	[TSKindId.CaseParenthesizedPattern]: CaseParenthesizedPattern.Parsed;
+	[TSKindId.DecoratorPlain]: DecoratorPlain.Parsed;
+	[TSKindId.DecoratorCall]: DecoratorCall.Parsed;
+	[TSKindId.DecoratorExpression]: DecoratorExpression.Parsed;
+	[TSKindId.Names]: Names.Parsed;
 	[TSKindId.TypeParamTypeVar]: TypeParamTypeVar.Parsed;
 	[TSKindId.TypeParamTypeVarTuple]: TypeParamTypeVarTuple.Parsed;
 	[TSKindId.TypeParamParamSpec]: TypeParamParamSpec.Parsed;
 	[TSKindId.ParenthesizedPattern]: ParenthesizedPattern.Parsed;
-	[TSKindId.Names]: Names.Parsed;
 	[TSKindId.StringStart]: StringStart.Parsed;
 	[TSKindId.StringEnd]: StringEnd.Parsed;
 	[TSKindId.ConstructorDeclaration]: ConstructorDeclaration.Parsed;
@@ -17520,7 +17642,6 @@ export interface ParsedByKindId {
 	[TSKindId.SpreadPattern]: SpreadPattern.Parsed;
 	[TSKindId.MapSpreadPattern]: MapSpreadPattern.Parsed;
 	[TSKindId.AsPatternTarget]: AsPatternTarget.Parsed;
-	[TSKindId.LambdaExpression]: LambdaExpression.Parsed;
 	[TSKindId.FormatExpression]: FormatExpression.Parsed;
 	[TSKindId.MethodDeclaration]: MethodDeclaration.Parsed;
 	[TSKindId.FormatSpecifierText]: FormatSpecifierText.Parsed;
@@ -17553,6 +17674,7 @@ export type FixedTextKindId =
 	| TSKindId.Newline
 	| TSKindId.Blankline
 	| TSKindId.DoubleBlankline
+	| TSKindId.LazyKeyword
 	| TSKindId.ImportKeyword
 	| TSKindId.Dot
 	| TSKindId.FromKeyword
@@ -17596,7 +17718,6 @@ export type FixedTextKindId =
 	| TSKindId.ClassKeyword
 	| TSKindId.Lbrack
 	| TSKindId.Rbrack
-	| TSKindId.At
 	| TSKindId.Lbrace
 	| TSKindId.Rbrace
 	| TSKindId.Dash
@@ -17604,6 +17725,7 @@ export type FixedTextKindId =
 	| TSKindId.NotKeyword
 	| TSKindId.AndKeyword
 	| TSKindId.OrKeyword
+	| TSKindId.At
 	| TSKindId.Slash
 	| TSKindId.Percent
 	| TSKindId.SlashSlash
@@ -17689,7 +17811,6 @@ export interface TypeKeyOf {
 	[TSKindId.ParenthesizedListSplat]: 'parenthesizedListSplat';
 	[TSKindId.ArgumentList]: 'argumentList';
 	[TSKindId.DecoratedDefinition]: 'decoratedDefinition';
-	[TSKindId.Decorator]: 'decorator';
 	[TSKindId.Block]: 'block';
 	[TSKindId.ExpressionList]: 'expressionList';
 	[TSKindId.DottedName]: 'dottedName';
@@ -17714,6 +17835,7 @@ export interface TypeKeyOf {
 	[TSKindId.BinaryOperator]: 'binaryOperator';
 	[TSKindId.UnaryOperator]: 'unaryOperator';
 	[TSKindId.ComparisonOperator]: 'comparisonOperator';
+	[TSKindId.Lambda]: 'lambda';
 	[TSKindId.AugmentedAssignment]: 'augmentedAssignment';
 	[TSKindId.Yield]: 'yield';
 	[TSKindId.Attribute]: 'attribute';
@@ -17809,11 +17931,14 @@ export interface TypeKeyOf {
 	[TSKindId.CaseListPattern]: 'caseListPattern';
 	[TSKindId.CaseTuplePattern]: 'caseTuplePattern';
 	[TSKindId.CaseParenthesizedPattern]: 'caseParenthesizedPattern';
+	[TSKindId.DecoratorPlain]: 'decoratorPlain';
+	[TSKindId.DecoratorCall]: 'decoratorCall';
+	[TSKindId.DecoratorExpression]: 'decoratorExpression';
+	[TSKindId.Names]: 'names';
 	[TSKindId.TypeParamTypeVar]: 'typeParamTypeVar';
 	[TSKindId.TypeParamTypeVarTuple]: 'typeParamTypeVarTuple';
 	[TSKindId.TypeParamParamSpec]: 'typeParamParamSpec';
 	[TSKindId.ParenthesizedPattern]: 'parenthesizedPattern';
-	[TSKindId.Names]: 'names';
 	[TSKindId.StringStart]: 'stringStart';
 	[TSKindId.StringEnd]: 'stringEnd';
 	[TSKindId.ConstructorDeclaration]: 'constructorDeclaration';
@@ -17824,7 +17949,6 @@ export interface TypeKeyOf {
 	[TSKindId.SpreadPattern]: 'spreadPattern';
 	[TSKindId.MapSpreadPattern]: 'mapSpreadPattern';
 	[TSKindId.AsPatternTarget]: 'asPatternTarget';
-	[TSKindId.LambdaExpression]: 'lambdaExpression';
 	[TSKindId.FormatExpression]: 'formatExpression';
 	[TSKindId.MethodDeclaration]: 'methodDeclaration';
 	[TSKindId.WildcardImport]: 'wildcardImport';
@@ -17942,10 +18066,10 @@ export namespace ImportStatement {
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
 		readonly $snapshot: () => Snapshot<T.ImportStatement['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.ImportStatement>;
+	export type Loose = LooseFor<TSKindId.ImportStatement> | DirectValue<LooseConfig['names']>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportStatement>;
-	export type BuildArgs = [value: Admit<T.Names>] | T.Names.BuildArgs;
-	export type LooseArgs = [value: T.ImportStatement.Loose] | T.Names.LooseArgs;
+	export type BuildArgs = [config: ConfigOf<T.ImportStatement>];
+	export type LooseArgs = [config: T.ImportStatement.Loose];
 	export type Kind = TSKindId.ImportStatement;
 }
 
@@ -18877,25 +19001,6 @@ export namespace DecoratedDefinition {
 			SetterRefusesEmpty<Bound, 'decorators'>
 		]
 	>;
-}
-
-export namespace Decorator {
-	export type Config = ConfigFor<TSKindId.Decorator>;
-	export interface Bound extends BoundOf<T.Decorator, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.Decorator['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.Decorator, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.Decorator['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.Decorator['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.Decorator>;
-	export type LooseConfig = LooseConfigFor<TSKindId.Decorator>;
-	export type BuildArgs = [value: Admit<T.Expression>];
-	export type LooseArgs = [value: T.Decorator.Loose];
-	export type Kind = TSKindId.Decorator;
 }
 
 export namespace Block {
@@ -19859,6 +19964,25 @@ export namespace ComparisonOperator {
 	>;
 }
 
+export namespace Lambda {
+	export type Config = ConfigFor<TSKindId.Lambda>;
+	export interface Bound extends BoundOf<T.Lambda, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.Lambda['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.Lambda, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.Lambda['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.Lambda['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.Lambda> | DirectValue<LooseConfig['body']>;
+	export type LooseConfig = LooseConfigFor<TSKindId.Lambda>;
+	export type BuildArgs = [config: ConfigOf<T.Lambda>];
+	export type LooseArgs = [config: T.Lambda.Loose];
+	export type Kind = TSKindId.Lambda;
+}
+
 export namespace AugmentedAssignment {
 	export type Config = ConfigFor<TSKindId.AugmentedAssignment>;
 	export interface Bound extends BoundOf<T.AugmentedAssignment, BoundByKindId>, NodeMethodsOf, NodeMarker {
@@ -20089,14 +20213,33 @@ export namespace UnionType {
 	export type Loose = LooseFor<TSKindId.UnionType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnionType>;
 	export type BuildArgs =
-		| [...children: TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>]
-		| [children: ListItems<TwoOrMoreArgs<Admit<T.PrimaryExpression | T.GenericType | T.MemberType>>>];
+		| [
+				...children: TwoOrMoreArgs<
+					Admit<{
+						readonly $type: TSKindId.Type;
+						readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
+					}>
+				>
+		  ]
+		| [
+				children: ListItems<
+					TwoOrMoreArgs<
+						Admit<{
+							readonly $type: TSKindId.Type;
+							readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
+						}>
+					>
+				>
+		  ];
 	export type LooseArgs =
 		| [
 				...children:
 					| TwoOrMoreArgs<
 							LooseValue<
-								T.PrimaryExpression | T.GenericType | T.MemberType,
+								{
+									readonly $type: TSKindId.Type;
+									readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
+								},
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
@@ -20109,7 +20252,10 @@ export namespace UnionType {
 				children: ListItems<
 					TwoOrMoreArgs<
 						LooseValue<
-							T.PrimaryExpression | T.GenericType | T.MemberType,
+							{
+								readonly $type: TSKindId.Type;
+								readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType;
+							},
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -20462,10 +20608,7 @@ export namespace CollectionElements {
 }
 
 export namespace ForInClause {
-	export type Config = OmitEach<ConfigFor<TSKindId.ForInClause>, 'trailingComma'>;
-	export type Options = {
-		readonly trailingComma?: TSKindId.Comma | null;
-	};
+	export type Config = ConfigFor<TSKindId.ForInClause>;
 	export interface Bound extends BoundOf<T.ForInClause, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ForInClause['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
@@ -20478,19 +20621,9 @@ export namespace ForInClause {
 	}
 	export type Loose = LooseFor<TSKindId.ForInClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ForInClause>;
-	export type BuildArgs = [
-		config: OmitRegistered<ConfigOf<T.ForInClause>, 'trailingComma'>,
-		options?: T.ForInClause.Options
-	];
-	export type LooseArgs = [config: T.ForInClause.Loose, options?: T.ForInClause.Options];
+	export type BuildArgs = [config: ConfigOf<T.ForInClause>];
+	export type LooseArgs = [config: T.ForInClause.Loose];
 	export type Kind = TSKindId.ForInClause;
-	type NonEmptySlots = Proven<
-		[
-			KeyRefusesEmpty<Config, 'iterables'>,
-			KeyRefusesEmpty<LooseConfig, 'iterables'>,
-			SetterRefusesEmpty<Bound, 'iterables'>
-		]
-	>;
 }
 
 export namespace IfClause {
@@ -23741,82 +23874,64 @@ export namespace CaseParenthesizedPattern {
 	export type Kind = TSKindId.CaseParenthesizedPattern;
 }
 
-export namespace TypeParamTypeVar {
-	export type Config = ConfigFor<TSKindId.TypeParamTypeVar>;
-	export interface Bound extends BoundOf<T.TypeParamTypeVar, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.TypeParamTypeVar['$type'];
+export namespace DecoratorPlain {
+	export type Config = ConfigFor<TSKindId.DecoratorPlain>;
+	export interface Bound extends BoundOf<T.DecoratorPlain, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.DecoratorPlain['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TypeParamTypeVar, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.TypeParamTypeVar['$type'];
+	export interface Parsed extends ParsedOf<T.DecoratorPlain, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.DecoratorPlain['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.TypeParamTypeVar['$type']>;
+		readonly $snapshot: () => Snapshot<T.DecoratorPlain['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeParamTypeVar> | DirectValue<LooseConfig['name']>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TypeParamTypeVar>;
-	export type BuildArgs = [config: ConfigOf<T.TypeParamTypeVar>];
-	export type LooseArgs = [config: T.TypeParamTypeVar.Loose];
-	export type Kind = TSKindId.TypeParamTypeVar;
+	export type Loose = LooseFor<TSKindId.DecoratorPlain>;
+	export type LooseConfig = LooseConfigFor<TSKindId.DecoratorPlain>;
+	export type BuildArgs = [
+		value: Admit<T.Identifier | { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }>
+	];
+	export type LooseArgs = [value: T.DecoratorPlain.Loose];
+	export type Kind = TSKindId.DecoratorPlain;
 }
 
-export namespace TypeParamTypeVarTuple {
-	export type Config = ConfigFor<TSKindId.TypeParamTypeVarTuple>;
-	export interface Bound extends BoundOf<T.TypeParamTypeVarTuple, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.TypeParamTypeVarTuple['$type'];
+export namespace DecoratorCall {
+	export type Config = ConfigFor<TSKindId.DecoratorCall>;
+	export interface Bound extends BoundOf<T.DecoratorCall, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.DecoratorCall['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.DecoratorCall, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.DecoratorCall['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.DecoratorCall['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.DecoratorCall>;
+	export type LooseConfig = LooseConfigFor<TSKindId.DecoratorCall>;
+	export type BuildArgs = [config: ConfigOf<T.DecoratorCall>];
+	export type LooseArgs = [config: T.DecoratorCall.Loose];
+	export type Kind = TSKindId.DecoratorCall;
+}
+
+export namespace DecoratorExpression {
+	export type Config = ConfigFor<TSKindId.DecoratorExpression>;
+	export interface Bound extends BoundOf<T.DecoratorExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.DecoratorExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.TypeParamTypeVarTuple, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.TypeParamTypeVarTuple['$type'];
+		extends ParsedOf<T.DecoratorExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.DecoratorExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.TypeParamTypeVarTuple['$type']>;
+		readonly $snapshot: () => Snapshot<T.DecoratorExpression['$type']>;
 	}
-	export type Loose = LooseFor<TSKindId.TypeParamTypeVarTuple>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TypeParamTypeVarTuple>;
-	export type BuildArgs = [value: Admit<T.Identifier>];
-	export type LooseArgs = [value: T.TypeParamTypeVarTuple.Loose];
-	export type Kind = TSKindId.TypeParamTypeVarTuple;
-}
-
-export namespace TypeParamParamSpec {
-	export type Config = ConfigFor<TSKindId.TypeParamParamSpec>;
-	export interface Bound extends BoundOf<T.TypeParamParamSpec, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.TypeParamParamSpec['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.TypeParamParamSpec, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.TypeParamParamSpec['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.TypeParamParamSpec['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.TypeParamParamSpec>;
-	export type LooseConfig = LooseConfigFor<TSKindId.TypeParamParamSpec>;
-	export type BuildArgs = [value: Admit<T.Identifier>];
-	export type LooseArgs = [value: T.TypeParamParamSpec.Loose];
-	export type Kind = TSKindId.TypeParamParamSpec;
-}
-
-export namespace ParenthesizedPattern {
-	export type Config = ConfigFor<TSKindId.ParenthesizedPattern>;
-	export interface Bound extends BoundOf<T.ParenthesizedPattern, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.ParenthesizedPattern['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed
-		extends ParsedOf<T.ParenthesizedPattern, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.ParenthesizedPattern['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.ParenthesizedPattern['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.ParenthesizedPattern>;
-	export type LooseConfig = LooseConfigFor<TSKindId.ParenthesizedPattern>;
-	export type BuildArgs = [value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>];
-	export type LooseArgs = [value: T.ParenthesizedPattern.Loose];
-	export type Kind = TSKindId.ParenthesizedPattern;
+	export type Loose = LooseFor<TSKindId.DecoratorExpression>;
+	export type LooseConfig = LooseConfigFor<TSKindId.DecoratorExpression>;
+	export type BuildArgs = [value: Admit<T.Expression>];
+	export type LooseArgs = [value: T.DecoratorExpression.Loose];
+	export type Kind = TSKindId.DecoratorExpression;
 }
 
 export namespace Names {
@@ -23904,6 +24019,84 @@ export namespace Names {
 	type NonEmptySlots = Proven<
 		[KeyRefusesEmpty<Config, 'names'>, KeyRefusesEmpty<LooseConfig, 'names'>, SetterRefusesEmpty<Bound, 'names'>]
 	>;
+}
+
+export namespace TypeParamTypeVar {
+	export type Config = ConfigFor<TSKindId.TypeParamTypeVar>;
+	export interface Bound extends BoundOf<T.TypeParamTypeVar, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.TypeParamTypeVar['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.TypeParamTypeVar, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.TypeParamTypeVar['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.TypeParamTypeVar['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.TypeParamTypeVar> | DirectValue<LooseConfig['name']>;
+	export type LooseConfig = LooseConfigFor<TSKindId.TypeParamTypeVar>;
+	export type BuildArgs = [config: ConfigOf<T.TypeParamTypeVar>];
+	export type LooseArgs = [config: T.TypeParamTypeVar.Loose];
+	export type Kind = TSKindId.TypeParamTypeVar;
+}
+
+export namespace TypeParamTypeVarTuple {
+	export type Config = ConfigFor<TSKindId.TypeParamTypeVarTuple>;
+	export interface Bound extends BoundOf<T.TypeParamTypeVarTuple, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.TypeParamTypeVarTuple['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.TypeParamTypeVarTuple, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.TypeParamTypeVarTuple['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.TypeParamTypeVarTuple['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.TypeParamTypeVarTuple> | DirectValue<LooseConfig['name']>;
+	export type LooseConfig = LooseConfigFor<TSKindId.TypeParamTypeVarTuple>;
+	export type BuildArgs = [config: ConfigOf<T.TypeParamTypeVarTuple>];
+	export type LooseArgs = [config: T.TypeParamTypeVarTuple.Loose];
+	export type Kind = TSKindId.TypeParamTypeVarTuple;
+}
+
+export namespace TypeParamParamSpec {
+	export type Config = ConfigFor<TSKindId.TypeParamParamSpec>;
+	export interface Bound extends BoundOf<T.TypeParamParamSpec, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.TypeParamParamSpec['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed extends ParsedOf<T.TypeParamParamSpec, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.TypeParamParamSpec['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.TypeParamParamSpec['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.TypeParamParamSpec> | DirectValue<LooseConfig['name']>;
+	export type LooseConfig = LooseConfigFor<TSKindId.TypeParamParamSpec>;
+	export type BuildArgs = [config: ConfigOf<T.TypeParamParamSpec>];
+	export type LooseArgs = [config: T.TypeParamParamSpec.Loose];
+	export type Kind = TSKindId.TypeParamParamSpec;
+}
+
+export namespace ParenthesizedPattern {
+	export type Config = ConfigFor<TSKindId.ParenthesizedPattern>;
+	export interface Bound extends BoundOf<T.ParenthesizedPattern, BoundByKindId>, NodeMethodsOf, NodeMarker {
+		readonly $type: T.ParenthesizedPattern['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.ParenthesizedPattern, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
+		readonly $type: T.ParenthesizedPattern['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.ParenthesizedPattern['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.ParenthesizedPattern>;
+	export type LooseConfig = LooseConfigFor<TSKindId.ParenthesizedPattern>;
+	export type BuildArgs = [value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>];
+	export type LooseArgs = [value: T.ParenthesizedPattern.Loose];
+	export type Kind = TSKindId.ParenthesizedPattern;
 }
 
 export namespace StringStart {
@@ -24242,25 +24435,6 @@ export namespace AsPatternTarget {
 	export type BuildArgs = [value: Admit<T.Expression>];
 	export type LooseArgs = [value: T.AsPatternTarget.Loose];
 	export type Kind = TSKindId.AsPatternTarget;
-}
-
-export namespace LambdaExpression {
-	export type Config = ConfigFor<TSKindId.LambdaExpression>;
-	export interface Bound extends BoundOf<T.LambdaExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
-		readonly $type: T.LambdaExpression['$type'];
-		readonly $with: BoundWithNode<this, BoundByKindId>;
-	}
-	export interface Parsed extends ParsedOf<T.LambdaExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
-		readonly $type: T.LambdaExpression['$type'];
-		readonly $with: WithNode<this, BoundByKindId>;
-		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
-		readonly $snapshot: () => Snapshot<T.LambdaExpression['$type']>;
-	}
-	export type Loose = LooseFor<TSKindId.LambdaExpression> | DirectValue<LooseConfig['body']>;
-	export type LooseConfig = LooseConfigFor<TSKindId.LambdaExpression>;
-	export type BuildArgs = [config: ConfigOf<T.LambdaExpression>];
-	export type LooseArgs = [config: T.LambdaExpression.Loose];
-	export type Kind = TSKindId.LambdaExpression;
 }
 
 export namespace FormatExpression {
@@ -25019,13 +25193,13 @@ export interface DraftSlots<N> {
 		get iterable(): DraftRead<N, 'iterable'>;
 		set iterable(value: DraftWrite<N, 'iterable'>);
 	};
-	readonly iterables: {
-		get iterables(): DraftRead<N, 'iterables'>;
-		set iterables(value: DraftWrite<N, 'iterables'>);
-	};
 	readonly key: {
 		get key(): DraftRead<N, 'key'>;
 		set key(value: DraftWrite<N, 'key'>);
+	};
+	readonly lazy: {
+		get lazy(): DraftRead<N, 'lazy'>;
+		set lazy(value: DraftWrite<N, 'lazy'>);
 	};
 	readonly left: {
 		get left(): DraftRead<N, 'left'>;
@@ -25094,6 +25268,10 @@ export interface DraftSlots<N> {
 	readonly parametersElements: {
 		get parametersElements(): DraftRead<N, 'parametersElements'>;
 		set parametersElements(value: DraftWrite<N, 'parametersElements'>);
+	};
+	readonly path: {
+		get path(): DraftRead<N, 'path'>;
+		set path(value: DraftWrite<N, 'path'>);
 	};
 	readonly pattern: {
 		get pattern(): DraftRead<N, 'pattern'>;
@@ -25175,10 +25353,6 @@ export interface DraftSlots<N> {
 		get target(): DraftRead<N, 'target'>;
 		set target(value: DraftWrite<N, 'target'>);
 	};
-	readonly trailingComma: {
-		get trailingComma(): DraftRead<N, 'trailingComma'>;
-		set trailingComma(value: DraftWrite<N, 'trailingComma'>);
-	};
 	readonly type: {
 		get type(): DraftRead<N, 'type'>;
 		set type(value: DraftWrite<N, 'type'>);
@@ -25211,6 +25385,7 @@ export interface DraftSlots<N> {
 
 export interface EmptyModule extends Module.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly statements: Module.Bound['statements'] & (() => readonly []);
 }
 
 export namespace EmptyModule {
@@ -25221,6 +25396,7 @@ export namespace EmptyModule {
 
 export interface EmptyMatchBlock extends MatchBlock.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly alternatives: MatchBlock.Bound['alternatives'] & (() => readonly []);
 }
 
 export namespace EmptyMatchBlock {
@@ -25231,6 +25407,7 @@ export namespace EmptyMatchBlock {
 
 export interface EmptyParameters extends Parameters.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Parameters.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyParameters {
@@ -25241,6 +25418,7 @@ export namespace EmptyParameters {
 
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly arguments: ArgumentList.Bound['arguments'] & (() => undefined);
 }
 
 export namespace EmptyArgumentList {
@@ -25251,6 +25429,7 @@ export namespace EmptyArgumentList {
 
 export interface EmptyDictPattern extends DictPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: DictPattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyDictPattern {
@@ -25261,6 +25440,7 @@ export namespace EmptyDictPattern {
 
 export interface EmptyTuplePattern extends TuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: TuplePattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyTuplePattern {
@@ -25271,6 +25451,7 @@ export namespace EmptyTuplePattern {
 
 export interface EmptyListPattern extends ListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: ListPattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyListPattern {
@@ -25281,6 +25462,7 @@ export namespace EmptyListPattern {
 
 export interface EmptyList extends List.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: List.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyList {
@@ -25291,6 +25473,7 @@ export namespace EmptyList {
 
 export interface EmptyTuple extends Tuple.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Tuple.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyTuple {
@@ -25301,6 +25484,7 @@ export namespace EmptyTuple {
 
 export interface EmptyDictionary extends Dictionary.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: Dictionary.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyDictionary {
@@ -25311,6 +25495,7 @@ export namespace EmptyDictionary {
 
 export interface EmptyCaseListPattern extends CaseListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: CaseListPattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyCaseListPattern {
@@ -25321,6 +25506,7 @@ export namespace EmptyCaseListPattern {
 
 export interface EmptyCaseTuplePattern extends CaseTuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
+	readonly elements: CaseTuplePattern.Bound['elements'] & (() => undefined);
 }
 
 export namespace EmptyCaseTuplePattern {
@@ -25339,19 +25525,6 @@ export namespace SpreadPattern {
 	export namespace Assignable {
 		export type Bound = SupertypeSurface<SpreadPattern.Assignable, BoundByKindId>;
 		export type Parsed = SupertypeSurface<SpreadPattern.Assignable, ParsedByKindId>;
-	}
-}
-
-export namespace LambdaExpression {
-	export interface ExpressionBody {
-		readonly $type: TSKindId.LambdaExpression;
-		readonly __slotHints__?: LambdaExpression['__slotHints__'];
-		readonly __draftSlots__?: LambdaExpression['__draftSlots__'];
-		readonly body: () => T.Expression;
-	}
-	export namespace ExpressionBody {
-		export type Bound = SupertypeSurface<LambdaExpression.ExpressionBody, BoundByKindId>;
-		export type Parsed = SupertypeSurface<LambdaExpression.ExpressionBody, ParsedByKindId>;
 	}
 }
 

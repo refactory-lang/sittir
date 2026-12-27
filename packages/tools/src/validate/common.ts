@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { ERROR_KIND_ID } from '@sittir/model/error-kind';
 import type { Seat } from '@sittir/model/node-model-members';
 import { join } from 'node:path';
 import {
@@ -490,6 +491,7 @@ export interface LoadedNodeModel {
 	readonly slotRequired: Record<string, Record<string, boolean>>;
 	readonly slotMultiple: Record<string, Record<string, boolean>>;
 	readonly slotDefaults: Record<string, Record<string, string>>;
+	readonly slotsRefusingBare: Record<string, Record<string, readonly string[]>>;
 	readonly bareAccepts: Record<string, readonly string[]>;
 	readonly textLeavesThrough: Record<string, readonly string[]>;
 	readonly forwardsTo: Record<string, string>;
@@ -554,6 +556,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	slotRequired: {},
 	slotMultiple: {},
 	slotDefaults: {},
+	slotsRefusingBare: {},
 	bareAccepts: {},
 	textLeavesThrough: {},
 	forwardsTo: {},
@@ -693,6 +696,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const slotRequired: Record<string, Record<string, boolean>> = {};
 	const slotMultiple: Record<string, Record<string, boolean>> = {};
 	const slotDefaults: Record<string, Record<string, string>> = {};
+	const slotsRefusingBare: Record<string, Record<string, readonly string[]>> = {};
 	const bareAccepts: Record<string, readonly string[]> = {};
 	const textLeavesThrough: Record<string, readonly string[]> = {};
 	const forwardsTo: Record<string, string> = {};
@@ -750,6 +754,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 			}
 			slotRequired[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.required]));
 			slotMultiple[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.multiple]));
+			slotsRefusingBare[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.refusesBare === undefined ? [] : [[slot.propertyName, slot.refusesBare]])));
 			slotStorage[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.storageInfo === undefined ? [] : [[slot.propertyName, slot.storageInfo]])));
 		}
 		if (node.factoryShape !== undefined) factoryShapes[node.kind] = node.factoryShape;
@@ -803,6 +808,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		slotRequired,
 		slotMultiple,
 		slotDefaults,
+		slotsRefusingBare,
 		bareAccepts,
 		textLeavesThrough,
 		forwardsTo,
@@ -969,8 +975,10 @@ function materializeValue(
 		if (key.startsWith('_') && accessors[key] !== undefined) continue;
 		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, detached && isStorageKey(key));
 	}
-	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
-		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
+	const read = slotValuesOf(value, accessorOf, onAccessorThrow);
+	const empty = materialized.$text === undefined && read.every(([, resolved]) => resolved === undefined);
+	for (const [storageKey, resolved] of read) {
+		if (resolved !== undefined || empty) materialized[storageKey] = slotValue(resolved);
 	}
 	if (coordinateOf(value) !== undefined) {
 		const layout = { ...layoutOf(value), ...(materialized.$_layout as NodeLayout | undefined) };
@@ -1621,6 +1629,7 @@ function* placedLeafSides(source: ReadNodeLike, built: unknown, opts: NodeToConf
 export function tableSides(source: ReadNodeLike, accessorOf: SlotAccessorOf, build: (read: unknown) => unknown): NodeTrivia | undefined {
 	const entries = (side: TriviaSideName): readonly TriviaEntry[] =>
 		sideOf(source as object, side).flatMap((entry): TriviaEntry[] => {
+			if (isNode(entry) && entry.$type === ERROR_KIND_ID) return [entry];
 			if (!isCoordinate(entry) && !(isNode(entry) && coordinateOf(entry) !== undefined)) return isNode(entry) || typeof entry === 'number' ? [entry] : [];
 			const built = build(commentOf(entry, accessorOf));
 			if (!isNode(built)) throw new Error(`ir lane: a comment built to ${JSON.stringify(built)}, not a node`);

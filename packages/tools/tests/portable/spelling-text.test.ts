@@ -63,11 +63,13 @@ describe("a spelled fact's stamped text", () => {
 				.get('method_declaration')!
 				.find((candidate) => candidate.claim.predicates.some((predicate) => predicate.arguments.some((argument) => 'text' in argument && argument.text === 'typing')))!;
 			const bodies = loadRenderBodies('python');
-			const attribute = bodies.get('attribute')!;
-			const spell = (body: Body) => portableSpellingOf(entry, input!.model, routes, (kind) => (kind === 'attribute' ? body : bodies.get(kind)));
-			expect(spell(attribute).text).toEqual(['typing.override']);
-			expect(() => spell(attribute.filter((part) => part.kind !== 'text'))).toThrow('attribute spells "typing" and "override" with no gap between them');
-			expect(() => spell(attribute.filter((part) => part.kind !== 'slot' || part.name !== 'property'))).toThrow("attribute's render body places no property");
+			const dotted = bodies.get('dotted_name')!;
+			const without = (body: Body, left: (part: Body[number]) => boolean): Body =>
+				body.filter((part) => !left(part)).map((part) => (part.kind === 'if' ? { ...part, arms: part.arms.map((arm) => ({ ...arm, body: without(arm.body, left) })) } : part));
+			const spell = (body: Body) => portableSpellingOf(entry, input!.model, routes, (kind) => (kind === 'dotted_name' ? body : bodies.get(kind)));
+			expect(spell(dotted).text).toEqual(['typing.override']);
+			expect(() => spell(without(dotted, (part) => part.kind === 'text'))).toThrow('decorator_plain spells "typing" and "override" with no gap between them');
+			expect(() => spell(without(dotted, (part) => part.kind === 'slot' && part.name === 'name'))).toThrow("dotted_name's render body places no name");
 		},
 		FULL_PIPELINE_TIMEOUT
 	);

@@ -59,35 +59,9 @@ function _buildSimpleStatements(value: Admit<T.SimpleStatementsElements>): T.Sim
 	return stageNode(TSKindId.SimpleStatements as const, { _statements }) as unknown as T.SimpleStatements.Bound;
 }
 
-export function buildImportStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImportStatement(args[0] as Parameters<typeof _buildImportStatement>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.Names as const);
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.ImportStatement as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('ImportStatement: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildImportStatement(args[0] as Parameters<typeof _buildImportStatement>[0])
-		: _buildImportStatement(
-				(buildNames as (...a: unknown[]) => unknown)(...args) as Parameters<typeof _buildImportStatement>[0]
-			);
-}
-function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
-	const { _names } = D.buildImportStatement$data(value);
-	return stageNode(TSKindId.ImportStatement as const, { _names }) as unknown as T.ImportStatement.Bound;
+export function buildImportStatement(config: T.ImportStatement.Config): T.ImportStatement.Bound {
+	const { _lazy, _names } = D.buildImportStatement$data(config, buildNames);
+	return stageNode(TSKindId.ImportStatement as const, { _lazy, _names }) as unknown as T.ImportStatement.Bound;
 }
 
 export function buildImportPrefix(config: T.ImportPrefix.Config): T.ImportPrefix.Bound {
@@ -108,8 +82,9 @@ export function buildFutureImportStatement(
 }
 
 export function buildImportFromStatement(config: T.ImportFromStatement.Config): T.ImportFromStatement.Bound {
-	const { _module, _content } = D.buildImportFromStatement$data(config);
+	const { _lazy, _module, _content } = D.buildImportFromStatement$data(config);
 	return stageNode(TSKindId.ImportFromStatement as const, {
+		_lazy,
 		_module,
 		_content
 	}) as unknown as T.ImportFromStatement.Bound;
@@ -506,16 +481,11 @@ function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentLi
 }
 
 export function buildDecoratedDefinition(config: T.DecoratedDefinition.Config): T.DecoratedDefinition.Bound {
-	const { _decorator, _definition } = D.buildDecoratedDefinition$data(config, buildDecorator);
+	const { _decorators, _definition } = D.buildDecoratedDefinition$data(config);
 	return stageNode(TSKindId.DecoratedDefinition as const, {
-		_decorator,
+		_decorators,
 		_definition
 	}) as unknown as T.DecoratedDefinition.Bound;
-}
-
-export function buildDecorator(value: Admit<T.Expression>): T.Decorator.Bound {
-	const { _expression } = D.buildDecorator$data(value);
-	return stageNode(TSKindId.Decorator as const, { _expression }) as unknown as T.Decorator.Bound;
 }
 
 export function buildBlock(...args: unknown[]): T.Block.Bound {
@@ -860,6 +830,11 @@ export function buildComparisonOperator(config: T.ComparisonOperator.Config): T.
 	}) as unknown as T.ComparisonOperator.Bound;
 }
 
+export function buildLambda(config: T.Lambda.Config): T.Lambda.Bound {
+	const { _parameters, _body } = D.buildLambda$data(config, buildLambdaParameters, buildParametersElements);
+	return stageNode(TSKindId.Lambda as const, { _parameters, _body }) as unknown as T.Lambda.Bound;
+}
+
 export function buildAugmentedAssignment(config: T.AugmentedAssignment.Config): T.AugmentedAssignment.Bound {
 	const { _left, _operator, _right } = D.buildAugmentedAssignment$data(config);
 	return stageNode(TSKindId.AugmentedAssignment as const, {
@@ -920,7 +895,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 export function buildUnionType(...args: unknown[]): T.UnionType.Bound {
 	const children = (isNodeValue(args[0]) ? args : restItems(args)) as unknown as TwoOrMoreArgs<
-		Admit<T.PrimaryExpression | T.GenericType | T.MemberType>
+		Admit<{ readonly $type: TSKindId.Type; readonly content: () => T.PrimaryExpression | T.GenericType | T.MemberType }>
 	>;
 	const { _types } = D.buildUnionType$data(children);
 	return stageNode(TSKindId.UnionType as const, { _types }) as unknown as T.UnionType.Bound;
@@ -1134,14 +1109,9 @@ function _buildCollectionElements(
 	}) as unknown as T.CollectionElements.Bound;
 }
 
-export function buildForInClause(config: T.ForInClause.Config, options?: T.ForInClause.Options): T.ForInClause.Bound {
-	const { _async, _target, _iterables, _trailing_comma } = D.buildForInClause$data(config, options);
-	return stageNode(TSKindId.ForInClause as const, {
-		_async,
-		_target,
-		_iterables,
-		_trailing_comma
-	}) as unknown as T.ForInClause.Bound;
+export function buildForInClause(config: T.ForInClause.Config): T.ForInClause.Bound {
+	const { _async, _target, _iterable } = D.buildForInClause$data(config);
+	return stageNode(TSKindId.ForInClause as const, { _async, _target, _iterable }) as unknown as T.ForInClause.Bound;
 }
 
 export function buildIfClause(value: Admit<T.Expression>): T.IfClause.Bound {
@@ -2360,26 +2330,21 @@ function _buildCaseParenthesizedPattern(value: Admit<T.CasePattern>): T.CasePare
 	}) as unknown as T.CaseParenthesizedPattern.Bound;
 }
 
-export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
-	const { _name, _bounds } = D.buildTypeParamTypeVar$data(config, buildType);
-	return stageNode(TSKindId.TypeParamTypeVar as const, { _name, _bounds }) as unknown as T.TypeParamTypeVar.Bound;
+export function buildDecoratorPlain(
+	value: Admit<T.Identifier | { readonly $type: TSKindId.DottedName; readonly qualifier: () => T.DottedName }>
+): T.DecoratorPlain.Bound {
+	const { _path } = D.buildDecoratorPlain$data(value);
+	return stageNode(TSKindId.DecoratorPlain as const, { _path }) as unknown as T.DecoratorPlain.Bound;
 }
 
-export function buildTypeParamTypeVarTuple(value: Admit<T.Identifier>): T.TypeParamTypeVarTuple.Bound {
-	const { _name } = D.buildTypeParamTypeVarTuple$data(value);
-	return stageNode(TSKindId.TypeParamTypeVarTuple as const, { _name }) as unknown as T.TypeParamTypeVarTuple.Bound;
+export function buildDecoratorCall(config: T.DecoratorCall.Config): T.DecoratorCall.Bound {
+	const { _path, _arguments } = D.buildDecoratorCall$data(config, buildArgumentList, buildArgumentListElements);
+	return stageNode(TSKindId.DecoratorCall as const, { _path, _arguments }) as unknown as T.DecoratorCall.Bound;
 }
 
-export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParamParamSpec.Bound {
-	const { _name } = D.buildTypeParamParamSpec$data(value);
-	return stageNode(TSKindId.TypeParamParamSpec as const, { _name }) as unknown as T.TypeParamParamSpec.Bound;
-}
-
-export function buildParenthesizedPattern(
-	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
-): T.ParenthesizedPattern.Bound {
-	const { _pattern } = D.buildParenthesizedPattern$data(value);
-	return stageNode(TSKindId.ParenthesizedPattern as const, { _pattern }) as unknown as T.ParenthesizedPattern.Bound;
+export function buildDecoratorExpression(value: Admit<T.Expression>): T.DecoratorExpression.Bound {
+	const { _expression } = D.buildDecoratorExpression$data(value);
+	return stageNode(TSKindId.DecoratorExpression as const, { _expression }) as unknown as T.DecoratorExpression.Bound;
 }
 
 export function buildNames(...args: unknown[]) {
@@ -2404,6 +2369,35 @@ function _buildNames(
 ): T.Names.Bound {
 	const { _name, _delimiter } = D.buildNames$data(elements, options);
 	return stageNode(TSKindId.Names as const, { _name, _delimiter }) as unknown as T.Names.Bound;
+}
+
+export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.TypeParamTypeVar.Bound {
+	const { _name, _bounds, _default } = D.buildTypeParamTypeVar$data(config, buildType);
+	return stageNode(TSKindId.TypeParamTypeVar as const, {
+		_name,
+		_bounds,
+		_default
+	}) as unknown as T.TypeParamTypeVar.Bound;
+}
+
+export function buildTypeParamTypeVarTuple(config: T.TypeParamTypeVarTuple.Config): T.TypeParamTypeVarTuple.Bound {
+	const { _name, _default } = D.buildTypeParamTypeVarTuple$data(config, buildType);
+	return stageNode(TSKindId.TypeParamTypeVarTuple as const, {
+		_name,
+		_default
+	}) as unknown as T.TypeParamTypeVarTuple.Bound;
+}
+
+export function buildTypeParamParamSpec(config: T.TypeParamParamSpec.Config): T.TypeParamParamSpec.Bound {
+	const { _name, _default } = D.buildTypeParamParamSpec$data(config, buildType);
+	return stageNode(TSKindId.TypeParamParamSpec as const, { _name, _default }) as unknown as T.TypeParamParamSpec.Bound;
+}
+
+export function buildParenthesizedPattern(
+	value: Admit<Exclude<T.Pattern, T.SpreadPattern.Assignable>>
+): T.ParenthesizedPattern.Bound {
+	const { _pattern } = D.buildParenthesizedPattern$data(value);
+	return stageNode(TSKindId.ParenthesizedPattern as const, { _pattern }) as unknown as T.ParenthesizedPattern.Bound;
 }
 
 export function buildStringStart(
@@ -2531,9 +2525,9 @@ function _buildSuiteBlockClassDeclaration(value?: Admit<T.BlockClassDeclaration>
 export function buildDecoratedDefinitionClassDeclaration(
 	config: T.DecoratedDefinitionClassDeclaration.Config
 ): T.DecoratedDefinitionClassDeclaration.Bound {
-	const { _decorator, _definition } = D.buildDecoratedDefinitionClassDeclaration$data(config, buildDecorator);
+	const { _decorators, _definition } = D.buildDecoratedDefinitionClassDeclaration$data(config);
 	return stageNode(TSKindId.DecoratedDefinitionClassDeclaration as const, {
-		_decorator,
+		_decorators,
 		_definition
 	}) as unknown as T.DecoratedDefinitionClassDeclaration.Bound;
 }
@@ -2584,11 +2578,6 @@ export function buildAsPatternTarget(value: Admit<T.Expression>): T.AsPatternTar
 	return stageNode(TSKindId.AsPatternTarget as const, { _content }) as unknown as T.AsPatternTarget.Bound;
 }
 
-export function buildLambdaExpression(config: T.LambdaExpression.Config): T.LambdaExpression.Bound {
-	const { _parameters, _body } = D.buildLambdaExpression$data(config, buildLambdaParameters, buildParametersElements);
-	return stageNode(TSKindId.LambdaExpression as const, { _parameters, _body }) as unknown as T.LambdaExpression.Bound;
-}
-
 export function buildFormatExpression(config: T.FormatExpression.Config): T.FormatExpression.Bound {
 	const { _expression, _debug, _conversion, _format_spec } = D.buildFormatExpression$data(config);
 	return stageNode(TSKindId.FormatExpression as const, {
@@ -2620,63 +2609,63 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 
 export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>, options: object): unknown {
 	switch (kind) {
-		case 133 /* Module */:
+		case 134 /* Module */:
 			return R.buildModule(...((slots._statements ?? []) as unknown as Parameters<typeof R.buildModule>));
-		case 135 /* SimpleStatements */:
+		case 136 /* SimpleStatements */:
 			return R.buildSimpleStatements(slots._statements as never);
-		case 136 /* ImportStatement */:
-			return R.buildImportStatement(slots._names as never);
-		case 137 /* ImportPrefix */:
+		case 137 /* ImportStatement */:
+			return R.buildImportStatement({ lazy: slots._lazy, names: slots._names } as never);
+		case 138 /* ImportPrefix */:
 			return R.buildImportPrefix({ dots: slots._dot } as never);
-		case 138 /* RelativeImport */:
+		case 139 /* RelativeImport */:
 			return R.buildRelativeImport({ level: slots._level, module: slots._module } as never);
-		case 139 /* FutureImportStatement */:
+		case 140 /* FutureImportStatement */:
 			return R.buildFutureImportStatement(slots._content as never);
-		case 140 /* ImportFromStatement */:
-			return R.buildImportFromStatement({ module: slots._module, content: slots._content } as never);
-		case 141 /* ImportList */:
+		case 141 /* ImportFromStatement */:
+			return R.buildImportFromStatement({ lazy: slots._lazy, module: slots._module, content: slots._content } as never);
+		case 142 /* ImportList */:
 			return R.buildImportList({ delimiter: slots._delimiter, ...options } as never, (slots._name ?? []) as never);
-		case 142 /* AliasedImport */:
+		case 143 /* AliasedImport */:
 			return R.buildAliasedImport({ export: slots._export, name: slots._name } as never);
-		case 144 /* PrintStatement */:
+		case 145 /* PrintStatement */:
 			return R.buildPrintStatement(slots._content as never);
-		case 145 /* Chevron */:
+		case 146 /* Chevron */:
 			return R.buildChevron(slots._expression as never);
-		case 146 /* AssertStatement */:
+		case 147 /* AssertStatement */:
 			return R.buildAssertStatement({ condition: slots._condition, message: slots._message } as never);
-		case 147 /* ExpressionStatement */:
+		case 148 /* ExpressionStatement */:
 			return R.buildExpressionStatement(slots._content as never);
-		case 148 /* NamedExpression */:
+		case 149 /* NamedExpression */:
 			return R.buildNamedExpression({ left: slots._left, right: slots._right } as never);
-		case 149 /* NamedExpressionLhs */:
+		case 150 /* NamedExpressionLhs */:
 			return R.buildNamedExpressionLhs({ identifier: slots._identifier } as never);
-		case 150 /* ReturnStatement */:
+		case 151 /* ReturnStatement */:
 			return R.buildReturnStatement(slots._expressions as never);
-		case 151 /* DeleteStatement */:
+		case 152 /* DeleteStatement */:
 			return R.buildDeleteStatement(slots._expressions as never);
-		case 152 /* RaiseStatement */:
+		case 153 /* RaiseStatement */:
 			return R.buildRaiseStatement({ expressions: slots._expressions, cause: slots._cause } as never);
-		case 156 /* IfStatement */:
+		case 157 /* IfStatement */:
 			return R.buildIfStatement({
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never);
-		case 157 /* ElifClause */:
+		case 158 /* ElifClause */:
 			return R.buildElifClause({
 				condition: slots._condition,
 				consequence: slots._consequence,
 				alternative: slots._alternative
 			} as never);
-		case 158 /* ElseClause */:
+		case 159 /* ElseClause */:
 			return R.buildElseClause(slots._body as never);
-		case 159 /* MatchStatement */:
+		case 160 /* MatchStatement */:
 			return R.buildMatchStatement({ subject: slots._subject, body: slots._body } as never);
-		case 160 /* MatchBlock */:
+		case 161 /* MatchBlock */:
 			return R.buildMatchBlock(...((slots._alternative ?? []) as unknown as Parameters<typeof R.buildMatchBlock>));
-		case 161 /* CaseClause */:
+		case 162 /* CaseClause */:
 			return R.buildCaseClause({ pattern: slots._pattern, guard: slots._guard, body: slots._body } as never);
-		case 162 /* ForStatement */:
+		case 163 /* ForStatement */:
 			return R.buildForStatement({
 				async: slots._async,
 				target: slots._target,
@@ -2684,28 +2673,28 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				body: slots._body,
 				alternative: slots._alternative
 			} as never);
-		case 163 /* WhileStatement */:
+		case 164 /* WhileStatement */:
 			return R.buildWhileStatement({
 				condition: slots._condition,
 				body: slots._body,
 				alternative: slots._alternative
 			} as never);
-		case 164 /* TryStatement */:
+		case 165 /* TryStatement */:
 			return R.buildTryStatement({
 				body: slots._body,
 				handlers: slots._handlers,
 				elseClause: slots._else_clause,
 				finallyClause: slots._finally_clause
 			} as never);
-		case 165 /* ExceptClause */:
+		case 166 /* ExceptClause */:
 			return R.buildExceptClause({ group: slots._group, exception: slots._exception, body: slots._body } as never);
-		case 166 /* FinallyClause */:
+		case 167 /* FinallyClause */:
 			return R.buildFinallyClause(slots._body as never);
-		case 167 /* WithStatement */:
+		case 168 /* WithStatement */:
 			return R.buildWithStatement({ async: slots._async, resources: slots._resources, body: slots._body } as never);
-		case 169 /* WithItem */:
+		case 170 /* WithItem */:
 			return R.buildWithItem(slots._value as never);
-		case 170 /* FunctionDefinition */:
+		case 171 /* FunctionDefinition */:
 			return R.buildFunctionDefinition({
 				async: slots._async,
 				name: slots._name,
@@ -2714,93 +2703,91 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				returnType: slots._return_type,
 				body: slots._body
 			} as never);
-		case 171 /* Parameters */:
+		case 172 /* Parameters */:
 			return R.buildParameters(slots._elements as never);
-		case 172 /* LambdaParameters */:
+		case 173 /* LambdaParameters */:
 			return R.buildLambdaParameters(slots._parameters_elements as never);
-		case 173 /* ListSplat */:
+		case 174 /* ListSplat */:
 			return R.buildListSplat(slots._expression as never);
-		case 174 /* DictionarySplat */:
+		case 175 /* DictionarySplat */:
 			return R.buildDictionarySplat(slots._expression as never);
-		case 175 /* GlobalStatement */:
+		case 176 /* GlobalStatement */:
 			return R.buildGlobalStatement(...((slots._names ?? []) as unknown as Parameters<typeof R.buildGlobalStatement>));
-		case 176 /* NonlocalStatement */:
+		case 177 /* NonlocalStatement */:
 			return R.buildNonlocalStatement(
 				...((slots._names ?? []) as unknown as Parameters<typeof R.buildNonlocalStatement>)
 			);
-		case 177 /* ExecStatement */:
+		case 178 /* ExecStatement */:
 			return R.buildExecStatement({ code: slots._code, globals: slots._globals, locals: slots._locals } as never);
-		case 178 /* TypeAliasStatement */:
+		case 179 /* TypeAliasStatement */:
 			return R.buildTypeAliasStatement({
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				value: slots._value
 			} as never);
-		case 179 /* ClassDefinition */:
+		case 180 /* ClassDefinition */:
 			return R.buildClassDefinition({
 				name: slots._name,
 				typeParameters: slots._type_parameters,
 				bases: slots._bases,
 				body: slots._body
 			} as never);
-		case 180 /* TypeParameter */:
+		case 181 /* TypeParameter */:
 			return R.buildTypeParameter(slots._types as never);
-		case 181 /* ParenthesizedListSplat */:
+		case 182 /* ParenthesizedListSplat */:
 			return R.buildParenthesizedListSplat(slots._expression as never);
-		case 182 /* ArgumentList */:
+		case 183 /* ArgumentList */:
 			return R.buildArgumentList(slots._arguments as never);
-		case 183 /* DecoratedDefinition */:
-			return R.buildDecoratedDefinition({ decorators: slots._decorator, definition: slots._definition } as never);
-		case 184 /* Decorator */:
-			return R.buildDecorator(slots._expression as never);
-		case 185 /* Block */:
+		case 184 /* DecoratedDefinition */:
+			return R.buildDecoratedDefinition({ decorators: slots._decorators, definition: slots._definition } as never);
+		case 186 /* Block */:
 			return R.buildBlock(...((slots._statements ?? []) as unknown as Parameters<typeof R.buildBlock>));
-		case 186 /* ExpressionList */:
+		case 187 /* ExpressionList */:
 			return R.buildExpressionList(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._elements ?? []) as never
 			);
-		case 187 /* DottedName */:
+		case 188 /* DottedName */:
 			return R.buildDottedName({ qualifier: slots._qualifier, name: slots._name } as never);
-		case 188 /* CasePattern */:
+		case 189 /* CasePattern */:
 			return R.buildCasePattern(slots._content as never);
-		case 189 /* SimplePattern */:
+		case 190 /* SimplePattern */:
 			return R.buildSimplePattern(slots._content as never);
-		case 190 /* CaseAsPattern */:
+		case 191 /* CaseAsPattern */:
 			return R.buildCaseAsPattern({ casePattern: slots._case_pattern, identifier: slots._identifier } as never);
-		case 191 /* UnionPattern */:
+		case 192 /* UnionPattern */:
 			return R.buildUnionPattern(...((slots._patterns ?? []) as unknown as Parameters<typeof R.buildUnionPattern>));
-		case 192 /* DictPattern */:
+		case 193 /* DictPattern */:
 			return R.buildDictPattern(slots._elements as never);
-		case 193 /* KeyValuePattern */:
+		case 194 /* KeyValuePattern */:
 			return R.buildKeyValuePattern({ key: slots._key, value: slots._value } as never);
-		case 194 /* KeywordPattern */:
+		case 195 /* KeywordPattern */:
 			return R.buildKeywordPattern({ member: slots._member, pattern: slots._pattern } as never);
-		case 195 /* ClassPattern */:
+		case 196 /* ClassPattern */:
 			return R.buildClassPattern({ type: slots._type, arguments: slots._arguments } as never);
-		case 196 /* ComplexPattern */:
+		case 197 /* ComplexPattern */:
 			return R.buildComplexPattern({
 				negative: slots._negative,
 				left: slots._left,
 				operator: slots._operator,
 				right: slots._right
 			} as never);
-		case 197 /* ParametersElements */:
+		case 198 /* ParametersElements */:
 			return R.buildParametersElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 198 /* Patterns */:
+		case 199 /* Patterns */:
 			return R.buildPatterns({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 201 /* TuplePattern */:
+		case 202 /* TuplePattern */:
 			return R.buildTuplePattern(slots._elements as never);
-		case 202 /* ListPattern */:
+		case 203 /* ListPattern */:
 			return R.buildListPattern(slots._elements as never);
-		case 203 /* DefaultParameter */:
+		case 204 /* DefaultParameter */:
 			return R.buildDefaultParameter({ name: slots._name, default: slots._default } as never);
-		case 204 /* TypedDefaultParameter */:
+		case 205 /* TypedDefaultParameter */:
 			return R.buildTypedDefaultParameter({ name: slots._name, type: slots._type, default: slots._default } as never);
-		case 207 /* AsPattern */:
+		case 208 /* AsPattern */:
 			return R.buildAsPattern({ expression: slots._expression, alias: slots._alias } as never);
 		case 211 /* NotOperator */:
 			return R.buildNotOperator(slots._argument as never);
@@ -2812,133 +2799,132 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildUnaryOperator({ operator: slots._operator, argument: slots._argument } as never);
 		case 217 /* ComparisonOperator */:
 			return R.buildComparisonOperator({ left: slots._left, comparators: slots._comparators } as never);
-		case 221 /* AugmentedAssignment */:
+		case 218 /* Lambda */:
+			return R.buildLambda({ parameters: slots._parameters, body: slots._body } as never);
+		case 220 /* AugmentedAssignment */:
 			return R.buildAugmentedAssignment({ left: slots._left, operator: slots._operator, right: slots._right } as never);
-		case 224 /* Yield */:
+		case 223 /* Yield */:
 			return R.buildYield(slots._content as never);
-		case 225 /* Attribute */:
+		case 224 /* Attribute */:
 			return R.buildAttribute({ object: slots._object, property: slots._property } as never);
-		case 226 /* Subscript */:
+		case 225 /* Subscript */:
 			return R.buildSubscript({ object: slots._object, index: slots._index } as never);
-		case 227 /* Slice */:
+		case 226 /* Slice */:
 			return R.buildSlice({ start: slots._start, stop: slots._stop, step: slots._step } as never);
-		case 228 /* Call */:
+		case 227 /* Call */:
 			return R.buildCall({ callee: slots._callee, arguments: slots._arguments } as never);
-		case 229 /* TypedParameter */:
+		case 228 /* TypedParameter */:
 			return R.buildTypedParameter({ name: slots._name, type: slots._type } as never);
-		case 230 /* Type */:
+		case 229 /* Type */:
 			return R.buildType(slots._content as never);
-		case 231 /* SplatType */:
+		case 230 /* SplatType */:
 			return R.buildSplatType(slots._type as never);
-		case 232 /* GenericType */:
+		case 231 /* GenericType */:
 			return R.buildGenericType({ type: slots._type, typeParameter: slots._type_parameter } as never);
-		case 233 /* UnionType */:
+		case 232 /* UnionType */:
 			return R.buildUnionType(...((slots._types ?? []) as unknown as Parameters<typeof R.buildUnionType>));
-		case 234 /* ConstrainedType */:
+		case 233 /* ConstrainedType */:
 			return R.buildConstrainedType({ baseType: slots._base_type, constraint: slots._constraint } as never);
-		case 235 /* MemberType */:
+		case 234 /* MemberType */:
 			return R.buildMemberType({ qualifier: slots._qualifier, name: slots._name } as never);
-		case 236 /* KeywordArgument */:
+		case 235 /* KeywordArgument */:
 			return R.buildKeywordArgument({ parameter: slots._parameter, value: slots._value } as never);
-		case 237 /* List */:
+		case 236 /* List */:
 			return R.buildList(slots._elements as never);
-		case 238 /* Set */:
+		case 237 /* Set */:
 			return R.buildSet(slots._elements as never);
-		case 239 /* Tuple */:
+		case 238 /* Tuple */:
 			return R.buildTuple(slots._elements as never);
-		case 240 /* Dictionary */:
+		case 239 /* Dictionary */:
 			return R.buildDictionary(slots._elements as never);
-		case 241 /* Pair */:
+		case 240 /* Pair */:
 			return R.buildPair({ key: slots._key, value: slots._value } as never);
-		case 242 /* ListComprehension */:
+		case 241 /* ListComprehension */:
 			return R.buildListComprehension({ body: slots._body, clauses: slots._clauses } as never);
-		case 243 /* DictionaryComprehension */:
+		case 242 /* DictionaryComprehension */:
 			return R.buildDictionaryComprehension({ body: slots._body, clauses: slots._clauses } as never);
-		case 244 /* SetComprehension */:
+		case 243 /* SetComprehension */:
 			return R.buildSetComprehension({ body: slots._body, clauses: slots._clauses } as never);
-		case 245 /* GeneratorExpression */:
+		case 244 /* GeneratorExpression */:
 			return R.buildGeneratorExpression({ body: slots._body, clauses: slots._clauses } as never);
-		case 246 /* ParenthesizedExpression */:
+		case 245 /* ParenthesizedExpression */:
 			return R.buildParenthesizedExpression(slots._expression as never);
-		case 247 /* CollectionElements */:
+		case 246 /* CollectionElements */:
 			return R.buildCollectionElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 248 /* ForInClause */:
-			return R.buildForInClause(
-				{ async: slots._async, target: slots._target, iterables: slots._iterables } as never,
-				{ trailingComma: slots._trailing_comma, ...options } as never
-			);
-		case 249 /* IfClause */:
+		case 247 /* ForInClause */:
+			return R.buildForInClause({ async: slots._async, target: slots._target, iterable: slots._iterable } as never);
+		case 248 /* IfClause */:
 			return R.buildIfClause(slots._condition as never);
-		case 250 /* ConditionalExpression */:
+		case 249 /* ConditionalExpression */:
 			return R.buildConditionalExpression({
 				consequence: slots._consequence,
 				condition: slots._condition,
 				alternative: slots._alternative
 			} as never);
-		case 251 /* ConcatenatedString */:
+		case 250 /* ConcatenatedString */:
 			return R.buildConcatenatedString(
 				...((slots._string ?? []) as unknown as Parameters<typeof R.buildConcatenatedString>)
 			);
-		case 252 /* String */:
+		case 251 /* String */:
 			return R.buildString(
 				{ stringStart: slots._string_start, contents: slots._content, stringEnd: slots._string_end } as never,
 				{ ...options } as never
 			);
-		case 253 /* StringContent */:
+		case 252 /* StringContent */:
 			return R.buildStringContent(...((slots._elements ?? []) as unknown as Parameters<typeof R.buildStringContent>));
-		case 254 /* Interpolation */:
+		case 253 /* Interpolation */:
 			return R.buildInterpolation({
 				expression: slots._expression,
 				debug: slots._debug,
 				conversion: slots._conversion,
 				formatSpec: slots._format_spec
 			} as never);
-		case 258 /* FormatSpecifier */:
+		case 257 /* FormatSpecifier */:
 			return R.buildFormatSpecifier(
 				...((slots._elements ?? []) as unknown as Parameters<typeof R.buildFormatSpecifier>)
 			);
-		case 261 /* Await */:
+		case 260 /* Await */:
 			return R.buildAwait(slots._expression as never);
-		case 72 /* Comment */:
+		case 73 /* Comment */:
 			return R.buildComment(slots._content as never);
-		case 264 /* SimpleStatementsElements */:
+		case 263 /* SimpleStatementsElements */:
 			return R.buildSimpleStatementsElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 265 /* WithClauseWithItems */:
+		case 264 /* WithClauseWithItems */:
 			return R.buildWithClauseWithItems(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 266 /* Types */:
+		case 265 /* Types */:
 			return R.buildTypes({ delimiter: slots._delimiter, ...options } as never, (slots._item ?? []) as never);
-		case 267 /* ArgumentListElements */:
+		case 266 /* ArgumentListElements */:
 			return R.buildArgumentListElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 268 /* ListPatternCasePatterns */:
+		case 267 /* ListPatternCasePatterns */:
 			return R.buildListPatternCasePatterns(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 269 /* DictPatternElements */:
+		case 268 /* DictPatternElements */:
 			return R.buildDictPatternElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 270 /* Subscripts */:
+		case 269 /* Subscripts */:
 			return R.buildSubscripts({ delimiter: slots._delimiter, ...options } as never, (slots._elements ?? []) as never);
-		case 271 /* DictionaryElements */:
+		case 270 /* DictionaryElements */:
 			return R.buildDictionaryElements(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._item ?? []) as never
 			);
-		case 272 /* SliceGroup */:
+		case 271 /* SliceGroup */:
 			return R.buildSliceGroup(slots._expression as never);
 		case 277 /* TypeParams */:
 			return R.buildTypeParams(slots._items as never);
@@ -2976,42 +2962,42 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			return R.buildComprehensionClauses(
 				...((slots._content ?? []) as unknown as Parameters<typeof R.buildComprehensionClauses>)
 			);
-		case 90 /* IntegerHexLong */:
+		case 91 /* IntegerHexLong */:
 			return R.buildIntegerHexLong(
 				slots._content as never,
 				{ radixPrefix: slots._radix_prefix, marker: slots._marker, ...options } as never
 			);
-		case 91 /* IntegerHexPlain */:
+		case 92 /* IntegerHexPlain */:
 			return R.buildIntegerHexPlain(slots._content as never, { radixPrefix: slots._radix_prefix, ...options } as never);
-		case 92 /* IntegerOctalLong */:
+		case 93 /* IntegerOctalLong */:
 			return R.buildIntegerOctalLong(
 				slots._content as never,
 				{ radixPrefix: slots._radix_prefix, marker: slots._marker, ...options } as never
 			);
-		case 93 /* IntegerOctalPlain */:
+		case 94 /* IntegerOctalPlain */:
 			return R.buildIntegerOctalPlain(
 				slots._content as never,
 				{ radixPrefix: slots._radix_prefix, ...options } as never
 			);
-		case 94 /* IntegerBinaryLong */:
+		case 95 /* IntegerBinaryLong */:
 			return R.buildIntegerBinaryLong(
 				slots._content as never,
 				{ radixPrefix: slots._radix_prefix, marker: slots._marker, ...options } as never
 			);
-		case 95 /* IntegerBinaryPlain */:
+		case 96 /* IntegerBinaryPlain */:
 			return R.buildIntegerBinaryPlain(
 				slots._content as never,
 				{ radixPrefix: slots._radix_prefix, ...options } as never
 			);
-		case 96 /* IntegerLegacyOctalLong */:
+		case 97 /* IntegerLegacyOctalLong */:
 			return R.buildIntegerLegacyOctalLong(slots._content as never, { marker: slots._marker, ...options } as never);
-		case 97 /* IntegerLegacyOctalPlain */:
+		case 98 /* IntegerLegacyOctalPlain */:
 			return R.buildIntegerLegacyOctalPlain(slots._content as never);
-		case 98 /* IntegerDecimalLong */:
+		case 99 /* IntegerDecimalLong */:
 			return R.buildIntegerDecimalLong(slots._content as never, { marker: slots._marker, ...options } as never);
-		case 99 /* IntegerDecimalImaginary */:
+		case 100 /* IntegerDecimalImaginary */:
 			return R.buildIntegerDecimalImaginary(slots._content as never, { marker: slots._marker, ...options } as never);
-		case 101 /* FloatPoint */:
+		case 102 /* FloatPoint */:
 			return R.buildFloatPoint(
 				{
 					integer: slots._integer,
@@ -3022,7 +3008,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ marker: slots._marker, ...options } as never
 			);
-		case 102 /* FloatLeadingPoint */:
+		case 103 /* FloatLeadingPoint */:
 			return R.buildFloatLeadingPoint(
 				{
 					integer: slots._integer,
@@ -3033,7 +3019,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ marker: slots._marker, ...options } as never
 			);
-		case 103 /* FloatScientific */:
+		case 104 /* FloatScientific */:
 			return R.buildFloatScientific(
 				{
 					integer: slots._integer,
@@ -3043,19 +3029,19 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				} as never,
 				{ marker: slots._marker, ...options } as never
 			);
-		case 104 /* EscapeSequenceUnicodeFixed */:
+		case 105 /* EscapeSequenceUnicodeFixed */:
 			return R.buildEscapeSequenceUnicodeFixed(slots._content as never);
-		case 105 /* EscapeSequenceUnicodeWide */:
+		case 106 /* EscapeSequenceUnicodeWide */:
 			return R.buildEscapeSequenceUnicodeWide(slots._content as never);
-		case 106 /* EscapeSequenceHex */:
+		case 107 /* EscapeSequenceHex */:
 			return R.buildEscapeSequenceHex(slots._content as never);
-		case 107 /* EscapeSequenceOctal */:
+		case 108 /* EscapeSequenceOctal */:
 			return R.buildEscapeSequenceOctal(slots._content as never);
-		case 108 /* EscapeSequenceLineBreak */:
+		case 109 /* EscapeSequenceLineBreak */:
 			return R.buildEscapeSequenceLineBreak(slots._content as never);
-		case 109 /* EscapeSequenceSimple */:
+		case 110 /* EscapeSequenceSimple */:
 			return R.buildEscapeSequenceSimple(slots._content as never);
-		case 110 /* EscapeSequenceNamed */:
+		case 111 /* EscapeSequenceNamed */:
 			return R.buildEscapeSequenceNamed(slots._content as never);
 		case 295 /* SimplePatternNegative */:
 			return R.buildSimplePatternNegative(slots._value as never);
@@ -3099,27 +3085,33 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 			} as never);
 		case 313 /* YieldFromClause */:
 			return R.buildYieldFromClause(slots._expression as never);
-		case 315 /* CaseListPattern */:
+		case 321 /* CaseListPattern */:
 			return R.buildCaseListPattern(slots._elements as never);
-		case 316 /* CaseTuplePattern */:
+		case 322 /* CaseTuplePattern */:
 			return R.buildCaseTuplePattern(slots._elements as never);
-		case 317 /* CaseParenthesizedPattern */:
+		case 323 /* CaseParenthesizedPattern */:
 			return R.buildCaseParenthesizedPattern(slots._pattern as never);
-		case 321 /* TypeParamTypeVar */:
-			return R.buildTypeParamTypeVar({ name: slots._name, bounds: slots._bounds } as never);
-		case 322 /* TypeParamTypeVarTuple */:
-			return R.buildTypeParamTypeVarTuple(slots._name as never);
-		case 323 /* TypeParamParamSpec */:
-			return R.buildTypeParamParamSpec(slots._name as never);
-		case 325 /* ParenthesizedPattern */:
-			return R.buildParenthesizedPattern(slots._pattern as never);
-		case 326 /* Names */:
+		case 326 /* DecoratorPlain */:
+			return R.buildDecoratorPlain(slots._path as never);
+		case 327 /* DecoratorCall */:
+			return R.buildDecoratorCall({ path: slots._path, arguments: slots._arguments } as never);
+		case 328 /* DecoratorExpression */:
+			return R.buildDecoratorExpression(slots._expression as never);
+		case 329 /* Names */:
 			return R.buildNames({ delimiter: slots._delimiter, ...options } as never, (slots._name ?? []) as never);
-		case 124 /* StringStart */:
+		case 331 /* TypeParamTypeVar */:
+			return R.buildTypeParamTypeVar({ name: slots._name, bounds: slots._bounds, default: slots._default } as never);
+		case 332 /* TypeParamTypeVarTuple */:
+			return R.buildTypeParamTypeVarTuple({ name: slots._name, default: slots._default } as never);
+		case 333 /* TypeParamParamSpec */:
+			return R.buildTypeParamParamSpec({ name: slots._name, default: slots._default } as never);
+		case 334 /* ParenthesizedPattern */:
+			return R.buildParenthesizedPattern(slots._pattern as never);
+		case 125 /* StringStart */:
 			return R.buildStringStart(slots._prefix as never, { quote: slots._quote, ...options } as never);
-		case 127 /* StringEnd */:
+		case 128 /* StringEnd */:
 			return R.buildStringEnd({} as never, { content: slots._content, quote: slots._quote, ...options } as never);
-		case 327 /* ConstructorDeclaration */:
+		case 335 /* ConstructorDeclaration */:
 			return R.buildConstructorDeclaration({
 				async: slots._async,
 				typeParameters: slots._type_parameters,
@@ -3127,38 +3119,36 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				returnType: slots._return_type,
 				body: slots._body
 			} as never);
-		case 329 /* BlockClassDeclaration */:
+		case 337 /* BlockClassDeclaration */:
 			return R.buildBlockClassDeclaration(
 				...((slots._statements ?? []) as unknown as Parameters<typeof R.buildBlockClassDeclaration>)
 			);
-		case 330 /* SuiteBlockClassDeclaration */:
+		case 338 /* SuiteBlockClassDeclaration */:
 			return R.buildSuiteBlockClassDeclaration(slots._block_class_declaration as never);
-		case 331 /* DecoratedDefinitionClassDeclaration */:
+		case 339 /* DecoratedDefinitionClassDeclaration */:
 			return R.buildDecoratedDefinitionClassDeclaration({
-				decorators: slots._decorator,
+				decorators: slots._decorators,
 				definition: slots._definition
 			} as never);
-		case 222 /* BareTuplePattern */:
+		case 221 /* BareTuplePattern */:
 			return R.buildBareTuplePattern(
 				{ delimiter: slots._delimiter, ...options } as never,
 				(slots._elements ?? []) as never
 			);
-		case 205 /* SpreadPattern */:
+		case 206 /* SpreadPattern */:
 			return R.buildSpreadPattern(slots._pattern as never);
-		case 206 /* MapSpreadPattern */:
+		case 207 /* MapSpreadPattern */:
 			return R.buildMapSpreadPattern(slots._pattern as never);
-		case 371 /* AsPatternTarget */:
+		case 378 /* AsPatternTarget */:
 			return R.buildAsPatternTarget(slots._content as never);
-		case 218 /* LambdaExpression */:
-			return R.buildLambdaExpression({ parameters: slots._parameters, body: slots._body } as never);
-		case 372 /* FormatExpression */:
+		case 379 /* FormatExpression */:
 			return R.buildFormatExpression({
 				expression: slots._expression,
 				debug: slots._debug,
 				conversion: slots._conversion,
 				formatSpec: slots._format_spec
 			} as never);
-		case 373 /* MethodDeclaration */:
+		case 380 /* MethodDeclaration */:
 			return R.buildMethodDeclaration({
 				async: slots._async,
 				name: slots._name,
@@ -3173,120 +3163,120 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 
 export function hasDraft(kind: number): boolean {
 	switch (kind) {
-		case 133 /* Module */:
-		case 135 /* SimpleStatements */:
-		case 136 /* ImportStatement */:
-		case 137 /* ImportPrefix */:
-		case 138 /* RelativeImport */:
-		case 139 /* FutureImportStatement */:
-		case 140 /* ImportFromStatement */:
-		case 141 /* ImportList */:
-		case 142 /* AliasedImport */:
-		case 144 /* PrintStatement */:
-		case 145 /* Chevron */:
-		case 146 /* AssertStatement */:
-		case 147 /* ExpressionStatement */:
-		case 148 /* NamedExpression */:
-		case 149 /* NamedExpressionLhs */:
-		case 150 /* ReturnStatement */:
-		case 151 /* DeleteStatement */:
-		case 152 /* RaiseStatement */:
-		case 156 /* IfStatement */:
-		case 157 /* ElifClause */:
-		case 158 /* ElseClause */:
-		case 159 /* MatchStatement */:
-		case 160 /* MatchBlock */:
-		case 161 /* CaseClause */:
-		case 162 /* ForStatement */:
-		case 163 /* WhileStatement */:
-		case 164 /* TryStatement */:
-		case 165 /* ExceptClause */:
-		case 166 /* FinallyClause */:
-		case 167 /* WithStatement */:
-		case 169 /* WithItem */:
-		case 170 /* FunctionDefinition */:
-		case 171 /* Parameters */:
-		case 172 /* LambdaParameters */:
-		case 173 /* ListSplat */:
-		case 174 /* DictionarySplat */:
-		case 175 /* GlobalStatement */:
-		case 176 /* NonlocalStatement */:
-		case 177 /* ExecStatement */:
-		case 178 /* TypeAliasStatement */:
-		case 179 /* ClassDefinition */:
-		case 180 /* TypeParameter */:
-		case 181 /* ParenthesizedListSplat */:
-		case 182 /* ArgumentList */:
-		case 183 /* DecoratedDefinition */:
-		case 184 /* Decorator */:
-		case 185 /* Block */:
-		case 186 /* ExpressionList */:
-		case 187 /* DottedName */:
-		case 188 /* CasePattern */:
-		case 189 /* SimplePattern */:
-		case 190 /* CaseAsPattern */:
-		case 191 /* UnionPattern */:
-		case 192 /* DictPattern */:
-		case 193 /* KeyValuePattern */:
-		case 194 /* KeywordPattern */:
-		case 195 /* ClassPattern */:
-		case 196 /* ComplexPattern */:
-		case 197 /* ParametersElements */:
-		case 198 /* Patterns */:
-		case 201 /* TuplePattern */:
-		case 202 /* ListPattern */:
-		case 203 /* DefaultParameter */:
-		case 204 /* TypedDefaultParameter */:
-		case 207 /* AsPattern */:
+		case 134 /* Module */:
+		case 136 /* SimpleStatements */:
+		case 137 /* ImportStatement */:
+		case 138 /* ImportPrefix */:
+		case 139 /* RelativeImport */:
+		case 140 /* FutureImportStatement */:
+		case 141 /* ImportFromStatement */:
+		case 142 /* ImportList */:
+		case 143 /* AliasedImport */:
+		case 145 /* PrintStatement */:
+		case 146 /* Chevron */:
+		case 147 /* AssertStatement */:
+		case 148 /* ExpressionStatement */:
+		case 149 /* NamedExpression */:
+		case 150 /* NamedExpressionLhs */:
+		case 151 /* ReturnStatement */:
+		case 152 /* DeleteStatement */:
+		case 153 /* RaiseStatement */:
+		case 157 /* IfStatement */:
+		case 158 /* ElifClause */:
+		case 159 /* ElseClause */:
+		case 160 /* MatchStatement */:
+		case 161 /* MatchBlock */:
+		case 162 /* CaseClause */:
+		case 163 /* ForStatement */:
+		case 164 /* WhileStatement */:
+		case 165 /* TryStatement */:
+		case 166 /* ExceptClause */:
+		case 167 /* FinallyClause */:
+		case 168 /* WithStatement */:
+		case 170 /* WithItem */:
+		case 171 /* FunctionDefinition */:
+		case 172 /* Parameters */:
+		case 173 /* LambdaParameters */:
+		case 174 /* ListSplat */:
+		case 175 /* DictionarySplat */:
+		case 176 /* GlobalStatement */:
+		case 177 /* NonlocalStatement */:
+		case 178 /* ExecStatement */:
+		case 179 /* TypeAliasStatement */:
+		case 180 /* ClassDefinition */:
+		case 181 /* TypeParameter */:
+		case 182 /* ParenthesizedListSplat */:
+		case 183 /* ArgumentList */:
+		case 184 /* DecoratedDefinition */:
+		case 186 /* Block */:
+		case 187 /* ExpressionList */:
+		case 188 /* DottedName */:
+		case 189 /* CasePattern */:
+		case 190 /* SimplePattern */:
+		case 191 /* CaseAsPattern */:
+		case 192 /* UnionPattern */:
+		case 193 /* DictPattern */:
+		case 194 /* KeyValuePattern */:
+		case 195 /* KeywordPattern */:
+		case 196 /* ClassPattern */:
+		case 197 /* ComplexPattern */:
+		case 198 /* ParametersElements */:
+		case 199 /* Patterns */:
+		case 202 /* TuplePattern */:
+		case 203 /* ListPattern */:
+		case 204 /* DefaultParameter */:
+		case 205 /* TypedDefaultParameter */:
+		case 208 /* AsPattern */:
 		case 211 /* NotOperator */:
 		case 212 /* BooleanOperator */:
 		case 213 /* BinaryOperator */:
 		case 214 /* UnaryOperator */:
 		case 217 /* ComparisonOperator */:
-		case 221 /* AugmentedAssignment */:
-		case 224 /* Yield */:
-		case 225 /* Attribute */:
-		case 226 /* Subscript */:
-		case 227 /* Slice */:
-		case 228 /* Call */:
-		case 229 /* TypedParameter */:
-		case 230 /* Type */:
-		case 231 /* SplatType */:
-		case 232 /* GenericType */:
-		case 233 /* UnionType */:
-		case 234 /* ConstrainedType */:
-		case 235 /* MemberType */:
-		case 236 /* KeywordArgument */:
-		case 237 /* List */:
-		case 238 /* Set */:
-		case 239 /* Tuple */:
-		case 240 /* Dictionary */:
-		case 241 /* Pair */:
-		case 242 /* ListComprehension */:
-		case 243 /* DictionaryComprehension */:
-		case 244 /* SetComprehension */:
-		case 245 /* GeneratorExpression */:
-		case 246 /* ParenthesizedExpression */:
-		case 247 /* CollectionElements */:
-		case 248 /* ForInClause */:
-		case 249 /* IfClause */:
-		case 250 /* ConditionalExpression */:
-		case 251 /* ConcatenatedString */:
-		case 252 /* String */:
-		case 253 /* StringContent */:
-		case 254 /* Interpolation */:
-		case 258 /* FormatSpecifier */:
-		case 261 /* Await */:
-		case 72 /* Comment */:
-		case 264 /* SimpleStatementsElements */:
-		case 265 /* WithClauseWithItems */:
-		case 266 /* Types */:
-		case 267 /* ArgumentListElements */:
-		case 268 /* ListPatternCasePatterns */:
-		case 269 /* DictPatternElements */:
-		case 270 /* Subscripts */:
-		case 271 /* DictionaryElements */:
-		case 272 /* SliceGroup */:
+		case 218 /* Lambda */:
+		case 220 /* AugmentedAssignment */:
+		case 223 /* Yield */:
+		case 224 /* Attribute */:
+		case 225 /* Subscript */:
+		case 226 /* Slice */:
+		case 227 /* Call */:
+		case 228 /* TypedParameter */:
+		case 229 /* Type */:
+		case 230 /* SplatType */:
+		case 231 /* GenericType */:
+		case 232 /* UnionType */:
+		case 233 /* ConstrainedType */:
+		case 234 /* MemberType */:
+		case 235 /* KeywordArgument */:
+		case 236 /* List */:
+		case 237 /* Set */:
+		case 238 /* Tuple */:
+		case 239 /* Dictionary */:
+		case 240 /* Pair */:
+		case 241 /* ListComprehension */:
+		case 242 /* DictionaryComprehension */:
+		case 243 /* SetComprehension */:
+		case 244 /* GeneratorExpression */:
+		case 245 /* ParenthesizedExpression */:
+		case 246 /* CollectionElements */:
+		case 247 /* ForInClause */:
+		case 248 /* IfClause */:
+		case 249 /* ConditionalExpression */:
+		case 250 /* ConcatenatedString */:
+		case 251 /* String */:
+		case 252 /* StringContent */:
+		case 253 /* Interpolation */:
+		case 257 /* FormatSpecifier */:
+		case 260 /* Await */:
+		case 73 /* Comment */:
+		case 263 /* SimpleStatementsElements */:
+		case 264 /* WithClauseWithItems */:
+		case 265 /* Types */:
+		case 266 /* ArgumentListElements */:
+		case 267 /* ListPatternCasePatterns */:
+		case 268 /* DictPatternElements */:
+		case 269 /* Subscripts */:
+		case 270 /* DictionaryElements */:
+		case 271 /* SliceGroup */:
 		case 277 /* TypeParams */:
 		case 278 /* TypeParamsItems */:
 		case 279 /* TuplePatternElements */:
@@ -3298,26 +3288,26 @@ export function hasDraft(kind: number): boolean {
 		case 286 /* PrintStatementPlain */:
 		case 288 /* ClassPatternArguments */:
 		case 289 /* ComprehensionClauses */:
-		case 90 /* IntegerHexLong */:
-		case 91 /* IntegerHexPlain */:
-		case 92 /* IntegerOctalLong */:
-		case 93 /* IntegerOctalPlain */:
-		case 94 /* IntegerBinaryLong */:
-		case 95 /* IntegerBinaryPlain */:
-		case 96 /* IntegerLegacyOctalLong */:
-		case 97 /* IntegerLegacyOctalPlain */:
-		case 98 /* IntegerDecimalLong */:
-		case 99 /* IntegerDecimalImaginary */:
-		case 101 /* FloatPoint */:
-		case 102 /* FloatLeadingPoint */:
-		case 103 /* FloatScientific */:
-		case 104 /* EscapeSequenceUnicodeFixed */:
-		case 105 /* EscapeSequenceUnicodeWide */:
-		case 106 /* EscapeSequenceHex */:
-		case 107 /* EscapeSequenceOctal */:
-		case 108 /* EscapeSequenceLineBreak */:
-		case 109 /* EscapeSequenceSimple */:
-		case 110 /* EscapeSequenceNamed */:
+		case 91 /* IntegerHexLong */:
+		case 92 /* IntegerHexPlain */:
+		case 93 /* IntegerOctalLong */:
+		case 94 /* IntegerOctalPlain */:
+		case 95 /* IntegerBinaryLong */:
+		case 96 /* IntegerBinaryPlain */:
+		case 97 /* IntegerLegacyOctalLong */:
+		case 98 /* IntegerLegacyOctalPlain */:
+		case 99 /* IntegerDecimalLong */:
+		case 100 /* IntegerDecimalImaginary */:
+		case 102 /* FloatPoint */:
+		case 103 /* FloatLeadingPoint */:
+		case 104 /* FloatScientific */:
+		case 105 /* EscapeSequenceUnicodeFixed */:
+		case 106 /* EscapeSequenceUnicodeWide */:
+		case 107 /* EscapeSequenceHex */:
+		case 108 /* EscapeSequenceOctal */:
+		case 109 /* EscapeSequenceLineBreak */:
+		case 110 /* EscapeSequenceSimple */:
+		case 111 /* EscapeSequenceNamed */:
 		case 295 /* SimplePatternNegative */:
 		case 296 /* ExceptClauseExceptionNamed */:
 		case 297 /* ExceptClauseExceptionList */:
@@ -3335,27 +3325,29 @@ export function hasDraft(kind: number): boolean {
 		case 311 /* NamespaceImportDeclaration */:
 		case 312 /* ComparisonOperatorComparator */:
 		case 313 /* YieldFromClause */:
-		case 315 /* CaseListPattern */:
-		case 316 /* CaseTuplePattern */:
-		case 317 /* CaseParenthesizedPattern */:
-		case 321 /* TypeParamTypeVar */:
-		case 322 /* TypeParamTypeVarTuple */:
-		case 323 /* TypeParamParamSpec */:
-		case 325 /* ParenthesizedPattern */:
-		case 326 /* Names */:
-		case 124 /* StringStart */:
-		case 127 /* StringEnd */:
-		case 327 /* ConstructorDeclaration */:
-		case 329 /* BlockClassDeclaration */:
-		case 330 /* SuiteBlockClassDeclaration */:
-		case 331 /* DecoratedDefinitionClassDeclaration */:
-		case 222 /* BareTuplePattern */:
-		case 205 /* SpreadPattern */:
-		case 206 /* MapSpreadPattern */:
-		case 371 /* AsPatternTarget */:
-		case 218 /* LambdaExpression */:
-		case 372 /* FormatExpression */:
-		case 373 /* MethodDeclaration */:
+		case 321 /* CaseListPattern */:
+		case 322 /* CaseTuplePattern */:
+		case 323 /* CaseParenthesizedPattern */:
+		case 326 /* DecoratorPlain */:
+		case 327 /* DecoratorCall */:
+		case 328 /* DecoratorExpression */:
+		case 329 /* Names */:
+		case 331 /* TypeParamTypeVar */:
+		case 332 /* TypeParamTypeVarTuple */:
+		case 333 /* TypeParamParamSpec */:
+		case 334 /* ParenthesizedPattern */:
+		case 125 /* StringStart */:
+		case 128 /* StringEnd */:
+		case 335 /* ConstructorDeclaration */:
+		case 337 /* BlockClassDeclaration */:
+		case 338 /* SuiteBlockClassDeclaration */:
+		case 339 /* DecoratedDefinitionClassDeclaration */:
+		case 221 /* BareTuplePattern */:
+		case 206 /* SpreadPattern */:
+		case 207 /* MapSpreadPattern */:
+		case 378 /* AsPatternTarget */:
+		case 379 /* FormatExpression */:
+		case 380 /* MethodDeclaration */:
 			return true;
 	}
 	return false;
@@ -3363,41 +3355,41 @@ export function hasDraft(kind: number): boolean {
 
 export function isRepeated(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 133 /* Module */:
-		case 185 /* Block */:
-		case 329 /* BlockClassDeclaration */:
+		case 134 /* Module */:
+		case 186 /* Block */:
+		case 337 /* BlockClassDeclaration */:
 			return slot === 'statements';
-		case 141 /* ImportList */:
-		case 175 /* GlobalStatement */:
-		case 176 /* NonlocalStatement */:
-		case 326 /* Names */:
+		case 142 /* ImportList */:
+		case 176 /* GlobalStatement */:
+		case 177 /* NonlocalStatement */:
+		case 329 /* Names */:
 			return slot === 'names';
-		case 160 /* MatchBlock */:
+		case 161 /* MatchBlock */:
 			return slot === 'alternatives';
-		case 164 /* TryStatement */:
+		case 165 /* TryStatement */:
 			return slot === 'handlers';
-		case 183 /* DecoratedDefinition */:
-		case 331 /* DecoratedDefinitionClassDeclaration */:
+		case 184 /* DecoratedDefinition */:
+		case 339 /* DecoratedDefinitionClassDeclaration */:
 			return slot === 'decorators';
-		case 186 /* ExpressionList */:
-		case 253 /* StringContent */:
-		case 258 /* FormatSpecifier */:
-		case 270 /* Subscripts */:
+		case 187 /* ExpressionList */:
+		case 252 /* StringContent */:
+		case 257 /* FormatSpecifier */:
+		case 269 /* Subscripts */:
 		case 305 /* ExpressionStatementTuple */:
-		case 222 /* BareTuplePattern */:
+		case 221 /* BareTuplePattern */:
 			return slot === 'elements';
-		case 191 /* UnionPattern */:
+		case 192 /* UnionPattern */:
 			return slot === 'patterns';
-		case 197 /* ParametersElements */:
-		case 198 /* Patterns */:
-		case 247 /* CollectionElements */:
-		case 264 /* SimpleStatementsElements */:
-		case 265 /* WithClauseWithItems */:
-		case 266 /* Types */:
-		case 267 /* ArgumentListElements */:
-		case 268 /* ListPatternCasePatterns */:
-		case 269 /* DictPatternElements */:
-		case 271 /* DictionaryElements */:
+		case 198 /* ParametersElements */:
+		case 199 /* Patterns */:
+		case 246 /* CollectionElements */:
+		case 263 /* SimpleStatementsElements */:
+		case 264 /* WithClauseWithItems */:
+		case 265 /* Types */:
+		case 266 /* ArgumentListElements */:
+		case 267 /* ListPatternCasePatterns */:
+		case 268 /* DictPatternElements */:
+		case 270 /* DictionaryElements */:
 		case 278 /* TypeParamsItems */:
 		case 279 /* TuplePatternElements */:
 		case 281 /* TupleElements */:
@@ -3409,13 +3401,11 @@ export function isRepeated(kind: number, slot: string): boolean {
 			return slot === 'items';
 		case 217 /* ComparisonOperator */:
 			return slot === 'comparators';
-		case 233 /* UnionType */:
+		case 232 /* UnionType */:
 			return slot === 'types';
-		case 248 /* ForInClause */:
-			return slot === 'iterables';
-		case 251 /* ConcatenatedString */:
+		case 250 /* ConcatenatedString */:
 			return slot === 'strings';
-		case 252 /* String */:
+		case 251 /* String */:
 		case 289 /* ComprehensionClauses */:
 			return slot === 'contents';
 		case 297 /* ExceptClauseExceptionList */:
@@ -3426,73 +3416,74 @@ export function isRepeated(kind: number, slot: string): boolean {
 
 export function holdsUnits(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 140 /* ImportFromStatement */:
-		case 147 /* ExpressionStatement */:
-		case 189 /* SimplePattern */:
-		case 224 /* Yield */:
-		case 230 /* Type */:
-		case 371 /* AsPatternTarget */:
+		case 141 /* ImportFromStatement */:
+		case 148 /* ExpressionStatement */:
+		case 190 /* SimplePattern */:
+		case 223 /* Yield */:
+		case 229 /* Type */:
+		case 378 /* AsPatternTarget */:
 			return slot === 'content';
-		case 145 /* Chevron */:
-		case 173 /* ListSplat */:
-		case 174 /* DictionarySplat */:
-		case 184 /* Decorator */:
-		case 207 /* AsPattern */:
-		case 246 /* ParenthesizedExpression */:
-		case 254 /* Interpolation */:
-		case 261 /* Await */:
-		case 272 /* SliceGroup */:
+		case 146 /* Chevron */:
+		case 174 /* ListSplat */:
+		case 175 /* DictionarySplat */:
+		case 208 /* AsPattern */:
+		case 245 /* ParenthesizedExpression */:
+		case 253 /* Interpolation */:
+		case 260 /* Await */:
+		case 271 /* SliceGroup */:
 		case 313 /* YieldFromClause */:
-		case 372 /* FormatExpression */:
+		case 328 /* DecoratorExpression */:
+		case 379 /* FormatExpression */:
 			return slot === 'expression';
-		case 146 /* AssertStatement */:
+		case 147 /* AssertStatement */:
 			return slot === 'condition' || slot === 'message';
-		case 148 /* NamedExpression */:
-		case 221 /* AugmentedAssignment */:
+		case 149 /* NamedExpression */:
+		case 220 /* AugmentedAssignment */:
 			return slot === 'right';
-		case 150 /* ReturnStatement */:
-		case 151 /* DeleteStatement */:
+		case 151 /* ReturnStatement */:
+		case 152 /* DeleteStatement */:
 			return slot === 'expressions';
-		case 152 /* RaiseStatement */:
+		case 153 /* RaiseStatement */:
 			return slot === 'expressions' || slot === 'cause';
-		case 156 /* IfStatement */:
-		case 157 /* ElifClause */:
-		case 163 /* WhileStatement */:
-		case 249 /* IfClause */:
+		case 157 /* IfStatement */:
+		case 158 /* ElifClause */:
+		case 164 /* WhileStatement */:
+		case 248 /* IfClause */:
 			return slot === 'condition';
-		case 159 /* MatchStatement */:
+		case 160 /* MatchStatement */:
 			return slot === 'subject';
-		case 162 /* ForStatement */:
+		case 163 /* ForStatement */:
+		case 247 /* ForInClause */:
 			return slot === 'iterable';
-		case 169 /* WithItem */:
-		case 236 /* KeywordArgument */:
+		case 170 /* WithItem */:
+		case 235 /* KeywordArgument */:
 		case 302 /* AssignmentUntyped */:
 		case 304 /* AssignmentTyped */:
 			return slot === 'value';
-		case 177 /* ExecStatement */:
+		case 178 /* ExecStatement */:
 			return slot === 'globals' || slot === 'locals';
-		case 186 /* ExpressionList */:
-		case 253 /* StringContent */:
-		case 270 /* Subscripts */:
+		case 187 /* ExpressionList */:
+		case 252 /* StringContent */:
+		case 269 /* Subscripts */:
 		case 305 /* ExpressionStatementTuple */:
 			return slot === 'elements';
-		case 191 /* UnionPattern */:
+		case 192 /* UnionPattern */:
 			return slot === 'patterns';
-		case 193 /* KeyValuePattern */:
+		case 194 /* KeyValuePattern */:
 			return slot === 'key';
-		case 194 /* KeywordPattern */:
-		case 205 /* SpreadPattern */:
+		case 195 /* KeywordPattern */:
+		case 206 /* SpreadPattern */:
 			return slot === 'pattern';
-		case 197 /* ParametersElements */:
-		case 247 /* CollectionElements */:
-		case 264 /* SimpleStatementsElements */:
-		case 267 /* ArgumentListElements */:
+		case 198 /* ParametersElements */:
+		case 246 /* CollectionElements */:
+		case 263 /* SimpleStatementsElements */:
+		case 266 /* ArgumentListElements */:
 		case 281 /* TupleElements */:
 		case 283 /* PrintArguments */:
 		case 284 /* PrintChevronArguments */:
 			return slot === 'items';
-		case 203 /* DefaultParameter */:
-		case 204 /* TypedDefaultParameter */:
+		case 204 /* DefaultParameter */:
+		case 205 /* TypedDefaultParameter */:
 			return slot === 'default';
 		case 211 /* NotOperator */:
 		case 214 /* UnaryOperator */:
@@ -3502,27 +3493,23 @@ export function holdsUnits(kind: number, slot: string): boolean {
 			return slot === 'left' || slot === 'right';
 		case 217 /* ComparisonOperator */:
 			return slot === 'left';
-		case 225 /* Attribute */:
-		case 226 /* Subscript */:
-			return slot === 'object';
-		case 227 /* Slice */:
-			return slot === 'start' || slot === 'stop';
-		case 228 /* Call */:
-			return slot === 'callee';
-		case 231 /* SplatType */:
-			return slot === 'type';
-		case 233 /* UnionType */:
-			return slot === 'types';
-		case 241 /* Pair */:
-			return slot === 'key' || slot === 'value';
-		case 242 /* ListComprehension */:
-		case 244 /* SetComprehension */:
-		case 245 /* GeneratorExpression */:
-		case 218 /* LambdaExpression */:
+		case 218 /* Lambda */:
+		case 241 /* ListComprehension */:
+		case 243 /* SetComprehension */:
+		case 244 /* GeneratorExpression */:
 			return slot === 'body';
-		case 248 /* ForInClause */:
-			return slot === 'iterables';
-		case 250 /* ConditionalExpression */:
+		case 224 /* Attribute */:
+		case 225 /* Subscript */:
+			return slot === 'object';
+		case 226 /* Slice */:
+			return slot === 'start' || slot === 'stop';
+		case 227 /* Call */:
+			return slot === 'callee';
+		case 230 /* SplatType */:
+			return slot === 'type';
+		case 240 /* Pair */:
+			return slot === 'key' || slot === 'value';
+		case 249 /* ConditionalExpression */:
 			return slot === 'consequence' || slot === 'condition' || slot === 'alternative';
 		case 296 /* ExceptClauseExceptionNamed */:
 			return slot === 'value' || slot === 'alias';
@@ -3536,30 +3523,30 @@ export function holdsUnits(kind: number, slot: string): boolean {
 
 export function holdsText(kind: number, slot: string): boolean {
 	switch (kind) {
-		case 72 /* Comment */:
-		case 97 /* IntegerLegacyOctalPlain */:
-		case 104 /* EscapeSequenceUnicodeFixed */:
-		case 105 /* EscapeSequenceUnicodeWide */:
-		case 106 /* EscapeSequenceHex */:
-		case 107 /* EscapeSequenceOctal */:
-		case 108 /* EscapeSequenceLineBreak */:
-		case 109 /* EscapeSequenceSimple */:
-		case 110 /* EscapeSequenceNamed */:
+		case 73 /* Comment */:
+		case 98 /* IntegerLegacyOctalPlain */:
+		case 105 /* EscapeSequenceUnicodeFixed */:
+		case 106 /* EscapeSequenceUnicodeWide */:
+		case 107 /* EscapeSequenceHex */:
+		case 108 /* EscapeSequenceOctal */:
+		case 109 /* EscapeSequenceLineBreak */:
+		case 110 /* EscapeSequenceSimple */:
+		case 111 /* EscapeSequenceNamed */:
 			return slot === 'content';
-		case 90 /* IntegerHexLong */:
-		case 92 /* IntegerOctalLong */:
-		case 94 /* IntegerBinaryLong */:
+		case 91 /* IntegerHexLong */:
+		case 93 /* IntegerOctalLong */:
+		case 95 /* IntegerBinaryLong */:
 			return slot === 'radixPrefix' || slot === 'content' || slot === 'marker';
-		case 91 /* IntegerHexPlain */:
-		case 93 /* IntegerOctalPlain */:
-		case 95 /* IntegerBinaryPlain */:
+		case 92 /* IntegerHexPlain */:
+		case 94 /* IntegerOctalPlain */:
+		case 96 /* IntegerBinaryPlain */:
 			return slot === 'radixPrefix' || slot === 'content';
-		case 96 /* IntegerLegacyOctalLong */:
-		case 98 /* IntegerDecimalLong */:
-		case 99 /* IntegerDecimalImaginary */:
+		case 97 /* IntegerLegacyOctalLong */:
+		case 99 /* IntegerDecimalLong */:
+		case 100 /* IntegerDecimalImaginary */:
 			return slot === 'content' || slot === 'marker';
-		case 101 /* FloatPoint */:
-		case 102 /* FloatLeadingPoint */:
+		case 102 /* FloatPoint */:
+		case 103 /* FloatLeadingPoint */:
 			return (
 				slot === 'integer' ||
 				slot === 'fraction' ||
@@ -3568,7 +3555,7 @@ export function holdsText(kind: number, slot: string): boolean {
 				slot === 'exponent' ||
 				slot === 'imaginary'
 			);
-		case 103 /* FloatScientific */:
+		case 104 /* FloatScientific */:
 			return (
 				slot === 'integer' ||
 				slot === 'marker' ||
@@ -3576,9 +3563,9 @@ export function holdsText(kind: number, slot: string): boolean {
 				slot === 'exponent' ||
 				slot === 'imaginary'
 			);
-		case 124 /* StringStart */:
+		case 125 /* StringStart */:
 			return slot === 'prefix' || slot === 'quote';
-		case 127 /* StringEnd */:
+		case 128 /* StringEnd */:
 			return slot === 'content' || slot === 'quote';
 	}
 	return false;
@@ -3586,41 +3573,41 @@ export function holdsText(kind: number, slot: string): boolean {
 
 export function restaged(kind: number, again: (slot: string) => void): void {
 	switch (kind) {
-		case 137 /* ImportPrefix */:
+		case 138 /* ImportPrefix */:
 			again('dots');
 			return;
-		case 72 /* Comment */:
-		case 97 /* IntegerLegacyOctalPlain */:
-		case 104 /* EscapeSequenceUnicodeFixed */:
-		case 105 /* EscapeSequenceUnicodeWide */:
-		case 106 /* EscapeSequenceHex */:
-		case 107 /* EscapeSequenceOctal */:
-		case 108 /* EscapeSequenceLineBreak */:
-		case 109 /* EscapeSequenceSimple */:
-		case 110 /* EscapeSequenceNamed */:
+		case 73 /* Comment */:
+		case 98 /* IntegerLegacyOctalPlain */:
+		case 105 /* EscapeSequenceUnicodeFixed */:
+		case 106 /* EscapeSequenceUnicodeWide */:
+		case 107 /* EscapeSequenceHex */:
+		case 108 /* EscapeSequenceOctal */:
+		case 109 /* EscapeSequenceLineBreak */:
+		case 110 /* EscapeSequenceSimple */:
+		case 111 /* EscapeSequenceNamed */:
 			again('content');
 			return;
-		case 90 /* IntegerHexLong */:
-		case 92 /* IntegerOctalLong */:
-		case 94 /* IntegerBinaryLong */:
+		case 91 /* IntegerHexLong */:
+		case 93 /* IntegerOctalLong */:
+		case 95 /* IntegerBinaryLong */:
 			again('radixPrefix');
 			again('content');
 			again('marker');
 			return;
-		case 91 /* IntegerHexPlain */:
-		case 93 /* IntegerOctalPlain */:
-		case 95 /* IntegerBinaryPlain */:
+		case 92 /* IntegerHexPlain */:
+		case 94 /* IntegerOctalPlain */:
+		case 96 /* IntegerBinaryPlain */:
 			again('radixPrefix');
 			again('content');
 			return;
-		case 96 /* IntegerLegacyOctalLong */:
-		case 98 /* IntegerDecimalLong */:
-		case 99 /* IntegerDecimalImaginary */:
+		case 97 /* IntegerLegacyOctalLong */:
+		case 99 /* IntegerDecimalLong */:
+		case 100 /* IntegerDecimalImaginary */:
 			again('content');
 			again('marker');
 			return;
-		case 101 /* FloatPoint */:
-		case 102 /* FloatLeadingPoint */:
+		case 102 /* FloatPoint */:
+		case 103 /* FloatLeadingPoint */:
 			again('integer');
 			again('fraction');
 			again('marker');
@@ -3628,18 +3615,18 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 			again('exponent');
 			again('imaginary');
 			return;
-		case 103 /* FloatScientific */:
+		case 104 /* FloatScientific */:
 			again('integer');
 			again('marker');
 			again('exponentSign');
 			again('exponent');
 			again('imaginary');
 			return;
-		case 124 /* StringStart */:
+		case 125 /* StringStart */:
 			again('prefix');
 			again('quote');
 			return;
-		case 127 /* StringEnd */:
+		case 128 /* StringEnd */:
 			again('content');
 			again('quote');
 			return;
@@ -3648,133 +3635,137 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 
 export function wrapperAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
-		case 136 /* ImportStatement */:
-			return slot === 'names' ? 326 /* Names */ : undefined;
-		case 159 /* MatchStatement */:
-			return slot === 'body' ? 160 /* MatchBlock */ : undefined;
-		case 161 /* CaseClause */:
-			return slot === 'guard' ? 249 /* IfClause */ : undefined;
-		case 162 /* ForStatement */:
-		case 163 /* WhileStatement */:
-			return slot === 'alternative' ? 158 /* ElseClause */ : undefined;
-		case 164 /* TryStatement */:
+		case 137 /* ImportStatement */:
+			return slot === 'names' ? 329 /* Names */ : undefined;
+		case 160 /* MatchStatement */:
+			return slot === 'body' ? 161 /* MatchBlock */ : undefined;
+		case 162 /* CaseClause */:
+			return slot === 'guard' ? 248 /* IfClause */ : undefined;
+		case 163 /* ForStatement */:
+		case 164 /* WhileStatement */:
+			return slot === 'alternative' ? 159 /* ElseClause */ : undefined;
+		case 165 /* TryStatement */:
 			return slot === 'elseClause'
-				? 158 /* ElseClause */
+				? 159 /* ElseClause */
 				: slot === 'finallyClause'
-					? 166 /* FinallyClause */
+					? 167 /* FinallyClause */
 					: undefined;
-		case 165 /* ExceptClause */:
+		case 166 /* ExceptClause */:
 			return slot === 'exception' ? 298 /* ExceptClauseException */ : undefined;
-		case 170 /* FunctionDefinition */:
-		case 327 /* ConstructorDeclaration */:
-		case 373 /* MethodDeclaration */:
+		case 171 /* FunctionDefinition */:
+		case 335 /* ConstructorDeclaration */:
+		case 380 /* MethodDeclaration */:
 			return slot === 'typeParameters'
 				? 277 /* TypeParams */
 				: slot === 'parameters'
-					? 171 /* Parameters */
+					? 172 /* Parameters */
 					: slot === 'returnType'
-						? 230 /* Type */
+						? 229 /* Type */
 						: undefined;
-		case 171 /* Parameters */:
-			return slot === 'elements' ? 197 /* ParametersElements */ : undefined;
-		case 172 /* LambdaParameters */:
-			return slot === 'parametersElements' ? 197 /* ParametersElements */ : undefined;
-		case 178 /* TypeAliasStatement */:
-			return slot === 'typeParameters' ? 277 /* TypeParams */ : slot === 'value' ? 230 /* Type */ : undefined;
-		case 179 /* ClassDefinition */:
+		case 172 /* Parameters */:
+			return slot === 'elements' ? 198 /* ParametersElements */ : undefined;
+		case 173 /* LambdaParameters */:
+			return slot === 'parametersElements' ? 198 /* ParametersElements */ : undefined;
+		case 179 /* TypeAliasStatement */:
+			return slot === 'typeParameters' ? 277 /* TypeParams */ : slot === 'value' ? 229 /* Type */ : undefined;
+		case 180 /* ClassDefinition */:
 			return slot === 'typeParameters' ? 277 /* TypeParams */ : undefined;
-		case 180 /* TypeParameter */:
-			return slot === 'types' ? 266 /* Types */ : undefined;
-		case 182 /* ArgumentList */:
-			return slot === 'arguments' ? 267 /* ArgumentListElements */ : undefined;
-		case 183 /* DecoratedDefinition */:
-		case 331 /* DecoratedDefinitionClassDeclaration */:
-			return slot === 'decorators' ? 184 /* Decorator */ : undefined;
-		case 190 /* CaseAsPattern */:
-			return slot === 'casePattern' ? 188 /* CasePattern */ : undefined;
-		case 192 /* DictPattern */:
-			return slot === 'elements' ? 269 /* DictPatternElements */ : undefined;
-		case 193 /* KeyValuePattern */:
-			return slot === 'value' ? 188 /* CasePattern */ : undefined;
-		case 195 /* ClassPattern */:
+		case 181 /* TypeParameter */:
+			return slot === 'types' ? 265 /* Types */ : undefined;
+		case 183 /* ArgumentList */:
+			return slot === 'arguments' ? 266 /* ArgumentListElements */ : undefined;
+		case 191 /* CaseAsPattern */:
+			return slot === 'casePattern' ? 189 /* CasePattern */ : undefined;
+		case 193 /* DictPattern */:
+			return slot === 'elements' ? 268 /* DictPatternElements */ : undefined;
+		case 194 /* KeyValuePattern */:
+			return slot === 'value' ? 189 /* CasePattern */ : undefined;
+		case 196 /* ClassPattern */:
 			return slot === 'arguments' ? 288 /* ClassPatternArguments */ : undefined;
-		case 201 /* TuplePattern */:
+		case 202 /* TuplePattern */:
 			return slot === 'elements' ? 279 /* TuplePatternElements */ : undefined;
-		case 202 /* ListPattern */:
-			return slot === 'elements' ? 198 /* Patterns */ : undefined;
-		case 204 /* TypedDefaultParameter */:
-		case 229 /* TypedParameter */:
+		case 203 /* ListPattern */:
+			return slot === 'elements' ? 199 /* Patterns */ : undefined;
+		case 205 /* TypedDefaultParameter */:
+		case 228 /* TypedParameter */:
 		case 303 /* AssignmentUninitialized */:
 		case 304 /* AssignmentTyped */:
-			return slot === 'type' ? 230 /* Type */ : undefined;
-		case 226 /* Subscript */:
-			return slot === 'index' ? 270 /* Subscripts */ : undefined;
-		case 227 /* Slice */:
-			return slot === 'expression' ? 272 /* SliceGroup */ : undefined;
-		case 232 /* GenericType */:
-			return slot === 'typeParameter' ? 180 /* TypeParameter */ : undefined;
-		case 234 /* ConstrainedType */:
-			return slot === 'baseType' || slot === 'constraint' ? 230 /* Type */ : undefined;
-		case 237 /* List */:
-		case 238 /* Set */:
-			return slot === 'elements' ? 247 /* CollectionElements */ : undefined;
-		case 239 /* Tuple */:
+			return slot === 'type' ? 229 /* Type */ : undefined;
+		case 218 /* Lambda */:
+			return slot === 'parameters' ? 173 /* LambdaParameters */ : undefined;
+		case 225 /* Subscript */:
+			return slot === 'index' ? 269 /* Subscripts */ : undefined;
+		case 226 /* Slice */:
+			return slot === 'expression' ? 271 /* SliceGroup */ : undefined;
+		case 231 /* GenericType */:
+			return slot === 'typeParameter' ? 181 /* TypeParameter */ : undefined;
+		case 232 /* UnionType */:
+			return slot === 'types' ? 229 /* Type */ : undefined;
+		case 233 /* ConstrainedType */:
+			return slot === 'baseType' || slot === 'constraint' ? 229 /* Type */ : undefined;
+		case 236 /* List */:
+		case 237 /* Set */:
+			return slot === 'elements' ? 246 /* CollectionElements */ : undefined;
+		case 238 /* Tuple */:
 			return slot === 'elements' ? 281 /* TupleElements */ : undefined;
-		case 240 /* Dictionary */:
-			return slot === 'elements' ? 271 /* DictionaryElements */ : undefined;
-		case 242 /* ListComprehension */:
-		case 243 /* DictionaryComprehension */:
-		case 244 /* SetComprehension */:
-		case 245 /* GeneratorExpression */:
+		case 239 /* Dictionary */:
+			return slot === 'elements' ? 270 /* DictionaryElements */ : undefined;
+		case 241 /* ListComprehension */:
+		case 242 /* DictionaryComprehension */:
+		case 243 /* SetComprehension */:
+		case 244 /* GeneratorExpression */:
 			return slot === 'clauses' ? 289 /* ComprehensionClauses */ : undefined;
-		case 252 /* String */:
-			return slot === 'prefix' ? 124 /* StringStart */ : undefined;
-		case 265 /* WithClauseWithItems */:
+		case 251 /* String */:
+			return slot === 'prefix' ? 125 /* StringStart */ : undefined;
+		case 264 /* WithClauseWithItems */:
 		case 306 /* WithClauseBare */:
-			return slot === 'items' ? 169 /* WithItem */ : undefined;
-		case 266 /* Types */:
-			return slot === 'items' ? 230 /* Type */ : undefined;
+			return slot === 'items' ? 170 /* WithItem */ : undefined;
+		case 265 /* Types */:
+			return slot === 'items' ? 229 /* Type */ : undefined;
 		case 277 /* TypeParams */:
 			return slot === 'items' ? 278 /* TypeParamsItems */ : undefined;
 		case 285 /* PrintStatementChevron */:
 			return slot === 'chevron'
-				? 145 /* Chevron */
+				? 146 /* Chevron */
 				: slot === 'arguments'
 					? 284 /* PrintChevronArguments */
 					: undefined;
 		case 286 /* PrintStatementPlain */:
 			return slot === 'arguments' ? 283 /* PrintArguments */ : undefined;
 		case 288 /* ClassPatternArguments */:
-			return slot === 'items' ? 188 /* CasePattern */ : undefined;
+			return slot === 'items' ? 189 /* CasePattern */ : undefined;
 		case 299 /* ParenthesizedImportList */:
-			return slot === 'importList' ? 141 /* ImportList */ : undefined;
+			return slot === 'importList' ? 142 /* ImportList */ : undefined;
 		case 307 /* WithClauseParenthesized */:
-			return slot === 'withItems' ? 265 /* WithClauseWithItems */ : undefined;
+			return slot === 'withItems' ? 264 /* WithClauseWithItems */ : undefined;
 		case 308 /* SuiteInline */:
-			return slot === 'statements' ? 264 /* SimpleStatementsElements */ : undefined;
+			return slot === 'statements' ? 263 /* SimpleStatementsElements */ : undefined;
 		case 309 /* SuiteBlock */:
-			return slot === 'block' ? 185 /* Block */ : undefined;
-		case 315 /* CaseListPattern */:
-			return slot === 'elements' ? 268 /* ListPatternCasePatterns */ : undefined;
-		case 316 /* CaseTuplePattern */:
+			return slot === 'block' ? 186 /* Block */ : undefined;
+		case 321 /* CaseListPattern */:
+			return slot === 'elements' ? 267 /* ListPatternCasePatterns */ : undefined;
+		case 322 /* CaseTuplePattern */:
 			return slot === 'elements' ? 282 /* CaseTuplePatternElements */ : undefined;
-		case 317 /* CaseParenthesizedPattern */:
-			return slot === 'pattern' ? 188 /* CasePattern */ : undefined;
-		case 321 /* TypeParamTypeVar */:
-			return slot === 'bounds' ? 230 /* Type */ : undefined;
-		case 330 /* SuiteBlockClassDeclaration */:
-			return slot === 'blockClassDeclaration' ? 329 /* BlockClassDeclaration */ : undefined;
-		case 218 /* LambdaExpression */:
-			return slot === 'parameters' ? 172 /* LambdaParameters */ : undefined;
+		case 323 /* CaseParenthesizedPattern */:
+			return slot === 'pattern' ? 189 /* CasePattern */ : undefined;
+		case 327 /* DecoratorCall */:
+			return slot === 'arguments' ? 183 /* ArgumentList */ : undefined;
+		case 331 /* TypeParamTypeVar */:
+			return slot === 'bounds' || slot === 'default' ? 229 /* Type */ : undefined;
+		case 332 /* TypeParamTypeVarTuple */:
+		case 333 /* TypeParamParamSpec */:
+			return slot === 'default' ? 229 /* Type */ : undefined;
+		case 338 /* SuiteBlockClassDeclaration */:
+			return slot === 'blockClassDeclaration' ? 337 /* BlockClassDeclaration */ : undefined;
 	}
 	return undefined;
 }
 
 export function groupAt(kind: number, slot: string): string | undefined {
 	switch (kind) {
-		case 227 /* Slice */:
+		case 226 /* Slice */:
 			return slot === 'expression' ? 'step' : undefined;
-		case 252 /* String */:
+		case 251 /* String */:
 			return slot === 'prefix' ? 'stringStart' : undefined;
 	}
 	return undefined;
@@ -3782,19 +3773,21 @@ export function groupAt(kind: number, slot: string): string | undefined {
 
 export function listAt(kind: number, slot: string): number | undefined {
 	switch (kind) {
-		case 135 /* SimpleStatements */:
-			return slot === 'statements' ? 264 /* SimpleStatementsElements */ : undefined;
-		case 167 /* WithStatement */:
+		case 136 /* SimpleStatements */:
+			return slot === 'statements' ? 263 /* SimpleStatementsElements */ : undefined;
+		case 145 /* PrintStatement */:
+			return slot === 'content' ? 286 /* PrintStatementPlain */ : undefined;
+		case 168 /* WithStatement */:
 			return slot === 'resources' ? 306 /* WithClauseBare */ : undefined;
-		case 179 /* ClassDefinition */:
-			return slot === 'bases' ? 182 /* ArgumentList */ : undefined;
-		case 203 /* DefaultParameter */:
-			return slot === 'name' ? 201 /* TuplePattern */ : undefined;
-		case 228 /* Call */:
-			return slot === 'arguments' ? 182 /* ArgumentList */ : undefined;
-		case 254 /* Interpolation */:
-		case 372 /* FormatExpression */:
-			return slot === 'formatSpec' ? 258 /* FormatSpecifier */ : undefined;
+		case 180 /* ClassDefinition */:
+			return slot === 'bases' ? 183 /* ArgumentList */ : undefined;
+		case 204 /* DefaultParameter */:
+			return slot === 'name' ? 202 /* TuplePattern */ : undefined;
+		case 227 /* Call */:
+			return slot === 'arguments' ? 183 /* ArgumentList */ : undefined;
+		case 253 /* Interpolation */:
+		case 379 /* FormatExpression */:
+			return slot === 'formatSpec' ? 257 /* FormatSpecifier */ : undefined;
 	}
 	return undefined;
 }
@@ -3803,14 +3796,14 @@ export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string
 
 export function clearBranch(kind: number, slot: string, clear: (slot: string) => void): void {
 	switch (kind) {
-		case 177 /* ExecStatement */:
+		case 178 /* ExecStatement */:
 			if (slot === 'globals') {
 				clear('globals');
 				clear('locals');
 			}
 			return;
-		case 101 /* FloatPoint */:
-		case 102 /* FloatLeadingPoint */:
+		case 102 /* FloatPoint */:
+		case 103 /* FloatLeadingPoint */:
 			if (slot === 'marker' || slot === 'exponent') {
 				clear('exponentSign');
 				clear('exponent');
@@ -3822,10 +3815,10 @@ export function clearBranch(kind: number, slot: string, clear: (slot: string) =>
 
 export function branchSlots(kind: number): readonly string[] {
 	switch (kind) {
-		case 177 /* ExecStatement */:
+		case 178 /* ExecStatement */:
 			return ['globals', 'locals'];
-		case 101 /* FloatPoint */:
-		case 102 /* FloatLeadingPoint */:
+		case 102 /* FloatPoint */:
+		case 103 /* FloatLeadingPoint */:
 			return ['exponentSign', 'exponent', 'marker'];
 	}
 	return [];
@@ -3833,19 +3826,19 @@ export function branchSlots(kind: number): readonly string[] {
 
 export function settingKey(kind: number, slot: string): string | undefined {
 	switch (kind) {
-		case 141 /* ImportList */:
-		case 186 /* ExpressionList */:
-		case 197 /* ParametersElements */:
-		case 198 /* Patterns */:
-		case 247 /* CollectionElements */:
-		case 264 /* SimpleStatementsElements */:
-		case 265 /* WithClauseWithItems */:
-		case 266 /* Types */:
-		case 267 /* ArgumentListElements */:
-		case 268 /* ListPatternCasePatterns */:
-		case 269 /* DictPatternElements */:
-		case 270 /* Subscripts */:
-		case 271 /* DictionaryElements */:
+		case 142 /* ImportList */:
+		case 187 /* ExpressionList */:
+		case 198 /* ParametersElements */:
+		case 199 /* Patterns */:
+		case 246 /* CollectionElements */:
+		case 263 /* SimpleStatementsElements */:
+		case 264 /* WithClauseWithItems */:
+		case 265 /* Types */:
+		case 266 /* ArgumentListElements */:
+		case 267 /* ListPatternCasePatterns */:
+		case 268 /* DictPatternElements */:
+		case 269 /* Subscripts */:
+		case 270 /* DictionaryElements */:
 		case 278 /* TypeParamsItems */:
 		case 279 /* TuplePatternElements */:
 		case 281 /* TupleElements */:
@@ -3855,8 +3848,8 @@ export function settingKey(kind: number, slot: string): string | undefined {
 		case 288 /* ClassPatternArguments */:
 		case 305 /* ExpressionStatementTuple */:
 		case 306 /* WithClauseBare */:
-		case 326 /* Names */:
-		case 222 /* BareTuplePattern */:
+		case 329 /* Names */:
+		case 221 /* BareTuplePattern */:
 			return slot === 'delimiter' ? '_delimiter' : undefined;
 	}
 	return undefined;
@@ -3864,45 +3857,44 @@ export function settingKey(kind: number, slot: string): string | undefined {
 
 export function itemsSlot(kind: number): string | undefined {
 	switch (kind) {
-		case 135 /* SimpleStatements */:
+		case 136 /* SimpleStatements */:
 		case 308 /* SuiteInline */:
 			return 'statements';
-		case 136 /* ImportStatement */:
-		case 141 /* ImportList */:
-		case 326 /* Names */:
+		case 142 /* ImportList */:
+		case 329 /* Names */:
 			return 'names';
-		case 171 /* Parameters */:
-		case 186 /* ExpressionList */:
-		case 192 /* DictPattern */:
-		case 201 /* TuplePattern */:
-		case 202 /* ListPattern */:
-		case 237 /* List */:
-		case 238 /* Set */:
-		case 239 /* Tuple */:
-		case 240 /* Dictionary */:
-		case 270 /* Subscripts */:
+		case 172 /* Parameters */:
+		case 187 /* ExpressionList */:
+		case 193 /* DictPattern */:
+		case 202 /* TuplePattern */:
+		case 203 /* ListPattern */:
+		case 236 /* List */:
+		case 237 /* Set */:
+		case 238 /* Tuple */:
+		case 239 /* Dictionary */:
+		case 269 /* Subscripts */:
 		case 305 /* ExpressionStatementTuple */:
-		case 315 /* CaseListPattern */:
-		case 316 /* CaseTuplePattern */:
-		case 222 /* BareTuplePattern */:
+		case 321 /* CaseListPattern */:
+		case 322 /* CaseTuplePattern */:
+		case 221 /* BareTuplePattern */:
 			return 'elements';
-		case 172 /* LambdaParameters */:
+		case 173 /* LambdaParameters */:
 			return 'parametersElements';
-		case 180 /* TypeParameter */:
+		case 181 /* TypeParameter */:
 			return 'types';
-		case 182 /* ArgumentList */:
+		case 183 /* ArgumentList */:
 		case 286 /* PrintStatementPlain */:
 			return 'arguments';
-		case 197 /* ParametersElements */:
-		case 198 /* Patterns */:
-		case 247 /* CollectionElements */:
-		case 264 /* SimpleStatementsElements */:
-		case 265 /* WithClauseWithItems */:
-		case 266 /* Types */:
-		case 267 /* ArgumentListElements */:
-		case 268 /* ListPatternCasePatterns */:
-		case 269 /* DictPatternElements */:
-		case 271 /* DictionaryElements */:
+		case 198 /* ParametersElements */:
+		case 199 /* Patterns */:
+		case 246 /* CollectionElements */:
+		case 263 /* SimpleStatementsElements */:
+		case 264 /* WithClauseWithItems */:
+		case 265 /* Types */:
+		case 266 /* ArgumentListElements */:
+		case 267 /* ListPatternCasePatterns */:
+		case 268 /* DictPatternElements */:
+		case 270 /* DictionaryElements */:
 		case 277 /* TypeParams */:
 		case 278 /* TypeParamsItems */:
 		case 279 /* TuplePatternElements */:
@@ -3927,8 +3919,8 @@ export function itemWrapper(_kind: number): ListViewWrapper | undefined {
 
 export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 'leading' | 'trailing'] | undefined {
 	switch (kind) {
-		case 186 /* ExpressionList */:
-		case 222 /* BareTuplePattern */:
+		case 187 /* ExpressionList */:
+		case 221 /* BareTuplePattern */:
 			return ['elements', 'trailing'];
 		case 279 /* TuplePatternElements */:
 		case 281 /* TupleElements */:
@@ -3940,19 +3932,19 @@ export function loneDelimiter(kind: number): readonly [itemsSlot: string, side: 
 
 export function shownNames(kind: number): readonly string[] {
 	switch (kind) {
-		case 141 /* ImportList */:
-		case 186 /* ExpressionList */:
-		case 197 /* ParametersElements */:
-		case 198 /* Patterns */:
-		case 247 /* CollectionElements */:
-		case 264 /* SimpleStatementsElements */:
-		case 265 /* WithClauseWithItems */:
-		case 266 /* Types */:
-		case 267 /* ArgumentListElements */:
-		case 268 /* ListPatternCasePatterns */:
-		case 269 /* DictPatternElements */:
-		case 270 /* Subscripts */:
-		case 271 /* DictionaryElements */:
+		case 142 /* ImportList */:
+		case 187 /* ExpressionList */:
+		case 198 /* ParametersElements */:
+		case 199 /* Patterns */:
+		case 246 /* CollectionElements */:
+		case 263 /* SimpleStatementsElements */:
+		case 264 /* WithClauseWithItems */:
+		case 265 /* Types */:
+		case 266 /* ArgumentListElements */:
+		case 267 /* ListPatternCasePatterns */:
+		case 268 /* DictPatternElements */:
+		case 269 /* Subscripts */:
+		case 270 /* DictionaryElements */:
 		case 278 /* TypeParamsItems */:
 		case 279 /* TuplePatternElements */:
 		case 281 /* TupleElements */:
@@ -3962,12 +3954,12 @@ export function shownNames(kind: number): readonly string[] {
 		case 288 /* ClassPatternArguments */:
 		case 305 /* ExpressionStatementTuple */:
 		case 306 /* WithClauseBare */:
-		case 326 /* Names */:
-		case 222 /* BareTuplePattern */:
+		case 329 /* Names */:
+		case 221 /* BareTuplePattern */:
 			return ['delimiter'];
-		case 227 /* Slice */:
+		case 226 /* Slice */:
 			return ['expression'];
-		case 252 /* String */:
+		case 251 /* String */:
 			return ['prefix'];
 	}
 	return [];
@@ -3981,57 +3973,58 @@ export function checkDraft(
 
 export function contentSlot(kind: number): string | undefined {
 	switch (kind) {
-		case 326 /* Names */:
-		case 141 /* ImportList */:
+		case 329 /* Names */:
+		case 142 /* ImportList */:
 			return 'names';
-		case 160 /* MatchBlock */:
+		case 161 /* MatchBlock */:
 			return 'alternatives';
-		case 249 /* IfClause */:
+		case 248 /* IfClause */:
 			return 'condition';
-		case 158 /* ElseClause */:
-		case 166 /* FinallyClause */:
+		case 159 /* ElseClause */:
+		case 167 /* FinallyClause */:
 			return 'body';
 		case 298 /* ExceptClauseException */:
-		case 230 /* Type */:
-		case 188 /* CasePattern */:
+		case 229 /* Type */:
+		case 189 /* CasePattern */:
 			return 'content';
 		case 277 /* TypeParams */:
 		case 278 /* TypeParamsItems */:
-		case 197 /* ParametersElements */:
-		case 266 /* Types */:
-		case 267 /* ArgumentListElements */:
-		case 269 /* DictPatternElements */:
+		case 198 /* ParametersElements */:
+		case 265 /* Types */:
+		case 266 /* ArgumentListElements */:
+		case 268 /* DictPatternElements */:
 		case 288 /* ClassPatternArguments */:
 		case 279 /* TuplePatternElements */:
-		case 198 /* Patterns */:
-		case 247 /* CollectionElements */:
+		case 199 /* Patterns */:
+		case 246 /* CollectionElements */:
 		case 281 /* TupleElements */:
-		case 271 /* DictionaryElements */:
+		case 270 /* DictionaryElements */:
 		case 284 /* PrintChevronArguments */:
 		case 283 /* PrintArguments */:
-		case 265 /* WithClauseWithItems */:
-		case 264 /* SimpleStatementsElements */:
-		case 268 /* ListPatternCasePatterns */:
+		case 264 /* WithClauseWithItems */:
+		case 263 /* SimpleStatementsElements */:
+		case 267 /* ListPatternCasePatterns */:
 		case 282 /* CaseTuplePatternElements */:
 			return 'items';
-		case 171 /* Parameters */:
-		case 270 /* Subscripts */:
-		case 258 /* FormatSpecifier */:
+		case 172 /* Parameters */:
+		case 269 /* Subscripts */:
+		case 257 /* FormatSpecifier */:
 			return 'elements';
-		case 184 /* Decorator */:
-		case 145 /* Chevron */:
-			return 'expression';
-		case 180 /* TypeParameter */:
+		case 173 /* LambdaParameters */:
+			return 'parametersElements';
+		case 181 /* TypeParameter */:
 			return 'types';
 		case 289 /* ComprehensionClauses */:
 			return 'contents';
-		case 169 /* WithItem */:
+		case 170 /* WithItem */:
 			return 'value';
-		case 185 /* Block */:
-		case 329 /* BlockClassDeclaration */:
+		case 146 /* Chevron */:
+			return 'expression';
+		case 186 /* Block */:
+		case 337 /* BlockClassDeclaration */:
 			return 'statements';
-		case 172 /* LambdaParameters */:
-			return 'parametersElements';
+		case 183 /* ArgumentList */:
+			return 'arguments';
 	}
 	return undefined;
 }
@@ -4044,13 +4037,13 @@ export function leafText(kind: number, text: string): string | undefined {
 			return D.buildTypeConversion$text(text);
 		case 1 /* Identifier */:
 			return D.buildIdentifier$text(text);
-		case 100 /* IntegerDecimalPlain */:
+		case 101 /* IntegerDecimalPlain */:
 			return D.buildIntegerDecimalPlain$text(text);
-		case 111 /* LineContinuationNewline */:
+		case 112 /* LineContinuationNewline */:
 			return D.buildLineContinuationNewline$text(text);
-		case 125 /* StringFragment */:
+		case 126 /* StringFragment */:
 			return D.buildStringFragment$text(text);
-		case 126 /* EscapeInterpolation */:
+		case 127 /* EscapeInterpolation */:
 			return D.buildEscapeInterpolation$text(text);
 	}
 	return undefined;
@@ -4058,9 +4051,9 @@ export function leafText(kind: number, text: string): string | undefined {
 
 export function triviaInterior(kind: number): boolean {
 	switch (kind) {
-		case 72 /* Comment */:
-		case 111 /* LineContinuationNewline */:
-		case 112 /* LineContinuationNul */:
+		case 73 /* Comment */:
+		case 112 /* LineContinuationNewline */:
+		case 113 /* LineContinuationNul */:
 			return true;
 	}
 	return false;

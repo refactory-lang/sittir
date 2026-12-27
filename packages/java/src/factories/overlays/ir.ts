@@ -126,6 +126,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly variableInitializers: Builders['buildVariableInitializers'];
 	readonly switchExpressionRule: Builders['buildSwitchExpressionRule'];
 	readonly switchStatementRule: Builders['buildSwitchStatementRule'];
+	readonly moduleImportDeclaration: Builders['buildModuleImportDeclaration'];
 	readonly wildcardBound: Overlay.Routes<Builders>['wildcardBound'];
 	readonly qualifiedSuperConstructor: Builders['buildQualifiedSuperConstructor'];
 	readonly formalParametersElements: Builders['buildFormalParametersElements'];
@@ -389,7 +390,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		record: $at('buildRecordDeclaration'),
 		interface: $at('buildInterfaceDeclaration'),
 		annotationType: $at('buildAnnotationTypeDeclaration'),
-		enum: $at('buildEnumDeclaration')
+		enum: $at('buildEnumDeclaration'),
+		moduleImport: $at('buildModuleImportDeclaration')
 	} as const);
 	const moduleDirective: Overlay.Routes<Builders>['moduleDirective'] = Object.freeze({
 		requires: $at('buildRequiresModuleDirective'),
@@ -469,6 +471,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					case TSKindId.InterfaceDeclaration:
 					case TSKindId.AnnotationTypeDeclaration:
 					case TSKindId.EnumDeclaration:
+					case TSKindId.ModuleImportDeclaration:
 					case TSKindId.LabeledStatement:
 					case TSKindId.IfStatement:
 					case TSKindId.WhileStatement:
@@ -784,6 +787,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		variableInitializers: $at('buildVariableInitializers'),
 		switchExpressionRule: $at('buildSwitchExpressionRule'),
 		switchStatementRule: $at('buildSwitchStatementRule'),
+		moduleImportDeclaration: $at('buildModuleImportDeclaration'),
 		wildcardBound: wildcardBound,
 		qualifiedSuperConstructor: $at('buildQualifiedSuperConstructor'),
 		formalParametersElements: $at('buildFormalParametersElements'),

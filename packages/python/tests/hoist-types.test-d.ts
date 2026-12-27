@@ -23,7 +23,7 @@ export function singleWrapperReadsAsWhatItHolds(): void {
 }
 
 export function listOfWrappersReadsAsListOfWhatTheyHold(): void {
-	expectTrue<Equals<ReturnType<T.DecoratedDefinition['decorators']>, readonly [T.Expression, ...T.Expression[]]>>();
+	expectTrue<Equals<ReturnType<T.DecoratedDefinition['decorators']>, NonEmptyArray<T.Decorator>>>();
 	expectTrue<Equals<ReturnType<T.MatchStatement['body']>, readonly T.CaseClause[]>>();
 }
 

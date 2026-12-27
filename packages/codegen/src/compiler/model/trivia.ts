@@ -18,6 +18,7 @@ import { breaksStandAlone, carriageReturnsOf, edgeChars, endsWithLineBreak, open
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
 import { SUPERTYPE, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
+import { resolveFieldStorageInfo } from './field-storage.ts';
 import { extrasClosure } from '../../dsl/extras.ts';
 import { isDepthText } from '../../dsl/primitives/spacing.ts';
 import { DEDENT_TEXT } from '@sittir/model/spacing';
@@ -281,7 +282,9 @@ export function innerRegions(ctx: InnerSideCtx): ReadonlyMap<number, readonly st
 	for (const node of ctx.nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
 		const site = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.innerSite({ ...ctx, rules: ctx.nodeMap.normalizedRules }) : undefined;
-		if (site !== undefined && node.kindId !== undefined) regions.set(node.kindId, site.slots);
+		if (site === undefined || node.kindId === undefined) continue;
+		const numbers = nodeStorage.slots.filter((slot) => ['count', 'bitflag'].includes(resolveFieldStorageInfo(slot, ctx.nodeMap).kind)).map((slot) => slot.storageKey);
+		regions.set(node.kindId, site.slots.filter((key) => !numbers.includes(key)));
 	}
 	return new Map([...regions].sort(([a], [b]) => a - b));
 }

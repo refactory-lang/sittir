@@ -969,22 +969,32 @@ function objectFunctionDeclaration$view(
 export function buildMethodDeclaration<
 	ReceiverSlot extends T.MethodDeclaration.Config['receiver'],
 	NameSlot extends T.MethodDeclaration.Config['name'],
+	TypeParametersSlot extends T.MethodDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.MethodDeclaration.Config['parameters'],
 	ResultsSlot extends T.MethodDeclaration.Config['results'],
 	BodySlot extends T.MethodDeclaration.Config['body']
 >(
 	config: RefusingConfig<
 		T.MethodDeclaration.Config,
-		{ receiver: ReceiverSlot; name: NameSlot; parameters: ParametersSlot; results: ResultsSlot; body: BodySlot },
+		{
+			receiver: ReceiverSlot;
+			name: NameSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
+			results: ResultsSlot;
+			body: BodySlot;
+		},
 		T.MethodDeclaration
 	>
 ): T.MethodDeclaration.Bound;
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [config]);
-	const { _receiver, _name, _parameters, _results, _body } = D.buildMethodDeclaration$data(
+	const { _receiver, _name, _type_parameters, _parameters, _results, _body } = D.buildMethodDeclaration$data(
 		config,
 		buildParameterList,
-		buildParameterListElements
+		buildParameterListElements,
+		buildTypeParameterList,
+		buildTypeParameterDeclarations
 	);
 	const handle = currentHandle();
 	const start = startOf(handle);
@@ -993,6 +1003,14 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 			$type: TSKindId.MethodDeclaration as const,
 			_receiver: placeSlot(handle, 'method_declaration', 'receiver', start, '_receiver', _receiver),
 			_name: placeSlot(handle, 'method_declaration', 'name', start, '_name', _name),
+			_type_parameters: placeSlot(
+				handle,
+				'method_declaration',
+				'typeParameters',
+				start,
+				'_type_parameters',
+				_type_parameters
+			),
 			_parameters: placeSlot(handle, 'method_declaration', 'parameters', start, '_parameters', _parameters),
 			_results: placeSlot(handle, 'method_declaration', 'results', start, '_results', _results),
 			_body: placeSlot(handle, 'method_declaration', 'body', start, '_body', _body),
@@ -1014,6 +1032,17 @@ function objectMethodDeclaration$receiver(this: Held): unknown {
 }
 function objectMethodDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
+}
+function objectMethodDeclaration$typeParameters(this: Held): unknown {
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['typeParameterDeclarations']!(), 'items')
+			);
+		},
+		true
+	);
 }
 function objectMethodDeclaration$parameters(this: Held): unknown {
 	return hoistRead(
@@ -1041,6 +1070,7 @@ function objectMethodDeclaration$view(
 		$with: undefined as unknown as object,
 		receiver: objectMethodDeclaration$receiver,
 		name: objectMethodDeclaration$name,
+		typeParameters: objectMethodDeclaration$typeParameters,
 		parameters: objectMethodDeclaration$parameters,
 		results: objectMethodDeclaration$results,
 		body: objectMethodDeclaration$body,
@@ -1059,6 +1089,7 @@ function objectMethodDeclaration$view(
 	node.$with = {
 		receiver: $with$receiver,
 		name: $with$name,
+		typeParameters: $with$typeParameters,
 		parameters: $with$parameters,
 		results: $with$results,
 		body: $with$body,
@@ -11304,11 +11335,11 @@ function objectRuneLiteralEscapedUnicodeWide$view(
 	return node;
 }
 
-export function buildRuneLiteralEscapedSimple<
-	V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
->(value: V & RefuseUndeclared<V>): T.RuneLiteralEscapedSimple.Bound;
+export function buildRuneLiteralEscapedSimple<V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">>(
+	value: V & RefuseUndeclared<V>
+): T.RuneLiteralEscapedSimple.Bound;
 export function buildRuneLiteralEscapedSimple(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">
 ): T.RuneLiteralEscapedSimple.Bound {
 	const { _content } = D.buildRuneLiteralEscapedSimple$data(value);
 	const handle = currentHandle();

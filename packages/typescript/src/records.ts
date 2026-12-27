@@ -10,7 +10,7 @@ export const records = {
 	HashBangLineNode: { words: 3, content: { word: 2 } },
 	NamespaceExportNode: { words: 3, module_export_name: { word: 2 } },
 	ExportClauseNode: { words: 3, export_specifiers: { word: 2 } },
-	ExportSpecifierNode: { words: 5, type_only: { word: 2, bit: 0 }, name: { word: 3 }, alias: { word: 4 } },
+	ExportSpecifierNode: { words: 5, type_only: { word: 2, bit: 0 }, local: { word: 3 }, name: { word: 4 } },
 	ImportStatementNode: {
 		words: 6,
 		type_only: { word: 2, bit: 0 },
@@ -21,6 +21,7 @@ export const records = {
 	ImportClauseNode: { words: 3, content: { word: 2 } },
 	NamespaceImportNode: { words: 3, name: { word: 2 } },
 	NamedImportsNode: { words: 3, import_specifiers: { word: 2 } },
+	ImportSpecifierNode: { words: 5, type_only: { word: 2, bit: 0 }, export: { word: 3 }, name: { word: 4 } },
 	ImportAttributeNode: { words: 4, operator: { word: 2 }, elements: { word: 3 } },
 	ExpressionStatementNode: { words: 4, expression: { word: 2 }, terminator: { word: 3 } },
 	VariableDeclarationNode: { words: 4, declarators: { word: 2, run: true }, terminator: { word: 3 } },
@@ -268,7 +269,7 @@ export const records = {
 	LiteralTypeNode: { words: 3, content: { word: 2 } },
 	ParenthesizedTypeNode: { words: 3, type_: { word: 2 } },
 	TypeArgumentsNode: { words: 3, types: { word: 2 } },
-	ObjectTypeNode: { words: 5, opening: { word: 2 }, members: { word: 3 }, closing: { word: 4 } },
+	ObjectTypeNode: { words: 3, members: { word: 2 } },
 	CallSignatureNode: { words: 5, type_parameters: { word: 2 }, parameters: { word: 3 }, return_type: { word: 4 } },
 	PropertySignatureNode: {
 		words: 6,
@@ -284,6 +285,8 @@ export const records = {
 	TypeParameterNode: {
 		words: 6,
 		const_: { word: 2, bit: 0 },
+		contravariant: { word: 2, bit: 1 },
+		covariant: { word: 2, bit: 2 },
 		name: { word: 3 },
 		constraint: { word: 4 },
 		default: { word: 5 }
@@ -319,7 +322,12 @@ export const records = {
 	ImportClauseGroupNode: { words: 3, content: { word: 2 } },
 	CatchClauseGroupNode: { words: 4, parameter: { word: 2 }, type_: { word: 3 } },
 	GetAccessorSignatureNode: { words: 3, type_: { word: 2 } },
+	GlobalModuleDeclarationNode: { words: 3, body: { word: 2 } },
+	ModuleBlockNode: { words: 4, statements: { word: 2, run: true }, terminator: { word: 3 } },
 	ImportAttributeElementsNode: { words: 3, item: { word: 2, run: true } },
+	ReexportSpecifierNode: { words: 5, type_only: { word: 2, bit: 0 }, export: { word: 3 }, name: { word: 4 } },
+	ReexportSpecifiersNode: { words: 3, item: { word: 2, run: true } },
+	ReexportClauseNode: { words: 3, specifiers: { word: 2 } },
 	ImportTypeAttributesNode: { words: 4, elements: { word: 2 }, trailing_comma: { word: 3 } },
 	ImportTypeNode: {
 		words: 6,
@@ -340,6 +348,20 @@ export const records = {
 		type_: { word: 6 },
 		terminator: { word: 7 },
 		members: { word: 8 }
+	},
+	ConstructorDeclarationNode: {
+		words: 6,
+		attributes: { word: 2, run: true },
+		accessibility_modifier: { word: 3 },
+		parameters: { word: 4 },
+		body: { word: 5 }
+	},
+	ConstructorSignatureNode: {
+		words: 6,
+		attributes: { word: 2, run: true },
+		accessibility_modifier: { word: 3 },
+		parameters: { word: 4 },
+		terminator: { word: 5 }
 	},
 	ForBindingNode: { words: 3, name: { word: 2 } },
 	ObjectTypeContentNode: { words: 3, item: { word: 2, run: true } },
@@ -387,12 +409,8 @@ export const records = {
 	},
 	ClassBodyMemberMethodSigNode: { words: 4, method_signature: { word: 2 }, terminator: { word: 3 } },
 	ClassBodyMemberDeclarationNode: { words: 4, member: { word: 2 }, terminator: { word: 3 } },
-	AmbientDeclarationGlobalNode: { words: 3, body: { word: 2 } },
 	ImportStatementClauseNode: { words: 4, import_clause: { word: 2 }, source: { word: 3 } },
 	YieldExpressionDelegateNode: { words: 3, expression: { word: 2 } },
-	ImportSpecifierNameNode: { words: 4, type_only: { word: 2, bit: 0 }, name: { word: 3 } },
-	ImportSpecifierRenamedNode: { words: 5, type_only: { word: 2, bit: 0 }, export: { word: 3 }, name: { word: 4 } },
-	ExportStatementAssignmentNode: { words: 4, value: { word: 2 }, terminator: { word: 3 } },
 	ExportStatementNamespaceExportNode: { words: 4, name: { word: 2 }, terminator: { word: 3 } },
 	CallExpressionCallNode: { words: 5, callee: { word: 2 }, type_arguments: { word: 3 }, arguments: { word: 4 } },
 	CallExpressionTemplateCallNode: { words: 4, callee: { word: 2 }, arguments: { word: 3 } },
@@ -404,18 +422,6 @@ export const records = {
 	ArrowFunctionParameterNode: { words: 3, parameter: { word: 2 } },
 	ClassHeritageExtendsClauseNode: { words: 4, extends_clause: { word: 2 }, implements_clause: { word: 3 } },
 	ImportClauseDefaultImportNode: { words: 4, identifier: { word: 2 }, import_clause_group: { word: 3 } },
-	ExportStatementDefaultFromNode: {
-		words: 5,
-		type_only: { word: 2, bit: 0 },
-		content: { word: 3 },
-		terminator: { word: 4 }
-	},
-	ExportStatementDefaultDeclarationNode: { words: 4, attributes: { word: 2, run: true }, content: { word: 3 } },
-	ExportStatementDefaultFromAllNode: { words: 3, source: { word: 2 } },
-	ExportStatementDefaultFromNamespaceNode: { words: 4, namespace_export: { word: 2 }, source: { word: 3 } },
-	ExportStatementDefaultFromNamedNode: { words: 4, export_clause: { word: 2 }, source: { word: 3 } },
-	ExportStatementDefaultDeclarationDefaultNode: { words: 3, content: { word: 2 } },
-	ExportStatementDefaultDeclarationDefaultValueNode: { words: 4, value: { word: 2 }, automatic_semicolon: { word: 3 } },
 	VariableDeclaratorPlainNode: { words: 5, name: { word: 2 }, type_: { word: 3 }, value: { word: 4 } },
 	VariableDeclaratorDefiniteNode: { words: 4, name: { word: 2 }, type_: { word: 3 } },
 	ForDeclarationFunctionScopedNode: { words: 3, declarators: { word: 2 } },
@@ -570,15 +576,39 @@ export const records = {
 	},
 	ObjectPropertiesNode: { words: 3, item: { word: 2, run: true } },
 	ObjectPatternPropertiesNode: { words: 3, item: { word: 2, run: true } },
+	ExportDeclarationNamedNode: {
+		words: 5,
+		type_only: { word: 2, bit: 0 },
+		export_clause: { word: 3 },
+		terminator: { word: 4 }
+	},
+	ExportDeclarationFromNode: {
+		words: 6,
+		type_only: { word: 2, bit: 0 },
+		export_clause: { word: 3 },
+		source: { word: 4 },
+		terminator: { word: 5 }
+	},
+	ExportDeclarationNamespaceNode: {
+		words: 6,
+		type_only: { word: 2, bit: 0 },
+		names: { word: 3 },
+		source: { word: 4 },
+		terminator: { word: 5 }
+	},
+	ExportDeclarationAllNode: { words: 5, type_only: { word: 2, bit: 0 }, source: { word: 3 }, terminator: { word: 4 } },
+	ExportAssignmentDefaultNode: {
+		words: 5,
+		attributes: { word: 2, run: true },
+		value: { word: 3 },
+		terminator: { word: 4 }
+	},
+	ExportAssignmentEqualsNode: { words: 4, value: { word: 2 }, terminator: { word: 3 } },
+	ExportedDeclarationPlainNode: { words: 4, attributes: { word: 2, run: true }, declaration: { word: 3 } },
+	ExportedDeclarationDefaultNode: { words: 4, attributes: { word: 2, run: true }, declaration: { word: 3 } },
 	HtmlCommentNode: { words: 2 },
 	JsxTextNode: { words: 2 },
 	TemplateCharsNode: { words: 2 },
-	ConstructorDeclarationNode: {
-		words: 5,
-		accessibility_modifier: { word: 2 },
-		parameters: { word: 3 },
-		body: { word: 4 }
-	},
 	ReceiverParameterDeclarationNode: {
 		words: 7,
 		attributes: { word: 3, run: true },

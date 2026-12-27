@@ -25,7 +25,7 @@ export function emitIsModule(grammar: GrammarModel): string {
 		statements: [
 			ts.build.interfaceDeclaration({
 				name: 'IsGuards',
-				body: ts.build.interfaceBody.curly(first === undefined ? {} : { members: ts.build.objectTypeContent(first, ...rest) }),
+				body: first === undefined ? ts.build.interfaceBody() : ts.build.interfaceBody(first, ...rest),
 			}),
 		],
 	}).$render();

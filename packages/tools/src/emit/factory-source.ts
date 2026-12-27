@@ -39,6 +39,7 @@ export interface ModelFacts {
 	readonly slotRequired: Record<string, Record<string, boolean>>;
 	readonly slotMultiple: Record<string, Record<string, boolean>>;
 	readonly slotDefaults: Record<string, Record<string, string>>;
+	readonly slotsRefusingBare: Record<string, Record<string, readonly string[]>>;
 	readonly bareAccepts: Record<string, readonly string[]>;
 	readonly textLeavesThrough: Record<string, readonly string[]>;
 	readonly forwardsTo: Record<string, string>;
@@ -375,7 +376,7 @@ function loosenAt(kind: string, property: string, value: unknown, ctx: PrintCont
 		return loose.slotMultiple[kind]?.[property] === true ? value.map((v) => loosenAt(kind, property, v, ctx)) : value;
 	}
 	if (!(value instanceof Printed)) return value;
-	return loosenValue(value, kinds, loose.slotDefaults[kind]?.[property], ctx);
+	return loosenValue(value, { kinds, defaultArm: loose.slotDefaults[kind]?.[property], refusesBare: loose.slotsRefusingBare[kind]?.[property] ?? [] }, ctx);
 }
 
 function admitsDirectly(kinds: readonly string[], node: Printed, facts: ModelFacts): boolean {
@@ -485,15 +486,17 @@ function leafReachedThrough(target: string, text: string, ctx: PrintContext): st
 function looseListElement(listKind: string, item: unknown, ctx: PrintContext): unknown {
 	const kinds = listElementKinds(listKind, ctx);
 	if (kinds === undefined || !(item instanceof Printed)) return item;
-	return loosenValue(item, kinds, ctx.facts.slotDefaults[listKind]?.element, ctx);
+	return loosenValue(item, { kinds, defaultArm: ctx.facts.slotDefaults[listKind]?.element, refusesBare: Object.values(ctx.facts.slotsRefusingBare[listKind] ?? {}).flat() }, ctx);
 }
 
-function loosenValue(
-	value: Printed,
-	kinds: readonly string[],
-	defaultArm: string | undefined,
-	ctx: PrintContext
-): unknown {
+interface SlotKinds {
+	readonly kinds: readonly string[];
+	readonly defaultArm: string | undefined;
+	readonly refusesBare: readonly string[];
+}
+
+function loosenValue(value: Printed, slot: SlotKinds, ctx: PrintContext): unknown {
+	const { kinds, defaultArm, refusesBare } = slot;
 	const loose = ctx.facts;
 	if (value.$_layout?.trivia !== undefined || value.kind === undefined) return value;
 	const branch = kinds.filter((k) => BRANCH_MODEL_TYPES.has(loose.modelTypes[k] ?? ''));
@@ -525,13 +528,13 @@ function loosenValue(
 		(buildsUntypedNode(inner.kind, loose) || !kinds.some((k) => ctx.enumKinds?.has(k)))
 	) {
 		const arms = branch.filter((b) => loose.bareAccepts[b]?.includes(inner.kind!));
-		if (arms.length === 1 && arms[0] === value.kind) return loosenValue(inner, kinds, defaultArm, ctx);
+		if (arms.length === 1 && arms[0] === value.kind && !refusesBare.includes(value.kind)) return loosenValue(inner, slot, ctx);
 	}
 	if (typeof inner === 'number' && !kinds.some((k) => ctx.enumKinds?.has(k))) {
 		const innerKind = ctx.kindNameFromId(inner);
 		if (innerKind !== undefined && !admitsDirectly(kinds, new Printed(inner, nullValue, innerKind), loose)) {
 			const arms = branch.filter((b) => loose.bareAccepts[b]?.includes(innerKind));
-			if (arms.length === 1 && arms[0] === value.kind) return new Printed(inner, rebuildValue(inner, ctx), innerKind);
+			if (arms.length === 1 && arms[0] === value.kind && !refusesBare.includes(value.kind)) return new Printed(inner, rebuildValue(inner, ctx), innerKind);
 		}
 	}
 	const text = value.facts?.text;
@@ -1081,6 +1084,7 @@ export async function emitFactorySourceText(
 			slotRequired: model.slotRequired,
 			slotMultiple: model.slotMultiple,
 			slotDefaults: model.slotDefaults,
+			slotsRefusingBare: model.slotsRefusingBare,
 			bareAccepts: model.bareAccepts,
 			textLeavesThrough: model.textLeavesThrough,
 			forwardsTo: model.forwardsTo,

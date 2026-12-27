@@ -107,13 +107,14 @@ describe.each(['object', 'arena'] as const)('the generated portable build of eac
 		expect(await rendered('rust', { $path: 'attribute', path: 'a' })).toBe('a');
 	});
 
-	it('builds a form that exists only in its container with the modifier the container sets, and refuses it without', async () => {
+	it('builds a form with the modifier the container sets, and refuses it without where no slot takes the form bare', async () => {
 		const [global] = await readOf('typescript', 'declare global {}\n');
 		expect(global).toMatchObject({ $path: 'declaration.module.global', $modifiers: ['ambient'] });
 		expect(await rendered('typescript', global!)).toBe('declare global {}');
 		expect(await rendered('typescript', { $path: 'file', statements: [global] })).toBe('declare global {}\n');
 		const { $modifiers: _, ...plain } = global!;
-		for (const structure of [plain, { $path: 'file', statements: [plain] }]) await expect(rendered('typescript', structure)).rejects.toThrow('declaration.module.global needs ambient in its $modifiers');
+		for (const $path of ['file', 'statement.block']) await expect(rendered('typescript', { $path, statements: [plain] })).rejects.toThrow('declaration.module.global needs ambient in its $modifiers');
+		expect(await rendered('typescript', { $path: 'declaration.module.external', $modifiers: ['ambient'], name: { $path: 'literal.string', elements: ['m'] }, statements: [plain] })).toBe('declare module "m" {\n  global {}\n}');
 	});
 
 	it('builds a slot two forms hold through the form a modifier places when it is set, and through the other when it is not', async () => {

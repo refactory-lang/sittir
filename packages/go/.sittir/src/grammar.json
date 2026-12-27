@@ -558,6 +558,25 @@
           },
           {
             "type": "FIELD",
+            "name": "type_parameters",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "type_parameter_list"
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "FIELD",
             "name": "parameters",
             "content": {
               "type": "SYMBOL",
@@ -4186,148 +4205,212 @@
           ]
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "bool"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "bool"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "string"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "string"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "int"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "int"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "int8"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "int8"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "int16"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "int16"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "int32"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "int32"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "int64"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "int64"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "uint"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "uint"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "uint8"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "uint8"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "uint16"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "uint16"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "uint32"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "uint32"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "uint64"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "uint64"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "uintptr"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "uintptr"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "float32"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "float32"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "float64"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "float64"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         },
         {
-          "type": "ALIAS",
+          "type": "PREC_DYNAMIC",
+          "value": -3,
           "content": {
-            "type": "STRING",
-            "value": "rune"
-          },
-          "named": true,
-          "value": "identifier"
+            "type": "ALIAS",
+            "content": {
+              "type": "STRING",
+              "value": "rune"
+            },
+            "named": true,
+            "value": "identifier"
+          }
         }
       ]
     },
@@ -4356,32 +4439,34 @@
       ]
     },
     "call_expression": {
-      "type": "PREC",
-      "value": 7,
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "PREC_DYNAMIC",
+          "value": 2,
+          "content": {
             "type": "SYMBOL",
             "name": "call_expression_allocation",
             "annotations": {
-              "symbolSource": "group-lift",
               "variant": "allocation",
               "variantOf": "call_expression"
             }
-          },
-          {
+          }
+        },
+        {
+          "type": "PREC",
+          "value": 7,
+          "content": {
             "type": "SYMBOL",
             "name": "call_expression_call",
             "annotations": {
-              "symbolSource": "group-lift",
               "variant": "call",
               "variantOf": "call_expression",
               "default": true
             }
           }
-        ]
-      }
+        }
+      ]
     },
     "variadic_argument": {
       "type": "PREC_RIGHT",
@@ -4628,8 +4713,12 @@
                   }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "generic_type"
+                  "type": "PREC_DYNAMIC",
+                  "value": -4,
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "generic_type"
+                  }
                 },
                 {
                   "type": "SYMBOL",
@@ -6807,8 +6896,16 @@
           "type": "FIELD",
           "name": "initializer",
           "content": {
-            "type": "SYMBOL",
-            "name": "_simple_statement"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_simple_statement"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
           }
         },
         {
@@ -8792,51 +8889,50 @@
       }
     },
     "call_expression_allocation": {
-      "type": "PREC",
-      "value": 7,
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "callee",
-            "content": {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "STRING",
-                    "value": "new"
-                  },
-                  "named": true,
-                  "value": "identifier"
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "callee",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "new"
                 },
-                {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "STRING",
-                    "value": "make"
-                  },
-                  "named": true,
-                  "value": "identifier"
-                }
-              ]
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
+                "named": true,
+                "value": "identifier"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "make"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
           },
-          {
-            "type": "FIELD",
-            "name": "arguments",
-            "content": {
-              "type": "SYMBOL",
-              "name": "special_argument_list"
-            }
+          "annotations": {
+            "fieldSource": "override"
           }
-        ]
-      },
+        },
+        {
+          "type": "FIELD",
+          "name": "arguments",
+          "content": {
+            "type": "SYMBOL",
+            "name": "special_argument_list"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        }
+      ],
       "annotations": {
         "hoisted": true
       }
@@ -8865,13 +8961,20 @@
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "type_arguments"
+                  "type": "PREC_DYNAMIC",
+                  "value": 1,
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "type_arguments"
+                  }
                 },
                 {
                   "type": "BLANK"
                 }
               ]
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           },
           {
@@ -8880,12 +8983,15 @@
             "content": {
               "type": "SYMBOL",
               "name": "argument_list"
+            },
+            "annotations": {
+              "fieldSource": "override"
             }
           }
-        ]
-      },
-      "annotations": {
-        "hoisted": true
+        ],
+        "annotations": {
+          "hoisted": true
+        }
       }
     },
     "channel_type_bidirectional": {
@@ -11444,10 +11550,6 @@
                       {
                         "type": "STRING",
                         "value": "'"
-                      },
-                      {
-                        "type": "STRING",
-                        "value": "\""
                       }
                     ]
                   }
@@ -12221,6 +12323,10 @@
   "conflicts": [
     [
       "_expression",
+      "call_expression_allocation"
+    ],
+    [
+      "_expression",
       "identifier_list",
       "range_clause_define"
     ],
@@ -12416,9 +12522,9 @@
     "rune_literal_escaped",
     "comment",
     "_layout",
+    "call_expression",
     "assignment_statement",
     "range_clause",
-    "call_expression",
     "channel_type",
     "const_spec",
     "field_declaration",

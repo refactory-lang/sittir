@@ -4779,7 +4779,7 @@
               "plan": {
                 "op": "absent",
                 "slots": {
-                  "158": 4
+                  "158": 5
                 }
               }
             },
@@ -4808,7 +4808,7 @@
               "plan": {
                 "op": "absent",
                 "slots": {
-                  "158": 4
+                  "158": 5
                 }
               }
             },
@@ -4882,7 +4882,7 @@
               "plan": {
                 "op": "absent",
                 "slots": {
-                  "158": 4
+                  "158": 5
                 }
               }
             }
@@ -4898,6 +4898,28 @@
             {
               "owner": "method_declaration",
               "slot": "name"
+            }
+          ]
+        },
+        {
+          "name": "typeParameters",
+          "route": "slot",
+          "slot": "type_parameters",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "type_parameters"
+            }
+          ]
+        },
+        {
+          "name": "typeParameters",
+          "route": "slot",
+          "slot": "type_parameters",
+          "path": [
+            {
+              "owner": "method_declaration",
+              "slot": "type_parameters"
             }
           ]
         },

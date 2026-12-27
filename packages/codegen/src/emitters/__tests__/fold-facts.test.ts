@@ -3,8 +3,8 @@ import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../..
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { emitTypesModules, printTypesInput } from '../types.ts';
 
-async function emitTypes(rules: string, merged: string) {
-	const raw = await evaluateTempGrammar({ extras: '/\\s/', word: 'word', rules }, '', { bindings: merged === '' ? '' : `edits: { ${merged} }` });
+async function emitTypes(rules: string, merged: string, config = '') {
+	const raw = await evaluateTempGrammar({ extras: '/\\s/', word: 'word', rules }, config, { bindings: merged === '' ? '' : `edits: { ${merged} }` });
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables });
 	const flat = (text: string): string => text.replace(/\s+/g, ' ');
@@ -53,6 +53,36 @@ describe('what text builds in the slots of a fold', () => {
 		const { facts } = await emitTypes(rules, "narrow: { 'held:': ($) => edit(copy('held'), { 'items:': edit(copy('items'), { 'item:': narrow.except($.count) }) }) }");
 		expect(facts).toMatch(/readonly \[TSKindId\.Held\]: \{ readonly items: \{ readonly texts: \{ ?\}; readonly leaf: [^;]*; readonly through: \{ readonly \[TSKindId\.Items\]: "items"; \}; \}; \}/);
 		expect(facts).toMatch(/readonly \[TSKindId\.Items\]: \{ readonly items: \{ readonly texts: \{ ?\}; readonly leaf: [^;]*; \}; \}/);
+	});
+
+	const LISTS = [
+		'source: ($) => repeat(choice($.wide, $.narrow))',
+		"wide: ($) => seq('w', field('signature', $.signature))",
+		"narrow: ($) => seq('n', field('signature', $.signature))",
+		"signature: ($) => seq(field('held', $.held), optional(field('name', $.word)))",
+		"held: ($) => seq('(', optional(field('items', $._content)), ')')",
+		'_content: ($) => choice($.items, $.led)',
+		"items: ($) => seq(field('item', $._each), repeat(seq(',', field('item', $._each))), optional(','))",
+		"led: ($) => seq('this', field('rest', $.count))",
+		'_each: ($) => choice($.word, $.count)',
+		'count: () => /[0-9]+/'
+	].join(', ');
+	const PLAIN_LIST = "narrow: { 'signature:': ($) => edit(copy('signature'), { 'held:': edit(copy('held'), { '1/items:': $.items }) }) }";
+
+	it('names the list an array builds where the slot holds other kinds beside it', async () => {
+		const { facts } = await emitTypes(LISTS, PLAIN_LIST, "edits: { _content: { '0': arm.default } }");
+		expect(facts).toMatch(/readonly \[TSKindId\.Held\]: \{ readonly items: \{ readonly texts: \{ ?\}; readonly leaf: [^;]*; readonly list: TSKindId\.Items; \}; \}/);
+	});
+
+	it("reads a copy's slot at the depth the shared kind reads it: the list node, where the kind may hold another node there", async () => {
+		const { types } = await emitTypes(LISTS, PLAIN_LIST, "edits: { _content: { '0': arm.default } }");
+		expect(types).toMatch(/interface Signature \{.*?readonly held: \(\) => Items \| Led \| /);
+		expect(types).toMatch(/interface Narrow \{ readonly \$type: TSKindId\.Narrow; readonly _signature: \{ readonly \$type: TSKindId\.Signature; [^}]*readonly held: \(\) => Items \| /);
+	});
+
+	it("names the copy's wrapper in the loose hint of the slot that holds the copy, in the form the copy holds it", async () => {
+		const { types } = await emitTypes(LISTS, PLAIN_LIST, "edits: { _content: { '0': arm.default } }");
+		expect(types).toMatch(/interface Narrow \{.*?readonly __looseHints__\?: \{ readonly signature: \{ readonly \$type: TSKindId\.Signature; [^}]*\} \| \{ readonly \$type: TSKindId\.Held; [^}]*readonly items: \(\) => Items \| undefined;? \}/);
 	});
 
 	it('is not written for a grammar without folds', async () => {

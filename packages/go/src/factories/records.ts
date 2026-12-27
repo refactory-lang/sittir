@@ -399,41 +399,60 @@ export function buildFunctionDeclaration(config: T.FunctionDeclaration.Config): 
 export function buildMethodDeclaration<
 	ReceiverSlot extends T.MethodDeclaration.Config['receiver'],
 	NameSlot extends T.MethodDeclaration.Config['name'],
+	TypeParametersSlot extends T.MethodDeclaration.Config['typeParameters'],
 	ParametersSlot extends T.MethodDeclaration.Config['parameters'],
 	ResultsSlot extends T.MethodDeclaration.Config['results'],
 	BodySlot extends T.MethodDeclaration.Config['body']
 >(
 	config: RefusingConfig<
 		T.MethodDeclaration.Config,
-		{ receiver: ReceiverSlot; name: NameSlot; parameters: ParametersSlot; results: ResultsSlot; body: BodySlot },
+		{
+			receiver: ReceiverSlot;
+			name: NameSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
+			results: ResultsSlot;
+			body: BodySlot;
+		},
 		T.MethodDeclaration
 	>
 ): T.MethodDeclaration.Bound;
 export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.MethodDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [config]);
-	const { _receiver, _name, _parameters, _results, _body } = D.buildMethodDeclaration$data(
+	const { _receiver, _name, _type_parameters, _parameters, _results, _body } = D.buildMethodDeclaration$data(
 		config,
 		buildParameterList,
-		buildParameterListElements
+		buildParameterListElements,
+		buildTypeParameterList,
+		buildTypeParameterDeclarations
 	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'method_declaration', {
 			receiver: _receiver,
 			name: _name,
+			typeParameters: _type_parameters,
 			parameters: _parameters,
 			results: _results,
 			body: _body
 		});
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.MethodDeclaration as const, { _receiver, _name, _parameters, _results, _body });
+	handle?.verifyStored?.(TSKindId.MethodDeclaration as const, {
+		_receiver,
+		_name,
+		_type_parameters,
+		_parameters,
+		_results,
+		_body
+	});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.MethodDeclaration as const);
 		storeCell(arena, record, 2, _receiver);
 		storeCell(arena, record, 3, _name);
-		storeCell(arena, record, 4, _parameters);
-		storeCell(arena, record, 5, _results);
-		storeCell(arena, record, 6, _body);
+		storeCell(arena, record, 4, _type_parameters);
+		storeCell(arena, record, 5, _parameters);
+		storeCell(arena, record, 6, _results);
+		storeCell(arena, record, 7, _body);
 		const node = arena.view(record);
 		return node as unknown as T.MethodDeclaration.Bound;
 	});
@@ -4968,11 +4987,11 @@ export function buildRuneLiteralEscapedUnicodeWide(
 	});
 }
 
-export function buildRuneLiteralEscapedSimple<
-	V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
->(value: V & RefuseUndeclared<V>): T.RuneLiteralEscapedSimple.Bound;
+export function buildRuneLiteralEscapedSimple<V extends Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">>(
+	value: V & RefuseUndeclared<V>
+): T.RuneLiteralEscapedSimple.Bound;
 export function buildRuneLiteralEscapedSimple(
-	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
+	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'">
 ): T.RuneLiteralEscapedSimple.Bound {
 	const { _content } = D.buildRuneLiteralEscapedSimple$data(value);
 	const handle = currentHandle();
@@ -5746,7 +5765,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		154: 3,
 		156: 3,
 		157: 7,
-		158: 7,
+		158: 8,
 		159: 3,
 		160: 4,
 		161: 3,
@@ -5967,9 +5986,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		158: [
 			[2, false, '_receiver'],
 			[3, false, '_name'],
-			[4, false, '_parameters'],
-			[5, false, '_results'],
-			[6, false, '_body']
+			[4, false, '_type_parameters'],
+			[5, false, '_parameters'],
+			[6, false, '_results'],
+			[7, false, '_body']
 		],
 		159: [[2, false, '_type_parameter_declarations']],
 		160: [

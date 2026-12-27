@@ -71,6 +71,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildConstBlock']>,
 		ReturnType<typeof F.buildExpressionStatement>
 	>;
+	readonly expressionStatement$labeledBlock: Seat<
+		ArgsOf<Builders['buildLabeledBlock']>,
+		ReturnType<typeof F.buildExpressionStatement>
+	>;
 	readonly expressionStatement: Builders['buildExpressionStatement'] & {
 		readonly terminated: Overlay.Routes<Builders>['expressionStatement$terminated'];
 		readonly unsafeBlock: Overlay.Routes<Builders>['expressionStatement$unsafeBlock'];
@@ -84,6 +88,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly loopExpression: Overlay.Routes<Builders>['expressionStatement$loopExpression'];
 		readonly forExpression: Overlay.Routes<Builders>['expressionStatement$forExpression'];
 		readonly constBlock: Overlay.Routes<Builders>['expressionStatement$constBlock'];
+		readonly labeledBlock: Overlay.Routes<Builders>['expressionStatement$labeledBlock'];
 	};
 	readonly rawStringLiteral: Builders['rawStringLiteral$seated'];
 	readonly attributeInput: Builders['attributeInput$seated'];
@@ -438,6 +443,30 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly inclusive: Overlay.Routes<Builders>['rangeExpressionBounded$inclusive'];
 		readonly legacy: Overlay.Routes<Builders>['rangeExpressionBounded$legacy'];
 	};
+	readonly rangeExpressionUpperBounded$exclusive: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+			>,
+		options?: OptionsArg<Builders['buildRangeExpressionUpperBounded']>
+	) => T.RangeExpressionUpperBounded.Exclusive.Bound;
+	readonly rangeExpressionUpperBounded$inclusive: <
+		const V extends FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+	>(
+		value: V &
+			RefuseUndeclared<
+				V,
+				FormValue<OmitEach<ArgsOf<Builders['buildRangeExpressionUpperBounded']>[0], 'operator'>, 'end'>
+			>,
+		options?: OptionsArg<Builders['buildRangeExpressionUpperBounded']>
+	) => T.RangeExpressionUpperBounded.Inclusive.Bound;
+	readonly rangeExpressionUpperBounded: Builders['rangeExpressionUpperBounded$seated'] & {
+		readonly exclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$exclusive'];
+		readonly inclusive: Overlay.Routes<Builders>['rangeExpressionUpperBounded$inclusive'];
+	};
 	readonly matchArmExpression: Builders['matchArmExpression$seated'];
 	readonly matchArmBlock: Builders['matchArmBlock$seated'];
 	readonly macroDefinitionParen: Builders['macroDefinitionParen$seated'];
@@ -532,7 +561,7 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly rangeExpression: {
 		readonly bounded: Overlay.Routes<Builders>['rangeExpressionBounded'];
 		readonly lowerBounded: Builders['buildRangeExpressionLowerBounded'];
-		readonly upperBounded: Builders['buildRangeExpressionUpperBounded'];
+		readonly upperBounded: Overlay.Routes<Builders>['rangeExpressionUpperBounded'];
 		readonly unbounded: Builders['buildRangeExpressionUnbounded'];
 	};
 	readonly referenceExpression: {
@@ -778,6 +807,11 @@ export const expressionStatement$forExpression =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const expressionStatement$constBlock =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
+export const expressionStatement$labeledBlock =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -1327,7 +1361,7 @@ export const parametersElements$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItem' || key === 'content');
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributes' || key === 'content');
 	return (...args: ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1358,6 +1392,46 @@ export const rangeExpressionBounded$legacy =
 	) =>
 	(config: unknown, options?: OptionsArg<PF>): R =>
 		_s<R>(parent)({ ...formConfig(config, kind, pins), operator: pins.operator }, options);
+
+export const rangeExpressionUpperBounded$$default =
+	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
+	(value: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
+		_s<ReturnType<PF>>(parent)(
+			isFormConfig(value, 'end', kind, pins, (key) => key === 'operator') || isNodeOfKind(value, kind)
+				? value
+				: { end: value },
+			options
+		);
+
+export const rangeExpressionUpperBounded$exclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'end', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { end: value, operator: pins.operator },
+			options
+		);
+
+export const rangeExpressionUpperBounded$inclusive =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
+		parent: PF,
+		kind: number,
+		pins: Readonly<Record<string, unknown>>,
+		loose: boolean
+	) =>
+	(value: unknown, options?: OptionsArg<PF>): R =>
+		_s<R>(parent)(
+			loose && isFormConfig(value, 'end', kind, pins)
+				? { ...formConfig(value, kind, pins), operator: pins.operator }
+				: { end: value, operator: pins.operator },
+			options
+		);
 
 export const matchArmExpression$flatten$match =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -1512,7 +1586,7 @@ export const parametersElementsReceiverGroup$items = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributeItem' || key === 'content');
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'attributes' || key === 'content');
 	return (...args: readonly unknown[]): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? _c(child)(e) : e)));
 };
@@ -1526,7 +1600,7 @@ export const parametersElementsReceiver$flatten$receiver =
 		const inner: Record<string, unknown> = {};
 		let seated = false;
 		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'attributeItem' || key === 'content') {
+			if (key === 'attributes' || key === 'content') {
 				inner[key] = value;
 				seated = seated || value !== undefined;
 			} else rest[key] = value;

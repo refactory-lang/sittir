@@ -568,6 +568,7 @@ export interface PortableIds {
 		| TSKindId.MethodInvocationMember
 		| TSKindId.MethodReference
 		| TSKindId.ModuleDeclaration
+		| TSKindId.ModuleImportDeclaration
 		| TSKindId.MultilineStringFragment
 		| TSKindId.NullLiteral
 		| TSKindId.ObjectCreationExpressionQualified
@@ -696,7 +697,8 @@ export interface PortableIds {
 		| TSKindId.UpdateExpressionPostfix
 		| TSKindId.UpdateExpressionPrefix;
 	'statement.if': TSKindId.IfStatement;
-	'statement.import': TSKindId.ImportDeclaration;
+	'statement.import': TSKindId.ImportDeclaration | TSKindId.ModuleImportDeclaration;
+	'statement.import.module': TSKindId.ModuleImportDeclaration;
 	'statement.labeled': TSKindId.LabeledStatement;
 	'statement.lock': TSKindId.SynchronizedStatement;
 	'statement.loop':
@@ -714,7 +716,7 @@ export interface PortableIds {
 	'statement.throw': TSKindId.ThrowStatement;
 	'statement.try': TSKindId.TryStatementCatches | TSKindId.TryStatementFinally;
 	type:
-		| 339
+		| 340
 		| TSKindId.AnnotatedType
 		| TSKindId.ArrayType
 		| TSKindId.BinaryIntegerLiteral
@@ -762,8 +764,8 @@ export interface PortableIds {
 		| TSKindId.UnionType
 		| TSKindId.VoidType
 		| TSKindId.Wildcard;
-	'type.element': 339 | TSKindId.AnnotatedType | TSKindId.Dimension | TSKindId.DimensionsExpr;
-	'type.element.attributed': 339 | TSKindId.AnnotatedType;
+	'type.element': 340 | TSKindId.AnnotatedType | TSKindId.Dimension | TSKindId.DimensionsExpr;
+	'type.element.attributed': 340 | TSKindId.AnnotatedType;
 	'type.element.dimension': TSKindId.Dimension | TSKindId.DimensionsExpr;
 	'type.expression': TSKindId.ArrayType | TSKindId.GenericType | TSKindId.IntersectionType | TSKindId.UnionType;
 	'type.expression.binary': TSKindId.IntersectionType | TSKindId.UnionType;
@@ -1041,6 +1043,7 @@ export interface PortableTexts {
 	'statement.expression': 'super' | 'this';
 	'statement.if': never;
 	'statement.import': never;
+	'statement.import.module': never;
 	'statement.labeled': never;
 	'statement.lock': never;
 	'statement.loop': never;
@@ -1608,7 +1611,11 @@ export interface PortableKindsAt {
 	'statement.empty': { readonly $path: 'statement.empty' };
 	'statement.expression': { readonly $namespace: 'statement.expression' };
 	'statement.if': { readonly $path: 'statement.if' };
-	'statement.import': { readonly $path: 'statement.import' };
+	'statement.import': {
+		readonly $path: 'statement.import';
+		readonly module: PortableKindsAt['statement.import.module'];
+	};
+	'statement.import.module': { readonly $path: 'statement.import.module' };
 	'statement.labeled': { readonly $path: 'statement.labeled' };
 	'statement.lock': { readonly $path: 'statement.lock' };
 	'statement.loop': {
@@ -3055,6 +3062,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['statement.import']
+	> & { readonly module: PortableIsAt['statement.import.module'] };
+	'statement.import.module': PortableGuard<
+		PortableIds['statement.import.module'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['statement.import.module']
 	> & {};
 	'statement.labeled': PortableGuard<
 		PortableIds['statement.labeled'],
