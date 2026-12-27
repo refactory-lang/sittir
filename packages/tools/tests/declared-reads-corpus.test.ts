@@ -7,7 +7,7 @@
 // `types.ts`, through the TypeScript compiler.
 import { join } from 'node:path';
 import ts from 'typescript6';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { allGrammars, grammarPackageDir } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
@@ -168,18 +168,18 @@ function compareReads({ nodes, drafts }: Declarations, kindName: (kind: number) 
 	return reads;
 }
 
-describe('every accessor gives what its type declares, and every property of a draft', () => {
-	for (const grammar of allGrammars()) {
-		it(`of every node of the ${grammar} corpus`, async () => {
-			const declarations = new Declarations(grammar);
-			for (const nodeStorage of ['object', 'arena'] as const) {
-				using engine = await createEngine(await languageByName(grammar), { nodeStorage });
-				const { nodes, drafts } = compareReads(declarations, (kind) => engine.trivia.kindName(kind as never), loadCorpusEntries(grammar).map(({ source }) => engine.parse(source)));
-				expect(nodes.compared, nodeStorage).toBeGreaterThan(100);
-				expect(nodes.undeclared, nodeStorage).toEqual([]);
-				expect(drafts.compared, nodeStorage).toBeGreaterThan(100);
-				expect(drafts.undeclared, `a draft, ${nodeStorage}`).toEqual([]);
-			}
-		}, FULL_PIPELINE_TIMEOUT);
-	}
+describe.each(allGrammars())('every accessor of a node of the %s corpus gives what its type declares, and every property of a draft', (grammar) => {
+	let declarations: Declarations;
+	beforeAll(() => {
+		declarations = new Declarations(grammar);
+	}, FULL_PIPELINE_TIMEOUT);
+
+	it.each(['object', 'arena'] as const)('in %s storage', async (nodeStorage) => {
+		using engine = await createEngine(await languageByName(grammar), { nodeStorage });
+		const { nodes, drafts } = compareReads(declarations, (kind) => engine.trivia.kindName(kind as never), loadCorpusEntries(grammar).map(({ source }) => engine.parse(source)));
+		expect(nodes.compared).toBeGreaterThan(100);
+		expect(nodes.undeclared).toEqual([]);
+		expect(drafts.compared).toBeGreaterThan(100);
+		expect(drafts.undeclared).toEqual([]);
+	}, FULL_PIPELINE_TIMEOUT);
 });
