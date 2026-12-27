@@ -342,7 +342,7 @@ export const ENTRY_HOLDS_NO_SIDES = 'an ERROR read as a side entry holds no side
 
 export function refuseErrorEntry(node: object): void {
 	const { $type, $link } = node as { readonly $type?: unknown; readonly $link?: object | null };
-	if ($type === ERROR_KIND_ID && coordinateOf(node) === undefined && ($link == null || hasHolder(node))) throw new Error(ENTRY_HOLDS_NO_SIDES);
+	if ($type === ERROR_KIND_ID && ($link == null ? coordinateOf(node) === undefined : hasHolder(node))) throw new Error(ENTRY_HOLDS_NO_SIDES);
 }
 
 /** A tree whose trivia table answers for a node: the tree and the node's index in it. */

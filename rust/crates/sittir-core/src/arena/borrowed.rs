@@ -83,6 +83,14 @@ pub trait ArenaRead {
         super::source::text(self, entry)
     }
 
+    /// What the writer asks of the bytes of the pool entry at `entry`, and
+    /// of any slice of them, held as long as the entry is: plain for one
+    /// without any, and in an arena that keeps none (`ArenaChunks` does).
+    fn byte_facts(&self, entry: Address) -> &crate::byte_facts::ByteFacts {
+        let _ = entry;
+        &crate::byte_facts::PLAIN
+    }
+
     /// The bytes the `TextRef` at `at` names (`text_of`).
     ///
     /// # Errors

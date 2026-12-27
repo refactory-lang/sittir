@@ -5,7 +5,7 @@
 
 use std::collections::BTreeSet;
 
-use sittir_core::arena::{HydrateNode, RecordGrammar};
+use sittir_core::arena::{ArenaRead as _, HydrateNode, RecordGrammar};
 use sittir_core::byte_facts::ByteFacts;
 use sittir_core::engine::{claim_tree_id, Backing as _, Engine};
 use sittir_core::layout_kinds::LayoutKinds;

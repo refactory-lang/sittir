@@ -15,12 +15,12 @@ describe("a read node's sides, read from its records", () => {
 		expect(arenaOf(root).readSide(recordOf(root)!, 'inner')).toEqual([{ $node: expect.any(Number), $span: { start: 0, end: 7 }, $type: rust.kinds.LineComment }]);
 	});
 
-	it('names an ERROR its parse placed by its kind and its source text, between the gap kinds its record keeps', async () => {
+	it('names an ERROR its parse placed as it names a comment, between the gap kinds its record keeps', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage: 'arena' });
 		const root = rs.parse('fn f() { § }\n');
 		const inner = arenaOf(root).readSide(recordOf(first(root, rust.kinds.Block))!, 'inner');
 		expect(inner).toHaveLength(3);
-		expect(inner[1]).toEqual({ $type: 65535, $text: '§' });
+		expect(inner[1]).toEqual({ $node: expect.any(Number), $span: { start: 9, end: 11 }, $type: 65535 });
 		expect(inner[0]).toBe(inner[2]);
 		expect(typeof inner[0]).toBe('number');
 	});

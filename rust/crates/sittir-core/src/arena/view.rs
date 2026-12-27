@@ -631,30 +631,53 @@ pub fn built_leaf_place(site: Option<Site<PrepPlace>>) -> Result<PrepPlace, Aren
 }
 
 /// Text that is a slot's content with no kind of its own, or an `ERROR`
-/// node's text with its kind, as a record holds it (`VerbatimNode`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct VerbatimRecord<'a> {
-    pub text: &'a [u8],
-    pub kind: KindId,
+/// node, as a record holds it (`VerbatimNode`).
+pub enum VerbatimRecord<'a, T> {
+    Text(&'a [u8]),
+    /// An `ERROR`: the bytes its side record's text names, a slice of the
+    /// source it was read in, whose entry keeps their facts.
+    Error { text: super::TextRef, layout: RecordLayout<'a, T> },
 }
 
-impl<'a, T> RecordView<'a, T> for VerbatimRecord<'a> {
+impl<T> Clone for VerbatimRecord<'_, T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<T> Copy for VerbatimRecord<'_, T> {}
+
+impl<'a, T> RecordView<'a, T> for VerbatimRecord<'a, T> {
     fn claims(kind: KindId) -> bool {
         kind == KindId::BLANK || kind == KindId::ERROR
     }
 
-    fn from_cell(ctx: RecordCtx<'a, T>, cell: Cell, _: Option<Site<PrepPlace>>) -> Result<Self, ArenaError> {
+    fn from_cell(ctx: RecordCtx<'a, T>, cell: Cell, site: Option<Site<PrepPlace>>) -> Result<Self, ArenaError> {
         match cell {
-            Cell::Text { text } => Ok(Self { text: ctx.text(text)?, kind: KindId::BLANK }),
-            Cell::Leaf { kind: KindId::ERROR, text, .. } => Ok(Self { text: ctx.text(text)?, kind: KindId::ERROR }),
+            Cell::Text { text } | Cell::Leaf { kind: KindId::ERROR, text, .. } => Ok(Self::Text(ctx.text(text)?)),
+            Cell::Child { kind: KindId::ERROR, at, changed } => {
+                let ctx = ctx.child(at)?;
+                let (_, side) = record_of(ctx, at, crate::record::HEADER_WORDS, KindId::ERROR)?;
+                let text = side.at.ok_or(malformed("ERROR text", at.0))?;
+                Ok(Self::Error { text, layout: RecordLayout::new(ctx, place_of(ctx, at)?, site, Edges::default(), held_changed(site.is_some(), changed, &side)) })
+            }
             _ => Err(malformed("verbatim cell", 0)),
         }
     }
 }
 
-impl Render for VerbatimRecord<'_> {
+impl<T: Render + TriviaSeam + Clone> Render for VerbatimRecord<'_, T> {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
-        w.text(self.text)
+        match *self {
+            Self::Text(text) => w.text(text),
+            Self::Error { text, layout } => {
+                let arena = layout.ctx.arena;
+                let bytes = arena.text_of(text).map_err(RenderError::Record)?;
+                let facts = arena.byte_facts(text.entry());
+                let facts = super::text_span(text).map_or(std::borrow::Cow::Borrowed(facts), |span| std::borrow::Cow::Owned(facts.of_part(span)));
+                layout.render(Some(KindId::ERROR), TriviaRole::Owner, w, |w| crate::trivia::TriviaText::write(KindId::ERROR, bytes, Some(&facts), w))
+            }
+        }
     }
 }
 

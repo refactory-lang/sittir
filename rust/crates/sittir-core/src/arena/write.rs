@@ -947,7 +947,7 @@ mod tests {
         let (bare, error) = {
             let mut sink = RecordSink::built(&mut chunks, &store, &mut link);
             let bare = VerbatimNode::Text("a b".to_owned()).write_cell(&mut sink).expect("written");
-            (bare, VerbatimNode::Error(Box::new(crate::ErrorNode { text: "@@".to_owned(), layout: None })).write_cell(&mut sink).expect("written"))
+            (bare, VerbatimNode::Error(Box::new(crate::ErrorNode { text: "@@".to_owned(), facts: None, layout: None })).write_cell(&mut sink).expect("written"))
         };
         let Cell::Text { text } = decode(&chunks, bare) else { panic!("captured text") };
         assert_eq!(chunks.resolve_text(text), Ok("a b".as_bytes()));

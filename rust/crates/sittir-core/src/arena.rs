@@ -95,7 +95,7 @@ impl<N: HasRecord + ?Sized> HasRecord for Box<N> {
 
 impl<T> HasRecord for crate::verbatim::VerbatimNode<T> {
     type Record<'a>
-        = VerbatimRecord<'a>
+        = VerbatimRecord<'a, T>
     where
         Self: 'a;
 }
@@ -115,7 +115,7 @@ fn entry_by_word<S>(entries: &mut Vec<S>, word: u32, word_of: impl Fn(&S) -> u32
 /// and what a chunk's metadata counts. It rises with each change of what one
 /// of them means, here and in `record-cell.ts`, whose engine starts on no
 /// other version.
-pub const CODEC_VERSION: u32 = 10;
+pub const CODEC_VERSION: u32 = 11;
 
 /// The bits of a packed address or string offset below its chunk.
 pub const CHUNK_SHIFT: u32 = 14;
@@ -1078,6 +1078,10 @@ impl ArenaChunks {
 }
 
 impl ArenaRead for ArenaChunks {
+    fn byte_facts(&self, entry: Address) -> &crate::byte_facts::ByteFacts {
+        self.facts.get(&entry.0).unwrap_or(&crate::byte_facts::PLAIN)
+    }
+
     fn chunk(&self, n: u32) -> Option<&[u32]> {
         match self.chunks.get(n as usize)? {
             // SAFETY: the store's shared borrow is held for the slice's life;

@@ -892,7 +892,8 @@ pub struct SideRecord {
     /// source: a slice over the whole of an entry of its own, which it prints
     /// until a slot of it changes. A directive's is
     /// (`options::KindFlags::KEEPS_TEXT`), and an opaque token's. A copy of
-    /// it that a builder makes has it too.
+    /// it that a builder makes has it too, and so has a builder's copy of an
+    /// `ERROR`, whose text is its slice of the source it was read in.
     pub keeps_text: bool,
     /// Whether the record is an opaque token: a token its kind's interior
     /// does not read, whose text `at` keeps and whose model words are all 0

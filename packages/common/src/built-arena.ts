@@ -141,6 +141,7 @@ export interface ParsedRecords {
 }
 
 const FEWEST_ROWS_SWEPT = 1024;
+const NO_PLACES: readonly BuiltPlaceRow[] = [];
 const LIVE_WORD = 0;
 const STRINGS_WRITTEN_WORD = 1;
 const ENTRY_SLOTS_WORD = 2;
@@ -543,7 +544,6 @@ export class Arena {
 	readonly tree: TreeHandle & Required<Pick<TreeHandle, 'triviaSide' | 'writeTriviaSide' | 'unitSides' | 'writeUnitSides'>>;
 	readonly token: TreeToken;
 	readonly #wrap: Wrap;
-	readonly #rootsWithoutView = new WeakMap<object, number>();
 	readonly #handle: TreeEngineHandle;
 	readonly #views: BuiltViews;
 	readonly #words: Chunks<WritableWords>;
@@ -1586,21 +1586,13 @@ export class Arena {
 		if (count === 1) this.#release(at, held | this.format.held.dropped, movesCount);
 	}
 
-	/** Releases what the handle `node` holds: its record's count, the count of the parse's root a wrapper with no view of its record holds, or for a leaf not yet placed, the count it holds of each built record its sides park. A record already released, or its count already placed, is passed over, and so is a handle whose record's chunk was freed. A record handle also drops the views its reads cached, so a released view a caller still holds keeps none of its children. */
+	/** Releases what the handle `node` holds: its record's count, or for a leaf not yet placed, the count it holds of each built record its sides park. A record already released, or its count already placed, is passed over, and so is a handle whose record's chunk was freed. A record handle also drops the views its reads cached, so a released view a caller still holds keeps none of its children. */
 	releaseHandle(node: object): void {
-		if (isRecordPosition(node)) {
-			const view = node as RecordHandle;
-			resolveRoot(view);
-			if (view.$words.length !== 0 && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
-			view.$cache = undefined;
-			return;
-		}
-		const root = this.#rootsWithoutView.get(node);
-		if (root !== undefined) {
-			this.#rootsWithoutView.delete(node);
-			this.release(root);
-			return;
-		}
+		if (!isRecordPosition(node)) return;
+		const view = node as RecordHandle;
+		resolveRoot(view);
+		if (view.$words.length !== 0 && (view.$link == null || !isExpired(view.$link))) this.release(view.$at);
+		view.$cache = undefined;
 	}
 
 	liveAt(node: object): number {
@@ -1761,7 +1753,7 @@ export class Arena {
 	}
 
 	writtenPlaces(kind: number): readonly BuiltPlaceRow[] | undefined {
-		return this.#views.places[kind];
+		return kind === ERROR_KIND_ID ? NO_PLACES : this.#views.places[kind];
 	}
 
 	placesOf(kind: number): readonly BuiltPlaceRow[] {
@@ -2259,7 +2251,7 @@ export class Arena {
 		const edges = cell & 3;
 		if (held.form === 'child') {
 			const { kind, at } = held;
-			if (kind === ERROR_KIND_ID || this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.readText(at, this.recordSpan(at))) + edges;
+			if (this.writtenPlaces(kind) === undefined) return this.#textCell(kind, this.readText(at, this.recordSpan(at))) + edges;
 			if (keeps && !this.parsed(at)) {
 				this.hold(at);
 				return cell;
@@ -2609,10 +2601,7 @@ export class Arena {
 		const at = typeof entry === 'object' && entry !== null ? (entry as { readonly $record?: number }).$record : undefined;
 		if (at === undefined || !this.parsed(at) || this.readOf(at) !== read) return entry;
 		if (replaced.some((range) => range.node === at && range.site === 0 && range.side === this.format.sideCodes.inner)) return entry;
-		const kind = this.kindAt(at);
-		const span = this.recordSpan(at);
-		if (kind === ERROR_KIND_ID) return { $type: ERROR_KIND_ID, $text: this.readText(at, span) } as WireNode;
-		return { $node: at, $span: span, $type: kind } as WireNode;
+		return { $node: at, $span: this.recordSpan(at), $type: this.kindAt(at) } as WireNode;
 	}
 
 	/** The cell `place` names in the record at `at`, at `item` of a list; none past the list's items. */
@@ -2731,7 +2720,7 @@ export class Arena {
 	/** The base slice of the drafted `record`, a copy of the record at `at`, whose table gets the ranges already replaced in it: a read's own bytes, with none, or those a changed record keeps, with its ranges. A draft of a live record has them over that record's (`BaseRows.staged`), any other copy its own. `undefined` for a record that has none, one that keeps its own text, and one of a read whose sides were replaced where they stood. */
 	#baseFor(record: BuiltDraft, at: number): BaseSlice | undefined {
 		const under = this.#sideUnder(at);
-		if (under === 0) return undefined;
+		if (under === 0 || this.kindAt(at) === ERROR_KIND_ID) return undefined;
 		if (this.parsed(at)) {
 			const held = this.#spanIn(under);
 			if (held === undefined || held.kept || (this.#sidesReplaced && this.#replacedOf(this.readOf(at)).length > 0)) return undefined;
@@ -3763,16 +3752,25 @@ export class Arena {
 	/** The text the record at `at` keeps beside its cells, a directive's or an opaque token's, held once more for a copy of that record; `undefined` for a record that keeps none. */
 	#keptText(at: number): Pick<BuiltSide, 'text' | 'opaqueToken'> | undefined {
 		const held = this.#spanIn(this.#sideUnder(at));
-		if (held?.kept !== true) return undefined;
+		if (held === undefined || !(held.kept || this.kindAt(at) === ERROR_KIND_ID)) return undefined;
 		this.holdText(held.entry);
 		return { text: held, opaqueToken: held.opaqueToken };
+	}
+
+	/** The text of the `ERROR` whose view is `error`: the bytes its read or the edit that carried it on left it. */
+	errorText(error: object): string {
+		const at = this.liveAt(error);
+		return this.#heldText(this.#spanIn(this.#sideUnder(at))!, at);
 	}
 
 	/** The spelling of the opaque token at `at`, a token its kind's slots don't make up; `undefined` for any other record. */
 	opaqueText(at: number): string | undefined {
 		const held = this.#spanIn(this.#sideUnder(at));
-		if (held?.opaqueToken !== true) return undefined;
-		return this.textOfFields({ kind: BLANK_KIND_ID, entry: held.entry, offset: held.span.start, length: held.span.end - held.span.start }, at);
+		return held?.opaqueToken === true ? this.#heldText(held, at) : undefined;
+	}
+
+	#heldText({ entry, span }: SideSpan, at: number): string {
+		return this.spanText(this.sourceText(entry, at), at, span);
 	}
 
 	#spanIn(side: number): HeldSpan | undefined {
@@ -3839,19 +3837,8 @@ export class Arena {
 		this.#roots.set(root, start);
 		const regions = this.#errors.get(this.sourceOf(root)) ?? NO_ERRORS;
 		const view = this.#readView(root, regions, start, OWN_LINK, -1);
-		if ((view as { readonly $errors?: unknown }).$errors === undefined) Object.assign(view, { $errors: regions });
-		if (!isRecordPosition(view)) this.#holdRootWithoutView(view, root);
-		else start.layout = view.$_layout;
+		start.layout = (view as RecordHandle).$_layout;
 		return view;
-	}
-
-	#holdRootWithoutView(view: object, at: number): void {
-		this.#rootsWithoutView.set(view, at);
-		Object.defineProperty(view, Symbol.dispose, { configurable: true, value: () => this.releaseHandle(view) });
-	}
-
-	holdsRootWithoutView(node: object): boolean {
-		return this.#rootsWithoutView.has(node);
 	}
 
 	/** The ERROR and MISSING regions of the source the node the key `node` names was parsed from, copies of a parsed node included: none for a source that parsed cleanly, nor once `read`, the source side record the node's route starts at, is freed. */
@@ -3862,7 +3849,7 @@ export class Arena {
 	}
 
 	#widthOf(kind: number): number {
-		const words = this.#views.words[kind];
+		const words = kind === ERROR_KIND_ID ? this.format.headerWords : this.#views.words[kind];
 		if (words === undefined) throw new Error(`no builder writes records of kind ${kind}, so the arena has no width for one`);
 		return words;
 	}

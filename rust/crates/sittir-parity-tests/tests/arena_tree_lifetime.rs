@@ -6,7 +6,7 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::{source, HydrateNode, RunNodes, RunTable};
+use sittir_core::arena::{source, ArenaRead as _, HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::{Nodes, Step, Visit};
 use sittir_core::options::ResolvedOptions;

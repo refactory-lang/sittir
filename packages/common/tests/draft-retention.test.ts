@@ -27,6 +27,7 @@ interface UpdateCounts {
 	readonly counted: Readonly<Record<string, Readonly<Record<string, number>>>>;
 	readonly replaced: Readonly<Record<string, number>>;
 	readonly released: Readonly<Record<string, number>>;
+	readonly errors: Readonly<Record<string, number>>;
 	readonly edited: Readonly<Record<string, number>>;
 	readonly unreleased: Readonly<Record<string, number>>;
 	readonly noted: Readonly<Record<string, number>>;
@@ -46,6 +47,10 @@ it('a view holds neither its root nor what else was read of the tree, and an upd
 
 it('nothing holds the read an update replaced whole once the updated tree is released too, in either storage', () => {
 	expect(updated().released).toEqual({ object: 0, arena: 0 });
+}, 120_000);
+
+it('a root that is one ERROR holds nothing of its read once an edit put a comment beside it and it has rendered, in either storage', () => {
+	expect(updated().errors).toEqual({ object: 0, arena: 0 });
 }, 120_000);
 
 it('an open scope keeps no note of a root that was updated and then released or placed, in either storage', () => {

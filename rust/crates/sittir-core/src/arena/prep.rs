@@ -157,15 +157,17 @@ impl<T, N: PrepareRecord<T>> PrepareRecord<T> for Box<N> {
     }
 }
 
-/// Text a record holds as a slot's content or an `ERROR` node, which
-/// prepare leaves as it is and no kind test asks.
-impl<T, S> PrepareRecord<T> for crate::verbatim::VerbatimNode<S> {
+/// Text a record holds as a slot's content, which prepare leaves as it is,
+/// or an `ERROR` node, whose sides alone it prepares; no kind test asks
+/// either.
+impl<T: Prepare + TriviaSeam + Clone + crate::trivia::FromTriviaText + 'static, S> PrepareRecord<T> for crate::verbatim::VerbatimNode<S> {
     fn claims(kind: KindId) -> bool {
-        <super::VerbatimRecord<'_> as RecordView<'_, T>>::claims(kind)
+        <super::VerbatimRecord<'_, T> as RecordView<'_, T>>::claims(kind)
     }
 
-    fn prepare_record(_: &mut RecordPrep<'_, T>, _: CellAt, _: &RenderContext<'_>) -> Result<(), RenderError> {
-        Ok(())
+    fn prepare_record(prep: &mut RecordPrep<'_, T>, at: CellAt, ctx: &RenderContext<'_>) -> Result<(), RenderError> {
+        if !matches!(at.cell, Cell::Child { .. }) { return Ok(()) }
+        RecordAt::of(prep, at, <Self as PrepareRecord<T>>::claims, |_, _| None)?.layout(&[]).prepare(prep, ctx)
     }
 
     fn takes_gaps(_: Cell) -> bool {

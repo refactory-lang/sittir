@@ -642,7 +642,7 @@ pub trait Backing<G: EngineGrammar>: Sized {
     fn error_at(&self, error: &Kid, ctx: &crate::read::ReadCtx<'_>) -> Option<crate::ErrorRead> {
         let span = ctx.span_at(error.index, error.span());
         let text = self.source().slice(span.range()).owned();
-        Some(crate::ErrorRead { text, kind: Some(ctx.stamped_kind(error.grammar, error.display)), at: self.error_origin(error, ctx)? })
+        Some(crate::ErrorRead { text, facts: self.byte_facts().of_part(span), kind: Some(ctx.stamped_kind(error.grammar, error.display)), at: self.error_origin(error, ctx)? })
     }
 
     fn read_ctx(&self) -> crate::read::ReadCtx<'_> {
@@ -1594,7 +1594,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             sites: PerCall::default(),
             bytes,
             text,
-            facts: built.byte_facts(source),
+            facts: crate::arena::ArenaRead::byte_facts(built, source),
             caches: ReadCaches::default(),
             options: &engine.options,
             store: engine.written.clone(),

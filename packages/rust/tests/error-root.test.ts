@@ -45,5 +45,21 @@ describe('an ERROR root', () => {
 			root.$update((draft: any) => draft.$trivia.with({ leading: [], trailing: [] }));
 			expect(String(rs.render(root))).toBe(source);
 		});
+
+		it(`${nodeStorage}: refuses $query and $snapshot once an edit changed it, as any other changed root does`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const root = rs.parse('impl Foo {\n  const default fn bar() -> i32 {\n    x') as any;
+			root.$update((draft: any) => draft.$trivia.with({ leading: ['// a'] }));
+			expect(() => root.$query()).toThrow('holds no parsed tree');
+			expect(() => root.$snapshot()).toThrow('holds no parsed tree');
+			root.$update((draft: any) => draft.$trivia.with({ leading: [] }));
+			expect(() => root.$snapshot()).toThrow('holds no parsed tree');
+		});
+
+		it(`${nodeStorage}: renders through the templates as its text`, async () => {
+			using rs = await createEngine(rust, { nodeStorage });
+			const source = 'impl Foo {\n  const default fn bar() -> i32 {\n    x';
+			expect(rs.diagnostics.renderTemplates(rs.parse(source))).toBe(source);
+		});
 	}
 });

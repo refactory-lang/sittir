@@ -1250,13 +1250,17 @@ The words of a side record that holds these fields and no others, in the order n
 
 A parsed record's span, or a changed record's base slice (`BaseSlice`), as its side record holds it (`decodeSideSpan`): the pool entry of its read's source (`entry`), which holds the text, and the bytes it covers there (`span`).
 
+### `packages/common/src/error-view.ts::viewingErrors`
+
+The `wrap` an arena shows its records with, for a language whose own is `wrap`: an `ERROR` record gets the view made here, any other record goes on to `wrap`. An `ERROR` belongs to no grammar, so no wrap module has a view of its kind. Its view is a record handle like any other's, with `$text` in place of slots and only the two outer sides, so an edit, a release and a render treat it as they treat every record.
+
 ### `packages/common/src/record-view.ts::opaqueTextOf`
 
 The `$verbatim` of a record's view: the spelling of an opaque token (`Arena::opaqueText`), `undefined` for one its slots make up. `required` is the word of a text the kind requires, when it has one. A token its slots make up holds an address there and an opaque one 0, so a view of the first reads that word alone and leaves the side record be.
 
 ### `packages/common/src/record-cell.ts::HeldSpan`
 
-A side record's span with whether it is the text its record keeps (`kept`, native's `SideRecord::keeps_text`): then `entry` is a pool entry of its own, which `span` covers whole, and says nothing of where the record stood. `opaqueToken` says that the record is an opaque token (native's `SideRecord::opaque_token`), whose kept text is all that is known of it: none of its slots is available.
+A side record's span with whether it is the text its record keeps (`kept`, native's `SideRecord::keeps_text`): then `entry` is a pool entry of its own, which `span` covers whole, and says nothing of where the record stood. An `ERROR` that an edit carries on keeps its text too, as its slice of the source it was read in. `opaqueToken` says that the record is an opaque token (native's `SideRecord::opaque_token`), whose kept text is all that is known of it: none of its slots is available.
 
 ### `packages/common/src/record-cell.ts::decodeSideSpan`
 
@@ -1653,10 +1657,6 @@ The address of a copy of the record at `at`, parsed or built, made with everythi
 
 The number of the allocation that the chunk of the record at `at` has now, 0 once it is freed. An address together with this number names one record for good; the address alone doesn't, since a freed chunk's number is given out again.
 
-### `packages/common/src/built-arena.ts::Arena::holdsRootWithoutView`
-
-Whether `node` is the wrapper of a parse's root whose kind has no view, and whose count it still holds. Such a root, an `ERROR`, wraps as a read row with no `$at`, so it is no handle: the arena keeps its address beside the wrapper, and `release` and the wrapper's dispose give the count back through `releaseHandle`. Releasing it drops the entry, so a second release is a no-op even once the address has been reused by a later parse.
-
 ### `packages/common/src/built-arena.ts::ArenaRecords::release`
 
 Hands the engine one release of the entry at `at` in form `held` (`NativeEngineLike.arenaRelease`), which waits to cross with the others. The arena hands over only what its count view cannot settle: a count it dropped to zero itself, tagged `dropped`, whose holdings native releases; a count at zero or saturated, which native drops; and a string or `TextRef` chunk's last count. A count above one drops in the view and crosses nothing. Because the arena drops a record's last count in its view at once, a released handle is refused at once, before its release crosses.
@@ -1868,6 +1868,10 @@ Whether a place row is a cell's (`CellPlace`): three long, with a numeric word a
 ### `packages/common/src/built-arena.ts::isFlagPlace`
 
 Whether a place row (`BuiltPlaceRow`) is a flag's: its word, its bit and its slot's storage key. A side row and a cell row have three members too, so a flag row is told apart by its numeric bit, never by its length. A flag's sides are kept at the site its word and bit name, the bit standing where a unit's item does, so the arena's one lookup between a slot's key and its site (`Arena::#slotSite`, and `Arena::#sitePlace` the other way) serves units and flags alike; `setSlot` and a copy's carry (`Arena::#carryPlace`) set the bit through it.
+
+### `packages/common/src/built-arena.ts::Arena::errorText`
+
+The text of the `ERROR` that `error` is the view of: its record's span of the source it was read in, or the slice of that source it keeps once an edit carried it on. A view that is no longer live is refused first.
 
 ### `packages/common/src/built-arena.ts::Arena::opaqueText`
 
@@ -2135,7 +2139,7 @@ Whether two values are one item of a holder in `arena`, through whichever views 
 
 ### `packages/common/src/flanks.ts::flanksBeside`
 
-What stays of a root's flanks when what stands in its file changes from `stood` to `stands`. `flanks` is the word native packs (`Flanks::word`): the gap kind before what stands first in the low byte, the one after what stands last in the next. The gap at an end stays while the same item stands at that end (`isSameItem`), and goes with it otherwise, so the end prints as the grammar's own. What stands in a file is an item with its comments, a comment where there is no item, or text that did not parse; a separator and a token the root's own form writes are neither. Two equal units are one item, and so are two equal texts that did not parse: nothing tells them apart. Where nothing stood and nothing stands, both stay. `undefined` for none left.
+What stays of a root's flanks when what stands in its file changes from `stood` to `stands`. `flanks` is the word native packs (`Flanks::word`): the gap kind before what stands first in the low byte, the one after what stands last in the next. The gap at an end stays while the same item stands at that end (`isSameItem`), and goes with it otherwise, so the end prints as the grammar's own. What stands in a file is an item with its comments, a comment where there is no item, or text that did not parse; a separator and a token the root's own form writes are neither. Two equal units are one item. In object storage so are two equal texts that did not parse, since an edit's copy of one has its text and nothing that names it; in arena storage each is a record. Where nothing stood and nothing stands, both stay. `undefined` for none left.
 
 A root holds items or inner comments, never both, so a caller gives it one of the two.
 

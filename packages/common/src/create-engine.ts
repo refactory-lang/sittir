@@ -37,6 +37,7 @@ import { guardsOf, inLanguage as inLanguageOf, kindTestOf } from './language.ts'
 import { dataBytes, metricsEnabled, recordFfi } from './metrics.ts';
 import { checkHoisted, checkInput, checkRow, checkTexts, verifyStructure, type NamedMembership } from './verify-structure.ts';
 import { Arena, type BuiltViews } from './built-arena.ts';
+import { viewingErrors } from './error-view.ts';
 import { ObjectStorage, objectsOf, type NodeData } from './object-storage.ts';
 import { isCoordinate, type TreeHandle } from './read.ts';
 import { childView } from './stored-slot.ts';
@@ -554,7 +555,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		if (built === undefined) throw new Error(ARENA_FEATURE_REFUSED);
 		const views = (records as { readonly builtViews?: BuiltViews }).builtViews;
 		if (views === undefined) throw new Error(`the record builders of language "${language.name}" export no builtViews`);
-		handle.arena = new Arena(built, hooks.wrap as (data: object, tree: TreeHandle) => unknown, handle, views);
+		handle.arena = new Arena(built, viewingErrors(hooks.wrap as (data: object, tree: TreeHandle) => unknown), handle, views);
 		handle.records = records;
 	} else handle.objects = new ObjectStorage(handle);
 	engineOpened();

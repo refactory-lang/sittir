@@ -14,6 +14,7 @@ const errorTextOf = (item: unknown): unknown => ((item as { readonly $type?: unk
 
 function stays(stood: unknown, stands: unknown, arena: Arena | undefined): boolean {
 	if (stood === stands || isSameItem(stood, stands, arena)) return true;
+	if (arena !== undefined) return false;
 	const text = errorTextOf(stood);
 	return text !== undefined && text === errorTextOf(stands);
 }

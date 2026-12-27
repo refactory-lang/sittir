@@ -257,9 +257,9 @@ pub struct TriviaText {
     /// itself, in place of any seam. A read writes none.
     pub before: Option<String>,
     pub after: Option<String>,
-    /// Those of the text's bytes, for an `ERROR` a live read seats: which of
-    /// its line breaks are a token's. An entry without them keeps each as it
-    /// is spelled.
+    /// Those of the text's bytes, for an `ERROR` a read seats, or an edit
+    /// carries on: which of its line breaks are a token's. An entry without
+    /// them keeps each as it is spelled.
     pub facts: Option<Box<crate::byte_facts::ByteFacts>>,
 }
 
@@ -906,29 +906,45 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
     }
 }
 
-/// `{ $type, $text, span? }`, the type and the text required.
+/// The facts that crossed under `$facts` beside the text `text` of `obj`
+/// (`ByteFacts::numbers`); none for a value without any.
+///
+/// # Safety
+///
+/// `obj` is an object live in `env`.
+#[cfg(feature = "napi-bindings")]
+pub(crate) unsafe fn facts_beside(env: ::napi::sys::napi_env, obj: ::napi::sys::napi_value, text: &str) -> ::napi::Result<Option<Box<crate::byte_facts::ByteFacts>>> {
+    // SAFETY: the caller's `obj` is an object live in `env`.
+    let numbers = unsafe { crate::boundary::property::<Vec<u32>>(env, obj, c"$facts")? };
+    Ok(numbers.map(|numbers| Box::new(crate::byte_facts::ByteFacts::of_numbers(&numbers, text.as_bytes()))))
+}
+
+/// `{ $type, $text, span?, $before?, $after?, $facts? }`, the type and the
+/// text required.
 #[cfg(feature = "napi-bindings")]
 impl ::napi::bindgen_prelude::FromNapiValue for TriviaText {
     unsafe fn from_napi_value(env: ::napi::sys::napi_env, napi_val: ::napi::sys::napi_value) -> ::napi::Result<Self> {
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
         let obj = unsafe { crate::boundary::object(env, napi_val)? };
+        // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
+        let text: String = unsafe { crate::boundary::required(env, obj, c"$text", "TriviaText")? };
         Ok(Self {
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             kind: unsafe { crate::boundary::required(env, obj, c"$type", "TriviaText")? },
-            // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
-            text: unsafe { crate::boundary::required(env, obj, c"$text", "TriviaText")? },
+            // SAFETY: `obj` is the object above.
+            facts: unsafe { facts_beside(env, obj, &text)? },
+            text,
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             span: unsafe { crate::boundary::property(env, obj, c"span")? },
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             before: unsafe { crate::boundary::property(env, obj, c"$before")? },
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             after: unsafe { crate::boundary::property(env, obj, c"$after")? },
-            facts: None,
         })
     }
 }
 
-/// `{ $type, $text, span?, $before?, $after? }`.
+/// `{ $type, $text, span?, $before?, $after?, $facts? }`.
 #[cfg(feature = "napi-bindings")]
 impl ::napi::bindgen_prelude::ToNapiValue for TriviaText {
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
@@ -941,6 +957,7 @@ impl ::napi::bindgen_prelude::ToNapiValue for TriviaText {
                 present(env, c"span", val.span)?,
                 present(env, c"$before", val.before)?,
                 present(env, c"$after", val.after)?,
+                present(env, c"$facts", val.facts.and_then(|facts| facts.numbers()))?,
             ])
         }
     }

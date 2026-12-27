@@ -376,7 +376,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
                 self.w.joins_next = part == ReplacedPart::Leading || self.joins_next;
             }
             if part == ReplacedPart::Trailing {
-                self.end_line();
+                self.end_line(span.start);
             }
             on_own_line &= run.gap.take_if(|(gap, _)| on_own_line && !gap.contains(&b'\n')).is_some();
             self.w.meet_run_gap(&mut run);
@@ -409,17 +409,28 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         self.w.indent_fill(run, line, toward);
     }
 
-    /// The writer holds the line end of the bytes copied last.
-    fn end_line(&mut self) {
+    /// The writer holds the line end of the bytes copied last, those before
+    /// `at`.
+    fn end_line(&mut self, at: u32) {
         let LineEnd { after, hold } = std::mem::take(&mut self.line_end);
         let mut sides = None;
         if let Some(after) = after {
             self.w.end_lines_after(after.at());
             sides = self.sides_end(after.at());
         }
-        if let Some(hold) = hold.max(sides) {
+        if let Some(hold) = hold.max(sides).max(self.error_end(at)) {
             self.w.hold_line_end(hold);
         }
+    }
+
+    /// How an `ERROR` that ends the bytes before `at` ends its line: none
+    /// where no `ERROR` does (`ByteFacts::owes_break`).
+    fn error_end(&self, at: u32) -> Option<LineHold> {
+        let facts = self.sources.byte_facts(self.base.at()).filter(|facts| !facts.is_plain())?;
+        let text = &self.source[self.span.start as usize..at as usize];
+        let blank = text.iter().rev().take_while(|&&byte| is_blank(byte)).count();
+        let end = self.span.start + crate::types::narrow(text.len() - blank);
+        facts.owes_break(Span { start: self.span.start, end }).then_some(LineHold::Terminated)
     }
 
     /// How the trailing sides of the node `at`, which are copied with it, end
@@ -540,7 +551,7 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         self.w.leaf_leading = None;
         self.end();
         self.w.boundary(self.node.at.at(), Side::After);
-        self.end_line();
+        self.end_line(self.span.end);
     }
 
     /// The node's template, with the rows `rows`, is written.

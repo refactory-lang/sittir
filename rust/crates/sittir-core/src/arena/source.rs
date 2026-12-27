@@ -113,13 +113,6 @@ impl ArenaChunks {
         self.pool_hasher.hash_one(self.entry_text(at).unwrap_or_default())
     }
 
-    /// What the writer asks of the bytes of the source whose entry is at
-    /// `at`, and of any slice of them, held as long as the entry is.
-    #[must_use]
-    pub fn byte_facts(&self, at: Address) -> &crate::byte_facts::ByteFacts {
-        self.facts.get(&at.0).unwrap_or(&crate::byte_facts::PLAIN)
-    }
-
     /// Keeps `facts` with the source's entry at `at`, found as it was
     /// parsed, unless they are plain. An entry another read of the same
     /// text left holds the same ones.

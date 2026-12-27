@@ -21,6 +21,8 @@ pub enum VerbatimNode<T> {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ErrorNode<T> {
     pub text: String,
+    /// Those of the text's bytes (`TriviaText::facts`).
+    pub facts: Option<Box<crate::byte_facts::ByteFacts>>,
     pub layout: Option<Box<NodeLayout<T>>>,
 }
 
@@ -45,16 +47,19 @@ impl<T: HeapBytes> HeapBytes for VerbatimNode<T> {
 
 impl<T: HeapBytes> HeapBytes for ErrorNode<T> {
     fn heap_bytes(&self) -> usize {
-        let Self { text, layout } = self;
-        text.heap_bytes() + layout.heap_bytes()
+        let Self { text, facts, layout } = self;
+        text.heap_bytes() + facts.heap_bytes() + layout.heap_bytes()
     }
 }
 
 impl<T: Render + TriviaSeam> Render for VerbatimNode<T> {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         match self {
-            Self::Error(error) if error.layout.is_some() => NodeLayout::render(error.layout.as_deref(), Some(KindId::ERROR), TriviaRole::Owner, w, |w| w.text(&error.text)),
-            _ => w.text(self.text()),
+            Self::Error(error) => {
+                let body = |w: &mut dyn RenderSink| crate::trivia::TriviaText::write(KindId::ERROR, error.text.as_bytes(), error.facts.as_deref(), w);
+                if error.layout.is_some() { NodeLayout::render(error.layout.as_deref(), Some(KindId::ERROR), TriviaRole::Owner, w, body) } else { body(w) }
+            }
+            Self::Text(text) => w.text(text),
         }
     }
 }
@@ -81,7 +86,9 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue for Verba
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
         let (text, layout) = unsafe { (crate::boundary::property::<String>(env, napi_val, c"$text")?, crate::boundary::property(env, napi_val, c"$_layout")?) };
         let text = text.ok_or_else(|| ::napi::Error::from_reason("verbatim text arrives as a string, or as an object carrying $text"))?;
-        Ok(Self::Error(Box::new(ErrorNode { text, layout })))
+        // SAFETY: the object `napi_val` had a `$text`.
+        let facts = unsafe { crate::trivia::facts_beside(env, napi_val, &text)? };
+        Ok(Self::Error(Box::new(ErrorNode { text, facts, layout })))
     }
 }
 

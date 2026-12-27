@@ -1092,7 +1092,7 @@ mod tests {
 
     #[test]
     fn an_error_a_call_gives_renders_between_its_sides() {
-        let error = |layout| crate::VerbatimNode::Error(Box::new(crate::ErrorNode { text: "@@".to_owned(), layout }));
+        let error = |layout| crate::VerbatimNode::Error(Box::new(crate::ErrorNode { text: "@@".to_owned(), facts: None, layout }));
         let text = |node: crate::VerbatimNode<MockTrivia>| render_with(|w| node.render(w));
         assert_eq!(text(error(owner("", &["// a"], &["/* b */"], true).layout)), "// a\n@@ /* b */");
         assert_eq!((text(error(None)), text(crate::VerbatimNode::Text("@@".to_owned()))), ("@@".to_owned(), "@@".to_owned()));

@@ -5,7 +5,8 @@
 // apart. `replaced` reports the same for the read an update replaced whole,
 // once the tree has rendered: in object storage by its tree's token, in arena
 // storage by whether its root's record still holds a count; `released` is its
-// control, the same once the updated tree is released too. `edited` reports the
+// control, the same once the updated tree is released too. `errors` reports it
+// for a root that is one ERROR and got a comment beside it. `edited` reports the
 // same for the read whose function a changed copy was made from, every slot of
 // the copy built, once the read is released, and `unreleased` is its control,
 // the same while the read is kept. `noted` reports how
@@ -93,11 +94,21 @@ function replacedRead(root: any, keep: boolean): { readonly kept: unknown; reado
 	return { kept: keep ? root : undefined, alive };
 }
 
+const UNPARSED = 'impl A {\n  const default fn b() {\n    // c';
+
+function changedError(root: any): { readonly kept: unknown; readonly alive: () => boolean } {
+	const alive = readHeld(root);
+	root.$update((draft: any) => draft.$trivia.with({ trailing: ['// d'] }));
+	if (String(root) !== `${UNPARSED}\n// d\n`) throw new Error(`the changed ERROR rendered ${String(root)}`);
+	return { kept: root, alive };
+}
+
 const counted: Record<string, Record<string, number>> = {};
 const replaced: Record<string, number> = {};
 const noted: Record<string, number> = {};
 const UNRELATED = 3000;
 const released: Record<string, number> = {};
+const errors: Record<string, number> = {};
 const edited: Record<string, number> = {};
 const unreleased: Record<string, number> = {};
 for (const nodeStorage of ['object', 'arena'] as const) {
@@ -117,6 +128,9 @@ for (const nodeStorage of ['object', 'arena'] as const) {
 	replaced[nodeStorage] = await stillAlive(kept);
 	if (kept.some((made) => made.kept === undefined)) throw new Error('an updated root was not kept');
 	released[nodeStorage] = await stillAlive(updated(false));
+	const unparsed = Array.from({ length: TREES }, () => changedError(engine.parse(UNPARSED)));
+	errors[nodeStorage] = await stillAlive(unparsed);
+	if (unparsed.some((made) => made.kept === undefined)) throw new Error('a changed ERROR root was not kept');
 	const changed = (keep: boolean): ReturnType<typeof editedRead>[] => Array.from({ length: TREES }, () => editedRead(engine.parse('fn a() {}\nfn b() {}\n'), keep));
 	for (const [counts, copies] of [[edited, changed(false)], [unreleased, changed(true)]] as const) {
 		counts[nodeStorage] = await stillAlive(copies);
@@ -139,4 +153,4 @@ for (const nodeStorage of ['object', 'arena'] as const) {
 		if (holders.length !== TREES) throw new Error('the placed roots were not kept');
 	}
 }
-console.log(JSON.stringify({ trees: TREES, counted, replaced, released, edited, unreleased, noted }));
+console.log(JSON.stringify({ trees: TREES, counted, replaced, released, errors, edited, unreleased, noted }));

@@ -115,6 +115,49 @@ impl ByteFacts {
         Self { inside, spelling: self.spelling, owes: if self.owes_break(span) { vec![span.end - span.start] } else { Vec::new() } }
     }
 
+    /// The facts of a text of its own (`of_part`) as the numbers they cross
+    /// to JavaScript as, beside that text; none for plain ones. The first is
+    /// how its breaks outside tokens are spelled, with `OWES` where what is
+    /// written after the text starts a new line. Two follow for each break
+    /// inside a token: its offset, and what it is.
+    #[must_use]
+    pub fn numbers(&self) -> Option<Vec<u32>> {
+        if self.is_plain() {
+            return None;
+        }
+        let spelling = match self.spelling {
+            BreakSpelling::Lf => 0,
+            BreakSpelling::Crlf => 1,
+            BreakSpelling::Other => 2,
+        };
+        let mut numbers = vec![spelling | if self.owes.is_empty() { 0 } else { Self::OWES }];
+        numbers.extend(self.inside.iter().flat_map(|found| [found.at, u32::from(found.kept) | u32::from(found.line) << 1]));
+        Some(numbers)
+    }
+
+    /// The facts of `text` that `numbers` gave, without a break where `text`
+    /// has none.
+    #[must_use]
+    pub fn of_numbers(numbers: &[u32], text: &[u8]) -> Self {
+        let Some((&first, breaks)) = numbers.split_first() else { return PLAIN.clone() };
+        let spelling = match first & !Self::OWES {
+            0 => BreakSpelling::Lf,
+            1 => BreakSpelling::Crlf,
+            _ => BreakSpelling::Other,
+        };
+        let mut inside: Vec<_> = breaks
+            .as_chunks()
+            .0
+            .iter()
+            .map(|&[at, what]| TokenBreak { at, kept: what & 1 != 0, line: what & 2 != 0 })
+            .filter(|found| matches!(text.get(found.at as usize), Some(b'\n' | b'\r')))
+            .collect();
+        inside.sort_unstable_by_key(|found| found.at);
+        Self { inside, spelling, owes: if first & Self::OWES == 0 { Vec::new() } else { vec![narrow(text.len())] } }
+    }
+
+    const OWES: u32 = 1 << 2;
+
     fn within(&self, span: Span) -> &[TokenBreak] {
         let from = self.inside.partition_point(|found| found.at < span.start);
         let to = self.inside.partition_point(|found| found.at < span.end);
@@ -333,5 +376,33 @@ impl<'s> Tokens<'s> {
     fn pass(&mut self, to: u32) {
         let rest = self.source.get(to as usize..).unwrap_or_default();
         self.next = to + narrow(rest.iter().position(|&byte| is_break(byte)).unwrap_or(rest.len()));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_facts_of_a_text_cross_as_numbers_and_come_back_the_same() {
+        let text = b"a \"p\r\nq\"\r\n// c";
+        let inside = vec![TokenBreak { at: 5, kept: true, line: true }, TokenBreak { at: 9, kept: false, line: false }];
+        for spelling in [BreakSpelling::Lf, BreakSpelling::Crlf, BreakSpelling::Other] {
+            for owes in [Vec::new(), vec![narrow(text.len())]] {
+                for inside in [Vec::new(), inside.clone()] {
+                    let facts = ByteFacts { inside, spelling, owes: owes.clone() };
+                    let numbers = facts.numbers();
+                    assert_eq!(numbers.is_none(), facts.is_plain(), "only plain facts cross as none: {facts:?}");
+                    assert_eq!(ByteFacts::of_numbers(&numbers.unwrap_or_default(), text), facts);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn numbers_that_name_no_line_break_of_the_text_are_left_out() {
+        let facts = ByteFacts::of_numbers(&[ByteFacts::OWES, 3, 1, 1, 3, 99, 1, 0], b"a\nbcd");
+        assert_eq!(facts, ByteFacts { inside: vec![TokenBreak { at: 1, kept: true, line: true }], spelling: BreakSpelling::Lf, owes: vec![5] });
+        assert!(facts.owes_break(Span { start: 0, end: 5 }));
     }
 }

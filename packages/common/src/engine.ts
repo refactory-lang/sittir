@@ -17,7 +17,7 @@ import type {
 } from '@sittir/types';
 import { decodeIndex, decodeTree, readObject, type NodeLayoutWire, type ReadIdentity, type TreeHandle, type TriviaSideName } from './read.ts';
 import { coordinateOf, holdParsedTree, indexOf, namedReads, nameNativeTrees, rootEdges, toNodeData, type CrossedNode, type KindView, type ReadOutput } from './node-data.ts';
-import { mintTreeToken, nativeHandleOf, nativeTreeOf, registerTree, treeOf, treeTokenOf, writableTreeOf, type NativeTree, type TreeToken } from './tree-token.ts';
+import { mintTreeToken, nativeHandleOf, nativeTreeOf, registerTree, treeTokenOf, writableTreeOf, type NativeTree, type TreeToken } from './tree-token.ts';
 import type { DescendantBatch, TreeQuery } from './query.ts';
 import { ParseErrors } from './parse-errors.ts';
 import { cellFormatOf, type CellFormat } from './record-cell.ts';
@@ -868,9 +868,7 @@ export function createNativeEngine<
 				},
 
 				release(node) {
-					const read = treeOf(node)?.arena;
-					const arena = handleArenaOf(node) ?? (read?.holdsRootWithoutView(node) ? read : undefined);
-					arena?.releaseHandle(node);
+					handleArenaOf(node)?.releaseHandle(node);
 				},
 
 				dispose() {
