@@ -43,7 +43,7 @@ export function checkHoisted(row: StructureRow, property: string, values: readon
 
 export function checkInput(row: StructureRow, args: readonly unknown[], declared: readonly string[] | undefined = row.config, membership?: NamedMembership, own?: number): void {
 	const head = args[0];
-	if (declared !== undefined && isNodeValue(head)) throw new TypeError(`${row.kind}: takes a config, not a node of kind ${membership?.nameOf?.(head.$type) ?? head.$type}`);
+	if (declared !== undefined && head !== undefined && head !== null && !isConfigInput(head)) throw new TypeError(`${row.kind}: takes a config, not ${describeInput(head, membership)}`);
 	if (declared !== undefined && isConfigInput(head)) refuseUndeclared(row, head, declared, 'config key');
 	else if (row.lists !== undefined) checkSpreadKeys(row, args, own);
 	if (membership !== undefined) {
@@ -54,6 +54,12 @@ export function checkInput(row: StructureRow, args: readonly unknown[], declared
 		const absent = listInput(args, slot, arrival, own).findIndex((item) => item === undefined || item === null);
 		if (absent >= 0) throw new Error(`${row.kind}.${slot}: absent item at index ${absent}`);
 	}
+}
+
+function describeInput(value: unknown, membership: NamedMembership | undefined): string {
+	if (isNodeValue(value)) return `a node of kind ${membership?.nameOf?.(value.$type) ?? value.$type}`;
+	if (Array.isArray(value)) return 'an array';
+	return typeof value === 'string' ? `the string '${value}'` : `the ${typeof value} ${String(value)}`;
 }
 
 function slotInput(row: StructureRow, args: readonly unknown[], property: string, own: number | undefined): readonly unknown[] {

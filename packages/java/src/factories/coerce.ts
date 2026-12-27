@@ -5688,10 +5688,10 @@ export function coerceToDecimalIntegerLiteral(
 		currentHandle()?.admitOwn?.(TSKindId.DecimalIntegerLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalIntegerLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.DecimalIntegerLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.DecimalIntegerLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.DecimalIntegerLiteral, [_cfg], undefined, true);
 	return F.buildDecimalIntegerLiteral({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -5730,10 +5730,10 @@ export function coerceToHexIntegerLiteral(
 		currentHandle()?.admitOwn?.(TSKindId.HexIntegerLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildHexIntegerLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.HexIntegerLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.HexIntegerLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.HexIntegerLiteral, [_cfg], undefined, true);
 	return F.buildHexIntegerLiteral(
 		{
 			content:
@@ -5765,10 +5765,10 @@ export function coerceToOctalIntegerLiteral(
 		currentHandle()?.admitOwn?.(TSKindId.OctalIntegerLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildOctalIntegerLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.OctalIntegerLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.OctalIntegerLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.OctalIntegerLiteral, [_cfg], undefined, true);
 	return F.buildOctalIntegerLiteral({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -5807,10 +5807,10 @@ export function coerceToBinaryIntegerLiteral(
 		currentHandle()?.admitOwn?.(TSKindId.BinaryIntegerLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildBinaryIntegerLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.BinaryIntegerLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.BinaryIntegerLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.BinaryIntegerLiteral, [_cfg], undefined, true);
 	return F.buildBinaryIntegerLiteral(
 		{
 			content:
@@ -5842,10 +5842,10 @@ export function coerceToHexFloatingPointLiteral(
 		currentHandle()?.admitOwn?.(TSKindId.HexFloatingPointLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildHexFloatingPointLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.HexFloatingPointLiteral, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.HexFloatingPointLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.HexFloatingPointLiteral, [_cfg], undefined, true);
 	return F.buildHexFloatingPointLiteral({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -8851,13 +8851,13 @@ export function coerceToDecimalFloatingPointLiteralPoint(
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralPoint, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_decimal_floating_point_literal_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'DecimalFloatingPointLiteralPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.DecimalFloatingPointLiteralPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralPoint, [_cfg], undefined, true);
 	return F.buildDecimalFloatingPointLiteralPoint(
 		{
 			integer:
@@ -8912,13 +8912,13 @@ export function coerceToDecimalFloatingPointLiteralLeadingPoint(
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralLeadingPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralLeadingPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_decimal_floating_point_literal_leading_point(numberText('float', '', input), options) ??
 			_refuse(input, 'DecimalFloatingPointLiteralLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.DecimalFloatingPointLiteralLeadingPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralLeadingPoint, [_cfg], undefined, true);
 	return F.buildDecimalFloatingPointLiteralLeadingPoint(
 		{
 			fraction:
@@ -8969,13 +8969,13 @@ export function coerceToDecimalFloatingPointLiteralScientific(
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralScientific, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralScientific>;
 	}
-	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralScientific, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_decimal_floating_point_literal_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'DecimalFloatingPointLiteralScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.DecimalFloatingPointLiteralScientific.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralScientific, [_cfg], undefined, true);
 	return F.buildDecimalFloatingPointLiteralScientific(
 		{
 			integer:
@@ -9016,10 +9016,10 @@ export function coerceToDecimalFloatingPointLiteralSuffixed(
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralSuffixed, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralSuffixed>;
 	}
-	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralSuffixed, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.DecimalFloatingPointLiteralSuffixed.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralSuffixed, [_cfg], undefined, true);
 	return F.buildDecimalFloatingPointLiteralSuffixed({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'

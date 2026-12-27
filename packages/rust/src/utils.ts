@@ -3656,6 +3656,7 @@ export const structure: StructureTable = Object.freeze({
 		folds: [['_end', 'range_expression_upper_bounded.end', 260, ['scoped_identifier']]],
 		config: ['end']
 	},
+	398: { kind: 'range_expression_unbounded', config: [] },
 	399: {
 		kind: 'expression_statement_terminated',
 		required: [['_expression', 'expression']],

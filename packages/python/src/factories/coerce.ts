@@ -11115,13 +11115,13 @@ export function coerceToFloatPoint(
 		currentHandle()?.admitOwn?.(TSKindId.FloatPoint, input);
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'FloatPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatPoint, [_cfg], undefined, true);
 	return F.buildFloatPoint(
 		{
 			integer:
@@ -11173,13 +11173,13 @@ export function coerceToFloatLeadingPoint(
 		currentHandle()?.admitOwn?.(TSKindId.FloatLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_leading_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'FloatLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatLeadingPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [_cfg], undefined, true);
 	return F.buildFloatLeadingPoint(
 		{
 			integer:
@@ -11230,13 +11230,13 @@ export function coerceToFloatScientific(
 		currentHandle()?.admitOwn?.(TSKindId.FloatScientific, input);
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatScientific, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'FloatScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatScientific.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatScientific, [_cfg], undefined, true);
 	return F.buildFloatScientific(
 		{
 			integer:

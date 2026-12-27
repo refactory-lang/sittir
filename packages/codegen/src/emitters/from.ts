@@ -492,20 +492,22 @@ function emitBranchFrom(
 						? false
 						: (numericSlotShape(bareContent) ?? 'text');
 			emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap), bareKind);
-			body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config'));
+			if (cfg === 'input') body.push(...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config'));
 		}
 		if (bareInterior !== undefined) {
 			const shape = bareInterior.number;
 			const text = shape === undefined ? 'input' : `numberText(${numberTextArgs(shape)}, input)`;
 			body.push(
 				`  if (typeof input === 'string'${shape === undefined ? '' : ` || ${numberInputTest('input')}`}) return ${functions.lexed(node.kind)}(${text}${optionsArg}) ?? _refuse(input, ${asciiJson(typeName)}, 'the text of its kind');`,
-				`  const _cfg = input as T.${typeName}.LooseConfig;`
+				`  const _cfg = input as T.${typeName}.LooseConfig;`,
+				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
 			);
 		}
 		if (bareContent !== undefined) {
 			const bareShape = numericSlotShape(bareContent);
 			body.push(
-				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`
+				`  const _cfg = (typeof input === 'string'${bareShape === undefined ? '' : ` || ${numberInputTest('input')}`} ? { ${bareContent.propertyName}: input } : input) as T.${typeName}.LooseConfig;`,
+				...admitStatement(node.kind, nodeMap, kindEntries, '[_cfg]', 'config')
 			);
 		}
 		if (canDirectFactoryCall) {
@@ -575,6 +577,7 @@ function emitBranchFrom(
 	} else {
 		emitBranchUntypedNodePassthrough(body, inputOptional, typeName, returnOwnNode(node, returnType, kindEntries, nodeMap));
 		body.push(
+			...admitStatement(node.kind, nodeMap, kindEntries, '[input]', 'config'),
 			classifyFactoryShape(node, nodeMap) === 'nullary'
 				? `  return ${factory}();`
 				: `  return ${factory}(input as Parameters<typeof ${factory}>[0]${optionsArg});`
