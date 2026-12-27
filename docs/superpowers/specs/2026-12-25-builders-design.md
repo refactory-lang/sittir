@@ -7,7 +7,7 @@ What a builder takes, what a node gives back, and what neither lets you write.
 | section | state |
 | --- | --- |
 | [1. A builder never writes wrong code](#1-a-builder-never-writes-wrong-code) | the principle. Keys, slots and texts are checked today |
-| [2. What a builder is given](#2-what-a-builder-is-given) | built, except most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
+| [2. What a builder is given](#2-what-a-builder-is-given) | built, except [a direct value](#a-direct-value) beside optional slots ([issue 1769](https://github.com/refactory-lang/sittir/issues/1769)), most of [what a kind may write around a node](#what-a-kind-may-write-around-it), and the slots of a draft, which still take what a setter takes ([issue 1726](https://github.com/refactory-lang/sittir/issues/1726)) |
 | [3. Groups sit on their parent](#3-groups-sit-on-their-parent) | built |
 | [4. Optional branches and arms](#4-optional-branches-and-arms) | built, except [a node's type knows its arm](#a-nodes-type-knows-its-arm) ([plan](../plans/2026-12-02-arm-shapes.md)) |
 | [5. A parent that is only a choice](#5-a-parent-that-is-only-a-choice) | built |
@@ -64,6 +64,15 @@ Comments and tests cite these rules by number, so the numbers stay.
 | 7 | nothing | nothing | whatever the strict surface lets you leave out. A builder whose slots can all be left out is called with no argument |
 
 Rule 2 chose a keyword or an enum member from a text or a number. It is gone.
+
+### A direct value
+
+A builder that needs one slot takes that slot's value itself, beside its config. So does a kind or a form with one slot (the user, 2026-12-22), and one with optional slots beside the needed one (the user, 2026-12-26: "Single slot + optionals should permit a direct parameter"). `importStatement('json')` is `importStatement({ names: 'json' })`, and typescript's `newExpression('Foo')` is `new Foo`.
+
+- **It is one value,** and it becomes what the config's slot makes of it: a text, a number, a node, a kind id or an array.
+- **A plain object is always the builder's own config.** A config for what the slot holds stands under the slot's name, so nothing is guessed from an object's keys.
+- **A slot the config may leave out isn't needed,** also where the grammar requires it and a default fills it.
+- **Beside optional slots, only the default builders take it** (the user, 2026-12-26). The strict and the portable ones take their config.
 
 ### Enum members, words and numbers
 
@@ -244,7 +253,7 @@ edits: {
 - **What a form fixes has no setter:** "the form 'defines'" (the user, 2026-11-15). Its builder returns the kind's node with each fixed slot narrowed to what the form sets (the user, 2026-12-23: "Yes, per form"). A read gives the kind.
 - **The default form.** `{ default: 'dot' }` names it. The bare builder then takes the config with the fixed slots or without them, all together; a loose call that gives only some of them is refused. A kind without a declared default needs them all. `T.X.Config` is the bare builder's config.
 - **A form is added beside the kind's other routes,** never instead of them. A form with the name of a route or of a place on the kind fails generation.
-- **A form that leaves one slot takes that slot's value,** as a kind with one slot does (the user, 2026-12-22): csharp's `prefixUnaryExpression.bang(x)`, typescript's `objectType.curly(a, b)`. The loose surface takes the config too, and a bare builder whose default leaves one slot takes the value, or the config with the fixed slot. This also holds for the forms named after a token.
+- **A form that leaves one slot takes that slot's value,** as a kind with one slot does ([a direct value](#a-direct-value)): csharp's `prefixUnaryExpression.bang(x)`, typescript's `objectType.curly(a, b)`. The loose surface takes the config too, and a bare builder whose default leaves one slot takes the value, or the config with the fixed slot. This also holds for the forms named after a token.
 - **One name per form.** A token that a declared form fixes gets no second form named after the token (the user, 2026-12-22).
 - **An edited kind keeps its place in the rule order.** Naming a kind that a step made in `edits` moves no kind id.
 
