@@ -4,10 +4,12 @@ import type {
 	ArmInput,
 	BuildInput,
 	PathInput,
+	StatedInput,
 	StructureInput,
 	TailInput,
 	Text,
-	Unmapped
+	Unmapped,
+	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { TypeScriptMap, Pair$465 } from './map.js';
 import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
@@ -53,7 +55,7 @@ const onlyOf = <T>(owner: string, items: ReadonlyArray<T>): T => {
 	return item;
 };
 const sitsIn = (value: unknown, paths: ReadonlyArray<unknown>, kinds: ReadonlyArray<unknown>): boolean => {
-	if (typeof value !== 'object' || value === null) return kinds.includes(value);
+	if (typeof value !== 'object' || value === null) return typeof value === 'string' && kinds.includes(value);
 	const held: {
 		readonly $path?: unknown;
 		readonly $type?: unknown;
@@ -1182,6 +1184,7 @@ type _I3 =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
@@ -1209,7 +1212,7 @@ type _I3 =
 	| TypeScriptMap['nodes']['type.expression.collection.list']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.collection.object']
@@ -3174,6 +3177,7 @@ type _I14 =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
@@ -3201,7 +3205,7 @@ type _I14 =
 	| TypeScriptMap['nodes']['type.expression.collection.list']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.collection.object']
@@ -6466,8 +6470,8 @@ type _I44 =
 			declaration_member_method_static_public$Slots
 	  >
 	| TypeScriptMap['nodes']['declaration.member.method.static.public']
-	| ArmInput<BuildInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$291$Slots>
-	| ArmInput<TailInput<TypeScriptMap, 'element.pair', 'pair', 'pair'>, element_pair$291$Slots>
+	| ArmInput<BuildInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
+	| ArmInput<TailInput<TypeScriptMap, 'element.pair', 'pair', 'pair'>, element_pair$Slots>
 	| TypeScriptMap['nodes']['element.pair']
 	| ArmInput<BuildInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'element.spread', 'spread'>, element_spread$Slots>
@@ -9420,6 +9424,7 @@ type _I74 =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
@@ -9435,7 +9440,7 @@ type _I74 =
 	| TypeScriptMap['nodes']['type.expression.collection.list']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.collection.object']
@@ -9602,6 +9607,7 @@ type _I75 =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
@@ -9623,7 +9629,7 @@ type _I75 =
 	| TypeScriptMap['nodes']['type.expression.collection.list']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.collection.object']
@@ -9800,6 +9806,7 @@ type _I78 =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.call.import'>, type_expression_call_import$Slots>
 	| ArmInput<TailInput<TypeScriptMap, 'type.expression.call.import', 'import'>, type_expression_call_import$Slots>
@@ -9809,7 +9816,7 @@ type _I78 =
 	| TypeScriptMap['nodes']['type.expression.collection.list']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.collection.object']
@@ -9981,6 +9988,7 @@ type _I81 =
 	| TailInput<TypeScriptMap, 'literal.number.negative', 'negative'>
 	| TypeScriptMap['nodes']['literal.number.negative']
 	| BuildInput<TypeScriptMap, 'literal.string'>
+	| TailInput<TypeScriptMap, 'literal.string', 'string'>
 	| TypeScriptMap['nodes']['literal.string']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.declaration.type_parameter'>, type_declaration_type_parameter$Slots>
 	| ArmInput<
@@ -10008,7 +10016,7 @@ type _I81 =
 	| TypeScriptMap['nodes']['type.expression.collection.list']
 	| ArmInput<BuildInput<TypeScriptMap, 'type.expression.collection.object'>, type_expression_collection_object$Slots>
 	| ArmInput<
-			TailInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+			TailInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 			type_expression_collection_object$Slots
 	  >
 	| TypeScriptMap['nodes']['type.expression.collection.object']
@@ -10940,7 +10948,7 @@ type declaration_variable_reassignable_function_scoped$440$Slots = {
 type declaration_variable_reassignable_function_scoped$444$Slots = {
 	readonly declarators: declaration_variable_reassignable_function_scoped$444_declarators$Item;
 };
-type element_pair$291$Slots = {
+type element_pair$Slots = {
 	readonly key: element_pair$291_key$Item;
 	readonly value: element_pair$291_value$Item;
 };
@@ -12377,6 +12385,7 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -12396,7 +12405,7 @@ const attribute$283_typeArguments$item = (value: attribute$Slots['typeArguments'
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -12836,7 +12845,7 @@ const clause_case_switch$228_labels$only = (
 	if (item === undefined) return undefined;
 	return clause_case_switch$228_labels(item);
 };
-type clause_case_switch$228_statements$Item = _I5;
+type clause_case_switch$228_statements$Item = _I5 | TypeScriptMap['wrappers']['clause.case.switch']['statements'];
 const clause_case_switch$228_statements = (value: clause_case_switch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -12885,7 +12894,7 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 				value,
 				[
 					205, 206, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 244, 247, 249, 300,
-					309, 310, 311, 315, 317, 320
+					308, 309, 310, 311, 315, 317, 320
 				]
 			)
 		)
@@ -13416,7 +13425,7 @@ const clause_case_switch$228_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
-type clause_case_switch$229_statements$Item = _I5;
+type clause_case_switch$229_statements$Item = _I5 | TypeScriptMap['wrappers']['clause.case.switch']['statements'];
 const clause_case_switch$229_statements = (value: clause_case_switch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -13465,7 +13474,7 @@ const clause_case_switch$229_statements = (value: clause_case_switch$Slots['stat
 				value,
 				[
 					205, 206, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 244, 247, 249, 300,
-					309, 310, 311, 315, 317, 320
+					308, 309, 310, 311, 315, 317, 320
 				]
 			)
 		)
@@ -14028,7 +14037,7 @@ const clause_catch$230_name = (value: clause_catch$Slots['name']) => {
 			return unbuilt('clause.catch.name', value);
 	}
 };
-type clause_catch$230_statements$Item = _I7;
+type clause_catch$230_statements$Item = _I7 | TypeScriptMap['wrappers']['clause.catch']['statements'];
 const clause_catch$230_statements = (value: clause_catch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -14077,7 +14086,7 @@ const clause_catch$230_statements = (value: clause_catch$Slots['statements']) =>
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -14795,6 +14804,7 @@ const clause_catch$230_type = (value: clause_catch$Slots['type']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -14814,7 +14824,7 @@ const clause_catch$230_type = (value: clause_catch$Slots['type']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -15215,6 +15225,7 @@ const clause_implements$307_types = (value: clause_implements$Slots['types']) =>
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -15234,7 +15245,7 @@ const clause_implements$307_types = (value: clause_implements$Slots['types']) =>
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -15674,6 +15685,7 @@ const declaration_function$247_returnType = (value: declaration_function$Slots['
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -15693,7 +15705,7 @@ const declaration_function$247_returnType = (value: declaration_function$Slots['
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -15776,7 +15788,7 @@ const declaration_function$247_returnType = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.returnType', value);
 	}
 };
-type declaration_function$247_statements$Item = _I7;
+type declaration_function$247_statements$Item = _I7 | TypeScriptMap['wrappers']['declaration.function']['statements'];
 const declaration_function$247_statements = (value: declaration_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -15825,7 +15837,7 @@ const declaration_function$247_statements = (value: declaration_function$Slots['
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -16745,6 +16757,7 @@ const declaration_function$249_returnType = (value: declaration_function$Slots['
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -16764,7 +16777,7 @@ const declaration_function$249_returnType = (value: declaration_function$Slots['
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -16847,7 +16860,7 @@ const declaration_function$249_returnType = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.returnType', value);
 	}
 };
-type declaration_function$249_statements$Item = _I7;
+type declaration_function$249_statements$Item = _I7 | TypeScriptMap['wrappers']['declaration.function']['statements'];
 const declaration_function$249_statements = (value: declaration_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16896,7 +16909,7 @@ const declaration_function$249_statements = (value: declaration_function$Slots['
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -17816,6 +17829,7 @@ const declaration_function_signature$300_returnType = (value: declaration_functi
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -17835,7 +17849,7 @@ const declaration_function_signature$300_returnType = (value: declaration_functi
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -18714,7 +18728,9 @@ const declaration_member_accessor_getter$470_name$computedPropertyName = (value:
 			);
 	}
 };
-type declaration_member_accessor_getter$470_statements$Item = _I7;
+type declaration_member_accessor_getter$470_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter']['statements'];
 const declaration_member_accessor_getter$470_statements = (
 	value: declaration_member_accessor_getter$Slots['statements']
 ) => {
@@ -18765,7 +18781,7 @@ const declaration_member_accessor_getter$470_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -19486,6 +19502,7 @@ const declaration_member_accessor_getter$470_type = (value: declaration_member_a
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -19505,7 +19522,7 @@ const declaration_member_accessor_getter$470_type = (value: declaration_member_a
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -20006,7 +20023,9 @@ const declaration_member_accessor_getter_private$470_name$computedPropertyName =
 			);
 	}
 };
-type declaration_member_accessor_getter_private$470_statements$Item = _I7;
+type declaration_member_accessor_getter_private$470_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter.private']['statements'];
 const declaration_member_accessor_getter_private$470_statements = (
 	value: declaration_member_accessor_getter_private$Slots['statements']
 ) => {
@@ -20057,7 +20076,7 @@ const declaration_member_accessor_getter_private$470_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -20781,6 +20800,7 @@ const declaration_member_accessor_getter_private$470_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -20800,7 +20820,7 @@ const declaration_member_accessor_getter_private$470_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -21301,7 +21321,9 @@ const declaration_member_accessor_getter_protected$470_name$computedPropertyName
 			);
 	}
 };
-type declaration_member_accessor_getter_protected$470_statements$Item = _I7;
+type declaration_member_accessor_getter_protected$470_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter.protected']['statements'];
 const declaration_member_accessor_getter_protected$470_statements = (
 	value: declaration_member_accessor_getter_protected$Slots['statements']
 ) => {
@@ -21352,7 +21374,7 @@ const declaration_member_accessor_getter_protected$470_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -22076,6 +22098,7 @@ const declaration_member_accessor_getter_protected$470_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -22095,7 +22118,7 @@ const declaration_member_accessor_getter_protected$470_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -22596,7 +22619,9 @@ const declaration_member_accessor_getter_public$470_name$computedPropertyName = 
 			);
 	}
 };
-type declaration_member_accessor_getter_public$470_statements$Item = _I7;
+type declaration_member_accessor_getter_public$470_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter.public']['statements'];
 const declaration_member_accessor_getter_public$470_statements = (
 	value: declaration_member_accessor_getter_public$Slots['statements']
 ) => {
@@ -22647,7 +22672,7 @@ const declaration_member_accessor_getter_public$470_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -23371,6 +23396,7 @@ const declaration_member_accessor_getter_public$470_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -23390,7 +23416,7 @@ const declaration_member_accessor_getter_public$470_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -24000,6 +24026,7 @@ const declaration_member_accessor_getter_signature$473_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -24019,7 +24046,7 @@ const declaration_member_accessor_getter_signature$473_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -24629,6 +24656,7 @@ const declaration_member_accessor_getter_signature_abstract$478_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -24648,7 +24676,7 @@ const declaration_member_accessor_getter_signature_abstract$478_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -25258,6 +25286,7 @@ const declaration_member_accessor_getter_signature_abstract_private$478_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -25277,7 +25306,7 @@ const declaration_member_accessor_getter_signature_abstract_private$478_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -25889,6 +25918,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$478_type =
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -25908,7 +25938,7 @@ const declaration_member_accessor_getter_signature_abstract_protected$478_type =
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -26518,6 +26548,7 @@ const declaration_member_accessor_getter_signature_abstract_public$478_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -26537,7 +26568,7 @@ const declaration_member_accessor_getter_signature_abstract_public$478_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -27147,6 +27178,7 @@ const declaration_member_accessor_getter_signature_private$473_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -27166,7 +27198,7 @@ const declaration_member_accessor_getter_signature_private$473_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -27776,6 +27808,7 @@ const declaration_member_accessor_getter_signature_protected$473_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -27795,7 +27828,7 @@ const declaration_member_accessor_getter_signature_protected$473_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -28405,6 +28438,7 @@ const declaration_member_accessor_getter_signature_public$473_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -28424,7 +28458,7 @@ const declaration_member_accessor_getter_signature_public$473_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -28974,7 +29008,9 @@ const declaration_member_accessor_setter$471_parameter = (
 			return unbuilt('declaration.member.accessor.setter.parameter', value);
 	}
 };
-type declaration_member_accessor_setter$471_statements$Item = _I7;
+type declaration_member_accessor_setter$471_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter']['statements'];
 const declaration_member_accessor_setter$471_statements = (
 	value: declaration_member_accessor_setter$Slots['statements']
 ) => {
@@ -29025,7 +29061,7 @@ const declaration_member_accessor_setter$471_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -30082,7 +30118,9 @@ const declaration_member_accessor_setter_private$471_parameter = (
 			return unbuilt('declaration.member.accessor.setter.private.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_private$471_statements$Item = _I7;
+type declaration_member_accessor_setter_private$471_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter.private']['statements'];
 const declaration_member_accessor_setter_private$471_statements = (
 	value: declaration_member_accessor_setter_private$Slots['statements']
 ) => {
@@ -30133,7 +30171,7 @@ const declaration_member_accessor_setter_private$471_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -31190,7 +31228,9 @@ const declaration_member_accessor_setter_protected$471_parameter = (
 			return unbuilt('declaration.member.accessor.setter.protected.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_protected$471_statements$Item = _I7;
+type declaration_member_accessor_setter_protected$471_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter.protected']['statements'];
 const declaration_member_accessor_setter_protected$471_statements = (
 	value: declaration_member_accessor_setter_protected$Slots['statements']
 ) => {
@@ -31241,7 +31281,7 @@ const declaration_member_accessor_setter_protected$471_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -32298,7 +32338,9 @@ const declaration_member_accessor_setter_public$471_parameter = (
 			return unbuilt('declaration.member.accessor.setter.public.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_public$471_statements$Item = _I7;
+type declaration_member_accessor_setter_public$471_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter.public']['statements'];
 const declaration_member_accessor_setter_public$471_statements = (
 	value: declaration_member_accessor_setter_public$Slots['statements']
 ) => {
@@ -32349,7 +32391,7 @@ const declaration_member_accessor_setter_public$471_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -36550,7 +36592,9 @@ const declaration_member_constructor$489_parameters = (value: declaration_member
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$489_statements$Item = _I7;
+type declaration_member_constructor$489_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor']['statements'];
 const declaration_member_constructor$489_statements = (value: declaration_member_constructor$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -36599,7 +36643,7 @@ const declaration_member_constructor$489_statements = (value: declaration_member
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -37273,7 +37317,9 @@ const declaration_member_constructor_private$489_parameters = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$489_statements$Item = _I7;
+type declaration_member_constructor_private$489_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor.private']['statements'];
 const declaration_member_constructor_private$489_statements = (
 	value: declaration_member_constructor_private$Slots['statements']
 ) => {
@@ -37324,7 +37370,7 @@ const declaration_member_constructor_private$489_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -37999,7 +38045,9 @@ const declaration_member_constructor_protected$489_parameters = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$489_statements$Item = _I7;
+type declaration_member_constructor_protected$489_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor.protected']['statements'];
 const declaration_member_constructor_protected$489_statements = (
 	value: declaration_member_constructor_protected$Slots['statements']
 ) => {
@@ -38050,7 +38098,7 @@ const declaration_member_constructor_protected$489_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -38725,7 +38773,9 @@ const declaration_member_constructor_public$489_parameters = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$489_statements$Item = _I7;
+type declaration_member_constructor_public$489_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor.public']['statements'];
 const declaration_member_constructor_public$489_statements = (
 	value: declaration_member_constructor_public$Slots['statements']
 ) => {
@@ -38776,7 +38826,7 @@ const declaration_member_constructor_public$489_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -40981,6 +41031,7 @@ const declaration_member_field$480_type = (value: declaration_member_field$Slots
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -41000,7 +41051,7 @@ const declaration_member_field$480_type = (value: declaration_member_field$Slots
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -41976,6 +42027,7 @@ const declaration_member_field_definite$480_type = (value: declaration_member_fi
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -41995,7 +42047,7 @@ const declaration_member_field_definite$480_type = (value: declaration_member_fi
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -42977,6 +43029,7 @@ const declaration_member_field_definite_private$480_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -42996,7 +43049,7 @@ const declaration_member_field_definite_private$480_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -43981,6 +44034,7 @@ const declaration_member_field_definite_protected$480_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -44000,7 +44054,7 @@ const declaration_member_field_definite_protected$480_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -44985,6 +45039,7 @@ const declaration_member_field_definite_public$480_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -45004,7 +45059,7 @@ const declaration_member_field_definite_public$480_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -45983,6 +46038,7 @@ const declaration_member_field_optional$480_type = (value: declaration_member_fi
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -46002,7 +46058,7 @@ const declaration_member_field_optional$480_type = (value: declaration_member_fi
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -46984,6 +47040,7 @@ const declaration_member_field_optional_private$480_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -47003,7 +47060,7 @@ const declaration_member_field_optional_private$480_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -47988,6 +48045,7 @@ const declaration_member_field_optional_protected$480_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -48007,7 +48065,7 @@ const declaration_member_field_optional_protected$480_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -48992,6 +49050,7 @@ const declaration_member_field_optional_public$480_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -49011,7 +49070,7 @@ const declaration_member_field_optional_public$480_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -49986,6 +50045,7 @@ const declaration_member_field_private$480_type = (value: declaration_member_fie
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -50005,7 +50065,7 @@ const declaration_member_field_private$480_type = (value: declaration_member_fie
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -50981,6 +51041,7 @@ const declaration_member_field_protected$480_type = (value: declaration_member_f
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -51000,7 +51061,7 @@ const declaration_member_field_protected$480_type = (value: declaration_member_f
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -51970,6 +52031,7 @@ const declaration_member_field_public$480_type = (value: declaration_member_fiel
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -51989,7 +52051,7 @@ const declaration_member_field_public$480_type = (value: declaration_member_fiel
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -52937,6 +52999,7 @@ const declaration_member_field_signature$357_type = (value: declaration_member_f
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -52956,7 +53019,7 @@ const declaration_member_field_signature$357_type = (value: declaration_member_f
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -53559,6 +53622,7 @@ const declaration_member_field_signature_private$357_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -53578,7 +53642,7 @@ const declaration_member_field_signature_private$357_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -54181,6 +54245,7 @@ const declaration_member_field_signature_protected$357_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -54200,7 +54265,7 @@ const declaration_member_field_signature_protected$357_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -54803,6 +54868,7 @@ const declaration_member_field_signature_public$357_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -54822,7 +54888,7 @@ const declaration_member_field_signature_public$357_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -55573,6 +55639,7 @@ const declaration_member_method$469_returnType = (value: declaration_member_meth
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -55592,7 +55659,7 @@ const declaration_member_method$469_returnType = (value: declaration_member_meth
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -55675,7 +55742,9 @@ const declaration_member_method$469_returnType = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.returnType', value);
 	}
 };
-type declaration_member_method$469_statements$Item = _I7;
+type declaration_member_method$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method']['statements'];
 const declaration_member_method$469_statements = (value: declaration_member_method$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -55724,7 +55793,7 @@ const declaration_member_method$469_statements = (value: declaration_member_meth
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -57050,6 +57119,7 @@ const declaration_member_method_private$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -57069,7 +57139,7 @@ const declaration_member_method_private$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -57152,7 +57222,9 @@ const declaration_member_method_private$469_returnType = (
 			return unbuilt('declaration.member.method.private.returnType', value);
 	}
 };
-type declaration_member_method_private$469_statements$Item = _I7;
+type declaration_member_method_private$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.private']['statements'];
 const declaration_member_method_private$469_statements = (
 	value: declaration_member_method_private$Slots['statements']
 ) => {
@@ -57203,7 +57275,7 @@ const declaration_member_method_private$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -58546,6 +58618,7 @@ const declaration_member_method_protected$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -58565,7 +58638,7 @@ const declaration_member_method_protected$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -58648,7 +58721,9 @@ const declaration_member_method_protected$469_returnType = (
 			return unbuilt('declaration.member.method.protected.returnType', value);
 	}
 };
-type declaration_member_method_protected$469_statements$Item = _I7;
+type declaration_member_method_protected$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.protected']['statements'];
 const declaration_member_method_protected$469_statements = (
 	value: declaration_member_method_protected$Slots['statements']
 ) => {
@@ -58699,7 +58774,7 @@ const declaration_member_method_protected$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -60023,6 +60098,7 @@ const declaration_member_method_public$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -60042,7 +60118,7 @@ const declaration_member_method_public$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -60125,7 +60201,9 @@ const declaration_member_method_public$469_returnType = (
 			return unbuilt('declaration.member.method.public.returnType', value);
 	}
 };
-type declaration_member_method_public$469_statements$Item = _I7;
+type declaration_member_method_public$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.public']['statements'];
 const declaration_member_method_public$469_statements = (
 	value: declaration_member_method_public$Slots['statements']
 ) => {
@@ -60176,7 +60254,7 @@ const declaration_member_method_public$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -61490,6 +61568,7 @@ const declaration_member_method_signature$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -61509,7 +61588,7 @@ const declaration_member_method_signature$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -62295,6 +62374,7 @@ const declaration_member_method_signature_abstract$477_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -62314,7 +62394,7 @@ const declaration_member_method_signature_abstract$477_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -63100,6 +63180,7 @@ const declaration_member_method_signature_abstract_private$477_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -63119,7 +63200,7 @@ const declaration_member_method_signature_abstract_private$477_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -63907,6 +63988,7 @@ const declaration_member_method_signature_abstract_protected$477_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -63926,7 +64008,7 @@ const declaration_member_method_signature_abstract_protected$477_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -64713,6 +64795,7 @@ const declaration_member_method_signature_abstract_public$477_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -64732,7 +64815,7 @@ const declaration_member_method_signature_abstract_public$477_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -65519,6 +65602,7 @@ const declaration_member_method_signature_private$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -65538,7 +65622,7 @@ const declaration_member_method_signature_private$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -66324,6 +66408,7 @@ const declaration_member_method_signature_protected$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -66343,7 +66428,7 @@ const declaration_member_method_signature_protected$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -67129,6 +67214,7 @@ const declaration_member_method_signature_public$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -67148,7 +67234,7 @@ const declaration_member_method_signature_public$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -67934,6 +68020,7 @@ const declaration_member_method_signature_static$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -67953,7 +68040,7 @@ const declaration_member_method_signature_static$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -68739,6 +68826,7 @@ const declaration_member_method_signature_static_private$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -68758,7 +68846,7 @@ const declaration_member_method_signature_static_private$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -69545,6 +69633,7 @@ const declaration_member_method_signature_static_protected$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -69564,7 +69653,7 @@ const declaration_member_method_signature_static_protected$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -70351,6 +70440,7 @@ const declaration_member_method_signature_static_public$472_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -70370,7 +70460,7 @@ const declaration_member_method_signature_static_public$472_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -71163,6 +71253,7 @@ const declaration_member_method_static$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -71182,7 +71273,7 @@ const declaration_member_method_static$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -71265,7 +71356,9 @@ const declaration_member_method_static$469_returnType = (
 			return unbuilt('declaration.member.method.static.returnType', value);
 	}
 };
-type declaration_member_method_static$469_statements$Item = _I7;
+type declaration_member_method_static$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static']['statements'];
 const declaration_member_method_static$469_statements = (
 	value: declaration_member_method_static$Slots['statements']
 ) => {
@@ -71316,7 +71409,7 @@ const declaration_member_method_static$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -72661,6 +72754,7 @@ const declaration_member_method_static_private$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -72680,7 +72774,7 @@ const declaration_member_method_static_private$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -72763,7 +72857,9 @@ const declaration_member_method_static_private$469_returnType = (
 			return unbuilt('declaration.member.method.static.private.returnType', value);
 	}
 };
-type declaration_member_method_static_private$469_statements$Item = _I7;
+type declaration_member_method_static_private$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static.private']['statements'];
 const declaration_member_method_static_private$469_statements = (
 	value: declaration_member_method_static_private$Slots['statements']
 ) => {
@@ -72814,7 +72910,7 @@ const declaration_member_method_static_private$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -74160,6 +74256,7 @@ const declaration_member_method_static_protected$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -74179,7 +74276,7 @@ const declaration_member_method_static_protected$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -74262,7 +74359,9 @@ const declaration_member_method_static_protected$469_returnType = (
 			return unbuilt('declaration.member.method.static.protected.returnType', value);
 	}
 };
-type declaration_member_method_static_protected$469_statements$Item = _I7;
+type declaration_member_method_static_protected$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static.protected']['statements'];
 const declaration_member_method_static_protected$469_statements = (
 	value: declaration_member_method_static_protected$Slots['statements']
 ) => {
@@ -74313,7 +74412,7 @@ const declaration_member_method_static_protected$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -75659,6 +75758,7 @@ const declaration_member_method_static_public$469_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -75678,7 +75778,7 @@ const declaration_member_method_static_public$469_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -75761,7 +75861,9 @@ const declaration_member_method_static_public$469_returnType = (
 			return unbuilt('declaration.member.method.static.public.returnType', value);
 	}
 };
-type declaration_member_method_static_public$469_statements$Item = _I7;
+type declaration_member_method_static_public$469_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static.public']['statements'];
 const declaration_member_method_static_public$469_statements = (
 	value: declaration_member_method_static_public$Slots['statements']
 ) => {
@@ -75812,7 +75914,7 @@ const declaration_member_method_static_public$469_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -76996,6 +77098,7 @@ const declaration_member_property$481_type = (value: declaration_member_property
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -77015,7 +77118,7 @@ const declaration_member_property$481_type = (value: declaration_member_property
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -77991,6 +78094,7 @@ const declaration_member_property_definite$482_type = (value: declaration_member
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -78010,7 +78114,7 @@ const declaration_member_property_definite$482_type = (value: declaration_member
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -78641,6 +78745,7 @@ const declaration_member_property_definite_private$482_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -78660,7 +78765,7 @@ const declaration_member_property_definite_private$482_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -79291,6 +79396,7 @@ const declaration_member_property_definite_protected$482_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -79310,7 +79416,7 @@ const declaration_member_property_definite_protected$482_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -79941,6 +80047,7 @@ const declaration_member_property_definite_public$482_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -79960,7 +80067,7 @@ const declaration_member_property_definite_public$482_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -80585,6 +80692,7 @@ const declaration_member_property_private$481_type = (value: declaration_member_
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -80604,7 +80712,7 @@ const declaration_member_property_private$481_type = (value: declaration_member_
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -81580,6 +81688,7 @@ const declaration_member_property_protected$481_type = (value: declaration_membe
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -81599,7 +81708,7 @@ const declaration_member_property_protected$481_type = (value: declaration_membe
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -82577,6 +82686,7 @@ const declaration_member_property_public$481_type = (value: declaration_member_p
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -82596,7 +82706,7 @@ const declaration_member_property_public$481_type = (value: declaration_member_p
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -83578,6 +83688,7 @@ const declaration_member_property_signature_abstract$481_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -83597,7 +83708,7 @@ const declaration_member_property_signature_abstract$481_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -84308,6 +84419,7 @@ const declaration_member_signature_call$356_returnType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -84327,7 +84439,7 @@ const declaration_member_signature_call$356_returnType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -84632,6 +84744,7 @@ const declaration_member_signature_construct$362_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -84651,7 +84764,7 @@ const declaration_member_signature_construct$362_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -84888,6 +85001,7 @@ const declaration_member_signature_index$363_indexType = (
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -84907,7 +85021,7 @@ const declaration_member_signature_index$363_indexType = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -85143,6 +85257,7 @@ const declaration_member_signature_index$363_type = (value: declaration_member_s
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -85162,7 +85277,7 @@ const declaration_member_signature_index$363_type = (value: declaration_member_s
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -85240,7 +85355,9 @@ const declaration_member_signature_index$363_type = (value: declaration_member_s
 			return unbuilt('declaration.member.signature.index.type', value);
 	}
 };
-type declaration_member_static_block$287_statements$Item = _I7;
+type declaration_member_static_block$287_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.static_block']['statements'];
 const declaration_member_static_block$287_statements = (value: declaration_member_static_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -85289,7 +85406,7 @@ const declaration_member_static_block$287_statements = (value: declaration_membe
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -85909,7 +86026,7 @@ const declaration_module$311_name = (value: declaration_module$311_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$311_statements$Item = _I7;
+type declaration_module$311_statements$Item = _I7 | TypeScriptMap['wrappers']['declaration.module']['statements'];
 const declaration_module$311_statements = (value: declaration_module$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -85958,7 +86075,7 @@ const declaration_module$311_statements = (value: declaration_module$Slots['stat
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -86578,7 +86695,9 @@ const declaration_module_external$310_name = (value: declaration_module_external
 			return unbuilt('declaration.module.external.name', value);
 	}
 };
-type declaration_module_external$310_statements$Item = _I7;
+type declaration_module_external$310_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.module.external']['statements'];
 const declaration_module_external$310_statements = (value: declaration_module_external$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -86627,7 +86746,7 @@ const declaration_module_external$310_statements = (value: declaration_module_ex
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -87213,7 +87332,9 @@ const declaration_module_external$310_statements = (value: declaration_module_ex
 			return unbuilt('declaration.module.external.statements', value);
 	}
 };
-type declaration_module_global$410$308_statements$Item = _I7;
+type declaration_module_global$410$308_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.module.global']['statements'];
 const declaration_module_global$410$308_statements = (value: declaration_module_global$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -87262,7 +87383,7 @@ const declaration_module_global$410$308_statements = (value: declaration_module_
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -88408,6 +88529,7 @@ const declaration_parameter$323_type = (value: declaration_parameter$324_323$Slo
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -88427,7 +88549,7 @@ const declaration_parameter$323_type = (value: declaration_parameter$324_323$Slo
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -89070,6 +89192,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_323$Slo
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -89089,7 +89212,7 @@ const declaration_parameter$324_type = (value: declaration_parameter$324_323$Slo
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -89378,6 +89501,7 @@ const declaration_parameter$453_type = (value: declaration_parameter$453$Slots['
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -89397,7 +89521,7 @@ const declaration_parameter$453_type = (value: declaration_parameter$453$Slots['
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -90037,6 +90161,7 @@ const declaration_parameter_private$323_type = (value: declaration_parameter_pri
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -90056,7 +90181,7 @@ const declaration_parameter_private$323_type = (value: declaration_parameter_pri
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -90701,6 +90826,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -90720,7 +90846,7 @@ const declaration_parameter_private$324_type = (value: declaration_parameter_pri
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -91009,6 +91135,7 @@ const declaration_parameter_private$453_type = (value: declaration_parameter_pri
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -91028,7 +91155,7 @@ const declaration_parameter_private$453_type = (value: declaration_parameter_pri
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -91670,6 +91797,7 @@ const declaration_parameter_protected$323_type = (value: declaration_parameter_p
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -91689,7 +91817,7 @@ const declaration_parameter_protected$323_type = (value: declaration_parameter_p
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -92336,6 +92464,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -92355,7 +92484,7 @@ const declaration_parameter_protected$324_type = (value: declaration_parameter_p
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -92646,6 +92775,7 @@ const declaration_parameter_protected$453_type = (value: declaration_parameter_p
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -92665,7 +92795,7 @@ const declaration_parameter_protected$453_type = (value: declaration_parameter_p
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -93305,6 +93435,7 @@ const declaration_parameter_public$323_type = (value: declaration_parameter_publ
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -93324,7 +93455,7 @@ const declaration_parameter_public$323_type = (value: declaration_parameter_publ
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -93969,6 +94100,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -93988,7 +94120,7 @@ const declaration_parameter_public$324_type = (value: declaration_parameter_publ
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -94277,6 +94409,7 @@ const declaration_parameter_public$453_type = (value: declaration_parameter_publ
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -94296,7 +94429,7 @@ const declaration_parameter_public$453_type = (value: declaration_parameter_publ
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -94879,6 +95012,7 @@ const declaration_parameter_receiver$493_type = (value: declaration_parameter_re
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -94898,7 +95032,7 @@ const declaration_parameter_receiver$493_type = (value: declaration_parameter_re
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -95148,6 +95282,7 @@ const declaration_type_class$244_implements = (value: declaration_type_class$Slo
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -95167,7 +95302,7 @@ const declaration_type_class$244_implements = (value: declaration_type_class$Slo
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -95373,6 +95508,7 @@ const declaration_type_class$244_implements$1 = (value: declaration_type_class$S
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -95392,7 +95528,7 @@ const declaration_type_class$244_implements$1 = (value: declaration_type_class$S
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -95470,7 +95606,9 @@ const declaration_type_class$244_implements$1 = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.implements', value);
 	}
 };
-type declaration_type_class$244_members$item$Item = _I27;
+type declaration_type_class$244_members$item$Item =
+	| _I27
+	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$244_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -96011,6 +96149,7 @@ const declaration_type_class$309_implements = (value: declaration_type_class$Slo
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -96030,7 +96169,7 @@ const declaration_type_class$309_implements = (value: declaration_type_class$Slo
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -96236,6 +96375,7 @@ const declaration_type_class$309_implements$1 = (value: declaration_type_class$S
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -96255,7 +96395,7 @@ const declaration_type_class$309_implements$1 = (value: declaration_type_class$S
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -96333,7 +96473,9 @@ const declaration_type_class$309_implements$1 = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.implements', value);
 	}
 };
-type declaration_type_class$309_members$item$Item = _I27;
+type declaration_type_class$309_members$item$Item =
+	| _I27
+	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$309_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -97083,6 +97225,7 @@ const declaration_type_parameter$359_bounds = (value: declaration_type_parameter
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -97102,7 +97245,7 @@ const declaration_type_parameter$359_bounds = (value: declaration_type_parameter
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -97316,6 +97459,7 @@ const declaration_type_parameter$359_default = (value: declaration_type_paramete
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -97335,7 +97479,7 @@ const declaration_type_parameter$359_default = (value: declaration_type_paramete
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -97617,6 +97761,7 @@ const declaration_type_type_alias$320_value = (value: declaration_type_type_alia
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -97636,7 +97781,7 @@ const declaration_type_type_alias$320_value = (value: declaration_type_type_alia
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -97958,6 +98103,7 @@ const declaration_variable$436_type = (value: declaration_variable$437_436$Slots
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -97977,7 +98123,7 @@ const declaration_variable$436_type = (value: declaration_variable$437_436$Slots
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -98564,6 +98710,7 @@ const declaration_variable$437_type = (value: declaration_variable$437_436$Slots
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -98583,7 +98730,7 @@ const declaration_variable$437_type = (value: declaration_variable$437_436$Slots
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -99059,6 +99206,7 @@ const declaration_variable_pattern$436_type = (value: declaration_variable_patte
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -99078,7 +99226,7 @@ const declaration_variable_pattern$436_type = (value: declaration_variable_patte
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -99742,7 +99890,7 @@ const declaration_variable_reassignable_function_scoped$444_declarators = (
 	}
 };
 type element_pair$291_key$Item = _I22;
-const element_pair$291_key = (value: element_pair$291$Slots['key']) => {
+const element_pair$291_key = (value: element_pair$Slots['key']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -100129,7 +100277,7 @@ const element_pair$291_key$computedPropertyName = (value: string) => {
 	}
 };
 type element_pair$291_value$Item = _I20;
-const element_pair$291_value = (value: element_pair$291$Slots['value']) => {
+const element_pair$291_value = (value: element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':
@@ -101346,6 +101494,7 @@ const element_template_substitution$337_type = (value: element_template_substitu
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -101365,7 +101514,7 @@ const element_template_substitution$337_type = (value: element_template_substitu
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -101606,6 +101755,7 @@ const element_tuple_member$330_type = (value: element_tuple_member$Slots['type']
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -101625,7 +101775,7 @@ const element_tuple_member$330_type = (value: element_tuple_member$Slots['type']
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -101861,6 +102011,7 @@ const element_tuple_member_optional$331_type = (value: element_tuple_member_opti
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -101880,7 +102031,7 @@ const element_tuple_member_optional$331_type = (value: element_tuple_member_opti
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -127254,6 +127405,7 @@ const expression_call$419_typeArguments$item = (value: expression_call$Slots['ty
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -127273,7 +127425,7 @@ const expression_call$419_typeArguments$item = (value: expression_call$Slots['ty
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -128352,6 +128504,7 @@ const expression_call$421_typeArguments$item = (value: expression_call$Slots['ty
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -128371,7 +128524,7 @@ const expression_call$421_typeArguments$item = (value: expression_call$Slots['ty
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -129101,6 +129254,7 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -129120,7 +129274,7 @@ const expression_call_construct$255_typeArguments$item = (value: expression_call
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -129498,6 +129652,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -129517,7 +129672,7 @@ const expression_call_construct_bare$255_typeArguments$item = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -130456,6 +130611,7 @@ const expression_call_member$419_typeArguments$item = (value: expression_call_me
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -130475,7 +130631,7 @@ const expression_call_member$419_typeArguments$item = (value: expression_call_me
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -131228,6 +131384,7 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$Slo
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -131247,7 +131404,7 @@ const expression_cast_assertion$302_type = (value: expression_cast_assertion$Slo
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -131810,6 +131967,7 @@ const expression_cast_assertion_angle_bracket$301_type = (
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -131829,7 +131987,7 @@ const expression_cast_assertion_angle_bracket$301_type = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -132559,6 +132717,7 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$Slo
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -132578,7 +132737,7 @@ const expression_cast_satisfies$303_type = (value: expression_cast_satisfies$Slo
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -132828,6 +132987,7 @@ const expression_class$243_implements = (value: expression_class$Slots['implemen
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -132847,7 +133007,7 @@ const expression_class$243_implements = (value: expression_class$Slots['implemen
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -133053,6 +133213,7 @@ const expression_class$243_implements$1 = (value: expression_class$Slots['implem
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -133072,7 +133233,7 @@ const expression_class$243_implements$1 = (value: expression_class$Slots['implem
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -133150,7 +133311,7 @@ const expression_class$243_implements$1 = (value: expression_class$Slots['implem
 			return unbuilt('expression.class.implements', value);
 	}
 };
-type expression_class$243_members$item$Item = _I27;
+type expression_class$243_members$item$Item = _I27 | TypeScriptMap['wrappers']['expression.class']['members'];
 const expression_class$243_members$item = (value: expression_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135307,6 +135468,7 @@ const expression_function$246_returnType = (value: expression_function$Slots['re
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -135326,7 +135488,7 @@ const expression_function$246_returnType = (value: expression_function$Slots['re
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -135409,7 +135571,7 @@ const expression_function$246_returnType = (value: expression_function$Slots['re
 			return unbuilt('expression.function.returnType', value);
 	}
 };
-type expression_function$246_statements$Item = _I7;
+type expression_function$246_statements$Item = _I7 | TypeScriptMap['wrappers']['expression.function']['statements'];
 const expression_function$246_statements = (value: expression_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -135458,7 +135620,7 @@ const expression_function$246_statements = (value: expression_function$Slots['st
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -136356,6 +136518,7 @@ const expression_function$248_returnType = (value: expression_function$Slots['re
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -136375,7 +136538,7 @@ const expression_function$248_returnType = (value: expression_function$Slots['re
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -136458,7 +136621,7 @@ const expression_function$248_returnType = (value: expression_function$Slots['re
 			return unbuilt('expression.function.returnType', value);
 	}
 };
-type expression_function$248_statements$Item = _I7;
+type expression_function$248_statements$Item = _I7 | TypeScriptMap['wrappers']['expression.function']['statements'];
 const expression_function$248_statements = (value: expression_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136507,7 +136670,7 @@ const expression_function$248_statements = (value: expression_function$Slots['st
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -137412,6 +137575,7 @@ const expression_instantiation$304_typeArguments$item = (value: expression_insta
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -137431,7 +137595,7 @@ const expression_instantiation$304_typeArguments$item = (value: expression_insta
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -137674,6 +137838,7 @@ const expression_instantiation$346_typeArguments$item = (
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -137693,7 +137858,7 @@ const expression_instantiation$346_typeArguments$item = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -138704,6 +138869,7 @@ const expression_lambda$250_returnType = (value: expression_lambda$Slots['return
 		case 'negative':
 		case 'literal.number.negative':
 			return b.typeAnnotation(literal_number_negative$401$350(value));
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.typeAnnotation(b.literalType(literal_string$422(value)));
@@ -138723,7 +138889,7 @@ const expression_lambda$250_returnType = (value: expression_lambda$Slots['return
 		case 'list':
 		case 'type.expression.collection.list':
 			return b.typeAnnotation(type_expression_collection_list$364(value));
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return b.typeAnnotation(type_expression_collection_object$355(value));
 		case 'tuple':
@@ -138806,7 +138972,7 @@ const expression_lambda$250_returnType = (value: expression_lambda$Slots['return
 			return unbuilt('expression.lambda.returnType', value);
 	}
 };
-type expression_lambda$250_statements$Item = _I7;
+type expression_lambda$250_statements$Item = _I7 | TypeScriptMap['wrappers']['expression.lambda']['statements'];
 const expression_lambda$250_statements = (value: expression_lambda$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -138855,7 +139021,7 @@ const expression_lambda$250_statements = (value: expression_lambda$Slots['statem
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -145471,7 +145637,7 @@ const file$188_shebang = (value: file$188_shebang$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('file.shebang', value);
 	throw new Error('file.shebang takes no structure');
 };
-type file$188_statements$Item = _I7;
+type file$188_statements$Item = _I7 | TypeScriptMap['wrappers']['file']['statements'];
 const file$188_statements = (value: file$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -145520,7 +145686,7 @@ const file$188_statements = (value: file$Slots['statements']) => {
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -148003,7 +148169,7 @@ const statement_block$209_label = (value: statement_block$209_label$Item) => {
 			return unbuilt('statement.block.label', value);
 	}
 };
-type statement_block$209_statements$Item = _I7;
+type statement_block$209_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.block']['statements'];
 const statement_block$209_statements = (value: statement_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -148052,7 +148218,7 @@ const statement_block$209_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -149185,7 +149351,7 @@ const statement_export$430_attributes = (value: statement_export$Slots['attribut
 			return unbuilt('statement.export.attributes', value);
 	}
 };
-type statement_export$430_declaration$Item = _I62;
+type statement_export$430_declaration$Item = _I62 | TypeScriptMap['wrappers']['statement.export']['declaration'];
 const statement_export$430_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
@@ -149194,7 +149360,7 @@ const statement_export$430_declaration = (value: statement_export$Slots['declara
 		return unnumbered('statement.export.declaration', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [205, 206, 244, 247, 249, 300, 309, 310, 311, 315, 317, 320, 475, 476])) return value;
+		if (seated(value, [205, 206, 244, 247, 249, 300, 308, 309, 310, 311, 315, 317, 320, 475, 476])) return value;
 		if (seated(value, [313, 410])) return b.ambientDeclaration(value);
 		return unseated('statement.export.declaration', value);
 	}
@@ -149755,7 +149921,7 @@ const statement_export_default$430_value = (value: statement_export_default$Slot
 			return unbuilt('statement.export.default.value', value);
 	}
 };
-type statement_if$211_alternative$Item = _I7;
+type statement_if$211_alternative$Item = _I7 | TypeScriptMap['wrappers']['statement.if']['alternative'];
 const statement_if$211_alternative = (value: statement_if$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -149804,7 +149970,7 @@ const statement_if$211_alternative = (value: statement_if$Slots['alternative']) 
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -150430,7 +150596,7 @@ const statement_if$211_condition = (value: statement_if$Slots['condition']) => {
 			return unbuilt('statement.if.condition', value);
 	}
 };
-type statement_if$211_statements$Item = _I7;
+type statement_if$211_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.if']['statements'];
 const statement_if$211_statements = (value: statement_if$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -150479,7 +150645,7 @@ const statement_if$211_statements = (value: statement_if$Slots['statements']) =>
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -152761,7 +152927,9 @@ const statement_loop_counted$213_label = (value: statement_loop_counted$213_labe
 			return unbuilt('statement.loop.counted.label', value);
 	}
 };
-type statement_loop_counted$213_statements$Item = _I7;
+type statement_loop_counted$213_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.counted']['statements'];
 const statement_loop_counted$213_statements = (value: statement_loop_counted$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -152810,7 +152978,7 @@ const statement_loop_counted$213_statements = (value: statement_loop_counted$Slo
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -153444,7 +153612,9 @@ const statement_loop_do_while$217_label = (value: statement_loop_do_while$217_la
 			return unbuilt('statement.loop.do_while.label', value);
 	}
 };
-type statement_loop_do_while$217_statements$Item = _I7;
+type statement_loop_do_while$217_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.do_while']['statements'];
 const statement_loop_do_while$217_statements = (value: statement_loop_do_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -153493,7 +153663,7 @@ const statement_loop_do_while$217_statements = (value: statement_loop_do_while$S
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -154459,7 +154629,9 @@ const statement_loop_for_each$214_label = (value: statement_loop_for_each$214_la
 			return unbuilt('statement.loop.for_each.label', value);
 	}
 };
-type statement_loop_for_each$214_statements$Item = _I7;
+type statement_loop_for_each$214_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.for_each']['statements'];
 const statement_loop_for_each$214_statements = (value: statement_loop_for_each$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -154508,7 +154680,7 @@ const statement_loop_for_each$214_statements = (value: statement_loop_for_each$S
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -155553,7 +155725,9 @@ const statement_loop_for_each_enumerate$214_label = (value: statement_loop_for_e
 			return unbuilt('statement.loop.for_each.enumerate.label', value);
 	}
 };
-type statement_loop_for_each_enumerate$214_statements$Item = _I7;
+type statement_loop_for_each_enumerate$214_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.for_each.enumerate']['statements'];
 const statement_loop_for_each_enumerate$214_statements = (
 	value: statement_loop_for_each_enumerate$Slots['statements']
 ) => {
@@ -155604,7 +155778,7 @@ const statement_loop_for_each_enumerate$214_statements = (
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -156318,7 +156492,7 @@ const statement_loop_while$216_label = (value: statement_loop_while$216_label$It
 			return unbuilt('statement.loop.while.label', value);
 	}
 };
-type statement_loop_while$216_statements$Item = _I7;
+type statement_loop_while$216_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.loop.while']['statements'];
 const statement_loop_while$216_statements = (value: statement_loop_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156367,7 +156541,7 @@ const statement_loop_while$216_statements = (value: statement_loop_while$Slots['
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -158212,7 +158386,7 @@ const statement_throw$224_expression = (value: statement_throw$Slots['expression
 			return unbuilt('statement.throw.expression', value);
 	}
 };
-type statement_try$218_finalizer$Item = _I7;
+type statement_try$218_finalizer$Item = _I7 | TypeScriptMap['wrappers']['statement.try']['finalizer'];
 const statement_try$218_finalizer = (value: statement_try$Slots['finalizer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -158261,7 +158435,7 @@ const statement_try$218_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -158877,7 +159051,7 @@ const statement_try$218_handlers$only = (
 	if (item === undefined) return undefined;
 	return statement_try$218_handlers(item);
 };
-type statement_try$218_statements$Item = _I7;
+type statement_try$218_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.try']['statements'];
 const statement_try$218_statements = (value: statement_try$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -158926,7 +159100,7 @@ const statement_try$218_statements = (value: statement_try$Slots['statements']) 
 				value,
 				[
 					189, 194, 196, 203, 205, 206, 207, 209, 211, 212, 213, 214, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225,
-					226, 244, 247, 249, 300, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
+					226, 244, 247, 249, 300, 308, 309, 310, 311, 313, 315, 317, 320, 416, 417, 418, 429, 430, 475, 476
 				]
 			)
 		)
@@ -159640,6 +159814,7 @@ const type_declaration_type_parameter$339_bounds = (value: type_declaration_type
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -159659,7 +159834,7 @@ const type_declaration_type_parameter$339_bounds = (value: type_declaration_type
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -159891,6 +160066,7 @@ const type_declaration_type_parameter$392_bounds = (value: type_declaration_type
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -159910,7 +160086,7 @@ const type_declaration_type_parameter$392_bounds = (value: type_declaration_type
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -160142,6 +160318,7 @@ const type_expression_binary_logical_and$448_types = (value: type_expression_bin
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -160155,7 +160332,7 @@ const type_expression_binary_logical_and$448_types = (value: type_expression_bin
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -160352,6 +160529,7 @@ const type_expression_binary_logical_or$446_types = (value: type_expression_bina
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -160368,7 +160546,7 @@ const type_expression_binary_logical_or$446_types = (value: type_expression_bina
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -160644,6 +160822,7 @@ const type_expression_call_import$391_typeArguments$item = (
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -160663,7 +160842,7 @@ const type_expression_call_import$391_typeArguments$item = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -160869,6 +161048,7 @@ const type_expression_collection_list$364_element = (value: type_expression_coll
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -160879,7 +161059,7 @@ const type_expression_collection_list$364_element = (value: type_expression_coll
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -161247,6 +161427,7 @@ const type_expression_collection_tuple$365_elements = (value: type_expression_co
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -161266,7 +161447,7 @@ const type_expression_collection_tuple$365_elements = (value: type_expression_co
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -161477,6 +161658,7 @@ const type_expression_conditional$340_alternative = (value: type_expression_cond
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -161496,7 +161678,7 @@ const type_expression_conditional$340_alternative = (value: type_expression_cond
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -161702,6 +161884,7 @@ const type_expression_conditional$340_checkType = (value: type_expression_condit
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -161721,7 +161904,7 @@ const type_expression_conditional$340_checkType = (value: type_expression_condit
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -161927,6 +162110,7 @@ const type_expression_conditional$340_consequence = (value: type_expression_cond
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -161946,7 +162130,7 @@ const type_expression_conditional$340_consequence = (value: type_expression_cond
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -162152,6 +162336,7 @@ const type_expression_conditional$340_extendsType = (value: type_expression_cond
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -162171,7 +162356,7 @@ const type_expression_conditional$340_extendsType = (value: type_expression_cond
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -162507,6 +162692,7 @@ const type_expression_function$369_returnType = (value: type_expression_function
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -162526,7 +162712,7 @@ const type_expression_function$369_returnType = (value: type_expression_function
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -162907,6 +163093,7 @@ const type_expression_function_constructor$335_type = (value: type_expression_fu
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -162926,7 +163113,7 @@ const type_expression_function_constructor$335_type = (value: type_expression_fu
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -163193,6 +163380,7 @@ const type_expression_instantiation$341_typeArguments$item = (
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -163212,7 +163400,7 @@ const type_expression_instantiation$341_typeArguments$item = (
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -163418,6 +163606,7 @@ const type_expression_parenthesized$352_type = (value: type_expression_parenthes
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -163437,7 +163626,7 @@ const type_expression_parenthesized$352_type = (value: type_expression_parenthes
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -163643,6 +163832,7 @@ const type_expression_subscript$349_indexType = (value: type_expression_subscrip
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -163662,7 +163852,7 @@ const type_expression_subscript$349_indexType = (value: type_expression_subscrip
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -163868,6 +164058,7 @@ const type_expression_subscript$349_objectType = (value: type_expression_subscri
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -163878,7 +164069,7 @@ const type_expression_subscript$349_objectType = (value: type_expression_subscri
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -164072,6 +164263,7 @@ const type_expression_unary_keyof$348_type = (value: type_expression_unary_keyof
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -164085,7 +164277,7 @@ const type_expression_unary_keyof$348_type = (value: type_expression_unary_keyof
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -164282,6 +164474,7 @@ const type_expression_unary_readonly$366_type = (value: type_expression_unary_re
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -164295,7 +164488,7 @@ const type_expression_unary_readonly$366_type = (value: type_expression_unary_re
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -164537,6 +164730,7 @@ const type_mapped$396_nameType = (value: type_mapped$Slots['nameType']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -164556,7 +164750,7 @@ const type_mapped$396_nameType = (value: type_mapped$Slots['nameType']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -164762,6 +164956,7 @@ const type_mapped$396_type = (value: type_mapped$Slots['type']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -164781,7 +164976,7 @@ const type_mapped$396_type = (value: type_mapped$Slots['type']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -165009,6 +165204,7 @@ const type_mapped_mutable$396_nameType = (value: type_mapped_mutable$Slots['name
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -165028,7 +165224,7 @@ const type_mapped_mutable$396_nameType = (value: type_mapped_mutable$Slots['name
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -165234,6 +165430,7 @@ const type_mapped_mutable$396_type = (value: type_mapped_mutable$Slots['type']) 
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -165253,7 +165450,7 @@ const type_mapped_mutable$396_type = (value: type_mapped_mutable$Slots['type']) 
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -165481,6 +165678,7 @@ const type_mapped_mutable_optional$396_nameType = (value: type_mapped_mutable_op
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -165500,7 +165698,7 @@ const type_mapped_mutable_optional$396_nameType = (value: type_mapped_mutable_op
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -165706,6 +165904,7 @@ const type_mapped_mutable_optional$396_type = (value: type_mapped_mutable_option
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -165725,7 +165924,7 @@ const type_mapped_mutable_optional$396_type = (value: type_mapped_mutable_option
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -165953,6 +166152,7 @@ const type_mapped_mutable_required$396_nameType = (value: type_mapped_mutable_re
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -165972,7 +166172,7 @@ const type_mapped_mutable_required$396_nameType = (value: type_mapped_mutable_re
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -166178,6 +166378,7 @@ const type_mapped_mutable_required$396_type = (value: type_mapped_mutable_requir
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -166197,7 +166398,7 @@ const type_mapped_mutable_required$396_type = (value: type_mapped_mutable_requir
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -166425,6 +166626,7 @@ const type_mapped_optional$396_nameType = (value: type_mapped_optional$Slots['na
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -166444,7 +166646,7 @@ const type_mapped_optional$396_nameType = (value: type_mapped_optional$Slots['na
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -166650,6 +166852,7 @@ const type_mapped_optional$396_type = (value: type_mapped_optional$Slots['type']
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -166669,7 +166872,7 @@ const type_mapped_optional$396_type = (value: type_mapped_optional$Slots['type']
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -166897,6 +167100,7 @@ const type_mapped_readonly$396_nameType = (value: type_mapped_readonly$Slots['na
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -166916,7 +167120,7 @@ const type_mapped_readonly$396_nameType = (value: type_mapped_readonly$Slots['na
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -167122,6 +167326,7 @@ const type_mapped_readonly$396_type = (value: type_mapped_readonly$Slots['type']
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -167141,7 +167346,7 @@ const type_mapped_readonly$396_type = (value: type_mapped_readonly$Slots['type']
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -167369,6 +167574,7 @@ const type_mapped_readonly_optional$396_nameType = (value: type_mapped_readonly_
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -167388,7 +167594,7 @@ const type_mapped_readonly_optional$396_nameType = (value: type_mapped_readonly_
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -167594,6 +167800,7 @@ const type_mapped_readonly_optional$396_type = (value: type_mapped_readonly_opti
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -167613,7 +167820,7 @@ const type_mapped_readonly_optional$396_type = (value: type_mapped_readonly_opti
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -167843,6 +168050,7 @@ const type_mapped_readonly_required$396_nameType = (value: type_mapped_readonly_
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -167862,7 +168070,7 @@ const type_mapped_readonly_required$396_nameType = (value: type_mapped_readonly_
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -168068,6 +168276,7 @@ const type_mapped_readonly_required$396_type = (value: type_mapped_readonly_requ
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -168087,7 +168296,7 @@ const type_mapped_readonly_required$396_type = (value: type_mapped_readonly_requ
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -168317,6 +168526,7 @@ const type_mapped_required$396_nameType = (value: type_mapped_required$Slots['na
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -168336,7 +168546,7 @@ const type_mapped_required$396_nameType = (value: type_mapped_required$Slots['na
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -168542,6 +168752,7 @@ const type_mapped_required$396_type = (value: type_mapped_required$Slots['type']
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -168561,7 +168772,7 @@ const type_mapped_required$396_type = (value: type_mapped_required$Slots['type']
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -168789,6 +169000,7 @@ const type_optional$332_type = (value: type_optional$Slots['type']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -168808,7 +169020,7 @@ const type_optional$332_type = (value: type_optional$Slots['type']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -169140,6 +169352,7 @@ const type_predicate$327_type = (value: type_predicate$Slots['type']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -169159,7 +169372,7 @@ const type_predicate$327_type = (value: type_predicate$Slots['type']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -169457,6 +169670,7 @@ const type_predicate$342_type = (value: type_predicate$Slots['type']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -169476,7 +169690,7 @@ const type_predicate$342_type = (value: type_predicate$Slots['type']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -169682,6 +169896,7 @@ const type_rest$333_type = (value: type_rest$Slots['type']) => {
 		case 'negative':
 		case 'literal.number.negative':
 			return literal_number_negative$401$350(value);
+		case 'string':
 		case 'literal.string':
 			if ((value.elements ?? []).every((item) => typeof item !== 'string' || /^(?:(?:[^"\\\r\n]+))$/u.test(item)))
 				return b.literalType(literal_string$422(value));
@@ -169701,7 +169916,7 @@ const type_rest$333_type = (value: type_rest$Slots['type']) => {
 		case 'list':
 		case 'type.expression.collection.list':
 			return type_expression_collection_list$364(value);
-		case 'collection.object':
+		case 'object':
 		case 'type.expression.collection.object':
 			return type_expression_collection_object$355(value);
 		case 'tuple':
@@ -169852,7 +170067,7 @@ const attribute$283 = (
 		);
 	throw noFormBuildsError('typescript', 'attribute', input, []);
 };
-const clause_case_label_default$405 = (input: PathInput<TypeScriptMap, 'clause.case.label.default', 'default'>) => {
+const clause_case_label_default$405 = (input: PathInput<TypeScriptMap, 'clause.case.label.default'>) => {
 	refuseUnheld('clause.case.label.default', input);
 	return 405;
 };
@@ -169883,7 +170098,7 @@ const clause_catch$230 = (
 	refuseUnheld('clause.catch', input, ['name', 'statements', 'type']);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
-	if (!(input.type === undefined || (listed(input.type) && input.type.length === 0)) && !(input.name !== undefined))
+	if (!(input.type === undefined || (listed(input.type) && input.type.length < 1)) && !(input.name !== undefined))
 		throw new Error('portable build: clause.catch: type builds only beside name');
 	return input.name === undefined
 		? b.catchClause({
@@ -169903,7 +170118,7 @@ const clause_catch$230 = (
 						),
 				parameter: clause_catch$230_name(input.name),
 				type:
-					input.type === undefined || (listed(input.type) && input.type.length === 0)
+					input.type === undefined || (listed(input.type) && input.type.length < 1)
 						? undefined
 						: listed(input.type)
 							? clause_catch$230_type(onlyOf('clause.catch.type', input.type))
@@ -175548,7 +175763,7 @@ const declaration_variable_reassignable_function_scoped$444 = (
 	);
 };
 const element_pair$291 = (
-	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$291$Slots>
+	input: ArmInput<PathInput<TypeScriptMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): Built$Pair.Bound => {
 	refuseUnheld('element.pair', input, ['key', 'value'], ['computed']);
 	return b.pair({
@@ -175615,8 +175830,9 @@ const expression_assignment$260 = (
 ): ReturnType<typeof b.assignmentExpression> => {
 	refuseUnheld('expression.assignment', input, ['left', 'right']);
 	return b.assignmentExpression({
-		left: expression_assignment$260_left(input.left),
-		right: expression_assignment$260_right(input.right)
+		left: input.left === undefined ? missing('expression.assignment.left') : expression_assignment$260_left(input.left),
+		right:
+			input.right === undefined ? missing('expression.assignment.right') : expression_assignment$260_right(input.right)
 	});
 };
 const expression_assignment_compound_add$262 = (
@@ -176398,7 +176614,7 @@ const expression_call_construct_bare$255 = (
 				)
 	});
 };
-const expression_call_import$195 = (input: PathInput<TypeScriptMap, 'expression.call.import', 'import'>) => {
+const expression_call_import$195 = (input: PathInput<TypeScriptMap, 'expression.call.import'>) => {
 	refuseUnheld('expression.call.import', input);
 	return 195;
 };
@@ -176941,11 +177157,11 @@ const expression_member$257 = (
 		operator: (input.$modifiers ?? []).includes('optionalChain') ? 253 : 79
 	});
 };
-const expression_meta$438 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
+const expression_meta$438 = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	refuseUnheld('expression.meta', input, ['$value']);
 	return 438;
 };
-const expression_meta$439 = (input: PathInput<TypeScriptMap, 'expression.meta', 'meta'>) => {
+const expression_meta$439 = (input: PathInput<TypeScriptMap, 'expression.meta'>) => {
 	refuseUnheld('expression.meta', input, ['$value']);
 	return 439;
 };
@@ -177158,12 +177374,12 @@ const identifier_qualified$468 = (
 		name: identifier_qualified$468_name(input.name)
 	});
 };
-const identifier_receiver$277 = (input: PathInput<TypeScriptMap, 'identifier.receiver', 'receiver'>) => {
+const identifier_receiver$277 = (input: PathInput<TypeScriptMap, 'identifier.receiver'>) => {
 	refuseUnheld('identifier.receiver', input, ['$value']);
 	refuseOtherValue('identifier.receiver', input, 'this');
 	return 277;
 };
-const identifier_super$278 = (input: PathInput<TypeScriptMap, 'identifier.super', 'super'>) => {
+const identifier_super$278 = (input: PathInput<TypeScriptMap, 'identifier.super'>) => {
 	refuseUnheld('identifier.super', input, ['$value']);
 	refuseOtherValue('identifier.super', input, 'super');
 	return 278;
@@ -177527,7 +177743,7 @@ const statement_debugger$222 = (
 	refuseUnheld('statement.debugger', input);
 	return b.debuggerStatement({});
 };
-const statement_empty$225 = (input: PathInput<TypeScriptMap, 'statement.empty', 'empty'>) => {
+const statement_empty$225 = (input: PathInput<TypeScriptMap, 'statement.empty'>) => {
 	refuseUnheld('statement.empty', input);
 	return 225;
 };
@@ -177705,8 +177921,14 @@ const statement_loop_counted$213 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.forStatement({
-		initializer: statement_loop_counted$213_initializer(input.initializer),
-		condition: statement_loop_counted$213_condition(input.condition),
+		initializer:
+			input.initializer === undefined
+				? missing('statement.loop.counted.initializer')
+				: statement_loop_counted$213_initializer(input.initializer),
+		condition:
+			input.condition === undefined
+				? missing('statement.loop.counted.condition')
+				: statement_loop_counted$213_condition(input.condition),
 		increment: input.increment === undefined ? undefined : statement_loop_counted$213_increment(input.increment),
 		body: holdsNone('statement.loop.counted.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -177970,7 +178192,7 @@ const type_expression_collection_list$364 = (
 };
 const type_expression_collection_object$355 = (
 	input: ArmInput<
-		PathInput<TypeScriptMap, 'type.expression.collection.object', 'collection.object'>,
+		PathInput<TypeScriptMap, 'type.expression.collection.object', 'object'>,
 		type_expression_collection_object$Slots
 	>
 ): ReturnType<typeof b.objectType> => {
@@ -177978,14 +178200,20 @@ const type_expression_collection_object$355 = (
 	const members$first = (input.members ?? [])[0];
 	const members$rest = (input.members ?? []).slice(1);
 	return b.objectType({
-		opening: type_expression_collection_object$355_opening(input.opening),
+		opening:
+			input.opening === undefined
+				? missing('type.expression.collection.object.opening')
+				: type_expression_collection_object$355_opening(input.opening),
 		members: holdsNone('type.expression.collection.object.members', members$first, input.members ?? [])
 			? undefined
 			: b.objectTypeContent(
 					type_expression_collection_object$355_members$item(members$first),
 					...members$rest.map(type_expression_collection_object$355_members$item)
 				),
-		closing: type_expression_collection_object$355_closing(input.closing)
+		closing:
+			input.closing === undefined
+				? missing('type.expression.collection.object.closing')
+				: type_expression_collection_object$355_closing(input.closing)
 	});
 };
 const type_expression_collection_tuple$365 = (
@@ -178242,9 +178470,7 @@ const type_expression_unary_typeof$347 = (
 	refuseUnheld('type.expression.unary.typeof', input, ['expression']);
 	return b.typeQuery(type_expression_unary_typeof$347_expression(input.expression));
 };
-const type_expression_unary_unique$123 = (
-	input: PathInput<TypeScriptMap, 'type.expression.unary.unique', 'unique'>
-) => {
+const type_expression_unary_unique$123 = (input: PathInput<TypeScriptMap, 'type.expression.unary.unique'>) => {
 	refuseUnheld('type.expression.unary.unique', input);
 	return 123;
 };
@@ -178448,49 +178674,43 @@ const type_primitive$63 = (input: PathInput<TypeScriptMap, 'type.primitive'>) =>
 	refuseUnheld('type.primitive', input, ['$value']);
 	return 63;
 };
-const type_primitive_boolean$60 = (input: PathInput<TypeScriptMap, 'type.primitive.boolean', 'boolean'>) => {
+const type_primitive_boolean$60 = (input: PathInput<TypeScriptMap, 'type.primitive.boolean'>) => {
 	refuseUnheld('type.primitive.boolean', input);
 	return 60;
 };
-const type_primitive_floating_float64$59 = (
-	input: PathInput<TypeScriptMap, 'type.primitive.floating.float64', 'float64'>
-) => {
+const type_primitive_floating_float64$59 = (input: PathInput<TypeScriptMap, 'type.primitive.floating.float64'>) => {
 	refuseUnheld('type.primitive.floating.float64', input);
 	return 59;
 };
-const type_primitive_never$125 = (input: PathInput<TypeScriptMap, 'type.primitive.never', 'never'>) => {
+const type_primitive_never$125 = (input: PathInput<TypeScriptMap, 'type.primitive.never'>) => {
 	refuseUnheld('type.primitive.never', input);
 	return 125;
 };
-const type_primitive_object$63 = (
-	input: PathInput<TypeScriptMap, 'type.primitive.object', 'object' | 'primitive.object'>
-) => {
+const type_primitive_object$63 = (input: PathInput<TypeScriptMap, 'type.primitive.object'>) => {
 	refuseUnheld('type.primitive.object', input);
 	return 63;
 };
-const type_primitive_string$61 = (
-	input: PathInput<TypeScriptMap, 'type.primitive.string', 'primitive.string' | 'string'>
-) => {
+const type_primitive_string$61 = (input: PathInput<TypeScriptMap, 'type.primitive.string'>) => {
 	refuseUnheld('type.primitive.string', input);
 	return 61;
 };
-const type_primitive_symbol$62 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol', 'symbol'>) => {
+const type_primitive_symbol$62 = (input: PathInput<TypeScriptMap, 'type.primitive.symbol'>) => {
 	refuseUnheld('type.primitive.symbol', input);
 	return 62;
 };
-const type_primitive_unchecked$58 = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked', 'unchecked'>) => {
+const type_primitive_unchecked$58 = (input: PathInput<TypeScriptMap, 'type.primitive.unchecked'>) => {
 	refuseUnheld('type.primitive.unchecked', input);
 	return 58;
 };
-const type_primitive_unknown$124 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown', 'unknown'>) => {
+const type_primitive_unknown$124 = (input: PathInput<TypeScriptMap, 'type.primitive.unknown'>) => {
 	refuseUnheld('type.primitive.unknown', input);
 	return 124;
 };
-const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.void', 'void'>) => {
+const type_primitive_void$39 = (input: PathInput<TypeScriptMap, 'type.primitive.void'>) => {
 	refuseUnheld('type.primitive.void', input);
 	return 39;
 };
-const type_receiver$529 = (input: PathInput<TypeScriptMap, 'type.receiver', 'receiver'>) => {
+const type_receiver$529 = (input: PathInput<TypeScriptMap, 'type.receiver'>) => {
 	refuseUnheld('type.receiver', input);
 	return 529;
 };
@@ -178583,9 +178803,26 @@ const comment_line = (input: PathInput<TypeScriptMap, 'comment.line'>): ReturnTy
 	refuseOtherPath('comment.line', input);
 	return comment_line$129(input);
 };
-const declaration_function = (
+function declaration_function<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.generatorFunctionDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.functionDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >;
+function declaration_function(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.function', input);
 	if ((input.$modifiers ?? []).includes('generator') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function$249(input);
@@ -178597,17 +178834,42 @@ const declaration_function = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_function$247(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.function: no seat of the root sets the modifiers it states');
-};
-const declaration_function_signature = (
+}
+
+function declaration_function_signature<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.functionSignature>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_function_signature(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.function.signature', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function_signature$300(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_function_signature$300(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.function.signature: no seat of the root sets the modifiers it states');
-};
-const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.import.alias'>) => {
+}
+
+function declaration_import_alias<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.importAliasEntityName>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.importAliasExternalModuleReference>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >;
+function declaration_import_alias(input: PathInput<TypeScriptMap, 'declaration.import.alias'>) {
 	refuseOtherPath('declaration.import.alias', input);
 	if (input.name !== undefined && input.path !== undefined && input.module === undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$475(input);
@@ -178619,7 +178881,8 @@ const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.i
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$476(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_import_clause = (
 	input: PathInput<TypeScriptMap, 'declaration.import.clause'>
 ): ReturnType<typeof b.importClause> => {
@@ -178639,46 +178902,119 @@ const declaration_import_specifier = (
 	if (input.name !== undefined && input.export === undefined) return declaration_import_specifier$414(input);
 	return declaration_import_specifier$415(input);
 };
-const declaration_member_accessor_getter = (
+function declaration_member_accessor_getter<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>,
 		declaration_member_accessor_getter$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter', 'attributes');
-	return declaration_member_accessor_getter$470(input);
-};
-const declaration_member_accessor_getter_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter$470(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter$470(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter$470_attributes)
+	});
+}
+
+function declaration_member_accessor_getter_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
+			declaration_member_accessor_getter_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 		declaration_member_accessor_getter_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter.private', 'attributes');
-	return declaration_member_accessor_getter_private$470(input);
-};
-const declaration_member_accessor_getter_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_private$470(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter_private$470(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_private$470_attributes)
+	});
+}
+
+function declaration_member_accessor_getter_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
+			declaration_member_accessor_getter_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 		declaration_member_accessor_getter_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter.protected', 'attributes');
-	return declaration_member_accessor_getter_protected$470(input);
-};
-const declaration_member_accessor_getter_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_protected$470(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter_protected$470(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_protected$470_attributes)
+	});
+}
+
+function declaration_member_accessor_getter_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
+			declaration_member_accessor_getter_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 		declaration_member_accessor_getter_public$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter.public', 'attributes');
-	return declaration_member_accessor_getter_public$470(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_public$470(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter_public$470(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_public$470_attributes)
+	});
+}
+
 const declaration_member_accessor_getter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
@@ -178751,46 +179087,119 @@ const declaration_member_accessor_getter_signature_public = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.public', input);
 	return declaration_member_accessor_getter_signature_public$473(input);
 };
-const declaration_member_accessor_setter = (
+function declaration_member_accessor_setter<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>,
 		declaration_member_accessor_setter$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter', 'attributes');
-	return declaration_member_accessor_setter$471(input);
-};
-const declaration_member_accessor_setter_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter$471(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter$471(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter$471_attributes)
+	});
+}
+
+function declaration_member_accessor_setter_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
+			declaration_member_accessor_setter_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 		declaration_member_accessor_setter_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter.private', 'attributes');
-	return declaration_member_accessor_setter_private$471(input);
-};
-const declaration_member_accessor_setter_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_private$471(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter_private$471(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_private$471_attributes)
+	});
+}
+
+function declaration_member_accessor_setter_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
+			declaration_member_accessor_setter_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 		declaration_member_accessor_setter_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter.protected', 'attributes');
-	return declaration_member_accessor_setter_protected$471(input);
-};
-const declaration_member_accessor_setter_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_protected$471(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter_protected$471(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_protected$471_attributes)
+	});
+}
+
+function declaration_member_accessor_setter_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
+			declaration_member_accessor_setter_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 		declaration_member_accessor_setter_public$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter.public', 'attributes');
-	return declaration_member_accessor_setter_public$471(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_public$471(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter_public$471(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_public$471_attributes)
+	});
+}
+
 const declaration_member_accessor_setter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>,
@@ -178863,43 +179272,116 @@ const declaration_member_accessor_setter_signature_public = (
 	refuseOtherPath('declaration.member.accessor.setter.signature.public', input);
 	return declaration_member_accessor_setter_signature_public$474(input);
 };
-const declaration_member_constructor = (
+function declaration_member_constructor<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
-): ReturnType<typeof b.constructorDeclaration> => {
+) {
 	refuseOtherPath('declaration.member.constructor', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.constructor', 'attributes');
-	return declaration_member_constructor$489(input);
-};
-const declaration_member_constructor_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_constructor$489(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_constructor$489(input),
+		decorators: (input.attributes ?? []).map(declaration_member_constructor$489_attributes)
+	});
+}
+
+function declaration_member_constructor_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.constructor.private'>,
+			declaration_member_constructor_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.private'>,
 		declaration_member_constructor_private$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+) {
 	refuseOtherPath('declaration.member.constructor.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.private', 'attributes');
-	return declaration_member_constructor_private$489(input);
-};
-const declaration_member_constructor_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_constructor_private$489(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_constructor_private$489(input),
+		decorators: (input.attributes ?? []).map(declaration_member_constructor_private$489_attributes)
+	});
+}
+
+function declaration_member_constructor_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>,
+			declaration_member_constructor_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.protected'>,
 		declaration_member_constructor_protected$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+) {
 	refuseOtherPath('declaration.member.constructor.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.protected', 'attributes');
-	return declaration_member_constructor_protected$489(input);
-};
-const declaration_member_constructor_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_constructor_protected$489(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_constructor_protected$489(input),
+		decorators: (input.attributes ?? []).map(declaration_member_constructor_protected$489_attributes)
+	});
+}
+
+function declaration_member_constructor_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.constructor.public'>,
+			declaration_member_constructor_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.constructorDeclaration>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_constructor_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.constructor.public'>,
 		declaration_member_constructor_public$Slots
 	>
-): ReturnType<typeof b.constructorDeclaration> => {
+) {
 	refuseOtherPath('declaration.member.constructor.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.constructor.public', 'attributes');
-	return declaration_member_constructor_public$489(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_constructor_public$489(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_constructor_public$489(input),
+		decorators: (input.attributes ?? []).map(declaration_member_constructor_public$489_attributes)
+	});
+}
+
 const declaration_member_enum_member = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumBodyElementName> | ReturnType<typeof b.enumAssignment> => {
@@ -179042,40 +179524,104 @@ const declaration_member_field_signature_public = (
 	refuseOtherPath('declaration.member.field.signature.public', input);
 	return declaration_member_field_signature_public$357(input);
 };
-const declaration_member_method = (
+function declaration_member_method<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method', 'attributes');
-	return declaration_member_method$469(input);
-};
-const declaration_member_method_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method$469_attributes)
+	});
+}
+
+function declaration_member_method_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.private'>,
 		declaration_member_method_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.private', 'attributes');
-	return declaration_member_method_private$469(input);
-};
-const declaration_member_method_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_private$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_private$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_private$469_attributes)
+	});
+}
+
+function declaration_member_method_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.protected'>,
 		declaration_member_method_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.protected', 'attributes');
-	return declaration_member_method_protected$469(input);
-};
-const declaration_member_method_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_protected$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_protected$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_protected$469_attributes)
+	});
+}
+
+function declaration_member_method_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_public(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.public', 'attributes');
-	return declaration_member_method_public$469(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_public$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_public$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_public$469_attributes)
+	});
+}
+
 const declaration_member_method_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature'>,
@@ -179184,43 +179730,116 @@ const declaration_member_method_signature_static_public = (
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$472(input);
 };
-const declaration_member_method_static = (
+function declaration_member_method_static<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static', 'attributes');
-	return declaration_member_method_static$469(input);
-};
-const declaration_member_method_static_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static$469_attributes)
+	});
+}
+
+function declaration_member_method_static_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
+			declaration_member_method_static_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static.private', 'attributes');
-	return declaration_member_method_static_private$469(input);
-};
-const declaration_member_method_static_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_private$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static_private$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static_private$469_attributes)
+	});
+}
+
+function declaration_member_method_static_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
+			declaration_member_method_static_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 		declaration_member_method_static_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static.protected', 'attributes');
-	return declaration_member_method_static_protected$469(input);
-};
-const declaration_member_method_static_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_protected$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static_protected$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static_protected$469_attributes)
+	});
+}
+
+function declaration_member_method_static_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
+			declaration_member_method_static_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static.public', 'attributes');
-	return declaration_member_method_static_public$469(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_public$469(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static_public$469(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static_public$469_attributes)
+	});
+}
+
 const declaration_member_property = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.property'>, declaration_member_property$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
@@ -179332,24 +179951,33 @@ const declaration_member_static_block = (
 	refuseOtherPath('declaration.member.static_block', input);
 	return declaration_member_static_block$287(input);
 };
-const declaration_module = (
-	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
-) => {
+function declaration_module<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.internalModule>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_module(input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>) {
 	refuseOtherPath('declaration.module', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module$311(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module$311(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module: no seat of the root sets the modifiers it states');
-};
-const declaration_module_external = (
+}
+
+function declaration_module_external<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.module>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_module_external(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.module.external', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_external$310(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_external$310(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module.external: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_module_global = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
 ): ReturnType<typeof b.ambientDeclaration.global> => {
@@ -179364,9 +179992,20 @@ const declaration_parameter_receiver = (
 	refuseOtherPath('declaration.parameter.receiver', input);
 	return declaration_parameter_receiver$493(input);
 };
-const declaration_type_class = (
+function declaration_type_class<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.abstractClassDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<I, never, 'ambient', ReturnType<typeof b.classDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_type_class(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.class', input);
 	if ((input.$modifiers ?? []).includes('abstract') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_class$309(input);
@@ -179378,73 +180017,127 @@ const declaration_type_class = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_class$244(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.class: no seat of the root sets the modifiers it states');
-};
-const declaration_type_enum = (
+}
+
+function declaration_type_enum<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.enumDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_type_enum(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.enum', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_enum$317(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$317(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.enum: no seat of the root sets the modifiers it states');
-};
-const declaration_type_interface = (
+}
+
+function declaration_type_interface<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.interfaceDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_interface(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.interface', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_interface$315(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_interface$315(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.interface: no seat of the root sets the modifiers it states');
-};
-const declaration_type_type_alias = (
+}
+
+function declaration_type_type_alias<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.typeAliasDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_type_alias(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.type_alias', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$320(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_type_alias$320(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$359(input);
 };
-const declaration_variable_constant = (
+function declaration_variable_constant<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_constant(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.variable.constant', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$206(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_constant$206(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.constant: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_variable_pattern = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$Slots>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
 	refuseOtherPath('declaration.variable.pattern', input);
 	return declaration_variable_pattern$436(input);
 };
-const declaration_variable_reassignable = (
+function declaration_variable_reassignable<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_reassignable(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable'>,
 		declaration_variable_reassignable$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.variable.reassignable', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$206(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_reassignable$206(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.reassignable: no seat of the root sets the modifiers it states');
-};
-const declaration_variable_reassignable_function_scoped = (
+}
+
+function declaration_variable_reassignable_function_scoped<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+		>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.variableDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_reassignable_function_scoped(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
 		declaration_variable_reassignable_function_scoped$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.variable.reassignable.function_scoped', input);
 	if (!(input.$modifiers ?? []).includes('ambient'))
 		return declaration_variable_reassignable_function_scoped$205(input);
@@ -179455,6 +180148,13 @@ const declaration_variable_reassignable_function_scoped = (
 	throw new Error(
 		'declaration.variable.reassignable.function_scoped: no seat of the root sets the modifiers it states'
 	);
+}
+
+const element_pair = (
+	input: ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$Slots>
+): Built$Pair.Bound => {
+	refuseOtherPath('element.pair', input);
+	return element_pair$291(input);
 };
 const element_spread = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.spread'>, element_spread$Slots>
@@ -180268,13 +180968,18 @@ const pattern_expression_collection_object = (
 	refuseOtherPath('pattern.expression.collection.object', input);
 	return pattern_expression_collection_object$237(input);
 };
-const statement_block = (
-	input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
-): ReturnType<typeof b.statementBlock> => {
+function statement_block<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.statementBlock>, ReturnType<typeof b.labeledStatement>>;
+function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) {
 	refuseOtherPath('statement.block', input);
-	if (input.label !== undefined) return unrouted('statement.block', 'label');
-	return statement_block$209(input);
-};
+	if (input.label === undefined) return statement_block$209(input);
+	return b.labeledStatement({
+		body: statement_block$209(input),
+		label: input.label === undefined ? missing('statement.block.label') : statement_block$209_label(input.label)
+	});
+}
+
 const statement_break = (input: PathInput<TypeScriptMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	refuseOtherPath('statement.break', input);
 	return statement_break$220(input);
@@ -180361,44 +181066,95 @@ const statement_labeled = (
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$226(input);
 };
-const statement_loop_counted = (
+function statement_loop_counted<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_counted(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
-): ReturnType<typeof b.forStatement> => {
+) {
 	refuseOtherPath('statement.loop.counted', input);
-	if (input.label !== undefined) return unrouted('statement.loop.counted', 'label');
-	return statement_loop_counted$213(input);
-};
-const statement_loop_do_while = (
+	if (input.label === undefined) return statement_loop_counted$213(input);
+	return b.labeledStatement({
+		body: statement_loop_counted$213(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.counted.label')
+				: statement_loop_counted$213_label(input.label)
+	});
+}
+
+function statement_loop_do_while<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.doStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_do_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
-): ReturnType<typeof b.doStatement> => {
+) {
 	refuseOtherPath('statement.loop.do_while', input);
-	if (input.label !== undefined) return unrouted('statement.loop.do_while', 'label');
-	return statement_loop_do_while$217(input);
-};
-const statement_loop_for_each = (
+	if (input.label === undefined) return statement_loop_do_while$217(input);
+	return b.labeledStatement({
+		body: statement_loop_do_while$217(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.do_while.label')
+				: statement_loop_do_while$217_label(input.label)
+	});
+}
+
+function statement_loop_for_each<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_for_each(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-): ReturnType<typeof b.forInStatement> => {
+) {
 	refuseOtherPath('statement.loop.for_each', input);
-	if (input.label !== undefined) return unrouted('statement.loop.for_each', 'label');
-	return statement_loop_for_each$214(input);
-};
-const statement_loop_for_each_enumerate = (
+	if (input.label === undefined) return statement_loop_for_each$214(input);
+	return b.labeledStatement({
+		body: statement_loop_for_each$214(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.for_each.label')
+				: statement_loop_for_each$214_label(input.label)
+	});
+}
+
+function statement_loop_for_each_enumerate<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+	>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_for_each_enumerate(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>,
 		statement_loop_for_each_enumerate$Slots
 	>
-): ReturnType<typeof b.forInStatement> => {
+) {
 	refuseOtherPath('statement.loop.for_each.enumerate', input);
-	if (input.label !== undefined) return unrouted('statement.loop.for_each.enumerate', 'label');
-	return statement_loop_for_each_enumerate$214(input);
-};
-const statement_loop_while = (
+	if (input.label === undefined) return statement_loop_for_each_enumerate$214(input);
+	return b.labeledStatement({
+		body: statement_loop_for_each_enumerate$214(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.for_each.enumerate.label')
+				: statement_loop_for_each_enumerate$214_label(input.label)
+	});
+}
+
+function statement_loop_while<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.whileStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
-): ReturnType<typeof b.whileStatement> => {
+) {
 	refuseOtherPath('statement.loop.while', input);
-	if (input.label !== undefined) return unrouted('statement.loop.while', 'label');
-	return statement_loop_while$216(input);
-};
+	if (input.label === undefined) return statement_loop_while$216(input);
+	return b.labeledStatement({
+		body: statement_loop_while$216(input),
+		label:
+			input.label === undefined ? missing('statement.loop.while.label') : statement_loop_while$216_label(input.label)
+	});
+}
+
 const statement_return = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {
@@ -180834,6 +181590,7 @@ export const portableBuild = {
 		}
 	},
 	element: {
+		pair: element_pair,
 		spread: element_spread,
 		template: { substitution: element_template_substitution },
 		tuple: { member: Object.assign(element_tuple_member, { optional: element_tuple_member_optional }) }

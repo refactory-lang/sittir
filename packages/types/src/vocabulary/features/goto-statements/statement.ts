@@ -4,6 +4,6 @@ import type * as V from '../../index.ts';
 export namespace Statement {
 	export interface Goto<G extends GrammarMap, K extends Under<'statement.goto'> = 'statement.goto'> extends SubKindOf<V.Statement<G, K>> {
 		readonly $path: K;
-		readonly label: Slot<G, K, 'label', V.Identifier.Label<G>>;
+		readonly label: Slot<G, K, 'label', V.Identifier<G> | V.Identifier.Label<G>>;
 	}
 }

@@ -95,10 +95,10 @@ describe('a rebuilt list gives each parsed item the gap its seat declares', () =
 		expect(root.$with.statements(b!, a!).$render()).toBe('b = 2\na = 1\n');
 	});
 
-	it('python: a held line end takes the two blank lines after it the source set the next statement apart with, and two for a wider source gap', () => {
+	it('python: a list given its own statements keeps the blank lines the source has between them, however many', () => {
 		expect(python.parse('a = 1\n\n\nb = 2\n').$with.statements(...python.parse('a = 1\n\n\nb = 2\n').statements()).$render()).toBe('a = 1\n\n\nb = 2\n');
 		const wider = python.parse('a = 1\n\n\n\n\nb = 2\n');
-		expect(wider.$with.statements(...wider.statements()).$render()).toBe('a = 1\n\n\nb = 2\n');
+		expect(wider.$with.statements(...wider.statements()).$render()).toBe('a = 1\n\n\n\n\nb = 2\n');
 	});
 
 	it('keeps the source gap when the items keep their source order', () => {
@@ -179,24 +179,24 @@ function firstWhere<T>(root: unknown, accepts: (value: unknown) => value is T): 
 	return found;
 }
 
-describe('a rebuilt list takes the options\' layout, keeping its trailing delimiter', () => {
+describe('a rebuilt list keeps the lines at its two ends and its trailing delimiter', () => {
 	const broken = 'add(\n    1i32,\n    2i32,\n);\n';
 
-	it('rebuilds a call\'s arguments with their source items and trailing delimiter in the options\' layout', () => {
+	it('keeps a call\'s arguments as the source has them when it is given its own', () => {
 		const args = firstWhere(rust.parse(broken), (value): value is ReturnType<typeof rust.build.arguments> => rust.is.arguments(value as never));
 		const items = args.elements();
 		if (items === undefined) throw new Error('expected arguments');
-		expect(args.$with.elements(items).$render()).toBe('(1i32, 2i32,)');
+		expect(args.$with.elements(items).$render()).toBe('(\n    1i32,\n    2i32,\n)');
 	});
 
-	it('keeps its trailing delimiter when an item is appended, and the new gap takes the options\' class', () => {
+	it('keeps its trailing delimiter when an item is appended, and the gaps between its items take the options\' class', () => {
 		const args = firstWhere(rust.parse(broken), (value): value is ReturnType<typeof rust.build.arguments> => rust.is.arguments(value as never));
 		const items = args.elements();
 		if (items === undefined) throw new Error('expected arguments');
 		const appended = firstWhere(rust.parse('add(3i32);\n'), (value): value is ReturnType<typeof rust.build.arguments> => rust.is.arguments(value as never))
 			.elements()?.[0];
 		if (appended === undefined) throw new Error('expected an argument');
-		expect(args.$with.elements(...items, appended).$render()).toBe('(1i32, 2i32, 3i32,)');
+		expect(args.$with.elements(...items, appended).$render()).toBe('(\n    1i32, 2i32, 3i32,\n)');
 	});
 
 	it('lands an item inserted after a set-apart item after its blank line, and gives the gap after it the options\' class (once both gaps took the options\' class)', () => {
@@ -216,7 +216,7 @@ describe('a rebuilt list takes the options\' layout, keeping its trailing delimi
 		if (otherList === undefined || !rust.is.parametersElements(otherList)) throw new Error('expected parameters');
 		const c = otherList.items()[0]?.content();
 		if (c === undefined || typeof c === 'number' || !rust.is.parameter(c)) throw new Error('expected a parameter');
-		expect(parameters.$with.elements(rust.build.parametersElements(a, c, b)).$render()).toBe('(a: u8,\n\nc: u16, b: i8,)');
+		expect(parameters.$with.elements(rust.build.parametersElements(a, c, b)).$render()).toBe('(\n    a: u8,\n\n    c: u16, b: i8,\n)');
 	});
 
 	it('keeps the trailing delimiter beside an edited last parameter, and takes that of a list given in its place', () => {
@@ -231,7 +231,7 @@ describe('a rebuilt list takes the options\' layout, keeping its trailing delimi
 		if (a === undefined || typeof a === 'number' || !rust.is.parameter(a)) throw new Error('expected a parameter');
 		if (b === undefined || typeof b === 'number' || !rust.is.parameter(b)) throw new Error('expected a parameter');
 		const edited = b.$with.type(a.type());
-		expect(parameters.$with.elements(list.$with.items(a, edited)).$render()).toBe('(a: u8, b: u8,)');
-		expect(parameters.$with.elements(rust.build.parametersElements(a, edited)).$render()).toBe('(a: u8, b: u8)');
+		expect(parameters.$with.elements(list.$with.items(a, edited)).$render()).toBe('(\n    a: u8,\n    b: u8,\n)');
+		expect(parameters.$with.elements(rust.build.parametersElements(a, edited)).$render()).toBe('(\n    a: u8, b: u8\n)');
 	});
 });

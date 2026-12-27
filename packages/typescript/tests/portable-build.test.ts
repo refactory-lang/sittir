@@ -6,6 +6,8 @@ import typescript from '../src/index.ts';
 const runtime = await portableOn(await createEngine(typescript, { api: 'strict' }));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 
+type Structure = Parameters<typeof runtime.build>[0];
+
 describe('the portable build through the strict table', () => {
 	it("reads a function's, a method's, a constructor's and an accessor's block as their statements, and builds the block from them", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
@@ -103,6 +105,13 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ ...member, $modifiers: ['privateName'] }))).toBe('a.#b');
 	});
 
+	it('spells a method\'s name by its flag', () => {
+		const method = { $path: 'declaration.member.method', name: 'x', parameters: [], statements: [] } as const;
+		expect(render(runtime.build(method))).toBe('x() {}');
+		expect(render(runtime.build({ ...method, $modifiers: ['privateName'] }))).toBe('#x() {}');
+		expect(render(runtime.build({ ...method, $modifiers: ['computed'] }))).toBe('[x]() {}');
+	});
+
 	it('builds a number $value by its type at literal.number, a hex integer through its numeric slot, and a boolean by its declared value', () => {
 		expect((runtime.build({ $path: 'literal.number', $value: 1.5 }) as { $type: number }).$type).toBe(typescript.kinds.NumberFloatPoint);
 		expect(render(runtime.build({ $path: 'literal.number', $value: 1.5 }))).toBe('1.5');
@@ -142,5 +151,24 @@ describe('the portable build through the strict table', () => {
 		{ $path: 'attribute', typeArguments: [], arguments: [], path: 'bar' }
 	])('builds a decorator call from an empty list of type arguments wherever the list is stated: %j', (structure) => {
 		expect(render(runtime.build(structure as never))).toBe('@bar()');
+	});
+
+	it.each([
+		['a labeled loop', 'a: while (x) {}'],
+		['a labeled block', 'a: { b(); }'],
+		['an ambient variable', 'declare const x: number;'],
+		['an ambient function', 'declare function f(): void;']
+	])('builds %s read from a file by itself in what wraps it, and the file takes that node', (_, source) => {
+		const file = runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Structure[] };
+		const alone = runtime.build(file.statements[0]!);
+		expect(render(runtime.build({ $path: 'file', statements: [alone] } as never))).toBe(render(runtime.build(file as never)));
+	});
+
+	it('builds a decorated method by itself with its decorator, and the class takes that node', () => {
+		const file = runtime.read(runtime.engine.parse('class A { @d m() {} }')) as { readonly statements: readonly [{ readonly members: readonly Structure[] }] };
+		const [holder] = file.statements;
+		const alone = runtime.build(holder.members[0]!);
+		expect(render(alone)).toContain('@d');
+		expect(render(runtime.build({ ...holder, members: [alone] } as never))).toBe(render(runtime.build(holder as never)));
 	});
 });

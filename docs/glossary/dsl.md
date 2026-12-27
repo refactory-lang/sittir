@@ -2496,11 +2496,11 @@ can never diverge.
 Stamps `variant`/`variantOf` annotations on every arm that needs one, once,
 in `enrich`, right after `synthesizeFieldEnumRules`, so a sub-factory arm
 exists exactly where a variant label sits at the end of wire and nothing
-downstream re-derives arm-ness from a choice's shape. A label carries no
-authorship marker: whether it is automatic is answered by one record,
-`AutomaticVariants`, which enrich attaches to its result, wire copies into
+downstream re-derives arm-ness from a choice's shape. An automatic label
+says so itself, with `definedBy: 'enrich'`; an authored one has no such mark.
+`AutomaticVariants` records the supertype owners, which enrich attaches to its result, wire copies into
 each wire context (`seedAutomaticVariants`), evaluate carries onto
-`RawGrammar.automaticVariants`, and link reads for `definedBy`. Wire's
+`RawGrammar.automaticVariants`. Wire's
 readers take it from the context: `resolveFieldPlaceholder` strips a label
 a patch fields (`withoutAutomaticVariants`); `resolveAliasPlaceholder` and
 `replaceInBodyRt` restamp a label at a rewritten site (`relabelledArm`); an
@@ -2508,13 +2508,12 @@ authored label writer claims its site (`withAuthoredLabel`).
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::AutomaticVariants`
 
-The record of which labels are automatic: `keys` holds every automatic
-label's key (`automaticVariantKey`) and is the single source of truth for
-"this label is automatic"; `supertypeOwners` holds the owners whose arms are
+The record the automatic labels rest on: `supertypeOwners` holds the owners whose arms are
 named by the supertype member rule (`isSupertypeOwner`), decided once at
-enrich. Enrich builds it, wire keeps one copy per context and edits that
-copy (restamps add keys, authored writers remove them), and link reads the
-copy evaluate carries.
+enrich. Enrich builds it, wire keeps one copy per context, to which
+`stampAutomaticVariants` adds an owner it labels later, and evaluate carries it
+on the raw grammar. Whether a label is automatic stands on the label
+(`definedBy: 'enrich'`), not here.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::ArmShape`
 
@@ -2526,10 +2525,9 @@ types.
 ### `packages/codegen/src/dsl/automatic-variants.ts::ENRICH_AUTOMATIC_VARIANTS_KEY`
 
 Well-known non-enumerable key attached by `enrich()` to the grammar result:
-the `AutomaticVariants` sidecar (`keys` + `supertypeOwners`)
-`stampAutomaticVariants` accumulated. `withWireContext`/`wire()` read it
-(`getEnrichAutomaticVariants`) into `WireContext.automaticVariants`, the
-record `withoutAutomaticVariants` strips a label against.
+the `AutomaticVariants` sidecar
+`stampAutomaticVariants` returned. `withWireContext`/`wire()` read it
+(`getEnrichAutomaticVariants`) into `WireContext.automaticVariants`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::SLOT_BOUNDARIES`
 
@@ -2566,22 +2564,6 @@ outright, since the display it stands under already has its own arm.
 
 The annotations a rule carries its variant stamp (`variant`, `variantOf`, `default`) on: an ALIAS keeps them on its `content`, everything else on itself, as `withAnnotations` writes them. Automatic variants read an arm's stamp through it, and an entered copy reads whether the reference it replaces was the default.
 
-### `packages/codegen/src/dsl/automatic-variants.ts::refOf`
-
-The identity half of an arm's stamp key: an ALIAS keys by its `value` and
-its content's `name` (so re-pointing a mint at a new target changes the
-key), a SYMBOL keys by its own `name`, anything else by its
-JSON-stringified `value` (a literal keys by its own text).
-
-### `packages/codegen/src/dsl/automatic-variants.ts::automaticVariantKey`
-
-An arm's label key, `variantOf\0variant\0ref` (`refOf`), or `undefined` for
-an arm with no `variantOf`. Exported because link's `definedByOf` looks a
-labelled arm up in the record by the same key. The key is content-based, so
-two sites with the same owner, name and reference share it; an authored
-label that spells the automatic name removes the key (`withAuthoredLabel`),
-which is how authoring claims the site.
-
 ### `packages/codegen/src/dsl/automatic-variants.ts::labelOf`
 
 The `variant`/`variantOf` annotation pair for an arm: `{ variantOf: owner }`
@@ -2591,8 +2573,8 @@ supertype or suffix naming rule from `ownerIsSupertype`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::withAutomaticLabel`
 
-Writes an automatic label onto an arm's core (`withAnnotations`) and records
-the labelled node's key in the record. The one site that mints an automatic
+Writes an automatic label onto an arm's core (`withAnnotations`), marked
+`definedBy: 'enrich'`, and counts it in `stampedLabels`. The one site that mints an automatic
 label: `stampRuleVariants` and `relabelledArm`'s automatic branch both go
 through it.
 
@@ -2640,7 +2622,7 @@ the walk. A body whose choices are list positions (`choicesAreListPositions`) is
 entered, and this is asked before a choice is labelled: a terminated list's
 choices and a final position are the list's own spelling, not sets of
 variants. The label is `labelOf(owner, armDisplayOf(core), <owner is in
-supertypeOwners>)`, written and recorded by `withAutomaticLabel`.
+supertypeOwners>)`, written by `withAutomaticLabel`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::stampAutomaticVariants`
 
@@ -2656,32 +2638,31 @@ An arm of a choice that is itself a choice is not labelled whole; its own arms a
 
 With `into`, the labels go onto an existing record instead of a fresh one, and `owners` limits the run to the rules named. `stampWiredVariants` uses both to label what wire created or changed with this same function, so a kind a patch authors after enrich ran carries the labels enrich would have given it. A supertype owner joins `into` only when stamping it added a label.
 
-`enrich` passes a `seedAutomaticVariants` copy of its input's record as `into`, so a grammar that was already enriched keeps the provenance of its earlier labels: stamping an already-labelled arm adds no key, and without the seed the second pass's record would be empty while the labels stay on the rules.
+`enrich` passes a `seedAutomaticVariants` copy of its input's record as `into`, so a grammar that was already enriched keeps the supertype owners its earlier labels were named by.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::getEnrichAutomaticVariants`
 
 The record on an enriched grammar, or `undefined` when the grammar carries
 none (it never went through `enrich`). A value under the key that is not a
-`{ keys: Set, supertypeOwners: Set }` record throws: a malformed record is
+`{ supertypeOwners: Set }` record throws: a malformed record is
 an error, never read as empty.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::seedAutomaticVariants`
 
 The record a wire context or an `enrich` pass starts from, built once when it is: a
-copy of the base's record (its own `keys` and `supertypeOwners` sets, so later edits never reach
+copy of the base's record (its own `supertypeOwners` set, so later edits never reach
 the input's), or a new empty record when the base never went through `enrich`,
 since then no label is automatic.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::withoutAutomaticVariants`
 
-Strips every automatically-stamped label (never an override-declared one —
-only a key present in `automatic.keys`) from a rule tree. Checks
-`automaticVariantKey` at every node it visits, starting at the root itself,
+Strips every automatic label (one marked `definedBy: 'enrich'`, never an
+override-declared one) from a rule tree. Checks the mark at every node it
+visits, starting at the root itself,
 not only at choice-member positions: a match is de-labelled
 (`withoutLabel`), and the walk still recurses into what's left — through
 `members`/`content` — until it passes a `SLOT_BOUNDARIES` type, where it
-stops. A grammar with no automatic labels at all (`automatic.keys.size ===
-0`) short-circuits to the input unchanged. Used by `resolveFieldPlaceholder`
+stops. Used by `resolveFieldPlaceholder`
 so a patch that pulls a labelled arm under a `field()` doesn't leave the
 enrich label sitting underneath the field's own address.
 
@@ -2691,15 +2672,15 @@ Removes `variant`/`variantOf` from a rule's own annotations (or, for an
 ALIAS, its `content`'s), dropping the `annotations` key entirely once both
 are gone rather than leaving an empty object behind. Generic and exported
 directly: `wire.ts`'s `wireRegisterSyntheticRule` calls it on a minted body
-with no `AutomaticVariants` set to check against, since a mint's label
+whoever wrote the label, since a mint's label
 belongs on the reference site that names it, not on the body it points to;
-`withoutAutomaticVariants`'s own strip calls it once a node's key is
-confirmed to be in `automatic.keys`.
+`withoutAutomaticVariants`'s own strip calls it on a label marked
+`definedBy: 'enrich'`.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::withAuthoredLabel`
 
-Writes an authored label onto `site` (`withAnnotations`) and removes the
-labelled site's key from the record: authoring claims the site, so an
+Writes an authored label onto `site` (`withAnnotations`) without a
+`definedBy` mark (`withoutDefinedBy`): authoring claims the site, so an
 authored label that spells the automatic name is never taken for automatic
 and survives a later strip. `relabelledArm`'s authored branch and
 `transform/transform.ts`'s `withVariantAnnotation` (every `variant()`) go
@@ -2713,12 +2694,12 @@ The one word arm a choice keeps, carrying the label of its duplicates: the label
 
 Re-labels a rewritten site after the arm it replaced (`original`, read off
 its `coreOf`). No `variantOf` on `original` leaves `site` untouched. An
-authored original (its key not in the record) keeps its label whole —
+authored original (not marked `definedBy: 'enrich'`) keeps its label whole —
 `variantOf`, `variant`, `default` — written onto `site` through
 `withAuthoredLabel`. An automatic original is restamped from the site's own
 display (`armDisplayOf`, `labelOf` with the owner's `supertypeOwners`
 membership) through `withAutomaticLabel`, so the name matches what the site
-now spells and the new key is recorded. Used by `resolveAliasPlaceholder`'s
+now spells. Used by `resolveAliasPlaceholder`'s
 lift/mint/rename branches and `replaceInBodyRt`'s group substitution.
 
 ### `packages/codegen/src/dsl/automatic-variants.ts::carriedLabel`
@@ -4000,7 +3981,9 @@ grammar's parser keeps the spelling its upstream wrote:
 `flatMembers` is the body's members as written.
 
 A `tail` list may instead end in a required last position that takes a kind
-of its own, with an optional separator after it (`final`).
+of its own, with an optional separator after it (`final`). A `head` list may end
+in an optional run whose separator may bring one last element of such a kind,
+`optional(seq(sep, optional(last)))`; that kind is its `final` position's too.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::element`
 
@@ -4057,16 +4040,16 @@ are only partly fielded is still the form. The suffix spelling's middle
 repetition must be a `repeat`, zero or more: with `repeat1` the parser demands
 a second element, and lifting that to one `repeat1` would offer a one-element
 list the parser refuses. Enrich reads it through
-`separatedListBodyInfo` and `mapTerminatedListElements`; link reads it through
+`separatedListBodyInfo` and `mapListElements`; link reads it through
 `separatedListBodyInfo`, so the stamp `terminated` on the lifted repeat and the
 decisions enrich takes about the same body come from one test.
 
-### `packages/codegen/src/dsl/rule-patterns.ts::mapTerminatedListElements`
+### `packages/codegen/src/dsl/rule-patterns.ts::mapListElements`
 
-Rebuilds a `terminated` list body with `fn` applied to each element position
-and everything else kept; `null` when the body is not that form. Enrich fields
-the elements with it, which is why element fielding needs no window matcher of
-its own for this form.
+Rebuilds a list body with `fn` applied to each of its `elementSites` and
+everything else kept; `null` when the reading names none, as for a `tail` list
+or a plain `head` list. Enrich fields the elements with it, which is why
+element fielding needs no window matcher of its own for these forms.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::sameElementRule`
 
@@ -4130,7 +4113,12 @@ element does not, `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`,
 carries that last position as `final` and the kinds only it takes as
 `finalKinds` (`finalKindsOf`). A choice of a terminated list and elements
 written alone, `choice(<terminated>, $.rest)`, is that terminated list with
-`singleElementNoTrailingKinds` naming them (`terminatedBesideLoneElements`).
+`singleElementNoTrailingKinds` naming them (`listBesideLoneElements`).
+
+A `head` list may also bring its added kind behind the last separator,
+`[elem, repeat(seq(sep, elem)), optional(seq(sep, optional(last)))]`, as a Go
+statement list ends in a label. `last` joins the element's kinds as `final`, and
+`lastElementNoTrailingKinds` says that no separator follows it.
 
 #### body
 
@@ -5101,10 +5089,11 @@ Each arm, through precedence, must be an alias or a symbol that is not a text to
  * declared-but-unreferenced field (one fact, two derivations). */
 ```
 
-### `packages/codegen/src/dsl/enrich.ts::fieldTerminatedListElements`
+### `packages/codegen/src/dsl/enrich.ts::fieldListPositions`
 
-Fields every element of a `terminated` list body with one name, taking the
-element positions from `mapTerminatedListElements`. When some element is
+Fields every element of a list body whose reading names its element positions
+(a `terminated` list, or one with a last element of a kind of its own) with one name, taking the
+element positions from `mapListElements`. When some element is
 already fielded (an earlier pass or an authored patch fielded it), the others
 take that name, so all positions agree and link's lift sees one element; when
 none is, the name is `elementSlotName` of the element, reserved in the rule's
@@ -8788,7 +8777,7 @@ Enriches an upstream grammar with the config's enrich inputs: the `groups:` bodi
 
 ### `packages/codegen/src/dsl/layer.ts::enrichedUpstreamOf`
 
-The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`). A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
+The enriched upstream of a layer: one snapshot, taken before the first layer's token redefinitions apply and with no edits, which `copy.base` reads (through `WireLayer::enrichedUpstream`) and the rule-cause diagnostics read as `stages.enriched`. In the first layer it is the completed base when the layer redefines no token, and otherwise a second enrich of the upstream as given (`enrichedIntake`), without the field and variant sites of the redefined tokens, which name parts of the new bodies. A layer above the first reads the snapshot its inherited record carries (`LayerRecord::enrichedUpstream`), which every first layer records, one that only declares `groups:` included, so no later layer reads a layered body as upstream's. The record keeps it in upstream's names; wire is handed it under the names the inherited layers' renames gave (`WireLayer::enrichedUpstream`).
 
 ### `packages/codegen/src/dsl/layer.ts::LayerCtx::enrichedUpstream`
 
@@ -9243,7 +9232,7 @@ The nested form `ruleKey` serializes: type, name, value, named flag, separator f
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::final`
 
-The last position of a `tail` list when it is required and takes a kind the repeated element does not: `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`, python's `{"k": v, **rest}`. Link lowers the list's element as this rule, so any element reads as any kind the list holds, and stamps the kinds only it takes (`finalKinds`) for the element slot's final seat.
+The last position of a list when it takes a kind the repeated element does not: the required last member of a `tail` list, `[repeat(seq(elem, sep)), choice(elem, …), optional(sep)?]`, python's `{"k": v, **rest}`, or the one element a `head` list's last separator may bring (`addedLastElementOf`), a label at the end of a Go block. Link lowers the list's element as this rule, so any element reads as any kind the list holds, and stamps the kinds only it takes (`finalKinds`) for the element slot's final seat.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::finalKinds`
 
@@ -9252,6 +9241,14 @@ The kinds only the `final` position takes: each of its arms that is not the repe
 ### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::singleElementNoTrailingKinds`
 
 The kinds a `terminated` list writes alone with no separator after them: the body is a choice of the terminated list and those arms, each a visible symbol the list's element admits (`admitsSymbol`), as rust's `choice(<tuple form>, $.remaining_field_pattern)` makes `(..)` a one-element tuple. A choice whose other arm is no element kind is not a list. Link stamps it on the list's separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::lastElementNoTrailingKinds`
+
+The kinds that end a `head` list with no separator after them, because the grammar writes them behind its last separator: `optional(seq(sep, optional(last)))`. The source may write that separator after any other last element. Link stamps it on the list's separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::SeparatedListBodyInfo::elementSites`
+
+The path from the body to each position an element stands in, for the forms whose elements enrich fields through `mapListElements`: a `terminated` list, a `head` list with a last element of a kind of its own, and either beside elements written alone.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::visibleSymbolOf`
 
@@ -9265,9 +9262,21 @@ Whether a list element admits the visible symbol `name`: through fields, precede
 
 The kinds a last position adds to a list's repeated element: the last position is a choice holding the element (each of the element's arms, when the element is a choice), and every other arm is a visible symbol (`visibleSymbolOf`). Undefined when it adds none or adds anything else.
 
-### `packages/codegen/src/dsl/rule-patterns.ts::terminatedBesideLoneElements`
+### `packages/codegen/src/dsl/rule-patterns.ts::AddedLastElement`
 
-Reads a choice of one terminated list (`terminatedListOf`) and elements written alone as that list: its own reading, with `singleElementNoTrailingKinds` naming the other arms. Each other arm must be a visible symbol the list's element admits; otherwise the choice is no list. `separatedListBodyInfo` tries it first, so enrich and link read the choice the same way.
+The element a list's last separator may bring: its rule, its kind, and the path to it from the member that holds the separator.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::addedLastElementOf`
+
+Reads the last member of a `head` list as `optional(seq(sep, optional(last)))`, where `last` is a visible symbol the repeated element does not admit. A last element the list takes anyway is no such position, and the body is read as it was before.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::withAddedArm`
+
+A list's element with one more arm, inside the element's field if it has one: the `final` position of a list whose last separator brings the added kind.
+
+### `packages/codegen/src/dsl/rule-patterns.ts::listBesideLoneElements`
+
+Reads a choice of one list that names its element positions (`elementSites`) and elements written alone as that list: its own reading, with the lone arms among its element positions. For a `terminated` list the lone kinds are its `singleElementNoTrailingKinds`; any other list writes one element without a separator anyway. Each other arm must be a visible symbol the list's element, or its `final` position, admits; otherwise the choice is no list. `separatedListBodyInfo` tries it first, so enrich and link read the choice the same way.
 
 ### `packages/codegen/src/dsl/rule-patterns.ts::choicesAreListPositions`
 
@@ -9393,6 +9402,10 @@ A rule writer: returns the rule without a label naming `kind` as its own variant
 ### `packages/codegen/src/dsl/annotations.ts::withEmptyChoicesWithin`
 
 A rule with empty-choice records added at given nodes within it: `records` maps a node of the rule (by identity) to the records it gains (`withEmptyChoices`). Only the path from the root to each such node is copied; every other node is shared with the input. It is the counterpart of `clearedEmptyChoicesWithin`, and `wire/wire.ts::wireRegisterMintedRule` uses it to place a second mint's records on the nodes of the kept rule that match theirs.
+
+### `packages/codegen/src/dsl/shared-numbers.ts::decimalExponent`
+
+The exponent of a decimal float as the grammars that write one spell it: `marker` (`e` or `E`), an optional `exponent_sign`, and `exponent`, the digits the grammar passes, since the languages differ only in where a digit separator may stand. The three field names are what lets a build write the number's parts.
 
 ### `packages/codegen/src/dsl/shared-punctuation.ts::sharedPunctuation`
 

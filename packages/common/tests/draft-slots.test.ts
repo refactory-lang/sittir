@@ -110,7 +110,7 @@ describe.each(['object', 'arena'] as const)('a slot of a draft in %s storage tak
 
 	it('takes the part of a keyword its list holds by its kind id wherever it is put, beside kind ids and texts', () => {
 		const file = jv.parse('public static class A {}\nfinal class B {}\n') as any;
-		const [first, second] = file.toplevelStatements();
+		const [first, second] = file.statements();
 		const { AbstractKeyword, StaticKeyword } = java.kinds;
 		expect(printed(jv, first.$withEdits((d: any) => void d.modifiers.elements.reverse()))).toBe('static public class A {}');
 		expect(printed(jv, first.$withEdits((d: any) => void (d.modifiers.elements = [d.modifiers.elements[1], AbstractKeyword, d.modifiers.elements[0]])))).toBe('static abstract public class A {}');

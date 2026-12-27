@@ -30,7 +30,7 @@ describe('bodySlotOrder', () => {
 
 describe('slotsPickingTokens', () => {
 	it('lists a slot whose kind decides whether a token beside it is written, before it or after', () => {
-		expect(slotsPickingTokens(bodyOf('go', 'var_spec'))).toEqual(['content']);
+		expect(slotsPickingTokens(bodyOf('csharp', 'property_declaration'))).toEqual(['content']);
 		expect(slotsPickingTokens(bodyOf('csharp', 'method_declaration'))).toEqual(['body']);
 		expect(slotsPickingTokens(bodyOf('typescript', 'for_statement'))).toEqual(['initializer', 'condition']);
 	});

@@ -370,12 +370,13 @@ fn assert_spelled<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar
 
 /// A word the source doesn't spell out has its kind's own text: the
 /// automatic semicolon after typescript's `foo()`, the newline of python's
-/// empty suite, the end of a go file.
+/// empty suite. So has one of blank space, however wide it is there: the line
+/// breaks after go's package clause.
 #[test]
 fn a_word_the_source_does_not_spell_out_has_its_kind_s_text() {
     assert_spelled::<_, sittir_typescript::render::AnyNode>(sittir_typescript::TypeScriptGrammar, sittir_typescript::render::options::defaults, "foo()\nbar();\n", sittir_typescript::render::kind_ids::EXPRESSION_STATEMENT, 0, 1, "\n");
     assert_spelled::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "while f():\n", sittir_python::render::kind_ids::SUITE_EMPTY, 0, 0, "\n");
-    assert_spelled::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, "package main\nvar x = 0", sittir_go::render::kind_ids::SOURCE_FILE_ARM1, 0, 1, "\0");
+    assert_spelled::<_, sittir_go::render::AnyNode>(sittir_go::GoGrammar, sittir_go::render::options::defaults, "package main\n\nvar x = 0\n", sittir_go::render::kind_ids::PACKAGE_CLAUSE, 0, 1, "\n");
 }
 
 /// A word the parser adds to repair broken code has its kind's own text:

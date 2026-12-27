@@ -3,6 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
+import { _resolve0 } from './option-slots.js';
 import type {
 	Admit,
 	NonEmptyArgs,
@@ -22,7 +23,6 @@ import {
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
-	coerceKindEnumStorage,
 	countStorage,
 	kindIdStorage,
 	listStorage,
@@ -33,87 +33,167 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'abstract',
-	'as',
-	'base',
-	'bool',
-	'break',
-	'byte',
-	'case',
-	'catch',
-	'char',
-	'checked',
-	'class',
-	'const',
-	'continue',
-	'decimal',
-	'default',
-	'delegate',
-	'do',
-	'double',
-	'else',
-	'enum',
-	'event',
-	'explicit',
-	'extern',
-	'false',
-	'finally',
-	'fixed',
-	'float',
-	'for',
-	'foreach',
-	'goto',
-	'if',
-	'implicit',
-	'in',
-	'int',
-	'interface',
-	'internal',
-	'is',
-	'lock',
-	'long',
-	'namespace',
-	'new',
-	'null',
-	'object',
-	'operator',
-	'out',
-	'override',
-	'params',
-	'private',
-	'protected',
-	'public',
-	'readonly',
-	'ref',
-	'return',
-	'sbyte',
-	'sealed',
-	'short',
-	'sizeof',
-	'stackalloc',
-	'static',
-	'string',
-	'struct',
-	'switch',
-	'this',
-	'throw',
-	'true',
-	'try',
-	'typeof',
-	'uint',
-	'ulong',
-	'unchecked',
-	'unsafe',
-	'ushort',
-	'using',
-	'virtual',
-	'void',
-	'volatile',
-	'while'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'abstract'
+	| 'as'
+	| 'base'
+	| 'bool'
+	| 'break'
+	| 'byte'
+	| 'case'
+	| 'catch'
+	| 'char'
+	| 'checked'
+	| 'class'
+	| 'const'
+	| 'continue'
+	| 'decimal'
+	| 'default'
+	| 'delegate'
+	| 'do'
+	| 'double'
+	| 'else'
+	| 'enum'
+	| 'event'
+	| 'explicit'
+	| 'extern'
+	| 'false'
+	| 'finally'
+	| 'fixed'
+	| 'float'
+	| 'for'
+	| 'foreach'
+	| 'goto'
+	| 'if'
+	| 'implicit'
+	| 'in'
+	| 'int'
+	| 'interface'
+	| 'internal'
+	| 'is'
+	| 'lock'
+	| 'long'
+	| 'namespace'
+	| 'new'
+	| 'null'
+	| 'object'
+	| 'operator'
+	| 'out'
+	| 'override'
+	| 'params'
+	| 'private'
+	| 'protected'
+	| 'public'
+	| 'readonly'
+	| 'ref'
+	| 'return'
+	| 'sbyte'
+	| 'sealed'
+	| 'short'
+	| 'sizeof'
+	| 'stackalloc'
+	| 'static'
+	| 'string'
+	| 'struct'
+	| 'switch'
+	| 'this'
+	| 'throw'
+	| 'true'
+	| 'try'
+	| 'typeof'
+	| 'uint'
+	| 'ulong'
+	| 'unchecked'
+	| 'unsafe'
+	| 'ushort'
+	| 'using'
+	| 'virtual'
+	| 'void'
+	| 'volatile'
+	| 'while';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'abstract':
+		case 'as':
+		case 'base':
+		case 'bool':
+		case 'break':
+		case 'byte':
+		case 'case':
+		case 'catch':
+		case 'char':
+		case 'checked':
+		case 'class':
+		case 'const':
+		case 'continue':
+		case 'decimal':
+		case 'default':
+		case 'delegate':
+		case 'do':
+		case 'double':
+		case 'else':
+		case 'enum':
+		case 'event':
+		case 'explicit':
+		case 'extern':
+		case 'false':
+		case 'finally':
+		case 'fixed':
+		case 'float':
+		case 'for':
+		case 'foreach':
+		case 'goto':
+		case 'if':
+		case 'implicit':
+		case 'in':
+		case 'int':
+		case 'interface':
+		case 'internal':
+		case 'is':
+		case 'lock':
+		case 'long':
+		case 'namespace':
+		case 'new':
+		case 'null':
+		case 'object':
+		case 'operator':
+		case 'out':
+		case 'override':
+		case 'params':
+		case 'private':
+		case 'protected':
+		case 'public':
+		case 'readonly':
+		case 'ref':
+		case 'return':
+		case 'sbyte':
+		case 'sealed':
+		case 'short':
+		case 'sizeof':
+		case 'stackalloc':
+		case 'static':
+		case 'string':
+		case 'struct':
+		case 'switch':
+		case 'this':
+		case 'throw':
+		case 'true':
+		case 'try':
+		case 'typeof':
+		case 'uint':
+		case 'ulong':
+		case 'unchecked':
+		case 'unsafe':
+		case 'ushort':
+		case 'using':
+		case 'virtual':
+		case 'void':
+		case 'volatile':
+		case 'while':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildAttributeTargetSpecifier =
 	/^(?:(?:field|event|method|param|property|return|type|typevar):)$/u;
 export const _leafRe_buildInterpolationFormatClause = /^(?::(?:[^}"]+))$/u;
@@ -174,8 +254,7 @@ export const _delimited_buildCommentArm2: DelimitedSpec = {
 	excluded: /[\u{a}\u{d}\u{2f}]/u,
 	open: '/*',
 	close: '/',
-	host: '$r',
-	nodeKinds: []
+	host: '$r'
 };
 
 export function buildCompilationUnit$data(
@@ -214,7 +293,7 @@ export function buildUsingDirective$data(
 
 export function buildGlobalAttribute$data(
 	config: T.GlobalAttribute.Config,
-	buildAttributes: (...args: any[]) => Admit<T.Attributes>
+	buildAttributes: (...args: any[]) => T.Attributes.Bound
 ): Pick<T.GlobalAttribute, '_operator' | '_attributes'> {
 	const _operator = kindIdStorage<NonNullable<T.GlobalAttribute['_operator']>>(config.operator);
 	const _attributes = wrapHoisted(
@@ -257,7 +336,7 @@ export function buildAttributeArgument$data(
 
 export function buildAttributeList$data(
 	config: T.AttributeList.Config,
-	buildAttributes: (...args: any[]) => Admit<T.Attributes>
+	buildAttributes: (...args: any[]) => T.Attributes.Bound
 ): Pick<T.AttributeList, '_attribute_target_specifier' | '_attributes'> {
 	const _attribute_target_specifier = config.attributeTargetSpecifier;
 	const _attributes = wrapHoisted(
@@ -283,7 +362,7 @@ export function buildAttributeTargetSpecifier$text(text: string): string {
 export function buildNamespaceDeclaration$data(
 	config: T.NamespaceDeclaration.Config,
 	options: T.NamespaceDeclaration.Options | undefined,
-	buildDeclarationList: (...args: any[]) => Admit<T.DeclarationList>
+	buildDeclarationList: (...args: any[]) => T.DeclarationList.Bound
 ): Pick<T.NamespaceDeclaration, '_name' | '_body' | '_terminator'> {
 	const _name = config.name;
 	const _body = orDefault(
@@ -297,10 +376,9 @@ export function buildNamespaceDeclaration$data(
 		),
 		() => buildDeclarationList()
 	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.NamespaceDeclaration['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[[';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(blankArmStored(options?.terminator), 'NamespaceDeclaration.terminator') as NonNullable<
+		T.NamespaceDeclaration['_terminator']
+	>;
 	return { _name, _body, _terminator } as unknown as Pick<T.NamespaceDeclaration, '_name' | '_body' | '_terminator'>;
 }
 
@@ -420,8 +498,8 @@ export function buildEnumMemberDeclaration$data(
 
 export function buildInterfaceDeclaration$data(
 	config: T.InterfaceDeclaration.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildBaseList: (...args: any[]) => Admit<T.BaseList>
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildBaseList: (...args: any[]) => T.BaseList.Bound
 ): Pick<
 	T.InterfaceDeclaration,
 	| '_attribute_lists'
@@ -482,8 +560,8 @@ export function buildInterfaceDeclaration$data(
 
 export function buildDelegateDeclaration$data(
 	config: T.DelegateDeclaration.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<
 	T.DelegateDeclaration,
 	| '_attribute_lists'
@@ -593,7 +671,7 @@ export function buildRecordDeclaration$data(
 
 export function buildPrimaryConstructorBaseType$data(
 	config: T.PrimaryConstructorBaseType.Config,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>
+	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound
 ): Pick<T.PrimaryConstructorBaseType, '_type' | '_argument_list'> {
 	const _type = config.type;
 	const _argument_list = orDefault(
@@ -651,8 +729,8 @@ export function buildTypeParameterConstraintsClause$data(
 
 export function buildOperatorDeclaration$data(
 	config: T.OperatorDeclaration.Config,
-	buildExplicitInterfaceSpecifier: (...args: any[]) => Admit<T.ExplicitInterfaceSpecifier>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildExplicitInterfaceSpecifier: (...args: any[]) => T.ExplicitInterfaceSpecifier.Bound,
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<
 	T.OperatorDeclaration,
 	| '_attribute_lists'
@@ -712,7 +790,7 @@ export function buildOperatorDeclaration$data(
 
 export function buildConversionOperatorDeclaration$data(
 	config: T.ConversionOperatorDeclaration.Config,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<
 	T.ConversionOperatorDeclaration,
 	'_attribute_lists' | '_modifier' | '_operator' | '_elements' | '_type' | '_parameters' | '_body'
@@ -769,7 +847,7 @@ export function buildFieldDeclaration$data(
 
 export function buildConstructorDeclaration$data(
 	config: T.ConstructorDeclaration.Config,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<
 	T.ConstructorDeclaration,
 	'_attribute_lists' | '_modifier' | '_name' | '_parameters' | '_constructor_initializer' | '_body'
@@ -803,7 +881,7 @@ export function buildConstructorDeclaration$data(
 
 export function buildDestructorDeclaration$data(
 	config: T.DestructorDeclaration.Config,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<T.DestructorDeclaration, '_attribute_lists' | '_extern' | '_name' | '_parameters' | '_body'> {
 	const _attribute_lists = listStorage<NonNullable<T.DestructorDeclaration['_attribute_lists']>>(
 		config.attributeLists ?? []
@@ -830,9 +908,9 @@ export function buildDestructorDeclaration$data(
 
 export function buildMethodDeclaration$data(
 	config: T.MethodDeclaration.Config,
-	buildExplicitInterfaceSpecifier: (...args: any[]) => Admit<T.ExplicitInterfaceSpecifier>,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildExplicitInterfaceSpecifier: (...args: any[]) => T.ExplicitInterfaceSpecifier.Bound,
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<
 	T.MethodDeclaration,
 	| '_attribute_lists'
@@ -905,7 +983,7 @@ export function buildMethodDeclaration$data(
 
 export function buildEventDeclaration$data(
 	config: T.EventDeclaration.Config,
-	buildExplicitInterfaceSpecifier: (...args: any[]) => Admit<T.ExplicitInterfaceSpecifier>
+	buildExplicitInterfaceSpecifier: (...args: any[]) => T.ExplicitInterfaceSpecifier.Bound
 ): Pick<
 	T.EventDeclaration,
 	'_attribute_lists' | '_modifier' | '_type' | '_explicit_interface_specifier' | '_name' | '_accessors'
@@ -973,9 +1051,9 @@ export function buildAccessorDeclaration$data(
 
 export function buildIndexerDeclaration$data(
 	config: T.IndexerDeclaration.Config,
-	buildExplicitInterfaceSpecifier: (...args: any[]) => Admit<T.ExplicitInterfaceSpecifier>,
-	buildBracketedParameterList: (...args: any[]) => Admit<T.BracketedParameterList>,
-	buildArrowExpressionClause: (...args: any[]) => Admit<T.ArrowExpressionClause>
+	buildExplicitInterfaceSpecifier: (...args: any[]) => T.ExplicitInterfaceSpecifier.Bound,
+	buildBracketedParameterList: (...args: any[]) => T.BracketedParameterList.Bound,
+	buildArrowExpressionClause: (...args: any[]) => T.ArrowExpressionClause.Bound
 ): Pick<
 	T.IndexerDeclaration,
 	'_attribute_lists' | '_modifier' | '_type' | '_explicit_interface_specifier' | '_parameters' | '_accessors' | '_value'
@@ -1032,7 +1110,7 @@ export function buildBracketedParameterList$data(
 
 export function buildPropertyDeclaration$data(
 	config: T.PropertyDeclaration.Config,
-	buildExplicitInterfaceSpecifier: (...args: any[]) => Admit<T.ExplicitInterfaceSpecifier>
+	buildExplicitInterfaceSpecifier: (...args: any[]) => T.ExplicitInterfaceSpecifier.Bound
 ): Pick<
 	T.PropertyDeclaration,
 	'_attribute_lists' | '_modifier' | '_type' | '_explicit_interface_specifier' | '_name' | '_content'
@@ -1099,7 +1177,7 @@ export function buildParameterArray$data(
 
 export function buildConstructorInitializer$data(
 	config: T.ConstructorInitializer.Config,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>
+	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound
 ): Pick<T.ConstructorInitializer, '_operator' | '_argument_list'> {
 	const _operator = kindIdStorage<NonNullable<T.ConstructorInitializer['_operator']>>(config.operator);
 	const _argument_list = orDefault(
@@ -1172,8 +1250,8 @@ export function buildUsingVariableDeclaration$data(
 
 export function buildVariableDeclarator$data(
 	config: T.VariableDeclarator.Config,
-	buildBracketedArgumentList: (...args: any[]) => Admit<T.BracketedArgumentList>,
-	buildArguments: (...args: any[]) => Admit<T.Arguments>
+	buildBracketedArgumentList: (...args: any[]) => T.BracketedArgumentList.Bound,
+	buildArguments: (...args: any[]) => T.Arguments.Bound
 ): Pick<T.VariableDeclarator, '_content' | '_bracketed_argument_list' | '_expression'> {
 	const _content = config.content;
 	const _bracketed_argument_list = wrapHoisted(
@@ -1234,7 +1312,7 @@ export function buildGenericName$data(
 
 export function buildArrayType$data(
 	config: T.ArrayType.Config,
-	buildArrayRankSpecifier: (...args: any[]) => Admit<T.ArrayRankSpecifier>
+	buildArrayRankSpecifier: (...args: any[]) => T.ArrayRankSpecifier.Bound
 ): Pick<T.ArrayType, '_type' | '_rank'> {
 	const _type = kindIdStorage<NonNullable<T.ArrayType['_type']>>(config.type);
 	const _rank = orDefault(
@@ -1384,7 +1462,7 @@ export function buildTupleElement$data(config: T.TupleElement.Config): Pick<T.Tu
 
 export function buildCheckedStatement$data(
 	config: T.CheckedStatement.Config,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.CheckedStatement, '_operator' | '_block'> {
 	const _operator = kindIdStorage<NonNullable<T.CheckedStatement['_operator']>>(config.operator);
 	const _block = orDefault(
@@ -1436,7 +1514,7 @@ export function buildFixedStatement$data(
 
 export function buildForStatement$data(
 	config: T.ForStatement.Config,
-	buildForStatementConditionsInitializer: (...args: any[]) => Admit<T.ForStatementConditionsInitializer>
+	buildForStatementConditionsInitializer: (...args: any[]) => T.ForStatementConditionsInitializer.Bound
 ): Pick<T.ForStatement, '_initializer' | '_condition' | '_update' | '_body'> {
 	const _initializer = wrapHoisted(
 		config.initializer,
@@ -1504,7 +1582,7 @@ export function buildThrowStatement$data(
 
 export function buildTryStatement$data(
 	config: Partial<T.TryStatement.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.TryStatement, '_body' | '_catch_clause' | '_finally_clause'> {
 	const _body = orDefault(
 		wrapHoisted(
@@ -1525,7 +1603,7 @@ export function buildTryStatement$data(
 
 export function buildCatchClause$data(
 	config: Partial<T.CatchClause.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.CatchClause, '_elements' | '_body'> {
 	const _elements = listStorage<NonNullable<T.CatchClause['_elements']>>(config.elements ?? []);
 	const _body = orDefault(
@@ -1639,8 +1717,8 @@ export function buildLocalDeclarationStatement$data(
 
 export function buildLocalFunctionStatement$data(
 	config: T.LocalFunctionStatement.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound
 ): Pick<
 	T.LocalFunctionStatement,
 	| '_attribute_lists'
@@ -1756,7 +1834,7 @@ export function buildTypePattern$data(value: Admit<T.Type>): Pick<T.TypePattern,
 
 export function buildListPattern$data(
 	config: Partial<T.ListPattern.Config>,
-	buildVariableDesignation: (...args: any[]) => Admit<T.VariableDesignation>
+	buildVariableDesignation: (...args: any[]) => T.VariableDesignation.Bound
 ): Pick<T.ListPattern, '_elements' | '_variable_designation'> {
 	const _elements = config.elements;
 	const _variable_designation = wrapHoisted(
@@ -2073,7 +2151,7 @@ export function buildCheckedExpression$data(
 
 export function buildInvocationExpression$data(
 	config: T.InvocationExpression.Config,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>
+	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound
 ): Pick<T.InvocationExpression, '_function' | '_arguments'> {
 	const _function = kindIdStorage<NonNullable<T.InvocationExpression['_function']>>(config.function);
 	const _arguments = orDefault(
@@ -2092,7 +2170,7 @@ export function buildInvocationExpression$data(
 
 export function buildSwitchExpression$data(
 	config: T.SwitchExpression.Config,
-	buildSwitchExpressionArms: (...args: any[]) => Admit<T.SwitchExpressionArms>
+	buildSwitchExpressionArms: (...args: any[]) => T.SwitchExpressionArms.Bound
 ): Pick<T.SwitchExpression, '_expression' | '_switch_expression_arms'> {
 	const _expression = kindIdStorage<NonNullable<T.SwitchExpression['_expression']>>(config.expression);
 	const _switch_expression_arms = wrapHoisted(
@@ -2111,7 +2189,7 @@ export function buildSwitchExpression$data(
 
 export function buildSwitchExpressionArm$data(
 	config: T.SwitchExpressionArm.Config,
-	buildWhenClause: (...args: any[]) => Admit<T.WhenClause>
+	buildWhenClause: (...args: any[]) => T.WhenClause.Bound
 ): Pick<T.SwitchExpressionArm, '_pattern' | '_when_clause' | '_expression'> {
 	const _pattern = kindIdStorage<NonNullable<T.SwitchExpressionArm['_pattern']>>(config.pattern);
 	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);
@@ -2139,8 +2217,8 @@ export function buildThrowExpression$data(value: Admit<T.Expression>): Pick<T.Th
 
 export function buildElementAccessExpression$data(
 	config: T.ElementAccessExpression.Config,
-	buildBracketedArgumentList: (...args: any[]) => Admit<T.BracketedArgumentList>,
-	buildArguments: (...args: any[]) => Admit<T.Arguments>
+	buildBracketedArgumentList: (...args: any[]) => T.BracketedArgumentList.Bound,
+	buildArguments: (...args: any[]) => T.Arguments.Bound
 ): Pick<T.ElementAccessExpression, '_expression' | '_subscript'> {
 	const _expression = kindIdStorage<NonNullable<T.ElementAccessExpression['_expression']>>(config.expression);
 	const _subscript = wrapHoisted(
@@ -2207,7 +2285,7 @@ export function buildInterpolatedStringExpression$data(
 
 export function buildInterpolation$data(
 	config: T.Interpolation.Config,
-	buildInterpolationAlignmentClause: (...args: any[]) => Admit<T.InterpolationAlignmentClause>
+	buildInterpolationAlignmentClause: (...args: any[]) => T.InterpolationAlignmentClause.Bound
 ): Pick<
 	T.Interpolation,
 	| '_interpolation_open_brace'
@@ -2332,7 +2410,7 @@ export function buildArrayCreationExpression$data(
 
 export function buildAnonymousMethodExpression$data(
 	config: Partial<T.AnonymousMethodExpression.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.AnonymousMethodExpression, '_static' | '_async' | '_parameters' | '_block'> {
 	const _static = strictBooleanStorage(config.static);
 	const _async = strictBooleanStorage(config.async);
@@ -2364,8 +2442,8 @@ export function buildAnonymousObjectCreationExpression$data(
 
 export function buildImplicitArrayCreationExpression$data(
 	config: Partial<T.ImplicitArrayCreationExpression.Config>,
-	buildInitializerExpression: (...args: any[]) => Admit<T.InitializerExpression>,
-	buildExpressions: (...args: any[]) => Admit<T.Expressions>
+	buildInitializerExpression: (...args: any[]) => T.InitializerExpression.Bound,
+	buildExpressions: (...args: any[]) => T.Expressions.Bound
 ): Pick<T.ImplicitArrayCreationExpression, '_comma' | '_initializer_expression'> {
 	const _comma = countStorage(config.commas, 0, 'commas');
 	const _initializer_expression = orDefault(
@@ -2391,7 +2469,7 @@ export function buildImplicitArrayCreationExpression$data(
 
 export function buildImplicitObjectCreationExpression$data(
 	config: Partial<T.ImplicitObjectCreationExpression.Config>,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>
+	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound
 ): Pick<T.ImplicitObjectCreationExpression, '_argument_list' | '_initializer_expression'> {
 	const _argument_list = orDefault(
 		wrapHoisted(
@@ -2464,7 +2542,7 @@ export function buildDefaultExpression$data(value: Admit<T.Type> | undefined): P
 
 export function buildWithExpression$data(
 	config: T.WithExpression.Config,
-	buildWithInitializers: (...args: any[]) => Admit<T.WithInitializers>
+	buildWithInitializers: (...args: any[]) => T.WithInitializers.Bound
 ): Pick<T.WithExpression, '_expression' | '_with_initializers'> {
 	const _expression = kindIdStorage<NonNullable<T.WithExpression['_expression']>>(config.expression);
 	const _with_initializers = wrapHoisted(
@@ -2636,7 +2714,7 @@ export function buildIdentifier$text(text: string): string {
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return text;
 }
 
@@ -3215,7 +3293,7 @@ export function buildCommentArm2$data(input: string, affix: boolean): Pick<T.Com
 export function buildAttributes$data(
 	elements: NonEmptyArray<Admit<T.Attribute | T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildAttribute: (...args: any[]) => Admit<T.Attribute>
+	buildAttribute: (...args: any[]) => T.Attribute.Bound
 ): Pick<T.Attributes, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.Attribute =>
@@ -3242,7 +3320,7 @@ export function buildEnumMemberDeclarationListElements$data(
 export function buildArguments$data(
 	elements: NonEmptyArray<Admit<T.Argument | T.Expression | T.DeclarationExpression>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildArgument: (...args: any[]) => Admit<T.Argument>
+	buildArgument: (...args: any[]) => T.Argument.Bound
 ): Pick<T.Arguments, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.Argument =>
@@ -3276,7 +3354,7 @@ export function buildListPatternElements$data(
 export function buildSubpatterns$data(
 	elements: NonEmptyArray<Admit<T.Subpattern | T.Pattern>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildSubpattern: (...args: any[]) => Admit<T.Subpattern>
+	buildSubpattern: (...args: any[]) => T.Subpattern.Bound
 ): Pick<T.Subpatterns, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.Subpattern =>
@@ -3352,7 +3430,7 @@ export function buildPreprocLineArm1$data(
 
 export function buildPreprocLineArm2$data(
 	config: T.PreprocLineArm2.Config,
-	buildStringLiteral: (...args: any[]) => Admit<T.StringLiteral>
+	buildStringLiteral: (...args: any[]) => T.StringLiteral.Bound
 ): Pick<
 	T.PreprocLineArm2,
 	'_start_line' | '_start_character' | '_end_line' | '_end_character' | '_character_offset' | '_string_literal'
@@ -3386,7 +3464,7 @@ export function buildPreprocPragmaArm1$data(
 
 export function buildPreprocPragmaArm2$data(
 	config: Partial<T.PreprocPragmaArm2.Config>,
-	buildStringLiteral: (...args: any[]) => Admit<T.StringLiteral>
+	buildStringLiteral: (...args: any[]) => T.StringLiteral.Bound
 ): Pick<T.PreprocPragmaArm2, '_file_name' | '_guid' | '_checksum'> {
 	const _file_name = orDefault(config.fileName, () => buildStringLiteral());
 	const _guid = orDefault(config.guid, () => buildStringLiteral());
@@ -3404,7 +3482,7 @@ export function buildAttributeArgumentArm$data(
 
 export function buildPropertyDeclarationArm$data(
 	config: Partial<T.PropertyDeclarationArm.Config>,
-	buildAccessorList: (...args: any[]) => Admit<T.AccessorList>
+	buildAccessorList: (...args: any[]) => T.AccessorList.Bound
 ): Pick<T.PropertyDeclarationArm, '_accessors' | '_value'> {
 	const _accessors = orDefault(
 		wrapHoisted(
@@ -3485,7 +3563,7 @@ export function buildOrdering$data(config: ConfigOf<T.Ordering>): Pick<T.Orderin
 
 export function buildSwitchStatementParenthesized$data(
 	config: T.SwitchStatementParenthesized.Config,
-	buildSwitchBody: (...args: any[]) => Admit<T.SwitchBody>
+	buildSwitchBody: (...args: any[]) => T.SwitchBody.Bound
 ): Pick<T.SwitchStatementParenthesized, '_value' | '_body'> {
 	const _value = kindIdStorage<NonNullable<T.SwitchStatementParenthesized['_value']>>(config.value);
 	const _body = orDefault(
@@ -3504,8 +3582,8 @@ export function buildSwitchStatementParenthesized$data(
 
 export function buildSwitchStatementTuple$data(
 	config: T.SwitchStatementTuple.Config,
-	buildTupleExpression: (...args: any[]) => Admit<T.TupleExpression>,
-	buildSwitchBody: (...args: any[]) => Admit<T.SwitchBody>
+	buildTupleExpression: (...args: any[]) => T.TupleExpression.Bound,
+	buildSwitchBody: (...args: any[]) => T.SwitchBody.Bound
 ): Pick<T.SwitchStatementTuple, '_value' | '_body'> {
 	const _value = wrapHoisted(
 		config.value,
@@ -3545,9 +3623,9 @@ export function buildTypeParameterConstraintDefault$data(
 export function buildEnumDeclarationWithBody$data(
 	config: T.EnumDeclarationWithBody.Config,
 	options: T.EnumDeclarationWithBody.Options | undefined,
-	buildBaseList: (...args: any[]) => Admit<T.BaseList>,
-	buildEnumMemberDeclarationList: (...args: any[]) => Admit<T.EnumMemberDeclarationList>,
-	buildEnumMemberDeclarationListElements: (...args: any[]) => Admit<T.EnumMemberDeclarationListElements>
+	buildBaseList: (...args: any[]) => T.BaseList.Bound,
+	buildEnumMemberDeclarationList: (...args: any[]) => T.EnumMemberDeclarationList.Bound,
+	buildEnumMemberDeclarationListElements: (...args: any[]) => T.EnumMemberDeclarationListElements.Bound
 ): Pick<
 	T.EnumDeclarationWithBody,
 	'_attribute_lists' | '_modifier' | '_name' | '_base_list' | '_body' | '_terminator'
@@ -3581,10 +3659,10 @@ export function buildEnumDeclarationWithBody$data(
 		),
 		() => buildEnumMemberDeclarationList()
 	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.EnumDeclarationWithBody['_terminator']>>(
+	const _terminator = _resolve0(
 		blankArmStored(options?.terminator),
-		[[';', TSKindId.Semi] as const]
-	);
+		'EnumDeclarationWithBody.terminator'
+	) as NonNullable<T.EnumDeclarationWithBody['_terminator']>;
 	return { _attribute_lists, _modifier, _name, _base_list, _body, _terminator } as unknown as Pick<
 		T.EnumDeclarationWithBody,
 		'_attribute_lists' | '_modifier' | '_name' | '_base_list' | '_body' | '_terminator'
@@ -3593,7 +3671,7 @@ export function buildEnumDeclarationWithBody$data(
 
 export function buildEnumDeclarationWithoutBody$data(
 	config: T.EnumDeclarationWithoutBody.Config,
-	buildBaseList: (...args: any[]) => Admit<T.BaseList>
+	buildBaseList: (...args: any[]) => T.BaseList.Bound
 ): Pick<T.EnumDeclarationWithoutBody, '_attribute_lists' | '_modifier' | '_name' | '_base_list'> {
 	const _attribute_lists = listStorage<NonNullable<T.EnumDeclarationWithoutBody['_attribute_lists']>>(
 		config.attributeLists ?? []
@@ -3620,10 +3698,10 @@ export function buildDeclarationListBodyWithBody$data(
 	options: T.DeclarationListBodyWithBody.Options | undefined
 ): Pick<T.DeclarationListBodyWithBody, '_body' | '_terminator'> {
 	const _body = value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.DeclarationListBodyWithBody['_terminator']>>(
+	const _terminator = _resolve0(
 		blankArmStored(options?.terminator),
-		[[';', TSKindId.Semi] as const]
-	);
+		'DeclarationListBodyWithBody.terminator'
+	) as NonNullable<T.DeclarationListBodyWithBody['_terminator']>;
 	return { _body, _terminator } as unknown as Pick<T.DeclarationListBodyWithBody, '_body' | '_terminator'>;
 }
 
@@ -3669,7 +3747,7 @@ export function buildUsingDirectiveAlias$data(
 
 export function buildSwitchSectionCase$data(
 	config: T.SwitchSectionCase.Config,
-	buildWhenClause: (...args: any[]) => Admit<T.WhenClause>
+	buildWhenClause: (...args: any[]) => T.WhenClause.Bound
 ): Pick<T.SwitchSectionCase, '_pattern' | '_when_clause'> {
 	const _pattern = kindIdStorage<NonNullable<T.SwitchSectionCase['_pattern']>>(config.pattern);
 	const _when_clause = wrapHoisted(config.whenClause, (v: never) => buildWhenClause(v), TSKindId.WhenClause);

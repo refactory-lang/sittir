@@ -224,7 +224,7 @@ describe('depth is one fact per position', () => {
 		}
 	});
 
-	it('joins a list whose flank breaks onto one line, the statement after it at its level', async () => {
+	it('joins a list whose flank breaks onto one line in a copy, the statement after it at its level, and an edit that gives it its own items leaves its lines', async () => {
 		const joined = 'fn f() {\n    g(a, b);\n    h();\n}';
 		const fn = firstOf(rust.parse(`${flankBreak}\n`).statements());
 		if (typeof fn === 'number' || !rust.is.functionItem(fn)) throw new Error('expected a function item');
@@ -241,7 +241,7 @@ describe('depth is one fact per position', () => {
 		const wrapper2 = wrapper.$with.expression(call2);
 		const statement2 = statement.$with.content(wrapper2);
 		const body = fn.body().$with.statements(statement2, next);
-		expect(fn.$with.body(body).$render()).toBe(joined);
+		expect(fn.$with.body(body).$render()).toBe(flankBreak);
 	});
 
 	it('gives a string no list flanks, so a body of string statements keeps its depth', async () => {
@@ -255,6 +255,6 @@ describe('depth is one fact per position', () => {
 		if (typeof string === 'number' || !typescript.is.string(string) || string.$type !== typescript.kinds.StringSingle) throw new Error('expected a single-quoted string');
 		const rebuilt = first.$with.expression(string.$with.elements(...string.elements()));
 		const body = fn.body().$with.statements(rebuilt, second);
-		expect(fn.$with.body(body).$render()).toBe(`${stringBody}\n`);
+		expect(fn.$with.body(body).$render()).toBe(stringBody);
 	});
 });

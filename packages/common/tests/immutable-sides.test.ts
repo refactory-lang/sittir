@@ -158,7 +158,7 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 	it('goes inside the brackets of a list set with items', async () => {
 		using engine: any = await go.createEngine({ nodeStorage });
 		const node = nodeOf(engine, 'package p\n\nfunc f() {\n\tselect $$$ {\n\tcase <-c:\n\t}\n}\n', go.kinds.SelectStatement);
-		expect(String(node.$with.elements(...node.elements()))).toBe('select $$$ {\ncase <-c:\n}');
+		expect(String(node.$with.cases(...node.cases()))).toBe('select $$$ {\ncase <-c:\n}');
 	});
 
 	it('is not left beside the first child of a node that had none', async () => {

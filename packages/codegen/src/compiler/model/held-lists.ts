@@ -1,10 +1,10 @@
 import type { NodeMap } from '../types.ts';
-import { AbstractAssembledCompound, AssembledList, concreteKindsOf, isMultiple, isRequired, slotMinimum, storageNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
+import { AbstractAssembledCompound, AssembledList, concreteKindsOf, isMultiple, isRequired, kindsOf, slotMinimum, storageNodeOf, type AssembledNode, type AssembledNonterminal } from './node-map.ts';
 import { isListKind } from './bare-text.ts';
 import { arrayKindAt, itemSlotAt, kindsTakenAlone, nodePlacementsAt, placedSlotOf, wrapsChildren } from './from.ts';
 import { classifyChildFactorySurface, classifyFactoryShape, factoryTakesSpreadChildren, forwardedTargetKind, soleSlotFacts } from './shared.ts';
 import { slotKindNames } from './slot-kinds.ts';
-import { wrapperChainFor } from './wrapper-chain.ts';
+import { isListHop, wrapperChainFor, type WrapperChain } from './wrapper-chain.ts';
 
 export interface HoistedList {
 	readonly holder: AssembledNonterminal;
@@ -30,6 +30,16 @@ export function listKindAt(slot: AssembledNonterminal, nodeMap: NodeMap): Assemb
 	return kind !== undefined && buildsFromItems(kind, nodeMap) ? kind : undefined;
 }
 
+export function chainReadsAsList(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): boolean {
+	const last = chain.slots[chain.slots.length - 1]!;
+	return (
+		isMultiple(slot) ||
+		kindsOf(last).some((name) => storageNodeOf(nodeMap.nodes.get(name)) instanceof AssembledList) ||
+		chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop)) ||
+		(!isRequired(last) && arrayKindAt(last, nodeMap) !== undefined)
+	);
+}
+
 export function hoistedListKind(
 	node: AssembledNode,
 	slot: AssembledNonterminal,
@@ -45,8 +55,9 @@ export function hoistedListKind(
 	const held = chain.slots[chain.slots.length - 1]!;
 	const kind = listKindAt(held, nodeMap);
 	if (kind === undefined) return undefined;
+	const own = storageNodeOf(last).slots.find((candidate) => candidate.name === held.name)!;
 	const forms = slotKindNames(held).map((name) => nodeMap.nodes.get(name)).filter((candidate): candidate is AssembledNode => candidate !== undefined && candidate !== kind);
-	return { holder: held, kind, wrappers, emptied: emptiedAbove(wrappers.length), forms };
+	return { holder: held, kind, wrappers, emptied: emptiedAbove(wrappers.length), ...(slotKindNames(own).length > 1 ? { forms } : {}) };
 }
 
 export function holdsOwnKind(node: AssembledNode | undefined, nodeMap: NodeMap): boolean {

@@ -5,8 +5,8 @@ import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
 import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlots } from './query.ts';
 import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
-import type { File } from './vocabulary/file.ts';
 import type { ReadOf } from './vocabulary/input.ts';
+import type { Read } from './vocabulary/index.ts';
 
 export interface TriviaFacts<Kind extends number = number> {
 	kindName(type: Kind): string | undefined;
@@ -696,7 +696,7 @@ export interface PortableEngine<API extends PortableLanguageAPI> extends EngineI
 	 * and the source did not parse cleanly. A plain `Error` when bytes are not valid UTF-8, whatever `options.errors` is. An ordinary engine's
 	 * `parse` returns the broken tree, and {@link project} reads the parts of it that did parse.
 	 */
-	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => File<API['portable']['map']>;
+	readonly parse: (source: string | Uint8Array, options?: ParseOptions) => Read<API['portable']['map'], 'file'>;
 	/**
 	 * The structure of a node this engine built, or of one another engine of the same language parsed or built. A node the vocabulary can't
 	 * express comes back as itself.
@@ -737,8 +737,9 @@ export interface EngineSettings<API extends LanguageAPI> {
 	/**
 	 * Whether a built node's structure is checked at run time. `'compileTimeOnly'` (the default) trusts the generated types for
 	 * required slots, non-empty lists and slots that take a built node. `'runtime'` also checks them when a node is built or
-	 * rebuilt, and throws naming the kind and the slot. Text checks (leaf patterns, reserved and keyword words), coordinate
-	 * checks and read checks run in both modes.
+	 * rebuilt, and throws naming the kind and the slot. The loose builders then also refuse the text of an enum member wherever
+	 * the types do (`'true'` where `kinds.TrueKeyword` is meant); by default such a text builds the leaf it matches. Text checks
+	 * (leaf patterns, reserved and keyword words), coordinate checks and read checks run in both modes.
 	 */
 	readonly verifyStructure?: 'compileTimeOnly' | 'runtime';
 }

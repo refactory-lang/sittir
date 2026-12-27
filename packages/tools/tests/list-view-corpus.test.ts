@@ -70,7 +70,7 @@ describe('a list view indexes exactly the items it iterates', () => {
 const OWNERS = [
 	['python', 'with (a, b as c): pass\n', 'WithClauseParenthesized', 'withItems', ['Identifier', 'AsPattern']],
 	['python', 'x: list[int, str] = 1\n', 'TypeParameter', 'types', ['Identifier', 'Identifier']],
-	['java', 'class A { void f() { try (r; var t = u()) { } } }', 'ResourceSpecification', 'resources', ['Identifier', 'ResourceArm']],
+	['java', 'class A { void f() { try (r; var t = u()) { } } }', 'ResourceSpecification', 'resources', ['Identifier', 'ResourceDeclaration']],
 	['csharp', 'var y = [1, ..z];', 'CollectionExpression', 'collectionElements', ['ExpressionElement', 'SpreadElement']]
 ] as const;
 

@@ -46,6 +46,7 @@ export namespace Statement {
 		export interface ForEach<G extends GrammarMap, K extends Under<'statement.loop.for_each'> = 'statement.loop.for_each'> extends SubKindOf<V.Statement.Loop<G, K>, 'label' | 'statements'> {
 			// claimed by prt
 			readonly $path: K;
+			readonly iterable?: Slot<G, K, 'iterable', V.Expression.Any<G>>;
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 		}
 		export interface While<G extends GrammarMap, K extends Under<'statement.loop.while'> = 'statement.loop.while'> extends SubKindOf<V.Statement.Loop<G, K>, 'label' | 'statements'> {

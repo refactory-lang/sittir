@@ -980,7 +980,7 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 				edit(placed(() => of(root)), (draft) => void (shown = draft[slot].map((word: any) => (typeof word === 'object' ? [word.$type] : word))));
 				return shown;
 			};
-			expect(modifiersIn(jv, (root) => root.toplevelStatements()[0].body().classBodyDeclarations()[0].modifiers(), 'elements')).toEqual([[java.kinds.PublicKeyword], [java.kinds.StaticKeyword]]);
+			expect(modifiersIn(jv, (root) => root.statements()[0].body()[0].modifiers(), 'elements')).toEqual([[java.kinds.PublicKeyword], [java.kinds.StaticKeyword]]);
 			expect(modifiersIn(cs, (root) => root.topLevelItems()[0].declarationListBody().body()[0], 'modifiers')).toEqual([csharp.kinds.PublicKeyword, csharp.kinds.StaticKeyword]);
 		});
 
@@ -1202,34 +1202,25 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			expect(shown(edited)).toBe('[/*a*/y,1,z,[/*a*/y,z]]');
 		});
 
-		it('leaves a node where a slot takes the kind id of an enum member to the render, as the ordinary builder does', () => {
-			const program = (): any => {
-				const root = ts.parse('assert;\nimport a from "a" with { b: "c" };');
-				return placed(() => root);
-			};
+		it('refuses a node where a slot takes the kind id of an enum member, as the ordinary builder does', () => {
+			const root = ts.parse('assert;\nimport a from "a" with { b: "c" };') as any;
 			const made = (word: unknown, elements: unknown, build: any): unknown => build.importAttribute({ operator: word, elements });
-			const shown = (attribute: unknown): string => {
-				try {
-					return String(attribute);
-				} catch (error) {
-					return (error as Error).message;
-				}
-			};
-			const root = program();
-			const ordinary = made(root.statements()[0].expression(), root.statements()[1].attributes().elements(), (ts as any).build);
-			const edited = edit(program(), (draft, build) => {
-				draft.statements[1].attributes = made(draft.statements[0].expression, draft.statements[1].attributes.elements, build);
+			const refusal = 'ImportAttribute.operator: takes one of "with", "assert", not "assert"';
+			expect(() => made(root.statements()[0].expression(), root.statements()[1].attributes().elements(), ts.build)).toThrow(refusal);
+			edit(placed(() => root), (draft, build) => {
+				expect(() => made(draft.statements[0].expression, draft.statements[1].attributes.elements, build)).toThrow(refusal);
 			});
-			expect(shown(edited.statements()[1].attributes())).toBe(shown(ordinary));
 		});
 
-		it('takes a part that is a kind id where a slot takes the kind id of an enum member', () => {
+		it('refuses the part of a keyword where a slot takes its kind id, and takes that', () => {
 			const root = jv.parse('class A { static int x; }\nmodule m { requires a.b; }');
 			const edited = edit(placed(() => root), (draft, build) => {
-				const [part] = draft.toplevelStatements[0].body.classBodyDeclarations[0].modifiers.elements;
+				const [part] = draft.statements[0].body[0].modifiers.elements;
 				expect(part.$type).toBe(java.kinds.StaticKeyword);
-				const { body } = draft.toplevelStatements[1];
-				body[0] = build.requiresModuleDirective({ modifiers: [part], module: body[0].module });
+				const { body } = draft.statements[1];
+				const directive = (word: unknown): unknown => build.requiresModuleDirective({ modifiers: [word], module: body[0].module });
+				expect(() => directive(part)).toThrow('RequiresModuleDirective.modifiers: takes one of kinds.TransitiveKeyword, kinds.StaticKeyword, not "static_keyword"');
+				body[0] = directive(part.$type);
 			});
 			expect(String(edited)).toContain('requires static a.b');
 		});
@@ -1290,6 +1281,24 @@ describe.each(cases)('a draft of $editor in $nodeStorage storage', ({ nodeStorag
 			const direct = String(methods().body()[0].$with.parameters(made(engine.build)));
 			expect(String(edit(method, (draft, build) => void (draft.body[0].parameters = [made(build)])).body()[0])).toBe(direct);
 			expect(shown(edit(methods(), (draft) => void (draft.body[0].parameters = [])).body()[0])).toBe('fn a() {}');
+		});
+
+		it('reads as an empty list where the slot can go without its list, takes items there, and an array in either form', () => {
+			const method = (parameters: string): any => readIn(jv, `class A { void f(${parameters}) {} }`, (type) => type.body()[0]);
+			const [z] = method('int z').parameters().items();
+			const edited = (parameters: string, change: (draft: any) => void): string => shown(edit(method(parameters), change));
+			expect(edited('', (draft) => void expect([...draft.parameters]).toEqual([]))).toBe('void f() {}');
+			expect(edited('', (draft) => void draft.parameters.push(z))).toBe('void f(int z) {}');
+			const pushed = edited('', (draft) => {
+				const list = draft.parameters;
+				list.push(z);
+				list.pop();
+				expect([...draft.parameters]).toEqual([]);
+			});
+			expect(pushed).toBe('void f() {}');
+			expect(edited('int a, /* c */ int b', (draft) => void (draft.parameters = [z, draft.parameters.items[1]]))).toBe('void f(int z, /* c */ int b) {}');
+			expect(edited('A this, int a', (draft) => void (draft.parameters = [z]))).toBe('void f(int z) {}');
+			expect(edited('int a', (draft) => void (draft.parameters = []))).toBe('void f() {}');
 		});
 
 		it('refuses an array in a slot that never reads as a list, filled or absent', () => {

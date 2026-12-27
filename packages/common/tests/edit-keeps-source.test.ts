@@ -44,7 +44,7 @@ const ends: readonly Case[] = [
 	['the blank space after that token', 'go', lastOf('\n  '), last, lastOf('\n  ').replace('2', 'z')],
 	['blank lines after that token', 'go', lastOf('\n  \n\n \t'), last, lastOf('\n  \n\n \t').replace('2', 'z')],
 	...[1, 2, 3, 4].map((breaks): Case => [`${breaks} line breaks, the first of them its last token's`, 'rust', `fn a() {}\n//! x${'\n'.repeat(breaks)}`, (at, { build }) => at('FunctionItem').$update((d: any) => { d.name = build.identifier('b'); }), `fn b() {}\n//! x${'\n'.repeat(breaks)}`]),
-	['a last token that is given back', 'go', lastOf(''), (at, engine) => { const own = at('SourceFileArm1'); own.$update((d: any) => { d.statement = other(engine, 'package b\nvar  z = 1\n', 'VarDeclaration'); d.terminator = own.terminator(); }); }, 'package a\n\nvar  z = 1']
+	['a last token that is given back', 'typescript', 'a;\nb()', (at, { build }) => { const own = at('ExpressionStatement', 1); own.$update((d: any) => { d.expression = build.identifier('z'); d.terminator = own.terminator(); }); }, 'a;\nz']
 ];
 
 const comments: readonly Case[] = [

@@ -25,7 +25,7 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 	return nodeMap;
 }
 
-beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm', 'csharp'].map(nodeMapOf)), 120_000);
+beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm', 'csharp', 'go'].map(nodeMapOf)), 120_000);
 
 function innerGapsOf(nodeMap: NodeMap, kind: string, ctx: AdmitsOnlyTightCtx = {}): unknown {
 	const node = nodeMap.nodes.get(kind);
@@ -158,6 +158,7 @@ describe('trivia model facts', () => {
 		expect(innerGapsOf(rust, 'function_item')).toEqual([]);
 		expect(innerGapsOf(rust, 'source_file')).toEqual([{ key: 'statements', precedingTokens: 0, slots: ['_shebang', '_statements'] }]);
 		expect(innerGapsOf(await nodeMapOf('typescript'), 'program')).toEqual([{ key: 'statements', precedingTokens: 0, slots: ['_shebang', '_statements'] }]);
+		expect(innerGapsOf(await nodeMapOf('go'), 'source_file')).toEqual([{ key: 'statements', precedingTokens: 0, slots: ['_package', '_statements'] }]);
 	});
 
 	it('gives no inner gap where tree-sitter cannot lex an extra, or where the node cannot be empty', async () => {

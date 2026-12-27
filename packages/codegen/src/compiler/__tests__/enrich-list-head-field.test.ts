@@ -34,10 +34,10 @@ function headOnlyListFields(rules: RawGrammar['rules']): string[] {
 }
 
 describe('enrich fields a separated list head together with its tail', () => {
-	it('tree-sitter-go: statements carries one field on its head and on every tail element', async () => {
+	it('tree-sitter-go: statement_list carries one field on its head and on every tail element', async () => {
 		const raw = await evaluateSittirGrammar(require.resolve('tree-sitter-go/grammar.js'), 'go');
-		const statements = raw.rules['statements'] as unknown as Node;
-		const [head, repeat] = statements.members!;
+		const [statements] = (raw.rules['statement_list'] as unknown as Node).members!;
+		const [head, repeat] = statements!.members!;
 		const tailElement = repeat!.content!.members!.at(-1)!;
 		expect([head!.type, head!.name]).toEqual([FIELD, 'item']);
 		expect([tailElement.type, tailElement.name]).toEqual([FIELD, 'item']);

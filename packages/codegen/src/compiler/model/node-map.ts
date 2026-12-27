@@ -1492,6 +1492,8 @@ export abstract class AssembledNodeBase<R extends AnyRule = RenderRule> extends 
 
 	foldsWhole?: boolean;
 
+	foldPlace?: string;
+
 	foldedKinds?: readonly AssembledNode[];
 
 	factoryInline: boolean = false;
@@ -2621,10 +2623,10 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		if (tokens === 0) {
 			if (!this.grammarRoot) return [];
 			const rootSlot = slotWrittenAt(root, owned);
-			const repeat =
+			const held =
 				occurrences.find((occurrence) => isMultiple(occurrence.slot))?.slot ??
-				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : undefined);
-			return repeat === undefined ? [] : [{ key: repeat.name, precedingTokens: 0, slots: [...new Set([...slotsAt(0), storageKeyOf(repeat.storageName)])] }];
+				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : occurrences.at(-1)?.slot);
+			return held === undefined ? [] : [{ key: held.name, precedingTokens: 0, slots: [...new Set([...slotsAt(0), storageKeyOf(held.storageName)])] }];
 		}
 		return occurrences
 			.filter(
@@ -3216,6 +3218,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 	readonly nonEmpty: boolean;
 	readonly terminatedSeparator: boolean;
 	readonly singleElementNoTrailingKinds: readonly string[];
+	readonly lastElementNoTrailingKinds: readonly string[];
 	readonly separator: string | undefined;
 	resolvedDelimiterArm?: string;
 
@@ -3255,6 +3258,7 @@ export class AssembledList extends AssembledEnvelope<SeparatedListElementRule, '
 		this.nonEmpty = rule.multiplicity === 'nonEmptyArray';
 		this.terminatedSeparator = rule.separator?.terminated === true;
 		this.singleElementNoTrailingKinds = rule.separator?.singleElementNoTrailingKinds ?? [];
+		this.lastElementNoTrailingKinds = rule.separator?.lastElementNoTrailingKinds ?? [];
 		this.separator = canonicalSeparatedListField(this).separator;
 	}
 
@@ -3351,6 +3355,7 @@ export class AssembledAlias<T extends StorageNode = StorageNode> extends Surface
 	readonly foldedInto: undefined = undefined;
 	readonly foldedCopyOf: undefined = undefined;
 	readonly foldsWhole: undefined = undefined;
+	readonly foldPlace: undefined = undefined;
 	readonly foldedKinds: undefined = undefined;
 	readonly storageTypeId: number;
 	readonly #table: ReadonlyMap<number, AssembledNode>;

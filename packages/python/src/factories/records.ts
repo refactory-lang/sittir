@@ -285,7 +285,7 @@ export function buildImportList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1442,7 +1442,7 @@ export function buildExpressionList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1690,22 +1690,32 @@ export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -1859,30 +1869,23 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 }
 
 export function buildComplexPattern<
-	RealSlot extends T.ComplexPattern.Config['real'],
-	ImaginarySlot extends T.ComplexPattern.Config['imaginary']
->(
-	config: RefusingConfig<T.ComplexPattern.Config, { real: RealSlot; imaginary: ImaginarySlot }>
-): T.ComplexPattern.Bound;
+	LeftSlot extends T.ComplexPattern.Config['left'],
+	RightSlot extends T.ComplexPattern.Config['right']
+>(config: RefusingConfig<T.ComplexPattern.Config, { left: LeftSlot; right: RightSlot }>): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const { _negative, _real, _operator, _imaginary } = D.buildComplexPattern$data(config);
+	const { _negative, _left, _operator, _right } = D.buildComplexPattern$data(config);
 	const handle = currentHandle();
 	if (handle !== undefined)
-		admitChildren(handle, 'complex_pattern', {
-			negative: _negative,
-			real: _real,
-			operator: _operator,
-			imaginary: _imaginary
-		});
+		admitChildren(handle, 'complex_pattern', { negative: _negative, left: _left, operator: _operator, right: _right });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _real, _operator, _imaginary });
+	handle?.verifyStored?.(TSKindId.ComplexPattern as const, { _negative, _left, _operator, _right });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ComplexPattern as const);
 		if (_negative) storeFlag(record.data, record.base + 2, 1);
-		storeCell(arena, record, 3, _real);
+		storeCell(arena, record, 3, _left);
 		storeCell(arena, record, 4, _operator);
-		storeCell(arena, record, 5, _imaginary);
+		storeCell(arena, record, 5, _right);
 		const node = arena.view(record);
 		return node as unknown as T.ComplexPattern.Bound;
 	});
@@ -1908,7 +1911,7 @@ export function buildParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1955,7 +1958,7 @@ export function buildPatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2973,7 +2976,7 @@ export function buildCollectionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3410,7 +3413,7 @@ export function buildSimpleStatementsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3457,7 +3460,7 @@ export function buildWithClauseWithItems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3504,7 +3507,7 @@ export function buildTypes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3567,7 +3570,7 @@ export function buildArgumentListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3598,18 +3601,18 @@ function _buildArgumentListElements(
 	});
 }
 
-export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildListPatternCasePatterns>;
-export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -3620,16 +3623,16 @@ export function buildListPatternCasePatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
 	return _buildListPatternCasePatterns(elements, options);
 }
 function _buildListPatternCasePatterns(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
@@ -3648,19 +3651,29 @@ function _buildListPatternCasePatterns(
 }
 
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -3671,19 +3684,20 @@ export function buildDictPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as [
-		...Admit<T.KeyValuePattern>[],
-		Admit<T.KeyValuePattern | T.SplatPatternDictionary>
-	];
+	const elements = restItems(given) as unknown as
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
-	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+	elements:
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -3721,7 +3735,7 @@ export function buildSubscripts(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3768,7 +3782,7 @@ export function buildDictionaryElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3889,7 +3903,7 @@ export function buildTypeParamsItems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3936,7 +3950,7 @@ export function buildTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3989,7 +4003,7 @@ export function buildTupleElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -4018,18 +4032,18 @@ function _buildTupleElements(
 	});
 }
 
-export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
 export function buildCaseTuplePatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildCaseTuplePatternElements>;
-export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
 export function buildCaseTuplePatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -4040,16 +4054,16 @@ export function buildCaseTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
 	return _buildCaseTuplePatternElements(elements, options);
 }
 function _buildCaseTuplePatternElements(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CaseTuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, elements);
@@ -4087,7 +4101,7 @@ export function buildPrintArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -4134,7 +4148,7 @@ export function buildPrintChevronArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -4265,7 +4279,7 @@ export function buildClassPatternArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -5248,7 +5262,7 @@ export function buildExpressionStatementTuple(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -5295,7 +5309,7 @@ export function buildWithClauseBare(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -5615,18 +5629,18 @@ export function buildCaseListPattern(): T.EmptyCaseListPattern;
 export function buildCaseListPattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
 export function buildCaseListPattern(...args: unknown[]) {
@@ -5675,18 +5689,18 @@ export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern<V extends Admit<T.CaseTuplePatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
 export function buildCaseTuplePattern(...args: unknown[]) {
@@ -5837,11 +5851,11 @@ export function buildTypeParamParamSpec(value: Admit<T.Identifier>): T.TypeParam
 	});
 }
 
-export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.ListSplatPattern>>>(
+export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>
 ): T.ParenthesizedPattern.Bound;
 export function buildParenthesizedPattern(
-	value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>
+	value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>
 ): T.ParenthesizedPattern.Bound {
 	const { _pattern } = D.buildParenthesizedPattern$data(value);
 	const handle = currentHandle();
@@ -5876,7 +5890,7 @@ export function buildNames(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -6237,20 +6251,20 @@ export function buildDecoratedDefinitionClassDeclaration(
 	});
 }
 
-export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>(
+export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: V }, TSKindId.BareTuplePattern, T.FoldFacts>;
-export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>(
+export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
@@ -6261,16 +6275,18 @@ export function buildBareTuplePattern(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>
+	>;
 	return _buildBareTuplePattern(elements, options);
 }
 function _buildBareTuplePattern(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
@@ -7313,9 +7329,9 @@ export const builtViews: BuiltViews = Object.freeze({
 		],
 		196: [
 			[2, 0, '_negative'],
-			[3, false, '_real'],
+			[3, false, '_left'],
 			[4, false, '_operator'],
-			[5, false, '_imaginary']
+			[5, false, '_right']
 		],
 		197: [
 			[2, true, '_item'],

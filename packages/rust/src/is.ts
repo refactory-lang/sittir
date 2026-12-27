@@ -4311,6 +4311,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.AttributedTypeParameter;
 	};
+	floatLiteral<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.FloatLiteral;
+	};
 	rawStringLiteralStart<
 		T extends
 			| {
@@ -6560,22 +6576,6 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, TSKindId.WildcardPattern>;
-	floatLiteral<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.FloatLiteral;
-	};
 	stringContent<
 		T extends
 			| {
@@ -7004,8 +7004,8 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ReferenceType_guard = _g(TSKindId.ReferenceType);
 	const _kind_AbstractType_guard = _g(TSKindId.AbstractType);
 	const _kind_DynamicType_guard = _g(TSKindId.DynamicType);
-	const _kind_ScopedTypeIdentifierInExpressionPosition_guard = _g(TSKindId.ScopedTypeIdentifierInExpressionPosition);
-	const _kind_ScopedTypeIdentifier_guard = _g(TSKindId.ScopedTypeIdentifier);
+	const _kind_QualifiedIdentifierInStruct_guard = _g(TSKindId.ScopedTypeIdentifierInExpressionPosition);
+	const _kind_QualifiedIdentifierInType_guard = _g(TSKindId.ScopedTypeIdentifier);
 	const _kind_UnaryExpression_guard = _g(TSKindId.UnaryExpression);
 	const _kind_TryExpression_guard = _g(TSKindId.TryExpression);
 	const _kind_BinaryExpression_guard = _g(TSKindId.BinaryExpression);
@@ -7086,9 +7086,9 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_AttributedElement_guard = _g(TSKindId.AttributedElement);
 	const _kind_ArrayExpressionListElements_guard = _g(TSKindId.ArrayExpressionListElements);
 	const _kind_TupleExpressionElements_guard = _g(TSKindId.TupleExpressionElements);
-	const _kind_TokenTreeParen_guard = _g(TSKindId.TokenTreeParen);
-	const _kind_TokenTreeBracket_guard = _g(TSKindId.TokenTreeBracket);
-	const _kind_TokenTreeBrace_guard = _g(TSKindId.TokenTreeBrace);
+	const _kind_ParenTokenTreeMacroInTranscriber_guard = _g(TSKindId.TokenTreeParen);
+	const _kind_BracketTokenTreeMacroInTranscriber_guard = _g(TSKindId.TokenTreeBracket);
+	const _kind_BraceTokenTreeMacroInTranscriber_guard = _g(TSKindId.TokenTreeBrace);
 	const _kind_AttributedFieldDeclaration_guard = _g(TSKindId.AttributedFieldDeclaration);
 	const _kind_AttributedEnumVariant_guard = _g(TSKindId.AttributedEnumVariant);
 	const _kind_AttributedParameter_guard = _g(TSKindId.AttributedParameter);
@@ -7100,6 +7100,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ParenthesizedPattern_guard = _g(TSKindId.ParenthesizedPattern);
 	const _kind_TuplePatternElements_guard = _g(TSKindId.TuplePatternElements);
 	const _kind_AttributedTypeParameter_guard = _g(TSKindId.AttributedTypeParameter);
+	const _kind_FloatLiteral_guard = _g(TSKindId.FloatLiteral);
 	const _kind_RawStringLiteralStart_guard = _g(TSKindId.RawStringLiteralStart);
 	const _kind_RawStringLiteralEnd_guard = _g(TSKindId.RawStringLiteralEnd);
 	const _kind_TraitInterfaceDeclarationBody_guard = _g(TSKindId.TraitInterfaceDeclarationBody);
@@ -7130,7 +7131,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_TokenKeywords_guard = _mg(TSKindId.TokenKeywords);
 	const _kind_ImplItemUnsafeMarker_guard = _mg(TSKindId.ImplItemUnsafeMarker);
 	const _kind_WildcardPattern_guard = _mg(TSKindId.WildcardPattern);
-	const _kind_FloatLiteral_guard = _g(TSKindId.FloatLiteral);
 	const _kind_StringContent_guard = _g(TSKindId.StringContent);
 	const _kind_RawStringLiteralContent_guard = _g(TSKindId.RawStringLiteralContent);
 	const _kind_OuterDocCommentMarker_guard = _mg(TSKindId.OuterDocCommentMarker);
@@ -7385,8 +7385,8 @@ export function guardsWith(test: KindTest): IsGuards {
 		abstractType: _kind_AbstractType_guard,
 		dynamicType: _kind_DynamicType_guard,
 		macroInvocation: _kind_MacroInvocation_guard,
-		scopedTypeIdentifierInExpressionPosition: _kind_ScopedTypeIdentifierInExpressionPosition_guard,
-		scopedTypeIdentifier: _kind_ScopedTypeIdentifier_guard,
+		scopedTypeIdentifierInExpressionPosition: _kind_QualifiedIdentifierInStruct_guard,
+		scopedTypeIdentifier: _kind_QualifiedIdentifierInType_guard,
 		unaryExpression: _kind_UnaryExpression_guard,
 		tryExpression: _kind_TryExpression_guard,
 		binaryExpression: _kind_BinaryExpression_guard,
@@ -7513,9 +7513,9 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineCommentDocInner: _kind_LineCommentDocInner_guard,
 		blockCommentDocOuter: _kind_BlockCommentDocOuter_guard,
 		blockCommentDocInner: _kind_BlockCommentDocInner_guard,
-		tokenTreeParen: _kind_TokenTreeParen_guard,
-		tokenTreeBracket: _kind_TokenTreeBracket_guard,
-		tokenTreeBrace: _kind_TokenTreeBrace_guard,
+		tokenTreeParen: _kind_ParenTokenTreeMacroInTranscriber_guard,
+		tokenTreeBracket: _kind_BracketTokenTreeMacroInTranscriber_guard,
+		tokenTreeBrace: _kind_BraceTokenTreeMacroInTranscriber_guard,
 		delimTokenTreeParen: _kind_DelimTokenTreeParen_guard,
 		delimTokenTreeBracket: _kind_DelimTokenTreeBracket_guard,
 		delimTokenTreeBrace: _kind_DelimTokenTreeBrace_guard,
@@ -7545,6 +7545,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		arrayExpressionRepeat: _kind_ArrayExpressionRepeat_guard,
 		arrayExpressionList: _kind_ArrayExpressionList_guard,
 		attributedTypeParameter: _kind_AttributedTypeParameter_guard,
+		floatLiteral: _kind_FloatLiteral_guard,
 		rawStringLiteralStart: _kind_RawStringLiteralStart_guard,
 		rawStringLiteralEnd: _kind_RawStringLiteralEnd_guard,
 		traitInterfaceDeclarationBody: _kind_TraitInterfaceDeclarationBody_guard,
@@ -7624,7 +7625,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		lineCommentRegular: _kind_LineCommentRegular_guard,
 		blockCommentRegular: _kind_BlockCommentRegular_guard,
 		wildcardPattern: _kind_WildcardPattern_guard,
-		floatLiteral: _kind_FloatLiteral_guard,
 		stringContent: _kind_StringContent_guard,
 		rawStringLiteralContent: _kind_RawStringLiteralContent_guard,
 		outerDocCommentMarker: _kind_OuterDocCommentMarker_guard,

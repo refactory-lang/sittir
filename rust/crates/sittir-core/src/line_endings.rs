@@ -82,6 +82,18 @@ pub(crate) fn before_last_breaks(text: &[u8]) -> &[u8] {
     &text[..text.iter().rposition(|&byte| !is_break(byte)).map_or(0, |at| at + 1)]
 }
 
+/// How many line breaks in a row end `text`, each spelled `\n` or `\r\n`, and
+/// whether it holds nothing else.
+pub(crate) fn ending_breaks(text: &[u8]) -> (u8, bool) {
+    let mut rest = text;
+    let mut count = 0_u8;
+    while let Some(before) = rest.strip_suffix(b"\n") {
+        rest = before.strip_suffix(b"\r").unwrap_or(before);
+        count = count.saturating_add(1);
+    }
+    (count, rest.is_empty())
+}
+
 /// Where the line break of `source` that `at` lies inside of starts: a
 /// `\r\n` is one break, so the offset between its two bytes lies inside it;
 /// `at` anywhere else.
@@ -237,6 +249,16 @@ mod tests {
         assert_eq!(logical_breaks(b"a\rb"), 1);
         assert_eq!(logical_breaks(b"\r\n\r\n"), 2);
         assert_eq!(logical_breaks(b"\r\r\n\n"), 3);
+    }
+
+    #[test]
+    fn the_breaks_a_text_ends_with_are_counted_in_either_spelling() {
+        assert_eq!(ending_breaks(b""), (0, true));
+        assert_eq!(ending_breaks(b"a"), (0, false));
+        assert_eq!(ending_breaks(b"a\n\n"), (2, false));
+        assert_eq!(ending_breaks(b"a\r\n\r\n"), (2, false));
+        assert_eq!(ending_breaks(b"\n\r\n"), (2, true));
+        assert_eq!(ending_breaks(b"\r"), (0, false));
     }
 
     #[test]

@@ -96,7 +96,7 @@ function withTerm(node: object, setter: string, args: readonly unknown[]): unkno
 					elementsWith(
 						node,
 						args,
-						{ slot: 'termGroups', keys: ['content', 'quantifier'], make: buildTermGroup },
+						{ slot: 'termGroups', keys: (key) => key === 'content' || key === 'quantifier', make: buildTermGroup },
 						(...vs: NonEmptyArgs<Admit<T.TermGroup>>) => buildTerm$patch(node, ...placeEach(restItems(vs), place1))
 					)
 				)
@@ -209,8 +209,7 @@ function withLookaheadAssertion(node: object, setter: string, args: readonly unk
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`lookahead_assertion has no $with.${setter}`);
@@ -298,8 +297,7 @@ function withLookbehindAssertion(node: object, setter: string, args: readonly un
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`lookbehind_assertion has no $with.${setter}`);
@@ -559,8 +557,7 @@ function withAnonymousCapturingGroup(node: object, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`anonymous_capturing_group has no $with.${setter}`);
@@ -669,8 +666,7 @@ function withNamedCapturingGroup(node: object, setter: string, args: readonly un
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`named_capturing_group has no $with.${setter}`);
@@ -704,8 +700,7 @@ function withNonCapturingGroup(node: object, setter: string, args: readonly unkn
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`non_capturing_group has no $with.${setter}`);
@@ -1464,8 +1459,7 @@ function withInlineFlagsGroupEnable(node: object, setter: string, args: readonly
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_enable has no $with.${setter}`);
@@ -1577,8 +1571,7 @@ function withInlineFlagsGroupToggle(node: object, setter: string, args: readonly
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_toggle has no $with.${setter}`);
@@ -1670,8 +1663,7 @@ function withInlineFlagsGroupDisable(node: object, setter: string, args: readonl
 					),
 				undefined,
 				(args: readonly never[]) => args.map((v) => wrapHoisted(v, (v: never) => buildPattern(v), TSKindId.Pattern)),
-				[TSKindId.Pattern],
-				[]
+				(kind) => kind === TSKindId.Pattern
 			);
 	}
 	throw new Error(`inline_flags_group_disable has no $with.${setter}`);

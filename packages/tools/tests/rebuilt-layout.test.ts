@@ -41,7 +41,7 @@ async function rebuiltThroughBuilders(grammar: string, source: string): Promise<
 		materializeBuildInput(root, accessorOf) as never,
 		kind!,
 		{ factoryMap, factoryShapes: model.factoryShapes, fieldAliasMap: model.fieldAliasMap, factoryFields: model.factoryFields, factorySlots: model.factorySlots } as never,
-		{ kindNameFromId: storageName, accessorOf } as never
+		{ kindNameFromId: storageName, accessorOf, tree: handle } as never
 	);
 	return render(built as never);
 }
@@ -191,20 +191,20 @@ describe.each(['object', 'arena'] as const)('a go statement list rendered on its
 
 	it('starts at the margin, edited', async () => {
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
-		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
-		expect(String(list.$with.items(...[...list].reverse()).$render())).toBe('b()\nif x > 0 {\n\tif y > 0 {\n\t\ta()\n\t}\n}');
+		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.StatementList)][0] as any;
+		expect(String(list.$with.items(...[...list].reverse()).$render())).toBe('b()\nif x > 0 {\n\tif y > 0 {\n\t\ta()\n\t}\n}\n');
 	});
 
 	it('starts at the margin, built', async () => {
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
-		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
-		const built = engine.build.statements(...list);
+		const list = [...engine.parse(source).$query().$descendants.ofType(engine.kinds.StatementList)][0] as any;
+		const built = engine.build.statementList(...list);
 		expect(String(built.$render())).toBe('if x > 0 {\n\tif y > 0 {\n\t\ta()\n\t}\n}\nb()');
 	});
 });
 
 describe.each(['object', 'arena'] as const)('a comment with its line break set before a go statement (%s storage)', (nodeStorage) => {
-	const listOf = (engine: any, root: any) => [...root.$query().$descendants.ofType(engine.kinds.Statements)][0] as any;
+	const listOf = (engine: any, root: any) => [...root.$query().$descendants.ofType(engine.kinds.StatementList)][0] as any;
 
 	const commented = async (source: string): Promise<string> => {
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
@@ -228,7 +228,7 @@ describe.each(['object', 'arena'] as const)('a comment with its line break set b
 		using engine = (await createEngine(go as never, { nodeStorage })) as any;
 		const list = listOf(engine, engine.parse('package p\n\nfunc f() {\n\ta(); b()\n}\n'));
 		const [first, second] = [...list];
-		expect(String(list.$with.items(first, second.$trivia.with({ leading: ['// c'] })).$render())).toBe('a(); // c\nb()');
+		expect(String(list.$with.items(first, second.$trivia.with({ leading: ['// c'] })).$render())).toBe('a(); // c\nb()\n');
 	});
 });
 

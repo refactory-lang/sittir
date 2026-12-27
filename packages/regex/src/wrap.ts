@@ -193,11 +193,9 @@ function viewLookaheadAssertion$operator(this: RecordHandle) {
 function viewLookaheadAssertion$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -241,11 +239,9 @@ function viewLookbehindAssertion$operator(this: RecordHandle) {
 function viewLookbehindAssertion$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -415,11 +411,9 @@ function viewClassRange(data: RecordPosition, tree: TreeHandle): T.ClassRange.Pa
 function viewAnonymousCapturingGroup$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -465,11 +459,9 @@ function viewNamedCapturingGroup$groupName(this: RecordHandle) {
 function viewNamedCapturingGroup$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -511,11 +503,9 @@ function viewNamedCapturingGroup(data: RecordPosition, tree: TreeHandle): T.Name
 function viewNonCapturingGroup$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -1081,11 +1071,9 @@ function viewInlineFlagsGroupEnable$enabled(this: RecordHandle) {
 function viewInlineFlagsGroupEnable$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -1132,11 +1120,9 @@ function viewInlineFlagsGroupToggle$disabled(this: RecordHandle) {
 function viewInlineFlagsGroupToggle$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern | undefined>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }
@@ -1181,11 +1167,9 @@ function viewInlineFlagsGroupDisable$disabled(this: RecordHandle) {
 function viewInlineFlagsGroupDisable$pattern(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Pattern | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Alternation | T.Term>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Alternation | T.Term>(this, 2);
+		},
 		false
 	);
 }

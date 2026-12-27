@@ -24,11 +24,13 @@ The rule keeps upstream's members and inserts, after the opening `"""`:
 Both are immediate, so a comment between the delimiter and the line terminator
 is an error, as in javac. One token holds every JLS LineTerminator, so `\r\n`
 lexes whole. The content no longer holds the opening line break, so a fragment
-starts after it.
+starts after it. The content is a list of `elements`: fragments, escape
+sequences and interpolations, each a node of its own, so an escape that Java
+doesn't have is refused here as in any other string.
 
 The line terminator is a fixed `\n` to the render, not a slot: the render
 writes every line break in the render's line ending (`layout.newline`), so
-`build.stringLiteralTextBlock()` renders `"""\n"""`, or `"""\r\n"""` under
+`build.stringLiteral.textBlock()` renders `"""\n"""`, or `"""\r\n"""` under
 `newline: '\r\n'`. `_line_terminator` is authored because enrich lifts a token
 inside an alias into a rule of its own, and a layer must be enrich's fixpoint.
 
@@ -41,33 +43,112 @@ own, and a layer must be enrich's fixpoint. `bindings.scm` marks it
 `@unclaimed` as a layout token: the white space before the line terminator is
 no part of the string's value.
 
-### `hex_floating_point_literal` (`packages/java/grammar.sittir.ts`, `rules:`)
+### Number literals (`packages/java/grammar.sittir.ts`, `rules:`)
 
-Reauthored with two causes. In JLS 3.10.2 a HexadecimalFloatingPointLiteral is
-HexSignificand BinaryExponent [FloatTypeSuffix], a BinaryExponent is
-BinaryExponentIndicator SignedInteger, and a SignedInteger is [Sign] Digits.
+Each number kind is one token whose parts are slots: the digits, the suffix
+(`suffix`, `l` or `f` and the like) and, where Java has one, the radix prefix
+(`radix_prefix`), whose letter case is a preference. Digits follow the JLS: any
+number of underscores between two of them, none at either end.
 
-- `accepts-invalid-syntax`: upstream makes the binary exponent optional, so it
-  reads `0x5.4`, `0x5.` and `0x.4` as literals, which javac rejects
-  ("malformed floating-point literal"). With no exponent, the significand of
-  digits with an optional point is also integer text such as `0xFF`, so a
-  portable integer value would build as either that form or a decimal integer
-  literal, and no default decides between them.
-- `rejects-valid-syntax`: upstream spells the exponent's digits as a decimal
-  integer literal's, which allow no leading zero and only one underscore after
-  the first digit, so it rejects `0x1p01` and `0x1p1__0`, which javac accepts.
-
-The rule keeps upstream's prefix, significand, sign and float type suffix. Its
-exponent is required, and the exponent's digits are JLS Digits,
-`seq(/[0-9]+/, repeat(seq(/_+/, /[0-9]+/)))`, as one token with no choice in
-it. A choice there would split each form of the literal in two, so the literal
-keeps its two forms: `hex_floating_point_literal_arm1`, digits with an optional
-point after them, and `hex_floating_point_literal_arm2`, digits after a point.
+- `decimal_integer_literal` is one pattern, `0` or digits that don't start with
+  one, so it has one form and `0` builds as any other number does.
+- `octal_integer_literal` starts with a bare `0`. Upstream also takes `0o17`,
+  which is no Java.
+- `decimal_floating_point_literal` has four forms, after what makes it a float:
+  a point after digits (`point`, the default), a point before them
+  (`leading_point`), an exponent alone (`scientific`), or a suffix alone
+  (`suffixed`). Its digits may start with a zero, so `01e5` and `09f` are floats,
+  as javac reads them.
+- `hex_floating_point_literal` is one pattern for the whole number up to its
+  suffix. The binary exponent is required (JLS 3.10.2); upstream makes it
+  optional and so reads `0x5.4` and `0x5.`, which javac rejects ("malformed
+  floating-point literal"). With no exponent the digits are also those of a hex
+  integer, and nothing would decide between the two. The exponent's digits are
+  JLS Digits, so `0x1p01` and `0x1p1__0` are taken. A choice inside the token
+  would split it into forms nobody picks between, so the pattern holds them all.
 
 Upstream's corpus entry "floating point literals" holds `0x5.4;`, which parses
 with an error, so the validators leave the entry out. The local entry "floating
 point literals, each hex one with its binary exponent" is that entry with
 `0x5.4p0;` in its place.
+
+### `escape_sequence` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+The four escapes of the JLS are its forms: one letter (`simple`, the default),
+`octal`, `unicode_fixed` (four hex digits after any number of `u`) and
+`line_break`, which only a text block holds, so `_string_literal` leaves it out.
+
+### The two switches (`packages/java/grammar.sittir.ts`, `rules:`)
+
+A switch that runs statements and one that gives a value are two kinds,
+`switch_statement` and `switch_expression`, each with a block and an arrow rule
+of its own. After the arrow `switch_expression_rule` holds the value itself and
+writes the semicolon behind it; `switch_statement_rule` holds a statement, whose
+own semicolon ends it. A `case …:` group has the same shape in both, so
+`switch_block_statement_group` stays one kind. It holds one label, since javac
+makes a case of each `case …:`, and one with no statements where another follows.
+
+`case_label` holds the labels in one list. The `default` of `case null, default`
+is a slot of its own, `default_label`, behind a comma the slot brings with it: a
+last element of the list would leave its comma behind where it is absent. The
+parser also takes `case 1, default`, which javac refuses, since it allows
+`default` only after `null`.
+
+### `empty_statement` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+`;` alone, as a statement and as a member of a class, interface or annotation
+body, where upstream has a bare token. As a kind it has a builder and a portable
+name.
+
+### Parameters without a receiver (`packages/java/grammar.sittir.ts`, `rules:`)
+
+A receiver (`C this`) stands only in the header of a method or a constructor. So
+records and lambdas take `_formal_parameters_without_receiver`, a copy of
+`formal_parameters` whose list leaves `receiver_parameter` out and which shows
+as `formal_parameters` in a parse.
+
+### `explicit_constructor_invocation` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+`this(…)` and `super(…)` are its `unqualified` form. `a.super(…)` is its
+`qualified` form, whose callee is a kind of its own,
+`qualified_super_constructor`, as the callee of `a.f(…)` is.
+
+### `dimensions`, `dimension`, `array_type` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+Each `[]` is one node, so the number of brackets and the annotations before each
+can be read. In a type they nest, as in javac: `int[][]` is an `array_type`
+whose element is the `array_type` `int[]`. Each node holds the annotations
+written before its own brackets, so in `int @A [] @B []` the outer node holds
+`@B`. Java gives `@A` to the whole array and `@B` to its elements (JLS 9.7.4);
+nodes that each cover one stretch of text cannot nest that way. After a name, a
+method header or an array creation the brackets stand side by side as
+`dimension`s of one `dimensions`.
+
+### `wildcard` and `wildcard_bound` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+`? extends T` and `? super T` hold one `wildcard_bound`, with the type in the
+slot `upper_bound` or `lower_bound`, as javac's `JCWildcard` has them. Upstream
+writes both in a hidden rule: `extends T` leaves a bare type in the wildcard,
+and `super T` the expression `super` beside a type. The gap is declared on
+`wildcard`, the visible kind it shows on.
+
+### Slot names (`packages/java/bindings.scm`, `packages/java/grammar.sittir.ts`)
+
+A slot has the vocabulary's name in both APIs. Where upstream's field has
+another name, a claim captures the slot itself: `(class_declaration superclass:
+(_) @extends)` renames `superclass` in the builders too, while a capture behind
+the kind the slot holds, `superclass: (superclass type: (_) @extends)`, names
+only the portable slot. A position upstream leaves without a field gets its name
+in `rules:` or `edits:`: a call's `callee`, a `for`'s `initializers`, the `body`
+of a `finally`. So does one inside a hidden rule, which enrich doesn't label:
+the types after `throws` are the `thrown` of `_method_header`.
+
+### `cast_expression` and `update_expression` (`packages/java/grammar.sittir.ts`, `rules:`)
+
+A postfix `++` binds closer than a cast or a unary operator, so `(byte) a++`
+casts `a++` and `-a++` negates it. Its rank is one above the prefix form's, and
+its operand is a primary or another postfix expression. A cast takes one type,
+which may be an `intersection_type`.
 
 ### `_unqualified_object_creation_expression` — type arguments before annotations (`packages/java/grammar.sittir.ts`, `rules:`)
 
@@ -100,7 +181,9 @@ array of values. An array can only mean the braces, so each group's braced arm i
 
 ### `expectDiagnostics` (`packages/java/grammar.sittir.ts`)
 
-The `portable-kind-unclaimed` floor: the kinds a route seats that no claim or container reads, so a portable read of one carries the raw node. The floor only shrinks: once a claim reads a kind, its entry matches nothing, and generation stops until the entry goes. They are seated by forms the vocabulary has no claim for yet: `package_declaration`, the module directives (`exports`, `opens`, `provides`, `requires`, `uses`), `annotation_type_declaration`, `annotated_type`, `variable_declarator`, `formal_parameters_list`, `constructor_body`, `enum_body`, `synchronized_statement`, `try_statement_catches`, `catch_formal_parameter`, the annotation element forms (`element_value_pair`, `element_value_array_initializer`), `wildcard`, and the arms of array and object creation, assert, cast, record pattern components, resources and switch labels. Each leaves when a claim reads it.
+`union-slot-routed-repeated` on `annotation_argument_list`: its rule holds either
+named arguments (`@A(max = 5)`) or one value (`@A(5)`), and the kinds of both
+share one list.
 
 ### `global` — keywords and literals are no names (`packages/java/grammar.sittir.ts`, `reserved:`)
 

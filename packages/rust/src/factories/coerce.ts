@@ -46,6 +46,10 @@ function _member(where: string, text: string, member: string): never {
 	throw new Error(`${where}: '${text}' is an enum member, given by its kind id: kinds.${member}`);
 }
 
+function _memberVerified(where: string, text: string, member: string): void {
+	if (currentHandle()?.admit !== undefined) _member(where, text, member);
+}
+
 function _word(text: string, refused: (text: string) => string | undefined, where: string): string {
 	const reason = refused(text);
 	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
@@ -113,10 +117,11 @@ function _number(v: number | bigint, where: string): any {
 		if (refused !== undefined) throw new RangeError(refused);
 		return literal0;
 	}
-	if (F._leafRe_buildFloatLiteral.test(text)) {
+	const literal1 = _lexed_float_literal(text);
+	if (literal1 !== undefined) {
 		const refused = numberRefusal(v, false, false);
 		if (refused !== undefined) throw new RangeError(refused);
-		return F.buildFloatLiteral(text as never);
+		return literal1;
 	}
 	const refused = numberRefusal(v, false, false);
 	if (refused !== undefined) throw new RangeError(refused);
@@ -157,6 +162,15 @@ function _lexed_integer_literal_octal(text: string): any {
 	return groups === undefined
 		? undefined
 		: F.buildIntegerLiteralOctal({ content: groups.content, suffix: groups.suffix } as never);
+}
+
+const _pattern_float_literal =
+	/^(?<content>(?:[0-9][0-9_]*(?:\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))(?<suffix>(?:[uif][0-9]+))?$/su;
+function _lexed_float_literal(text: string): any {
+	const groups = _pattern_float_literal.exec(text)?.groups;
+	return groups === undefined
+		? undefined
+		: F.buildFloatLiteral({ content: groups.content, suffix: groups.suffix } as never);
 }
 
 const _pattern_line_comment_lead = /^(?:(?:\/\/))/u;
@@ -669,7 +683,7 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToParenTokenTreeMacro(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToParenTokenTreeMacro(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
@@ -794,7 +808,7 @@ function _resolve_token_tree(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToParenTokenTreeMacro(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToParenTokenTreeMacro(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToParenTokenTreeMacro(v as never);
@@ -836,7 +850,6 @@ function _resolve_metavariable(v: unknown, where: string): any {
 
 function _resolve_fragment_specifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -954,7 +967,7 @@ function _resolve1(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToNonSpecialToken(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToNonSpecialToken(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToNonSpecialToken(v as never);
@@ -996,7 +1009,6 @@ function _resolve_token_repetition_pattern_text(v: unknown, where: string): any 
 
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1120,7 +1132,7 @@ function _resolve3(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToNonSpecialToken(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToNonSpecialToken(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToNonSpecialToken(v as never);
@@ -1299,6 +1311,12 @@ function _resolve4(v: unknown, where: string): any {
 					return TSKindId.WhereKeyword;
 				case 'while':
 					return TSKindId.WhileKeyword;
+				case 'true':
+					_memberVerified(where, 'true', 'TrueKeyword');
+					break;
+				case 'false':
+					_memberVerified(where, 'false', 'FalseKeyword');
+					break;
 				case '+':
 					return _member(where, '+', 'Plus');
 				case '-':
@@ -1388,13 +1406,13 @@ function _resolve4(v: unknown, where: string): any {
 				case "'":
 					return _member(where, "'", 'Squote');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords6, where) as never);
 			break;
@@ -1833,13 +1851,13 @@ function _resolve_expression(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -1913,6 +1931,57 @@ function _resolve_type(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2295,6 +2364,57 @@ function _resolve9(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2388,6 +2508,57 @@ function _resolve11(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2448,13 +2619,13 @@ function _resolve12(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2521,13 +2692,13 @@ function _resolve_pattern(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -2843,13 +3014,13 @@ function _resolve_pattern_no_top_alt(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3468,7 +3639,7 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToDelimTokenTreeParen(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToDelimTokenTreeParen(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToDelimTokenTreeParen(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToDelimTokenTreeParen(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToDelimTokenTreeParen(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToDelimTokenTreeParen(v as never);
@@ -3489,7 +3660,6 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3509,7 +3679,6 @@ function _resolve20(v: unknown, where: string): any {
 
 function _resolve21(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3563,7 +3732,6 @@ function _resolve21(v: unknown, where: string): any {
 
 function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3623,13 +3791,13 @@ function _resolve23(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords8, where) as never);
 			break;
@@ -3920,13 +4088,13 @@ function _resolve26(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -3994,13 +4162,13 @@ function _resolve27(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4043,13 +4211,13 @@ function _resolve28(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4224,14 +4392,14 @@ function _resolve31(v: unknown, where: string): any {
 				case '_':
 					return coerceToClosureParameter(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToClosureParameter(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_octal(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return coerceToClosureParameter(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToClosureParameter(v as never);
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToClosureParameter(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToClosureParameter(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToClosureParameter(v as never);
@@ -4413,13 +4581,13 @@ function _resolve32(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4442,13 +4610,13 @@ function _resolve33(v: unknown, where: string): any {
 		case 'bigint':
 			return _number(v, where);
 		case 'string':
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -4739,6 +4907,57 @@ function _resolve39(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4815,18 +5034,69 @@ function _resolve41(v: unknown, where: string): any {
 					return TSKindId.NeverType;
 				case '()':
 					return TSKindId.UnitType;
+				case 'u8':
+					_memberVerified(where, 'u8', 'U8Keyword');
+					break;
+				case 'i8':
+					_memberVerified(where, 'i8', 'I8Keyword');
+					break;
+				case 'u16':
+					_memberVerified(where, 'u16', 'U16Keyword');
+					break;
+				case 'i16':
+					_memberVerified(where, 'i16', 'I16Keyword');
+					break;
+				case 'u32':
+					_memberVerified(where, 'u32', 'U32Keyword');
+					break;
+				case 'i32':
+					_memberVerified(where, 'i32', 'I32Keyword');
+					break;
+				case 'u64':
+					_memberVerified(where, 'u64', 'U64Keyword');
+					break;
+				case 'i64':
+					_memberVerified(where, 'i64', 'I64Keyword');
+					break;
+				case 'u128':
+					_memberVerified(where, 'u128', 'U128Keyword');
+					break;
+				case 'i128':
+					_memberVerified(where, 'i128', 'I128Keyword');
+					break;
+				case 'isize':
+					_memberVerified(where, 'isize', 'IsizeKeyword');
+					break;
+				case 'usize':
+					_memberVerified(where, 'usize', 'UsizeKeyword');
+					break;
+				case 'f32':
+					_memberVerified(where, 'f32', 'F32Keyword');
+					break;
+				case 'f64':
+					_memberVerified(where, 'f64', 'F64Keyword');
+					break;
+				case 'bool':
+					_memberVerified(where, 'bool', 'BoolKeyword');
+					break;
+				case 'str':
+					_memberVerified(where, 'str', 'StrKeyword');
+					break;
+				case 'char':
+					_memberVerified(where, 'char', 'CharKeyword');
+					break;
 				case 'true':
 					return _member(where, 'true', 'TrueKeyword');
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -4974,13 +5244,13 @@ function _resolve45(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -5061,13 +5331,13 @@ function _resolve46(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -5221,7 +5491,6 @@ function _resolve_trait_bounds1(v: unknown, where: string): any {
 
 function _resolve49(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5399,7 +5668,7 @@ function _resolve51(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToNonSpecialToken(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToNonSpecialToken(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToNonSpecialToken(v as never);
@@ -5477,13 +5746,13 @@ function _resolve52(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords9, where) as never);
 			break;
@@ -5500,7 +5769,6 @@ function _resolve52(v: unknown, where: string): any {
 
 function _resolve53(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5518,7 +5786,6 @@ function _resolve53(v: unknown, where: string): any {
 
 function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5676,13 +5943,13 @@ function _resolve57(v: unknown, where: string): any {
 				case 'false':
 					return _member(where, 'false', 'FalseKeyword');
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return F.buildFloatLiteral(v as never);
-			const lexed1 =
+			const lexed0 =
+				_lexed_float_literal(v) ??
 				_lexed_integer_literal_decimal(v) ??
 				_lexed_integer_literal_hex(v) ??
 				_lexed_integer_literal_binary(v) ??
 				_lexed_integer_literal_octal(v);
-			if (lexed1 !== undefined) return lexed1;
+			if (lexed0 !== undefined) return lexed0;
 			if (F._leafRe_buildCharLiteralEmpty.test(v)) return F.buildCharLiteralEmpty(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return F.buildIdentifier(_word(v, refusedWords0, where) as never);
 			break;
@@ -6053,7 +6320,7 @@ function _resolve61(v: unknown, where: string): any {
 				case 'crate':
 					return coerceToNonSpecialToken(v as never);
 			}
-			if (F._leafRe_buildFloatLiteral.test(v)) return coerceToNonSpecialToken(v as never);
+			if (_lexed_float_literal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToNonSpecialToken(v as never);
 			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToNonSpecialToken(v as never);
@@ -6269,7 +6536,9 @@ function _tagged2(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -6839,7 +7108,9 @@ function _tagged22(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -7939,7 +8210,9 @@ function _tagged60(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -8071,7 +8344,9 @@ function _tagged62(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -8200,7 +8475,9 @@ function _tagged63(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -8650,7 +8927,9 @@ function _tagged83(
 				? (_lexed_integer_literal_octal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
 				: coerceToIntegerLiteralOctal(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 	}
 }
 
@@ -8891,7 +9170,9 @@ function _tagged98(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.Lifetime:
 			return coerceToLifetime(v as never);
 		case TSKindId.TypeBinding:
@@ -8956,7 +9237,9 @@ function _tagged99(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -9516,7 +9799,9 @@ function _tagged117(
 				? coerceToCharLiteralEscapedHex(_text(v, where) as never)
 				: coerceToCharLiteralEscapedHex(v as never);
 		case TSKindId.FloatLiteral:
-			return F.buildFloatLiteral(_text(v, where) as never);
+			return 'text' in v
+				? (_lexed_float_literal(_text(v, where)) ?? _refuse(v, where, 'the text of its kind'))
+				: coerceToFloatLiteral(v as never);
 		case TSKindId.GenericFunction:
 			return coerceToGenericFunction(v as never);
 		case TSKindId.MacroInvocation:
@@ -15164,15 +15449,35 @@ export function coerceToAttributedTypeParameter(
 }
 
 export function coerceToFloatLiteral<const I extends T.FloatLiteral.Loose>(
-	input: RefusingInput<I, T.FloatLiteral.Loose>
+	input: I &
+		NumericInput<
+			I,
+			false,
+			{
+				content: false;
+			}
+		> &
+		RefuseUndeclared<I, T.FloatLiteral.Loose>
 ): ReturnType<typeof F.buildFloatLiteral>;
 
 export function coerceToFloatLiteral(input: T.FloatLiteral.Loose): ReturnType<typeof F.buildFloatLiteral> {
-	if (typeof input !== 'string' && !(typeof input === 'number')) {
+	if (!_isLooseConfig<T.FloatLiteral.LooseConfig | string | NumberBeside<TSKindId>>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.FloatLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLiteral>;
 	}
-	return F.buildFloatLiteral(input as Parameters<typeof F.buildFloatLiteral>[0]);
+	currentHandle()?.admit?.(TSKindId.FloatLiteral, [input], undefined, true);
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
+		return (
+			_lexed_float_literal(numberText('float', '.0', input)) ?? _refuse(input, 'FloatLiteral', 'the text of its kind')
+		);
+	const _cfg = input as T.FloatLiteral.LooseConfig;
+	return F.buildFloatLiteral({
+		content:
+			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
+				? numberText('float', '.0', _cfg.content)
+				: _resolve37(_cfg.content, 'FloatLiteral.content'),
+		suffix: _resolve37(_cfg.suffix, 'FloatLiteral.suffix')
+	});
 }
 
 export function coerceToStringContent<const I extends T.StringContent.Loose>(
@@ -15480,9 +15785,7 @@ export function coerceToQualifiedIdentifier<const I extends T.QualifiedIdentifie
 	input: I & RefuseUndeclared<I, T.QualifiedIdentifier.Loose>
 ): FoldBuilt<I, TSKindId.QualifiedIdentifier, T.FoldFacts>;
 
-export function coerceToQualifiedIdentifier(
-	input: T.QualifiedIdentifier.Loose
-): ReturnType<typeof F.buildQualifiedIdentifier> {
+export function coerceToQualifiedIdentifier(input: T.QualifiedIdentifier.Loose): T.QualifiedIdentifier.Bound {
 	if (!_isLooseConfig<T.QualifiedIdentifier.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.QualifiedIdentifier, input);
 		return input as unknown as ReturnType<typeof F.buildQualifiedIdentifier>;
@@ -17783,6 +18086,17 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 					return _each(value, _resolve_attribute_item, where);
 				case 'content':
 					return _resolve38(value, where);
+			}
+			break;
+		case TSKindId.FloatLiteral:
+			where = 'FloatLiteral.' + slot;
+			switch (slot) {
+				case 'content':
+					return typeof value === 'number' || typeof value === 'bigint'
+						? numberText('float', '.0', value)
+						: _resolve37(value, where);
+				case 'suffix':
+					return _resolve37(value, where);
 			}
 			break;
 		case TSKindId.TraitInterfaceDeclarationBody:

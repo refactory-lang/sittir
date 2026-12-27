@@ -192,7 +192,7 @@ function _lexed_integer_decimal_imaginary(text: string, options?: object): any {
 }
 
 const _pattern_float_point =
-	/^(?<integer>[0-9](?:_?[0-9])*_?)\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>(?:[jJ]))?$/su;
+	/^(?<integer>[0-9](?:_?[0-9])*_?)\.(?<fraction>[0-9](?:_?[0-9])*_?)?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$/su;
 function _lexed_float_point(text: string, options?: object): any {
 	const groups = _pattern_float_point.exec(text)?.groups;
 	return groups === undefined
@@ -210,7 +210,7 @@ function _lexed_float_point(text: string, options?: object): any {
 }
 
 const _pattern_float_leading_point =
-	/^(?<integer>[0-9](?:_?[0-9])*_?)?\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>(?:[jJ]))?$/su;
+	/^(?<integer>[0-9](?:_?[0-9])*_?)?\.(?<fraction>[0-9](?:_?[0-9])*_?)(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)?)?(?<imaginary>j|J)?$/su;
 function _lexed_float_leading_point(text: string, options?: object): any {
 	const groups = _pattern_float_leading_point.exec(text)?.groups;
 	return groups === undefined
@@ -228,7 +228,7 @@ function _lexed_float_leading_point(text: string, options?: object): any {
 }
 
 const _pattern_float_scientific =
-	/^(?<integer>[0-9](?:_?[0-9])*_?)(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)(?<imaginary>(?:[jJ]))?$/su;
+	/^(?<integer>[0-9](?:_?[0-9])*_?)(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>[0-9](?:_?[0-9])*_?)(?<imaginary>j|J)?$/su;
 function _lexed_float_scientific(text: string, options?: object): any {
 	const groups = _pattern_float_scientific.exec(text)?.groups;
 	return groups === undefined
@@ -2407,7 +2407,6 @@ function _resolve19(v: unknown, where: string): any {
 
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2581,7 +2580,6 @@ function _resolve_as_pattern_target(v: unknown, where: string): any {
 
 function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2654,7 +2652,6 @@ function _resolve_primary_expression(v: unknown, where: string): any {
 
 function _resolve23(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2694,7 +2691,6 @@ function _resolve23(v: unknown, where: string): any {
 
 function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2735,7 +2731,6 @@ function _resolve_comparison_operator_comparator(v: unknown, where: string): any
 
 function _resolve25(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4366,7 +4361,6 @@ function _resolve_block(v: unknown, where: string): any {
 
 function _resolve_newline(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4383,7 +4377,6 @@ function _resolve_newline(v: unknown, where: string): any {
 
 function _resolve48(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -8515,7 +8508,7 @@ export function coerceToDottedName<const I extends T.DottedName.Loose>(
 	input: I & RefuseUndeclared<I, T.DottedName.Loose>
 ): FoldBuilt<I, TSKindId.DottedName, T.FoldFacts>;
 
-export function coerceToDottedName(input: T.DottedName.Loose): ReturnType<typeof F.buildDottedName> {
+export function coerceToDottedName(input: T.DottedName.Loose): T.DottedName.Bound {
 	if (!_isLooseConfig<T.DottedName.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.DottedName, input);
 		return input as unknown as ReturnType<typeof F.buildDottedName>;
@@ -8547,7 +8540,7 @@ export function coerceToSimplePattern<const I extends T.SimplePattern.Loose>(
 	input: I & RefuseUndeclared<I, T.SimplePattern.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.SimplePattern, 'content'>, TSKindId.SimplePattern, T.FoldFacts>;
 
-export function coerceToSimplePattern(input: T.SimplePattern.Loose): ReturnType<typeof F.buildSimplePattern> {
+export function coerceToSimplePattern(input: T.SimplePattern.Loose): T.SimplePattern.Bound {
 	if (isNodeOfKind(input, TSKindId.SimplePattern)) return input as unknown as ReturnType<typeof F.buildSimplePattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.SimplePattern))
 		currentHandle()?.admit?.(TSKindId.SimplePattern, [input], undefined, true);
@@ -8677,9 +8670,9 @@ export function coerceToComplexPattern(input: T.ComplexPattern.Loose): ReturnTyp
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [input], undefined, true);
 	return F.buildComplexPattern({
 		negative: typeof input.negative === 'string' ? true : input.negative,
-		real: _resolve19(input.real, 'ComplexPattern.real'),
+		left: _resolve19(input.left, 'ComplexPattern.left'),
 		operator: _resolve20(input.operator, 'ComplexPattern.operator'),
-		imaginary: _resolve19(input.imaginary, 'ComplexPattern.imaginary')
+		right: _resolve19(input.right, 'ComplexPattern.right')
 	});
 }
 
@@ -10493,7 +10486,9 @@ export function coerceToIntegerHexLong<
 		currentHandle()?.admit?.(TSKindId.IntegerHexLong, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerHexLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve40(_value, 'IntegerHexLong.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '', _value)
+			: _resolve40(_value, 'IntegerHexLong.content'),
 		_spelled === undefined
 			? options
 			: ({
@@ -10617,7 +10612,9 @@ export function coerceToIntegerHexPlain<
 		currentHandle()?.admit?.(TSKindId.IntegerHexPlain, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerHexPlain(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve40(_value, 'IntegerHexPlain.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(16, '', _value)
+			: _resolve40(_value, 'IntegerHexPlain.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -10764,7 +10761,9 @@ export function coerceToIntegerOctalLong<
 		currentHandle()?.admit?.(TSKindId.IntegerOctalLong, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerOctalLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve40(_value, 'IntegerOctalLong.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolve40(_value, 'IntegerOctalLong.content'),
 		_spelled === undefined
 			? options
 			: ({
@@ -10888,7 +10887,9 @@ export function coerceToIntegerOctalPlain<
 		currentHandle()?.admit?.(TSKindId.IntegerOctalPlain, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerOctalPlain(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve40(_value, 'IntegerOctalPlain.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(8, '', _value)
+			: _resolve40(_value, 'IntegerOctalPlain.content'),
 		_spelled === undefined
 			? options
 			: ({ ...options, radixPrefix: options?.radixPrefix ?? _spelled.open } as typeof options)
@@ -11035,7 +11036,9 @@ export function coerceToIntegerBinaryLong<
 		currentHandle()?.admit?.(TSKindId.IntegerBinaryLong, [input], undefined, true);
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerBinaryLong(
-		typeof _value === 'number' || typeof _value === 'bigint' ? _value : _resolve40(_value, 'IntegerBinaryLong.content'),
+		typeof _value === 'number' || typeof _value === 'bigint'
+			? numberText(2, '', _value)
+			: _resolve40(_value, 'IntegerBinaryLong.content'),
 		_spelled === undefined
 			? options
 			: ({
@@ -11160,7 +11163,7 @@ export function coerceToIntegerBinaryPlain<
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerBinaryPlain(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? _value
+			? numberText(2, '', _value)
 			: _resolve40(_value, 'IntegerBinaryPlain.content'),
 		_spelled === undefined
 			? options
@@ -11277,7 +11280,7 @@ export function coerceToIntegerLegacyOctalLong<
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerLegacyOctalLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? _value
+			? numberText(8, '', _value)
 			: _resolve40(_value, 'IntegerLegacyOctalLong.content'),
 		_spelled === undefined ? options : ({ ...options, marker: options?.marker ?? _spelled.close } as typeof options)
 	) as WithSpelling<
@@ -11319,7 +11322,7 @@ export function coerceToIntegerLegacyOctalPlain(
 	);
 	return F.buildIntegerLegacyOctalPlain(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? _value
+			? numberText(8, '', _value)
 			: _resolve40(_value, 'IntegerLegacyOctalPlain.content')
 	);
 }
@@ -11429,7 +11432,7 @@ export function coerceToIntegerDecimalLong<
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerDecimalLong(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? _value
+			? numberText(10, '', _value)
 			: _resolve40(_value, 'IntegerDecimalLong.content'),
 		_spelled === undefined ? options : ({ ...options, marker: options?.marker ?? _spelled.close } as typeof options)
 	) as WithSpelling<
@@ -11544,7 +11547,7 @@ export function coerceToIntegerDecimalImaginary<
 	const _value = _wraps ? _content : _spelled === undefined ? input : _spelled.interior;
 	return F.buildIntegerDecimalImaginary(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? _value
+			? numberText(10, '', _value)
 			: _resolve40(_value, 'IntegerDecimalImaginary.content'),
 		_spelled === undefined ? options : ({ ...options, marker: options?.marker ?? _spelled.close } as typeof options)
 	) as WithSpelling<
@@ -11599,7 +11602,7 @@ export function coerceToFloatPoint(
 		return input as unknown as ReturnType<typeof F.buildFloatPoint>;
 	}
 	currentHandle()?.admit?.(TSKindId.FloatPoint, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'FloatPoint', 'the text of its kind')
@@ -11657,7 +11660,7 @@ export function coerceToFloatLeadingPoint(
 		return input as unknown as ReturnType<typeof F.buildFloatLeadingPoint>;
 	}
 	currentHandle()?.admit?.(TSKindId.FloatLeadingPoint, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_leading_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'FloatLeadingPoint', 'the text of its kind')
@@ -11714,7 +11717,7 @@ export function coerceToFloatScientific(
 		return input as unknown as ReturnType<typeof F.buildFloatScientific>;
 	}
 	currentHandle()?.admit?.(TSKindId.FloatScientific, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'FloatScientific', 'the text of its kind')
@@ -11854,7 +11857,7 @@ export function coerceToEscapeSequenceOctal(
 	);
 	return F.buildEscapeSequenceOctal(
 		typeof _value === 'number' || typeof _value === 'bigint'
-			? _value
+			? numberText(10, '', _value)
 			: _resolve40(_value, 'EscapeSequenceOctal.content')
 	);
 }
@@ -12708,9 +12711,7 @@ export function coerceToBareTuplePattern<const A extends T.BareTuplePattern.Loos
 	...input: A & RefuseUndeclared<A, T.BareTuplePattern.LooseArgs>
 ): FoldBuilt<FoldItems<A, TSKindId.BareTuplePattern, 'elements', true, true>, TSKindId.BareTuplePattern, T.FoldFacts>;
 
-export function coerceToBareTuplePattern(
-	...input: T.BareTuplePattern.LooseArgs
-): ReturnType<typeof F.buildBareTuplePattern> {
+export function coerceToBareTuplePattern(...input: T.BareTuplePattern.LooseArgs): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, input, undefined, true);
 	let options = {} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
 	let _rest: readonly unknown[] = input;
@@ -12722,27 +12723,30 @@ export function coerceToBareTuplePattern(
 		}
 	}
 	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.BareTuplePattern))
-		return withOptions(_rest[0], options) as unknown as ReturnType<typeof F.buildBareTuplePattern>;
+		return withOptions(_rest[0], options) as unknown as T.BareTuplePattern.Bound;
 	if (_rest.length === 1 && _isConfig(_rest[0])) {
 		const { $type: _tag = TSKindId.BareTuplePattern, elements: _items, delimiter: _own0, ..._strays } = _rest[0];
 		if (_tag === TSKindId.BareTuplePattern && ('elements' in _rest[0] || Object.keys(_strays).length === 0)) {
 			if (_own0 !== undefined && options.delimiter !== undefined)
 				throw new TypeError('bare_tuple_pattern: delimiter given twice, in the options and in the config');
-			return (coerceToBareTuplePattern as (...args: readonly unknown[]) => ReturnType<typeof F.buildBareTuplePattern>)(
+			return (coerceToBareTuplePattern as (...args: readonly unknown[]) => T.BareTuplePattern.Bound)(
 				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildBareTuplePattern(options, ..._each(_elems, _resolve53, 'BareTuplePattern.elements', _takesList31));
+	return F.buildBareTuplePattern(
+		options,
+		..._each(_elems, _resolve53, 'BareTuplePattern.elements', _takesList31)
+	) as unknown as T.BareTuplePattern.Bound;
 }
 
 export function coerceToSpreadPattern<const I extends T.SpreadPattern.Loose>(
 	input: I & RefuseUndeclared<I, T.SpreadPattern.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.SpreadPattern, 'pattern'>, TSKindId.SpreadPattern, T.FoldFacts>;
 
-export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): ReturnType<typeof F.buildSpreadPattern> {
+export function coerceToSpreadPattern(input: T.SpreadPattern.Loose): T.SpreadPattern.Bound {
 	if (isNodeOfKind(input, TSKindId.SpreadPattern)) return input as unknown as ReturnType<typeof F.buildSpreadPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.SpreadPattern))
 		currentHandle()?.admit?.(TSKindId.SpreadPattern, [input], undefined, true);
@@ -12758,7 +12762,7 @@ export function coerceToMapSpreadPattern<const I extends T.MapSpreadPattern.Loos
 	input: I & RefuseUndeclared<I, T.MapSpreadPattern.Loose>
 ): FoldBuilt<FoldGiven<I, TSKindId.MapSpreadPattern, 'pattern'>, TSKindId.MapSpreadPattern, T.FoldFacts>;
 
-export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): ReturnType<typeof F.buildMapSpreadPattern> {
+export function coerceToMapSpreadPattern(input: T.MapSpreadPattern.Loose): T.MapSpreadPattern.Bound {
 	if (isNodeOfKind(input, TSKindId.MapSpreadPattern))
 		return input as unknown as ReturnType<typeof F.buildMapSpreadPattern>;
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'pattern', TSKindId.MapSpreadPattern))
@@ -12792,7 +12796,7 @@ export function coerceToLambdaExpression<const I extends T.LambdaExpression.Loos
 	input: I & RefuseUndeclared<I, T.LambdaExpression.Loose>
 ): FoldBuilt<I, TSKindId.LambdaExpression, T.FoldFacts>;
 
-export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): ReturnType<typeof F.buildLambdaExpression> {
+export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): T.LambdaExpression.Bound {
 	if (!_isLooseConfig<T.LambdaExpression.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.LambdaExpression, input);
 		return input as unknown as ReturnType<typeof F.buildLambdaExpression>;
@@ -13360,8 +13364,8 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			switch (slot) {
 				case 'negative':
 					return typeof value === 'string' ? true : value;
-				case 'real':
-				case 'imaginary':
+				case 'left':
+				case 'right':
 					return _resolve19(value, where);
 				case 'operator':
 					return _resolve20(value, where);

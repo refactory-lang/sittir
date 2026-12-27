@@ -8,7 +8,7 @@ import { allGrammars, grammarPackage } from '../../grammars.ts';
 import type { AssembledNode } from '../../compiler/model/node-map.ts';
 import { groupSeatHints, heldArgumentsText, listOptionKeys, listSlotHints, listViewHint, listViewPlanOf } from '../factories.ts';
 
-const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]+/g, '<').replace(/\)>/g, '>');
+const compact = (text: string): string => text.replace(/\s+/g, '').replace(/<[|(]+/g, '<').replace(/\)>/g, '>').replace(/;(?=\}>)/g, '');
 
 const keysOf = (text: string): string[] => [...text.matchAll(/\b(separator|delimiter)\??:/g)].map((m) => m[1]!).sort();
 
@@ -22,12 +22,13 @@ const interfaceBlock = (source: string, typeName: string): string => {
 };
 
 const factoryElement = (raw: string, factory: string): string | undefined => {
-	const start = raw.search(new RegExp(`function ${factory}(?:<\\s*A extends [^(]*)?\\(\\s*(?:\\)|value|options|\\.\\.\\.)`));
+	const start = raw.search(new RegExp(`function ${factory}(?:<\\s*A extends\\s[^(]*)?\\(\\s*(?:\\)|value|options|\\.\\.\\.)`));
 	if (start < 0) return undefined;
 	const dispatch = raw.indexOf(`function ${factory}(...args`, start);
 	const body = raw.slice(start, dispatch >= 0 ? dispatch : raw.indexOf('\n}\n', start));
 	const elements = body.lastIndexOf('...elements:');
-	const rest = body.slice(/^\.\.\.elements:\s*A\s*&\s*RefuseUndeclared<A[,>]/.test(body.slice(elements)) ? body.lastIndexOf('A extends ', elements) : elements);
+	const generic = /^\.\.\.elements:\s*A\s*&\s*RefuseUndeclared<A[,>]/.test(body.slice(elements));
+	const rest = body.slice(generic ? [...body.slice(0, elements).matchAll(/A extends\s/g)].at(-1)!.index : elements).replace(/\[Admit<[\s\S]*?>, (?=\.\.\.Admit<)/, '[');
 	const element = /Admit<([\s\S]*?)>\s*(?:>|\[\])/.exec(rest);
 	return element === null ? undefined : compact(element[1]!).replace(/^\|/, '');
 };

@@ -11,7 +11,7 @@ import { flanksBeside, flanksOf, setFlanks } from './flanks.ts';
 import { admitEngines, editorOf, hydrateStored, inEngine, Part, type EngineHandle, type OpenDraft, type PartEdit, type TreeEngineHandle } from './engine-scope.ts';
 import { changeCount, currentStartOf, isBeingEdited, isChangedSince, isExpiredView, isLeafLiteral, LEAF_TEXT, noteChange, PLACED_WHILE_UPDATED, refuseExpired, resolveRoot, takeMembers, whileEditing, type RouteStep } from './handle.ts';
 import { isPlaced, notePlace, placeOf, type LeafLiteral, type LeafPlace } from './leaf-literal.ts';
-import { holdsDecoration, type ListViewWrapper } from './list-fills.ts';
+import { holdsDecoration, type HoldsSlot, type ListViewWrapper } from './list-fills.ts';
 import { CopyTokens, couldHold, ENTRY_HOLDS_NO_SIDES, inOwnWrappers, isSameItem, joinedUnits, nodeIdentity, nodeText, realignedUnits, refuseErrorEntry, unitSidesOf, type KnownOrigins } from './node-data.ts';
 import { objectsOf } from './object-storage.ts';
 import type { TriviaSideName } from './read.ts';
@@ -276,7 +276,8 @@ export class DraftEdit implements PartEdit {
 	}
 
 	held(view: object, accessor: string): unknown {
-		return this.#exposed(this.#cell(this.itemOf(view), accessor));
+		const held = this.#cell(this.itemOf(view), accessor);
+		return held instanceof DraftItem && this.#standsEmpty(held) ? undefined : this.#exposed(held);
 	}
 
 	textOf(view: object): string {
@@ -497,7 +498,7 @@ export class DraftEdit implements PartEdit {
 		const { sites } = this.#path(item, name);
 		const { item: holder, slot } = sites.at(-1)!;
 		const held = this.#readable(holder, slot, this.#cell(holder, slot));
-		if (held !== undefined) return this.#exposed(held, holder !== item);
+		if (held !== undefined) return this.#exposed(holder !== item && this.#standsForNoItems(holder, slot, held) ? this.#itemsOf(held) : held, holder !== item);
 		const list = sites.length === 1 ? undefined : this.#listAt(item, name);
 		return list === undefined ? undefined : this.#exposed(list, true);
 	}
@@ -680,6 +681,7 @@ export class DraftEdit implements PartEdit {
 		const held = this.#cell(site.item, site.slot);
 		if (absent(held)) return this.#listOpened(site, rest);
 		if (held instanceof DraftList || (held instanceof DraftItem && this.#showsItems(held.kind))) return held;
+		if (replacing && this.#holdsUnshownList(site.item, site.slot, held)) return this.#itemsOf(held);
 		if (site.item !== item && this.#step(site.item.kind, site.slot) !== undefined) return this.#listAt(site.item, site.slot, replacing);
 		return replacing ? this.#listOpened(site) : undefined;
 	}
@@ -688,18 +690,38 @@ export class DraftEdit implements PartEdit {
 		const steps: DraftStep[] = [];
 		for (let step = rest; step !== undefined; step = this.#step(step[0], step[1])) steps.push(step);
 		const [kind, end] = steps.at(-1) ?? [site.item.kind, site.slot];
-		const list = this.#kinds.listAt(kind, end);
-		if (list === undefined ? !this.#kinds.isRepeated(kind, end) : !this.#showsItems(list)) return undefined;
+		const list = this.#listKindAt(kind, end);
+		if (list === undefined && !this.#kinds.isRepeated(kind, end)) return undefined;
 		const { item, slot } = steps.reduce<DraftSite>((holder, [wrapper, inner]) => ({ item: this.#opened(holder.item, holder.slot, wrapper), slot: inner }), site);
-		return list === undefined ? (this.#cell(item, slot) as DraftList) : this.#opened(item, slot, list);
+		if (list === undefined) return this.#cell(item, slot) as DraftList;
+		const opened = this.#opened(item, slot, list);
+		return this.#showsItems(list) ? opened : this.#itemsOf(opened);
+	}
+
+	#listKindAt(kind: number, slot: string): number | undefined {
+		const list = this.#kinds.listAt(kind, slot);
+		return list === undefined || this.#showsItems(list) || !this.#requires(kind, slot) ? list : undefined;
+	}
+
+	#holdsUnshownList(holder: DraftItem, slot: string, held: unknown): held is DraftItem {
+		return held instanceof DraftItem && !this.#showsItems(held.kind) && this.#listKindAt(holder.kind, slot) === held.kind;
+	}
+
+	#standsForNoItems(holder: DraftItem, slot: string, held: unknown): held is DraftItem {
+		return this.#holdsUnshownList(holder, slot, held) && this.#itemsOf(held).length === 0;
 	}
 
 	#showsItems(kind: number): boolean {
 		return this.#kinds.itemsSlot(kind) !== undefined;
 	}
 
+	#itemsSlotOf(kind: number): string | undefined {
+		const content = this.#kinds.itemsSlot(kind) ?? this.#kinds.contentSlot(kind);
+		return content !== undefined && (this.#showsItems(kind) || this.#kinds.isRepeated(kind, content)) ? content : undefined;
+	}
+
 	#standsEmpty(item: DraftItem): boolean {
-		const items = this.#kinds.itemsSlot(item.kind);
+		const items = this.#itemsSlotOf(item.kind);
 		return items !== undefined && (this.#onlyOpened(item) || (this.#requiresItems(item.kind, items) && this.#itemsOf(item).length === 0));
 	}
 
@@ -710,7 +732,7 @@ export class DraftEdit implements PartEdit {
 	#itemsOf(list: DraftItem | DraftList): DraftList {
 		if (list instanceof DraftList) return list;
 		list.hopped = true;
-		const items = this.#kinds.itemsSlot(list.kind)!;
+		const items = this.#itemsSlotOf(list.kind)!;
 		const held = this.#listAt(list, items);
 		if (held === undefined) throw new Error(`${this.#label(list.kind, items)} is not a list`);
 		return this.#itemsOf(held);
@@ -861,7 +883,7 @@ export class DraftEdit implements PartEdit {
 		const { each, wrapper } = this.#sites.get(list)!;
 		if (!(item instanceof DraftItem)) return item;
 		if (each !== undefined) return item.kind === each ? this.#contentOf(item, this.#path(item, this.#kinds.contentSlot(each)!).sites.at(-1)!) : item;
-		if (!listNode || wrapper === undefined || item.kind !== wrapper.kind || wrapper.decorations.some((decoration) => this.#decorated(item, decoration))) return item;
+		if (!listNode || wrapper === undefined || item.kind !== wrapper.kind || wrapper.decorated?.(item, this.#holds) === true) return item;
 		return this.#contentOf(item, { item, slot: wrapper.content });
 	}
 
@@ -871,10 +893,10 @@ export class DraftEdit implements PartEdit {
 		return content;
 	}
 
-	#decorated(item: DraftItem, decoration: ListViewWrapper['decorations'][number]): boolean {
-		const held = this.#cell(item, typeof decoration === 'string' ? decoration : decoration.accessor);
+	readonly #holds: HoldsSlot<DraftItem> = (item, accessor) => {
+		const held = this.#cell(item, accessor);
 		return held instanceof DraftList ? held.length > 0 : holdsDecoration(held);
-	}
+	};
 
 	#listed(list: DraftList, value: unknown): unknown {
 		const { item, slot, each, wrapper } = this.#sites.get(list)!;

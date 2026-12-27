@@ -102,7 +102,7 @@ export type UseClause =
 	| Super
 	| Crate
 	| Identifier
-	| ScopedIdentifier
+	| QualifiedIdentifierInExpression
 	| UseAsClause
 	| UseList
 	| ScopedUseList
@@ -122,7 +122,7 @@ export type ExpressionExceptRange =
 	| Literal
 	| Identifier
 	| Self
-	| ScopedIdentifier
+	| QualifiedIdentifierInExpression
 	| GenericFunction
 	| AwaitExpression
 	| FieldExpression
@@ -160,7 +160,7 @@ export type TraitObjectBound =
 	| HigherRankedTraitBound
 	| RemovedTraitBound
 	| Identifier
-	| ScopedTypeIdentifier
+	| QualifiedIdentifierInType
 	| GenericType
 	| FunctionTypeTrait
 	| ParenthesizedTraitBound;
@@ -217,7 +217,7 @@ export namespace PatternWithoutRest {
 	export type Kind = '_pattern_without_rest';
 }
 
-export type ScopedIdentifier = {
+export type QualifiedIdentifierInExpression = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly __slotHints__?: QualifiedIdentifier['__slotHints__'];
 	readonly __draftSlots__?: QualifiedIdentifier['__draftSlots__'];
@@ -226,13 +226,13 @@ export type ScopedIdentifier = {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifierInExpression
 		| BracketedType
 		| GenericTypeWithTurbofish
 		| undefined;
 };
 
-export type ScopedTypeIdentifierInExpressionPosition = {
+export type QualifiedIdentifierInStruct = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly __slotHints__?: QualifiedIdentifier['__slotHints__'];
 	readonly __draftSlots__?: QualifiedIdentifier['__draftSlots__'];
@@ -241,14 +241,14 @@ export type ScopedTypeIdentifierInExpressionPosition = {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifierInExpression
 		| GenericTypeWithTurbofish
 		| BracketedType
 		| undefined;
 	readonly name: () => Identifier;
 };
 
-export type ScopedTypeIdentifier = {
+export type QualifiedIdentifierInType = {
 	readonly $type: TSKindId.QualifiedIdentifier;
 	readonly __slotHints__?: QualifiedIdentifier['__slotHints__'];
 	readonly __draftSlots__?: QualifiedIdentifier['__draftSlots__'];
@@ -257,7 +257,7 @@ export type ScopedTypeIdentifier = {
 		| TSKindId.Super
 		| TSKindId.Crate
 		| Identifier
-		| ScopedIdentifier
+		| QualifiedIdentifierInExpression
 		| GenericTypeWithTurbofish
 		| BracketedType
 		| GenericType
@@ -265,7 +265,7 @@ export type ScopedTypeIdentifier = {
 	readonly name: () => Identifier;
 };
 
-export type TokenTreePatternParen = {
+export type ParenTokenTreeMacroInMatcher = {
 	readonly $type: TSKindId.ParenTokenTreeMacro;
 	readonly __slotHints__?: ParenTokenTreeMacro['__slotHints__'];
 	readonly __draftSlots__?: ParenTokenTreeMacro['__draftSlots__'];
@@ -278,7 +278,7 @@ export type TokenTreePatternParen = {
 	)[];
 };
 
-export type TokenTreePatternBracket = {
+export type BracketTokenTreeMacroInMatcher = {
 	readonly $type: TSKindId.BracketTokenTreeMacro;
 	readonly __slotHints__?: BracketTokenTreeMacro['__slotHints__'];
 	readonly __draftSlots__?: BracketTokenTreeMacro['__draftSlots__'];
@@ -291,7 +291,7 @@ export type TokenTreePatternBracket = {
 	)[];
 };
 
-export type TokenTreePatternBrace = {
+export type BraceTokenTreeMacroInMatcher = {
 	readonly $type: TSKindId.BraceTokenTreeMacro;
 	readonly __slotHints__?: BraceTokenTreeMacro['__slotHints__'];
 	readonly __draftSlots__?: BraceTokenTreeMacro['__draftSlots__'];
@@ -304,21 +304,21 @@ export type TokenTreePatternBrace = {
 	)[];
 };
 
-export type TokenTreeParen = {
+export type ParenTokenTreeMacroInTranscriber = {
 	readonly $type: TSKindId.ParenTokenTreeMacro;
 	readonly __slotHints__?: ParenTokenTreeMacro['__slotHints__'];
 	readonly __draftSlots__?: ParenTokenTreeMacro['__draftSlots__'];
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 };
 
-export type TokenTreeBracket = {
+export type BracketTokenTreeMacroInTranscriber = {
 	readonly $type: TSKindId.BracketTokenTreeMacro;
 	readonly __slotHints__?: BracketTokenTreeMacro['__slotHints__'];
 	readonly __draftSlots__?: BracketTokenTreeMacro['__draftSlots__'];
 	readonly tokens: () => readonly (TokenTree | TokenRepetition | Metavariable | NonSpecialToken)[];
 };
 
-export type TokenTreeBrace = {
+export type BraceTokenTreeMacroInTranscriber = {
 	readonly $type: TSKindId.BraceTokenTreeMacro;
 	readonly __slotHints__?: BraceTokenTreeMacro['__slotHints__'];
 	readonly __draftSlots__?: BraceTokenTreeMacro['__draftSlots__'];

@@ -21,20 +21,21 @@ import type {
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
-import type { Held, EngineHandle, HoistHop, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, ListViewWrapper, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	checkDelimited,
 	hasSlot,
 	hoistRead,
-	listElementsHop,
+	hoistThrough,
+	hoistElements,
+	ownerElements,
 	LIST_METHODS,
 	listIterator,
 	holdOwnedItems,
 	holdBuiltItems,
 	holdReadItems,
 	listItems,
-	ownerElements,
 	storedElements,
 	refuseJSON,
 	nodeEquals,
@@ -49,11 +50,11 @@ import {
 	objectSlot,
 	objectSlots,
 	objectList,
-	objectHop,
 	ownedList,
 	listLength,
 	listOption,
 	readInterior,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	triviaWith,
@@ -76,9 +77,8 @@ import {
 import * as D from './data.js';
 
 import {
-	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
-	_reservedWords_buildIdentifier,
+	_isReserved_buildIdentifier,
 	_leafRe_buildAttributeTargetSpecifier,
 	_leafRe_buildInterpolationFormatClause,
 	_leafRe_buildCharacterLiteralContent,
@@ -133,9 +133,8 @@ import {
 	_delimited_buildCommentArm2
 } from './data.js';
 export {
-	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
-	_reservedWords_buildIdentifier,
+	_isReserved_buildIdentifier,
 	_leafRe_buildAttributeTargetSpecifier,
 	_leafRe_buildInterpolationFormatClause,
 	_leafRe_buildCharacterLiteralContent,
@@ -462,9 +461,14 @@ export function buildGlobalAttribute(config: T.GlobalAttribute.Config): T.Global
 function objectGlobalAttribute$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-const objectGlobalAttribute$attributes$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectGlobalAttribute$attributes(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_attributes', viewNode), objectGlobalAttribute$attributes$hops, true);
+	return hoistRead(
+		objectSlot(this, '_attributes', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectGlobalAttribute$view(
 	data: NodeData,
@@ -733,9 +737,14 @@ export function buildAttributeList(config: T.AttributeList.Config): T.AttributeL
 function objectAttributeList$attributeTargetSpecifier(this: Held): unknown {
 	return objectSlot(this, '_attribute_target_specifier', viewNode);
 }
-const objectAttributeList$attributes$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectAttributeList$attributes(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_attributes', viewNode), objectAttributeList$attributes$hops, true);
+	return hoistRead(
+		objectSlot(this, '_attributes', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectAttributeList$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -804,11 +813,14 @@ export function buildNamespaceDeclaration(
 function objectNamespaceDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectNamespaceDeclaration$body$hops: readonly HoistHop[] = [
-	objectHop('declarations', '_declarations', true, viewNode)
-];
 function objectNamespaceDeclaration$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectNamespaceDeclaration$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'declarations', '_declarations', true, viewNode);
+		},
+		true
+	);
 }
 function objectNamespaceDeclaration$terminator(this: Held): unknown {
 	return blankArmRead(this[INPUT]._terminator);
@@ -1221,9 +1233,14 @@ function _buildEnumMemberDeclarationList(
 	) as unknown as T.EnumMemberDeclarationList.Bound;
 }
 
-const objectEnumMemberDeclarationList$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectEnumMemberDeclarationList$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectEnumMemberDeclarationList$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectEnumMemberDeclarationList$view(
 	data: NodeData,
@@ -1457,19 +1474,23 @@ function objectInterfaceDeclaration$modifiers(this: Held): unknown {
 function objectInterfaceDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectInterfaceDeclaration$typeParameters$hops: readonly HoistHop[] = [
-	objectHop('typeParameters', '_type_parameter', true, viewNode)
-];
 function objectInterfaceDeclaration$typeParameters(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_type_parameters', viewNode),
-		objectInterfaceDeclaration$typeParameters$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true, viewNode);
+		},
 		true
 	);
 }
-const objectInterfaceDeclaration$baseList$hops: readonly HoistHop[] = [objectHop('types', '_type', true, viewNode)];
 function objectInterfaceDeclaration$baseList(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_base_list', viewNode), objectInterfaceDeclaration$baseList$hops, true);
+	return hoistRead(
+		objectSlot(this, '_base_list', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true, viewNode);
+		},
+		true
+	);
 }
 function objectInterfaceDeclaration$typeParameterConstraintsClauses(this: Held): unknown {
 	return objectSlots(this, '_type_parameter_constraints_clause', viewNode);
@@ -1604,17 +1625,23 @@ function objectDelegateDeclaration$type(this: Held): unknown {
 function objectDelegateDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectDelegateDeclaration$typeParameters$hops: readonly HoistHop[] = [
-	objectHop('typeParameters', '_type_parameter', true, viewNode)
-];
 function objectDelegateDeclaration$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectDelegateDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true, viewNode);
+		},
+		true
+	);
 }
-const objectDelegateDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectDelegateDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectDelegateDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectDelegateDeclaration$typeParameterConstraintsClauses(this: Held): unknown {
 	return objectSlots(this, '_type_parameter_constraints_clause', viewNode);
@@ -1844,13 +1871,12 @@ export function buildPrimaryConstructorBaseType(
 function objectPrimaryConstructorBaseType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectPrimaryConstructorBaseType$argumentList$hops: readonly HoistHop[] = [
-	objectHop('arguments', '_argument', true, viewNode)
-];
 function objectPrimaryConstructorBaseType$argumentList(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_argument_list', viewNode),
-		objectPrimaryConstructorBaseType$argumentList$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'arguments', '_argument', true, viewNode);
+		},
 		true
 	);
 }
@@ -2214,13 +2240,12 @@ function objectOperatorDeclaration$modifiers(this: Held): unknown {
 function objectOperatorDeclaration$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectOperatorDeclaration$explicitInterfaceSpecifier$hops: readonly HoistHop[] = [
-	objectHop('name', '_name', false, viewNode)
-];
 function objectOperatorDeclaration$explicitInterfaceSpecifier(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_explicit_interface_specifier', viewNode),
-		objectOperatorDeclaration$explicitInterfaceSpecifier$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false, viewNode);
+		},
 		false
 	);
 }
@@ -2230,11 +2255,14 @@ function objectOperatorDeclaration$checked(this: Held): unknown {
 function objectOperatorDeclaration$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-const objectOperatorDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectOperatorDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectOperatorDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectOperatorDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -2357,13 +2385,12 @@ function objectConversionOperatorDeclaration$elements(this: Held): unknown {
 function objectConversionOperatorDeclaration$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectConversionOperatorDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectConversionOperatorDeclaration$parameters(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_parameters', viewNode),
-		objectConversionOperatorDeclaration$parameters$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
 		true
 	);
 }
@@ -2623,11 +2650,14 @@ function objectConstructorDeclaration$modifiers(this: Held): unknown {
 function objectConstructorDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectConstructorDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectConstructorDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectConstructorDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectConstructorDeclaration$constructorInitializer(this: Held): unknown {
 	return objectSlot(this, '_constructor_initializer', viewNode);
@@ -2727,11 +2757,14 @@ function objectDestructorDeclaration$extern(this: Held): unknown {
 function objectDestructorDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectDestructorDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectDestructorDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectDestructorDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectDestructorDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -2876,30 +2909,35 @@ function objectMethodDeclaration$modifiers(this: Held): unknown {
 function objectMethodDeclaration$returns(this: Held): unknown {
 	return objectSlot(this, '_returns', viewNode);
 }
-const objectMethodDeclaration$explicitInterfaceSpecifier$hops: readonly HoistHop[] = [
-	objectHop('name', '_name', false, viewNode)
-];
 function objectMethodDeclaration$explicitInterfaceSpecifier(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_explicit_interface_specifier', viewNode),
-		objectMethodDeclaration$explicitInterfaceSpecifier$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false, viewNode);
+		},
 		false
 	);
 }
 function objectMethodDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectMethodDeclaration$typeParameters$hops: readonly HoistHop[] = [
-	objectHop('typeParameters', '_type_parameter', true, viewNode)
-];
 function objectMethodDeclaration$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectMethodDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true, viewNode);
+		},
+		true
+	);
 }
-const objectMethodDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectMethodDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectMethodDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectMethodDeclaration$typeParameterConstraintsClauses(this: Held): unknown {
 	return objectSlots(this, '_type_parameter_constraints_clause', viewNode);
@@ -3018,13 +3056,12 @@ function objectEventDeclaration$modifiers(this: Held): unknown {
 function objectEventDeclaration$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectEventDeclaration$explicitInterfaceSpecifier$hops: readonly HoistHop[] = [
-	objectHop('name', '_name', false, viewNode)
-];
 function objectEventDeclaration$explicitInterfaceSpecifier(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_explicit_interface_specifier', viewNode),
-		objectEventDeclaration$explicitInterfaceSpecifier$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false, viewNode);
+		},
 		false
 	);
 }
@@ -3382,30 +3419,35 @@ function objectIndexerDeclaration$modifiers(this: Held): unknown {
 function objectIndexerDeclaration$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectIndexerDeclaration$explicitInterfaceSpecifier$hops: readonly HoistHop[] = [
-	objectHop('name', '_name', false, viewNode)
-];
 function objectIndexerDeclaration$explicitInterfaceSpecifier(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_explicit_interface_specifier', viewNode),
-		objectIndexerDeclaration$explicitInterfaceSpecifier$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false, viewNode);
+		},
 		false
 	);
 }
-const objectIndexerDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectIndexerDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectIndexerDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectIndexerDeclaration$accessors(this: Held): unknown {
 	return objectSlot(this, '_accessors', viewNode);
 }
-const objectIndexerDeclaration$value$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectIndexerDeclaration$value(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_value', viewNode), objectIndexerDeclaration$value$hops, false);
+	return hoistRead(
+		objectSlot(this, '_value', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
+		false
+	);
 }
 function objectIndexerDeclaration$view(
 	data: NodeData,
@@ -3575,13 +3617,12 @@ function objectPropertyDeclaration$modifiers(this: Held): unknown {
 function objectPropertyDeclaration$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectPropertyDeclaration$explicitInterfaceSpecifier$hops: readonly HoistHop[] = [
-	objectHop('name', '_name', false, viewNode)
-];
 function objectPropertyDeclaration$explicitInterfaceSpecifier(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_explicit_interface_specifier', viewNode),
-		objectPropertyDeclaration$explicitInterfaceSpecifier$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false, viewNode);
+		},
 		false
 	);
 }
@@ -3937,11 +3978,14 @@ export function buildConstructorInitializer(config: T.ConstructorInitializer.Con
 function objectConstructorInitializer$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-const objectConstructorInitializer$argumentList$hops: readonly HoistHop[] = [
-	objectHop('arguments', '_argument', true, viewNode)
-];
 function objectConstructorInitializer$argumentList(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_argument_list', viewNode), objectConstructorInitializer$argumentList$hops, true);
+	return hoistRead(
+		objectSlot(this, '_argument_list', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'arguments', '_argument', true, viewNode);
+		},
+		true
+	);
 }
 function objectConstructorInitializer$view(
 	data: NodeData,
@@ -4423,13 +4467,12 @@ export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.
 function objectVariableDeclarator$content(this: Held): unknown {
 	return objectSlot(this, '_content', viewNode);
 }
-const objectVariableDeclarator$bracketedArgumentList$hops: readonly HoistHop[] = [
-	listElementsHop('arguments', 'items')
-];
 function objectVariableDeclarator$bracketedArgumentList(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_bracketed_argument_list', viewNode),
-		objectVariableDeclarator$bracketedArgumentList$hops,
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['arguments']!(), 'items'));
+		},
 		true
 	);
 }
@@ -4600,17 +4643,19 @@ function _buildBracketedArgumentList(value: Admit<T.Arguments>): T.BracketedArgu
 	) as unknown as T.BracketedArgumentList.Bound;
 }
 
-const objectBracketedArgumentList$arguments$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectBracketedArgumentList$arguments(this: Held): unknown {
-	return hoistRead(objectList(this, '_arguments', viewNode), objectBracketedArgumentList$arguments$hops, true);
+	return hoistRead(
+		objectList(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
-const objectBracketedArgumentList$wrapper = {
+const objectBracketedArgumentList$wrapper: ListViewWrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node, holds) => holds(node, 'name', '_name', false) || holds(node, 'modifier', '_modifier', false)
 };
 function objectBracketedArgumentList$view(
 	data: NodeData,
@@ -4878,9 +4923,14 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 function objectArrayType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectArrayType$rank$hops: readonly HoistHop[] = [objectHop('expressions', '_expressions', true, viewNode)];
 function objectArrayType$rank(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_rank', viewNode), objectArrayType$rank$hops, true);
+	return hoistRead(
+		objectSlot(this, '_rank', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expressions', '_expressions', true, viewNode);
+		},
+		true
+	);
 }
 function objectArrayType$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -5599,9 +5649,14 @@ export function buildCheckedStatement(config: T.CheckedStatement.Config): T.Chec
 function objectCheckedStatement$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-const objectCheckedStatement$block$hops: readonly HoistHop[] = [objectHop('statements', '_statements', true, viewNode)];
 function objectCheckedStatement$block(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_block', viewNode), objectCheckedStatement$block$hops, true);
+	return hoistRead(
+		objectSlot(this, '_block', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectCheckedStatement$view(
 	data: NodeData,
@@ -5862,9 +5917,14 @@ export function buildForStatement(config: T.ForStatement.Config): T.ForStatement
 	) as unknown as T.ForStatement.Bound;
 }
 
-const objectForStatement$initializer$hops: readonly HoistHop[] = [objectHop('contents', '_content', true, viewNode)];
 function objectForStatement$initializer(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_initializer', viewNode), objectForStatement$initializer$hops, true);
+	return hoistRead(
+		objectSlot(this, '_initializer', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectForStatement$condition(this: Held): unknown {
 	return objectSlot(this, '_condition', viewNode);
@@ -6275,9 +6335,14 @@ export function buildTryStatement(config: Partial<T.TryStatement.Config> = {}): 
 	) as unknown as T.TryStatement.Bound;
 }
 
-const objectTryStatement$body$hops: readonly HoistHop[] = [objectHop('statements', '_statements', true, viewNode)];
 function objectTryStatement$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectTryStatement$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectTryStatement$catchClauses(this: Held): unknown {
 	return objectSlots(this, '_catch_clause', viewNode);
@@ -6342,9 +6407,14 @@ export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.
 function objectCatchClause$elements(this: Held): unknown {
 	return objectSlots(this, '_elements', viewNode);
 }
-const objectCatchClause$body$hops: readonly HoistHop[] = [objectHop('statements', '_statements', true, viewNode)];
 function objectCatchClause$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectCatchClause$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectCatchClause$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -6533,9 +6603,14 @@ function _buildFinallyClause(value?: Admit<T.Block>): T.FinallyClause.Bound {
 	) as unknown as T.FinallyClause.Bound;
 }
 
-const objectFinallyClause$block$hops: readonly HoistHop[] = [objectHop('statements', '_statements', true, viewNode)];
 function objectFinallyClause$block(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_block', viewNode), objectFinallyClause$block$hops, true);
+	return hoistRead(
+		objectSlot(this, '_block', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectFinallyClause$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -6616,9 +6691,14 @@ function _buildUnsafeStatement(value?: Admit<T.Block>): T.UnsafeStatement.Bound 
 	) as unknown as T.UnsafeStatement.Bound;
 }
 
-const objectUnsafeStatement$block$hops: readonly HoistHop[] = [objectHop('statements', '_statements', true, viewNode)];
 function objectUnsafeStatement$block(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_block', viewNode), objectUnsafeStatement$block$hops, true);
+	return hoistRead(
+		objectSlot(this, '_block', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectUnsafeStatement$view(
 	data: NodeData,
@@ -7193,21 +7273,23 @@ function objectLocalFunctionStatement$type(this: Held): unknown {
 function objectLocalFunctionStatement$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectLocalFunctionStatement$typeParameters$hops: readonly HoistHop[] = [
-	objectHop('typeParameters', '_type_parameter', true, viewNode)
-];
 function objectLocalFunctionStatement$typeParameters(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_type_parameters', viewNode),
-		objectLocalFunctionStatement$typeParameters$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true, viewNode);
+		},
 		true
 	);
 }
-const objectLocalFunctionStatement$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_element', true, viewNode)
-];
 function objectLocalFunctionStatement$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectLocalFunctionStatement$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_element', true, viewNode);
+		},
+		true
+	);
 }
 function objectLocalFunctionStatement$typeParameterConstraintsClauses(this: Held): unknown {
 	return objectSlots(this, '_type_parameter_constraints_clause', viewNode);
@@ -7570,13 +7652,12 @@ export function buildListPattern(config: Partial<T.ListPattern.Config> = {}): T.
 function objectListPattern$elements(this: Held): unknown {
 	return objectSlot(this, '_elements', viewNode);
 }
-const objectListPattern$variableDesignation$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectListPattern$variableDesignation(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_variable_designation', viewNode),
-		objectListPattern$variableDesignation$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
 		false
 	);
 }
@@ -7843,14 +7924,19 @@ function _buildPropertyPatternClause(value?: Admit<T.Subpatterns>): T.PropertyPa
 	) as unknown as T.PropertyPatternClause.Bound;
 }
 
-const objectPropertyPatternClause$subpatterns$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectPropertyPatternClause$subpatterns(this: Held): unknown {
-	return hoistRead(objectList(this, '_subpatterns', viewNode), objectPropertyPatternClause$subpatterns$hops, true);
+	return hoistRead(
+		objectList(this, '_subpatterns', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
-const objectPropertyPatternClause$wrapper = {
+const objectPropertyPatternClause$wrapper: ListViewWrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node, holds) => holds(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function objectPropertyPatternClause$view(
 	data: NodeData,
@@ -9746,11 +9832,14 @@ export function buildInvocationExpression(config: T.InvocationExpression.Config)
 function objectInvocationExpression$function(this: Held): unknown {
 	return objectSlot(this, '_function', viewNode);
 }
-const objectInvocationExpression$arguments$hops: readonly HoistHop[] = [
-	objectHop('arguments', '_argument', true, viewNode)
-];
 function objectInvocationExpression$arguments(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_arguments', viewNode), objectInvocationExpression$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'arguments', '_argument', true, viewNode);
+		},
+		true
+	);
 }
 function objectInvocationExpression$view(
 	data: NodeData,
@@ -9818,11 +9907,12 @@ export function buildSwitchExpression(config: T.SwitchExpression.Config): T.Swit
 function objectSwitchExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-const objectSwitchExpression$switchExpressionArms$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectSwitchExpression$switchExpressionArms(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_switch_expression_arms', viewNode),
-		objectSwitchExpression$switchExpressionArms$hops,
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
 		true
 	);
 }
@@ -9887,11 +9977,14 @@ export function buildSwitchExpressionArm(config: T.SwitchExpressionArm.Config): 
 function objectSwitchExpressionArm$pattern(this: Held): unknown {
 	return objectSlot(this, '_pattern', viewNode);
 }
-const objectSwitchExpressionArm$whenClause$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectSwitchExpressionArm$whenClause(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_when_clause', viewNode), objectSwitchExpressionArm$whenClause$hops, false);
+	return hoistRead(
+		objectSlot(this, '_when_clause', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
+		false
+	);
 }
 function objectSwitchExpressionArm$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
@@ -10105,9 +10198,14 @@ export function buildElementAccessExpression(
 function objectElementAccessExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-const objectElementAccessExpression$subscript$hops: readonly HoistHop[] = [listElementsHop('arguments', 'items')];
 function objectElementAccessExpression$subscript(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_subscript', viewNode), objectElementAccessExpression$subscript$hops, true);
+	return hoistRead(
+		objectSlot(this, '_subscript', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['arguments']!(), 'items'));
+		},
+		true
+	);
 }
 function objectElementAccessExpression$view(
 	data: NodeData,
@@ -10401,13 +10499,12 @@ function objectInterpolation$interpolationOpenBrace(this: Held): unknown {
 function objectInterpolation$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-const objectInterpolation$interpolationAlignmentClause$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectInterpolation$interpolationAlignmentClause(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_interpolation_alignment_clause', viewNode),
-		objectInterpolation$interpolationAlignmentClause$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
 		false
 	);
 }
@@ -11015,11 +11112,14 @@ function objectAnonymousMethodExpression$async(this: Held): unknown {
 function objectAnonymousMethodExpression$parameters(this: Held): unknown {
 	return objectSlot(this, '_parameters', viewNode);
 }
-const objectAnonymousMethodExpression$block$hops: readonly HoistHop[] = [
-	objectHop('statements', '_statements', true, viewNode)
-];
 function objectAnonymousMethodExpression$block(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_block', viewNode), objectAnonymousMethodExpression$block$hops, true);
+	return hoistRead(
+		objectSlot(this, '_block', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectAnonymousMethodExpression$view(
 	data: NodeData,
@@ -11141,13 +11241,12 @@ function _buildAnonymousObjectCreationExpression(
 	) as unknown as T.AnonymousObjectCreationExpression.Bound;
 }
 
-const objectAnonymousObjectCreationExpression$anonymousObjectMemberDeclarators$hops: readonly HoistHop[] = [
-	listElementsHop(undefined, 'items')
-];
 function objectAnonymousObjectCreationExpression$anonymousObjectMemberDeclarators(this: Held): unknown {
 	return hoistRead(
 		objectList(this, '_anonymous_object_member_declarators', viewNode),
-		objectAnonymousObjectCreationExpression$anonymousObjectMemberDeclarators$hops,
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
 		true
 	);
 }
@@ -11261,13 +11360,14 @@ export function buildImplicitArrayCreationExpression(
 function objectImplicitArrayCreationExpression$commas(this: Held): unknown {
 	return this[INPUT]._comma;
 }
-const objectImplicitArrayCreationExpression$initializerExpression$hops: readonly HoistHop[] = [
-	listElementsHop('expressions', 'items')
-];
 function objectImplicitArrayCreationExpression$initializerExpression(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_initializer_expression', viewNode),
-		objectImplicitArrayCreationExpression$initializerExpression$hops,
+		function (this: Held): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['expressions']!(), 'items')
+			);
+		},
 		true
 	);
 }
@@ -11345,13 +11445,12 @@ export function buildImplicitObjectCreationExpression(
 	) as unknown as T.ImplicitObjectCreationExpression.Bound;
 }
 
-const objectImplicitObjectCreationExpression$argumentList$hops: readonly HoistHop[] = [
-	objectHop('arguments', '_argument', true, viewNode)
-];
 function objectImplicitObjectCreationExpression$argumentList(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_argument_list', viewNode),
-		objectImplicitObjectCreationExpression$argumentList$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'arguments', '_argument', true, viewNode);
+		},
 		true
 	);
 }
@@ -11472,13 +11571,14 @@ function _buildImplicitStackallocExpression(
 	) as unknown as T.ImplicitStackallocExpression.Bound;
 }
 
-const objectImplicitStackallocExpression$initializerExpression$hops: readonly HoistHop[] = [
-	listElementsHop('expressions', 'items')
-];
 function objectImplicitStackallocExpression$initializerExpression(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_initializer_expression', viewNode),
-		objectImplicitStackallocExpression$initializerExpression$hops,
+		function (this: Held): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['expressions']!(), 'items')
+			);
+		},
 		true
 	);
 }
@@ -11579,14 +11679,14 @@ function _buildCollectionExpression(value?: Admit<T.CollectionElements>): T.Coll
 	) as unknown as T.CollectionExpression.Bound;
 }
 
-const objectCollectionExpression$collectionElements$hops: readonly HoistHop[] = [
-	objectHop('items', '_item', true, viewNode),
-	objectHop('content', '_content', false, viewNode)
-];
 function objectCollectionExpression$collectionElements(this: Held): unknown {
 	return hoistRead(
 		objectList(this, '_collection_elements', viewNode),
-		objectCollectionExpression$collectionElements$hops,
+		function (this: Held): unknown {
+			return hoistThrough(storedSlotRead(this, 'items', '_item', true, viewNode), function (this: Held): unknown {
+				return storedSlotRead(this, 'content', '_content', false, viewNode);
+			});
+		},
 		true
 	);
 }
@@ -11867,9 +11967,14 @@ function _buildInitializerExpression(value?: Admit<T.Expressions>): T.Initialize
 	) as unknown as T.InitializerExpression.Bound;
 }
 
-const objectInitializerExpression$expressions$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectInitializerExpression$expressions(this: Held): unknown {
-	return hoistRead(objectList(this, '_expressions', viewNode), objectInitializerExpression$expressions$hops, true);
+	return hoistRead(
+		objectList(this, '_expressions', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectInitializerExpression$view(
 	data: NodeData,
@@ -12084,9 +12189,14 @@ export function buildWithExpression(config: T.WithExpression.Config): T.WithExpr
 function objectWithExpression$expression(this: Held): unknown {
 	return objectSlot(this, '_expression', viewNode);
 }
-const objectWithExpression$withInitializers$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectWithExpression$withInitializers(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_with_initializers', viewNode), objectWithExpression$withInitializers$hops, true);
+	return hoistRead(
+		objectSlot(this, '_with_initializers', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectWithExpression$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -15812,7 +15922,7 @@ export function buildAttributes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -15847,10 +15957,10 @@ function _buildAttributes(
 function objectAttributes$items(this: Held): unknown {
 	return objectSlots(this, '_item', viewNode);
 }
-const objectAttributes$wrapper = {
+const objectAttributes$wrapper: ListViewWrapper = {
 	kind: TSKindId.Attribute,
 	content: 'name',
-	decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+	decorated: (node, holds) => holds(node, 'attributeArgumentList', '_attribute_argument_list', false)
 };
 function objectAttributes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), objectAttributes$wrapper);
@@ -15943,7 +16053,7 @@ export function buildEnumMemberDeclarationListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16065,7 +16175,7 @@ export function buildArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16100,13 +16210,10 @@ function _buildArguments(
 function objectArguments$items(this: Held): unknown {
 	return objectSlots(this, '_item', viewNode);
 }
-const objectArguments$wrapper = {
+const objectArguments$wrapper: ListViewWrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node, holds) => holds(node, 'name', '_name', false) || holds(node, 'modifier', '_modifier', false)
 };
 function objectArguments$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), objectArguments$wrapper);
@@ -16255,7 +16362,7 @@ export function buildListPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16373,7 +16480,7 @@ export function buildSubpatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16406,10 +16513,10 @@ function _buildSubpatterns(
 function objectSubpatterns$items(this: Held): unknown {
 	return objectSlots(this, '_item', viewNode);
 }
-const objectSubpatterns$wrapper = {
+const objectSubpatterns$wrapper: ListViewWrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node, holds) => holds(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function objectSubpatterns$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), objectSubpatterns$wrapper);
@@ -16498,7 +16605,7 @@ export function buildSwitchExpressionArms(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16624,7 +16731,7 @@ export function buildAnonymousObjectMemberDeclarators(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16744,7 +16851,7 @@ export function buildCollectionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16772,9 +16879,14 @@ function _buildCollectionElements(
 	) as unknown as T.CollectionElements.Bound;
 }
 
-const objectCollectionElements$items$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectCollectionElements$items(this: Held): unknown {
-	return hoistRead(objectSlots(this, '_item', viewNode), objectCollectionElements$items$hops, true);
+	return hoistRead(
+		objectSlots(this, '_item', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		true
+	);
 }
 function objectCollectionElements$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -16862,7 +16974,7 @@ export function buildExpressions(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -16980,7 +17092,7 @@ export function buildWithInitializers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -17477,11 +17589,14 @@ export function buildPropertyDeclarationArm(
 	) as unknown as T.PropertyDeclarationArm.Bound;
 }
 
-const objectPropertyDeclarationArm$accessors$hops: readonly HoistHop[] = [
-	objectHop('accessorDeclarations', '_accessor_declaration', true, viewNode)
-];
 function objectPropertyDeclarationArm$accessors(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_accessors', viewNode), objectPropertyDeclarationArm$accessors$hops, true);
+	return hoistRead(
+		objectSlot(this, '_accessors', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'accessorDeclarations', '_accessor_declaration', true, viewNode);
+		},
+		true
+	);
 }
 function objectPropertyDeclarationArm$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
@@ -17987,11 +18102,14 @@ export function buildSwitchStatementParenthesized(
 function objectSwitchStatementParenthesized$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
 }
-const objectSwitchStatementParenthesized$body$hops: readonly HoistHop[] = [
-	objectHop('switchSections', '_switch_section', true, viewNode)
-];
 function objectSwitchStatementParenthesized$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectSwitchStatementParenthesized$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'switchSections', '_switch_section', true, viewNode);
+		},
+		true
+	);
 }
 function objectSwitchStatementParenthesized$view(
 	data: NodeData,
@@ -18045,17 +18163,23 @@ export function buildSwitchStatementTuple(config: T.SwitchStatementTuple.Config)
 	) as unknown as T.SwitchStatementTuple.Bound;
 }
 
-const objectSwitchStatementTuple$value$hops: readonly HoistHop[] = [
-	objectHop('arguments', '_argument', true, viewNode)
-];
 function objectSwitchStatementTuple$value(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_value', viewNode), objectSwitchStatementTuple$value$hops, true);
+	return hoistRead(
+		objectSlot(this, '_value', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'arguments', '_argument', true, viewNode);
+		},
+		true
+	);
 }
-const objectSwitchStatementTuple$body$hops: readonly HoistHop[] = [
-	objectHop('switchSections', '_switch_section', true, viewNode)
-];
 function objectSwitchStatementTuple$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectSwitchStatementTuple$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'switchSections', '_switch_section', true, viewNode);
+		},
+		true
+	);
 }
 function objectSwitchStatementTuple$view(
 	data: NodeData,
@@ -18214,13 +18338,23 @@ function objectEnumDeclarationWithBody$modifiers(this: Held): unknown {
 function objectEnumDeclarationWithBody$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectEnumDeclarationWithBody$baseList$hops: readonly HoistHop[] = [objectHop('types', '_type', true, viewNode)];
 function objectEnumDeclarationWithBody$baseList(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_base_list', viewNode), objectEnumDeclarationWithBody$baseList$hops, true);
+	return hoistRead(
+		objectSlot(this, '_base_list', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true, viewNode);
+		},
+		true
+	);
 }
-const objectEnumDeclarationWithBody$body$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 function objectEnumDeclarationWithBody$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectEnumDeclarationWithBody$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
 function objectEnumDeclarationWithBody$terminator(this: Held): unknown {
 	return blankArmRead(this[INPUT]._terminator);
@@ -18317,11 +18451,14 @@ function objectEnumDeclarationWithoutBody$modifiers(this: Held): unknown {
 function objectEnumDeclarationWithoutBody$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectEnumDeclarationWithoutBody$baseList$hops: readonly HoistHop[] = [
-	objectHop('types', '_type', true, viewNode)
-];
 function objectEnumDeclarationWithoutBody$baseList(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_base_list', viewNode), objectEnumDeclarationWithoutBody$baseList$hops, true);
+	return hoistRead(
+		objectSlot(this, '_base_list', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true, viewNode);
+		},
+		true
+	);
 }
 function objectEnumDeclarationWithoutBody$view(
 	data: NodeData,
@@ -18421,11 +18558,14 @@ function _buildDeclarationListBodyWithBody(
 	) as unknown as T.DeclarationListBodyWithBody.Bound;
 }
 
-const objectDeclarationListBodyWithBody$body$hops: readonly HoistHop[] = [
-	objectHop('declarations', '_declarations', true, viewNode)
-];
 function objectDeclarationListBodyWithBody$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectDeclarationListBodyWithBody$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'declarations', '_declarations', true, viewNode);
+		},
+		true
+	);
 }
 function objectDeclarationListBodyWithBody$terminator(this: Held): unknown {
 	return blankArmRead(this[INPUT]._terminator);
@@ -18782,11 +18922,14 @@ export function buildSwitchSectionCase(config: T.SwitchSectionCase.Config): T.Sw
 function objectSwitchSectionCase$pattern(this: Held): unknown {
 	return objectSlot(this, '_pattern', viewNode);
 }
-const objectSwitchSectionCase$whenClause$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectSwitchSectionCase$whenClause(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_when_clause', viewNode), objectSwitchSectionCase$whenClause$hops, false);
+	return hoistRead(
+		objectSlot(this, '_when_clause', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
+		false
+	);
 }
 function objectSwitchSectionCase$view(
 	data: NodeData,
@@ -18974,9 +19117,14 @@ function _buildElementBindingExpression(value: Admit<T.Arguments>): T.ElementBin
 	) as unknown as T.ElementBindingExpression.Bound;
 }
 
-const objectElementBindingExpression$arguments$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectElementBindingExpression$arguments(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_arguments', viewNode), objectElementBindingExpression$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectElementBindingExpression$view(
 	data: NodeData,

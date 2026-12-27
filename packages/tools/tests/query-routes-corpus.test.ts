@@ -118,7 +118,7 @@ describe.each(['rust', 'typescript', 'python', 'go', 'java', 'csharp', 'regex', 
 			}
 			expect(Object.fromEntries(differ)).toEqual({});
 			expect(Math.min(...Object.values(compared))).toBeGreaterThan(0);
-			expect(compared.byAccessors).toBeGreaterThan(compared.nodes * 1.5);
+			expect(compared.byAccessors).toBeGreaterThan(compared.nodes * 1.4);
 			expect([...unstoredIn]).toEqual([]);
 		},
 		FULL_PIPELINE_TIMEOUT

@@ -167,11 +167,9 @@ function viewCapture(data: RecordPosition, tree: TreeHandle): T.Capture.Parsed {
 function viewString$stringContent(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.StringContent | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
+		},
 		true
 	);
 }
@@ -211,11 +209,9 @@ function viewString(data: RecordPosition, tree: TreeHandle): T.String.Parsed {
 function viewImmediateString$stringContent(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.StringContent | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.StringContentText | T.EscapeSequence>(this, 2, true);
+		},
 		true
 	);
 }
@@ -588,11 +584,9 @@ function viewPredicate$type(this: RecordHandle) {
 function viewPredicate$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Parameters | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Capture | T.String | T.Identifier>(this, 2, true);
+		},
 		true
 	);
 }

@@ -55,10 +55,10 @@ describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) =
 	const unwritten = [
 		{ grammar: 'typescript', source: 'foo()\nbar();\n', kind: () => ts.kinds.ExpressionStatement as number, slot: 'terminator', text: '\n', rows: typescriptRows, querySlots: typescriptHooks.querySlots, engine: () => ts as unknown as Engine },
 		{ grammar: 'python', source: 'while f():\n', kind: () => py.kinds.SuiteEmpty as number, slot: 'newline', text: '\n', rows: pythonRows, querySlots: pythonHooks.querySlots, engine: () => py as unknown as Engine },
-		{ grammar: 'go', source: 'package main\nvar x = 0', kind: () => gos.kinds.SourceFileArm1 as number, slot: 'terminator', text: '\0', rows: goRows, querySlots: goHooks.querySlots, engine: () => gos as unknown as Engine }
+		{ grammar: 'go', source: 'package main\n\nvar x = 0\n', kind: () => gos.kinds.PackageClause as number, slot: 'terminator', text: '\n', rows: goRows, querySlots: goHooks.querySlots, engine: () => gos as unknown as Engine }
 	];
 
-	it.each(unwritten)("a word $grammar's source does not spell out has its kind's own text, natively and in JavaScript", ({ source, kind, slot, text, rows, querySlots, engine }) => {
+	it.each(unwritten)("a word $grammar's source does not spell out as its kind does has its kind's own text, natively and in JavaScript", ({ source, kind, slot, text, rows, querySlots, engine }) => {
 		const node = nthOf(engine().parse(source), kind());
 		const subject = slotSubjects(querySlots)(kind(), slot);
 		expect(answersOf(rows, node, { op: 'eq', ...subject, text })).toEqual({ native: true, javascript: true });
@@ -100,8 +100,8 @@ describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) =
 
 	it('a node of parts the parser adds to broken code has no text of its own', () => {
 		const declared = nthOf(gos.parse('package p\n\nfunc f() { x := }\n'), gos.kinds.ShortVarDeclaration);
-		const right = slotSubjects(goHooks.querySlots)(gos.kinds.ShortVarDeclaration, 'right');
-		expect(answersOf(goRows, declared, { op: 'eq', ...right, text: '' })).toEqual({ native: true, javascript: true });
+		const values = slotSubjects(goHooks.querySlots)(gos.kinds.ShortVarDeclaration, 'values');
+		expect(answersOf(goRows, declared, { op: 'eq', ...values, text: '' })).toEqual({ native: true, javascript: true });
 	});
 });
 

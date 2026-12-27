@@ -3,6 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
+import { _resolve0 } from './option-slots.js';
 import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import {
 	wrapHoisted,
@@ -14,7 +15,6 @@ import {
 	blankArmStored,
 	admitAliasContent,
 	admitSplicedEnvelope,
-	coerceKindEnumStorage,
 	countStorage,
 	kindIdStorage,
 	listStorage,
@@ -26,45 +26,83 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'False',
-	'await',
-	'else',
-	'import',
-	'pass',
-	'None',
-	'break',
-	'except',
-	'in',
-	'raise',
-	'True',
-	'class',
-	'finally',
-	'is',
-	'return',
-	'and',
-	'continue',
-	'for',
-	'lambda',
-	'try',
-	'as',
-	'def',
-	'from',
-	'nonlocal',
-	'while',
-	'assert',
-	'del',
-	'global',
-	'not',
-	'with',
-	'async',
-	'elif',
-	'if',
-	'or',
-	'yield'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'False'
+	| 'await'
+	| 'else'
+	| 'import'
+	| 'pass'
+	| 'None'
+	| 'break'
+	| 'except'
+	| 'in'
+	| 'raise'
+	| 'True'
+	| 'class'
+	| 'finally'
+	| 'is'
+	| 'return'
+	| 'and'
+	| 'continue'
+	| 'for'
+	| 'lambda'
+	| 'try'
+	| 'as'
+	| 'def'
+	| 'from'
+	| 'nonlocal'
+	| 'while'
+	| 'assert'
+	| 'del'
+	| 'global'
+	| 'not'
+	| 'with'
+	| 'async'
+	| 'elif'
+	| 'if'
+	| 'or'
+	| 'yield';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'False':
+		case 'await':
+		case 'else':
+		case 'import':
+		case 'pass':
+		case 'None':
+		case 'break':
+		case 'except':
+		case 'in':
+		case 'raise':
+		case 'True':
+		case 'class':
+		case 'finally':
+		case 'is':
+		case 'return':
+		case 'and':
+		case 'continue':
+		case 'for':
+		case 'lambda':
+		case 'try':
+		case 'as':
+		case 'def':
+		case 'from':
+		case 'nonlocal':
+		case 'while':
+		case 'assert':
+		case 'del':
+		case 'global':
+		case 'not':
+		case 'with':
+		case 'async':
+		case 'elif':
+		case 'if':
+		case 'or':
+		case 'yield':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildFormatSpecifierText = /^(?:(?:[^{}]+))$/u;
 export const _leafRe_buildTypeConversion = /^(?:(?:![a-z]))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
@@ -100,18 +138,18 @@ export const _slotRe_buildFloatPoint_fraction = _leafRe_buildIntegerDecimalPlain
 export const _slotRe_buildFloatPoint_marker = /^(?:e|E)$/u;
 export const _slotRe_buildFloatPoint_exponent_sign = /^(?:-|\+)$/u;
 export const _slotRe_buildFloatPoint_exponent = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatPoint_imaginary = /^(?:(?:[jJ]))$/u;
+export const _slotRe_buildFloatPoint_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildFloatLeadingPoint_integer = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatLeadingPoint_fraction = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatLeadingPoint_marker = _slotRe_buildFloatPoint_marker;
 export const _slotRe_buildFloatLeadingPoint_exponent_sign = _slotRe_buildFloatPoint_exponent_sign;
 export const _slotRe_buildFloatLeadingPoint_exponent = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatLeadingPoint_imaginary = _slotRe_buildFloatPoint_imaginary;
+export const _slotRe_buildFloatLeadingPoint_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildFloatScientific_integer = _leafRe_buildIntegerDecimalPlain;
 export const _slotRe_buildFloatScientific_marker = _slotRe_buildFloatPoint_marker;
 export const _slotRe_buildFloatScientific_exponent_sign = _slotRe_buildFloatPoint_exponent_sign;
 export const _slotRe_buildFloatScientific_exponent = _leafRe_buildIntegerDecimalPlain;
-export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildFloatPoint_imaginary;
+export const _slotRe_buildFloatScientific_imaginary = _slotRe_buildIntegerDecimalImaginary_marker;
 export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u[a-fA-F0-9]{4}))$/u;
 export const _slotRe_buildEscapeSequenceUnicodeWide_content = /^(?:(?:U[a-fA-F0-9]{8}))$/u;
 export const _slotRe_buildEscapeSequenceHex_content = /^(?:(?:x[a-fA-F0-9]{2}))$/u;
@@ -281,7 +319,7 @@ export function buildElseClause$data(value: Admit<T.Suite>): Pick<T.ElseClause, 
 
 export function buildMatchStatement$data(
 	config: T.MatchStatement.Config,
-	buildMatchBlock: (...args: any[]) => Admit<T.MatchBlock>
+	buildMatchBlock: (...args: any[]) => T.MatchBlock.Bound
 ): Pick<T.MatchStatement, '_subject' | '_body'> {
 	const _subject = kindIdStorage<NonNullable<T.MatchStatement['_subject']>>(config.subject);
 	const _body = orDefault(
@@ -305,7 +343,7 @@ export function buildMatchBlock$data(children: Admit<T.CaseClause[]>): Pick<T.Ma
 
 export function buildCaseClause$data(
 	config: T.CaseClause.Config,
-	buildIfClause: (...args: any[]) => Admit<T.IfClause>
+	buildIfClause: (...args: any[]) => T.IfClause.Bound
 ): Pick<T.CaseClause, '_pattern' | '_guard' | '_body'> {
 	const _pattern = config.pattern;
 	const _guard = wrapHoisted(config.guard, (v: never) => buildIfClause(v), TSKindId.IfClause);
@@ -315,7 +353,7 @@ export function buildCaseClause$data(
 
 export function buildForStatement$data(
 	config: T.ForStatement.Config,
-	buildElseClause: (...args: any[]) => Admit<T.ElseClause>
+	buildElseClause: (...args: any[]) => T.ElseClause.Bound
 ): Pick<T.ForStatement, '_async' | '_target' | '_iterable' | '_body' | '_alternative'> {
 	const _async = strictBooleanStorage(config.async);
 	const _target = config.target;
@@ -330,7 +368,7 @@ export function buildForStatement$data(
 
 export function buildWhileStatement$data(
 	config: T.WhileStatement.Config,
-	buildElseClause: (...args: any[]) => Admit<T.ElseClause>
+	buildElseClause: (...args: any[]) => T.ElseClause.Bound
 ): Pick<T.WhileStatement, '_condition' | '_body' | '_alternative'> {
 	const _condition = kindIdStorage<NonNullable<T.WhileStatement['_condition']>>(config.condition);
 	const _body = config.body;
@@ -343,8 +381,8 @@ export function buildWhileStatement$data(
 
 export function buildTryStatement$data(
 	config: T.TryStatement.Config,
-	buildElseClause: (...args: any[]) => Admit<T.ElseClause>,
-	buildFinallyClause: (...args: any[]) => Admit<T.FinallyClause>
+	buildElseClause: (...args: any[]) => T.ElseClause.Bound,
+	buildFinallyClause: (...args: any[]) => T.FinallyClause.Bound
 ): Pick<T.TryStatement, '_body' | '_handlers' | '_else_clause' | '_finally_clause'> {
 	const _body = config.body;
 	const _handlers = listStorage<NonNullable<T.TryStatement['_handlers']>>(config.handlers ?? []);
@@ -362,7 +400,7 @@ export function buildTryStatement$data(
 
 export function buildExceptClause$data(
 	config: T.ExceptClause.Config,
-	buildExceptClauseException: (...args: any[]) => Admit<T.ExceptClauseException>
+	buildExceptClauseException: (...args: any[]) => T.ExceptClauseException.Bound
 ): Pick<T.ExceptClause, '_group' | '_exception' | '_body'> {
 	const _group = strictBooleanStorage(config.group);
 	const _exception = wrapHoisted(
@@ -397,11 +435,11 @@ export function buildWithItem$data(
 
 export function buildFunctionDefinition$data(
 	config: T.FunctionDefinition.Config,
-	buildTypeParams: (...args: any[]) => Admit<T.TypeParams>,
-	buildTypeParamsItems: (...args: any[]) => Admit<T.TypeParamsItems>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>,
-	buildParametersElements: (...args: any[]) => Admit<T.ParametersElements>,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildTypeParams: (...args: any[]) => T.TypeParams.Bound,
+	buildTypeParamsItems: (...args: any[]) => T.TypeParamsItems.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound,
+	buildParametersElements: (...args: any[]) => T.ParametersElements.Bound,
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.FunctionDefinition, '_async' | '_name' | '_type_parameters' | '_parameters' | '_return_type' | '_body'> {
 	const _async = strictBooleanStorage(config.async);
 	const _name = config.name;
@@ -487,9 +525,9 @@ export function buildExecStatement$data(
 
 export function buildTypeAliasStatement$data(
 	config: T.TypeAliasStatement.Config,
-	buildTypeParams: (...args: any[]) => Admit<T.TypeParams>,
-	buildTypeParamsItems: (...args: any[]) => Admit<T.TypeParamsItems>,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildTypeParams: (...args: any[]) => T.TypeParams.Bound,
+	buildTypeParamsItems: (...args: any[]) => T.TypeParamsItems.Bound,
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.TypeAliasStatement, '_name' | '_type_parameters' | '_value'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -513,8 +551,8 @@ export function buildTypeAliasStatement$data(
 
 export function buildClassDefinition$data(
 	config: T.ClassDefinition.Config,
-	buildTypeParams: (...args: any[]) => Admit<T.TypeParams>,
-	buildTypeParamsItems: (...args: any[]) => Admit<T.TypeParamsItems>
+	buildTypeParams: (...args: any[]) => T.TypeParams.Bound,
+	buildTypeParamsItems: (...args: any[]) => T.TypeParamsItems.Bound
 ): Pick<T.ClassDefinition, '_name' | '_type_parameters' | '_bases' | '_body'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -558,7 +596,7 @@ export function buildArgumentList$data(
 
 export function buildDecoratedDefinition$data(
 	config: T.DecoratedDefinition.Config,
-	buildDecorator: (...args: any[]) => Admit<T.Decorator>
+	buildDecorator: (...args: any[]) => T.Decorator.Bound
 ): Pick<T.DecoratedDefinition, '_decorator' | '_definition'> {
 	const _decorator = listStorage<NonNullable<T.DecoratedDefinition['_decorator']>>(
 		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
@@ -627,7 +665,7 @@ export function buildSimplePattern$data(
 
 export function buildCaseAsPattern$data(
 	config: T.CaseAsPattern.Config,
-	buildCasePattern: (...args: any[]) => Admit<T.CasePattern>
+	buildCasePattern: (...args: any[]) => T.CasePattern.Bound
 ): Pick<T.CaseAsPattern, '_case_pattern' | '_identifier'> {
 	const _case_pattern = wrapHoisted(config.casePattern, (v: never) => buildCasePattern(v), TSKindId.CasePattern);
 	const _identifier = config.identifier;
@@ -699,7 +737,7 @@ export function buildKeyValuePattern$data(
 			}>;
 		}
 	>,
-	buildCasePattern: (...args: any[]) => Admit<T.CasePattern>
+	buildCasePattern: (...args: any[]) => T.CasePattern.Bound
 ): Pick<T.KeyValuePattern, '_key' | '_value'> {
 	const _key = admitSplicedEnvelope<NonNullable<T.KeyValuePattern['_key']>>(
 		kindIdStorage<NonNullable<T.KeyValuePattern['_key']>>(config.key),
@@ -724,8 +762,8 @@ export function buildKeywordPattern$data(
 
 export function buildClassPattern$data(
 	config: T.ClassPattern.Config,
-	buildClassPatternArguments: (...args: any[]) => Admit<T.ClassPatternArguments>,
-	buildCasePattern: (...args: any[]) => Admit<T.CasePattern>
+	buildClassPatternArguments: (...args: any[]) => T.ClassPatternArguments.Bound,
+	buildCasePattern: (...args: any[]) => T.CasePattern.Bound
 ): Pick<T.ClassPattern, '_type' | '_arguments'> {
 	const _type = config.type;
 	const _arguments = wrapHoisted(
@@ -743,14 +781,14 @@ export function buildClassPattern$data(
 
 export function buildComplexPattern$data(
 	config: T.ComplexPattern.Config
-): Pick<T.ComplexPattern, '_negative' | '_real' | '_operator' | '_imaginary'> {
+): Pick<T.ComplexPattern, '_negative' | '_left' | '_operator' | '_right'> {
 	const _negative = strictBooleanStorage(config.negative);
-	const _real = config.real;
+	const _left = config.left;
 	const _operator = kindIdStorage<NonNullable<T.ComplexPattern['_operator']>>(config.operator);
-	const _imaginary = config.imaginary;
-	return { _negative, _real, _operator, _imaginary } as unknown as Pick<
+	const _right = config.right;
+	return { _negative, _left, _operator, _right } as unknown as Pick<
 		T.ComplexPattern,
-		'_negative' | '_real' | '_operator' | '_imaginary'
+		'_negative' | '_left' | '_operator' | '_right'
 	>;
 }
 
@@ -794,7 +832,7 @@ export function buildDefaultParameter$data(
 
 export function buildTypedDefaultParameter$data(
 	config: T.TypedDefaultParameter.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.TypedDefaultParameter, '_name' | '_type' | '_default'> {
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
@@ -804,18 +842,58 @@ export function buildTypedDefaultParameter$data(
 
 export function buildAsPattern$data(
 	config: T.AsPattern.Config,
-	buildAsPatternTarget: (...args: any[]) => Admit<T.AsPatternTarget>
+	buildAsPatternTarget: (...args: any[]) => T.AsPatternTarget.Bound
 ): Pick<T.AsPattern, '_expression' | '_alias'> {
 	const _expression = kindIdStorage<NonNullable<T.AsPattern['_expression']>>(config.expression);
-	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, [
-		[
-			[
-				217, 211, 212, 218, 261, 213, 1, 252, 251, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 68, 69,
-				70, 214, 225, 226, 228, 237, 242, 240, 243, 238, 244, 239, 246, 245, 63, 250, 148
-			],
-			(v: unknown) => buildAsPatternTarget(v as never)
-		]
-	]);
+	const _alias = admitAliasContent<NonNullable<T.AsPattern['_alias']>>(config.alias, (kind, v) => {
+		switch (kind) {
+			case 217:
+			case 211:
+			case 212:
+			case 218:
+			case 261:
+			case 213:
+			case 1:
+			case 252:
+			case 251:
+			case 90:
+			case 91:
+			case 92:
+			case 93:
+			case 94:
+			case 95:
+			case 96:
+			case 97:
+			case 98:
+			case 99:
+			case 100:
+			case 101:
+			case 102:
+			case 103:
+			case 68:
+			case 69:
+			case 70:
+			case 214:
+			case 225:
+			case 226:
+			case 228:
+			case 237:
+			case 242:
+			case 240:
+			case 243:
+			case 238:
+			case 244:
+			case 239:
+			case 246:
+			case 245:
+			case 63:
+			case 250:
+			case 148:
+				return buildAsPatternTarget(v as never);
+			default:
+				return v;
+		}
+	});
 	return { _expression, _alias } as unknown as Pick<T.AsPattern, '_expression' | '_alias'>;
 }
 
@@ -882,7 +960,7 @@ export function buildAttribute$data(config: T.Attribute.Config): Pick<T.Attribut
 
 export function buildSubscript$data(
 	config: T.Subscript.Config,
-	buildSubscripts: (...args: any[]) => Admit<T.Subscripts>
+	buildSubscripts: (...args: any[]) => T.Subscripts.Bound
 ): Pick<T.Subscript, '_object' | '_index'> {
 	const _object = kindIdStorage<NonNullable<T.Subscript['_object']>>(config.object);
 	const _index = wrapHoisted(
@@ -908,7 +986,7 @@ export function buildCall$data(config: T.Call.Config): Pick<T.Call, '_callee' | 
 
 export function buildTypedParameter$data(
 	config: T.TypedParameter.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.TypedParameter, '_name' | '_type'> {
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
@@ -931,9 +1009,9 @@ export function buildSplatType$data(
 
 export function buildGenericType$data(
 	config: T.GenericType.Config,
-	buildTypeParameter: (...args: any[]) => Admit<T.TypeParameter>,
-	buildTypes: (...args: any[]) => Admit<T.Types>,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildTypeParameter: (...args: any[]) => T.TypeParameter.Bound,
+	buildTypes: (...args: any[]) => T.Types.Bound,
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.GenericType, '_type' | '_type_parameter'> {
 	const _type = config.type;
 	const _type_parameter = wrapHoisted(
@@ -960,7 +1038,7 @@ export function buildUnionType$data(
 
 export function buildConstrainedType$data(
 	config: T.ConstrainedType.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.ConstrainedType, '_base_type' | '_constraint'> {
 	const _base_type = wrapHoisted(config.baseType, (v: never) => buildType(v), TSKindId.Type);
 	const _constraint = wrapHoisted(config.constraint, (v: never) => buildType(v), TSKindId.Type);
@@ -1009,7 +1087,7 @@ export function buildPair$data(config: T.Pair.Config): Pick<T.Pair, '_key' | '_v
 
 export function buildListComprehension$data(
 	config: T.ListComprehension.Config,
-	buildComprehensionClauses: (...args: any[]) => Admit<T.ComprehensionClauses>
+	buildComprehensionClauses: (...args: any[]) => T.ComprehensionClauses.Bound
 ): Pick<T.ListComprehension, '_body' | '_clauses'> {
 	const _body = kindIdStorage<NonNullable<T.ListComprehension['_body']>>(config.body);
 	const _clauses = wrapHoisted(
@@ -1022,7 +1100,7 @@ export function buildListComprehension$data(
 
 export function buildDictionaryComprehension$data(
 	config: T.DictionaryComprehension.Config,
-	buildComprehensionClauses: (...args: any[]) => Admit<T.ComprehensionClauses>
+	buildComprehensionClauses: (...args: any[]) => T.ComprehensionClauses.Bound
 ): Pick<T.DictionaryComprehension, '_body' | '_clauses'> {
 	const _body = config.body;
 	const _clauses = wrapHoisted(
@@ -1035,7 +1113,7 @@ export function buildDictionaryComprehension$data(
 
 export function buildSetComprehension$data(
 	config: T.SetComprehension.Config,
-	buildComprehensionClauses: (...args: any[]) => Admit<T.ComprehensionClauses>
+	buildComprehensionClauses: (...args: any[]) => T.ComprehensionClauses.Bound
 ): Pick<T.SetComprehension, '_body' | '_clauses'> {
 	const _body = kindIdStorage<NonNullable<T.SetComprehension['_body']>>(config.body);
 	const _clauses = wrapHoisted(
@@ -1048,7 +1126,7 @@ export function buildSetComprehension$data(
 
 export function buildGeneratorExpression$data(
 	config: T.GeneratorExpression.Config,
-	buildComprehensionClauses: (...args: any[]) => Admit<T.ComprehensionClauses>
+	buildComprehensionClauses: (...args: any[]) => T.ComprehensionClauses.Bound
 ): Pick<T.GeneratorExpression, '_body' | '_clauses'> {
 	const _body = kindIdStorage<NonNullable<T.GeneratorExpression['_body']>>(config.body);
 	const _clauses = wrapHoisted(
@@ -1086,10 +1164,9 @@ export function buildForInClause$data(
 	const _async = strictBooleanStorage(config.async);
 	const _target = config.target;
 	const _iterables = listStorage<NonNullable<T.ForInClause['_iterables']>>(config.iterables, kindIdStorage);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ForInClause['_trailing_comma']>>(
-		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+	const _trailing_comma = _resolve0(blankArmStored(options?.trailingComma), 'ForInClause.trailingComma') as NonNullable<
+		T.ForInClause['_trailing_comma']
+	>;
 	return { _async, _target, _iterables, _trailing_comma } as unknown as Pick<
 		T.ForInClause,
 		'_async' | '_target' | '_iterables' | '_trailing_comma'
@@ -1123,8 +1200,8 @@ export function buildConcatenatedString$data(
 export function buildString$data(
 	config: Partial<T.String.Config>,
 	options: T.String.Options | undefined,
-	buildStringStart: (...args: any[]) => Admit<T.StringStart>,
-	buildStringEnd: (...args: any[]) => Admit<T.StringEnd>
+	buildStringStart: (...args: any[]) => T.StringStart.Bound,
+	buildStringEnd: (...args: any[]) => T.StringEnd.Bound
 ): Pick<T.String, '_string_start' | '_content' | '_string_end'> {
 	const _string_start =
 		config.stringStart === undefined
@@ -1192,7 +1269,7 @@ export function buildIdentifier$text(text: string): string {
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return text;
 }
 
@@ -1266,7 +1343,7 @@ export function buildArgumentListElements$data(
 }
 
 export function buildListPatternCasePatterns$data(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ListPatternCasePatterns, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'ListPatternCasePatterns.items', 'a built CasePattern / SpreadPattern');
@@ -1275,7 +1352,9 @@ export function buildListPatternCasePatterns$data(
 }
 
 export function buildDictPatternElements$data(
-	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+	elements:
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.DictPatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'DictPatternElements.items', 'a built KeyValuePattern / MapSpreadPattern');
@@ -1345,7 +1424,7 @@ export function buildTupleElements$data(
 }
 
 export function buildCaseTuplePatternElements$data(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.CaseTuplePatternElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'CaseTuplePatternElements.items', 'a built CasePattern / SpreadPattern');
@@ -1375,8 +1454,8 @@ export function buildPrintChevronArguments$data(
 
 export function buildPrintStatementChevron$data(
 	config: T.PrintStatementChevron.Config,
-	buildChevron: (...args: any[]) => Admit<T.Chevron>,
-	buildPrintChevronArguments: (...args: any[]) => Admit<T.PrintChevronArguments>
+	buildChevron: (...args: any[]) => T.Chevron.Bound,
+	buildPrintChevronArguments: (...args: any[]) => T.PrintChevronArguments.Bound
 ): Pick<T.PrintStatementChevron, '_chevron' | '_arguments'> {
 	const _chevron = wrapHoisted(config.chevron, (v: never) => buildChevron(v), TSKindId.Chevron);
 	const _arguments = wrapHoisted(
@@ -1926,7 +2005,7 @@ export function buildAssignmentUntyped$data(
 
 export function buildAssignmentUninitialized$data(
 	config: T.AssignmentUninitialized.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.AssignmentUninitialized, '_name' | '_type'> {
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
@@ -1935,7 +2014,7 @@ export function buildAssignmentUninitialized$data(
 
 export function buildAssignmentTyped$data(
 	config: T.AssignmentTyped.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.AssignmentTyped, '_name' | '_type' | '_value'> {
 	const _name = config.name;
 	const _type = wrapHoisted(config.type, (v: never) => buildType(v), TSKindId.Type);
@@ -2042,7 +2121,7 @@ export function buildCaseParenthesizedPattern$data(
 
 export function buildTypeParamTypeVar$data(
 	config: T.TypeParamTypeVar.Config,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.TypeParamTypeVar, '_name' | '_bounds'> {
 	const _name = config.name;
 	const _bounds = wrapHoisted(config.bounds, (v: never) => buildType(v), TSKindId.Type);
@@ -2060,7 +2139,7 @@ export function buildTypeParamParamSpec$data(value: Admit<T.Identifier>): Pick<T
 }
 
 export function buildParenthesizedPattern$data(
-	value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>
+	value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>
 ): Pick<T.ParenthesizedPattern, '_pattern'> {
 	const _pattern = value;
 	return { _pattern } as unknown as Pick<T.ParenthesizedPattern, '_pattern'>;
@@ -2126,11 +2205,11 @@ export function buildStringEnd$data(
 
 export function buildConstructorDeclaration$data(
 	config: T.ConstructorDeclaration.Config,
-	buildTypeParams: (...args: any[]) => Admit<T.TypeParams>,
-	buildTypeParamsItems: (...args: any[]) => Admit<T.TypeParamsItems>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>,
-	buildParametersElements: (...args: any[]) => Admit<T.ParametersElements>,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildTypeParams: (...args: any[]) => T.TypeParams.Bound,
+	buildTypeParamsItems: (...args: any[]) => T.TypeParamsItems.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound,
+	buildParametersElements: (...args: any[]) => T.ParametersElements.Bound,
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.ConstructorDeclaration, '_async' | '_type_parameters' | '_parameters' | '_return_type' | '_body'> {
 	const _async = strictBooleanStorage(config.async);
 	const _type_parameters = wrapHoisted(
@@ -2195,7 +2274,7 @@ export function buildSuiteBlockClassDeclaration$data(
 
 export function buildDecoratedDefinitionClassDeclaration$data(
 	config: T.DecoratedDefinitionClassDeclaration.Config,
-	buildDecorator: (...args: any[]) => Admit<T.Decorator>
+	buildDecorator: (...args: any[]) => T.Decorator.Bound
 ): Pick<T.DecoratedDefinitionClassDeclaration, '_decorator' | '_definition'> {
 	const _decorator = listStorage<NonNullable<T.DecoratedDefinitionClassDeclaration['_decorator']>>(
 		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator)
@@ -2208,7 +2287,7 @@ export function buildDecoratedDefinitionClassDeclaration$data(
 }
 
 export function buildBareTuplePattern$data(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.BareTuplePattern, '_elements' | '_delimiter'> {
 	const _elements = rejectBareText(
@@ -2242,8 +2321,8 @@ export function buildAsPatternTarget$data(value: Admit<T.Expression>): Pick<T.As
 
 export function buildLambdaExpression$data(
 	config: T.LambdaExpression.Config,
-	buildLambdaParameters: (...args: any[]) => Admit<T.LambdaParameters>,
-	buildParametersElements: (...args: any[]) => Admit<T.ParametersElements>
+	buildLambdaParameters: (...args: any[]) => T.LambdaParameters.Bound,
+	buildParametersElements: (...args: any[]) => T.ParametersElements.Bound
 ): Pick<T.LambdaExpression, '_parameters' | '_body'> {
 	const _parameters = wrapHoisted(
 		config.parameters,
@@ -2276,11 +2355,11 @@ export function buildFormatExpression$data(
 
 export function buildMethodDeclaration$data(
 	config: T.MethodDeclaration.Config,
-	buildTypeParams: (...args: any[]) => Admit<T.TypeParams>,
-	buildTypeParamsItems: (...args: any[]) => Admit<T.TypeParamsItems>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>,
-	buildParametersElements: (...args: any[]) => Admit<T.ParametersElements>,
-	buildType: (...args: any[]) => Admit<T.Type>
+	buildTypeParams: (...args: any[]) => T.TypeParams.Bound,
+	buildTypeParamsItems: (...args: any[]) => T.TypeParamsItems.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound,
+	buildParametersElements: (...args: any[]) => T.ParametersElements.Bound,
+	buildType: (...args: any[]) => T.Type.Bound
 ): Pick<T.MethodDeclaration, '_async' | '_name' | '_type_parameters' | '_parameters' | '_return_type' | '_body'> {
 	const _async = strictBooleanStorage(config.async);
 	const _name = config.name;

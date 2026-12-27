@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest';
+import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
+import { collectKindEntries, emitTypesModules, foldPlaceDiagnostics, printTypesInput } from '../types.ts';
+
+const RULES = [
+	'source: ($) => repeat(choice($.call, $.typed))',
+	"call: ($) => seq('f', field('function', $.scoped))",
+	"typed: ($) => seq('t', field('type', $.scoped_type))",
+	"scoped: ($) => seq(field('qualifier', $.word), '::', field('name', choice($.word, $.super)))",
+	"scoped_type: ($) => seq(field('qualifier', $.word), '::', field('name', $.word))",
+	"super: () => 'super'",
+	"word: () => /[a-z]+/"
+].join(', ');
+
+async function emitted(places: string) {
+	const raw = await evaluateTempGrammar({ extras: '/\\s/', word: 'word', rules: RULES }, '', { bindings: `edits: { scoped: [{ '.': merge('path', ['scoped', 'scoped_type']${places}) }] }` });
+	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+	const modules = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables });
+	return {
+		types: printTypesInput(modules.types),
+		internal: printTypesInput(modules.internal),
+		kinds: collectKindEntries(nodeMap, generatedIdTables).map(({ member }) => member),
+		diagnostics: foldPlaceDiagnostics(nodeMap, 'demo', collectKindEntries(nodeMap, generatedIdTables)).map(({ code, ownerKind, canProceed }) => [code, ownerKind, canProceed])
+	};
+}
+
+describe('the type of a kind that reads narrower than the kind it shows as', () => {
+	it('is named by that kind and the place its claim states, and the types export it', async () => {
+		const { types, internal, diagnostics } = await emitted(", { scoped_type: 'type' }");
+		expect(internal).toMatch(/export type PathInType = \{/);
+		expect(internal).not.toMatch(/ScopedType\b/);
+		expect(types).toMatch(/export type \{ PathInType \};/);
+		expect(diagnostics).toEqual([]);
+	});
+
+	it("leaves the kind's id under the kind's own name", async () => {
+		const { kinds } = await emitted(", { scoped: 'call', scoped_type: 'type' }");
+		expect(kinds.filter((name) => /^(Path|Scoped)/.test(name))).toEqual((await emitted('')).kinds.filter((name) => /^(Path|Scoped)/.test(name)));
+		expect(kinds).toContain('ScopedType');
+	});
+
+	it('is a failure without a place, and so is a place on a kind that reads no narrower', async () => {
+		expect((await emitted('')).diagnostics).toEqual([['fold-place-missing', 'scoped_type', false]]);
+		expect((await emitted(", { scoped: 'call', scoped_type: 'type' }")).diagnostics).toEqual([['fold-place-unused', 'scoped', false]]);
+	});
+});

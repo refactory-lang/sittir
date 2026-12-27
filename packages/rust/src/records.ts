@@ -393,7 +393,7 @@ export const records = {
 	ArrayExpressionRepeatNode: { words: 4, element: { word: 2 }, length: { word: 3 } },
 	ArrayExpressionListNode: { words: 3, elements: { word: 2 } },
 	AttributedTypeParameterNode: { words: 4, attribute_item: { word: 2, run: true }, content: { word: 3 } },
-	FloatLiteralNode: { words: 2 },
+	FloatLiteralNode: { words: 4, content: { word: 2 }, suffix: { word: 3 } },
 	StringContentNode: { words: 2 },
 	RawStringLiteralContentNode: { words: 2 },
 	RawStringLiteralStartNode: { words: 4, prefix: { word: 2 }, hashes: { word: 3 } },

@@ -5,7 +5,7 @@ export namespace Statement {
 	export namespace Switch {
 		export interface Type<G extends GrammarMap, K extends Under<'statement.switch.type'> = 'statement.switch.type'> extends SubKindOf<V.Statement.Switch<G, K>> {
 			readonly $path: K;
-			readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
+			readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | V.Literal.Null<G> | V.Literal.Boolean.Any<G>>;
 		}
 	}
 	export interface Return<G extends GrammarMap, K extends Under<'statement.return'> = 'statement.return'> {

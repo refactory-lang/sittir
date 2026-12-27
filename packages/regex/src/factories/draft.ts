@@ -3,9 +3,9 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, NonEmptyArgs, TwoOrMoreArgs, NumberBeside } from '@sittir/types';
-import type { EngineHandle } from '@sittir/common/utils';
+import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';
+import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 

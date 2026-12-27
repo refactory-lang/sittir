@@ -218,15 +218,40 @@ describe('FoldRead', () => {
 		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Items, Facts>>().toEqualTypeOf<readonly Param.Bound[]>();
 		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Items | undefined, Facts>>().toEqualTypeOf<Items | undefined>();
 		expectTypeOf<FoldRead<[...Param.Bound[], Param.Bound], SuperSlot, Items, Facts>>().toEqualTypeOf<Items>();
+		expectTypeOf<FoldRead<[...Param.Bound[], 'super'], SuperSlot, readonly [Param.Bound | K.Kw, ...(Param.Bound | K.Kw)[]], Facts>>().toEqualTypeOf<readonly [Param.Bound | K.Kw, ...(Param.Bound | K.Kw)[]]>();
 		expectTypeOf<FoldRead<[], SuperSlot, Items, Facts>>().toEqualTypeOf<readonly []>();
 		expectTypeOf<FoldRead<[], SuperSlot, Items | undefined, Facts>>().toEqualTypeOf<undefined>();
+	});
+	it('reads an array of unknown length given for a list whose last seat takes one more kind as such a list', () => {
+		type Each = readonly [Param.Bound, ...Param.Bound[]];
+		type Ended = Each | readonly [...Param.Bound[], Param.Bound | K.Kw];
+		expectTypeOf<FoldRead<[Param.Bound, ...Param.Bound[]], SuperSlot, Ended, Facts>>().toEqualTypeOf<Each>();
+		expectTypeOf<FoldRead<[...Param.Bound[], Param.Bound], SuperSlot, Ended, Facts>>().toEqualTypeOf<Each>();
+		expectTypeOf<FoldRead<[...Param.Bound[], 'super'], SuperSlot, Ended, Facts>>().toEqualTypeOf<readonly [...Param.Bound[], K.Kw]>();
+		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Ended, Facts>>().toEqualTypeOf<readonly Param.Bound[]>();
+		expectTypeOf<FoldRead<Param.Bound[], SuperSlot, Ended | undefined, Facts>>().toEqualTypeOf<Each | undefined>();
+		expectTypeOf<FoldRead<[Param.Bound, 'super'], SuperSlot, Ended, Facts>>().toEqualTypeOf<readonly [Param.Bound, K.Kw]>();
+		expectTypeOf<readonly [...Param.Bound[], K.Kw]>().toExtend<Ended>();
 	});
 	it('reads one value given for a list as a list of it', () => {
 		expectTypeOf<FoldRead<'super', SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [K.Kw]>();
 		expectTypeOf<FoldRead<Param.Bound, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
 	});
 	it('reads a left-out list as left out', () => {
+		expectTypeOf<FoldRead<undefined, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<readonly []>();
 		expectTypeOf<FoldRead<Param.Bound[] | undefined, SuperSlot, HeldItems | undefined, Facts>>().toEqualTypeOf<readonly Param.Bound[] | undefined>();
+	});
+	it('reads a wrapper it is given through the accessor the slot reads it by, and any other node as before', () => {
+		interface ThroughItems extends SuperSlot {
+			readonly through: { readonly [K.Items]: 'element' };
+		}
+		interface Narrow extends Items.Bound {
+			readonly element: () => readonly [Param.Bound];
+		}
+		expectTypeOf<FoldRead<Narrow, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
+		expectTypeOf<FoldRead<Narrow | undefined, ThroughItems, HeldItems | undefined, Facts>>().toEqualTypeOf<readonly [Param.Bound] | undefined>();
+		expectTypeOf<FoldRead<Param.Bound, ThroughItems, HeldItems, Facts>>().toEqualTypeOf<readonly [Param.Bound]>();
+		expectTypeOf<FoldRead<Narrow, SuperSlot, HeldItems, Facts>>().toEqualTypeOf<HeldItems>();
 	});
 	it('reads what it cannot tell as the slot does', () => {
 		expectTypeOf<FoldRead<'a', { readonly texts: {}; readonly leaf: never }, Param.Bound | K.Kw, Facts>>().toEqualTypeOf<Param.Bound | K.Kw>();

@@ -8,6 +8,7 @@ import type { ChoiceRule, GrammarRule, StringRule, TokenRule } from '@sittir/mod
 import type { RuntimeRule } from '@sittir/model/runtime-shapes';
 import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule.ts';
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
+import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
 import { alias, arm, copy, edit, enrich, field, prec, preference, reauthored, refine, role, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
@@ -118,7 +119,7 @@ const withOptionalSemicolon = (declaration: GrammarRule) => prec.right(seq(decla
 
 const identifierOrContextualKeyword: ReplacingFn = (_$, member) => replaceSymbols(member, (name) => (name === 'identifier' ? '_identifier' : name)) as RuntimeRule;
 
-const realExponent = () => seq(field('marker', choice('e', 'E')), field('exponent_sign', optional(choice('-', '+'))), field('exponent', /[0-9][0-9_]*/));
+const REAL_EXPONENT_DIGITS = /[0-9][0-9_]*/;
 
 export default grammar(enrich(base), wire({
 	resolutions,
@@ -269,11 +270,11 @@ export default grammar(enrich(base), wire({
 		real_literal: {
 			'0/0/0': field('integer'),
 			'0/0/2': field('fraction'),
-			'0/0/3/0': realExponent(),
+			'0/0/3/0': decimalExponent(REAL_EXPONENT_DIGITS),
 			'1/0/1': field('fraction'),
-			'1/0/2/0': realExponent(),
+			'1/0/2/0': decimalExponent(REAL_EXPONENT_DIGITS),
 			'2/0/0': field('integer'),
-			'2/0/1': realExponent(),
+			'2/0/1': decimalExponent(REAL_EXPONENT_DIGITS),
 			'3/0/0': field('integer')
 		},
 		argument: { '0/0/0/0': identifierOrContextualKeyword },

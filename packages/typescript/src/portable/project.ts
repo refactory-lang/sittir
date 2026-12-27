@@ -906,8 +906,8 @@ const route0 = (node: any): any => {
 	const path_c1 = presentValue(
 		asList(path1_0).filter((at: any) => kinds0(valueKind(at)) || kinds0(valueKind(seat0(at))))
 	);
-	const path_f0 = path_c0 !== undefined && (Array.isArray(path_c0) || open0(path_c0) !== unfit);
-	const path_f1 = path_c1 !== undefined && (Array.isArray(path_c1) || open0(path_c1) !== unfit);
+	const path_f0 = path_c0 !== undefined;
+	const path_f1 = path_c1 !== undefined;
 	const path_at =
 		path_c0 !== undefined && path_f0
 			? 0
@@ -1128,8 +1128,8 @@ const route22 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -1209,8 +1209,8 @@ const route28 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -1281,8 +1281,8 @@ const route33 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -1622,8 +1622,8 @@ const route70 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -1694,8 +1694,8 @@ const route75 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -1766,8 +1766,8 @@ const route80 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -1882,8 +1882,8 @@ const route91 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -2931,8 +2931,8 @@ const route209 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -3003,8 +3003,8 @@ const route214 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -3102,8 +3102,8 @@ const route222 = (node: any): any => {
 	const parameters1_1 = isNode(parameters1_0) ? parameters1_0.parameter() : undefined;
 	const parameters_c0 = presentValue(parameters0_3);
 	const parameters_c1 = presentValue(parameters1_1);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -3508,10 +3508,8 @@ const route269 = (node: any): any => {
 	const exportClause1_1 = isNode(exportClause1_0) ? exportClause1_0.namespaceExport() : undefined;
 	const exportClause_c0 = presentValue(exportClause0_1);
 	const exportClause_c1 = presentValue(exportClause1_1);
-	const exportClause_f0 =
-		exportClause_c0 !== undefined && (Array.isArray(exportClause_c0) || open0(exportClause_c0) !== unfit);
-	const exportClause_f1 =
-		exportClause_c1 !== undefined && (Array.isArray(exportClause_c1) || open0(exportClause_c1) !== unfit);
+	const exportClause_f0 = exportClause_c0 !== undefined;
+	const exportClause_f1 = exportClause_c1 !== undefined;
 	const exportClause_at =
 		exportClause_c0 !== undefined && exportClause_f0
 			? 0
@@ -3544,8 +3542,8 @@ const route270 = (node: any): any => {
 	const module1_1 = isNode(module1_0) ? module1_0.source() : undefined;
 	const module_c0 = presentValue(module0_1);
 	const module_c1 = presentValue(module1_1);
-	const module_f0 = module_c0 !== undefined && (Array.isArray(module_c0) || open0(module_c0) !== unfit);
-	const module_f1 = module_c1 !== undefined && (Array.isArray(module_c1) || open0(module_c1) !== unfit);
+	const module_f0 = module_c0 !== undefined;
+	const module_f1 = module_c1 !== undefined;
 	const module_at =
 		module_c0 !== undefined && module_f0
 			? 0
@@ -3713,8 +3711,8 @@ const route277 = (node: any): any => {
 	const module_c1 = presentValue(
 		asList(module1_0).filter((at: any) => kinds15(valueKind(at)) || kinds15(valueKind(seat253(at))))
 	);
-	const module_f0 = module_c0 !== undefined && (Array.isArray(module_c0) || open0(module_c0) !== unfit);
-	const module_f1 = module_c1 !== undefined && (Array.isArray(module_c1) || open0(module_c1) !== unfit);
+	const module_f0 = module_c0 !== undefined;
+	const module_f1 = module_c1 !== undefined;
 	const module_at =
 		module_c0 !== undefined && module_f0
 			? 0
@@ -4212,8 +4210,8 @@ const route322 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -4276,8 +4274,8 @@ const route326 = (node: any): any => {
 	const parameters1_2 = isNode(parameters1_1) ? parameters1_1.items() : undefined;
 	const parameters_c0 = presentValue(parameters0_4);
 	const parameters_c1 = presentValue(parameters1_2);
-	const parameters_f0 = parameters_c0 !== undefined && (Array.isArray(parameters_c0) || open0(parameters_c0) !== unfit);
-	const parameters_f1 = parameters_c1 !== undefined && (Array.isArray(parameters_c1) || open0(parameters_c1) !== unfit);
+	const parameters_f0 = parameters_c0 !== undefined;
+	const parameters_f1 = parameters_c1 !== undefined;
 	const parameters_at =
 		parameters_c0 !== undefined && parameters_f0
 			? 0
@@ -4412,8 +4410,8 @@ const route340 = (node: any): any => {
 	const parameter_c1 = presentValue(
 		asList(parameter1_0).filter((at: any) => kinds24(valueKind(at)) || kinds24(valueKind(seat312(at))))
 	);
-	const parameter_f0 = parameter_c0 !== undefined && (Array.isArray(parameter_c0) || open0(parameter_c0) !== unfit);
-	const parameter_f1 = parameter_c1 !== undefined && (Array.isArray(parameter_c1) || open0(parameter_c1) !== unfit);
+	const parameter_f0 = parameter_c0 !== undefined;
+	const parameter_f1 = parameter_c1 !== undefined;
 	const parameter_at =
 		parameter_c0 !== undefined && parameter_f0
 			? 0
@@ -15444,8 +15442,10 @@ const element_pair$291 = (
 	const value0_0 = node_value;
 	const key_c0 = presentValue(key0_0);
 	const value_c0 = presentValue(value0_0);
-	const key_f0 = key_c0 !== undefined && (Array.isArray(key_c0) || open14(key_c0) !== unfit);
-	const value_f0 = value_c0 !== undefined && (Array.isArray(value_c0) || open0(value_c0) !== unfit);
+	const key_f0 =
+		key_c0 !== undefined &&
+		(Array.isArray(key_c0) ? key_c0.every((at: any) => open14(at) !== unfit) : open14(key_c0) !== unfit);
+	const value_f0 = value_c0 !== undefined;
 	const fallback_need = (key_c0 !== undefined && !key_f0) || (value_c0 !== undefined && !value_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -15456,8 +15456,10 @@ const element_pair$291 = (
 		: undefined;
 	const key_c1 = fallback === undefined ? undefined : fallback.key_c1;
 	const value_c1 = fallback === undefined ? undefined : fallback.value_c1;
-	const key_f1 = key_c1 !== undefined && (Array.isArray(key_c1) || open22(key_c1) !== unfit);
-	const value_f1 = value_c1 !== undefined && (Array.isArray(value_c1) || open0(value_c1) !== unfit);
+	const key_f1 =
+		key_c1 !== undefined &&
+		(Array.isArray(key_c1) ? key_c1.every((at: any) => open22(at) !== unfit) : open22(key_c1) !== unfit);
+	const value_f1 = value_c1 !== undefined;
 	const key_s0 = key_c0 === undefined ? undefined : slotValue(key_c0, seat138, false, false, false);
 	const key_s1 = key_c1 === undefined ? undefined : slotValue(key_c1, seat139, false, false, false);
 	const key_seated =
@@ -17442,8 +17444,8 @@ const identifier_qualified$242 = (
 	const name0_0 = node_name;
 	const qualifier_c0 = presentValue(qualifier0_0);
 	const name_c0 = presentValue(name0_0);
-	const qualifier_f0 = qualifier_c0 !== undefined && (Array.isArray(qualifier_c0) || open0(qualifier_c0) !== unfit);
-	const name_f0 = name_c0 !== undefined && (Array.isArray(name_c0) || open0(name_c0) !== unfit);
+	const qualifier_f0 = qualifier_c0 !== undefined;
+	const name_f0 = name_c0 !== undefined;
 	const fallback_need = (qualifier_c0 !== undefined && !qualifier_f0) || (name_c0 !== undefined && !name_f0);
 	const fallback = fallback_need
 		? (() => {
@@ -17469,12 +17471,12 @@ const identifier_qualified$242 = (
 	const name_c1 = fallback === undefined ? undefined : fallback.name_c1;
 	const name_c2 = fallback === undefined ? undefined : fallback.name_c2;
 	const name_c3 = fallback === undefined ? undefined : fallback.name_c3;
-	const qualifier_f1 = qualifier_c1 !== undefined && (Array.isArray(qualifier_c1) || open0(qualifier_c1) !== unfit);
-	const qualifier_f2 = qualifier_c2 !== undefined && (Array.isArray(qualifier_c2) || open0(qualifier_c2) !== unfit);
-	const qualifier_f3 = qualifier_c3 !== undefined && (Array.isArray(qualifier_c3) || open0(qualifier_c3) !== unfit);
-	const name_f1 = name_c1 !== undefined && (Array.isArray(name_c1) || open0(name_c1) !== unfit);
-	const name_f2 = name_c2 !== undefined && (Array.isArray(name_c2) || open0(name_c2) !== unfit);
-	const name_f3 = name_c3 !== undefined && (Array.isArray(name_c3) || open0(name_c3) !== unfit);
+	const qualifier_f1 = qualifier_c1 !== undefined;
+	const qualifier_f2 = qualifier_c2 !== undefined;
+	const qualifier_f3 = qualifier_c3 !== undefined;
+	const name_f1 = name_c1 !== undefined;
+	const name_f2 = name_c2 !== undefined;
+	const name_f3 = name_c3 !== undefined;
 	const qualifier_s0 = qualifier_c0 === undefined ? undefined : slotValue(qualifier_c0, seat211, false, false, false);
 	const qualifier_s1 = qualifier_c1 === undefined ? undefined : slotValue(qualifier_c1, seat212, false, false, false);
 	const qualifier_s2 = qualifier_c2 === undefined ? undefined : slotValue(qualifier_c2, seat213, false, false, false);

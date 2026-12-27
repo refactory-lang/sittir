@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
+import { emitFrom } from '../../__tests__/helpers/emit-from.ts';
 import { emitBuilderNamespace } from '../../__tests__/helpers/emit-tables.ts';
-import { assemblePredicted } from '../../__tests__/helpers/linked.ts';
+import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { hydrateSlotRefs } from '../../compiler/assemble.ts';
 
@@ -48,5 +50,37 @@ describe('a sub-builder of a kind some slot holds by a copy that narrows it', ()
 	it('returns what the builder returns where no copy folds into the kind', async () => {
 		const { combinators } = await overlayOf();
 		expect(rowOf(combinators, 'wrapper$negative')).toContain('ReturnType<typeof F.buildWrapper>');
+	});
+});
+
+describe('a builder that forwards its arguments to the list it holds, where some slot holds it by a copy that narrows the list', () => {
+	const RULES = [
+		'source: ($) => repeat(choice($.wide, $.narrow))',
+		"wide: ($) => seq('w', field('held', $.held))",
+		"narrow: ($) => seq('n', field('held', $.held))",
+		"held: ($) => seq('(', optional($.items), ')')",
+		"items: ($) => seq(field('item', $._each), repeat(seq(',', field('item', $._each))))",
+		'_each: ($) => choice($.word, $.count)',
+		'word: () => /[a-z]+/',
+		'count: () => /[0-9]+/'
+	].join(', ');
+
+	it('returns the kind narrowed to the items or the list it is given, in both APIs', async () => {
+		const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: RULES }, '', {
+			bindings: "edits: { narrow: { 'held:': ($) => edit(copy('held'), { 'items:': edit(copy('items'), { 'item:': narrow.except($.count) }) }) } }"
+		});
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+		hydrateSlotRefs(nodeMap);
+		const returnsOf = (text: string, name: string): readonly string[] =>
+			text
+				.replace(/\s+/g, ' ')
+				.split(/(?=export (?:default )?(?:async )?(?:function|const) )/)
+				.filter((declared) => new RegExp(`^export function ${name}[<(]`).test(declared))
+				.map((declared) => /\)\s*: ([^)]*?);? *$/.exec(declared)?.[1] ?? 'the implementation');
+		const strict = returnsOf(emitFactories({ grammar: 'demo', nodeMap, generatedIdTables }), 'buildHeld');
+		const loose = returnsOf(emitFrom({ grammar: 'demo', nodeMap, generatedIdTables }), 'coerceToHeld');
+		const built = (given: string): string => `FoldBuilt<${given}, TSKindId.Held, T.FoldFacts>`;
+		expect(strict.slice(0, -1)).toEqual(['T.EmptyHeld', built('{ readonly items: V }'), built('{ readonly items: A }'), built('{ readonly items: V }')]);
+		expect(loose.slice(0, -1)).toEqual(['T.EmptyHeld', built("FoldItems<A, TSKindId.Held, \"items\", false, true>"), built("FoldGiven<I, TSKindId.Held, \"items\">")]);
 	});
 });

@@ -3,7 +3,7 @@
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
 import type { Admit, LeafLiteral, ListItems, NonEmptyArgs, RefuseUndeclared, RefusingConfig } from '@sittir/types';
-import type { Held, EngineHandle, HoistHop, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	hoistRead,
@@ -19,8 +19,8 @@ import {
 	callSetter,
 	objectSlot,
 	objectSlots,
-	objectHop,
 	readInterior,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	triviaWith,
@@ -261,9 +261,14 @@ function _buildString(value?: Admit<T.StringContent>): T.String.Bound {
 	) as unknown as T.String.Bound;
 }
 
-const objectString$stringContent$hops: readonly HoistHop[] = [objectHop('contents', '_content', true, viewNode)];
 function objectString$stringContent(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_string_content', viewNode), objectString$stringContent$hops, true);
+	return hoistRead(
+		objectSlot(this, '_string_content', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectString$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -346,11 +351,14 @@ function _buildImmediateString(value?: Admit<T.StringContent>): T.ImmediateStrin
 	) as unknown as T.ImmediateString.Bound;
 }
 
-const objectImmediateString$stringContent$hops: readonly HoistHop[] = [
-	objectHop('contents', '_content', true, viewNode)
-];
 function objectImmediateString$stringContent(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_string_content', viewNode), objectImmediateString$stringContent$hops, true);
+	return hoistRead(
+		objectSlot(this, '_string_content', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectImmediateString$view(
 	data: NodeData,
@@ -883,9 +891,14 @@ function objectPredicate$name(this: Held): unknown {
 function objectPredicate$type(this: Held): unknown {
 	return this[INPUT]._type;
 }
-const objectPredicate$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true, viewNode)];
 function objectPredicate$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectPredicate$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', true, viewNode);
+		},
+		true
+	);
 }
 function objectPredicate$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {

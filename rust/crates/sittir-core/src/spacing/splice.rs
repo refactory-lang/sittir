@@ -911,14 +911,21 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         }
     }
 
+    /// A token whose text is a line break has no bytes past the slice's end:
+    /// it is held as the gap it stands for, which a render that ends there
+    /// drops, as `boundary` holds one the slice ends with.
     fn seam(&mut self, kinds: LayoutKinds) {
-        if let Some(w) = self.live() {
+        if self.is_past() {
+            self.w.merge_seam(kinds);
+        } else if let Some(w) = self.live() {
             w.seam(kinds);
         }
     }
 
     fn lexeme_seam(&mut self, kinds: LayoutKinds) {
-        if let Some(w) = self.live() {
+        if self.is_past() {
+            self.seam(kinds);
+        } else if let Some(w) = self.live() {
             w.lexeme_seam(kinds);
         }
     }

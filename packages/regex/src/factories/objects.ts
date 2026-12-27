@@ -13,7 +13,7 @@ import type {
 	RefuseUndeclared,
 	RefusingConfig
 } from '@sittir/types';
-import type { Held, EngineHandle, HoistHop, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	hoistRead,
@@ -28,8 +28,8 @@ import {
 	callSetter,
 	objectSlot,
 	objectSlots,
-	objectHop,
 	readInterior,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	triviaWith,
@@ -312,9 +312,14 @@ export function buildLookaheadAssertion(config: T.LookaheadAssertion.Config): T.
 function objectLookaheadAssertion$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-const objectLookaheadAssertion$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectLookaheadAssertion$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectLookaheadAssertion$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectLookaheadAssertion$view(
 	data: NodeData,
@@ -368,9 +373,14 @@ export function buildLookbehindAssertion(config: T.LookbehindAssertion.Config): 
 function objectLookbehindAssertion$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-const objectLookbehindAssertion$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectLookbehindAssertion$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectLookbehindAssertion$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectLookbehindAssertion$view(
 	data: NodeData,
@@ -643,11 +653,14 @@ function _buildAnonymousCapturingGroup(value: Admit<T.Pattern>): T.AnonymousCapt
 	) as unknown as T.AnonymousCapturingGroup.Bound;
 }
 
-const objectAnonymousCapturingGroup$pattern$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectAnonymousCapturingGroup$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectAnonymousCapturingGroup$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectAnonymousCapturingGroup$view(
 	data: NodeData,
@@ -707,9 +720,14 @@ function objectNamedCapturingGroup$operator(this: Held): unknown {
 function objectNamedCapturingGroup$groupName(this: Held): unknown {
 	return objectSlot(this, '_group_name', viewNode);
 }
-const objectNamedCapturingGroup$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectNamedCapturingGroup$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectNamedCapturingGroup$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectNamedCapturingGroup$view(
 	data: NodeData,
@@ -788,9 +806,14 @@ function _buildNonCapturingGroup(value: Admit<T.Pattern>): T.NonCapturingGroup.B
 	) as unknown as T.NonCapturingGroup.Bound;
 }
 
-const objectNonCapturingGroup$pattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectNonCapturingGroup$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectNonCapturingGroup$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectNonCapturingGroup$view(
 	data: NodeData,
@@ -1702,11 +1725,14 @@ export function buildInlineFlagsGroupEnable(config: T.InlineFlagsGroupEnable.Con
 function objectInlineFlagsGroupEnable$enabled(this: Held): unknown {
 	return objectSlot(this, '_enabled', viewNode);
 }
-const objectInlineFlagsGroupEnable$pattern$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectInlineFlagsGroupEnable$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectInlineFlagsGroupEnable$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectInlineFlagsGroupEnable$view(
 	data: NodeData,
@@ -1771,11 +1797,14 @@ function objectInlineFlagsGroupToggle$enabled(this: Held): unknown {
 function objectInlineFlagsGroupToggle$disabled(this: Held): unknown {
 	return objectSlot(this, '_disabled', viewNode);
 }
-const objectInlineFlagsGroupToggle$pattern$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectInlineFlagsGroupToggle$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectInlineFlagsGroupToggle$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectInlineFlagsGroupToggle$view(
 	data: NodeData,
@@ -1835,11 +1864,14 @@ export function buildInlineFlagsGroupDisable(
 function objectInlineFlagsGroupDisable$disabled(this: Held): unknown {
 	return objectSlot(this, '_disabled', viewNode);
 }
-const objectInlineFlagsGroupDisable$pattern$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectInlineFlagsGroupDisable$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectInlineFlagsGroupDisable$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectInlineFlagsGroupDisable$view(
 	data: NodeData,

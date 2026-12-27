@@ -5,6 +5,7 @@ import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
 import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
 import { computeNodeSCC } from '../../compiler/scc.ts';
 import { emitAll, type EmitAllResult } from '../../emitters/emit.ts';
+import { optionSlotsEmitInput } from '../../emitters/option-slots.ts';
 import { emitThroughPin } from '../../emitters/pinned/__tests__/support.ts';
 import { stampStaticSpacing } from '../../emitters/templates.ts';
 import { printTypesInput } from '../../emitters/types.ts';
@@ -15,7 +16,9 @@ import { coerceText } from './emit-from.ts';
 import { evaluateTempGrammar } from './temp-grammar.ts';
 import { IR_STAND_IN } from './ir-stand-in.ts';
 
-export async function emitted(grammar: { rules: readonly string[]; options: string }): Promise<{ factories: string; loose: string; pkg: EmitAllResult }> {
+export type EmittedPackage = EmitAllResult & { readonly optionSlots: string | undefined };
+
+export async function emitted(grammar: { rules: readonly string[]; options: string }): Promise<{ factories: string; loose: string; pkg: EmittedPackage }> {
 	const raw = await evaluateTempGrammar({ extras: '/\\s/', rules: grammar.rules.join(', ') }, grammar.options);
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	nodeMap.scc = computeNodeSCC(nodeMap);
@@ -24,12 +27,13 @@ export async function emitted(grammar: { rules: readonly string[]; options: stri
 	const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
 	collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
 	const pkg = emitAll({ grammar: 'demo', nodeMap, generatedIdTables, joins: NO_JOINS, options: raw.options, renderAs: raw.renderAs, triviaKinds: [] });
-	return { factories: pkg.factories, loose: coerceText(pkg.from), pkg };
+	const optionSlots = optionSlotsEmitInput(nodeMap, kindEntries);
+	return { factories: pkg.factories, loose: coerceText(pkg.from), pkg: { ...pkg, optionSlots: optionSlots === undefined ? undefined : emitThroughPin('src/factories/option-slots.ts', optionSlots).text! } };
 }
 
 const flatSpecifiers = (text: string): string => text.replace(/from ['"](?:\.\.?\/)+([^'"]+)\.js['"]/g, "from './$1.ts'");
 
-export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<TypeCheckDiagnostic[]> {
+export async function typeProbe(pkg: EmittedPackage, probe: string): Promise<TypeCheckDiagnostic[]> {
 	return probeDiagnostics(
 		{
 			extends: join(REPO_ROOT, 'tsconfig.json'),
@@ -41,6 +45,7 @@ export async function typeProbe(pkg: EmitAllResult, probe: string): Promise<Type
 				'objects.ts': flatSpecifiers(pkg.factories),
 				'data.ts': flatSpecifiers(pkg.factoriesData),
 				'factories.ts': "export * from './objects.ts';",
+				...(pkg.optionSlots === undefined ? {} : { 'option-slots.ts': flatSpecifiers(pkg.optionSlots) }),
 				'from.ts': flatSpecifiers(coerceText(pkg.from)),
 				'raw.ts': flatSpecifiers(pkg.factoriesDispatch),
 				'ir.ts': IR_STAND_IN,

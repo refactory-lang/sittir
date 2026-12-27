@@ -2805,7 +2805,7 @@ export class Arena {
 			const held = decodeCell(this, items === undefined ? words[start + word]! : (items[item] ?? 0));
 			if (held.form === 'absent') continue;
 			const child = held.form === 'child' ? held.at : undefined;
-			const over = child !== undefined ? this.#spanIn(this.#sideUnder(child))?.span : held.form === 'leaf' ? this.#textSpan(held.text) : span;
+			const over = child !== undefined ? this.recordSpan(child) : held.form === 'leaf' ? this.#textSpan(held.text) : span;
 			if (over === undefined || over[edge] !== span[edge] || over.start === over.end) continue;
 			const own = this.#entriesSpan(at, this.#placedRow(this.#sideWordOf(child ?? at), child === undefined ? packedSite([word, item], this.format.nodeId) : 0, side) ?? 0);
 			if (own !== undefined && (held.form !== 'unit' || !isWithin(own, span))) return own[edge];
@@ -2881,7 +2881,7 @@ export class Arena {
 		const [old, now] = [decodeCell(this, was), decodeCell(this, is)];
 		if (old.form === 'text' && this.#isSameEntry(was, is)) return true;
 		if ((old.form !== 'child' && old.form !== 'leaf') || now.form === 'absent') return false;
-		const former = { leaf: old.form === 'leaf', kind: old.kind, over: this.#sliceAt(old, base), own: () => (old.form === 'child' && this.parsed(old.at) ? this.#spanIn(this.#sideUnder(old.at))?.span : undefined), stood: () => this.#positionIn(from, old), sides: () => (old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
+		const former = { leaf: old.form === 'leaf', kind: old.kind, over: this.#sliceAt(old, base), own: () => (old.form === 'child' && this.parsed(old.at) ? this.recordSpan(old.at) : undefined), stood: () => this.#positionIn(from, old), sides: () => (old.form === 'child' ? this.#sidesOf(old.at) : undefined) };
 		return rows.noteValue(word, item, former, { leaf: now.form !== 'child', kind: now.form === 'text' ? undefined : now.kind, over: this.#sliceAt(now, base) }, base.span, noted);
 	}
 

@@ -750,9 +750,9 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 });
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
-	python: ['declaration.function has no slot decorators', 'declaration.type.class has no slot decorators', 'expression.collection.tuple.bare.elements takes no expression.slice'],
+	python: ['expression.collection.tuple.bare.elements takes no expression.slice'],
 	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.type_parameter has no slot attributes'],
-	typescript: ['declaration.member.method has no slot attributes']
+	typescript: []
 };
 
 const holdsKept = (value: unknown): boolean =>
@@ -1164,7 +1164,7 @@ describe.each(STORAGES)('a word a build reads before it places it, in %s storage
 
 	it('names the slot a reserved lambda body is stated in', async () => {
 		using engine = await engineOf('python');
-		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("Lambda.body: 'class' is a reserved word");
+		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("LambdaExpressionInExpression.body: 'class' is a reserved word");
 	});
 });
 

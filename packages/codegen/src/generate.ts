@@ -20,7 +20,7 @@ import { bindingsPathIn, VOCABULARY_DIR } from './bindings/facts.ts';
 import { readVocabulary } from './bindings/vocabulary.ts';
 import { grammarInput } from './bindings/input.ts';
 import { vocabularyDiagnostics } from './bindings/derive.ts';
-import { unreadClaimText } from './bindings/routes.ts';
+import { uncapturedKindsText, unreadClaimText, unwrittenModifierText } from './bindings/routes.ts';
 import { emitPortable } from './emitters/overlays/portable/index.ts';
 import type { PortableTables } from './emitters/projection-input.ts';
 import type { EmitInputs, EmitModule } from './emitters/inputs/index.ts';
@@ -32,10 +32,12 @@ import { apiEmitInput, renderEngineEmitInput, spelledTriviaBuilders } from './em
 import { rootKindIds } from './emitters/wrap.ts';
 import { backendEmitInput } from './emitters/grammar-runtime.ts';
 import { emitAll } from './emitters/emit.ts';
+import { foldPlaceDiagnostics } from './emitters/types.ts';
 import { completeRenderModule, type RenderModuleBundle } from './emitters/render-module.ts';
 import { loadPackageIdTables } from './compiler/generated-metadata.ts';
 import { assertGrammarJsonInlineIntegrity } from './compiler/inline-sets.ts';
 import { DiagnosticSink, PICK_DIAGNOSTIC_CODES, type CompilerDiagnostic } from './types/diagnostics.ts';
+import { OPTION_SLOTS_FILE, optionSlotsEmitInput } from './emitters/option-slots.ts';
 import { nameRefusedWords, refusedWordsOf } from '@sittir/model/portable-table';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { REFUSED_WORDS_FILE } from '@sittir/model/grammars';
@@ -86,6 +88,7 @@ export interface GeneratedFiles {
 	portableTables: PortableTables | undefined;
 	portableBuild: string | undefined;
 	refusedWords: string | undefined;
+	optionSlots: string | undefined;
 	emitDiagnostics: readonly GrammarDiagnostic[];
 	is: string;
 	kindIds: string;
@@ -201,6 +204,8 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 		const routesInput = await grammarInput(cfg.grammar, raw, nodeModelData, bindingsPathIn(pkg.dir), vocabulary);
 		const vocabularyRecords = routesInput === undefined ? [] : vocabularyDiagnostics(routesInput);
 		assertGatePasses(vocabularyRecords, undefined, cfg.allowDiagnostics);
+		const misplaced = foldPlaceDiagnostics(nodeMap, cfg.grammar, emitted.kindEntries);
+		if (misplaced.length > 0) throw new GrammarDiagnosticError(misplaced, misplaced);
 		const portable = routesInput === undefined ? undefined : emitPortable(routesInput, nodeMap, emitted.kindEntries, emitted.templates.bodies);
 		const portableModule =
 			portable === undefined
@@ -241,6 +246,10 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 									? `${path}: the claim on ${kinds[0]} names no kind the grammar's model has, so nothing reads as ${path} through it`
 								: code === 'portable-claim-unread'
 									? `${path}: ${unreadClaimText({ kind: kinds[0]!, holder: holder!, line: line! })}`
+								: code === 'portable-kind-uncaptured'
+									? `${path}: ${uncapturedKindsText({ names: slots!, holder: holder!, slot: slot!, kinds, line: line! })}`
+								: code === 'portable-modifier-unwritten'
+									? `${path}: ${unwrittenModifierText({ kind: kinds[0]!, modifier: slot!, line: line! })}`
 								: code === 'portable-kind-unclaimed'
 									? `${path}.${slot}: ${kinds[0]} is seated here${(slots ?? []).length > 1 ? ` and at ${(slots ?? []).length - 1} other routes` : ''}, and no claim or container reads it, so a read of it carries the node`
 								: code === 'portable-kind-armless'
@@ -309,6 +318,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			draft === undefined
 				? undefined
 				: { emit: await completeRenderModule(draft.grammar, draft.emit, moduleText) };
+		const optionSlots = optionSlotsEmitInput(nodeMap, emitted.kindEntries);
 		const nativeCrate = nativeCrateInput(cfg.grammar, parserNameOf(grammarPackage(cfg.grammar)));
 		const result: GeneratedFiles = {
 			renderEngine,
@@ -342,6 +352,7 @@ export async function generate(cfg: GenerateConfig): Promise<GeneratedFiles> {
 			portableTables: portable === undefined ? undefined : { read: portable.read, build: portable.emit.table },
 			portableBuild: portableModule?.text,
 			refusedWords: refusedWords.lists.length === 0 ? undefined : await moduleText('src/refused-words.ts', REFUSED_WORDS_FILE, { lists: refusedWords.lists }),
+			optionSlots: optionSlots === undefined ? undefined : await moduleText('src/factories/option-slots.ts', OPTION_SLOTS_FILE, optionSlots),
 			portableMap: portable?.map,
 			emitDiagnostics: [...accessorClassDiagnostics(nodeMap, cfg.grammar, leadEffectsOf(raw.bindingEffects)), ...vocabularyRecords, ...portableDiagnostics, ...stalePortableExpectations, ...emitDiagnostics],
 			is,

@@ -34,7 +34,7 @@ describe.each(['object', 'arena'] as const)('an edit of a node with something in
 
 	it.each([
 		['typescript', 'no label', 'BreakStatement', 'label', 'for (;;) break/* c */;\n', 'l: for (;;) break l;\n'],
-		['java', 'no annotation', 'Dimensions', 'annotations', 'class A { int[/* c */] a; }\n', 'class A { int @B [] a; }\n'],
+		['java', 'no annotation', 'Dimension', 'attributes', 'class A { int a[/* c */]; }\n', 'class A { int a @B []; }\n'],
 		['csharp', 'no attribute', 'AccessorDeclaration', 'attributeLists', 'class A { int x { get/* c */; } }\n', 'class A { int x { [B] get; } }\n'],
 		['typescript', 'no statement', 'StatementBlock', 'statements', 'function f() {/* c */}\n', 'function f() { a; }\n']
 	])('%s: is refused with %s, when the edit gives one', async (grammar, _with, kind, slot, source, other) => {

@@ -45,7 +45,7 @@ describe('the line breaks that end a text are layout for a layout trivia kind, a
 
 	it.each([
 		['python', '    ', ['line_continuation_newline', 'line_continuation_nul', 'comment', ...LAYOUT_MEMBERS], ['comment']],
-		['go', '\t', ['source_file_text', 'import_spec_list_arm', 'comment_arm1', ...LAYOUT_MEMBERS], ['comment_arm1', '_interpreted_string_literal_content']],
+		['go', '\t', ['source_file_text', 'line_break', 'comment_line', ...LAYOUT_MEMBERS], ['comment_line', '_interpreted_string_literal_content']],
 		['csharp', '    ', ['preproc_if_text2', 'shebang_directive', 'comment_arm1', 'preproc_arg', ...LAYOUT_MEMBERS], ['shebang_directive', 'comment_arm1', 'preproc_arg', 'string_literal_content']],
 		['java', '    ', ['_line_terminator', 'line_comment', ...LAYOUT_MEMBERS], ['line_comment']],
 		['rust', '    ', ['shebang', ...RUST_COMMENTS, ...LAYOUT_MEMBERS], RUST_COMMENTS],

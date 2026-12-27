@@ -14,9 +14,9 @@ import type {
 	OmitEach,
 	WidenSlots
 } from '@sittir/types';
-import type { EngineHandle } from '@sittir/common/utils';
+import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';
+import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -1760,7 +1760,7 @@ export function buildMacroRules(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1782,7 +1782,7 @@ export function buildEnumVariantListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1809,7 +1809,7 @@ export function buildFieldDeclarationListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1840,7 +1840,7 @@ export function buildOrderedFieldDeclarationListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1871,7 +1871,7 @@ export function buildWherePredicates(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1895,7 +1895,7 @@ export function buildTypeParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1922,7 +1922,7 @@ export function buildUseClauses(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1933,7 +1933,7 @@ export function buildUseClauses(...args: unknown[]) {
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifierInExpression
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -1949,7 +1949,7 @@ function _buildUseClauses(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifierInExpression
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -1968,7 +1968,7 @@ export function buildParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1997,7 +1997,7 @@ export function buildUseBoundsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2021,7 +2021,7 @@ export function buildTypeArgumentsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2048,7 +2048,7 @@ export function buildArgumentsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2072,7 +2072,7 @@ export function buildFieldInitializerListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2099,7 +2099,7 @@ export function buildPatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2121,7 +2121,7 @@ export function buildStructPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2143,7 +2143,9 @@ function _buildStructPatternElements(
 }
 
 export function buildUseWildcardGroup(
-	value?: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
+	value?: Admit<
+		TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression
+	>
 ): T.UseWildcardGroup.Bound {
 	const { _path } = D.buildUseWildcardGroup$data(value);
 	return stageNode(TSKindId.UseWildcardGroup as const, { _path }) as unknown as T.UseWildcardGroup.Bound;
@@ -2165,7 +2167,7 @@ export function buildDynamicTypeElements(...args: unknown[]): T.DynamicTypeEleme
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifierInType
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2183,7 +2185,7 @@ export function buildAbstractTypeElements(...args: unknown[]): T.AbstractTypeEle
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifierInType
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2201,7 +2203,7 @@ export function buildBoundedTypeElements(...args: unknown[]): T.BoundedTypeEleme
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifierInType
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2222,7 +2224,7 @@ export function buildTupleTypeElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2257,7 +2259,7 @@ export function buildArrayExpressionListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2284,7 +2286,7 @@ export function buildTupleExpressionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2487,21 +2489,21 @@ export function buildReferenceExpressionBare(value: Admit<T.Expression>): T.Refe
 }
 
 export function buildImplItemPositiveClause(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
 ): T.ImplItemPositiveClause.Bound {
 	const { _trait } = D.buildImplItemPositiveClause$data(value);
 	return stageNode(TSKindId.ImplItemPositiveClause as const, { _trait }) as unknown as T.ImplItemPositiveClause.Bound;
 }
 
 export function buildImplItemNegativeClause(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
 ): T.ImplItemNegativeClause.Bound {
 	const { _trait } = D.buildImplItemNegativeClause$data(value);
 	return stageNode(TSKindId.ImplItemNegativeClause as const, { _trait }) as unknown as T.ImplItemNegativeClause.Bound;
 }
 
 export function buildVisibilityModifierPublicScopePath(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
 ): T.VisibilityModifierPublicScopePath.Bound {
 	const { _path } = D.buildVisibilityModifierPublicScopePath$data(value);
 	return stageNode(TSKindId.VisibilityModifierPublicScopePath as const, {
@@ -2826,7 +2828,12 @@ export function buildRangePatternBounded(
 
 export function buildRangePatternLowerBounded(
 	value: Admit<
-		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		| T.LiteralPattern
+		| TSKindId.SelfModule
+		| TSKindId.Super
+		| TSKindId.Crate
+		| T.Identifier
+		| T.QualifiedIdentifierInExpression
 	>
 ): T.RangePatternLowerBounded.Bound {
 	const { _start } = D.buildRangePatternLowerBounded$data(value);
@@ -2944,7 +2951,7 @@ export function buildMatchBlockArms(...args: unknown[]): T.MatchBlockArms.Bound 
 }
 
 export function buildParenthesizedTraitBound(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): T.ParenthesizedTraitBound.Bound {
 	const { _type } = D.buildParenthesizedTraitBound$data(value);
 	return stageNode(TSKindId.ParenthesizedTraitBound as const, { _type }) as unknown as T.ParenthesizedTraitBound.Bound;
@@ -3001,7 +3008,7 @@ export function buildTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3072,10 +3079,11 @@ export function buildAttributedTypeParameter(
 	}) as unknown as T.AttributedTypeParameter.Bound;
 }
 
-export function buildFloatLiteral(text: string | NumberBeside<TSKindId>): LeafLiteral<T.FloatLiteral.Bound['$type']> {
-	return stageLeaf(TSKindId.FloatLiteral as const, D.buildFloatLiteral$text(text)) as unknown as LeafLiteral<
-		T.FloatLiteral.Bound['$type']
-	>;
+export function buildFloatLiteral(
+	config: WidenSlots<T.FloatLiteral.Config, { content: NumberBeside<TSKindId> }>
+): T.FloatLiteral.Bound {
+	const { _content, _suffix } = D.buildFloatLiteral$data(config);
+	return stageNode(TSKindId.FloatLiteral as const, { _content, _suffix }) as unknown as T.FloatLiteral.Bound;
 }
 
 export function buildStringContent(text: string): LeafLiteral<T.StringContent.Bound['$type']> {
@@ -4153,6 +4161,8 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 				attributeItems: slots._attribute_item,
 				content: slots._content
 			} as never);
+		case 162 /* FloatLiteral */:
+			return R.buildFloatLiteral({ content: slots._content, suffix: slots._suffix } as never);
 		case 159 /* RawStringLiteralStart */:
 			return R.buildRawStringLiteralStart(slots._prefix as never, { hashes: slots._hashes, ...options } as never);
 		case 161 /* RawStringLiteralEnd */:
@@ -4454,6 +4464,7 @@ export function hasDraft(kind: number): boolean {
 		case 444 /* ArrayExpressionRepeat */:
 		case 445 /* ArrayExpressionList */:
 		case 446 /* AttributedTypeParameter */:
+		case 162 /* FloatLiteral */:
 		case 159 /* RawStringLiteralStart */:
 		case 161 /* RawStringLiteralEnd */:
 		case 447 /* TraitInterfaceDeclarationBody */:
@@ -4719,6 +4730,7 @@ export function holdsText(kind: number, slot: string): boolean {
 		case 142 /* IntegerLiteralHex */:
 		case 143 /* IntegerLiteralBinary */:
 		case 144 /* IntegerLiteralOctal */:
+		case 162 /* FloatLiteral */:
 			return slot === 'content' || slot === 'suffix';
 		case 159 /* RawStringLiteralStart */:
 			return slot === 'prefix' || slot === 'hashes';
@@ -4749,6 +4761,7 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 		case 142 /* IntegerLiteralHex */:
 		case 143 /* IntegerLiteralBinary */:
 		case 144 /* IntegerLiteralOctal */:
+		case 162 /* FloatLiteral */:
 			again('content');
 			again('suffix');
 			return;
@@ -5116,46 +5129,45 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 			return {
 				kind: 429 /* AttributedEnumVariant */,
 				content: 'enumVariant',
-				decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+				decorated: (node, holds) => holds(node, 'attributeItems', '_attribute_item', true)
 			};
 		case 341 /* FieldDeclarationListElements */:
 			return {
 				kind: 428 /* AttributedFieldDeclaration */,
 				content: 'fieldDeclaration',
-				decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+				decorated: (node, holds) => holds(node, 'attributeItems', '_attribute_item', true)
 			};
 		case 342 /* OrderedFieldDeclarationListElements */:
 			return {
 				kind: 432 /* AttributedOrderedField */,
 				content: 'type',
-				decorations: [
-					{ accessor: 'attributeItems', storage: '_attribute_item', many: true },
-					{ accessor: 'visibilityModifier', storage: '_visibility_modifier', many: false }
-				]
+				decorated: (node, holds) =>
+					holds(node, 'attributeItems', '_attribute_item', true) ||
+					holds(node, 'visibilityModifier', '_visibility_modifier', false)
 			};
 		case 344 /* TypeParametersElements */:
 			return {
 				kind: 446 /* AttributedTypeParameter */,
 				content: 'content',
-				decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+				decorated: (node, holds) => holds(node, 'attributeItems', '_attribute_item', true)
 			};
 		case 346 /* ParametersElements */:
 			return {
 				kind: 430 /* AttributedParameter */,
 				content: 'content',
-				decorations: [{ accessor: 'attributeItem', storage: '_attribute_item', many: false }]
+				decorated: (node, holds) => holds(node, 'attributeItem', '_attribute_item', false)
 			};
 		case 348 /* TypeArgumentsElements */:
 			return {
 				kind: 433 /* TypeArgument */,
 				content: 'content',
-				decorations: [{ accessor: 'traitBounds', storage: '_trait_bounds', many: false }]
+				decorated: (node, holds) => holds(node, 'traitBounds', '_trait_bounds', false)
 			};
 		case 349 /* ArgumentsElements */:
 			return {
 				kind: 431 /* Argument */,
 				content: 'expression',
-				decorations: [{ accessor: 'attributeItems', storage: '_attribute_item', many: true }]
+				decorated: (node, holds) => holds(node, 'attributeItems', '_attribute_item', true)
 			};
 	}
 	return undefined;
@@ -5270,6 +5282,8 @@ export function contentSlot(kind: number): string | undefined {
 			return 'matchBlockArms';
 		case 434 /* MatchBlockArms */:
 			return 'arms';
+		case 414 /* DelimTokenTreeParen */:
+			return 'tokens';
 		case 299 /* ClosureParameters */:
 			return 'parameters';
 	}
@@ -5292,8 +5306,6 @@ export function leafText(kind: number, text: string): string | undefined {
 			return D.buildLineCommentRegular$text(text);
 		case 407 /* BlockCommentRegular */:
 			return D.buildBlockCommentRegular$text(text);
-		case 162 /* FloatLiteral */:
-			return D.buildFloatLiteral$text(text);
 		case 157 /* StringContent */:
 			return D.buildStringContent$text(text);
 		case 160 /* RawStringLiteralContent */:

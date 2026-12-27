@@ -16,6 +16,7 @@ import { collectGeneratedKindEntries } from '../../dsl/symbol-table.ts';
 import { emittedTemplates } from './support/emitted-templates.ts';
 import { slot } from '@sittir/model/render-body';
 import { NO_JOINS } from '@sittir/model/join-seams';
+import { findEntryForKindName, findEntryForLiteralText } from '@sittir/model/symbol-table';
 import { CHOICE, FIELD, PATTERN, REPEAT1, SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { describe, expect, it } from 'vitest';
 import { preference } from '../../dsl/primitives/preference.ts';
@@ -30,8 +31,15 @@ import {
 import type { SeqRule, RenderRule } from '@sittir/model/rule';
 import type { GeneratedIdTables } from '../../dsl/symbol-table.ts';
 import { layoutNodes, makeNodeMapWith, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from '../../__tests__/helpers/linked.ts';
+import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { flatten } from '../../compiler/flatten.ts';
+import { collectKindEntries } from '../../compiler/model/kind-discriminant.ts';
+import { resolveRenderRules, whitespaceTextOf } from '../../compiler/model/render-rules.ts';
+import { collectSitePreferences } from '../../compiler/model/site-preferences.ts';
+import { computeNodeSCC } from '../../compiler/scc.ts';
 import { emitRenderModule } from '../render-module.ts';
+import { runTemplateEmitter, stampStaticSpacing } from '../templates.ts';
 import { nodeRsText } from './node-rs-text.ts';
 import { listViewOf } from './render-functions.ts';
 
@@ -287,5 +295,29 @@ describe('the list view of a separated list', () => {
 		const list = listViewOf(parts, 'render_branch_with_list_field');
 		expect(list).toMatchObject({ separator: '', leading: { mode: 'none' }, trailing: { mode: 'none' } });
 		expect(list.candidates).toBeUndefined();
+	});
+});
+
+describe('the edge after a list whose separators are kinds of their own', () => {
+	const rules = [
+		"source: ($) => seq('{', optional($.items), '}')",
+		"items: ($) => seq($.word, repeat(seq(choice($.line_end, ';'), $.word)), optional(choice($.line_end, ';')))",
+		'line_end: () => /\\n+/'
+	].join(', ');
+
+	it('holds one row for each separator, by the id of its kind', async () => {
+		const raw = await evaluateTempGrammar({ extras: '/ /', rules }, "options: { indent: preference(' '), items: { 'item:/separator/kind': preference('line_end'), after: preference('tight') } }");
+		const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
+		nodeMap.scc = computeNodeSCC(nodeMap);
+		const kindEntries = collectKindEntries(nodeMap, generatedIdTables);
+		const rulesConfig = { nodeMap, kindEntries, options: raw.options, whitespaceText: whitespaceTextOf(raw.renderAs, nodeMap) };
+		const renderRules = resolveRenderRules(rulesConfig, (spaced) => stampStaticSpacing(nodeMap, 'demo', spaced, kindEntries, NO_JOINS)).seamed;
+		collectSitePreferences({ nodeMap, kindEntries, renderRules, options: raw.options });
+		const templates = runTemplateEmitter({ grammar: 'demo', nodeMap, kindEntries, renderRules, joins: NO_JOINS });
+		const { optionsInput } = emitRenderModule('demo', templates, nodeMap, generatedIdTables, { renderRules, renderAs: raw.renderAs, options: raw.options, joins: NO_JOINS, envelopePins: {} });
+		const idOf = (text: string): number => (findEntryForKindName(kindEntries, text) ?? findEntryForLiteralText(kindEntries, text))!.id;
+		const site = optionsInput.spacingSites.findIndex(({ address }) => address === 'items_end');
+		const { afterBounds } = optionsInput.edgeSites[optionsInput.edgeRows[idOf('items')]!]!;
+		expect(afterBounds).toEqual(['word', ';', 'line_end'].map((text) => ({ next: idOf(text), marks: [{ at: 'flank', site }] })));
 	});
 });

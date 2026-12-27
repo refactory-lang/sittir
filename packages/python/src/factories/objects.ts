@@ -20,19 +20,20 @@ import type {
 	WidenSlots,
 	RefusedWordsAt
 } from '@sittir/types';
-import type { Held, EngineHandle, HoistHop, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
+import type { Held, EngineHandle, NodeData, ObjectLink, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	hasSlot,
 	hoistRead,
-	listElementsHop,
+	hoistThrough,
+	hoistElements,
+	ownerElements,
 	LIST_METHODS,
 	listIterator,
 	holdOwnedItems,
 	holdBuiltItems,
 	holdReadItems,
 	listItems,
-	ownerElements,
 	storedElements,
 	groupField,
 	refuseJSON,
@@ -48,11 +49,11 @@ import {
 	objectSlot,
 	objectSlots,
 	objectList,
-	objectHop,
 	ownedList,
 	listLength,
 	listOption,
 	readInterior,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	triviaWith,
@@ -76,9 +77,8 @@ import {
 import * as D from './data.js';
 
 import {
-	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
-	_reservedWords_buildIdentifier,
+	_isReserved_buildIdentifier,
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
@@ -139,9 +139,8 @@ import {
 	_slotRe_buildStringEnd_quote
 } from './data.js';
 export {
-	_reservedWordList_buildIdentifier,
 	type _ReservedWord_buildIdentifier,
-	_reservedWords_buildIdentifier,
+	_isReserved_buildIdentifier,
 	_leafRe_buildFormatSpecifierText,
 	_leafRe_buildTypeConversion,
 	_leafRe_buildIdentifier,
@@ -447,9 +446,14 @@ function _buildImportStatement(value: Admit<T.Names>): T.ImportStatement.Bound {
 	) as unknown as T.ImportStatement.Bound;
 }
 
-const objectImportStatement$names$hops: readonly HoistHop[] = [listElementsHop(undefined, 'names')];
 function objectImportStatement$names(this: Held): unknown {
-	return hoistRead(objectList(this, '_names', viewNode), objectImportStatement$names$hops, true);
+	return hoistRead(
+		objectList(this, '_names', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'names'));
+		},
+		true
+	);
 }
 function objectImportStatement$view(
 	data: NodeData,
@@ -734,7 +738,7 @@ export function buildImportList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -1570,9 +1574,14 @@ export function buildMatchStatement(config: T.MatchStatement.Config): T.MatchSta
 function objectMatchStatement$subject(this: Held): unknown {
 	return objectSlot(this, '_subject', viewNode);
 }
-const objectMatchStatement$body$hops: readonly HoistHop[] = [objectHop('alternatives', '_alternative', true, viewNode)];
 function objectMatchStatement$body(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_body', viewNode), objectMatchStatement$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'alternatives', '_alternative', true, viewNode);
+		},
+		true
+	);
 }
 function objectMatchStatement$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -1684,9 +1693,14 @@ export function buildCaseClause(config: T.CaseClause.Config): T.CaseClause.Bound
 function objectCaseClause$pattern(this: Held): unknown {
 	return objectSlot(this, '_pattern', viewNode);
 }
-const objectCaseClause$guard$hops: readonly HoistHop[] = [objectHop('condition', '_condition', false, viewNode)];
 function objectCaseClause$guard(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_guard', viewNode), objectCaseClause$guard$hops, false);
+	return hoistRead(
+		objectSlot(this, '_guard', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'condition', '_condition', false, viewNode);
+		},
+		false
+	);
 }
 function objectCaseClause$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -1761,9 +1775,14 @@ function objectForStatement$iterable(this: Held): unknown {
 function objectForStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-const objectForStatement$alternative$hops: readonly HoistHop[] = [objectHop('body', '_body', false, viewNode)];
 function objectForStatement$alternative(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_alternative', viewNode), objectForStatement$alternative$hops, false);
+	return hoistRead(
+		objectSlot(this, '_alternative', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'body', '_body', false, viewNode);
+		},
+		false
+	);
 }
 function objectForStatement$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -1835,9 +1854,14 @@ function objectWhileStatement$condition(this: Held): unknown {
 function objectWhileStatement$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-const objectWhileStatement$alternative$hops: readonly HoistHop[] = [objectHop('body', '_body', false, viewNode)];
 function objectWhileStatement$alternative(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_alternative', viewNode), objectWhileStatement$alternative$hops, false);
+	return hoistRead(
+		objectSlot(this, '_alternative', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'body', '_body', false, viewNode);
+		},
+		false
+	);
 }
 function objectWhileStatement$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -1905,13 +1929,23 @@ function objectTryStatement$body(this: Held): unknown {
 function objectTryStatement$handlers(this: Held): unknown {
 	return objectSlots(this, '_handlers', viewNode);
 }
-const objectTryStatement$elseClause$hops: readonly HoistHop[] = [objectHop('body', '_body', false, viewNode)];
 function objectTryStatement$elseClause(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_else_clause', viewNode), objectTryStatement$elseClause$hops, false);
+	return hoistRead(
+		objectSlot(this, '_else_clause', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'body', '_body', false, viewNode);
+		},
+		false
+	);
 }
-const objectTryStatement$finallyClause$hops: readonly HoistHop[] = [objectHop('body', '_body', false, viewNode)];
 function objectTryStatement$finallyClause(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_finally_clause', viewNode), objectTryStatement$finallyClause$hops, false);
+	return hoistRead(
+		objectSlot(this, '_finally_clause', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'body', '_body', false, viewNode);
+		},
+		false
+	);
 }
 function objectTryStatement$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -1971,9 +2005,14 @@ export function buildExceptClause(config: T.ExceptClause.Config): T.ExceptClause
 function objectExceptClause$group(this: Held): unknown {
 	return this[INPUT]._group;
 }
-const objectExceptClause$exception$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectExceptClause$exception(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_exception', viewNode), objectExceptClause$exception$hops, false);
+	return hoistRead(
+		objectSlot(this, '_exception', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectExceptClause$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -2209,19 +2248,32 @@ function objectFunctionDefinition$async(this: Held): unknown {
 function objectFunctionDefinition$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectFunctionDefinition$typeParameters$hops: readonly HoistHop[] = [listElementsHop('items', 'items')];
 function objectFunctionDefinition$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectFunctionDefinition$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['items']!(), 'items'));
+		},
+		true
+	);
 }
-const objectFunctionDefinition$parameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 function objectFunctionDefinition$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectFunctionDefinition$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectFunctionDefinition$returnType$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectFunctionDefinition$returnType(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_return_type', viewNode), objectFunctionDefinition$returnType$hops, false);
+	return hoistRead(
+		objectSlot(this, '_return_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectFunctionDefinition$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -2327,9 +2379,14 @@ function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bou
 	) as unknown as T.Parameters.Bound;
 }
 
-const objectParameters$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectParameters$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectParameters$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectParameters$view(
 	data: NodeData,
@@ -2468,11 +2525,12 @@ function _buildLambdaParameters(value: Admit<T.ParametersElements>): T.LambdaPar
 	) as unknown as T.LambdaParameters.Bound;
 }
 
-const objectLambdaParameters$parametersElements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectLambdaParameters$parametersElements(this: Held): unknown {
 	return hoistRead(
 		objectList(this, '_parameters_elements', viewNode),
-		objectLambdaParameters$parametersElements$hops,
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
 		true
 	);
 }
@@ -2850,13 +2908,23 @@ export function buildTypeAliasStatement(config: T.TypeAliasStatement.Config): T.
 function objectTypeAliasStatement$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectTypeAliasStatement$typeParameters$hops: readonly HoistHop[] = [listElementsHop('items', 'items')];
 function objectTypeAliasStatement$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectTypeAliasStatement$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['items']!(), 'items'));
+		},
+		true
+	);
 }
-const objectTypeAliasStatement$value$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectTypeAliasStatement$value(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_value', viewNode), objectTypeAliasStatement$value$hops, false);
+	return hoistRead(
+		objectSlot(this, '_value', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectTypeAliasStatement$view(
 	data: NodeData,
@@ -2933,9 +3001,14 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 function objectClassDefinition$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectClassDefinition$typeParameters$hops: readonly HoistHop[] = [listElementsHop('items', 'items')];
 function objectClassDefinition$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectClassDefinition$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['items']!(), 'items'));
+		},
+		true
+	);
 }
 function objectClassDefinition$bases(this: Held): unknown {
 	return objectSlot(this, '_bases', viewNode);
@@ -3039,12 +3112,16 @@ function _buildTypeParameter(value: Admit<T.Types>): T.TypeParameter.Bound {
 	) as unknown as T.TypeParameter.Bound;
 }
 
-const objectTypeParameter$types$hops: readonly HoistHop[] = [
-	objectHop('items', '_item', true, viewNode),
-	objectHop('content', '_content', false, viewNode)
-];
 function objectTypeParameter$types(this: Held): unknown {
-	return hoistRead(objectList(this, '_types', viewNode), objectTypeParameter$types$hops, true);
+	return hoistRead(
+		objectList(this, '_types', viewNode),
+		function (this: Held): unknown {
+			return hoistThrough(storedSlotRead(this, 'items', '_item', true, viewNode), function (this: Held): unknown {
+				return storedSlotRead(this, 'content', '_content', false, viewNode);
+			});
+		},
+		true
+	);
 }
 function objectTypeParameter$listRead(this: { readonly types: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.types(), 'items'), undefined);
@@ -3239,9 +3316,14 @@ function _buildArgumentList(value?: Admit<T.ArgumentListElements>): T.ArgumentLi
 	) as unknown as T.ArgumentList.Bound;
 }
 
-const objectArgumentList$arguments$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectArgumentList$arguments(this: Held): unknown {
-	return hoistRead(objectList(this, '_arguments', viewNode), objectArgumentList$arguments$hops, true);
+	return hoistRead(
+		objectList(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectArgumentList$view(
 	data: NodeData,
@@ -3335,11 +3417,14 @@ export function buildDecoratedDefinition(config: T.DecoratedDefinition.Config): 
 	) as unknown as T.DecoratedDefinition.Bound;
 }
 
-const objectDecoratedDefinition$decorators$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectDecoratedDefinition$decorators(this: Held): unknown {
-	return hoistRead(objectSlots(this, '_decorator', viewNode), objectDecoratedDefinition$decorators$hops, true);
+	return hoistRead(
+		objectSlots(this, '_decorator', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
+		true
+	);
 }
 function objectDecoratedDefinition$definition(this: Held): unknown {
 	return objectSlot(this, '_definition', viewNode);
@@ -3484,7 +3569,7 @@ export function buildExpressionList(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -3793,9 +3878,14 @@ export function buildCaseAsPattern(config: T.CaseAsPattern.Config): T.CaseAsPatt
 	) as unknown as T.CaseAsPattern.Bound;
 }
 
-const objectCaseAsPattern$casePattern$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectCaseAsPattern$casePattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_case_pattern', viewNode), objectCaseAsPattern$casePattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_case_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectCaseAsPattern$identifier(this: Held): unknown {
 	return objectSlot(this, '_identifier', viewNode);
@@ -3951,22 +4041,32 @@ export function buildDictPattern<V extends Admit<T.DictPatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -4010,9 +4110,14 @@ function _buildDictPattern(value?: Admit<T.DictPatternElements>): T.DictPattern.
 	) as unknown as T.DictPattern.Bound;
 }
 
-const objectDictPattern$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectDictPattern$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectDictPattern$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectDictPattern$view(
 	data: NodeData,
@@ -4150,9 +4255,14 @@ export function buildKeyValuePattern(
 function objectKeyValuePattern$key(this: Held): unknown {
 	return objectSlot(this, '_key', viewNode);
 }
-const objectKeyValuePattern$value$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectKeyValuePattern$value(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_value', viewNode), objectKeyValuePattern$value$hops, false);
+	return hoistRead(
+		objectSlot(this, '_value', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectKeyValuePattern$view(
 	data: NodeData,
@@ -4267,12 +4377,16 @@ export function buildClassPattern(config: T.ClassPattern.Config): T.ClassPattern
 function objectClassPattern$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectClassPattern$arguments$hops: readonly HoistHop[] = [
-	objectHop('items', '_item', true, viewNode),
-	objectHop('content', '_content', false, viewNode)
-];
 function objectClassPattern$arguments(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_arguments', viewNode), objectClassPattern$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return hoistThrough(storedSlotRead(this, 'items', '_item', true, viewNode), function (this: Held): unknown {
+				return storedSlotRead(this, 'content', '_content', false, viewNode);
+			});
+		},
+		true
+	);
 }
 function objectClassPattern$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -4300,23 +4414,21 @@ function objectClassPattern$view(data: NodeData, handle: EngineHandle | undefine
 }
 
 export function buildComplexPattern<
-	RealSlot extends T.ComplexPattern.Config['real'],
-	ImaginarySlot extends T.ComplexPattern.Config['imaginary']
->(
-	config: RefusingConfig<T.ComplexPattern.Config, { real: RealSlot; imaginary: ImaginarySlot }>
-): T.ComplexPattern.Bound;
+	LeftSlot extends T.ComplexPattern.Config['left'],
+	RightSlot extends T.ComplexPattern.Config['right']
+>(config: RefusingConfig<T.ComplexPattern.Config, { left: LeftSlot; right: RightSlot }>): T.ComplexPattern.Bound;
 export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexPattern.Bound {
 	currentHandle()?.admit?.(TSKindId.ComplexPattern, [config]);
-	const { _negative, _real, _operator, _imaginary } = D.buildComplexPattern$data(config);
+	const { _negative, _left, _operator, _right } = D.buildComplexPattern$data(config);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectComplexPattern$view(
 		{
 			$type: TSKindId.ComplexPattern as const,
 			_negative,
-			_real: placeSlot(handle, 'complex_pattern', 'real', start, '_real', _real),
+			_left: placeSlot(handle, 'complex_pattern', 'left', start, '_left', _left),
 			_operator,
-			_imaginary: placeSlot(handle, 'complex_pattern', 'imaginary', start, '_imaginary', _imaginary),
+			_right: placeSlot(handle, 'complex_pattern', 'right', start, '_right', _right),
 			$_layout: undefined
 		},
 		handle,
@@ -4327,14 +4439,14 @@ export function buildComplexPattern(config: T.ComplexPattern.Config): T.ComplexP
 function objectComplexPattern$negative(this: Held): unknown {
 	return this[INPUT]._negative;
 }
-function objectComplexPattern$real(this: Held): unknown {
-	return objectSlot(this, '_real', viewNode);
+function objectComplexPattern$left(this: Held): unknown {
+	return objectSlot(this, '_left', viewNode);
 }
 function objectComplexPattern$operator(this: Held): unknown {
 	return this[INPUT]._operator;
 }
-function objectComplexPattern$imaginary(this: Held): unknown {
-	return objectSlot(this, '_imaginary', viewNode);
+function objectComplexPattern$right(this: Held): unknown {
+	return objectSlot(this, '_right', viewNode);
 }
 function objectComplexPattern$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -4342,9 +4454,9 @@ function objectComplexPattern$view(data: NodeData, handle: EngineHandle | undefi
 		$link: route,
 		$with: undefined as unknown as object,
 		negative: objectComplexPattern$negative,
-		real: objectComplexPattern$real,
+		left: objectComplexPattern$left,
 		operator: objectComplexPattern$operator,
-		imaginary: objectComplexPattern$imaginary,
+		right: objectComplexPattern$right,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -4359,9 +4471,9 @@ function objectComplexPattern$view(data: NodeData, handle: EngineHandle | undefi
 	};
 	node.$with = {
 		negative: $with$negative,
-		real: $with$real,
+		left: $with$left,
 		operator: $with$operator,
-		imaginary: $with$imaginary,
+		right: $with$right,
 		[RECEIVER]: node
 	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, with: triviaWith, [RECEIVER]: node };
@@ -4389,7 +4501,7 @@ export function buildParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -4507,7 +4619,7 @@ export function buildPatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -4665,9 +4777,14 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 	) as unknown as T.TuplePattern.Bound;
 }
 
-const objectTuplePattern$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectTuplePattern$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectTuplePattern$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectTuplePattern$view(
 	data: NodeData,
@@ -4798,9 +4915,14 @@ function _buildListPattern(value?: Admit<T.Patterns>): T.ListPattern.Bound {
 	) as unknown as T.ListPattern.Bound;
 }
 
-const objectListPattern$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectListPattern$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectListPattern$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectListPattern$view(
 	data: NodeData,
@@ -4961,9 +5083,14 @@ export function buildTypedDefaultParameter(config: T.TypedDefaultParameter.Confi
 function objectTypedDefaultParameter$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectTypedDefaultParameter$type$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectTypedDefaultParameter$type(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type', viewNode), objectTypedDefaultParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectTypedDefaultParameter$default(this: Held): unknown {
 	return objectSlot(this, '_default', viewNode);
@@ -5518,9 +5645,14 @@ export function buildSubscript(config: T.Subscript.Config): T.Subscript.Bound {
 function objectSubscript$object(this: Held): unknown {
 	return objectSlot(this, '_object', viewNode);
 }
-const objectSubscript$index$hops: readonly HoistHop[] = [listElementsHop(undefined, 'elements')];
 function objectSubscript$index(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_index', viewNode), objectSubscript$index$hops, true);
+	return hoistRead(
+		objectSlot(this, '_index', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'elements'));
+		},
+		true
+	);
 }
 function objectSubscript$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -5697,9 +5829,14 @@ export function buildTypedParameter(config: T.TypedParameter.Config): T.TypedPar
 function objectTypedParameter$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectTypedParameter$type$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectTypedParameter$type(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type', viewNode), objectTypedParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectTypedParameter$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -5844,13 +5981,18 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 function objectGenericType$type(this: Held): unknown {
 	return objectSlot(this, '_type', viewNode);
 }
-const objectGenericType$typeParameter$hops: readonly HoistHop[] = [
-	objectHop('types', '_types', false, viewNode),
-	objectHop('items', '_item', true, viewNode),
-	objectHop('content', '_content', false, viewNode)
-];
 function objectGenericType$typeParameter(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameter', viewNode), objectGenericType$typeParameter$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameter', viewNode),
+		function (this: Held): unknown {
+			return hoistThrough(storedSlotRead(this, 'types', '_types', false, viewNode), function (this: Held): unknown {
+				return hoistThrough(storedSlotRead(this, 'items', '_item', true, viewNode), function (this: Held): unknown {
+					return storedSlotRead(this, 'content', '_content', false, viewNode);
+				});
+			});
+		},
+		true
+	);
 }
 function objectGenericType$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -5952,13 +6094,23 @@ export function buildConstrainedType(config: T.ConstrainedType.Config): T.Constr
 	) as unknown as T.ConstrainedType.Bound;
 }
 
-const objectConstrainedType$baseType$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectConstrainedType$baseType(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_base_type', viewNode), objectConstrainedType$baseType$hops, false);
+	return hoistRead(
+		objectSlot(this, '_base_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
-const objectConstrainedType$constraint$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectConstrainedType$constraint(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_constraint', viewNode), objectConstrainedType$constraint$hops, false);
+	return hoistRead(
+		objectSlot(this, '_constraint', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectConstrainedType$view(
 	data: NodeData,
@@ -6165,9 +6317,14 @@ function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
 	) as unknown as T.List.Bound;
 }
 
-const objectList$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectList$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectList$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectList$view(
 	data: NodeData,
@@ -6299,9 +6456,14 @@ function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
 	) as unknown as T.Set.Bound;
 }
 
-const objectSet$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectSet$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectSet$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectSet$view(
 	data: NodeData,
@@ -6428,9 +6590,14 @@ function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
 	) as unknown as T.Tuple.Bound;
 }
 
-const objectTuple$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectTuple$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectTuple$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectTuple$view(
 	data: NodeData,
@@ -6561,9 +6728,14 @@ function _buildDictionary(value?: Admit<T.DictionaryElements>): T.Dictionary.Bou
 	) as unknown as T.Dictionary.Bound;
 }
 
-const objectDictionary$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectDictionary$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectDictionary$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectDictionary$view(
 	data: NodeData,
@@ -6711,9 +6883,14 @@ export function buildListComprehension(config: T.ListComprehension.Config): T.Li
 function objectListComprehension$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-const objectListComprehension$clauses$hops: readonly HoistHop[] = [objectHop('contents', '_content', true, viewNode)];
 function objectListComprehension$clauses(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_clauses', viewNode), objectListComprehension$clauses$hops, true);
+	return hoistRead(
+		objectSlot(this, '_clauses', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectListComprehension$view(
 	data: NodeData,
@@ -6772,11 +6949,14 @@ export function buildDictionaryComprehension(
 function objectDictionaryComprehension$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-const objectDictionaryComprehension$clauses$hops: readonly HoistHop[] = [
-	objectHop('contents', '_content', true, viewNode)
-];
 function objectDictionaryComprehension$clauses(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_clauses', viewNode), objectDictionaryComprehension$clauses$hops, true);
+	return hoistRead(
+		objectSlot(this, '_clauses', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectDictionaryComprehension$view(
 	data: NodeData,
@@ -6833,9 +7013,14 @@ export function buildSetComprehension(config: T.SetComprehension.Config): T.SetC
 function objectSetComprehension$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-const objectSetComprehension$clauses$hops: readonly HoistHop[] = [objectHop('contents', '_content', true, viewNode)];
 function objectSetComprehension$clauses(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_clauses', viewNode), objectSetComprehension$clauses$hops, true);
+	return hoistRead(
+		objectSlot(this, '_clauses', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectSetComprehension$view(
 	data: NodeData,
@@ -6892,9 +7077,14 @@ export function buildGeneratorExpression(config: T.GeneratorExpression.Config): 
 function objectGeneratorExpression$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
 }
-const objectGeneratorExpression$clauses$hops: readonly HoistHop[] = [objectHop('contents', '_content', true, viewNode)];
 function objectGeneratorExpression$clauses(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_clauses', viewNode), objectGeneratorExpression$clauses$hops, true);
+	return hoistRead(
+		objectSlot(this, '_clauses', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'contents', '_content', true, viewNode);
+		},
+		true
+	);
 }
 function objectGeneratorExpression$view(
 	data: NodeData,
@@ -7002,7 +7192,7 @@ export function buildCollectionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -7759,7 +7949,7 @@ export function buildSimpleStatementsElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -7877,7 +8067,7 @@ export function buildWithClauseWithItems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -7905,9 +8095,14 @@ function _buildWithClauseWithItems(
 	) as unknown as T.WithClauseWithItems.Bound;
 }
 
-const objectWithClauseWithItems$items$hops: readonly HoistHop[] = [objectHop('value', '_value', false, viewNode)];
 function objectWithClauseWithItems$items(this: Held): unknown {
-	return hoistRead(objectSlots(this, '_item', viewNode), objectWithClauseWithItems$items$hops, true);
+	return hoistRead(
+		objectSlots(this, '_item', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'value', '_value', false, viewNode);
+		},
+		true
+	);
 }
 function objectWithClauseWithItems$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -7995,7 +8190,7 @@ export function buildTypes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -8023,9 +8218,14 @@ function _buildTypes(
 	) as unknown as T.Types.Bound;
 }
 
-const objectTypes$items$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectTypes$items(this: Held): unknown {
-	return hoistRead(objectSlots(this, '_item', viewNode), objectTypes$items$hops, true);
+	return hoistRead(
+		objectSlots(this, '_item', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		true
+	);
 }
 function objectTypes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -8129,7 +8329,7 @@ export function buildArgumentListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -8231,18 +8431,18 @@ function objectArgumentListElements$view(
 	return node;
 }
 
-export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildListPatternCasePatterns>;
-export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildListPatternCasePatterns<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildListPatternCasePatterns>;
 export function buildListPatternCasePatterns<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -8253,16 +8453,16 @@ export function buildListPatternCasePatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
 	return _buildListPatternCasePatterns(elements, options);
 }
 function _buildListPatternCasePatterns(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.ListPatternCasePatterns.Bound {
 	currentHandle()?.admit?.(TSKindId.ListPatternCasePatterns, elements);
@@ -8352,19 +8552,29 @@ function objectListPatternCasePatterns$view(
 }
 
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	A extends [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildDictPatternElements>;
 export function buildDictPatternElements<
-	V extends ListItems<[...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>]>
+	V extends ListItems<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>]
+	>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -8375,19 +8585,20 @@ export function buildDictPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as [
-		...Admit<T.KeyValuePattern>[],
-		Admit<T.KeyValuePattern | T.SplatPatternDictionary>
-	];
+	const elements = restItems(given) as unknown as
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>];
 	return _buildDictPatternElements(elements, options);
 }
 function _buildDictPatternElements(
-	elements: [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.SplatPatternDictionary>],
+	elements:
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPatternInCase>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.DictPatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.DictPatternElements, elements);
@@ -8496,7 +8707,7 @@ export function buildSubscripts(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -8614,7 +8825,7 @@ export function buildDictionaryElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -8816,9 +9027,14 @@ function _buildTypeParams(value: Admit<T.TypeParamsItems>): T.TypeParams.Bound {
 	) as unknown as T.TypeParams.Bound;
 }
 
-const objectTypeParams$items$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectTypeParams$items(this: Held): unknown {
-	return hoistRead(objectList(this, '_items', viewNode), objectTypeParams$items$hops, true);
+	return hoistRead(
+		objectList(this, '_items', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectTypeParams$view(
 	data: NodeData,
@@ -8903,7 +9119,7 @@ export function buildTypeParamsItems(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -9021,7 +9237,7 @@ export function buildTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -9145,7 +9361,7 @@ export function buildTupleElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -9245,18 +9461,18 @@ function objectTupleElements$view(
 	return node;
 }
 
-export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
 export function buildCaseTuplePatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildCaseTuplePatternElements>;
-export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePatternElements<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePatternElements>;
 export function buildCaseTuplePatternElements<
-	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
@@ -9267,16 +9483,16 @@ export function buildCaseTuplePatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>;
 	return _buildCaseTuplePatternElements(elements, options);
 }
 function _buildCaseTuplePatternElements(
-	elements: NonEmptyArray<Admit<T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.CaseTuplePatternElements.Bound {
 	currentHandle()?.admit?.(TSKindId.CaseTuplePatternElements, elements);
@@ -9385,7 +9601,7 @@ export function buildPrintArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -9503,7 +9719,7 @@ export function buildPrintChevronArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -9624,15 +9840,23 @@ export function buildPrintStatementChevron(config: T.PrintStatementChevron.Confi
 	) as unknown as T.PrintStatementChevron.Bound;
 }
 
-const objectPrintStatementChevron$chevron$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectPrintStatementChevron$chevron(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_chevron', viewNode), objectPrintStatementChevron$chevron$hops, false);
+	return hoistRead(
+		objectSlot(this, '_chevron', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
+		false
+	);
 }
-const objectPrintStatementChevron$arguments$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectPrintStatementChevron$arguments(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_arguments', viewNode), objectPrintStatementChevron$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectPrintStatementChevron$view(
 	data: NodeData,
@@ -9724,9 +9948,14 @@ function _buildPrintStatementPlain(value: Admit<T.PrintArguments>): T.PrintState
 	) as unknown as T.PrintStatementPlain.Bound;
 }
 
-const objectPrintStatementPlain$arguments$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectPrintStatementPlain$arguments(this: Held): unknown {
-	return hoistRead(objectList(this, '_arguments', viewNode), objectPrintStatementPlain$arguments$hops, true);
+	return hoistRead(
+		objectList(this, '_arguments', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectPrintStatementPlain$view(
 	data: NodeData,
@@ -9813,7 +10042,7 @@ export function buildClassPatternArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -9841,9 +10070,14 @@ function _buildClassPatternArguments(
 	) as unknown as T.ClassPatternArguments.Bound;
 }
 
-const objectClassPatternArguments$items$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectClassPatternArguments$items(this: Held): unknown {
-	return hoistRead(objectSlots(this, '_item', viewNode), objectClassPatternArguments$items$hops, true);
+	return hoistRead(
+		objectSlots(this, '_item', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		true
+	);
 }
 function objectClassPatternArguments$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -11606,9 +11840,14 @@ function _buildParenthesizedImportList(value: Admit<T.ImportList>): T.Parenthesi
 	) as unknown as T.ParenthesizedImportList.Bound;
 }
 
-const objectParenthesizedImportList$importList$hops: readonly HoistHop[] = [listElementsHop(undefined, 'names')];
 function objectParenthesizedImportList$importList(this: Held): unknown {
-	return hoistRead(objectList(this, '_import_list', viewNode), objectParenthesizedImportList$importList$hops, true);
+	return hoistRead(
+		objectList(this, '_import_list', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'names'));
+		},
+		true
+	);
 }
 function objectParenthesizedImportList$view(
 	data: NodeData,
@@ -11763,11 +12002,14 @@ export function buildAssignmentUninitialized(
 function objectAssignmentUninitialized$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectAssignmentUninitialized$type$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectAssignmentUninitialized$type(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type', viewNode), objectAssignmentUninitialized$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectAssignmentUninitialized$view(
 	data: NodeData,
@@ -11830,9 +12072,14 @@ export function buildAssignmentTyped(config: T.AssignmentTyped.Config): T.Assign
 function objectAssignmentTyped$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectAssignmentTyped$type$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectAssignmentTyped$type(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type', viewNode), objectAssignmentTyped$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectAssignmentTyped$value(this: Held): unknown {
 	return objectSlot(this, '_value', viewNode);
@@ -11887,7 +12134,7 @@ export function buildExpressionStatementTuple(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12005,7 +12252,7 @@ export function buildWithClauseBare(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -12033,9 +12280,14 @@ function _buildWithClauseBare(
 	) as unknown as T.WithClauseBare.Bound;
 }
 
-const objectWithClauseBare$items$hops: readonly HoistHop[] = [objectHop('value', '_value', false, viewNode)];
 function objectWithClauseBare$items(this: Held): unknown {
-	return hoistRead(objectSlots(this, '_item', viewNode), objectWithClauseBare$items$hops, true);
+	return hoistRead(
+		objectSlots(this, '_item', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'value', '_value', false, viewNode);
+		},
+		true
+	);
 }
 function objectWithClauseBare$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), undefined);
@@ -12166,12 +12418,16 @@ function _buildWithClauseParenthesized(value: Admit<T.WithClauseWithItems>): T.W
 	) as unknown as T.WithClauseParenthesized.Bound;
 }
 
-const objectWithClauseParenthesized$withItems$hops: readonly HoistHop[] = [
-	objectHop('items', '_item', true, viewNode),
-	objectHop('value', '_value', false, viewNode)
-];
 function objectWithClauseParenthesized$withItems(this: Held): unknown {
-	return hoistRead(objectList(this, '_with_items', viewNode), objectWithClauseParenthesized$withItems$hops, true);
+	return hoistRead(
+		objectList(this, '_with_items', viewNode),
+		function (this: Held): unknown {
+			return hoistThrough(storedSlotRead(this, 'items', '_item', true, viewNode), function (this: Held): unknown {
+				return storedSlotRead(this, 'value', '_value', false, viewNode);
+			});
+		},
+		true
+	);
 }
 function objectWithClauseParenthesized$listRead(this: { readonly withItems: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.withItems(), 'items'), undefined);
@@ -12301,9 +12557,14 @@ function _buildSuiteInline(value: Admit<T.SimpleStatementsElements | Admit<T.Sim
 	) as unknown as T.SuiteInline.Bound;
 }
 
-const objectSuiteInline$statements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectSuiteInline$statements(this: Held): unknown {
-	return hoistRead(objectList(this, '_statements', viewNode), objectSuiteInline$statements$hops, true);
+	return hoistRead(
+		objectList(this, '_statements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectSuiteInline$view(
 	data: NodeData,
@@ -12421,9 +12682,14 @@ function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
 	) as unknown as T.SuiteBlock.Bound;
 }
 
-const objectSuiteBlock$block$hops: readonly HoistHop[] = [objectHop('statements', '_statements', true, viewNode)];
 function objectSuiteBlock$block(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_block', viewNode), objectSuiteBlock$block$hops, true);
+	return hoistRead(
+		objectSlot(this, '_block', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
+		true
+	);
 }
 function objectSuiteBlock$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
@@ -12700,18 +12966,18 @@ export function buildCaseListPattern(): T.EmptyCaseListPattern;
 export function buildCaseListPattern<V extends Admit<T.ListPatternCasePatterns>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseListPattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
-export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
 export function buildCaseListPattern(...args: unknown[]) {
@@ -12758,9 +13024,14 @@ function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.Case
 	) as unknown as T.CaseListPattern.Bound;
 }
 
-const objectCaseListPattern$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectCaseListPattern$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectCaseListPattern$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectCaseListPattern$view(
 	data: NodeData,
@@ -12835,18 +13106,18 @@ export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern<V extends Admit<T.CaseTuplePatternElements>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>(
+export function buildCaseTuplePattern<A extends NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
-export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SplatPatternList>>>>(
+export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPatternInCase>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
 export function buildCaseTuplePattern(...args: unknown[]) {
@@ -12893,9 +13164,14 @@ function _buildCaseTuplePattern(value?: Admit<T.CaseTuplePatternElements>): T.Ca
 	) as unknown as T.CaseTuplePattern.Bound;
 }
 
-const objectCaseTuplePattern$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 function objectCaseTuplePattern$elements(this: Held): unknown {
-	return hoistRead(objectList(this, '_elements', viewNode), objectCaseTuplePattern$elements$hops, true);
+	return hoistRead(
+		objectList(this, '_elements', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function objectCaseTuplePattern$view(
 	data: NodeData,
@@ -13017,11 +13293,14 @@ function _buildCaseParenthesizedPattern(value: Admit<T.CasePattern>): T.CasePare
 	) as unknown as T.CaseParenthesizedPattern.Bound;
 }
 
-const objectCaseParenthesizedPattern$pattern$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectCaseParenthesizedPattern$pattern(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_pattern', viewNode), objectCaseParenthesizedPattern$pattern$hops, false);
+	return hoistRead(
+		objectSlot(this, '_pattern', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectCaseParenthesizedPattern$view(
 	data: NodeData,
@@ -13077,9 +13356,14 @@ export function buildTypeParamTypeVar(config: T.TypeParamTypeVar.Config): T.Type
 function objectTypeParamTypeVar$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectTypeParamTypeVar$bounds$hops: readonly HoistHop[] = [objectHop('content', '_content', false, viewNode)];
 function objectTypeParamTypeVar$bounds(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_bounds', viewNode), objectTypeParamTypeVar$bounds$hops, false);
+	return hoistRead(
+		objectSlot(this, '_bounds', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectTypeParamTypeVar$view(
 	data: NodeData,
@@ -13208,11 +13492,11 @@ function objectTypeParamParamSpec$view(
 	return node;
 }
 
-export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.ListSplatPattern>>>(
+export function buildParenthesizedPattern<V extends Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>>(
 	value: V & RefuseUndeclared<V, RefusedWordsAt<T.ParenthesizedPattern, 'pattern'>>
 ): T.ParenthesizedPattern.Bound;
 export function buildParenthesizedPattern(
-	value: Admit<Exclude<T.Pattern, T.ListSplatPattern>>
+	value: Admit<Exclude<T.Pattern, T.SpreadPatternInTarget>>
 ): T.ParenthesizedPattern.Bound {
 	const { _pattern } = D.buildParenthesizedPattern$data(value);
 	const handle = currentHandle();
@@ -13279,7 +13563,7 @@ export function buildNames(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -13590,23 +13874,32 @@ export function buildConstructorDeclaration(config: T.ConstructorDeclaration.Con
 function objectConstructorDeclaration$async(this: Held): unknown {
 	return this[INPUT]._async;
 }
-const objectConstructorDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('items', 'items')];
 function objectConstructorDeclaration$typeParameters(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_type_parameters', viewNode),
-		objectConstructorDeclaration$typeParameters$hops,
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['items']!(), 'items'));
+		},
 		true
 	);
 }
-const objectConstructorDeclaration$parameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 function objectConstructorDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectConstructorDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectConstructorDeclaration$returnType$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectConstructorDeclaration$returnType(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_return_type', viewNode), objectConstructorDeclaration$returnType$hops, false);
+	return hoistRead(
+		objectSlot(this, '_return_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectConstructorDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -13811,13 +14104,12 @@ function _buildSuiteBlockClassDeclaration(value?: Admit<T.BlockClassDeclaration>
 	) as unknown as T.SuiteBlockClassDeclaration.Bound;
 }
 
-const objectSuiteBlockClassDeclaration$blockClassDeclaration$hops: readonly HoistHop[] = [
-	objectHop('statements', '_statements', true, viewNode)
-];
 function objectSuiteBlockClassDeclaration$blockClassDeclaration(this: Held): unknown {
 	return hoistRead(
 		objectSlot(this, '_block_class_declaration', viewNode),
-		objectSuiteBlockClassDeclaration$blockClassDeclaration$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'statements', '_statements', true, viewNode);
+		},
 		true
 	);
 }
@@ -13891,13 +14183,12 @@ export function buildDecoratedDefinitionClassDeclaration(
 	) as unknown as T.DecoratedDefinitionClassDeclaration.Bound;
 }
 
-const objectDecoratedDefinitionClassDeclaration$decorators$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false, viewNode)
-];
 function objectDecoratedDefinitionClassDeclaration$decorators(this: Held): unknown {
 	return hoistRead(
 		objectSlots(this, '_decorator', viewNode),
-		objectDecoratedDefinitionClassDeclaration$decorators$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false, viewNode);
+		},
 		true
 	);
 }
@@ -13933,20 +14224,20 @@ function objectDecoratedDefinitionClassDeclaration$view(
 	return node;
 }
 
-export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>(
+export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>(
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: V }, TSKindId.BareTuplePattern, T.FoldFacts>;
-export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>(
+export function buildBareTuplePattern<A extends NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
 ): FoldBuilt<{ readonly elements: A }, TSKindId.BareTuplePattern, T.FoldFacts>;
 export function buildBareTuplePattern<
-	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>>
 >(
 	options: ListOptions<{ delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }>,
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.BareTuplePattern, 'elements'>>
@@ -13957,16 +14248,18 @@ export function buildBareTuplePattern(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
-	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>;
+	const elements = restItems(given) as unknown as NonEmptyArray<
+		Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>
+	>;
 	return _buildBareTuplePattern(elements, options);
 }
 function _buildBareTuplePattern(
-	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SplatPatternList>>,
+	elements: NonEmptyArray<Admit<T.Pattern | T.CasePattern | T.SpreadPatternInCase>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): T.BareTuplePattern.Bound {
 	currentHandle()?.admit?.(TSKindId.BareTuplePattern, elements);
@@ -14225,9 +14518,16 @@ export function buildLambdaExpression(config: T.LambdaExpression.Config): T.Lamb
 	) as unknown as T.LambdaExpression.Bound;
 }
 
-const objectLambdaExpression$parameters$hops: readonly HoistHop[] = [listElementsHop('parametersElements', 'items')];
 function objectLambdaExpression$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectLambdaExpression$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['parametersElements']!(), 'items')
+			);
+		},
+		true
+	);
 }
 function objectLambdaExpression$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -14400,19 +14700,32 @@ function objectMethodDeclaration$async(this: Held): unknown {
 function objectMethodDeclaration$name(this: Held): unknown {
 	return objectSlot(this, '_name', viewNode);
 }
-const objectMethodDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('items', 'items')];
 function objectMethodDeclaration$typeParameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters', viewNode), objectMethodDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['items']!(), 'items'));
+		},
+		true
+	);
 }
-const objectMethodDeclaration$parameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 function objectMethodDeclaration$parameters(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_parameters', viewNode), objectMethodDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters', viewNode),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectMethodDeclaration$returnType$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false, viewNode)
-];
 function objectMethodDeclaration$returnType(this: Held): unknown {
-	return hoistRead(objectSlot(this, '_return_type', viewNode), objectMethodDeclaration$returnType$hops, false);
+	return hoistRead(
+		objectSlot(this, '_return_type', viewNode),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false, viewNode);
+		},
+		false
+	);
 }
 function objectMethodDeclaration$body(this: Held): unknown {
 	return objectSlot(this, '_body', viewNode);
@@ -15124,9 +15437,6 @@ export function $with$quote(this: WithMembers, ...args: unknown[]): unknown {
 }
 export function $with$radixPrefix(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'radixPrefix', args);
-}
-export function $with$real(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'real', args);
 }
 export function $with$resources(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'resources', args);

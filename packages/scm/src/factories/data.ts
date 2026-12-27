@@ -149,7 +149,7 @@ export function buildNegatedField$data(value: Admit<T.Identifier>): Pick<T.Negat
 
 export function buildPredicate$data(
 	config: T.Predicate.Config,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>
+	buildParameters: (...args: any[]) => T.Parameters.Bound
 ): Pick<T.Predicate, '_prefix' | '_name' | '_type' | '_parameters'> {
 	const _prefix = kindIdStorage<NonNullable<T.Predicate['_prefix']>>(config.prefix);
 	const _name = config.name;

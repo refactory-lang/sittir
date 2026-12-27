@@ -115,7 +115,7 @@ describe('the sides of a parsed node come from its tree', () => {
 		statementAt(root, 0, 0).$update((draft) => {
 			draft.$trivia.with({ leading: ['// w'] });
 		});
-		expect(functionAt(root, 0).$with.name(build.identifier('h')).$render()).toBe('function h() {\n  // w\n  a();\n}\n');
+		expect(functionAt(root, 0).$with.name(build.identifier('h')).$render()).toBe('function h() {\n  // w\n  a();\n}');
 	});
 
 	it('reads a side as equal entries that are not the same object', () => {

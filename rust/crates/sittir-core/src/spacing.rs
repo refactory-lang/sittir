@@ -233,6 +233,9 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     own_gap: bool,
     inner: &'a mut O,
     last: Option<char>,
+    /// How many line breaks in a row end the written text. Each counts
+    /// toward the next gap's own (`flush_seam`).
+    line_breaks: u8,
     word: &'a WordMatcher,
     table: Option<&'a crate::render::WhitespaceTable>,
     indent: &'a str,
@@ -482,6 +485,7 @@ fn starts_with_break(s: &[u8]) -> bool {
 /// own and put back after.
 struct HeldContext {
     last: Option<char>,
+    line_breaks: u8,
     indent_pending: bool,
     indent_armed: bool,
     seam: Option<SeamRank>,
@@ -872,6 +876,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         Self {
             inner,
             last: None,
+            line_breaks: 0,
             word,
             table: None,
             indent: "",
@@ -1509,6 +1514,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     fn hold_context(&mut self) -> HeldContext {
         HeldContext {
             last: self.last.take(),
+            line_breaks: std::mem::take(&mut self.line_breaks),
             indent_pending: std::mem::replace(&mut self.indent_pending, false),
             indent_armed: self.depth.levels(self.sources).arm(false),
             seam: self.seam.take(),
@@ -1528,6 +1534,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     fn restore_context(&mut self, held: HeldContext) {
         self.last = held.last;
+        self.line_breaks = held.line_breaks;
         self.indent_pending = held.indent_pending;
         self.depth.levels(self.sources).arm(held.indent_armed);
         self.seam = held.seam;
@@ -1616,6 +1623,17 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         self.write_as(s, Write::Layout);
     }
 
+    /// Records what the text just written ends with: its last character, and
+    /// the line breaks in a row, those before it included where it is all
+    /// line breaks.
+    fn note_written(&mut self, s: &[u8]) {
+        let Some((last, _)) = crate::utf8::last_char(s) else { return };
+        let (breaks, only_breaks) = crate::line_endings::ending_breaks(s);
+        let before = if only_breaks { self.line_breaks } else { 0 };
+        self.line_breaks = before.saturating_add(breaks);
+        self.last = Some(last);
+    }
+
     /// `write_text`, as `how` says: a resolved gap reaches the output even
     /// when it spells nothing.
     fn write_as(&mut self, s: &[u8], how: Write<'_>) {
@@ -1651,7 +1669,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             }
         }
         self.emit_as(s, how);
-        self.last = crate::utf8::last_char(s).map(|(char, _)| char);
+        self.note_written(s);
         if self.last.is_some_and(|c| !c.is_whitespace()) {
             self.joins_next = self.join_at.next;
         }
@@ -1717,11 +1735,13 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
         }
         let breaks = payload.pick.breaks();
         if self.last == Some('\n') && breaks && flank.is_none() {
-            payload.pick = payload.pick.without_first_break();
-            payload.set = payload.pick;
-            if payload.pick.is_empty() {
-                return true;
+            for _ in 0..self.line_breaks {
+                payload.pick = payload.pick.without_first_break();
+                if payload.pick.is_empty() {
+                    return true;
+                }
             }
+            payload.set = payload.pick;
         }
         if template {
             self.flushed_template = Some(payload.set);
@@ -2396,7 +2416,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             self.inner.trailing_if_broken(token, admits_break);
         } else {
             self.emit(token.as_bytes());
-            self.last = token.chars().next_back().or(self.last);
+            self.note_written(token.as_bytes());
         }
         Ok(())
     }
@@ -4284,6 +4304,26 @@ mod strength_tests {
                 assert_eq!(seated, format!("a {text}{written}b"), "{text} before {gap:?}");
             }
         }
+    }
+
+    #[test]
+    fn every_line_break_the_text_before_a_gap_ends_with_counts_toward_it() {
+        let after = |texts: &[&str], gap: LayoutKinds| {
+            render(|w| {
+                for text in texts {
+                    w.text(text).unwrap();
+                }
+                w.seam(gap);
+                w.text("b").unwrap();
+            })
+        };
+        for texts in [&["a\n\n"][..], &["a\n", "\n"][..]] {
+            assert_eq!(after(texts, LayoutKinds::NEWLINE), "a\n\nb", "{texts:?}");
+            assert_eq!(after(texts, LayoutKinds::BLANKLINE), "a\n\nb", "{texts:?}");
+            assert_eq!(after(texts, LayoutKinds::DOUBLE_BLANKLINE), "a\n\n\nb", "{texts:?}");
+        }
+        assert_eq!(after(&["a\n"], LayoutKinds::BLANKLINE), "a\n\nb");
+        assert_eq!(after(&["a\n\n", "c\n"], LayoutKinds::BLANKLINE), "a\n\nc\n\nb");
     }
 
     #[test]

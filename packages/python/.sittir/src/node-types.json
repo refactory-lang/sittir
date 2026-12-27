@@ -1667,7 +1667,7 @@
     "type": "complex_pattern",
     "named": true,
     "fields": {
-      "imaginary": {
+      "left": {
         "multiple": false,
         "required": true,
         "types": [
@@ -1705,7 +1705,7 @@
           }
         ]
       },
-      "real": {
+      "right": {
         "multiple": false,
         "required": true,
         "types": [

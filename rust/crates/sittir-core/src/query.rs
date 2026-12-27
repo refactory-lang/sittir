@@ -456,13 +456,14 @@ fn slot_hits(nodes: &mut dyn Nodes<'_>, at: &Kid, ctx: &QueryCtx<'_>, slots: &Sl
 
 /// The own text of the kind `kind`, where the source's bytes are not it: a
 /// node `kid` of a tree with an empty span, as a word of no width
-/// (typescript's automatic semicolon, go's end of file) or one the parser
-/// added to broken code (`MISSING`) is, and a word with an `ERROR` between
+/// (typescript's automatic semicolon) or one the parser added to broken code
+/// (`MISSING`) is, a word of blank space, which has as many line breaks as
+/// the source gives it (go's `line_break`), and a word with an `ERROR` between
 /// its tokens. None for any other node, whose text is its bytes, and for a
 /// kind with no text of its own. A record's unit has this text always. A
 /// tree with no error in it answers from its root's facts.
 fn own_text(nodes: &mut dyn Nodes<'_>, kid: &Kid, kind: crate::types::KindId, ctx: &QueryCtx<'_>) -> Option<Vec<u8>> {
-    let spelled = kid.start != kid.end && !(nodes.holds_error(crate::types::NodeIndex::ROOT) && nodes.holds_error(kid.index));
+    let spelled = kid.start != kid.end && !ctx.source[kid.start as usize].is_ascii_whitespace() && !(nodes.holds_error(crate::types::NodeIndex::ROOT) && nodes.holds_error(kid.index));
     if spelled {
         return None;
     }

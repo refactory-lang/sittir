@@ -29,8 +29,8 @@ interface Case {
 const CASES: readonly Case[] = [
 	{ grammar: 'typescript', label: "an object type's members", source: 'type S = {\n  a: number\n  b: string\n}\n', kind: 'ObjectType', slot: 'members' },
 	{ grammar: 'typescript', label: "an interface's members", source: 'interface I {\n  a(): void\n  b: string\n}\n', kind: 'InterfaceBody', slot: 'members' },
-	{ grammar: 'go', label: "a constant group's rows", source: 'package main\n\nconst (\n\ta = 1\n\tb = 2\n)\n', kind: 'ConstDeclarationArm', slot: 'constSpecs' },
-	{ grammar: 'go', label: "a type group's rows", source: 'package main\n\ntype (\n\ta b\n\tc d\n)\n', kind: 'TypeDeclarationGroup', slot: 'elements' }
+	{ grammar: 'go', label: "a constant group's rows", source: 'package main\n\nconst (\n\ta = 1\n\tb = 2\n)\n', kind: 'ConstSpecList', slot: 'constSpecs' },
+	{ grammar: 'go', label: "a type group's rows", source: 'package main\n\ntype (\n\ta b\n\tc d\n)\n', kind: 'TypeSpecList', slot: 'typeSpecs' }
 ];
 
 describe.each(['object', 'arena'] as const)('a list separator that is a line break, in %s storage', (nodeStorage) => {

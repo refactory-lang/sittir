@@ -55,7 +55,7 @@ export function buildLookaroundAssertion$data(
 
 export function buildLookaheadAssertion$data(
 	config: T.LookaheadAssertion.Config,
-	buildPattern: (...args: any[]) => Admit<T.Pattern>
+	buildPattern: (...args: any[]) => T.Pattern.Bound
 ): Pick<T.LookaheadAssertion, '_operator' | '_pattern'> {
 	const _operator = kindIdStorage<NonNullable<T.LookaheadAssertion['_operator']>>(config.operator);
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -64,7 +64,7 @@ export function buildLookaheadAssertion$data(
 
 export function buildLookbehindAssertion$data(
 	config: T.LookbehindAssertion.Config,
-	buildPattern: (...args: any[]) => Admit<T.Pattern>
+	buildPattern: (...args: any[]) => T.Pattern.Bound
 ): Pick<T.LookbehindAssertion, '_operator' | '_pattern'> {
 	const _operator = kindIdStorage<NonNullable<T.LookbehindAssertion['_operator']>>(config.operator);
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -130,7 +130,7 @@ export function buildAnonymousCapturingGroup$data(
 
 export function buildNamedCapturingGroup$data(
 	config: T.NamedCapturingGroup.Config,
-	buildPattern: (...args: any[]) => Admit<T.Pattern>
+	buildPattern: (...args: any[]) => T.Pattern.Bound
 ): Pick<T.NamedCapturingGroup, '_operator' | '_group_name' | '_pattern'> {
 	const _operator = kindIdStorage<NonNullable<T.NamedCapturingGroup['_operator']>>(config.operator);
 	const _group_name = config.groupName;
@@ -342,7 +342,7 @@ export function buildUnicodePropertyValueExpressionGroup$data(
 
 export function buildInlineFlagsGroupEnable$data(
 	config: T.InlineFlagsGroupEnable.Config,
-	buildPattern: (...args: any[]) => Admit<T.Pattern>
+	buildPattern: (...args: any[]) => T.Pattern.Bound
 ): Pick<T.InlineFlagsGroupEnable, '_enabled' | '_pattern'> {
 	const _enabled = config.enabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);
@@ -351,7 +351,7 @@ export function buildInlineFlagsGroupEnable$data(
 
 export function buildInlineFlagsGroupToggle$data(
 	config: T.InlineFlagsGroupToggle.Config,
-	buildPattern: (...args: any[]) => Admit<T.Pattern>
+	buildPattern: (...args: any[]) => T.Pattern.Bound
 ): Pick<T.InlineFlagsGroupToggle, '_enabled' | '_disabled' | '_pattern'> {
 	const _enabled = config.enabled;
 	const _disabled = config.disabled;
@@ -364,7 +364,7 @@ export function buildInlineFlagsGroupToggle$data(
 
 export function buildInlineFlagsGroupDisable$data(
 	config: T.InlineFlagsGroupDisable.Config,
-	buildPattern: (...args: any[]) => Admit<T.Pattern>
+	buildPattern: (...args: any[]) => T.Pattern.Bound
 ): Pick<T.InlineFlagsGroupDisable, '_disabled' | '_pattern'> {
 	const _disabled = config.disabled;
 	const _pattern = wrapHoisted(config.pattern, (v: never) => buildPattern(v), TSKindId.Pattern);

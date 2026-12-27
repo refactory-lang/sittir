@@ -1,7 +1,7 @@
 import type { CellSite } from './record-cell.ts';
 import type { AnyUntypedNode, ErrorNode, NodeMarker, NodeTrivia, NodeCoordinate, Pending, TriviaEntry, TriviaFacts, UnitSidesWire, WireNode } from '@sittir/types';
 import { mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } from './trivia.ts';
-import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, PLAIN_KINDS, plainCoordinate, refuseErrorEntry, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
+import { arenaOf, coordinateOf, couldHold, inOwnWrappers, isSameItem, nameEdit, nodeText, PLAIN_KINDS, plainCoordinate, refuseErrorEntry, refuseReleasedCoordinate, setTriviaOf, setUnitSides, sideOf, sideEntries, sitedLeaf, slotOf, slotSeparatorOf, tableAt, textOf, toDetachedNodeData, toNodeData, treeHandleOf, triviaOf, unitSideEntries, writtenSides, type SideEntries } from './node-data.ts';
 import { ERROR_KIND_ID } from './error-kind.ts';
 import { engineArenaOf as handleArena, currentHandle, editorOf, engineOf, handleOf, hydrateOn, hydrateStored, inEngine, isLive, NO_ENGINE, renderText, treeArena, type EngineHandle, type TreeEngineHandle, type ViewNode, admitEngines } from './engine-scope.ts';
 import { Delimiter } from './delimiter.ts';
@@ -26,12 +26,11 @@ import { builtLeafOf, arenaRefOf, refuseReleasedLeaf, siteOf } from './built-ref
 import { builtRecordOf, holdSideEntries, isArenaNode, isFlagPlace, patchCell, patchFlag, patchList, refuseArenaEntries, sideEntryOf, storeListOptions, type Arena, type BuiltDraft, type BuiltPlaceRow, patchCount } from './built-arena.ts';
 
 export { Delimiter } from './delimiter.ts';
-export { fillsSlot, refuseLostArm } from './arm-check.ts';
+export { fillsSlot } from './arm-check.ts';
 export { BLANK_KIND_ID, blankArmRead, blankArmStored } from './blank-arm.ts';
 export { refuseJSON } from './json-refusal.ts';
 export { readStored, spelledMember } from './spelled.ts';
-import { EMPTY as NO_HOISTED_ITEMS, type HoistHop } from './hoist-read.ts';
-export { hoistRead, type HoistHop } from './hoist-read.ts';
+export { hoistElements, hoistRead, hoistThrough } from './hoist-read.ts';
 export { ERROR_KIND_ID, ERROR_KIND_NAME } from './error-kind.ts';
 export type { ErrorNode };
 
@@ -506,8 +505,12 @@ export function handleTrivia(node: RecordPosition, wrap: (data: object, tree: Tr
 	return side === 'inner' ? triviaInner(node, handle, items) : triviaSide(node, handle, side as 'leading' | 'trailing', items);
 }
 
+type KindPredicate = (kind: number) => boolean;
+
+type KeyPredicate = (key: string) => boolean;
+
 interface ElementConfig {
-	readonly keys?: readonly string[];
+	readonly keys?: KeyPredicate;
 	readonly make: (config: never) => unknown;
 	readonly wrapper?: { readonly kind: number; readonly content: string; readonly place?: (item: unknown) => unknown };
 }
@@ -521,12 +524,12 @@ interface ListSlotSpec {
 	readonly empty?: () => unknown;
 	readonly make: (...args: never[]) => unknown;
 	readonly element?: ElementConfig;
-	readonly forms?: readonly number[];
-	readonly units?: readonly number[];
+	readonly forms?: KindPredicate;
+	readonly units?: KindPredicate;
 	readonly arrays?: true;
 	readonly place?: (value: unknown, itemsOf: number) => unknown;
 	readonly inner?: number;
-	readonly alone?: readonly number[];
+	readonly alone?: KindPredicate;
 }
 
 type Members = Record<string, (...args: unknown[]) => unknown>;
@@ -571,13 +574,12 @@ void readonlyArrayCovered;
 
 export const LIST_VIEW_MEMBERS: readonly string[] = [...READONLY_ARRAY_METHODS, 'length'];
 
-function decorationIn(node: object, decoration: ListViewWrapper['decorations'][number]): unknown {
-	if (typeof decoration === 'string') return (node as Members)[decoration]!.call(node);
-	return isObjectNode(node) ? node[INPUT][decoration.storage] : storedSlotRead(node, decoration.accessor, decoration.storage, decoration.many);
+function isPlainWrapper(item: unknown, wrapper: ListViewWrapper): item is object {
+	return typeof item === 'object' && item !== null && (item as { $type?: unknown }).$type === wrapper.kind && wrapper.decorated?.(item, holdsStored) !== true;
 }
 
-function isPlainWrapper(item: unknown, wrapper: ListViewWrapper): item is object {
-	return typeof item === 'object' && item !== null && (item as { $type?: unknown }).$type === wrapper.kind && !wrapper.decorations.some((decoration) => holdsDecoration(decorationIn(item, decoration)));
+function holdsStored(node: object, accessor: string, storage: string, many: boolean): boolean {
+	return holdsDecoration(isObjectNode(node) ? node[INPUT][storage] : storedSlotRead(node, accessor, storage, many));
 }
 
 const collapseWrapper = (item: unknown, wrapper: ListViewWrapper | undefined): unknown => (wrapper !== undefined && isPlainWrapper(item, wrapper) ? (item as Members)[wrapper.content]!.call(item) : item);
@@ -685,13 +687,6 @@ export function ownerElements(list: unknown, reader: string): readonly unknown[]
 	return read?.call(list) ?? [];
 }
 
-export function listElementsHop(owner: string | undefined, reader: string): HoistHop {
-	return function (this: never) {
-		const elements = ownerElements(owner === undefined ? this : (this as Record<string, () => unknown>)[owner]!.call(this), reader);
-		return elements.length === 0 ? NO_HOISTED_ITEMS : Object.freeze([...elements]);
-	};
-}
-
 /** A list option the owner reads from its list, or the option's default. */
 export function listOption(list: unknown, key: string, fallback: unknown): unknown {
 	const held = list as Record<string, unknown> | null | undefined;
@@ -702,12 +697,12 @@ export function listSeparatorOf(node: object, fallback?: unknown): unknown {
 	return chosenSeparatorOf(node) ?? slotSeparatorOf(node) ?? (treeTokenOf(node) === undefined ? fallback : undefined);
 }
 
-export const isGroupConfig = (value: unknown, keys: readonly string[]): boolean =>
+export const isGroupConfig = (value: unknown, keys: KeyPredicate): boolean =>
 	typeof value === 'object' &&
 	value !== null &&
 	!('$type' in value) &&
 	Object.keys(value).length > 0 &&
-	Object.keys(value).every((key) => keys.includes(key));
+	Object.keys(value).every((key) => keys(key));
 
 export function toElement(item: unknown, element: ElementConfig): unknown {
 	const make = element.make as (config: unknown) => unknown;
@@ -743,19 +738,19 @@ const leavesOut = (args: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>): 
 
 function isWholeListSlotValue(value: unknown, spec: Omit<ListSlotSpec, 'slot'>): boolean {
 	if (value === undefined) return true;
-	if (typeof value === 'number') return spec.units?.includes(value) === true;
+	if (typeof value === 'number') return spec.units?.(value) === true;
 	const type = (value as { $type?: unknown } | null)?.$type;
-	return type === spec.kind || spec.forms?.includes(type as number) === true;
+	return type === spec.kind || (typeof type === 'number' && spec.forms?.(type) === true);
 }
 
-const takenAlone = (args: readonly unknown[], kinds: readonly number[]): readonly unknown[] => {
+const takenAlone = (args: readonly unknown[], alone: KindPredicate | undefined): readonly unknown[] => {
 	const items = args.length === 1 ? args[0] : undefined;
-	return Array.isArray(items) && items.length === 1 && kinds.some((kind) => isNodeOfKind(items[0], kind)) ? items : args;
+	return Array.isArray(items) && alone !== undefined && items.length === 1 && isNodeWhere(items[0], alone) ? items : args;
 };
 
 function listSlotValue(given: readonly unknown[], spec: Omit<ListSlotSpec, 'slot'>, holder?: object, slot?: string): unknown {
 	const make = spec.make as (...args: unknown[]) => unknown;
-	const args = spec.alone === undefined ? given : takenAlone(given, spec.alone);
+	const args = takenAlone(given, spec.alone);
 	if (args.length === 0) return make();
 	const whole = args.length === 1 && (spec.arrays === true ? !Array.isArray(args[0]) : isWholeListSlotValue(args[0], spec));
 	if (args.length === 1 && spec.inner !== undefined && isNodeOfKind(args[0], spec.inner)) return args[0];
@@ -798,18 +793,13 @@ export function elementsWith(
 	return (set as (...args: unknown[]) => unknown)(...convertElements(items, spec));
 }
 
-interface GroupSeatKey {
-	readonly name: string;
-	readonly field?: string;
-	readonly rest: boolean;
-	readonly required?: boolean;
-}
-
 interface GroupSeatSpec {
 	readonly slot: string;
-	readonly stored: string;
+	readonly key: string;
+	readonly field: string;
+	readonly rest?: true;
+	readonly missing?: string;
 	readonly make: (config: never) => unknown;
-	readonly keys: readonly GroupSeatKey[];
 }
 
 export function groupField(group: object | undefined, field: string): unknown {
@@ -824,29 +814,25 @@ export function groupField(group: object | undefined, field: string): unknown {
  */
 export function seatWith(
 	spec: GroupSeatSpec,
-	keyName: string,
 	args: readonly unknown[],
 	set: (...args: never[]) => unknown,
 	readGroup: () => object | undefined,
 	given?: (args: readonly unknown[]) => unknown
 ): unknown {
 	const seat = set as (...args: unknown[]) => unknown;
-	const key = spec.keys.find((candidate) => candidate.name === keyName)!;
 	const make = spec.make as (config: unknown) => unknown;
-	const fieldName = key.field ?? key.name;
 	const group = readGroup() as { readonly $with: unknown } | undefined;
 	if (group !== undefined) {
-		return seat(((group.$with as unknown as Members)[fieldName] as (...values: unknown[]) => unknown)(...args));
+		return seat(((group.$with as unknown as Members)[spec.field] as (...values: unknown[]) => unknown)(...args));
 	}
-	const value = key.rest ? args : args[0];
-	if (key.rest ? args.length === 0 : value === undefined) return seat();
-	const missing = spec.keys.filter((other) => other !== key && other.required === true).map((other) => other.name);
-	if (missing.length > 0) {
+	const value = spec.rest === true ? args : args[0];
+	if (spec.rest === true ? args.length === 0 : value === undefined) return seat();
+	if (spec.missing !== undefined) {
 		throw new TypeError(
-			`$with.${key.name} cannot build the absent '${spec.slot}' group without its required ${missing.join(', ')}; set ${missing.length === 1 ? 'it' : 'them'} first, or pass the whole group to $with.${spec.slot}`
+			`$with.${spec.key} cannot build the absent '${spec.slot}' group without its required ${spec.missing}; set ${spec.missing.includes(', ') ? 'them' : 'it'} first, or pass the whole group to $with.${spec.slot}`
 		);
 	}
-	return seat(make({ [fieldName]: given === undefined ? value : given(args) }));
+	return seat(make({ [spec.field]: given === undefined ? value : given(args) }));
 }
 
 export function isNode(v: unknown): v is AnyUntypedNode {
@@ -858,6 +844,7 @@ export function isNode(v: unknown): v is AnyUntypedNode {
 export function describeValue(v: unknown): string {
 	if (typeof v === 'string') return v;
 	if (typeof v === 'bigint') return `${v}n`;
+	if (typeof v === 'function') return 'a function';
 	const kind = taggedKindName(v);
 	if (kind !== undefined) return kind;
 	try {
@@ -879,7 +866,7 @@ function taggedKindName(v: unknown): string | undefined {
 
 function describedData(v: unknown): unknown {
 	if (typeof v === 'bigint') return `${v}n`;
-	if (isNode(v)) return draftInScope()?.describe(v) ?? String(v);
+	if (isNode(v)) return draftInScope()?.describe(v) ?? nodeText(v) ?? String(v);
 	if (Array.isArray(v)) return v.map(describedData);
 	if (v === null || typeof v !== 'object') return v;
 	return Object.fromEntries(Object.entries(v).map(([key, member]) => [key, describedData(member)]));
@@ -930,7 +917,7 @@ export function isWrapperConfig(
 	input: unknown,
 	key: string,
 	own: unknown,
-	options?: readonly string[]
+	options?: KeyPredicate
 ): input is Record<string, unknown> {
 	return (
 		input !== null &&
@@ -938,8 +925,16 @@ export function isWrapperConfig(
 		!Array.isArray(input) &&
 		!isNodeValue(input) &&
 		(!('$type' in input) || input.$type === own) &&
-		(key in input || Object.keys(input).every((name) => name === '$type' || options?.includes(name) === true))
+		(key in input || Object.keys(input).every((name) => name === '$type' || options?.(name) === true))
 	);
+}
+
+export function taggedContent(input: unknown, key: string, own: number, kind: number): unknown {
+	const wrapped = isWrapperConfig(input, key, own);
+	const content = wrapped ? input[key] : input;
+	if (content === null || typeof content !== 'object' || Array.isArray(content) || '$type' in content) return input;
+	const config = { $type: kind, ...content };
+	return wrapped ? { ...input, [key]: config } : config;
 }
 
 export function configArguments(config: Readonly<Record<string, unknown>>, key: string, optionKeys?: readonly string[], given?: object): readonly unknown[] {
@@ -964,12 +959,12 @@ export function configFieldOr(
 	key: string,
 	orElse: () => unknown,
 	own: unknown,
-	options?: readonly string[]
+	options?: KeyPredicate
 ): unknown {
 	return isWrapperConfig(input, key, own, options) ? input[key] : orElse();
 }
 
-export function isFormConfig(input: unknown, sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: readonly string[]): input is Record<string, unknown> {
+export function isFormConfig(input: unknown, sole: string, own: number, pins: Readonly<Record<string, unknown>>, beside?: KeyPredicate): input is Record<string, unknown> {
 	return isWrapperConfig(input, sole, own, beside) && !('$type' in input && Object.keys(pins).some((key) => key in input));
 }
 
@@ -1010,12 +1005,6 @@ export function childItems(node: RecordHandle, word: number, run: boolean, wrap?
 	return (cache[word] = Object.freeze(items)) as readonly unknown[];
 }
 
-export function objectHop(accessor: string, storage: string, many: boolean, view?: ViewNode): HoistHop {
-	return function (this: Held) {
-		return storedSlotRead(this, accessor, storage, many, view);
-	};
-}
-
 export function hoistedWith(
 	node: object,
 	accessor: string,
@@ -1029,15 +1018,15 @@ export function hoistedWith(
 	apply: (args: readonly unknown[]) => unknown,
 	place: ((value: unknown) => unknown) | undefined = undefined,
 	wrap: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined,
-	whole: readonly number[] = [],
-	alone: readonly number[] = [],
+	whole: KindPredicate | undefined = undefined,
+	alone: KindPredicate | undefined = undefined,
 	inner: ((args: readonly never[]) => readonly unknown[]) | undefined = undefined,
 	nests = false
 ): unknown {
 	const given = takenAlone(args, alone);
 	const items = multiple ? restItems(given) : given;
 	try {
-		return editing(node, handle, () => hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, list !== undefined && leavesOut(items, list) ? [] : items, apply, place, wrap, items === given ? whole : [], inner, nests));
+		return editing(node, handle, () => hoistedWithUnchecked(node, accessor, storage, slot, optional, list, handle, list !== undefined && leavesOut(items, list) ? [] : items, apply, place, wrap, items === given ? whole : undefined, inner, nests));
 	} catch (error) {
 		throw new TypeError(`$with.${accessor} takes the items of the slot, its list node or a wrapper on its chain; this value was refused: ${(error as Error).message}`, { cause: error });
 	}
@@ -1055,14 +1044,14 @@ function hoistedWithUnchecked(
 	apply: (args: readonly unknown[]) => unknown,
 	place: ((value: unknown) => unknown) | undefined,
 	wrap: ((args: readonly never[]) => readonly unknown[]) | undefined,
-	whole: readonly number[],
+	whole: KindPredicate | undefined,
 	inner: ((args: readonly never[]) => readonly unknown[]) | undefined,
 	nests: boolean
 ): unknown {
 	const clears = optional && (given.length === 0 || (given.length === 1 && given[0] === undefined));
 	if (!clears) handle?.admitHoisted?.((node as { readonly $type: number }).$type, accessor, given);
 	const put = place ?? ((value: unknown) => apply([value]));
-	const isWhole = (values: readonly unknown[]): boolean => values.length === 1 && whole.some((kind) => isNodeOfKind(values[0], kind));
+	const isWhole = (values: readonly unknown[]): boolean => whole !== undefined && values.length === 1 && isNodeWhere(values[0], whole);
 	if (isWhole(given) && !(nests && couldHold(node, given[0]))) return put(given[0]);
 	const existing = clears ? undefined : storedSlotRead(node, accessor, storage, false);
 	const wrapper = existing == null || Array.isArray(existing) ? undefined : (existing as object);
@@ -1090,8 +1079,8 @@ export function wrapHoisted<R>(value: unknown, wrap: (value: never) => R, kind: 
 	return value === undefined ? undefined : isNodeOfKind(value, kind) ? (value as R) : wrap(value as never);
 }
 
-export function wholeOr(args: readonly never[], kinds: readonly number[]): readonly never[] {
-	return args.length === 1 && kinds.some((kind) => isNodeOfKind(args[0], kind)) ? args[0]! : args;
+export function wholeOr(args: readonly never[], whole: KindPredicate): readonly never[] {
+	return args.length === 1 && isNodeWhere(args[0], whole) ? args[0]! : args;
 }
 
 export function wrapHoistedEach<R>(value: unknown, wrap: (value: never) => R, kind: number): R[] | undefined {

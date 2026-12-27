@@ -33,9 +33,9 @@ import type {
 export type * from './types.js';
 export type ExpressionWithinForInClause = Expression | LambdaExpression;
 
-export type RightHandSide = Expression | ExpressionList | PatternList | Yield;
+export type RightHandSide = Expression | ExpressionList | BareTuplePatternInTarget | Yield;
 
-export type FExpression = Expression | ExpressionList | PatternList | Yield;
+export type FExpression = Expression | ExpressionList | BareTuplePatternInTarget | Yield;
 
 export namespace ExpressionWithinForInClause {
 	export type Kind = '_expression_within_for_in_clause';
@@ -49,42 +49,42 @@ export namespace FExpression {
 	export type Kind = '_f_expression';
 }
 
-export type ListSplatPattern = {
+export type SpreadPatternInTarget = {
 	readonly $type: TSKindId.SpreadPattern;
 	readonly __slotHints__?: SpreadPattern['__slotHints__'];
 	readonly __draftSlots__?: SpreadPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | Subscript | Attribute;
 };
 
-export type Lambda = {
+export type LambdaExpressionInExpression = {
 	readonly $type: TSKindId.LambdaExpression;
 	readonly __slotHints__?: LambdaExpression['__slotHints__'];
 	readonly __draftSlots__?: LambdaExpression['__draftSlots__'];
 	readonly body: () => Expression;
 };
 
-export type PatternList = {
+export type BareTuplePatternInTarget = {
 	readonly $type: TSKindId.BareTuplePattern;
 	readonly __slotHints__?: BareTuplePattern['__slotHints__'];
 	readonly __draftSlots__?: BareTuplePattern['__draftSlots__'];
 	readonly elements: () => NonEmptyArray<Pattern>;
 };
 
-export type CasePatternList = {
+export type BareTuplePatternInCase = {
 	readonly $type: TSKindId.BareTuplePattern;
 	readonly __slotHints__?: BareTuplePattern['__slotHints__'];
 	readonly __draftSlots__?: BareTuplePattern['__draftSlots__'];
-	readonly elements: () => NonEmptyArray<CasePattern | SplatPatternList>;
+	readonly elements: () => NonEmptyArray<CasePattern | SpreadPatternInCase>;
 };
 
-export type SplatPatternList = {
+export type SpreadPatternInCase = {
 	readonly $type: TSKindId.SpreadPattern;
 	readonly __slotHints__?: SpreadPattern['__slotHints__'];
 	readonly __draftSlots__?: SpreadPattern['__draftSlots__'];
 	readonly pattern: () => Identifier | TSKindId.Underscore;
 };
 
-export type SplatPatternDictionary = {
+export type MapSpreadPatternInCase = {
 	readonly $type: TSKindId.MapSpreadPattern;
 	readonly __slotHints__?: MapSpreadPattern['__slotHints__'];
 	readonly __draftSlots__?: MapSpreadPattern['__draftSlots__'];
@@ -156,6 +156,9 @@ export interface FoldFacts {
 					readonly '/': TSKindId.PositionalSeparator;
 				};
 				readonly leaf: Identifier;
+				readonly through: {
+					readonly [TSKindId.LambdaParameters]: 'parametersElements';
+				};
 			};
 			readonly body: {
 				readonly texts: {

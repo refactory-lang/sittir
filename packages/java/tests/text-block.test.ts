@@ -20,6 +20,10 @@ describe.each(Object.entries(engines))('%s text block', (_, engine) => {
 		expect(block.$render()).toBe('"""  \n  hi\n  """');
 	});
 
+	it('takes plain text as its content, and an escape as itself', () => {
+		expect(build.stringLiteralTextBlock({ elements: ['hi', build.escapeSequence.simple('n')] }).$render()).toBe('"""\nhi\\n"""');
+	});
+
 	it.each(['ä b', '東京\n  x', '😀 '])('built with %j, takes a text outside ASCII, and builds again from its own parts', (text) => {
 		const block = build.stringLiteralTextBlock({ elements: [build.multilineStringFragment(text)] });
 		expect(block.$render()).toBe(`"""\n${text}"""`);

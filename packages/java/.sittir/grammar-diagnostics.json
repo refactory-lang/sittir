@@ -25,6 +25,7 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "expression",
           "'instanceof'",
           "identifier"
@@ -121,42 +122,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "java",
-    "message": "conflict between expression, statement on '<' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "expression",
-          "statement"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "expression"
-        ],
-        [
-          "statement"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "switch_expression"
-        ],
-        "lookahead": "'<'",
-        "interpretations": [
-          "expression",
-          "statement"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "java",
     "message": "conflict between inferred_parameters, primary_expression, _unannotated_type on ')' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -182,6 +147,7 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "'('",
           "identifier"
         ],
@@ -220,6 +186,7 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "'('",
           "_reserved_identifier"
         ],
@@ -277,37 +244,75 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "java",
-    "message": "conflict between modifiers, annotated_type, receiver_parameter on '@' resolved by AddConflict (upstream-declared)",
+    "message": "conflict between modifiers, annotated_type on '@' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
       "resolution": {
         "kind": "AddConflict",
         "symbols": [
           "modifiers",
-          "annotated_type",
-          "receiver_parameter"
+          "annotated_type"
         ]
       },
-      "step": "upstream-declared",
+      "step": "default",
       "sourceChains": [
         [
           "modifiers"
         ],
         [
           "annotated_type"
-        ],
-        [
-          "receiver_parameter"
         ]
       ],
       "conflict": {
         "symbolSequence": [
           "'('",
+          "'('",
           "_annotation"
         ],
         "lookahead": "'@'",
         "interpretations": [
-          "array_creation_expression_repeat1",
+          "dimensions_expr_repeat1",
+          "modifiers_repeat1"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "java",
+    "message": "conflict between module_declaration, modifiers, annotated_type on '@' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "module_declaration",
+          "modifiers",
+          "annotated_type"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "module_declaration"
+        ],
+        [
+          "modifiers"
+        ],
+        [
+          "annotated_type"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'{'",
+          "_annotation"
+        ],
+        "lookahead": "'@'",
+        "interpretations": [
+          "dimensions_expr_repeat1",
           "modifiers_repeat1"
         ]
       }
@@ -351,7 +356,7 @@
         ],
         "lookahead": "'@'",
         "interpretations": [
-          "array_creation_expression_repeat1",
+          "dimensions_expr_repeat1",
           "modifiers_repeat1"
         ]
       }
@@ -419,6 +424,7 @@
       ],
       "conflict": {
         "symbolSequence": [
+          "'('",
           "identifier"
         ],
         "lookahead": "'<'",
@@ -463,8 +469,7 @@
           "scoped_type_identifier"
         ],
         [
-          "qualified_super",
-          "method_reference"
+          "qualified_super"
         ],
         [
           "qualified_this",
@@ -514,8 +519,7 @@
           "scoped_identifier"
         ],
         [
-          "qualified_super",
-          "method_reference"
+          "qualified_super"
         ],
         [
           "qualified_this",
@@ -615,6 +619,21 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "java",
+    "message": "upstream declares the conflict modifiers, annotated_type, receiver_parameter, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "modifiers",
+        "annotated_type",
+        "receiver_parameter"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "java",
     "message": "upstream declares the conflict _unannotated_type, primary_expression, scoped_type_identifier, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
@@ -622,6 +641,20 @@
         "_unannotated_type",
         "primary_expression",
         "scoped_type_identifier"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "java",
+    "message": "upstream declares the conflict expression, statement, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "expression",
+        "statement"
       ]
     }
   },
@@ -649,25 +682,6 @@
     "code": "conflict-dynamic-precedence-authored",
     "severity": "info",
     "grammar": "java",
-    "ownerKind": "method_reference",
-    "message": "the authored 'method_reference' changes its dynamic precedence from [] upstream to [1]",
-    "canProceed": true,
-    "details": {
-      "rule": "method_reference",
-      "upstream": [],
-      "landed": [
-        1
-      ],
-      "landedIn": [
-        "qualified_super"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-dynamic-precedence-authored",
-    "severity": "info",
-    "grammar": "java",
     "ownerKind": "primary_expression",
     "message": "the authored 'primary_expression' changes its dynamic precedence from [] upstream to [1]",
     "canProceed": true,
@@ -684,46 +698,20 @@
   },
   {
     "scope": "grammar",
-    "code": "union-slot-routed",
-    "severity": "warning",
+    "code": "conflict-dynamic-precedence-authored",
+    "severity": "info",
     "grammar": "java",
-    "ownerKind": "method_invocation",
-    "message": "[collect-slots] kind 'method_invocation': choice rule:method_invocation:members.0 routes 1 unnamed-nonterminal arm(s) [method_invocation_arm] into one union slot alongside 1 label-routed arm(s) [field(name):identifier]",
+    "ownerKind": "qualified_super",
+    "message": "the authored 'qualified_super' changes its dynamic precedence from [] upstream to [1]",
     "canProceed": true,
     "details": {
-      "unionSlot": "content",
-      "degenerateFields": [
-        "name"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "union-slot-routed",
-    "severity": "warning",
-    "grammar": "java",
-    "ownerKind": "assert_statement",
-    "message": "[collect-slots] kind 'assert_statement': choice rule:assert_statement:root routes 1 unnamed-nonterminal arm(s) [assert_statement_arm] into one union slot alongside 1 label-routed arm(s) [field(condition):expression]",
-    "canProceed": true,
-    "details": {
-      "unionSlot": "content",
-      "degenerateFields": [
-        "condition"
-      ]
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "union-slot-routed",
-    "severity": "warning",
-    "grammar": "java",
-    "ownerKind": "for_statement",
-    "message": "[collect-slots] kind 'for_statement': choice rule:for_statement:members.2 routes 1 unnamed-nonterminal arm(s) [for_statement_arm] into one union slot alongside 1 label-routed arm(s) [field(init):local_variable_declaration]",
-    "canProceed": true,
-    "details": {
-      "unionSlot": "content",
-      "degenerateFields": [
-        "init"
+      "rule": "qualified_super",
+      "upstream": [],
+      "landed": [
+        1
+      ],
+      "landedIn": [
+        "qualified_super"
       ]
     }
   },
@@ -744,2019 +732,25 @@
   },
   {
     "scope": "grammar",
-    "code": "union-slot-routed-repeated",
-    "severity": "error",
     "grammar": "java",
-    "ownerKind": "switch_label_arm",
-    "message": "[collect-slots] kind 'switch_label_arm': choice rule:switch_label_arm:members.1 routes 1 unnamed-nonterminal arm(s) [pattern] into one union slot alongside 1 label-routed arm(s) [field(expression):expression]. The list mixes slot topologies, so its elements cannot be read in order: give each label-routed arm a kind of its own (variant(name) in edits:)",
-    "canProceed": false,
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'callee' holds single (_unqualified_object_creation_expression, template_expression, method_invocation, explicit_constructor_invocation_qualified, object_creation_expression_qualified); choice (explicit_constructor_invocation_unqualified); rename the choice side, or name the slot for what it holds",
     "details": {
-      "unionSlot": "content",
-      "degenerateFields": [
-        "expression"
-      ]
+      "name": "callee",
+      "classes": {
+        "single": [
+          "_unqualified_object_creation_expression",
+          "template_expression",
+          "method_invocation",
+          "explicit_constructor_invocation_qualified",
+          "object_creation_expression_qualified"
+        ],
+        "choice": [
+          "explicit_constructor_invocation_unqualified"
+        ]
+      }
     }
-  },
-  {
-    "code": "token-interior-unstructurable",
-    "ownerKind": "hex_floating_point_literal_arm1",
-    "message": "token interior: 'hex_floating_point_literal_arm1' has an optional literal \".\" that is not a name (not word-shaped, or only underscores), so it has no name of its own and the token stays opaque. Resolve with a patch naming it: field('<name>', ...) on the literal inside the token makes it a slot",
-    "details": {
-      "shape": "unnamed-flag",
-      "text": "."
-    },
-    "severity": "fail",
-    "canProceed": false,
-    "scope": "grammar",
-    "grammar": "java"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.bounds.types: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.case.match.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.case.match.switchLabel: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.case.switch.switchLabels: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.catch.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.catch.catchFormalParameter: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.extends.type.typeList: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.extends.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant.private.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant.public.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.private.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.private.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.private.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.protected.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.protected.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.protected.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.public.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.public.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.public.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.private.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.private.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.private.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.protected.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.protected.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.protected.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.public.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.public.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.public.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature.abstract.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.private.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.private.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.private.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.protected.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.protected.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.protected.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.public.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.public.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.public.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.throws: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.static_block.block: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.receiver.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.receiver.identifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.receiver.unannotatedType: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.variadic.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.variadic.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.variadic.unannotatedType: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.variadic.variableDeclarator: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.class.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.class.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.class.parameters: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.class.permits: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.interfaces: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.private.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.private.interfaces: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.private.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public.interfaces: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.extendsInterfaces: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface.permits: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type_parameter.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type_parameter.identifier: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.constant.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.assignment.operator: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.left.left: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.left.right: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.right.left: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.right.right: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.right_unsigned.left: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.right_unsigned.right: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.construct.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.construct.classBody: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.construct.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.construct.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.template.templateArgument: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.template.templateProcessor: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.cast.types: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.cast.value: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.list.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.list.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.list.variableInitializers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.subscript.array: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.unary.operand: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.update.expression: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "file.toplevelStatements: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.qualified.annotations: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.qualified.scope: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier.elements: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.element.struct.field.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.expression.call.construct.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.expression.call.construct.recordPatternBody: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.assert.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.if.consequence: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.labeled.identifier: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.labeled.statement: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.counted.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.counted.content: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.counted.updates: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.do_while.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each.modifiers: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each.name: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each.type: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each.value: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.while.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.resource.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.resource.catchClauses: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.resource.finallyClause: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.switch.body: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.switch.condition: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "vocabulary-disagreement",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.expression.collection.list.dimensions: routed, but its interface does not declare it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer: its $value is a number, but decimal_integer_literal_arm1 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-integer-partial",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer: decimal_integer_literal_arm2's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-integer-partial",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer.hex: hex_integer_literal's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-integer-partial",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer.octal: octal_integer_literal's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-integer-partial",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.integer.binary: binary_integer_literal's pattern admits integer text the portable read does not parse, so a read of it can carry the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.float: its $value is a number, but decimal_floating_point_literal_arm3_arm1 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.float: its $value is a number, but decimal_floating_point_literal_arm4_arm1 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.float: its $value is a number, but decimal_floating_point_literal_arm4_arm2 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.float: its $value is a number, but hex_floating_point_literal_arm1 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-value-unshaped",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.float: its $value is a number, but hex_floating_point_literal_arm2 has no number shape, so no read or build of it carries one"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-armless",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "try_statement_catches",
-    "message": "statement.try: try_statement_catches reads as a vocabulary path, but no arm builds it (nothing fills try_statement_catches.catch_clause), so every read carries it"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "field_access",
-    "slotName": "object",
-    "message": "expression.member: nothing picks among qualified_super, qualified_this in field_access's slot object"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "method_reference",
-    "slotName": "content",
-    "message": "expression.member: nothing picks among qualified_super, qualified_this in method_reference's slot content"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "method_invocation_arm",
-    "slotName": "object",
-    "message": "expression.member: nothing picks among qualified_super, qualified_this in method_invocation_arm's slot object"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "annotated_type",
-    "slotName": "types",
-    "message": "clause.bounds.types: annotated_type is seated here and at 31 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "annotation_type_declaration",
-    "slotName": "statements",
-    "message": "clause.case.switch.statements: annotation_type_declaration is seated here and at 13 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "array_creation_expression_arm1",
-    "slotName": "content",
-    "message": "expression.collection.list.content: array_creation_expression_arm1 is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "array_creation_expression_arm2",
-    "slotName": "content",
-    "message": "expression.collection.list.content: array_creation_expression_arm2 is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "assert_statement_arm",
-    "slotName": "content",
-    "message": "statement.assert.content: assert_statement_arm is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "catch_formal_parameter",
-    "slotName": "catchFormalParameter",
-    "message": "clause.catch.catchFormalParameter: catch_formal_parameter is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "constructor_body",
-    "slotName": "body",
-    "message": "declaration.member.constructor.body: constructor_body is seated here and at 3 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "enum_body",
-    "slotName": "body",
-    "message": "declaration.type.enum.body: enum_body is seated here and at 2 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "exports_module_directive",
-    "slotName": "body",
-    "message": "declaration.module.body: exports_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "formal_parameters_list",
-    "slotName": "parameters",
-    "message": "declaration.member.constructor.parameters: formal_parameters_list is seated here and at 15 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "object_creation_expression_arm",
-    "slotName": "content",
-    "message": "expression.call.construct.content: object_creation_expression_arm is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "opens_module_directive",
-    "slotName": "body",
-    "message": "declaration.module.body: opens_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "package_declaration",
-    "slotName": "statements",
-    "message": "clause.case.switch.statements: package_declaration is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "provides_module_directive",
-    "slotName": "body",
-    "message": "declaration.module.body: provides_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "record_pattern_component_arm",
-    "slotName": "content",
-    "message": "pattern.element.struct.field.content: record_pattern_component_arm is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "requires_module_directive",
-    "slotName": "body",
-    "message": "declaration.module.body: requires_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "resource_arm",
-    "slotName": "resources",
-    "message": "statement.resource.resources: resource_arm is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "switch_label_arm",
-    "slotName": "switchLabel",
-    "message": "clause.case.match.switchLabel: switch_label_arm is seated here and at 1 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "synchronized_statement",
-    "slotName": "statements",
-    "message": "clause.case.switch.statements: synchronized_statement is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "try_statement_catches",
-    "slotName": "statements",
-    "message": "clause.case.switch.statements: try_statement_catches is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "uses_module_directive",
-    "slotName": "body",
-    "message": "declaration.module.body: uses_module_directive is seated here, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "variable_declarator",
-    "slotName": "declarators",
-    "message": "declaration.constant.declarators: variable_declarator is seated here and at 9 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-kind-unclaimed",
-    "severity": "error",
-    "canProceed": false,
-    "ownerKind": "wildcard",
-    "slotName": "typeArguments",
-    "message": "expression.call.construct.typeArguments: wildcard is seated here and at 3 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.bounds: types has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.case.match: switchLabel has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.case.switch: switchLabels has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.catch: catchFormalParameter has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.extends: type has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "clause.extends.type: typeList has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant.private: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.constant.public: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.private: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.protected: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.constructor.public: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.enum_member: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.private: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.protected: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.public: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.signature.abstract: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.private: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.protected: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.method.static.public: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.member.static_block: block has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.module: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.receiver: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.parameter.variadic: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.class: permits has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.private: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.enum.public: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type.interface: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.type_parameter: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.variable.constant: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.assignment: operator has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.left: left has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.right: left has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.binary.shift.right_unsigned: left has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.construct: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.call.template: templateProcessor has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.cast: types has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.collection.list: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.subscript: array has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.unary.bitwise_not: operand has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.unary.negation: operand has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.unary.not: operand has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.unary.plus: operand has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.update.decrement: expression has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "expression.update.increment: expression has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "file: toplevelStatements has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.qualified: scope has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "identifier.qualified: annotations has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "literal.number.float: literal.number.float's number arm 122 has no slots that spell its value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "modifier: elements has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.element.struct.field: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.expression.call.construct: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.assert: content has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.if: consequence has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.labeled: identifier has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.counted: updates has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.do_while: body has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.for_each: modifiers has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.loop.while: body has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.resource: body has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.switch: condition has no exact set"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "java",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "type.expression.collection.list: dimensions has no exact set"
   }
 ]

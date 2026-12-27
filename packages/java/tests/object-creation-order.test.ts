@@ -36,8 +36,8 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 	const built = (first: string, second: string, type: string) =>
 		build.unqualifiedObjectCreationExpression({
 			typeArguments: ['B'],
-			annotations: [build.markerAnnotation(first), build.markerAnnotation(second)],
-			type,
+			attributes: [build.markerAnnotation(first), build.markerAnnotation(second)],
+			callee: type,
 			arguments: build.argumentList()
 		});
 	const read = (first: string, second: string) => {
@@ -54,7 +54,7 @@ describe.each(Object.entries(engines))('a creation writes its constructor type a
 
 	it.each(orders)('writes a read new <B> @%s @%s D() given another type as the fresh build of it, after the read is released', (first, second) => {
 		const { root, created } = read(first, second);
-		const edited = created.$with.type(build.identifier('F'));
+		const edited = created.$with.callee(build.identifier('F'));
 		engine.release(root);
 		expect(tokens(edited.$render())).toEqual(tokens(built(first, second, 'F').$render()));
 	});

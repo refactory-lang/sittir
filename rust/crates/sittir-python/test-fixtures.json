@@ -160940,16 +160940,16 @@
                     "$type": 189,
                     "_content": {
                       "$type": 196,
-                      "_imaginary": {
-                        "$type": 99,
-                        "_content": "5",
-                        "_marker": "j"
+                      "_left": {
+                        "$text": "3",
+                        "$type": 100
                       },
                       "_negative": true,
                       "_operator": 48,
-                      "_real": {
-                        "$text": "3",
-                        "$type": 100
+                      "_right": {
+                        "$type": 99,
+                        "_content": "5",
+                        "_marker": "j"
                       }
                     }
                   }
@@ -160988,16 +160988,16 @@
                         "$type": 189,
                         "_content": {
                           "$type": 196,
-                          "_imaginary": {
-                            "$type": 99,
-                            "_content": "5",
-                            "_marker": "j"
+                          "_left": {
+                            "$text": "3",
+                            "$type": 100
                           },
                           "_negative": true,
                           "_operator": 48,
-                          "_real": {
-                            "$text": "3",
-                            "$type": 100
+                          "_right": {
+                            "$type": 99,
+                            "_content": "5",
+                            "_marker": "j"
                           }
                         }
                       }
@@ -161070,16 +161070,16 @@
                             "$type": 189,
                             "_content": {
                               "$type": 196,
-                              "_imaginary": {
-                                "$type": 99,
-                                "_content": "5",
-                                "_marker": "j"
+                              "_left": {
+                                "$text": "3",
+                                "$type": 100
                               },
                               "_negative": true,
                               "_operator": 48,
-                              "_real": {
-                                "$text": "3",
-                                "$type": 100
+                              "_right": {
+                                "$type": 99,
+                                "_content": "5",
+                                "_marker": "j"
                               }
                             }
                           }
@@ -161122,16 +161122,16 @@
                     "$type": 189,
                     "_content": {
                       "$type": 196,
-                      "_imaginary": {
-                        "$type": 99,
-                        "_content": "5",
-                        "_marker": "j"
+                      "_left": {
+                        "$type": 101,
+                        "_integer": "3"
                       },
                       "_negative": true,
                       "_operator": 48,
-                      "_real": {
-                        "$type": 101,
-                        "_integer": "3"
+                      "_right": {
+                        "$type": 99,
+                        "_content": "5",
+                        "_marker": "j"
                       }
                     }
                   }
@@ -161166,16 +161166,16 @@
                     "$type": 189,
                     "_content": {
                       "$type": 196,
-                      "_imaginary": {
-                        "$type": 101,
-                        "_imaginary": "j",
-                        "_integer": "5"
+                      "_left": {
+                        "$text": "3",
+                        "$type": 100
                       },
                       "_negative": false,
                       "_operator": 49,
-                      "_real": {
-                        "$text": "3",
-                        "$type": 100
+                      "_right": {
+                        "$type": 101,
+                        "_imaginary": "j",
+                        "_integer": "5"
                       }
                     }
                   }
@@ -161196,7 +161196,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(module statements: (match_statement subject: (identifier) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))))",
+    "expectedReparseTree": "(module statements: (match_statement subject: (identifier) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (float_point) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))))",
     "expectedSourceOut": "\nmatch x:\n    case -3 + 5j:\n        pass\n    case -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case -3. + 5j:\n        pass\n    case 3 - 5.j:\n        pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -161242,16 +161242,16 @@
                 "$type": 189,
                 "_content": {
                   "$type": 196,
-                  "_imaginary": {
-                    "$type": 99,
-                    "_content": "5",
-                    "_marker": "j"
+                  "_left": {
+                    "$text": "3",
+                    "$type": 100
                   },
                   "_negative": true,
                   "_operator": 48,
-                  "_real": {
-                    "$text": "3",
-                    "$type": 100
+                  "_right": {
+                    "$type": 99,
+                    "_content": "5",
+                    "_marker": "j"
                   }
                 }
               }
@@ -161290,16 +161290,16 @@
                     "$type": 189,
                     "_content": {
                       "$type": 196,
-                      "_imaginary": {
-                        "$type": 99,
-                        "_content": "5",
-                        "_marker": "j"
+                      "_left": {
+                        "$text": "3",
+                        "$type": 100
                       },
                       "_negative": true,
                       "_operator": 48,
-                      "_real": {
-                        "$text": "3",
-                        "$type": 100
+                      "_right": {
+                        "$type": 99,
+                        "_content": "5",
+                        "_marker": "j"
                       }
                     }
                   }
@@ -161372,16 +161372,16 @@
                         "$type": 189,
                         "_content": {
                           "$type": 196,
-                          "_imaginary": {
-                            "$type": 99,
-                            "_content": "5",
-                            "_marker": "j"
+                          "_left": {
+                            "$text": "3",
+                            "$type": 100
                           },
                           "_negative": true,
                           "_operator": 48,
-                          "_real": {
-                            "$text": "3",
-                            "$type": 100
+                          "_right": {
+                            "$type": 99,
+                            "_content": "5",
+                            "_marker": "j"
                           }
                         }
                       }
@@ -161424,16 +161424,16 @@
                 "$type": 189,
                 "_content": {
                   "$type": 196,
-                  "_imaginary": {
-                    "$type": 99,
-                    "_content": "5",
-                    "_marker": "j"
+                  "_left": {
+                    "$type": 101,
+                    "_integer": "3"
                   },
                   "_negative": true,
                   "_operator": 48,
-                  "_real": {
-                    "$type": 101,
-                    "_integer": "3"
+                  "_right": {
+                    "$type": 99,
+                    "_content": "5",
+                    "_marker": "j"
                   }
                 }
               }
@@ -161468,16 +161468,16 @@
                 "$type": 189,
                 "_content": {
                   "$type": 196,
-                  "_imaginary": {
-                    "$type": 101,
-                    "_imaginary": "j",
-                    "_integer": "5"
+                  "_left": {
+                    "$text": "3",
+                    "$type": 100
                   },
                   "_negative": false,
                   "_operator": 49,
-                  "_real": {
-                    "$text": "3",
-                    "$type": 100
+                  "_right": {
+                    "$type": 101,
+                    "_imaginary": "j",
+                    "_integer": "5"
                   }
                 }
               }
@@ -161496,7 +161496,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_statement subject: (identifier) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent)))",
+    "expectedReparseTree": "(match_statement subject: (identifier) body: (match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (float_point) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent)))",
     "expectedSourceOut": "match x:\n    case -3 + 5j:\n        pass\n    case -3 + 5j as b2:\n        pass\n    case 3j as b1, -3 + 5j as b2:\n        pass\n    case -3. + 5j:\n        pass\n    case 3 - 5.j:\n        pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -161540,16 +161540,16 @@
               "$type": 189,
               "_content": {
                 "$type": 196,
-                "_imaginary": {
-                  "$type": 99,
-                  "_content": "5",
-                  "_marker": "j"
+                "_left": {
+                  "$text": "3",
+                  "$type": 100
                 },
                 "_negative": true,
                 "_operator": 48,
-                "_real": {
-                  "$text": "3",
-                  "$type": 100
+                "_right": {
+                  "$type": 99,
+                  "_content": "5",
+                  "_marker": "j"
                 }
               }
             }
@@ -161588,16 +161588,16 @@
                   "$type": 189,
                   "_content": {
                     "$type": 196,
-                    "_imaginary": {
-                      "$type": 99,
-                      "_content": "5",
-                      "_marker": "j"
+                    "_left": {
+                      "$text": "3",
+                      "$type": 100
                     },
                     "_negative": true,
                     "_operator": 48,
-                    "_real": {
-                      "$text": "3",
-                      "$type": 100
+                    "_right": {
+                      "$type": 99,
+                      "_content": "5",
+                      "_marker": "j"
                     }
                   }
                 }
@@ -161670,16 +161670,16 @@
                       "$type": 189,
                       "_content": {
                         "$type": 196,
-                        "_imaginary": {
-                          "$type": 99,
-                          "_content": "5",
-                          "_marker": "j"
+                        "_left": {
+                          "$text": "3",
+                          "$type": 100
                         },
                         "_negative": true,
                         "_operator": 48,
-                        "_real": {
-                          "$text": "3",
-                          "$type": 100
+                        "_right": {
+                          "$type": 99,
+                          "_content": "5",
+                          "_marker": "j"
                         }
                       }
                     }
@@ -161722,16 +161722,16 @@
               "$type": 189,
               "_content": {
                 "$type": 196,
-                "_imaginary": {
-                  "$type": 99,
-                  "_content": "5",
-                  "_marker": "j"
+                "_left": {
+                  "$type": 101,
+                  "_integer": "3"
                 },
                 "_negative": true,
                 "_operator": 48,
-                "_real": {
-                  "$type": 101,
-                  "_integer": "3"
+                "_right": {
+                  "$type": 99,
+                  "_content": "5",
+                  "_marker": "j"
                 }
               }
             }
@@ -161766,16 +161766,16 @@
               "$type": 189,
               "_content": {
                 "$type": 196,
-                "_imaginary": {
-                  "$type": 101,
-                  "_imaginary": "j",
-                  "_integer": "5"
+                "_left": {
+                  "$text": "3",
+                  "$type": 100
                 },
                 "_negative": false,
                 "_operator": 49,
-                "_real": {
-                  "$text": "3",
-                  "$type": 100
+                "_right": {
+                  "$type": 101,
+                  "_imaginary": "j",
+                  "_integer": "5"
                 }
               }
             }
@@ -161789,7 +161789,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
+    "expectedReparseTree": "(match_block (indent) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (float_point) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) alternative: (case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent)))) (dedent))",
     "expectedSourceOut": "case -3 + 5j:\n    pass\ncase -3 + 5j as b2:\n    pass\ncase 3j as b1, -3 + 5j as b2:\n    pass\ncase -3. + 5j:\n    pass\ncase 3 - 5.j:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -161830,16 +161830,16 @@
           "$type": 189,
           "_content": {
             "$type": 196,
-            "_imaginary": {
-              "$type": 99,
-              "_content": "5",
-              "_marker": "j"
+            "_left": {
+              "$text": "3",
+              "$type": 100
             },
             "_negative": true,
             "_operator": 48,
-            "_real": {
-              "$text": "3",
-              "$type": 100
+            "_right": {
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             }
           }
         }
@@ -161851,7 +161851,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "case -3 + 5j:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -161896,16 +161896,16 @@
               "$type": 189,
               "_content": {
                 "$type": 196,
-                "_imaginary": {
-                  "$type": 99,
-                  "_content": "5",
-                  "_marker": "j"
+                "_left": {
+                  "$text": "3",
+                  "$type": 100
                 },
                 "_negative": true,
                 "_operator": 48,
-                "_real": {
-                  "$text": "3",
-                  "$type": 100
+                "_right": {
+                  "$type": 99,
+                  "_content": "5",
+                  "_marker": "j"
                 }
               }
             }
@@ -161923,7 +161923,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "case -3 + 5j as b2:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -161996,16 +161996,16 @@
                   "$type": 189,
                   "_content": {
                     "$type": 196,
-                    "_imaginary": {
-                      "$type": 99,
-                      "_content": "5",
-                      "_marker": "j"
+                    "_left": {
+                      "$text": "3",
+                      "$type": 100
                     },
                     "_negative": true,
                     "_operator": 48,
-                    "_real": {
-                      "$text": "3",
-                      "$type": 100
+                    "_right": {
+                      "$type": 99,
+                      "_content": "5",
+                      "_marker": "j"
                     }
                   }
                 }
@@ -162025,7 +162025,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "case 3j as b1, -3 + 5j as b2:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162066,16 +162066,16 @@
           "$type": 189,
           "_content": {
             "$type": 196,
-            "_imaginary": {
-              "$type": 99,
-              "_content": "5",
-              "_marker": "j"
+            "_left": {
+              "$type": 101,
+              "_integer": "3"
             },
             "_negative": true,
             "_operator": 48,
-            "_real": {
-              "$type": 101,
-              "_integer": "3"
+            "_right": {
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             }
           }
         }
@@ -162087,7 +162087,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (float_point) right: (integer_decimal_imaginary)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "case -3. + 5j:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162128,16 +162128,16 @@
           "$type": 189,
           "_content": {
             "$type": 196,
-            "_imaginary": {
-              "$type": 101,
-              "_imaginary": "j",
-              "_integer": "5"
+            "_left": {
+              "$text": "3",
+              "$type": 100
             },
             "_negative": false,
             "_operator": 49,
-            "_real": {
-              "$text": "3",
-              "$type": 100
+            "_right": {
+              "$type": 101,
+              "_imaginary": "j",
+              "_integer": "5"
             }
           }
         }
@@ -162149,7 +162149,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
+    "expectedReparseTree": "(case_clause pattern: (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (float_point)))) body: (suite_block (indent) (block statements: (simple_statements statements: (simple_statements_elements item: (pass_statement)) (newline)) (dedent))))",
     "expectedSourceOut": "case 3 - 5.j:\n    pass\n",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162167,16 +162167,16 @@
         "$type": 189,
         "_content": {
           "$type": 196,
-          "_imaginary": {
-            "$type": 99,
-            "_content": "5",
-            "_marker": "j"
+          "_left": {
+            "$text": "3",
+            "$type": 100
           },
           "_negative": true,
           "_operator": 48,
-          "_real": {
-            "$text": "3",
-            "$type": 100
+          "_right": {
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           }
         }
       }
@@ -162187,7 +162187,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary))))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162209,16 +162209,16 @@
             "$type": 189,
             "_content": {
               "$type": 196,
-              "_imaginary": {
-                "$type": 99,
-                "_content": "5",
-                "_marker": "j"
+              "_left": {
+                "$text": "3",
+                "$type": 100
               },
               "_negative": true,
               "_operator": 48,
-              "_real": {
-                "$text": "3",
-                "$type": 100
+              "_right": {
+                "$type": 99,
+                "_content": "5",
+                "_marker": "j"
               }
             }
           }
@@ -162235,7 +162235,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))",
+    "expectedReparseTree": "(case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier)))",
     "expectedSourceOut": "-3 + 5j as b2",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162253,16 +162253,16 @@
         "$type": 189,
         "_content": {
           "$type": 196,
-          "_imaginary": {
-            "$type": 99,
-            "_content": "5",
-            "_marker": "j"
+          "_left": {
+            "$text": "3",
+            "$type": 100
           },
           "_negative": true,
           "_operator": 48,
-          "_real": {
-            "$text": "3",
-            "$type": 100
+          "_right": {
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           }
         }
       }
@@ -162273,7 +162273,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary))))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162363,16 +162363,16 @@
             "$type": 189,
             "_content": {
               "$type": 196,
-              "_imaginary": {
-                "$type": 99,
-                "_content": "5",
-                "_marker": "j"
+              "_left": {
+                "$text": "3",
+                "$type": 100
               },
               "_negative": true,
               "_operator": 48,
-              "_real": {
-                "$text": "3",
-                "$type": 100
+              "_right": {
+                "$type": 99,
+                "_content": "5",
+                "_marker": "j"
               }
             }
           }
@@ -162389,7 +162389,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier)))",
+    "expectedReparseTree": "(case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier)))",
     "expectedSourceOut": "-3 + 5j as b2",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162407,16 +162407,16 @@
         "$type": 189,
         "_content": {
           "$type": 196,
-          "_imaginary": {
-            "$type": 99,
-            "_content": "5",
-            "_marker": "j"
+          "_left": {
+            "$text": "3",
+            "$type": 100
           },
           "_negative": true,
           "_operator": 48,
-          "_real": {
-            "$text": "3",
-            "$type": 100
+          "_right": {
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           }
         }
       }
@@ -162427,7 +162427,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary))))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162445,16 +162445,16 @@
         "$type": 189,
         "_content": {
           "$type": 196,
-          "_imaginary": {
-            "$type": 99,
-            "_content": "5",
-            "_marker": "j"
+          "_left": {
+            "$type": 101,
+            "_integer": "3"
           },
           "_negative": true,
           "_operator": 48,
-          "_real": {
-            "$type": 101,
-            "_integer": "3"
+          "_right": {
+            "$type": 99,
+            "_content": "5",
+            "_marker": "j"
           }
         }
       }
@@ -162465,7 +162465,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern left: (float_point) right: (integer_decimal_imaginary))))",
     "expectedSourceOut": "-3. + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162483,16 +162483,16 @@
         "$type": 189,
         "_content": {
           "$type": 196,
-          "_imaginary": {
-            "$type": 101,
-            "_imaginary": "j",
-            "_integer": "5"
+          "_left": {
+            "$text": "3",
+            "$type": 100
           },
           "_negative": false,
           "_operator": 49,
-          "_real": {
-            "$text": "3",
-            "$type": 100
+          "_right": {
+            "$type": 101,
+            "_imaginary": "j",
+            "_integer": "5"
           }
         }
       }
@@ -162503,7 +162503,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point))))",
+    "expectedReparseTree": "(case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (float_point))))",
     "expectedSourceOut": "3 - 5.j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162519,16 +162519,16 @@
       "$type": 189,
       "_content": {
         "$type": 196,
-        "_imaginary": {
-          "$type": 99,
-          "_content": "5",
-          "_marker": "j"
+        "_left": {
+          "$text": "3",
+          "$type": 100
         },
         "_negative": true,
         "_operator": 48,
-        "_real": {
-          "$text": "3",
-          "$type": 100
+        "_right": {
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         }
       }
     },
@@ -162538,7 +162538,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))",
+    "expectedReparseTree": "(simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162554,16 +162554,16 @@
       "$type": 189,
       "_content": {
         "$type": 196,
-        "_imaginary": {
-          "$type": 99,
-          "_content": "5",
-          "_marker": "j"
+        "_left": {
+          "$text": "3",
+          "$type": 100
         },
         "_negative": true,
         "_operator": 48,
-        "_real": {
-          "$text": "3",
-          "$type": 100
+        "_right": {
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         }
       }
     },
@@ -162573,7 +162573,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))",
+    "expectedReparseTree": "(simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162615,16 +162615,16 @@
       "$type": 189,
       "_content": {
         "$type": 196,
-        "_imaginary": {
-          "$type": 99,
-          "_content": "5",
-          "_marker": "j"
+        "_left": {
+          "$text": "3",
+          "$type": 100
         },
         "_negative": true,
         "_operator": 48,
-        "_real": {
-          "$text": "3",
-          "$type": 100
+        "_right": {
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         }
       }
     },
@@ -162634,7 +162634,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))",
+    "expectedReparseTree": "(simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162650,16 +162650,16 @@
       "$type": 189,
       "_content": {
         "$type": 196,
-        "_imaginary": {
-          "$type": 99,
-          "_content": "5",
-          "_marker": "j"
+        "_left": {
+          "$type": 101,
+          "_integer": "3"
         },
         "_negative": true,
         "_operator": 48,
-        "_real": {
-          "$type": 101,
-          "_integer": "3"
+        "_right": {
+          "$type": 99,
+          "_content": "5",
+          "_marker": "j"
         }
       }
     },
@@ -162669,7 +162669,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary)))",
+    "expectedReparseTree": "(simple_pattern (complex_pattern left: (float_point) right: (integer_decimal_imaginary)))",
     "expectedSourceOut": "-3. + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162685,16 +162685,16 @@
       "$type": 189,
       "_content": {
         "$type": 196,
-        "_imaginary": {
-          "$type": 101,
-          "_imaginary": "j",
-          "_integer": "5"
+        "_left": {
+          "$text": "3",
+          "$type": 100
         },
         "_negative": false,
         "_operator": 49,
-        "_real": {
-          "$text": "3",
-          "$type": 100
+        "_right": {
+          "$type": 101,
+          "_imaginary": "j",
+          "_integer": "5"
         }
       }
     },
@@ -162704,7 +162704,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (float_point)))",
+    "expectedReparseTree": "(simple_pattern (complex_pattern left: (integer_decimal_plain) right: (float_point)))",
     "expectedSourceOut": "3 - 5.j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162718,16 +162718,16 @@
     "grammar": "python",
     "input": {
       "$type": 196,
-      "_imaginary": {
-        "$type": 99,
-        "_content": "5",
-        "_marker": "j"
+      "_left": {
+        "$text": "3",
+        "$type": 100
       },
       "_negative": true,
       "_operator": 48,
-      "_real": {
-        "$text": "3",
-        "$type": 100
+      "_right": {
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       }
     },
     "kind": "render",
@@ -162736,7 +162736,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary))",
+    "expectedReparseTree": "(complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162750,16 +162750,16 @@
     "grammar": "python",
     "input": {
       "$type": 196,
-      "_imaginary": {
-        "$type": 99,
-        "_content": "5",
-        "_marker": "j"
+      "_left": {
+        "$text": "3",
+        "$type": 100
       },
       "_negative": true,
       "_operator": 48,
-      "_real": {
-        "$text": "3",
-        "$type": 100
+      "_right": {
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       }
     },
     "kind": "render",
@@ -162768,7 +162768,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary))",
+    "expectedReparseTree": "(complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162782,16 +162782,16 @@
     "grammar": "python",
     "input": {
       "$type": 196,
-      "_imaginary": {
-        "$type": 99,
-        "_content": "5",
-        "_marker": "j"
+      "_left": {
+        "$text": "3",
+        "$type": 100
       },
       "_negative": true,
       "_operator": 48,
-      "_real": {
-        "$text": "3",
-        "$type": 100
+      "_right": {
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       }
     },
     "kind": "render",
@@ -162800,7 +162800,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary))",
+    "expectedReparseTree": "(complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary))",
     "expectedSourceOut": "-3 + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162814,16 +162814,16 @@
     "grammar": "python",
     "input": {
       "$type": 196,
-      "_imaginary": {
-        "$type": 99,
-        "_content": "5",
-        "_marker": "j"
+      "_left": {
+        "$type": 101,
+        "_integer": "3"
       },
       "_negative": true,
       "_operator": 48,
-      "_real": {
-        "$type": 101,
-        "_integer": "3"
+      "_right": {
+        "$type": 99,
+        "_content": "5",
+        "_marker": "j"
       }
     },
     "kind": "render",
@@ -162832,7 +162832,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(complex_pattern real: (float_point) imaginary: (integer_decimal_imaginary))",
+    "expectedReparseTree": "(complex_pattern left: (float_point) right: (integer_decimal_imaginary))",
     "expectedSourceOut": "-3. + 5j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -162846,16 +162846,16 @@
     "grammar": "python",
     "input": {
       "$type": 196,
-      "_imaginary": {
-        "$type": 101,
-        "_imaginary": "j",
-        "_integer": "5"
+      "_left": {
+        "$text": "3",
+        "$type": 100
       },
       "_negative": false,
       "_operator": 49,
-      "_real": {
-        "$text": "3",
-        "$type": 100
+      "_right": {
+        "$type": 101,
+        "_imaginary": "j",
+        "_integer": "5"
       }
     },
     "kind": "render",
@@ -162864,7 +162864,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(complex_pattern real: (integer_decimal_plain) imaginary: (float_point))",
+    "expectedReparseTree": "(complex_pattern left: (integer_decimal_plain) right: (float_point))",
     "expectedSourceOut": "3 - 5.j",
     "grammar": "python",
     "kind": "roundtrip",
@@ -163669,16 +163669,16 @@
           "$type": 189,
           "_content": {
             "$type": 196,
-            "_imaginary": {
-              "$type": 99,
-              "_content": "5",
-              "_marker": "j"
+            "_left": {
+              "$text": "3",
+              "$type": 100
             },
             "_negative": true,
             "_operator": 48,
-            "_real": {
-              "$text": "3",
-              "$type": 100
+            "_right": {
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             }
           }
         }
@@ -163694,7 +163694,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))",
+    "expectedReparseTree": "(case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))",
     "expectedSourceOut": "-3 + 5j as b2",
     "grammar": "python",
     "kind": "roundtrip",
@@ -163750,16 +163750,16 @@
           "$type": 189,
           "_content": {
             "$type": 196,
-            "_imaginary": {
-              "$type": 99,
-              "_content": "5",
-              "_marker": "j"
+            "_left": {
+              "$text": "3",
+              "$type": 100
             },
             "_negative": true,
             "_operator": 48,
-            "_real": {
-              "$text": "3",
-              "$type": 100
+            "_right": {
+              "$type": 99,
+              "_content": "5",
+              "_marker": "j"
             }
           }
         }
@@ -163775,7 +163775,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))",
+    "expectedReparseTree": "(case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))",
     "expectedSourceOut": "-3 + 5j as b2",
     "grammar": "python",
     "kind": "roundtrip",
@@ -163825,16 +163825,16 @@
                 "$type": 189,
                 "_content": {
                   "$type": 196,
-                  "_imaginary": {
-                    "$type": 99,
-                    "_content": "5",
-                    "_marker": "j"
+                  "_left": {
+                    "$text": "3",
+                    "$type": 100
                   },
                   "_negative": true,
                   "_operator": 48,
-                  "_real": {
-                    "$text": "3",
-                    "$type": 100
+                  "_right": {
+                    "$type": 99,
+                    "_content": "5",
+                    "_marker": "j"
                   }
                 }
               }
@@ -163853,7 +163853,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern real: (integer_decimal_plain) imaginary: (integer_decimal_imaginary)))) (identifier))))",
+    "expectedReparseTree": "(bare_tuple_pattern elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (integer_decimal_imaginary))) (identifier))) elements: (case_pattern (case_as_pattern (case_pattern (simple_pattern (complex_pattern left: (integer_decimal_plain) right: (integer_decimal_imaginary)))) (identifier))))",
     "expectedSourceOut": "3j as b1, -3 + 5j as b2",
     "grammar": "python",
     "kind": "roundtrip",

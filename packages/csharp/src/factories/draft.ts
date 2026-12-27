@@ -13,9 +13,9 @@ import type {
 	NumberBeside,
 	WidenSlots
 } from '@sittir/types';
-import type { EngineHandle } from '@sittir/common/utils';
+import type { EngineHandle, ListViewWrapper } from '@sittir/common/utils';
 import { checkDelimited, restItems, isNodeValue } from '@sittir/common/utils';
-import { stageLeaf, stageNode, type ListViewWrapper } from '@sittir/common/utils';
+import { stageLeaf, stageNode } from '@sittir/common/utils';
 import * as D from './data.js';
 import * as R from './raw.js';
 
@@ -2422,7 +2422,7 @@ export function buildAttributes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2446,7 +2446,7 @@ export function buildEnumMemberDeclarationListElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2473,7 +2473,7 @@ export function buildArguments(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2507,7 +2507,7 @@ export function buildListPatternElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2534,7 +2534,7 @@ export function buildSubpatterns(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2558,7 +2558,7 @@ export function buildSwitchExpressionArms(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2585,7 +2585,7 @@ export function buildAnonymousObjectMemberDeclarators(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2612,7 +2612,7 @@ export function buildCollectionElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2639,7 +2639,7 @@ export function buildExpressions(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -2661,7 +2661,7 @@ export function buildWithInitializers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -5034,22 +5034,19 @@ export function itemWrapper(kind: number): ListViewWrapper | undefined {
 			return {
 				kind: 259 /* Attribute */,
 				content: 'name',
-				decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+				decorated: (node, holds) => holds(node, 'attributeArgumentList', '_attribute_argument_list', false)
 			};
 		case 517 /* Arguments */:
 			return {
 				kind: 315 /* Argument */,
 				content: 'content',
-				decorations: [
-					{ accessor: 'name', storage: '_name', many: false },
-					{ accessor: 'modifier', storage: '_modifier', many: false }
-				]
+				decorated: (node, holds) => holds(node, 'name', '_name', false) || holds(node, 'modifier', '_modifier', false)
 			};
 		case 520 /* Subpatterns */:
 			return {
 				kind: 391 /* Subpattern */,
 				content: 'pattern',
-				decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+				decorated: (node, holds) => holds(node, 'subpatternArm', '_subpattern_arm', false)
 			};
 	}
 	return undefined;
@@ -5096,6 +5093,8 @@ export function contentSlot(kind: number): string | undefined {
 		case 523 /* CollectionElements */:
 		case 525 /* WithInitializers */:
 			return 'items';
+		case 260 /* AttributeArgumentList */:
+			return 'attributeArguments';
 		case 294 /* DeclarationList */:
 			return 'declarations';
 		case 286 /* TypeParameterList */:
@@ -5112,6 +5111,8 @@ export function contentSlot(kind: number): string | undefined {
 			return 'arguments';
 		case 308 /* ExplicitInterfaceSpecifier */:
 			return 'name';
+		case 303 /* AccessorList */:
+			return 'accessorDeclarations';
 		case 317 /* ArrowExpressionClause */:
 		case 433 /* WhenClause */:
 		case 442 /* InterpolationAlignmentClause */:
@@ -5126,8 +5127,10 @@ export function contentSlot(kind: number): string | undefined {
 		case 397 /* VariableDesignation */:
 		case 460 /* CollectionElement */:
 			return 'content';
-		case 303 /* AccessorList */:
-			return 'accessorDeclarations';
+		case 389 /* PositionalPatternClause */:
+			return 'subpatterns';
+		case 398 /* ParenthesizedVariableDesignation */:
+			return 'variableDesignations';
 		case 362 /* SwitchBody */:
 			return 'switchSections';
 	}

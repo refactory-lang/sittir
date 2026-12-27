@@ -10,6 +10,7 @@ export interface GrammarMap {
 	readonly facts: object;
 	readonly decided: object;
 	readonly narrowings: object;
+	readonly wrappers: object;
 	readonly tails: object;
 	readonly bareTexts: object;
 	readonly onlyTexts: object;
@@ -24,6 +25,7 @@ export interface Contract<F extends object> extends GrammarMap {
 	readonly facts: {};
 	readonly decided: {};
 	readonly narrowings: {};
+	readonly wrappers: {};
 	readonly tails: {};
 	readonly bareTexts: {};
 	readonly onlyTexts: {};
@@ -39,6 +41,7 @@ export interface TextPaths {
 		readonly 'clause.import.wildcard': string;
 		readonly 'expression.meta': string;
 		readonly identifier: string;
+		readonly 'modifier.extern': string;
 		readonly 'modifier.visibility': string;
 		readonly 'modifier.visibility.private': string;
 		readonly 'modifier.visibility.protected': string;

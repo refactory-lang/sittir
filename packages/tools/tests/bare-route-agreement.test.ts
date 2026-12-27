@@ -85,6 +85,9 @@ const REFUSED: Readonly<Record<string, readonly string[]>> = {
 	java: []
 };
 
+/** Grammars whose only texts to ask about are reserved words, which every builder refuses: in java they name primitive types, and the slots hold expressions. */
+const ALL_REFUSED: ReadonlySet<string> = new Set(['java']);
+
 interface ClosureParameter {
 	readonly $type: number;
 	content(): number;
@@ -95,7 +98,8 @@ describe('a slot\'s stamped bare routes agree with the resolver the generated co
 		it(grammar, async () => {
 			const { agreed, mismatches, refused } = await agreementOf(grammar);
 			expect(mismatches).toEqual([]);
-			expect(agreed.size).toBeGreaterThan(0);
+			expect(agreed.size > 0).toBe(!ALL_REFUSED.has(grammar));
+			expect(agreed.size + refused.length).toBeGreaterThan(0);
 			expect(refused).toEqual(expect.arrayContaining([...REFUSED[grammar]!]));
 		}, 300_000);
 	}

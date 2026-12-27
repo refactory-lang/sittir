@@ -5,7 +5,7 @@ import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSp
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
 import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
-import { holdsList } from '@sittir/model/portable-seats';
+import { holdsList, kindsWithWrappers } from '@sittir/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
 import { isFoldedCopy, surfaceNodeOf } from '../../../compiler/model/node-map.ts';
@@ -496,10 +496,12 @@ export function mapInputsOf(mapInput: PortableMapInput): readonly (readonly [pat
 	return [...inputs].sort(([a], [b]) => byCodepoint(a, b));
 }
 
+const shownKindIdOf = (kind: string, nodeMap: NodeMap, kindEntries: PortableMapInput['kindEntries']): string => kindDiscriminantExpr(surfaceNodeOf(nodeMap.nodes.get(kind))?.kind ?? kind, nodeMap, kindEntries);
+
 export function mapNodesOf({ nodeMap, kindEntries }: PortableMapInput, reads: ExactReads): readonly (readonly [path: string, ids: readonly string[]])[] {
 	const ids = new Map<string, string[]>();
 	for (const [kind, list] of reads.entries) {
-		const id = kindDiscriminantExpr(surfaceNodeOf(nodeMap.nodes.get(kind))?.kind ?? kind, nodeMap, kindEntries);
+		const id = shownKindIdOf(kind, nodeMap, kindEntries);
 		for (const path of [...reads.readPathsOf(list), ...reads.placedPathsOf(list)]) {
 			const at = ids.get(path) ?? ids.set(path, []).get(path)!;
 			if (!at.includes(id)) at.push(id);
@@ -533,24 +535,42 @@ export function mapNarrowingsOf(slots: ReadonlyMap<string, ReadonlyMap<string, E
 	});
 }
 
+export type MapWrappers = readonly (readonly [path: string, slots: readonly (readonly [slot: string, ids: readonly string[]])[]])[];
+
+export function mapWrappersOf({ table, nodeMap, kindEntries }: PortableMapInput, slots: ExactSlots): MapWrappers {
+	const nameOf = new Map(kindEntries.map((entry) => [entry.id, entry.kind]));
+	const kindsOf = (path: string): readonly number[] => (table.paths[path]?.arms ?? []).map((arm) => arm.kind);
+	return [...slots].flatMap(([path, sets]) => {
+		const routes = (table.paths[path]?.arms ?? []).flatMap((arm) => arm.slots);
+		const wrapped = [...sets].flatMap(([slot, set]) => {
+			const seats = routes.flatMap((route) => (route.name === slot ? route.seats : []));
+			const held = new Set(set.kinds.flatMap(kindsOf));
+			const ids = new Set(kindsWithWrappers(seats, [...held]).flatMap((kind) => (held.has(kind) ? [] : [shownKindIdOf(nameOf.get(kind)!, nodeMap, kindEntries)])));
+			return ids.size === 0 ? [] : [[slot, [...ids].sort(byCodepoint)] as const];
+		});
+		return wrapped.length === 0 ? [] : [[path, wrapped] as const];
+	});
+}
+
 export type MapTails = readonly (readonly [path: string, slots: readonly (readonly [slot: string, tails: readonly (readonly [admitted: string, tail: string])[]])[]])[];
 
-export function tailsOf(admitted: readonly string[]): readonly (readonly [admitted: string, tail: string])[] {
+export function tailsOf(admitted: readonly string[], viewed: ReadonlySet<string> = new Set(admitted)): readonly (readonly [admitted: string, tail: string])[] {
 	if (admitted.length < 2) return [];
-	return admitted.flatMap((path) => {
+	const stated = admitted.filter((path) => viewed.has(path));
+	return stated.flatMap((path) => {
 		const segments = path.split('.');
 		for (let length = 1; length < segments.length; length++) {
 			const tail = segments.slice(-length).join('.');
-			if (!admitted.some((other) => other !== path && (other === tail || other.endsWith(`.${tail}`)))) return [[path, tail] as const];
+			if (!admitted.includes(tail) && !stated.some((other) => other !== path && other.endsWith(`.${tail}`))) return [[path, tail] as const];
 		}
 		return [];
 	});
 }
 
-export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>): MapTails {
+export function mapTailsOf(slots: ReadonlyMap<string, ReadonlyMap<string, ExactSet>>, grammarPaths: ReadonlySet<string>, viewed: ReadonlySet<string>): MapTails {
 	return [...slots].flatMap(([path, sets]) => {
 		const tailed = [...sets].flatMap(([slot, set]) => {
-			const tails = tailsOf(set.kinds);
+			const tails = tailsOf(set.kinds, viewed);
 			for (const [admitted, tail] of tails)
 				if (grammarPaths.has(tail))
 					throw emitShapeFailure({
@@ -578,6 +598,7 @@ export interface GrammarMapOutput {
 	readonly facts: readonly (readonly [path: string, facts: readonly string[]])[];
 	readonly decided: MapDecided;
 	readonly tails: MapTails;
+	readonly wrappers: MapWrappers;
 	readonly slotArms: ReadonlyMap<string, ReadonlyMap<string, ArmNames>>;
 	readonly copies: readonly string[];
 }
@@ -632,6 +653,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 	);
 	const decided = mapDecidedOf(mapInput, slots, new Set(reads.viewed));
 	const narrowings = mapNarrowingsOf(slots);
+	const wrappers = mapWrappersOf(mapInput, slots);
 	const { typeOf: narrowingTypeOf, rawOf } = mapFoldNarrowingsOf(mapInput);
 	const narrowed = [
 		...new Set([
@@ -643,7 +665,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		admitted.length === 0
 			? 'never'
 			: [`Exclude<${map}['nodes'][${q(child)}], { readonly $type: ${admitted[0]![0]}['$type'] }>`, ...admitted.map(narrowingTypeOf).flatMap((type) => [`SupertypeSurface<${type}, T.BoundByKindId>`, `SupertypeSurface<${type}, T.ParsedByKindId>`])].join(' | ');
-	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]));
+	const tails = mapTailsOf(slots, new Set([...reads.readPaths, ...slots.keys(), ...[...slots.values()].flatMap((sets) => [...sets.values()].flatMap((set) => set.kinds))]), new Set(reads.viewed));
 	lines.push(
 		'\t};',
 		'\treadonly inputs: {',
@@ -666,6 +688,9 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 			([path, slotNarrowings]) =>
 				`\t\treadonly ${q(path)}: { ${slotNarrowings.map(([slot, at]) => `readonly ${slot}: { ${at.map(([child, admitted]) => `readonly ${q(child)}: ${narrowedNodes(child, admitted)};`).join(' ')} };`).join(' ')} };`
 		),
+		'\t};',
+		'\treadonly wrappers: {',
+		...wrappers.map(([path, slotWrappers]) => `\t\treadonly ${q(path)}: V.NodesOf<{ ${slotWrappers.map(([slot, ids]) => `readonly ${slot}: ${ids.join(' | ')};`).join(' ')} }, T.BoundByKindId, T.ParsedByKindId>;`),
 		'\t};',
 		'\treadonly tails: {',
 		...tails.map(
@@ -725,6 +750,7 @@ export function emitGrammarMap(mapInput: PortableMapInput, exact: ExactSets): Gr
 		facts: facts.map(([path, named]) => [path, named.map(([fact]) => fact)] as const),
 		decided,
 		tails,
+		wrappers,
 		slotArms: new Map(
 			[...exact.slots].map(([path, sets]) => [
 				path,

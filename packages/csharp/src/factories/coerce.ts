@@ -47,6 +47,10 @@ function _member(where: string, text: string, member: string): never {
 	throw new Error(`${where}: '${text}' is an enum member, given by its kind id: kinds.${member}`);
 }
 
+function _memberVerified(where: string, text: string, member: string): void {
+	if (currentHandle()?.admit !== undefined) _member(where, text, member);
+}
+
 function _word(text: string, refused: (text: string) => string | undefined, where: string): string {
 	const reason = refused(text);
 	if (reason !== undefined) throw new Error(`${where}: '${text}' ${reason}`);
@@ -492,7 +496,6 @@ function _resolve1(v: unknown, where: string): any {
 
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -751,7 +754,6 @@ function _resolve4(v: unknown, where: string): any {
 
 function _resolve_modifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -996,6 +998,12 @@ function _resolve_type(v: unknown, where: string): any {
 					return _member(where, 'ulong', 'UlongKeyword');
 				case 'ushort':
 					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
 			}
@@ -1042,7 +1050,6 @@ function _resolve_parameter_list(v: unknown, where: string): any {
 
 function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1147,7 +1154,6 @@ function _resolve_type_parameter(v: unknown, where: string): any {
 
 function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1225,6 +1231,12 @@ function _resolve9(v: unknown, where: string): any {
 					return _member(where, 'ulong', 'UlongKeyword');
 				case 'ushort':
 					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
 			}
@@ -1332,7 +1344,6 @@ function _resolve_explicit_interface_specifier(v: unknown, where: string): any {
 
 function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1427,7 +1438,6 @@ function _resolve11(v: unknown, where: string): any {
 
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1732,7 +1742,6 @@ function _resolve16(v: unknown, where: string): any {
 
 function _resolve17(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1761,7 +1770,6 @@ function _resolve17(v: unknown, where: string): any {
 
 function _resolve18(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -1842,7 +1850,6 @@ function _resolve_tuple_pattern_element(v: unknown, where: string): any {
 
 function _resolve19(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2699,7 +2706,6 @@ function _resolve_tuple_element(v: unknown, where: string): any {
 
 function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3071,7 +3077,6 @@ function _resolve34(v: unknown, where: string): any {
 
 function _resolve35(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3605,7 +3610,6 @@ function _resolve_subpattern_arm(v: unknown, where: string): any {
 
 function _resolve38(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3765,7 +3769,6 @@ function _resolve40(v: unknown, where: string): any {
 
 function _resolve41(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3805,7 +3808,6 @@ function _resolve41(v: unknown, where: string): any {
 
 function _resolve42(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3922,7 +3924,6 @@ function _resolve43(v: unknown, where: string): any {
 
 function _resolve44(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3942,7 +3943,6 @@ function _resolve44(v: unknown, where: string): any {
 
 function _resolve45(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4675,7 +4675,6 @@ function _resolve53(v: unknown, where: string): any {
 
 function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5563,7 +5562,6 @@ function _resolve67(v: unknown, where: string): any {
 
 function _resolve68(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5652,7 +5650,6 @@ function _resolve70(v: unknown, where: string): any {
 
 function _resolve71(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5672,7 +5669,6 @@ function _resolve71(v: unknown, where: string): any {
 
 function _resolve72(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -6028,7 +6024,6 @@ function _resolve_string_literal1(v: unknown, where: string): any {
 
 function _resolve77(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -6071,7 +6066,6 @@ function _resolve78(v: unknown, where: string): any {
 
 function _resolve79(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -6181,7 +6175,6 @@ function _resolve81(v: unknown, where: string): any {
 
 function _resolve82(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -6325,6 +6318,12 @@ function _resolve83(v: unknown, where: string): any {
 					return _member(where, 'ulong', 'UlongKeyword');
 				case 'ushort':
 					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
 				case 'void':
 					return _member(where, 'void', 'VoidKeyword');
 			}
@@ -10318,7 +10317,7 @@ export function coerceToArgument<const I extends T.Argument.Loose>(
 	input: I & RefuseUndeclared<I, T.Argument.Loose>
 ): FoldBuilt<I, TSKindId.Argument, T.FoldFacts>;
 
-export function coerceToArgument(input: T.Argument.Loose): ReturnType<typeof F.buildArgument> {
+export function coerceToArgument(input: T.Argument.Loose): T.Argument.Bound {
 	if (!_isLooseConfig<T.Argument.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.Argument, input);
 		return input as unknown as ReturnType<typeof F.buildArgument>;
@@ -13757,7 +13756,7 @@ export function coerceToRealLiteralArm1(input: T.RealLiteralArm1.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm1>;
 	}
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm1(numberText('float', '.0', input)) ??
 			_refuse(input, 'RealLiteralArm1', 'the text of its kind')
@@ -13801,7 +13800,7 @@ export function coerceToRealLiteralArm2(input: T.RealLiteralArm2.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm2>;
 	}
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm2(numberText('float', '', input)) ??
 			_refuse(input, 'RealLiteralArm2', 'the text of its kind')
@@ -13841,7 +13840,7 @@ export function coerceToRealLiteralArm3(input: T.RealLiteralArm3.Loose): ReturnT
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm3>;
 	}
 	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [input], undefined, true);
-	if (typeof input === 'string' || typeof input === 'number')
+	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm3(numberText('float', 'e0', input)) ??
 			_refuse(input, 'RealLiteralArm3', 'the text of its kind')

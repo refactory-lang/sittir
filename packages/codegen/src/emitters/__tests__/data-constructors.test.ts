@@ -55,7 +55,7 @@ describe('DataConstructors', () => {
 	it('takes the builders of a default child from its caller, and only the parameters its slots read', () => {
 		const data = constructors();
 		expect(data.construct('objects', holder)).toEqual(['  const { _body, _name } = D.buildHolder$data(config, buildBlock);']);
-		expect(data.lines()[0]).toContain("function buildHolder$data(config: T.Holder.Config, buildBlock: (...args: any[]) => Admit<T.Block>): Pick<T.Holder, '_body' | '_name'> {");
+		expect(data.lines()[0]).toContain("function buildHolder$data(config: T.Holder.Config, buildBlock: (...args: any[]) => T.Block.Bound): Pick<T.Holder, '_body' | '_name'> {");
 	});
 
 	it('takes no builder that only an error message names', () => {

@@ -8,10 +8,11 @@ import { AbstractAssembledCompound, AssembledList, AssembledNonterminal, isNodeR
 import { envelopeListOf, envelopesOverList } from './node-projection.ts';
 import type { AssembledNode } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
-import { interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, separatorLines, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE } from './node-members.ts';
+import { hoistReader, interiorReadExpr, LIST_SURFACE_LINES, LIST_SYMBOL_LINES, ROOT_ERRORS_LINE, ROOT_SAVE_LINE, triviaPositionsOf, listReadLines, listReadPostlude, receivedMembers, separatorLines, setterMember, triviaMembers, UPDATE_MEMBER_LINE, WITH_EDITS_MEMBER_LINE } from './node-members.ts';
 import { viewedKinds, type ViewedNode } from './viewed-kinds.ts';
 import { DELIMITER_IMPORT, isMultiple, isRequired, classifyWrapEmission, canonicalSeparatedListField, reportSkippedParserSymbol, aliasEnvelopesOf, aliasEnvelopeIds, pruneUnusedImports, blankArmImports, blankForRead, spelledReadImports } from './shared.ts';
-import { chainReadsAsList, wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
+import { chainReadsAsList } from '../compiler/model/held-lists.ts';
+import { wrapperChainFor } from '../compiler/model/wrapper-chain.ts';
 import { chainItemsAt, anyShapes, hasShapes, chainItemsHop, fieldElementType, listSelfViewPlan, seatPlanOf, type ListViewPlan, type SeatPlan } from './factories.ts';
 import { kindEnumEntryOf, kindIdRef } from './kind-discriminant.ts';
 import { collectKindEntries, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
@@ -195,7 +196,7 @@ interface Hoist {
 }
 
 function hoistedExpr(expr: string, hoist: Hoist | undefined, hop: (reader: HoistReader) => string): string {
-	return hoist === undefined ? expr : `hoistRead(${expr}, [${[...hoist.readers.slice(0, hoist.itemsAt).map(hop), ...(hoist.itemsHop === undefined ? [] : [hoist.itemsHop])].join(', ')}], ${hoist.list})`;
+	return hoist === undefined ? expr : `hoistRead(${expr}, ${hoistReader([...hoist.readers.slice(0, hoist.itemsAt).map(hop), ...(hoist.itemsHop === undefined ? [] : [hoist.itemsHop])], 'RecordHandle')}, ${hoist.list})`;
 }
 
 interface AccessorSlot {
@@ -272,7 +273,7 @@ function handleAccessorBody(accessor: AccessorSlot, places: RecordPlaces, nodeMa
 	const hop = ({ accessor: reader, node }: HoistReader): string => {
 		const wrapperPlaces = recordPlacesOf(node, nodeMap);
 		if (wrapperPlaces === undefined) throw new Error(`emitWrap: the wrapper '${node.kind}' has no record places`);
-		return `function (this: RecordHandle) { return ${handleReadExpr(reader, wrapperPlaces)}; }`;
+		return handleReadExpr(reader, wrapperPlaces);
 	};
 	const { slot, config } = accessor;
 	return `return ${interiorReadExpr(isInterior, { name: slot.propertyName, required: config.required }, hoistedExpr(handleReadExpr(accessor, places), accessor.hoist, hop))}`;
@@ -296,7 +297,7 @@ interface ListSeparatorMember {
 }
 
 function listSurface(view: ListViewPlan, prefix: string, read: readonly string[], optionValue: (key: string) => string, after: readonly string[], separator: ListSeparatorMember): HandleListParts {
-	const wrapper = view.wrapper === undefined ? [] : [`const ${prefix}$wrapper = ${view.wrapper};`];
+	const wrapper = view.wrapper === undefined ? [] : [`const ${prefix}$wrapper: ListViewWrapper = ${view.wrapper};`];
 	const options = view.options.filter((option) => option.key !== 'separator');
 	const separated = view.options.some((option) => option.key === 'separator');
 	return {
@@ -632,7 +633,7 @@ export class WrapEmitter implements CodegenEmitter<string> {
 	}
 }
 
-const WRAP_TYPES = ['NodeData', 'Received', 'RecordHandle', 'RecordPosition', 'TreeHandle'];
+const WRAP_TYPES = ['ListViewWrapper', 'NodeData', 'Received', 'RecordHandle', 'RecordPosition', 'TreeHandle'];
 
 const WRAP_UTILS = [
 	'RECEIVER',
@@ -652,12 +653,13 @@ const WRAP_UTILS = [
 	'handleTrivia',
 	'handleUpdate',
 	'handleWithEdits',
+	'hoistElements',
 	'hoistRead',
+	'hoistThrough',
 	'holdReadItems',
 	'hydrateWith',
 	'inTreeEngine',
 	'isRecordPosition',
-	'listElementsHop',
 	'listItems',
 	'listIterator',
 	'listOption',

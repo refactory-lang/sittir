@@ -3,6 +3,7 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
+import { _resolve0, _resolve1 } from './option-slots.js';
 import type {
 	Admit,
 	NonEmptyArgs,
@@ -24,7 +25,6 @@ import {
 	blankArmStored,
 	toElement,
 	admitAliasContent,
-	coerceKindEnumStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -41,8 +41,6 @@ export const _leafRe_buildCharLiteralEmpty = /^(?:(?:b)?'')$/u;
 export const _leafRe_buildLineCommentExtraSlashes = /^(?:(?:\/\/)(?:[^\x0A]*))$/u;
 export const _leafRe_buildLineCommentRegular = /^(?:(?:[^\x0A]*))$/u;
 export const _leafRe_buildBlockCommentRegular = /^(?:(?:[^]*))$/u;
-export const _leafRe_buildFloatLiteral =
-	/^(?:(?:[0-9][0-9_]*(?:\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)(?:[uif][0-9]+)?))$/u;
 export const _leafRe_buildStringContent = /^(?:(?:[^"\\]+))$/u;
 export const _leafRe_buildRawStringLiteralContent = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]*))$/u;
 export const _leafRe_buildDocComment = /^(?:(?:[^\x0A]*\n?))$/u;
@@ -67,6 +65,9 @@ export const _slotRe_buildEscapeSequenceSimple_content = _slotRe_buildCharLitera
 export const _slotRe_buildEscapeSequenceUnicodeFixed_content = _slotRe_buildCharLiteralEscapedUnicodeFixed_content;
 export const _slotRe_buildEscapeSequenceUnicodeBraced_content = _slotRe_buildCharLiteralEscapedUnicodeBraced_content;
 export const _slotRe_buildEscapeSequenceHex_content = _slotRe_buildCharLiteralEscapedHex_content;
+export const _slotRe_buildFloatLiteral_content =
+	/^(?:(?:[0-9][0-9_]*(?:\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))$/u;
+export const _slotRe_buildFloatLiteral_suffix = /^(?:(?:[uif][0-9]+))$/u;
 export const _slotRe_buildRawStringLiteralStart_prefix = /^(?:br|cr|r)$/u;
 export const _slotRe_buildRawStringLiteralStart_hashes = /^(?:(?:#{0,255}))$/u;
 export const _slotRe_buildRawStringLiteralEnd_hashes = _slotRe_buildRawStringLiteralStart_hashes;
@@ -76,8 +77,7 @@ export const _delimited_buildBlockComment: DelimitedSpec = {
 	excluded: /[\u{a}\u{d}\u{21}\u{2a}]/u,
 	open: '/*',
 	close: '*/',
-	host: '$r',
-	nodeKinds: []
+	host: '$r'
 };
 
 export function buildSourceFile$data(
@@ -257,8 +257,8 @@ export function buildAttribute$data(config: T.Attribute.Config): Pick<T.Attribut
 
 export function buildForeignModItem$data(
 	config: Partial<T.ForeignModItem.Config>,
-	buildExternModifier: (...args: any[]) => Admit<T.ExternModifier>,
-	buildDeclarationList: (...args: any[]) => Admit<T.DeclarationList>
+	buildExternModifier: (...args: any[]) => T.ExternModifier.Bound,
+	buildDeclarationList: (...args: any[]) => T.DeclarationList.Bound
 ): Pick<T.ForeignModItem, '_unsafe' | '_extern_modifier' | '_body'> {
 	const _unsafe = strictBooleanStorage(config.unsafe);
 	const _extern_modifier = orDefault(
@@ -291,11 +291,11 @@ export function buildDeclarationList$data(
 
 export function buildUnionItem$data(
 	config: T.UnionItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildFieldDeclarationList: (...args: any[]) => Admit<T.FieldDeclarationList>,
-	buildFieldDeclarationListElements: (...args: any[]) => Admit<T.FieldDeclarationListElements>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildFieldDeclarationList: (...args: any[]) => T.FieldDeclarationList.Bound,
+	buildFieldDeclarationListElements: (...args: any[]) => T.FieldDeclarationListElements.Bound
 ): Pick<T.UnionItem, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -339,11 +339,11 @@ export function buildUnionItem$data(
 
 export function buildEnumItem$data(
 	config: T.EnumItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildEnumVariantList: (...args: any[]) => Admit<T.EnumVariantList>,
-	buildEnumVariantListElements: (...args: any[]) => Admit<T.EnumVariantListElements>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildEnumVariantList: (...args: any[]) => T.EnumVariantList.Bound,
+	buildEnumVariantListElements: (...args: any[]) => T.EnumVariantListElements.Bound
 ): Pick<T.EnumItem, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -394,7 +394,7 @@ export function buildEnumVariantList$data(
 
 export function buildEnumVariant$data(
 	config: T.EnumVariant.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.EnumVariant, '_visibility_modifier' | '_name' | '_body' | '_value'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -419,7 +419,7 @@ export function buildFieldDeclarationList$data(
 
 export function buildFieldDeclaration$data(
 	config: T.FieldDeclaration.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.FieldDeclaration, '_visibility_modifier' | '_name' | '_type'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -443,7 +443,7 @@ export function buildOrderedFieldDeclarationList$data(
 
 export function buildExternCrateDeclaration$data(
 	config: T.ExternCrateDeclaration.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.ExternCrateDeclaration, '_visibility_modifier' | '_module' | '_name'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -460,7 +460,7 @@ export function buildExternCrateDeclaration$data(
 
 export function buildConstItem$data(
 	config: T.ConstItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.ConstItem, '_visibility_modifier' | '_name' | '_type' | '_value'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -478,7 +478,7 @@ export function buildConstItem$data(
 
 export function buildStaticItem$data(
 	config: T.StaticItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.StaticItem, '_visibility_modifier' | '_by_reference' | '_mutable' | '_name' | '_type' | '_value'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -498,9 +498,9 @@ export function buildStaticItem$data(
 
 export function buildTypeItem$data(
 	config: T.TypeItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound
 ): Pick<
 	T.TypeItem,
 	'_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_value' | '_trailing_where_clause'
@@ -541,11 +541,11 @@ export function buildTypeItem$data(
 
 export function buildFunctionItem$data(
 	config: T.FunctionItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound,
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<
 	T.FunctionItem,
 	| '_visibility_modifier'
@@ -623,10 +623,10 @@ export function buildFunctionItem$data(
 
 export function buildFunctionSignatureItem$data(
 	config: T.FunctionSignatureItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound
 ): Pick<
 	T.FunctionSignatureItem,
 	| '_visibility_modifier'
@@ -707,9 +707,9 @@ export function buildWhereClause$data(
 
 export function buildImplItem$data(
 	config: T.ImplItem.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildExtensionDeclarationBody: (...args: any[]) => Admit<T.ExtensionDeclarationBody>
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildExtensionDeclarationBody: (...args: any[]) => T.ExtensionDeclarationBody.Bound
 ): Pick<T.ImplItem, '_unsafe' | '_type_parameters' | '_trait' | '_type' | '_where_clause' | '_body'> {
 	const _unsafe = strictBooleanStorage(config.unsafe);
 	const _type_parameters = wrapHoisted(
@@ -746,11 +746,11 @@ export function buildImplItem$data(
 
 export function buildTraitItem$data(
 	config: T.TraitItem.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>,
-	buildTraitInterfaceDeclarationBody: (...args: any[]) => Admit<T.TraitInterfaceDeclarationBody>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound,
+	buildTraitInterfaceDeclarationBody: (...args: any[]) => T.TraitInterfaceDeclarationBody.Bound
 ): Pick<
 	T.TraitItem,
 	'_visibility_modifier' | '_unsafe' | '_name' | '_type_parameters' | '_bounds' | '_where_clause' | '_body'
@@ -800,9 +800,9 @@ export function buildTraitItem$data(
 
 export function buildAssociatedType$data(
 	config: T.AssociatedType.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound
 ): Pick<T.AssociatedType, '_name' | '_type_parameters' | '_bounds' | '_where_clause'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
@@ -850,8 +850,8 @@ export function buildTraitBounds$data(
 
 export function buildHigherRankedTraitBound$data(
 	config: T.HigherRankedTraitBound.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound
 ): Pick<T.HigherRankedTraitBound, '_type_parameters' | '_type'> {
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -890,7 +890,7 @@ export function buildConstParameter$data(
 
 export function buildTypeParameter$data(
 	config: T.TypeParameter.Config,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound
 ): Pick<T.TypeParameter, '_name' | '_bounds' | '_default'> {
 	const _name = config.name;
 	const _bounds = wrapHoisted(
@@ -905,7 +905,7 @@ export function buildTypeParameter$data(
 
 export function buildLifetimeParameter$data(
 	config: T.LifetimeParameter.Config,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound
 ): Pick<T.LifetimeParameter, '_name' | '_bounds'> {
 	const _name = config.name;
 	const _bounds = wrapHoisted(
@@ -933,7 +933,7 @@ export function buildLetDeclaration$data(
 
 export function buildUseDeclaration$data(
 	config: T.UseDeclaration.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.UseDeclaration, '_visibility_modifier' | '_argument'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -946,8 +946,8 @@ export function buildUseDeclaration$data(
 
 export function buildScopedUseList$data(
 	config: Partial<T.ScopedUseList.Config>,
-	buildUseList: (...args: any[]) => Admit<T.UseList>,
-	buildUseClauses: (...args: any[]) => Admit<T.UseClauses>
+	buildUseList: (...args: any[]) => T.UseList.Bound,
+	buildUseClauses: (...args: any[]) => T.UseClauses.Bound
 ): Pick<T.ScopedUseList, '_path' | '_list'> {
 	const _path = kindIdStorage<NonNullable<T.ScopedUseList['_path']>>(config.path);
 	const _list = orDefault(
@@ -1056,8 +1056,8 @@ export function buildTupleType$data(value: Admit<T.TupleTypeElements>): Pick<T.T
 
 export function buildGenericFunction$data(
 	config: T.GenericFunction.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericFunction, '_function' | '_type_arguments'> {
 	const _function = config.function;
 	const _type_arguments = wrapHoisted(
@@ -1075,8 +1075,8 @@ export function buildGenericFunction$data(
 
 export function buildGenericType$data(
 	config: T.GenericType.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericType, '_type' | '_type_arguments'> {
 	const _type = config.type;
 	const _type_arguments = wrapHoisted(
@@ -1094,8 +1094,8 @@ export function buildGenericType$data(
 
 export function buildGenericTypeWithTurbofish$data(
 	config: T.GenericTypeWithTurbofish.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericTypeWithTurbofish, '_type' | '_type_arguments'> {
 	const _type = config.type;
 	const _type_arguments = wrapHoisted(
@@ -1128,8 +1128,8 @@ export function buildTypeArguments$data(value: Admit<T.TypeArgumentsElements>): 
 
 export function buildTypeBinding$data(
 	config: T.TypeBinding.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.TypeBinding, '_associated_type' | '_type_arguments' | '_type'> {
 	const _associated_type = config.associatedType;
 	const _type_arguments = wrapHoisted(
@@ -1241,8 +1241,8 @@ export function buildYieldExpression$data(
 
 export function buildCallExpression$data(
 	config: T.CallExpression.Config,
-	buildArguments: (...args: any[]) => Admit<T.Arguments>,
-	buildArgumentsElements: (...args: any[]) => Admit<T.ArgumentsElements>
+	buildArguments: (...args: any[]) => T.Arguments.Bound,
+	buildArgumentsElements: (...args: any[]) => T.ArgumentsElements.Bound
 ): Pick<T.CallExpression, '_function' | '_arguments'> {
 	const _function = kindIdStorage<NonNullable<T.CallExpression['_function']>>(config.function);
 	const _arguments = orDefault(
@@ -1284,8 +1284,8 @@ export function buildTupleExpression$data(
 
 export function buildStructExpression$data(
 	config: T.StructExpression.Config,
-	buildFieldInitializerList: (...args: any[]) => Admit<T.FieldInitializerList>,
-	buildFieldInitializerListElements: (...args: any[]) => Admit<T.FieldInitializerListElements>
+	buildFieldInitializerList: (...args: any[]) => T.FieldInitializerList.Bound,
+	buildFieldInitializerListElements: (...args: any[]) => T.FieldInitializerListElements.Bound
 ): Pick<T.StructExpression, '_type' | '_body'> {
 	const _type = config.type;
 	const _body = orDefault(
@@ -1315,7 +1315,7 @@ export function buildFieldInitializerList$data(
 
 export function buildShorthandFieldInitializer$data(
 	config: T.ShorthandFieldInitializer.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.ShorthandFieldInitializer, '_attributes' | '_name'> {
 	const _attributes = listStorage<NonNullable<T.ShorthandFieldInitializer['_attributes']>>(
 		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -1326,7 +1326,7 @@ export function buildShorthandFieldInitializer$data(
 
 export function buildFieldInitializer$data(
 	config: T.FieldInitializer.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.FieldInitializer, '_attributes' | '_name' | '_value'> {
 	const _attributes = listStorage<NonNullable<T.FieldInitializer['_attributes']>>(
 		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -1343,8 +1343,8 @@ export function buildBaseFieldInitializer$data(value: Admit<T.Expression>): Pick
 
 export function buildIfExpression$data(
 	config: T.IfExpression.Config,
-	buildBlock: (...args: any[]) => Admit<T.Block>,
-	buildElseClause: (...args: any[]) => Admit<T.ElseClause>
+	buildBlock: (...args: any[]) => T.Block.Bound,
+	buildElseClause: (...args: any[]) => T.ElseClause.Bound
 ): Pick<T.IfExpression, '_condition' | '_consequence' | '_alternative'> {
 	const _condition = kindIdStorage<NonNullable<T.IfExpression['_condition']>>(config.condition);
 	const _consequence = orDefault(config.consequence, () => buildBlock());
@@ -1374,8 +1374,8 @@ export function buildElseClause$data(value: Admit<T.Block | T.IfExpression>): Pi
 
 export function buildMatchExpression$data(
 	config: T.MatchExpression.Config,
-	buildMatchBlock: (...args: any[]) => Admit<T.MatchBlock>,
-	buildMatchBlockArms: (...args: any[]) => Admit<T.MatchBlockArms>
+	buildMatchBlock: (...args: any[]) => T.MatchBlock.Bound,
+	buildMatchBlockArms: (...args: any[]) => T.MatchBlockArms.Bound
 ): Pick<T.MatchExpression, '_subject' | '_body'> {
 	const _subject = kindIdStorage<NonNullable<T.MatchExpression['_subject']>>(config.subject);
 	const _body = orDefault(
@@ -1410,10 +1410,10 @@ export function buildLastMatchArm$data(
 	const _attributes = listStorage<NonNullable<T.LastMatchArm['_attributes']>>(config.attributes ?? []);
 	const _match = config.match;
 	const _body = kindIdStorage<NonNullable<T.LastMatchArm['_body']>>(config.body);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.LastMatchArm['_trailing_comma']>>(
+	const _trailing_comma = _resolve0(
 		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+		'LastMatchArm.trailingComma'
+	) as NonNullable<T.LastMatchArm['_trailing_comma']>;
 	return { _attributes, _match, _body, _trailing_comma } as unknown as Pick<
 		T.LastMatchArm,
 		'_attributes' | '_match' | '_body' | '_trailing_comma'
@@ -1428,7 +1428,7 @@ export function buildMatchPattern$data(config: T.MatchPattern.Config): Pick<T.Ma
 
 export function buildWhileExpression$data(
 	config: T.WhileExpression.Config,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.WhileExpression, '_label' | '_condition' | '_body'> {
 	const _label = config.label;
 	const _condition = kindIdStorage<NonNullable<T.WhileExpression['_condition']>>(config.condition);
@@ -1438,7 +1438,7 @@ export function buildWhileExpression$data(
 
 export function buildLoopExpression$data(
 	config: Partial<T.LoopExpression.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.LoopExpression, '_label' | '_body'> {
 	const _label = config.label;
 	const _body = orDefault(config.body, () => buildBlock());
@@ -1447,7 +1447,7 @@ export function buildLoopExpression$data(
 
 export function buildForExpression$data(
 	config: T.ForExpression.Config,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.ForExpression, '_label' | '_target' | '_iterable' | '_body'> {
 	const _label = config.label;
 	const _target = kindIdStorage<NonNullable<T.ForExpression['_target']>>(config.target);
@@ -1466,19 +1466,54 @@ export function buildConstBlock$data(value: Admit<T.Block> | undefined): Pick<T.
 
 export function buildClosureParameters$data(
 	children: Admit<((T.ClosureParameter | T.Parameter) | T.ClosureParameter.Types)[]>,
-	buildClosureParameter: (...args: any[]) => Admit<T.ClosureParameter>
+	buildClosureParameter: (...args: any[]) => T.ClosureParameter.Bound
 ): Pick<T.ClosureParameters, '_parameters'> {
 	const _parameters = admitAliasContent<NonNullable<T.ClosureParameters['_parameters']>>(
 		rejectBareText(children, 'ClosureParameters.parameters', 'a built ClosureParameter / Parameter'),
-		[
-			[
-				[
-					329, 330, 147, 148, 149, 150, 145, 146, 118, 119, 141, 142, 143, 144, 162, 327, 1, 260, 312, 313, 315, 316,
-					321, 314, 322, 323, 318, 319, 487, 490, 438, 439, 423, 424, 422, 441, 442
-				],
-				(v: unknown) => buildClosureParameter(v as never)
-			]
-		]
+		(kind, v) => {
+			switch (kind) {
+				case 329:
+				case 330:
+				case 147:
+				case 148:
+				case 149:
+				case 150:
+				case 145:
+				case 146:
+				case 118:
+				case 119:
+				case 141:
+				case 142:
+				case 143:
+				case 144:
+				case 162:
+				case 327:
+				case 1:
+				case 260:
+				case 312:
+				case 313:
+				case 315:
+				case 316:
+				case 321:
+				case 314:
+				case 322:
+				case 323:
+				case 318:
+				case 319:
+				case 487:
+				case 490:
+				case 438:
+				case 439:
+				case 423:
+				case 424:
+				case 422:
+				case 441:
+				case 442:
+					return buildClosureParameter(v as never);
+				default:
+					return v;
+			}
+		}
 	);
 	return { _parameters } as unknown as Pick<T.ClosureParameters, '_parameters'>;
 }
@@ -1529,7 +1564,7 @@ export function buildUnsafeBlock$data(value: Admit<T.Block> | undefined): Pick<T
 
 export function buildAsyncBlock$data(
 	config: Partial<T.AsyncBlock.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.AsyncBlock, '_move' | '_body'> {
 	const _move = strictBooleanStorage(config.move);
 	const _body = orDefault(config.body, () => buildBlock());
@@ -1538,7 +1573,7 @@ export function buildAsyncBlock$data(
 
 export function buildGenBlock$data(
 	config: Partial<T.GenBlock.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.GenBlock, '_move' | '_body'> {
 	const _move = strictBooleanStorage(config.move);
 	const _body = orDefault(config.body, () => buildBlock());
@@ -1564,8 +1599,8 @@ export function buildBlock$data(
 
 export function buildGenericPattern$data(
 	config: T.GenericPattern.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeArgumentsElements: (...args: any[]) => Admit<T.TypeArgumentsElements>
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeArgumentsElements: (...args: any[]) => T.TypeArgumentsElements.Bound
 ): Pick<T.GenericPattern, '_type' | '_type_arguments'> {
 	const _type = config.type;
 	const _type_arguments = wrapHoisted(
@@ -1595,7 +1630,7 @@ export function buildSlicePattern$data(value: Admit<T.Patterns> | undefined): Pi
 
 export function buildTupleStructPattern$data(
 	config: T.TupleStructPattern.Config,
-	buildPatterns: (...args: any[]) => Admit<T.Patterns>
+	buildPatterns: (...args: any[]) => T.Patterns.Bound
 ): Pick<T.TupleStructPattern, '_type' | '_arguments'> {
 	const _type = config.type;
 	const _arguments = wrapHoisted(
@@ -1609,7 +1644,7 @@ export function buildTupleStructPattern$data(
 
 export function buildStructPattern$data(
 	config: T.StructPattern.Config,
-	buildStructPatternElements: (...args: any[]) => Admit<T.StructPatternElements>
+	buildStructPatternElements: (...args: any[]) => T.StructPatternElements.Bound
 ): Pick<T.StructPattern, '_type' | '_fields'> {
 	const _type = config.type;
 	const _fields = wrapHoisted(
@@ -1679,7 +1714,7 @@ export function buildStringOpen$text(text: string): string {
 
 export function buildRawStringLiteral$data(
 	config: T.RawStringLiteral.Config,
-	buildRawStringLiteralEnd: (...args: any[]) => Admit<T.RawStringLiteralEnd>
+	buildRawStringLiteralEnd: (...args: any[]) => T.RawStringLiteralEnd.Bound
 ): Pick<T.RawStringLiteral, '_raw_string_literal_start' | '_string_content' | '_raw_string_literal_end'> {
 	const _raw_string_literal_start = config.rawStringLiteralStart;
 	const _string_content = config.stringContent;
@@ -1751,7 +1786,7 @@ export function buildMacroRules$data(
 export function buildEnumVariantListElements$data(
 	elements: NonEmptyArray<Admit<T.AttributedEnumVariant | T.EnumVariant>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildAttributedEnumVariant: (...args: any[]) => Admit<T.AttributedEnumVariant>
+	buildAttributedEnumVariant: (...args: any[]) => T.AttributedEnumVariant.Bound
 ): Pick<T.EnumVariantListElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.AttributedEnumVariant =>
@@ -1768,7 +1803,7 @@ export function buildEnumVariantListElements$data(
 export function buildFieldDeclarationListElements$data(
 	elements: NonEmptyArray<Admit<T.AttributedFieldDeclaration | T.FieldDeclaration>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildAttributedFieldDeclaration: (...args: any[]) => Admit<T.AttributedFieldDeclaration>
+	buildAttributedFieldDeclaration: (...args: any[]) => T.AttributedFieldDeclaration.Bound
 ): Pick<T.FieldDeclarationListElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.AttributedFieldDeclaration =>
@@ -1785,7 +1820,7 @@ export function buildFieldDeclarationListElements$data(
 export function buildOrderedFieldDeclarationListElements$data(
 	elements: NonEmptyArray<Admit<T.AttributedOrderedField | T.Type>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildAttributedOrderedField: (...args: any[]) => Admit<T.AttributedOrderedField>
+	buildAttributedOrderedField: (...args: any[]) => T.AttributedOrderedField.Bound
 ): Pick<T.OrderedFieldDeclarationListElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.AttributedOrderedField =>
@@ -1811,7 +1846,7 @@ export function buildWherePredicates$data(
 export function buildTypeParametersElements$data(
 	elements: NonEmptyArray<Admit<T.AttributedTypeParameter | T.TypeParameter | T.LifetimeParameter | T.ConstParameter>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildAttributedTypeParameter: (...args: any[]) => Admit<T.AttributedTypeParameter>
+	buildAttributedTypeParameter: (...args: any[]) => T.AttributedTypeParameter.Bound
 ): Pick<T.TypeParametersElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.AttributedTypeParameter =>
@@ -1832,7 +1867,7 @@ export function buildUseClauses$data(
 			| TSKindId.Super
 			| TSKindId.Crate
 			| T.Identifier
-			| T.ScopedIdentifier
+			| T.QualifiedIdentifierInExpression
 			| T.UseAsClause
 			| T.UseList
 			| T.ScopedUseList
@@ -1851,7 +1886,7 @@ export function buildParametersElements$data(
 		Admit<T.AttributedParameter | T.Parameter | T.VariadicParameter | TSKindId.Underscore | T.Type>
 	>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildAttributedParameter: (...args: any[]) => Admit<T.AttributedParameter>
+	buildAttributedParameter: (...args: any[]) => T.AttributedParameter.Bound
 ): Pick<T.ParametersElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.AttributedParameter =>
@@ -1877,7 +1912,7 @@ export function buildUseBoundsElements$data(
 export function buildTypeArgumentsElements$data(
 	elements: NonEmptyArray<Admit<T.TypeArgument | T.Type | T.TypeBinding | T.Lifetime | T.Literal | T.Block>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildTypeArgument: (...args: any[]) => Admit<T.TypeArgument>
+	buildTypeArgument: (...args: any[]) => T.TypeArgument.Bound
 ): Pick<T.TypeArgumentsElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.TypeArgument =>
@@ -1894,7 +1929,7 @@ export function buildTypeArgumentsElements$data(
 export function buildArgumentsElements$data(
 	elements: NonEmptyArray<Admit<T.Argument | T.Expression>>,
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken },
-	buildArgument: (...args: any[]) => Admit<T.Argument>
+	buildArgument: (...args: any[]) => T.Argument.Bound
 ): Pick<T.ArgumentsElements, '_item' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.Argument =>
@@ -1937,7 +1972,9 @@ export function buildStructPatternElements$data(
 }
 
 export function buildUseWildcardGroup$data(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier> | undefined
+	value:
+		| Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
+		| undefined
 ): Pick<T.UseWildcardGroup, '_path'> {
 	const _path = kindIdStorage<NonNullable<T.UseWildcardGroup['_path']>>(value);
 	return { _path } as unknown as Pick<T.UseWildcardGroup, '_path'>;
@@ -1958,7 +1995,7 @@ export function buildDynamicTypeElements$data(
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifierInType
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -1977,7 +2014,7 @@ export function buildAbstractTypeElements$data(
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifierInType
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -1996,7 +2033,7 @@ export function buildBoundedTypeElements$data(
 			| T.HigherRankedTraitBound
 			| T.RemovedTraitBound
 			| T.Identifier
-			| T.ScopedTypeIdentifier
+			| T.QualifiedIdentifierInType
 			| T.GenericType
 			| T.FunctionTypeTrait
 			| T.ParenthesizedTraitBound
@@ -2029,7 +2066,7 @@ export function buildSliceType$data(value: Admit<T.Type>): Pick<T.SliceType, '_e
 
 export function buildAttributedElement$data(
 	config: T.AttributedElement.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.AttributedElement, '_attributes' | '_expression'> {
 	const _attributes = listStorage<NonNullable<T.AttributedElement['_attributes']>>(
 		wrapHoistedEach(config.attributes, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem)
@@ -2273,8 +2310,8 @@ export function buildAttributeInput$data(
 
 export function buildClosureExpressionBlock$data(
 	config: Partial<T.ClosureExpressionBlock.Config>,
-	buildClosureParameters: (...args: any[]) => Admit<T.ClosureParameters>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildClosureParameters: (...args: any[]) => T.ClosureParameters.Bound,
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<T.ClosureExpressionBlock, '_static' | '_async' | '_move' | '_parameters' | '_return_type' | '_body'> {
 	const _static = strictBooleanStorage(config.static);
 	const _async = strictBooleanStorage(config.async);
@@ -2300,7 +2337,7 @@ export function buildClosureExpressionBlock$data(
 
 export function buildClosureExpressionExpr$data(
 	config: T.ClosureExpressionExpr.Config,
-	buildClosureParameters: (...args: any[]) => Admit<T.ClosureParameters>
+	buildClosureParameters: (...args: any[]) => T.ClosureParameters.Bound
 ): Pick<T.ClosureExpressionExpr, '_static' | '_async' | '_move' | '_parameters' | '_body'> {
 	const _static = strictBooleanStorage(config.static);
 	const _async = strictBooleanStorage(config.async);
@@ -2352,21 +2389,21 @@ export function buildReferenceExpressionBare$data(
 }
 
 export function buildImplItemPositiveClause$data(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
 ): Pick<T.ImplItemPositiveClause, '_trait'> {
 	const _trait = value;
 	return { _trait } as unknown as Pick<T.ImplItemPositiveClause, '_trait'>;
 }
 
 export function buildImplItemNegativeClause$data(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType>
+	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType>
 ): Pick<T.ImplItemNegativeClause, '_trait'> {
 	const _trait = value;
 	return { _trait } as unknown as Pick<T.ImplItemNegativeClause, '_trait'>;
 }
 
 export function buildVisibilityModifierPublicScopePath$data(
-	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier>
+	value: Admit<TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.QualifiedIdentifierInExpression>
 ): Pick<T.VisibilityModifierPublicScopePath, '_path'> {
 	const _path = kindIdStorage<NonNullable<T.VisibilityModifierPublicScopePath['_path']>>(value);
 	return { _path } as unknown as Pick<T.VisibilityModifierPublicScopePath, '_path'>;
@@ -2391,7 +2428,7 @@ export function buildVisibilityModifierPublic$data(
 
 export function buildFunctionTypeTrait$data(
 	config: T.FunctionTypeTrait.Config,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>
+	buildParameters: (...args: any[]) => T.Parameters.Bound
 ): Pick<T.FunctionTypeTrait, '_trait' | '_parameters' | '_return_type'> {
 	const _trait = config.trait;
 	const _parameters = orDefault(
@@ -2407,9 +2444,9 @@ export function buildFunctionTypeTrait$data(
 
 export function buildFunctionTypePointer$data(
 	config: Partial<T.FunctionTypePointer.Config>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound
 ): Pick<T.FunctionTypePointer, '_type_parameters' | '_unsafe' | '_extern' | '_parameters' | '_return_type'> {
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -2438,7 +2475,7 @@ export function buildFunctionTypePointer$data(
 
 export function buildWherePredicateLifetime$data(
 	config: T.WherePredicateLifetime.Config,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound
 ): Pick<T.WherePredicateLifetime, '_bounded' | '_bounds'> {
 	const _bounded = config.bounded;
 	const _bounds = wrapHoisted(
@@ -2451,9 +2488,9 @@ export function buildWherePredicateLifetime$data(
 
 export function buildWherePredicateTypeBound$data(
 	config: T.WherePredicateTypeBound.Config,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound
 ): Pick<T.WherePredicateTypeBound, '_type_parameters' | '_bounded' | '_bounds'> {
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -2481,7 +2518,7 @@ export function buildWherePredicateTypeBound$data(
 
 export function buildModItemExternal$data(
 	config: T.ModItemExternal.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.ModItemExternal, '_visibility_modifier' | '_name'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -2494,8 +2531,8 @@ export function buildModItemExternal$data(
 
 export function buildModItemInline$data(
 	config: T.ModItemInline.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildDeclarationList: (...args: any[]) => Admit<T.DeclarationList>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildDeclarationList: (...args: any[]) => T.DeclarationList.Bound
 ): Pick<T.ModItemInline, '_visibility_modifier' | '_name' | '_body'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -2679,7 +2716,7 @@ export function buildFieldPatternNamed$data(
 
 export function buildMacroDefinitionParen$data(
 	config: T.MacroDefinitionParen.Config,
-	buildMacroRules: (...args: any[]) => Admit<T.MacroRules>
+	buildMacroRules: (...args: any[]) => T.MacroRules.Bound
 ): Pick<T.MacroDefinitionParen, '_name' | '_macro_rules'> {
 	const _name = config.name;
 	const _macro_rules = wrapHoisted(
@@ -2693,7 +2730,7 @@ export function buildMacroDefinitionParen$data(
 
 export function buildMacroDefinitionBracket$data(
 	config: T.MacroDefinitionBracket.Config,
-	buildMacroRules: (...args: any[]) => Admit<T.MacroRules>
+	buildMacroRules: (...args: any[]) => T.MacroRules.Bound
 ): Pick<T.MacroDefinitionBracket, '_name' | '_macro_rules'> {
 	const _name = config.name;
 	const _macro_rules = wrapHoisted(
@@ -2707,7 +2744,7 @@ export function buildMacroDefinitionBracket$data(
 
 export function buildMacroDefinitionBrace$data(
 	config: T.MacroDefinitionBrace.Config,
-	buildMacroRules: (...args: any[]) => Admit<T.MacroRules>
+	buildMacroRules: (...args: any[]) => T.MacroRules.Bound
 ): Pick<T.MacroDefinitionBrace, '_name' | '_macro_rules'> {
 	const _name = config.name;
 	const _macro_rules = wrapHoisted(
@@ -2750,7 +2787,12 @@ export function buildRangePatternBounded$data(
 
 export function buildRangePatternLowerBounded$data(
 	value: Admit<
-		T.LiteralPattern | TSKindId.SelfModule | TSKindId.Super | TSKindId.Crate | T.Identifier | T.ScopedIdentifier
+		| T.LiteralPattern
+		| TSKindId.SelfModule
+		| TSKindId.Super
+		| TSKindId.Crate
+		| T.Identifier
+		| T.QualifiedIdentifierInExpression
 	>
 ): Pick<T.RangePatternLowerBounded, '_start'> {
 	const _start = kindIdStorage<NonNullable<T.RangePatternLowerBounded['_start']>>(value);
@@ -2759,11 +2801,11 @@ export function buildRangePatternLowerBounded$data(
 
 export function buildStructItemNamed$data(
 	config: T.StructItemNamed.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildFieldDeclarationList: (...args: any[]) => Admit<T.FieldDeclarationList>,
-	buildFieldDeclarationListElements: (...args: any[]) => Admit<T.FieldDeclarationListElements>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildFieldDeclarationList: (...args: any[]) => T.FieldDeclarationList.Bound,
+	buildFieldDeclarationListElements: (...args: any[]) => T.FieldDeclarationListElements.Bound
 ): Pick<T.StructItemNamed, '_visibility_modifier' | '_name' | '_type_parameters' | '_where_clause' | '_body'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -2807,11 +2849,11 @@ export function buildStructItemNamed$data(
 
 export function buildStructItemTuple$data(
 	config: T.StructItemTuple.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildOrderedFieldDeclarationList: (...args: any[]) => Admit<T.OrderedFieldDeclarationList>,
-	buildOrderedFieldDeclarationListElements: (...args: any[]) => Admit<T.OrderedFieldDeclarationListElements>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildOrderedFieldDeclarationList: (...args: any[]) => T.OrderedFieldDeclarationList.Bound,
+	buildOrderedFieldDeclarationListElements: (...args: any[]) => T.OrderedFieldDeclarationListElements.Bound
 ): Pick<T.StructItemTuple, '_visibility_modifier' | '_name' | '_type_parameters' | '_body' | '_where_clause'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -2857,9 +2899,9 @@ export function buildStructItemTuple$data(
 
 export function buildStructItemUnit$data(
 	config: T.StructItemUnit.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound
 ): Pick<T.StructItemUnit, '_visibility_modifier' | '_name' | '_type_parameters'> {
 	const _visibility_modifier = wrapHoisted(
 		config.visibilityModifier,
@@ -2887,7 +2929,7 @@ export function buildStructItemUnit$data(
 
 export function buildAttributedFieldDeclaration$data(
 	config: T.AttributedFieldDeclaration.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.AttributedFieldDeclaration, '_attribute_item' | '_field_declaration'> {
 	const _attribute_item = listStorage<NonNullable<T.AttributedFieldDeclaration['_attribute_item']>>(
 		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -2901,7 +2943,7 @@ export function buildAttributedFieldDeclaration$data(
 
 export function buildAttributedEnumVariant$data(
 	config: T.AttributedEnumVariant.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.AttributedEnumVariant, '_attribute_item' | '_enum_variant'> {
 	const _attribute_item = listStorage<NonNullable<T.AttributedEnumVariant['_attribute_item']>>(
 		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -2915,7 +2957,7 @@ export function buildAttributedEnumVariant$data(
 
 export function buildAttributedParameter$data(
 	config: T.AttributedParameter.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.AttributedParameter, '_attribute_item' | '_content'> {
 	const _attribute_item = wrapHoisted(
 		config.attributeItem,
@@ -2928,7 +2970,7 @@ export function buildAttributedParameter$data(
 
 export function buildArgument$data(
 	config: T.Argument.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.Argument, '_attribute_item' | '_expression'> {
 	const _attribute_item = listStorage<NonNullable<T.Argument['_attribute_item']>>(
 		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -2939,8 +2981,8 @@ export function buildArgument$data(
 
 export function buildAttributedOrderedField$data(
 	config: T.AttributedOrderedField.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound,
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound
 ): Pick<T.AttributedOrderedField, '_attribute_item' | '_visibility_modifier' | '_type'> {
 	const _attribute_item = listStorage<NonNullable<T.AttributedOrderedField['_attribute_item']>>(
 		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -2959,7 +3001,7 @@ export function buildAttributedOrderedField$data(
 
 export function buildTypeArgument$data(
 	config: T.TypeArgument.Config,
-	buildTraitBounds: (...args: any[]) => Admit<T.TraitBounds>
+	buildTraitBounds: (...args: any[]) => T.TraitBounds.Bound
 ): Pick<T.TypeArgument, '_content' | '_trait_bounds'> {
 	const _content = kindIdStorage<NonNullable<T.TypeArgument['_content']>>(config.content);
 	const _trait_bounds = wrapHoisted(
@@ -2979,7 +3021,7 @@ export function buildMatchBlockArms$data(
 }
 
 export function buildParenthesizedTraitBound$data(
-	value: Admit<T.Identifier | T.ScopedTypeIdentifier | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
+	value: Admit<T.Identifier | T.QualifiedIdentifierInType | T.GenericType | T.FunctionTypeTrait | T.BoundedType>
 ): Pick<T.ParenthesizedTraitBound, '_type'> {
 	const _type = value;
 	return { _type } as unknown as Pick<T.ParenthesizedTraitBound, '_type'>;
@@ -2996,10 +3038,9 @@ export function buildOrPatternList$data(
 	value: Admit<T.OrPatternElements>,
 	options: T.OrPatternList.Options | undefined
 ): Pick<T.OrPatternList, '_leading_vert' | '_elements'> {
-	const _leading_vert = coerceKindEnumStorage<NonNullable<T.OrPatternList['_leading_vert']>>(
-		blankArmStored(options?.leadingVert),
-		[['|', TSKindId.Pipe] as const]
-	);
+	const _leading_vert = _resolve1(blankArmStored(options?.leadingVert), 'OrPatternList.leadingVert') as NonNullable<
+		T.OrPatternList['_leading_vert']
+	>;
 	const _elements = value;
 	return { _leading_vert, _elements } as unknown as Pick<T.OrPatternList, '_leading_vert' | '_elements'>;
 }
@@ -3036,7 +3077,7 @@ export function buildArrayExpressionList$data(
 
 export function buildAttributedTypeParameter$data(
 	config: T.AttributedTypeParameter.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'> {
 	const _attribute_item = listStorage<NonNullable<T.AttributedTypeParameter['_attribute_item']>>(
 		wrapHoistedEach(config.attributeItems, (v: never) => buildAttributeItem(v), TSKindId.AttributeItem) ?? []
@@ -3045,13 +3086,20 @@ export function buildAttributedTypeParameter$data(
 	return { _attribute_item, _content } as unknown as Pick<T.AttributedTypeParameter, '_attribute_item' | '_content'>;
 }
 
-export function buildFloatLiteral$text(text: string | NumberBeside<TSKindId>): string {
-	text = numberText('float', '.0', text);
-	if (typeof text !== 'string') throw new Error(`float_literal: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`float_literal: text must be non-empty`);
-	if (!_leafRe_buildFloatLiteral.test(text))
-		throw new Error(`float_literal: text does not match pattern: ${describeValue(text)}`);
-	return text;
+export function buildFloatLiteral$data(
+	config: WidenSlots<T.FloatLiteral.Config, { content: NumberBeside<TSKindId> }>
+): Pick<T.FloatLiteral, '_content' | '_suffix'> {
+	const _content = numberText('float', '.0', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`float_literal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildFloatLiteral_content.test(_content))
+		throw new Error(`float_literal.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`float_literal.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildFloatLiteral_suffix.test(_suffix))
+		throw new Error(`float_literal.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	return { _content, _suffix } as unknown as Pick<T.FloatLiteral, '_content' | '_suffix'>;
 }
 
 export function buildStringContent$text(text: string): string {
@@ -3151,7 +3199,7 @@ export function buildReceiverParameterDeclaration$data(
 
 export function buildAttributedParameterReceiver$data(
 	config: T.AttributedParameterReceiver.Config,
-	buildAttributeItem: (...args: any[]) => Admit<T.AttributeItem>
+	buildAttributeItem: (...args: any[]) => T.AttributeItem.Bound
 ): Pick<T.AttributedParameterReceiver, '_attribute_item' | '_content'> {
 	const _attribute_item = wrapHoisted(
 		config.attributeItem,
@@ -3284,11 +3332,11 @@ export function buildMacroPattern$data(config: T.MacroPattern.Config): Pick<T.Ma
 
 export function buildMethodDeclaration$data(
 	config: T.MethodDeclaration.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>,
-	buildBlock: (...args: any[]) => Admit<T.Block>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound,
+	buildBlock: (...args: any[]) => T.Block.Bound
 ): Pick<
 	T.MethodDeclaration,
 	| '_visibility_modifier'
@@ -3366,10 +3414,10 @@ export function buildMethodDeclaration$data(
 
 export function buildSignatureMethodDeclaration$data(
 	config: T.SignatureMethodDeclaration.Config,
-	buildVisibilityModifier: (...args: any[]) => Admit<T.VisibilityModifier>,
-	buildTypeParameters: (...args: any[]) => Admit<T.TypeParameters>,
-	buildTypeParametersElements: (...args: any[]) => Admit<T.TypeParametersElements>,
-	buildParameters: (...args: any[]) => Admit<T.Parameters>
+	buildVisibilityModifier: (...args: any[]) => T.VisibilityModifier.Bound,
+	buildTypeParameters: (...args: any[]) => T.TypeParameters.Bound,
+	buildTypeParametersElements: (...args: any[]) => T.TypeParametersElements.Bound,
+	buildParameters: (...args: any[]) => T.Parameters.Bound
 ): Pick<
 	T.SignatureMethodDeclaration,
 	| '_visibility_modifier'

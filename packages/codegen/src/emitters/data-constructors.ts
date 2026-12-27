@@ -61,7 +61,7 @@ export class DataConstructors {
 		const code = head.join('\n').replace(STRING_LITERAL, "''");
 		const children = childBuildersIn(code);
 		const taken = params.filter((param) => reads(code, param.name));
-		const signature = [...taken.map((param) => `${param.name}: ${param.type}`), ...children.map((child) => `${child}: (...args: any[]) => Admit<T.${this.#builtTypeOf(child)}>`)];
+		const signature = [...taken.map((param) => `${param.name}: ${param.type}`), ...children.map((child) => `${child}: (...args: any[]) => T.${this.#builtTypeOf(child)}.Bound`)];
 		const args = [...taken.map((param) => param.name), ...children];
 		const stored = `Pick<T.${node}, ${fields.map((field) => `'${field}'`).join(' | ')}>`;
 		const text = [`export function ${name}(${signature.join(', ')}): ${stored} {`, ...head, `  return { ${fields.join(', ')} } as unknown as ${stored};`, '}'].join('\n');

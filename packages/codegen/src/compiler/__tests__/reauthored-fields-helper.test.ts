@@ -108,6 +108,22 @@ describe('the reauthored-field guard', () => {
 		});
 	});
 
+	describe('a field whose content a semantic-gap witness of the rule shows', () => {
+		const seq = (...members: readonly object[]) => ({ type: 'SEQ', members });
+		const upstream = { array_type: seq(field('element', sym('_type')), field('dimensions', sym('dimensions'))), _type: sym('name'), dimensions: sym('bracket') };
+		const cause = { cause: 'semantic-gap', witnesses: [{ text: 'int[][]', form: [{ symbol: '_type' }, { symbol: 'dimensions' }], kind: 'array_type', meaning: 'An array of arrays.' }] };
+		const droppedWith = (body: object) =>
+			droppedFieldsOf({ rules: { ...upstream, array_type: body }, ruleCauses: { array_type: { kind: 'reauthored', causes: [cause] } }, stages: { raw: { grammar: { rules: upstream } } } } as never);
+
+		it('is no drop where the rule holds that content no longer', () => {
+			expect(droppedWith(seq(field('element', sym('_type')), { type: 'STRING', value: '[]' }))).toEqual([]);
+		});
+
+		it('is dropped where the rule still holds the content, without the field', () => {
+			expect(droppedWith(seq(sym('_type'), { type: 'STRING', value: '[]' }))).toEqual(['array_type.element']);
+		});
+	});
+
 	it('finds a field renamed on the variants a reauthored rule mints, where the rename sits at another position than upstream\'s', async () => {
 		const raw = await evaluate(resolve(fixtures, 'renamed-variant-fields-grammar.ts'), NO_FILE_TYPES);
 		expect(droppedFieldsOf(raw)).toEqual([]);

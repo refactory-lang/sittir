@@ -3,7 +3,7 @@ import { modelRecord } from '../../../../__tests__/helpers/node-model-record.ts'
 import { type GrammarInput, readBindings, resolveRoutes, slotModelOf } from '../../../../bindings/index.ts';
 import { namespaceTree } from '../namespaces.ts';
 import { portableReadTable, type PortableReadTableInput } from '../read-table.ts';
-import { guardedPathsOf, textKindsOf } from '../guarded-paths.ts';
+import { claimedTextsOf, guardedPathsOf, textKindsOf } from '../guarded-paths.ts';
 import { EMPTY_VOCABULARY } from '../../../../__tests__/helpers/vocabulary.ts';
 
 const input = async (scm: string): Promise<GrammarInput> => ({
@@ -101,7 +101,7 @@ describe('portableReadTable', () => {
 });
 
 describe('guardedPathsOf', () => {
-	const guarded = async (scm: string, path: string) => guardedPathsOf(await table(scm)).find((held) => held.path === path);
+	const guarded = async (scm: string, path: string) => guardedPathsOf(await table(scm), []).find((held) => held.path === path);
 
 	it('decides a path by the kind where every read of it holds the path', async () => {
 		expect(await guarded('(call) @literal.string.raw\n(assign) @literal.string.interpolated.raw', 'literal.string.raw')).toMatchObject({ kinds: [IDS.assign, IDS.call], tested: [] });
@@ -117,7 +117,7 @@ describe('guardedPathsOf', () => {
 	});
 
 	it('names one test for the paths whose kinds and reads agree, and none for a path its kinds decide', async () => {
-		const paths = guardedPathsOf(await table('(binary operator: "+") @literal.string.raw\n(binary) @expression.binary\n(call) @expression.call'));
+		const paths = guardedPathsOf(await table('(binary operator: "+") @literal.string.raw\n(binary) @expression.binary\n(call) @expression.call'), []);
 		const testOf = (path: string) => paths.find((held) => held.path === path)!.test;
 		const literals = ['literal', 'literal.string', 'literal.string.raw'].map(testOf);
 		expect(new Set(literals).size).toBe(1);
@@ -128,6 +128,21 @@ describe('guardedPathsOf', () => {
 
 	it('admits no kind through a read that depends on where the node sits', async () => {
 		expect(await guarded('(block (call) @literal.string.interpolated.raw)\n(assign) @literal.string.raw', 'literal.string.raw')).toMatchObject({ kinds: [IDS.assign], tested: [] });
+	});
+
+	it('gives a path the texts a claim reads as it or as a path beneath it, and any other path none', async () => {
+		const arm = { kind: IDS.call, builder: 'call', when: [], slots: [], presets: [], modifiers: {} };
+		const claimed = claimedTextsOf({ paths: { 'expression.call.nested': { root: true, arms: [{ ...arm, text: 'str' }, arm] }, 'expression.call': { root: true, arms: [{ ...arm, text: 'int' }] } } });
+		const texts = Object.fromEntries(guardedPathsOf(await table(SCM), claimed).map((held) => [held.path, held.texts]));
+		expect(texts).toEqual({
+			expression: ['int', 'str'],
+			'expression.assignment': undefined,
+			'expression.assignment.add': undefined,
+			'expression.binary': undefined,
+			'expression.binary.add': undefined,
+			'expression.call': ['int', 'str'],
+			'expression.call.nested': ['str']
+		});
 	});
 });
 

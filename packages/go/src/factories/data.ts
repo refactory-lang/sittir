@@ -3,7 +3,8 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
-import type { Admit, NonEmptyArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
+import { _resolve0, _resolve1 } from './option-slots.js';
+import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
 	wrapHoisted,
@@ -12,7 +13,6 @@ import {
 	describeValue,
 	blankArmStored,
 	toElement,
-	coerceKindEnumStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -21,105 +21,148 @@ import {
 	unaffixed
 } from '@sittir/common/utils';
 
-export const _reservedWordList_buildIdentifier = [
-	'break',
-	'default',
-	'func',
-	'interface',
-	'select',
-	'case',
-	'defer',
-	'go',
-	'map',
-	'struct',
-	'chan',
-	'else',
-	'goto',
-	'package',
-	'switch',
-	'const',
-	'fallthrough',
-	'if',
-	'range',
-	'type',
-	'continue',
-	'for',
-	'import',
-	'return',
-	'var'
-] as const;
-export type _ReservedWord_buildIdentifier = (typeof _reservedWordList_buildIdentifier)[number];
-export const _reservedWords_buildIdentifier: ReadonlySet<string> = new Set(_reservedWordList_buildIdentifier);
+export type _ReservedWord_buildIdentifier =
+	| 'break'
+	| 'default'
+	| 'func'
+	| 'interface'
+	| 'select'
+	| 'case'
+	| 'defer'
+	| 'go'
+	| 'map'
+	| 'struct'
+	| 'chan'
+	| 'else'
+	| 'goto'
+	| 'package'
+	| 'switch'
+	| 'const'
+	| 'fallthrough'
+	| 'if'
+	| 'range'
+	| 'type'
+	| 'continue'
+	| 'for'
+	| 'import'
+	| 'return'
+	| 'var';
+export const _isReserved_buildIdentifier = (text: string): boolean => {
+	switch (text) {
+		case 'break':
+		case 'default':
+		case 'func':
+		case 'interface':
+		case 'select':
+		case 'case':
+		case 'defer':
+		case 'go':
+		case 'map':
+		case 'struct':
+		case 'chan':
+		case 'else':
+		case 'goto':
+		case 'package':
+		case 'switch':
+		case 'const':
+		case 'fallthrough':
+		case 'if':
+		case 'range':
+		case 'type':
+		case 'continue':
+		case 'for':
+		case 'import':
+		case 'return':
+		case 'var':
+			return true;
+	}
+	return false;
+};
 export const _leafRe_buildSourceFileText = /^(?:(?:\n+))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u;
 export const _leafRe_buildRawStringLiteralContent = /^(?:(?:[^`]*))$/u;
 export const _leafRe_buildInterpretedStringLiteralContent = /^(?:(?:[^"\n\\]+))$/u;
-export const _leafRe_buildIntLiteralArm1 = /^(?:0(?:b|B)(?:_)?(?:[01])(?:(?:_)?(?:[01]))*)$/u;
-export const _leafRe_buildIntLiteralArm3 = /^(?:(?:[1-9])(?:(?:_)?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$/u;
-export const _leafRe_buildIntLiteralArm4 = /^(?:0(?:(?:o|O))?(?:_)?(?:[0-7])(?:(?:_)?(?:[0-7]))*)$/u;
-export const _leafRe_buildIntLiteralArm5 = /^(?:0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*)$/u;
-export const _leafRe_buildFloatLiteralArm2 =
-	/^(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*(?:e|E)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _leafRe_buildImportSpecListArm = /^(?:(?:(?:\n+)|;|\0))$/u;
-export const _slotRe_buildEscapeSequenceArm1_content = /^(?:(?:[^xuU]))$/u;
-export const _slotRe_buildEscapeSequenceArm2_content = /^(?:(?:[0-9]{2,3}))$/u;
-export const _slotRe_buildEscapeSequenceArm3_content = /^(?:(?:x[0-9a-fA-F]{2,}))$/u;
-export const _slotRe_buildEscapeSequenceArm4_content = /^(?:(?:u[0-9a-fA-F]{4}))$/u;
-export const _slotRe_buildEscapeSequenceArm5_content = /^(?:(?:U[0-9a-fA-F]{8}))$/u;
-export const _slotRe_buildFloatLiteralArm1_content = /^(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildFloatLiteralArm1_content2 =
-	/^(?:(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*)?(?:(?:e|E)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$/u;
-export const _slotRe_buildFloatLiteralArm3_content =
-	/^(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*(?:(?:e|E)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$/u;
-export const _slotRe_buildFloatLiteralArm4Arm1_prefix = /^(?:x|X)$/u;
-export const _slotRe_buildFloatLiteralArm4Arm1_content =
-	/^(?:(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*\.(?:(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*)?(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildFloatLiteralArm4Arm2_prefix = _slotRe_buildFloatLiteralArm4Arm1_prefix;
-export const _slotRe_buildFloatLiteralArm4Arm2_content =
-	/^(?:(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildFloatLiteralArm4Arm3_prefix = _slotRe_buildFloatLiteralArm4Arm1_prefix;
-export const _slotRe_buildFloatLiteralArm4Arm3_content =
-	/^(?:\.(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildImaginaryLiteralArm1_content = _slotRe_buildFloatLiteralArm1_content;
-export const _slotRe_buildImaginaryLiteralArm2_content = _leafRe_buildIntLiteralArm1;
-export const _slotRe_buildImaginaryLiteralArm3_content = _leafRe_buildIntLiteralArm3;
-export const _slotRe_buildImaginaryLiteralArm4_content = _leafRe_buildIntLiteralArm4;
-export const _slotRe_buildImaginaryLiteralArm5_content = _leafRe_buildIntLiteralArm5;
-export const _slotRe_buildImaginaryLiteralArm6_content =
-	/^(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*\.(?:(?:[0-9])(?:(?:_)?(?:[0-9]))*)?(?:(?:e|E)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$/u;
-export const _slotRe_buildImaginaryLiteralArm7_content = _leafRe_buildFloatLiteralArm2;
-export const _slotRe_buildImaginaryLiteralArm8_content =
-	/^(?:\.(?:[0-9])(?:(?:_)?(?:[0-9]))*(?:(?:e|E)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)?)$/u;
-export const _slotRe_buildImaginaryLiteralArm9Arm1_content =
-	/^(?:0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*\.(?:(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*)?(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildImaginaryLiteralArm9Arm2_content =
-	/^(?:0(?:x|X)(?:_)?(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildImaginaryLiteralArm9Arm3_content =
-	/^(?:0(?:x|X)\.(?:[0-9a-fA-F])(?:(?:_)?(?:[0-9a-fA-F]))*(?:p|P)(?:(?:\+|-))?(?:[0-9])(?:(?:_)?(?:[0-9]))*)$/u;
-export const _slotRe_buildCommentArm1_content = /^(?:(?:[^\x0A]*))$/u;
-export const _slotRe_buildCommentArm2_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _leafRe_buildFloatLiteralHex =
+	/^(?:(?:0[xX](_?[0-9a-fA-F](_?[0-9a-fA-F])*(\.([0-9a-fA-F](_?[0-9a-fA-F])*)?)?|\.[0-9a-fA-F](_?[0-9a-fA-F])*)[pP][+-]?[0-9](_?[0-9])*))$/u;
+export const _leafRe_buildIntLiteralDecimal = /^(?:(?:0|[1-9](_?[0-9])*))$/u;
+export const _slotRe_buildCommentLine_content = /^(?:(?:[^\x0A]*))$/u;
+export const _slotRe_buildCommentBlock_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildEscapeSequenceSimple_content = /^(?:(?:[abfnrtv\\"]))$/u;
+export const _slotRe_buildEscapeSequenceOctal_content = /^(?:(?:[0-7]{3}))$/u;
+export const _slotRe_buildEscapeSequenceHex_content = /^(?:(?:x[0-9a-fA-F]{2}))$/u;
+export const _slotRe_buildEscapeSequenceUnicodeFixed_content = /^(?:(?:u[0-9a-fA-F]{4}))$/u;
+export const _slotRe_buildEscapeSequenceUnicodeWide_content = /^(?:(?:U[0-9a-fA-F]{8}))$/u;
+export const _slotRe_buildFloatLiteralPoint_integer = /^(?:(?:[0-9](_?[0-9])*))$/u;
+export const _slotRe_buildFloatLiteralPoint_fraction = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildFloatLiteralPoint_marker = /^(?:e|E)$/u;
+export const _slotRe_buildFloatLiteralPoint_exponent_sign = /^(?:-|\+)$/u;
+export const _slotRe_buildFloatLiteralPoint_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildFloatLiteralLeadingPoint_fraction = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildFloatLiteralLeadingPoint_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildFloatLiteralLeadingPoint_exponent_sign = _slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildFloatLiteralLeadingPoint_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildFloatLiteralScientific_integer = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildFloatLiteralScientific_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildFloatLiteralScientific_exponent_sign = _slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildFloatLiteralScientific_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralDecimal_content = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralBinary_radix_prefix = /^(?:0b|0B)$/u;
+export const _slotRe_buildImaginaryLiteralBinary_content = /^(?:(?:_?[01](_?[01])*))$/u;
+export const _slotRe_buildImaginaryLiteralOctal_radix_prefix = /^(?:0o|0O)$/u;
+export const _slotRe_buildImaginaryLiteralOctal_content = /^(?:(?:_?[0-7](_?[0-7])*))$/u;
+export const _slotRe_buildImaginaryLiteralHex_radix_prefix = /^(?:0x|0X)$/u;
+export const _slotRe_buildImaginaryLiteralHex_content = /^(?:(?:_?[0-9a-fA-F](_?[0-9a-fA-F])*))$/u;
+export const _slotRe_buildImaginaryLiteralFloatPoint_integer = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatPoint_fraction = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatPoint_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildImaginaryLiteralFloatPoint_exponent_sign = _slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildImaginaryLiteralFloatPoint_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign =
+	_slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatScientific_integer = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatScientific_marker = _slotRe_buildFloatLiteralPoint_marker;
+export const _slotRe_buildImaginaryLiteralFloatScientific_exponent_sign = _slotRe_buildFloatLiteralPoint_exponent_sign;
+export const _slotRe_buildImaginaryLiteralFloatScientific_exponent = _slotRe_buildFloatLiteralPoint_integer;
+export const _slotRe_buildImaginaryLiteralFloatHex_content = _leafRe_buildFloatLiteralHex;
+export const _slotRe_buildIntLiteralBinary_radix_prefix = _slotRe_buildImaginaryLiteralBinary_radix_prefix;
+export const _slotRe_buildIntLiteralBinary_content = _slotRe_buildImaginaryLiteralBinary_content;
+export const _slotRe_buildIntLiteralHex_radix_prefix = _slotRe_buildImaginaryLiteralHex_radix_prefix;
+export const _slotRe_buildIntLiteralHex_content = _slotRe_buildImaginaryLiteralHex_content;
+export const _slotRe_buildIntLiteralOctalPrefixed_radix_prefix = _slotRe_buildImaginaryLiteralOctal_radix_prefix;
+export const _slotRe_buildIntLiteralOctalPrefixed_content = _slotRe_buildImaginaryLiteralOctal_content;
+export const _slotRe_buildIntLiteralOctalLegacy_content = _slotRe_buildImaginaryLiteralOctal_content;
 export const _slotRe_buildRuneLiteralPlain_content = /^(?:(?:[^'\\]))$/u;
-export const _slotRe_buildRuneLiteralEscapedHexByte_content = /^(?:(?:x[0-9a-fA-F]{2}))$/u;
-export const _slotRe_buildRuneLiteralEscapedOctalByte_content = /^(?:(?:[0-7]{3}))$/u;
-export const _slotRe_buildRuneLiteralEscapedLittleU_content = _slotRe_buildEscapeSequenceArm4_content;
-export const _slotRe_buildRuneLiteralEscapedBigU_content = _slotRe_buildEscapeSequenceArm5_content;
-export const _slotRe_buildRuneLiteralEscapedChar_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
-export const _delimited_buildCommentArm2: DelimitedSpec = {
-	kind: 'comment_arm2',
-	id: TSKindId.CommentArm2 as const,
+export const _slotRe_buildRuneLiteralEscapedHex_content = _slotRe_buildEscapeSequenceHex_content;
+export const _slotRe_buildRuneLiteralEscapedOctal_content = _slotRe_buildEscapeSequenceOctal_content;
+export const _slotRe_buildRuneLiteralEscapedUnicodeFixed_content = _slotRe_buildEscapeSequenceUnicodeFixed_content;
+export const _slotRe_buildRuneLiteralEscapedUnicodeWide_content = _slotRe_buildEscapeSequenceUnicodeWide_content;
+export const _slotRe_buildRuneLiteralEscapedSimple_content = /^(?:a|b|f|n|r|t|v|\\|'|")$/u;
+export const _delimited_buildCommentBlock: DelimitedSpec = {
+	kind: 'comment_block',
+	id: TSKindId.CommentBlock as const,
 	excluded: /[\u{a}\u{d}\u{2f}]/u,
 	open: '/*',
 	close: '/',
-	host: '$r',
-	nodeKinds: []
+	host: '$r'
 };
 
 export function buildSourceFile$data(
-	config: Partial<T.SourceFile.Config>
-): Pick<T.SourceFile, '_elements' | '_top_level_declaration'> {
-	const _elements = listStorage<NonNullable<T.SourceFile['_elements']>>(config.elements ?? []);
-	const _top_level_declaration = config.topLevelDeclaration;
-	return { _elements, _top_level_declaration } as unknown as Pick<T.SourceFile, '_elements' | '_top_level_declaration'>;
+	config: Partial<T.SourceFile.Config>,
+	buildSourceFileStatements: (...args: any[]) => T.SourceFileStatements.Bound
+): Pick<T.SourceFile, '_package' | '_statements'> {
+	const _package = config.package;
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildSourceFileStatements as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.SourceFileStatements
+	);
+	return { _package, _statements } as unknown as Pick<T.SourceFile, '_package' | '_statements'>;
 }
 
 export function buildSourceFileText$text(text: string): string {
@@ -130,16 +173,22 @@ export function buildSourceFileText$text(text: string): string {
 	return text;
 }
 
-export function buildPackageClause$data(value: Admit<T.Identifier>): Pick<T.PackageClause, '_identifier'> {
-	const _identifier = value;
-	return { _identifier } as unknown as Pick<T.PackageClause, '_identifier'>;
+export function buildPackageClause$data(
+	value: Admit<T.Identifier>,
+	options: T.PackageClause.Options | undefined
+): Pick<T.PackageClause, '_name' | '_terminator'> {
+	const _name = value;
+	const _terminator = _resolve0(blankArmStored(options?.terminator), 'PackageClause.terminator') as NonNullable<
+		T.PackageClause['_terminator']
+	>;
+	return { _name, _terminator } as unknown as Pick<T.PackageClause, '_name' | '_terminator'>;
 }
 
 export function buildImportDeclaration$data(
 	value: Admit<T.ImportSpec | T.ImportSpecList>
-): Pick<T.ImportDeclaration, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.ImportDeclaration, '_content'>;
+): Pick<T.ImportDeclaration, '_names'> {
+	const _names = value;
+	return { _names } as unknown as Pick<T.ImportDeclaration, '_names'>;
 }
 
 export function buildImportSpec$data(config: T.ImportSpec.Config): Pick<T.ImportSpec, '_name' | '_module'> {
@@ -149,52 +198,38 @@ export function buildImportSpec$data(config: T.ImportSpec.Config): Pick<T.Import
 }
 
 export function buildImportSpecList$data(
-	value: Admit<T.ImportSpecListGroup> | undefined
-): Pick<T.ImportSpecList, '_import_spec_list_group'> {
-	const _import_spec_list_group = value;
-	return { _import_spec_list_group } as unknown as Pick<T.ImportSpecList, '_import_spec_list_group'>;
+	value: Admit<T.ImportSpecs> | undefined
+): Pick<T.ImportSpecList, '_import_specs'> {
+	const _import_specs = hydrateStored(value);
+	return { _import_specs } as unknown as Pick<T.ImportSpecList, '_import_specs'>;
 }
 
 export function buildConstDeclaration$data(
-	value: Admit<T.ConstSpec | T.ConstDeclarationArm>
-): Pick<T.ConstDeclaration, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.ConstDeclaration, '_content'>;
+	value: Admit<T.ConstSpec | T.ConstSpecList>
+): Pick<T.ConstDeclaration, '_declarators'> {
+	const _declarators = value;
+	return { _declarators } as unknown as Pick<T.ConstDeclaration, '_declarators'>;
 }
 
-export function buildConstSpec$data(config: T.ConstSpec.Config): Pick<T.ConstSpec, '_name' | '_const_spec_group'> {
-	const _name = listStorage<NonNullable<T.ConstSpec['_name']>>(config.names);
-	const _const_spec_group = config.constSpecGroup;
-	return { _name, _const_spec_group } as unknown as Pick<T.ConstSpec, '_name' | '_const_spec_group'>;
+export function buildVarDeclaration$data(
+	value: Admit<T.VarSpec | T.VarSpecList>
+): Pick<T.VarDeclaration, '_declarators'> {
+	const _declarators = value;
+	return { _declarators } as unknown as Pick<T.VarDeclaration, '_declarators'>;
 }
 
-export function buildVarDeclaration$data(value: Admit<T.VarSpec | T.VarSpecList>): Pick<T.VarDeclaration, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.VarDeclaration, '_content'>;
-}
-
-export function buildVarSpec$data(config: T.VarSpec.Config): Pick<T.VarSpec, '_name' | '_content'> {
-	const _name = listStorage<NonNullable<T.VarSpec['_name']>>(config.names);
-	const _content = config.content;
-	return { _name, _content } as unknown as Pick<T.VarSpec, '_name' | '_content'>;
-}
-
-export function buildVarSpecList$data(
-	elements: Admit<T.VarSpec>[],
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-): Pick<T.VarSpecList, '_var_spec' | '_separator'> {
-	const _var_spec = rejectBareText(elements, 'VarSpecList.varSpecs', 'a built VarSpec');
-	const _separator = options.separator;
-	return { _var_spec, _separator } as unknown as Pick<T.VarSpecList, '_var_spec' | '_separator'>;
+export function buildVarSpecList$data(value: Admit<T.VarSpecs> | undefined): Pick<T.VarSpecList, '_var_specs'> {
+	const _var_specs = hydrateStored(value);
+	return { _var_specs } as unknown as Pick<T.VarSpecList, '_var_specs'>;
 }
 
 export function buildFunctionDeclaration$data(
 	config: T.FunctionDeclaration.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildTypeParameterDeclarations: (...args: any[]) => Admit<T.TypeParameterDeclarations>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>,
-	buildParameterListElements: (...args: any[]) => Admit<T.ParameterListElements>
-): Pick<T.FunctionDeclaration, '_name' | '_type_parameters' | '_parameters' | '_return_type' | '_body'> {
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildTypeParameterDeclarations: (...args: any[]) => T.TypeParameterDeclarations.Bound,
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound,
+	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound
+): Pick<T.FunctionDeclaration, '_name' | '_type_parameters' | '_parameters' | '_results' | '_body'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -208,7 +243,7 @@ export function buildFunctionDeclaration$data(
 					),
 		TSKindId.TypeParameterList
 	);
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
 			(v: readonly never[]) =>
@@ -223,20 +258,20 @@ export function buildFunctionDeclaration$data(
 		),
 		() => buildParameterList()
 	);
-	const _return_type = config.returnType;
+	const _results = config.results;
 	const _body = config.body;
-	return { _name, _type_parameters, _parameters, _return_type, _body } as unknown as Pick<
+	return { _name, _type_parameters, _parameters, _results, _body } as unknown as Pick<
 		T.FunctionDeclaration,
-		'_name' | '_type_parameters' | '_parameters' | '_return_type' | '_body'
+		'_name' | '_type_parameters' | '_parameters' | '_results' | '_body'
 	>;
 }
 
 export function buildMethodDeclaration$data(
 	config: T.MethodDeclaration.Config,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>,
-	buildParameterListElements: (...args: any[]) => Admit<T.ParameterListElements>
-): Pick<T.MethodDeclaration, '_receiver' | '_name' | '_parameters' | '_return_type' | '_body'> {
-	const _receiver = orDefault(
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound,
+	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound
+): Pick<T.MethodDeclaration, '_receiver' | '_name' | '_parameters' | '_results' | '_body'> {
+	const _receiver = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.receiver,
 			(v: readonly never[]) =>
@@ -252,7 +287,7 @@ export function buildMethodDeclaration$data(
 		() => buildParameterList()
 	);
 	const _name = config.name;
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
 			(v: readonly never[]) =>
@@ -267,11 +302,11 @@ export function buildMethodDeclaration$data(
 		),
 		() => buildParameterList()
 	);
-	const _return_type = config.returnType;
+	const _results = config.results;
 	const _body = config.body;
-	return { _receiver, _name, _parameters, _return_type, _body } as unknown as Pick<
+	return { _receiver, _name, _parameters, _results, _body } as unknown as Pick<
 		T.MethodDeclaration,
-		'_receiver' | '_name' | '_parameters' | '_return_type' | '_body'
+		'_receiver' | '_name' | '_parameters' | '_results' | '_body'
 	>;
 }
 
@@ -284,14 +319,10 @@ export function buildTypeParameterList$data(
 
 export function buildTypeParameterDeclaration$data(
 	config: T.TypeParameterDeclaration.Config,
-	buildTypeConstraint: (...args: any[]) => Admit<T.TypeConstraint>
+	buildTypeConstraint: (...args: any[]) => T.TypeConstraint.Bound
 ): Pick<T.TypeParameterDeclaration, '_name' | '_bounds'> {
 	const _name = listStorage<NonNullable<T.TypeParameterDeclaration['_name']>>(config.names);
-	const _bounds = wrapHoisted(
-		config.bounds,
-		(v: readonly never[]) => (buildTypeConstraint as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.TypeConstraint
-	);
+	const _bounds = wrapHoisted(config.bounds, (v: never) => buildTypeConstraint(v), TSKindId.TypeConstraint);
 	return { _name, _bounds } as unknown as Pick<T.TypeParameterDeclaration, '_name' | '_bounds'>;
 }
 
@@ -306,7 +337,7 @@ export function buildParameterDeclaration$data(
 	config: T.ParameterDeclaration.Config
 ): Pick<T.ParameterDeclaration, '_name' | '_type'> {
 	const _name = listStorage<NonNullable<T.ParameterDeclaration['_name']>>(config.names ?? []);
-	const _type = config.type;
+	const _type = kindIdStorage<NonNullable<T.ParameterDeclaration['_type']>>(config.type);
 	return { _name, _type } as unknown as Pick<T.ParameterDeclaration, '_name' | '_type'>;
 }
 
@@ -314,15 +345,15 @@ export function buildVariadicParameterDeclaration$data(
 	config: T.VariadicParameterDeclaration.Config
 ): Pick<T.VariadicParameterDeclaration, '_name' | '_type'> {
 	const _name = config.name;
-	const _type = config.type;
+	const _type = kindIdStorage<NonNullable<T.VariadicParameterDeclaration['_type']>>(config.type);
 	return { _name, _type } as unknown as Pick<T.VariadicParameterDeclaration, '_name' | '_type'>;
 }
 
 export function buildTypeAlias$data(
 	config: T.TypeAlias.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildTypeParameterDeclarations: (...args: any[]) => Admit<T.TypeParameterDeclarations>
-): Pick<T.TypeAlias, '_name' | '_type_parameters' | '_type'> {
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildTypeParameterDeclarations: (...args: any[]) => T.TypeParameterDeclarations.Bound
+): Pick<T.TypeAlias, '_name' | '_type_parameters' | '_value'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -336,22 +367,22 @@ export function buildTypeAlias$data(
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = config.type;
-	return { _name, _type_parameters, _type } as unknown as Pick<T.TypeAlias, '_name' | '_type_parameters' | '_type'>;
+	const _value = kindIdStorage<NonNullable<T.TypeAlias['_value']>>(config.value);
+	return { _name, _type_parameters, _value } as unknown as Pick<T.TypeAlias, '_name' | '_type_parameters' | '_value'>;
 }
 
 export function buildTypeDeclaration$data(
-	value: Admit<T.TypeSpec | T.TypeAlias | T.TypeDeclarationArm>
-): Pick<T.TypeDeclaration, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.TypeDeclaration, '_content'>;
+	value: Admit<T.TypeSpec | T.TypeAlias | T.TypeSpecList>
+): Pick<T.TypeDeclaration, '_declarators'> {
+	const _declarators = value;
+	return { _declarators } as unknown as Pick<T.TypeDeclaration, '_declarators'>;
 }
 
 export function buildTypeSpec$data(
 	config: T.TypeSpec.Config,
-	buildTypeParameterList: (...args: any[]) => Admit<T.TypeParameterList>,
-	buildTypeParameterDeclarations: (...args: any[]) => Admit<T.TypeParameterDeclarations>
-): Pick<T.TypeSpec, '_name' | '_type_parameters' | '_type'> {
+	buildTypeParameterList: (...args: any[]) => T.TypeParameterList.Bound,
+	buildTypeParameterDeclarations: (...args: any[]) => T.TypeParameterDeclarations.Bound
+): Pick<T.TypeSpec, '_name' | '_type_parameters' | '_value'> {
 	const _name = config.name;
 	const _type_parameters = wrapHoisted(
 		config.typeParameters,
@@ -365,8 +396,8 @@ export function buildTypeSpec$data(
 					),
 		TSKindId.TypeParameterList
 	);
-	const _type = config.type;
-	return { _name, _type_parameters, _type } as unknown as Pick<T.TypeSpec, '_name' | '_type_parameters' | '_type'>;
+	const _value = kindIdStorage<NonNullable<T.TypeSpec['_value']>>(config.value);
+	return { _name, _type_parameters, _value } as unknown as Pick<T.TypeSpec, '_name' | '_type_parameters' | '_value'>;
 }
 
 export function buildExpressionList$data(
@@ -377,14 +408,15 @@ export function buildExpressionList$data(
 }
 
 export function buildParenthesizedType$data(value: Admit<T.Type>): Pick<T.ParenthesizedType, '_type'> {
-	const _type = value;
+	const _type = kindIdStorage<NonNullable<T.ParenthesizedType['_type']>>(value);
 	return { _type } as unknown as Pick<T.ParenthesizedType, '_type'>;
 }
 
 export function buildGenericType$data(
 	config: T.GenericType.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeElems: (...args: any[]) => Admit<T.TypeElems>
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeElems: (...args: any[]) => T.TypeElems.Bound,
+	buildTypeElem: (...args: any[]) => T.TypeElem.Bound
 ): Pick<T.GenericType, '_type' | '_type_arguments'> {
 	const _type = config.type;
 	const _type_arguments = wrapHoisted(
@@ -393,7 +425,9 @@ export function buildGenericType$data(
 			buildTypeArguments(
 				isNodeOfKind(v, TSKindId.TypeElems)
 					? (v as never)
-					: (buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
+					: (buildTypeElems as unknown as (...items: never[]) => never)(
+							...(v.map((item) => wrapHoisted(item, buildTypeElem, TSKindId.TypeElem)) as never[])
+						)
 			),
 		TSKindId.TypeArguments
 	);
@@ -406,77 +440,57 @@ export function buildTypeArguments$data(value: Admit<T.TypeElems>): Pick<T.TypeA
 }
 
 export function buildPointerType$data(value: Admit<T.Type>): Pick<T.PointerType, '_type'> {
-	const _type = value;
+	const _type = kindIdStorage<NonNullable<T.PointerType['_type']>>(value);
 	return { _type } as unknown as Pick<T.PointerType, '_type'>;
 }
 
 export function buildArrayType$data(config: T.ArrayType.Config): Pick<T.ArrayType, '_length' | '_element'> {
 	const _length = kindIdStorage<NonNullable<T.ArrayType['_length']>>(config.length);
-	const _element = config.element;
+	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
 	return { _length, _element } as unknown as Pick<T.ArrayType, '_length' | '_element'>;
 }
 
 export function buildImplicitLengthArrayType$data(value: Admit<T.Type>): Pick<T.ImplicitLengthArrayType, '_element'> {
-	const _element = value;
+	const _element = kindIdStorage<NonNullable<T.ImplicitLengthArrayType['_element']>>(value);
 	return { _element } as unknown as Pick<T.ImplicitLengthArrayType, '_element'>;
 }
 
 export function buildSliceType$data(value: Admit<T.Type>): Pick<T.SliceType, '_element'> {
-	const _element = value;
+	const _element = kindIdStorage<NonNullable<T.SliceType['_element']>>(value);
 	return { _element } as unknown as Pick<T.SliceType, '_element'>;
 }
 
-export function buildStructType$data(
-	value: Admit<T.FieldDeclarationList> | undefined
-): Pick<T.StructType, '_field_declaration_list'> {
-	const _field_declaration_list = value;
-	return { _field_declaration_list } as unknown as Pick<T.StructType, '_field_declaration_list'>;
+export function buildStructType$data(value: Admit<T.FieldDeclarationList> | undefined): Pick<T.StructType, '_members'> {
+	const _members = value;
+	return { _members } as unknown as Pick<T.StructType, '_members'>;
 }
 
 export function buildNegatedType$data(value: Admit<T.Type>): Pick<T.NegatedType, '_type'> {
-	const _type = value;
+	const _type = kindIdStorage<NonNullable<T.NegatedType['_type']>>(value);
 	return { _type } as unknown as Pick<T.NegatedType, '_type'>;
 }
 
 export function buildFieldDeclarationList$data(
-	value: Admit<T.FieldDeclarationListGroup> | undefined
-): Pick<T.FieldDeclarationList, '_field_declaration_list_group'> {
-	const _field_declaration_list_group = value;
-	return { _field_declaration_list_group } as unknown as Pick<T.FieldDeclarationList, '_field_declaration_list_group'>;
-}
-
-export function buildFieldDeclaration$data(
-	config: Partial<T.FieldDeclaration.Config>,
-	buildFieldDeclarationArm: (...args: any[]) => Admit<T.FieldDeclarationArm>
-): Pick<T.FieldDeclaration, '_name' | '_type' | '_field_declaration_arm' | '_tag'> {
-	const _name = listStorage<NonNullable<T.FieldDeclaration['_name']>>(config.names ?? []);
-	const _type = config.type;
-	const _field_declaration_arm = wrapHoisted(
-		config.fieldDeclarationArm,
-		(v: never) => buildFieldDeclarationArm(v),
-		TSKindId.FieldDeclarationArm
-	);
-	const _tag = config.tag;
-	return { _name, _type, _field_declaration_arm, _tag } as unknown as Pick<
-		T.FieldDeclaration,
-		'_name' | '_type' | '_field_declaration_arm' | '_tag'
-	>;
+	value: Admit<T.FieldDeclarations> | undefined
+): Pick<T.FieldDeclarationList, '_field_declarations'> {
+	const _field_declarations = hydrateStored(value);
+	return { _field_declarations } as unknown as Pick<T.FieldDeclarationList, '_field_declarations'>;
 }
 
 export function buildInterfaceType$data(
-	value: Admit<T.InterfaceTypeGroup> | undefined
-): Pick<T.InterfaceType, '_interface_type_group'> {
-	const _interface_type_group = value;
-	return { _interface_type_group } as unknown as Pick<T.InterfaceType, '_interface_type_group'>;
+	value: Admit<T.InterfaceElems> | undefined
+): Pick<T.InterfaceType, '_interface_elems'> {
+	const _interface_elems = hydrateStored(value);
+	return { _interface_elems } as unknown as Pick<T.InterfaceType, '_interface_elems'>;
 }
 
 export function buildMethodElem$data(
 	config: T.MethodElem.Config,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>,
-	buildParameterListElements: (...args: any[]) => Admit<T.ParameterListElements>
-): Pick<T.MethodElem, '_name' | '_parameters' | '_return_type'> {
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound,
+	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound
+): Pick<T.MethodElem, '_name' | '_parameters' | '_results'> {
 	const _name = config.name;
-	const _parameters = orDefault(
+	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
 			(v: readonly never[]) =>
@@ -491,30 +505,27 @@ export function buildMethodElem$data(
 		),
 		() => buildParameterList()
 	);
-	const _return_type = config.returnType;
-	return { _name, _parameters, _return_type } as unknown as Pick<
-		T.MethodElem,
-		'_name' | '_parameters' | '_return_type'
-	>;
+	const _results = config.results;
+	return { _name, _parameters, _results } as unknown as Pick<T.MethodElem, '_name' | '_parameters' | '_results'>;
 }
 
-export function buildTypeElem$data(children: NonEmptyArgs<Admit<T.Type>>): Pick<T.TypeElem, '_type'> {
-	const _type = rejectBareText(children, 'TypeElem.types', 'a built Type');
-	return { _type } as unknown as Pick<T.TypeElem, '_type'>;
+export function buildTypeElem$data(value: Admit<T.TypeElemUnion | T.Type>): Pick<T.TypeElem, '_content'> {
+	const _content = kindIdStorage<NonNullable<T.TypeElem['_content']>>(value);
+	return { _content } as unknown as Pick<T.TypeElem, '_content'>;
 }
 
 export function buildMapType$data(config: T.MapType.Config): Pick<T.MapType, '_key' | '_value'> {
-	const _key = config.key;
-	const _value = config.value;
+	const _key = kindIdStorage<NonNullable<T.MapType['_key']>>(config.key);
+	const _value = kindIdStorage<NonNullable<T.MapType['_value']>>(config.value);
 	return { _key, _value } as unknown as Pick<T.MapType, '_key' | '_value'>;
 }
 
 export function buildFunctionType$data(
 	config: Partial<T.FunctionType.Config>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>,
-	buildParameterListElements: (...args: any[]) => Admit<T.ParameterListElements>
-): Pick<T.FunctionType, '_parameters' | '_result'> {
-	const _parameters = orDefault(
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound,
+	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound
+): Pick<T.FunctionType, '_parameters' | '_results'> {
+	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
 			(v: readonly never[]) =>
@@ -529,20 +540,28 @@ export function buildFunctionType$data(
 		),
 		() => buildParameterList()
 	);
-	const _result = config.result;
-	return { _parameters, _result } as unknown as Pick<T.FunctionType, '_parameters' | '_result'>;
+	const _results = config.results;
+	return { _parameters, _results } as unknown as Pick<T.FunctionType, '_parameters' | '_results'>;
 }
 
-export function buildBlock$data(value: Admit<T.StatementList> | undefined): Pick<T.Block, '_statement_list'> {
-	const _statement_list = value;
-	return { _statement_list } as unknown as Pick<T.Block, '_statement_list'>;
+export function buildBlock$data(value: Admit<T.StatementList> | undefined): Pick<T.Block, '_statements'> {
+	const _statements = hydrateStored(value);
+	return { _statements } as unknown as Pick<T.Block, '_statements'>;
 }
 
 export function buildStatementList$data(
-	value: Admit<T.StatementListArm | T.EmptyLabeledStatement>
-): Pick<T.StatementList, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.StatementList, '_content'>;
+	elements:
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>],
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.StatementList, '_item' | '_separator' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'StatementList.items', 'a built Statement / EmptyLabeledStatement');
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<T.StatementList, '_item' | '_separator' | '_delimiter'>;
 }
 
 export function buildExpressionStatement$data(value: Admit<T.Expression>): Pick<T.ExpressionStatement, '_expression'> {
@@ -557,67 +576,41 @@ export function buildSendStatement$data(config: T.SendStatement.Config): Pick<T.
 }
 
 export function buildReceiveStatement$data(
-	config: T.ReceiveStatement.Config
-): Pick<T.ReceiveStatement, '_receive_statement_group' | '_right'> {
-	const _receive_statement_group = config.receiveStatementGroup;
-	const _right = kindIdStorage<NonNullable<T.ReceiveStatement['_right']>>(config.right);
-	return { _receive_statement_group, _right } as unknown as Pick<
-		T.ReceiveStatement,
-		'_receive_statement_group' | '_right'
-	>;
+	value: Admit<T.ReceiveStatementAssign | T.ReceiveStatementDefine | T.Expression>
+): Pick<T.ReceiveStatement, '_content'> {
+	const _content = kindIdStorage<NonNullable<T.ReceiveStatement['_content']>>(value);
+	return { _content } as unknown as Pick<T.ReceiveStatement, '_content'>;
 }
 
-export function buildIncStatement$data(value: Admit<T.Expression>): Pick<T.IncStatement, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.IncStatement['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.IncStatement, '_expression'>;
+export function buildIncStatement$data(value: Admit<T.Expression>): Pick<T.IncStatement, '_argument'> {
+	const _argument = kindIdStorage<NonNullable<T.IncStatement['_argument']>>(value);
+	return { _argument } as unknown as Pick<T.IncStatement, '_argument'>;
 }
 
-export function buildDecStatement$data(value: Admit<T.Expression>): Pick<T.DecStatement, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.DecStatement['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.DecStatement, '_expression'>;
-}
-
-export function buildAssignmentStatement$data(
-	config: T.AssignmentStatement.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>
-): Pick<T.AssignmentStatement, '_left' | '_operator' | '_right'> {
-	const _left = wrapHoisted(
-		config.left,
-		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
-	const _operator = kindIdStorage<NonNullable<T.AssignmentStatement['_operator']>>(config.operator);
-	const _right = wrapHoisted(
-		config.right,
-		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
-	return { _left, _operator, _right } as unknown as Pick<T.AssignmentStatement, '_left' | '_operator' | '_right'>;
+export function buildDecStatement$data(value: Admit<T.Expression>): Pick<T.DecStatement, '_argument'> {
+	const _argument = kindIdStorage<NonNullable<T.DecStatement['_argument']>>(value);
+	return { _argument } as unknown as Pick<T.DecStatement, '_argument'>;
 }
 
 export function buildShortVarDeclaration$data(
 	config: T.ShortVarDeclaration.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>
-): Pick<T.ShortVarDeclaration, '_left' | '_right'> {
-	const _left = wrapHoisted(
-		config.left,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound
+): Pick<T.ShortVarDeclaration, '_names' | '_values'> {
+	const _names = config.names;
+	const _values = wrapHoisted(
+		config.values,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _right = wrapHoisted(
-		config.right,
-		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
-	return { _left, _right } as unknown as Pick<T.ShortVarDeclaration, '_left' | '_right'>;
+	return { _names, _values } as unknown as Pick<T.ShortVarDeclaration, '_names' | '_values'>;
 }
 
 export function buildLabeledStatement$data(
 	config: T.LabeledStatement.Config
-): Pick<T.LabeledStatement, '_label' | '_statement'> {
+): Pick<T.LabeledStatement, '_label' | '_body'> {
 	const _label = config.label;
-	const _statement = kindIdStorage<NonNullable<T.LabeledStatement['_statement']>>(config.statement);
-	return { _label, _statement } as unknown as Pick<T.LabeledStatement, '_label' | '_statement'>;
+	const _body = kindIdStorage<NonNullable<T.LabeledStatement['_body']>>(config.body);
+	return { _label, _body } as unknown as Pick<T.LabeledStatement, '_label' | '_body'>;
 }
 
 export function buildEmptyLabeledStatement$data(value: Admit<T.Identifier>): Pick<T.EmptyLabeledStatement, '_label'> {
@@ -637,39 +630,46 @@ export function buildContinueStatement$data(
 	return { _label } as unknown as Pick<T.ContinueStatement, '_label'>;
 }
 
-export function buildGotoStatement$data(value: Admit<T.Identifier>): Pick<T.GotoStatement, '_identifier'> {
-	const _identifier = value;
-	return { _identifier } as unknown as Pick<T.GotoStatement, '_identifier'>;
+export function buildGotoStatement$data(value: Admit<T.Identifier>): Pick<T.GotoStatement, '_label'> {
+	const _label = value;
+	return { _label } as unknown as Pick<T.GotoStatement, '_label'>;
 }
 
 export function buildReturnStatement$data(
 	value: Admit<T.ExpressionList> | undefined
-): Pick<T.ReturnStatement, '_expression_list'> {
-	const _expression_list = value;
-	return { _expression_list } as unknown as Pick<T.ReturnStatement, '_expression_list'>;
+): Pick<T.ReturnStatement, '_values'> {
+	const _values = value;
+	return { _values } as unknown as Pick<T.ReturnStatement, '_values'>;
 }
 
-export function buildGoStatement$data(value: Admit<T.Expression>): Pick<T.GoStatement, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.GoStatement['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.GoStatement, '_expression'>;
+export function buildGoStatement$data(value: Admit<T.Expression>): Pick<T.GoStatement, '_call'> {
+	const _call = kindIdStorage<NonNullable<T.GoStatement['_call']>>(value);
+	return { _call } as unknown as Pick<T.GoStatement, '_call'>;
 }
 
-export function buildDeferStatement$data(value: Admit<T.Expression>): Pick<T.DeferStatement, '_expression'> {
-	const _expression = kindIdStorage<NonNullable<T.DeferStatement['_expression']>>(value);
-	return { _expression } as unknown as Pick<T.DeferStatement, '_expression'>;
+export function buildDeferStatement$data(value: Admit<T.Expression>): Pick<T.DeferStatement, '_call'> {
+	const _call = kindIdStorage<NonNullable<T.DeferStatement['_call']>>(value);
+	return { _call } as unknown as Pick<T.DeferStatement, '_call'>;
 }
 
 export function buildIfStatement$data(
 	config: T.IfStatement.Config,
-	buildBlock: (...args: any[]) => Admit<T.Block>,
-	buildStatementList: (...args: any[]) => Admit<T.StatementList>
+	buildBlock: (...args: any[]) => T.Block.Bound,
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
 ): Pick<T.IfStatement, '_initializer' | '_condition' | '_consequence' | '_alternative'> {
 	const _initializer = config.initializer;
 	const _condition = kindIdStorage<NonNullable<T.IfStatement['_condition']>>(config.condition);
 	const _consequence = orDefault(
 		wrapHoisted(
 			config.consequence,
-			(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildBlock()
+					: buildBlock(
+							isNodeOfKind(v, TSKindId.StatementList)
+								? (v as never)
+								: (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.Block
 		),
 		() => buildBlock()
@@ -679,23 +679,6 @@ export function buildIfStatement$data(
 		T.IfStatement,
 		'_initializer' | '_condition' | '_consequence' | '_alternative'
 	>;
-}
-
-export function buildForStatement$data(
-	config: Partial<T.ForStatement.Config>,
-	buildBlock: (...args: any[]) => Admit<T.Block>,
-	buildStatementList: (...args: any[]) => Admit<T.StatementList>
-): Pick<T.ForStatement, '_content' | '_body'> {
-	const _content = kindIdStorage<NonNullable<T.ForStatement['_content']>>(config.content);
-	const _body = orDefault(
-		wrapHoisted(
-			config.body,
-			(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
-			TSKindId.Block
-		),
-		() => buildBlock()
-	);
-	return { _content, _body } as unknown as Pick<T.ForStatement, '_content' | '_body'>;
 }
 
 export function buildForClause$data(
@@ -710,104 +693,92 @@ export function buildForClause$data(
 	>;
 }
 
-export function buildRangeClause$data(
-	config: T.RangeClause.Config
-): Pick<T.RangeClause, '_receive_statement_group' | '_right'> {
-	const _receive_statement_group = config.receiveStatementGroup;
-	const _right = kindIdStorage<NonNullable<T.RangeClause['_right']>>(config.right);
-	return { _receive_statement_group, _right } as unknown as Pick<T.RangeClause, '_receive_statement_group' | '_right'>;
-}
-
 export function buildExpressionSwitchStatement$data(
 	config: Partial<T.ExpressionSwitchStatement.Config>
-): Pick<T.ExpressionSwitchStatement, '_initializer' | '_value' | '_elements'> {
+): Pick<T.ExpressionSwitchStatement, '_initializer' | '_value' | '_cases'> {
 	const _initializer = config.initializer;
 	const _value = kindIdStorage<NonNullable<T.ExpressionSwitchStatement['_value']>>(config.value);
-	const _elements = listStorage<NonNullable<T.ExpressionSwitchStatement['_elements']>>(config.elements ?? []);
-	return { _initializer, _value, _elements } as unknown as Pick<
+	const _cases = listStorage<NonNullable<T.ExpressionSwitchStatement['_cases']>>(config.cases ?? []);
+	return { _initializer, _value, _cases } as unknown as Pick<
 		T.ExpressionSwitchStatement,
-		'_initializer' | '_value' | '_elements'
+		'_initializer' | '_value' | '_cases'
 	>;
 }
 
 export function buildExpressionCase$data(
 	config: T.ExpressionCase.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>,
-	buildStatementList: (...args: any[]) => Admit<T.StatementList>
-): Pick<T.ExpressionCase, '_value' | '_statement_list'> {
-	const _value = wrapHoisted(
-		config.value,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound,
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.ExpressionCase, '_labels' | '_statements'> {
+	const _labels = wrapHoisted(
+		config.labels,
 		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.ExpressionList
 	);
-	const _statement_list = wrapHoisted(
-		config.statementList,
-		(v: never) => buildStatementList(v),
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
-	return { _value, _statement_list } as unknown as Pick<T.ExpressionCase, '_value' | '_statement_list'>;
+	return { _labels, _statements } as unknown as Pick<T.ExpressionCase, '_labels' | '_statements'>;
 }
 
-export function buildDefaultCase$data(
-	value: Admit<T.StatementList> | undefined
-): Pick<T.DefaultCase, '_statement_list'> {
-	const _statement_list = value;
-	return { _statement_list } as unknown as Pick<T.DefaultCase, '_statement_list'>;
+export function buildDefaultCase$data(value: Admit<T.StatementList> | undefined): Pick<T.DefaultCase, '_statements'> {
+	const _statements = hydrateStored(value);
+	return { _statements } as unknown as Pick<T.DefaultCase, '_statements'>;
 }
 
 export function buildTypeSwitchStatement$data(
-	config: T.TypeSwitchStatement.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>
-): Pick<T.TypeSwitchStatement, '_initializer' | '_alias' | '_value' | '_elements'> {
+	config: T.TypeSwitchStatement.Config
+): Pick<T.TypeSwitchStatement, '_initializer' | '_name' | '_value' | '_cases'> {
 	const _initializer = config.initializer;
-	const _alias = wrapHoisted(
-		config.alias,
-		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
+	const _name = config.name;
 	const _value = kindIdStorage<NonNullable<T.TypeSwitchStatement['_value']>>(config.value);
-	const _elements = listStorage<NonNullable<T.TypeSwitchStatement['_elements']>>(config.elements ?? []);
-	return { _initializer, _alias, _value, _elements } as unknown as Pick<
+	const _cases = listStorage<NonNullable<T.TypeSwitchStatement['_cases']>>(config.cases ?? []);
+	return { _initializer, _name, _value, _cases } as unknown as Pick<
 		T.TypeSwitchStatement,
-		'_initializer' | '_alias' | '_value' | '_elements'
+		'_initializer' | '_name' | '_value' | '_cases'
 	>;
 }
 
 export function buildTypeCase$data(
 	config: T.TypeCase.Config,
-	buildStatementList: (...args: any[]) => Admit<T.StatementList>
-): Pick<T.TypeCase, '_type' | '_statement_list'> {
-	const _type = listStorage<NonNullable<T.TypeCase['_type']>>(config.types);
-	const _statement_list = wrapHoisted(
-		config.statementList,
-		(v: never) => buildStatementList(v),
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.TypeCase, '_labels' | '_statements'> {
+	const _labels = listStorage<NonNullable<T.TypeCase['_labels']>>(config.labels, kindIdStorage);
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
-	return { _type, _statement_list } as unknown as Pick<T.TypeCase, '_type' | '_statement_list'>;
+	return { _labels, _statements } as unknown as Pick<T.TypeCase, '_labels' | '_statements'>;
 }
 
 export function buildSelectStatement$data(
-	children: Admit<(T.CommunicationCase | T.DefaultCase)[]>
-): Pick<T.SelectStatement, '_elements'> {
-	const _elements = rejectBareText(children, 'SelectStatement.elements', 'a built CommunicationCase / DefaultCase');
-	return { _elements } as unknown as Pick<T.SelectStatement, '_elements'>;
+	children: Admit<(T.CommunicationCase | T.DefaultCommunicationCase)[]>
+): Pick<T.SelectStatement, '_cases'> {
+	const _cases = rejectBareText(
+		children,
+		'SelectStatement.cases',
+		'a built CommunicationCase / DefaultCommunicationCase'
+	);
+	return { _cases } as unknown as Pick<T.SelectStatement, '_cases'>;
 }
 
 export function buildCommunicationCase$data(
 	config: T.CommunicationCase.Config,
-	buildStatementList: (...args: any[]) => Admit<T.StatementList>
-): Pick<T.CommunicationCase, '_communication' | '_statement_list'> {
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.CommunicationCase, '_communication' | '_statements'> {
 	const _communication = config.communication;
-	const _statement_list = wrapHoisted(
-		config.statementList,
-		(v: never) => buildStatementList(v),
+	const _statements = wrapHoisted(
+		config.statements,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.StatementList
 	);
-	return { _communication, _statement_list } as unknown as Pick<
-		T.CommunicationCase,
-		'_communication' | '_statement_list'
-	>;
+	return { _communication, _statements } as unknown as Pick<T.CommunicationCase, '_communication' | '_statements'>;
 }
 
 export function buildParenthesizedExpression$data(
@@ -815,13 +786,6 @@ export function buildParenthesizedExpression$data(
 ): Pick<T.ParenthesizedExpression, '_expression'> {
 	const _expression = kindIdStorage<NonNullable<T.ParenthesizedExpression['_expression']>>(value);
 	return { _expression } as unknown as Pick<T.ParenthesizedExpression, '_expression'>;
-}
-
-export function buildCallExpression$data(
-	value: Admit<T.CallExpressionArm1 | T.CallExpressionArm2>
-): Pick<T.CallExpression, '_content'> {
-	const _content = value;
-	return { _content } as unknown as Pick<T.CallExpression, '_content'>;
 }
 
 export function buildVariadicArgument$data(value: Admit<T.Expression>): Pick<T.VariadicArgument, '_expression'> {
@@ -845,74 +809,64 @@ export function buildArgumentList$data(
 
 export function buildSelectorExpression$data(
 	config: T.SelectorExpression.Config
-): Pick<T.SelectorExpression, '_operand' | '_field'> {
-	const _operand = kindIdStorage<NonNullable<T.SelectorExpression['_operand']>>(config.operand);
-	const _field = config.field;
-	return { _operand, _field } as unknown as Pick<T.SelectorExpression, '_operand' | '_field'>;
+): Pick<T.SelectorExpression, '_object' | '_property'> {
+	const _object = kindIdStorage<NonNullable<T.SelectorExpression['_object']>>(config.object);
+	const _property = config.property;
+	return { _object, _property } as unknown as Pick<T.SelectorExpression, '_object' | '_property'>;
 }
 
 export function buildIndexExpression$data(
 	config: T.IndexExpression.Config
-): Pick<T.IndexExpression, '_operand' | '_index'> {
-	const _operand = kindIdStorage<NonNullable<T.IndexExpression['_operand']>>(config.operand);
+): Pick<T.IndexExpression, '_object' | '_index'> {
+	const _object = kindIdStorage<NonNullable<T.IndexExpression['_object']>>(config.object);
 	const _index = kindIdStorage<NonNullable<T.IndexExpression['_index']>>(config.index);
-	return { _operand, _index } as unknown as Pick<T.IndexExpression, '_operand' | '_index'>;
-}
-
-export function buildSliceExpression$data(
-	config: T.SliceExpression.Config
-): Pick<T.SliceExpression, '_operand' | '_start' | '_end' | '_capacity'> {
-	const _operand = kindIdStorage<NonNullable<T.SliceExpression['_operand']>>(config.operand);
-	const _start = kindIdStorage<NonNullable<T.SliceExpression['_start']>>(config.start);
-	const _end = kindIdStorage<NonNullable<T.SliceExpression['_end']>>(config.end);
-	const _capacity = kindIdStorage<NonNullable<T.SliceExpression['_capacity']>>(config.capacity);
-	return { _operand, _start, _end, _capacity } as unknown as Pick<
-		T.SliceExpression,
-		'_operand' | '_start' | '_end' | '_capacity'
-	>;
+	return { _object, _index } as unknown as Pick<T.IndexExpression, '_object' | '_index'>;
 }
 
 export function buildTypeAssertionExpression$data(
 	config: T.TypeAssertionExpression.Config
-): Pick<T.TypeAssertionExpression, '_operand' | '_type'> {
-	const _operand = kindIdStorage<NonNullable<T.TypeAssertionExpression['_operand']>>(config.operand);
-	const _type = config.type;
-	return { _operand, _type } as unknown as Pick<T.TypeAssertionExpression, '_operand' | '_type'>;
+): Pick<T.TypeAssertionExpression, '_expression' | '_type'> {
+	const _expression = kindIdStorage<NonNullable<T.TypeAssertionExpression['_expression']>>(config.expression);
+	const _type = kindIdStorage<NonNullable<T.TypeAssertionExpression['_type']>>(config.type);
+	return { _expression, _type } as unknown as Pick<T.TypeAssertionExpression, '_expression' | '_type'>;
 }
 
 export function buildTypeConversionExpression$data(
 	config: T.TypeConversionExpression.Config,
 	options: T.TypeConversionExpression.Options | undefined
-): Pick<T.TypeConversionExpression, '_type' | '_operand' | '_trailing_comma'> {
+): Pick<T.TypeConversionExpression, '_type' | '_expression' | '_trailing_comma'> {
 	const _type = config.type;
-	const _operand = kindIdStorage<NonNullable<T.TypeConversionExpression['_operand']>>(config.operand);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.TypeConversionExpression['_trailing_comma']>>(
+	const _expression = kindIdStorage<NonNullable<T.TypeConversionExpression['_expression']>>(config.expression);
+	const _trailing_comma = _resolve1(
 		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
-	return { _type, _operand, _trailing_comma } as unknown as Pick<
+		'TypeConversionExpression.trailingComma'
+	) as NonNullable<T.TypeConversionExpression['_trailing_comma']>;
+	return { _type, _expression, _trailing_comma } as unknown as Pick<
 		T.TypeConversionExpression,
-		'_type' | '_operand' | '_trailing_comma'
+		'_type' | '_expression' | '_trailing_comma'
 	>;
 }
 
 export function buildTypeInstantiationExpression$data(
 	config: T.TypeInstantiationExpression.Config,
-	buildTypes: (...args: any[]) => Admit<T.Types>
-): Pick<T.TypeInstantiationExpression, '_type' | '_types'> {
-	const _type = config.type;
-	const _types = wrapHoisted(
-		config.types,
+	buildTypes: (...args: any[]) => T.Types.Bound
+): Pick<T.TypeInstantiationExpression, '_function' | '_type_arguments'> {
+	const _function = kindIdStorage<NonNullable<T.TypeInstantiationExpression['_function']>>(config.function);
+	const _type_arguments = wrapHoisted(
+		config.typeArguments,
 		(v: readonly never[]) => (buildTypes as unknown as (...items: never[]) => never)(...(v as never[])),
 		TSKindId.Types
 	);
-	return { _type, _types } as unknown as Pick<T.TypeInstantiationExpression, '_type' | '_types'>;
+	return { _function, _type_arguments } as unknown as Pick<
+		T.TypeInstantiationExpression,
+		'_function' | '_type_arguments'
+	>;
 }
 
 export function buildCompositeLiteral$data(
 	config: T.CompositeLiteral.Config,
-	buildLiteralValue: (...args: any[]) => Admit<T.LiteralValue>,
-	buildLiteralValueElements: (...args: any[]) => Admit<T.LiteralValueElements>
+	buildLiteralValue: (...args: any[]) => T.LiteralValue.Bound,
+	buildLiteralValueElements: (...args: any[]) => T.LiteralValueElements.Bound
 ): Pick<T.CompositeLiteral, '_type' | '_body'> {
 	const _type = config.type;
 	const _body = orDefault(
@@ -941,7 +895,7 @@ export function buildLiteralValue$data(
 }
 
 export function buildLiteralElement$data(
-	value: Admit<T.Expression | T.LiteralValue>
+	value: Admit<T.Expression | T.ElidedLiteralValue>
 ): Pick<T.LiteralElement, '_content'> {
 	const _content = kindIdStorage<NonNullable<T.LiteralElement['_content']>>(value);
 	return { _content } as unknown as Pick<T.LiteralElement, '_content'>;
@@ -949,7 +903,7 @@ export function buildLiteralElement$data(
 
 export function buildKeyedElement$data(
 	config: T.KeyedElement.Config,
-	buildLiteralElement: (...args: any[]) => Admit<T.LiteralElement>
+	buildLiteralElement: (...args: any[]) => T.LiteralElement.Bound
 ): Pick<T.KeyedElement, '_key' | '_value'> {
 	const _key = wrapHoisted(config.key, (v: never) => buildLiteralElement(v), TSKindId.LiteralElement);
 	const _value = wrapHoisted(config.value, (v: never) => buildLiteralElement(v), TSKindId.LiteralElement);
@@ -958,12 +912,12 @@ export function buildKeyedElement$data(
 
 export function buildFuncLiteral$data(
 	config: Partial<T.FuncLiteral.Config>,
-	buildParameterList: (...args: any[]) => Admit<T.ParameterList>,
-	buildParameterListElements: (...args: any[]) => Admit<T.ParameterListElements>,
-	buildBlock: (...args: any[]) => Admit<T.Block>,
-	buildStatementList: (...args: any[]) => Admit<T.StatementList>
-): Pick<T.FuncLiteral, '_parameters' | '_return_type' | '_body'> {
-	const _parameters = orDefault(
+	buildParameterList: (...args: any[]) => T.ParameterList.Bound,
+	buildParameterListElements: (...args: any[]) => T.ParameterListElements.Bound,
+	buildBlock: (...args: any[]) => T.Block.Bound,
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.FuncLiteral, '_parameters' | '_results' | '_body'> {
+	const _parameters = orDefault<T.ParameterList.Bound>(
 		wrapHoisted(
 			config.parameters,
 			(v: readonly never[]) =>
@@ -978,27 +932,31 @@ export function buildFuncLiteral$data(
 		),
 		() => buildParameterList()
 	);
-	const _return_type = config.returnType;
+	const _results = config.results;
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
-			(v: never) => buildBlock(isNodeOfKind(v, TSKindId.StatementList) ? (v as never) : buildStatementList(v)),
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildBlock()
+					: buildBlock(
+							isNodeOfKind(v, TSKindId.StatementList)
+								? (v as never)
+								: (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
 			TSKindId.Block
 		),
 		() => buildBlock()
 	);
-	return { _parameters, _return_type, _body } as unknown as Pick<
-		T.FuncLiteral,
-		'_parameters' | '_return_type' | '_body'
-	>;
+	return { _parameters, _results, _body } as unknown as Pick<T.FuncLiteral, '_parameters' | '_results' | '_body'>;
 }
 
 export function buildUnaryExpression$data(
 	config: T.UnaryExpression.Config
-): Pick<T.UnaryExpression, '_operator' | '_operand'> {
+): Pick<T.UnaryExpression, '_operator' | '_argument'> {
 	const _operator = kindIdStorage<NonNullable<T.UnaryExpression['_operator']>>(config.operator);
-	const _operand = kindIdStorage<NonNullable<T.UnaryExpression['_operand']>>(config.operand);
-	return { _operator, _operand } as unknown as Pick<T.UnaryExpression, '_operator' | '_operand'>;
+	const _argument = kindIdStorage<NonNullable<T.UnaryExpression['_argument']>>(config.argument);
+	return { _operator, _argument } as unknown as Pick<T.UnaryExpression, '_operator' | '_argument'>;
 }
 
 export function buildBinaryExpression$data(
@@ -1010,10 +968,10 @@ export function buildBinaryExpression$data(
 	return { _left, _operator, _right } as unknown as Pick<T.BinaryExpression, '_left' | '_operator' | '_right'>;
 }
 
-export function buildQualifiedType$data(config: T.QualifiedType.Config): Pick<T.QualifiedType, '_package' | '_name'> {
-	const _package = config.package;
+export function buildQualifiedType$data(config: T.QualifiedType.Config): Pick<T.QualifiedType, '_qualifier' | '_name'> {
+	const _qualifier = config.qualifier;
 	const _name = config.name;
-	return { _package, _name } as unknown as Pick<T.QualifiedType, '_package' | '_name'>;
+	return { _qualifier, _name } as unknown as Pick<T.QualifiedType, '_qualifier' | '_name'>;
 }
 
 export function buildIdentifier$text(text: string): string {
@@ -1021,7 +979,7 @@ export function buildIdentifier$text(text: string): string {
 	if (text.length === 0) throw new Error(`identifier: text must be non-empty`);
 	if (!_leafRe_buildIdentifier.test(text))
 		throw new Error(`identifier: text does not match pattern: ${describeValue(text)}`);
-	if (_reservedWords_buildIdentifier.has(text)) throw new Error(`identifier: '${text}' is a reserved word`);
+	if (_isReserved_buildIdentifier(text)) throw new Error(`identifier: '${text}' is a reserved word`);
 	return text;
 }
 
@@ -1068,470 +1026,22 @@ export function buildInterpretedStringLiteralContent$text(text: string): string 
 	return text;
 }
 
-export function buildEscapeSequenceArm1$data(input: string, affix: boolean): Pick<T.EscapeSequenceArm1, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceArm1_content.test(_content))
-		throw new Error(`escape_sequence_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.EscapeSequenceArm1, '_content'>;
-}
-
-export function buildEscapeSequenceArm2$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.EscapeSequenceArm2, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_arm2');
-	}
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceArm2_content.test(_content))
-		throw new Error(`escape_sequence_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.EscapeSequenceArm2, '_content'>;
-}
-
-export function buildEscapeSequenceArm3$data(input: string, affix: boolean): Pick<T.EscapeSequenceArm3, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_arm3');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceArm3_content.test(_content))
-		throw new Error(`escape_sequence_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.EscapeSequenceArm3, '_content'>;
-}
-
-export function buildEscapeSequenceArm4$data(input: string, affix: boolean): Pick<T.EscapeSequenceArm4, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_arm4.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_arm4');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_arm4.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceArm4_content.test(_content))
-		throw new Error(`escape_sequence_arm4.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.EscapeSequenceArm4, '_content'>;
-}
-
-export function buildEscapeSequenceArm5$data(input: string, affix: boolean): Pick<T.EscapeSequenceArm5, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`escape_sequence_arm5.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '\\', '', 'escape_sequence_arm5');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`escape_sequence_arm5.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildEscapeSequenceArm5_content.test(_content))
-		throw new Error(`escape_sequence_arm5.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.EscapeSequenceArm5, '_content'>;
-}
-
-export function buildIntLiteralArm1$text(text: string | NumberBeside<TSKindId> | bigint): string {
-	text = numberText(2, '0b', text);
-	if (typeof text !== 'string') throw new Error(`int_literal_arm1: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`int_literal_arm1: text must be non-empty`);
-	if (!_leafRe_buildIntLiteralArm1.test(text))
-		throw new Error(`int_literal_arm1: text does not match pattern: ${describeValue(text)}`);
-	return text;
-}
-
-export function buildIntLiteralArm3$text(text: string | NumberBeside<TSKindId> | bigint): string {
-	text = numberText(10, '', text);
-	if (typeof text !== 'string') throw new Error(`int_literal_arm3: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`int_literal_arm3: text must be non-empty`);
-	if (!_leafRe_buildIntLiteralArm3.test(text))
-		throw new Error(`int_literal_arm3: text does not match pattern: ${describeValue(text)}`);
-	return text;
-}
-
-export function buildIntLiteralArm4$text(text: string | NumberBeside<TSKindId> | bigint): string {
-	text = numberText(8, '0o', text);
-	if (typeof text !== 'string') throw new Error(`int_literal_arm4: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`int_literal_arm4: text must be non-empty`);
-	if (!_leafRe_buildIntLiteralArm4.test(text))
-		throw new Error(`int_literal_arm4: text does not match pattern: ${describeValue(text)}`);
-	return text;
-}
-
-export function buildIntLiteralArm5$text(text: string | NumberBeside<TSKindId> | bigint): string {
-	text = numberText(16, '0x', text);
-	if (typeof text !== 'string') throw new Error(`int_literal_arm5: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`int_literal_arm5: text must be non-empty`);
-	if (!_leafRe_buildIntLiteralArm5.test(text))
-		throw new Error(`int_literal_arm5: text does not match pattern: ${describeValue(text)}`);
-	return text;
-}
-
-export function buildFloatLiteralArm1$data(
-	config: WidenSlots<T.FloatLiteralArm1.Config, { content: NumberBeside<TSKindId> | bigint }>
-): Pick<T.FloatLiteralArm1, '_content' | '_content2'> {
-	const _content = numberText(10, '', config.content);
-	if (typeof _content !== 'string')
-		throw new Error(`float_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildFloatLiteralArm1_content.test(_content))
-		throw new Error(`float_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const _content2 = config.content2;
-	if (typeof _content2 !== 'string')
-		throw new Error(`float_literal_arm1.content2: text must be a string: ${describeValue(_content2)}`);
-	if (!_slotRe_buildFloatLiteralArm1_content2.test(_content2))
-		throw new Error(`float_literal_arm1.content2: text does not match pattern: ${describeValue(_content2)}`);
-	return { _content, _content2 } as unknown as Pick<T.FloatLiteralArm1, '_content' | '_content2'>;
-}
-
-export function buildFloatLiteralArm2$text(text: string | NumberBeside<TSKindId>): string {
-	text = numberText('float', 'e0', text);
-	if (typeof text !== 'string') throw new Error(`float_literal_arm2: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`float_literal_arm2: text must be non-empty`);
-	if (!_leafRe_buildFloatLiteralArm2.test(text))
-		throw new Error(`float_literal_arm2: text does not match pattern: ${describeValue(text)}`);
-	return text;
-}
-
-export function buildFloatLiteralArm3$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.FloatLiteralArm3, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`float_literal_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '.', '', 'float_literal_arm3');
-	}
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`float_literal_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildFloatLiteralArm3_content.test(_content))
-		throw new Error(`float_literal_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.FloatLiteralArm3, '_content'>;
-}
-
-export function buildFloatLiteralArm4Arm1$data(
-	config: T.FloatLiteralArm4Arm1.Config
-): Pick<T.FloatLiteralArm4Arm1, '_prefix' | '_content'> {
-	const _prefix = config.prefix;
-	if (typeof _prefix !== 'string')
-		throw new Error(`float_literal_arm4_arm1.prefix: text must be a string: ${describeValue(_prefix)}`);
-	if (!_slotRe_buildFloatLiteralArm4Arm1_prefix.test(_prefix))
-		throw new Error(`float_literal_arm4_arm1.prefix: text does not match pattern: ${describeValue(_prefix)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`float_literal_arm4_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildFloatLiteralArm4Arm1_content.test(_content))
-		throw new Error(`float_literal_arm4_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _prefix, _content } as unknown as Pick<T.FloatLiteralArm4Arm1, '_prefix' | '_content'>;
-}
-
-export function buildFloatLiteralArm4Arm2$data(
-	config: T.FloatLiteralArm4Arm2.Config
-): Pick<T.FloatLiteralArm4Arm2, '_prefix' | '_content'> {
-	const _prefix = config.prefix;
-	if (typeof _prefix !== 'string')
-		throw new Error(`float_literal_arm4_arm2.prefix: text must be a string: ${describeValue(_prefix)}`);
-	if (!_slotRe_buildFloatLiteralArm4Arm2_prefix.test(_prefix))
-		throw new Error(`float_literal_arm4_arm2.prefix: text does not match pattern: ${describeValue(_prefix)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`float_literal_arm4_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildFloatLiteralArm4Arm2_content.test(_content))
-		throw new Error(`float_literal_arm4_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _prefix, _content } as unknown as Pick<T.FloatLiteralArm4Arm2, '_prefix' | '_content'>;
-}
-
-export function buildFloatLiteralArm4Arm3$data(
-	config: T.FloatLiteralArm4Arm3.Config
-): Pick<T.FloatLiteralArm4Arm3, '_prefix' | '_content'> {
-	const _prefix = config.prefix;
-	if (typeof _prefix !== 'string')
-		throw new Error(`float_literal_arm4_arm3.prefix: text must be a string: ${describeValue(_prefix)}`);
-	if (!_slotRe_buildFloatLiteralArm4Arm3_prefix.test(_prefix))
-		throw new Error(`float_literal_arm4_arm3.prefix: text does not match pattern: ${describeValue(_prefix)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`float_literal_arm4_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildFloatLiteralArm4Arm3_content.test(_content))
-		throw new Error(`float_literal_arm4_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _prefix, _content } as unknown as Pick<T.FloatLiteralArm4Arm3, '_prefix' | '_content'>;
-}
-
-export function buildImaginaryLiteralArm1$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm1, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm1');
-	}
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm1_content.test(_content))
-		throw new Error(`imaginary_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm1, '_content'>;
-}
-
-export function buildImaginaryLiteralArm2$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm2, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm2');
-	}
-	const _content = numberText(2, '0b', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm2_content.test(_content))
-		throw new Error(`imaginary_literal_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm2, '_content'>;
-}
-
-export function buildImaginaryLiteralArm3$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm3, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm3');
-	}
-	const _content = numberText(10, '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm3_content.test(_content))
-		throw new Error(`imaginary_literal_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm3, '_content'>;
-}
-
-export function buildImaginaryLiteralArm4$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm4, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm4.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm4');
-	}
-	const _content = numberText(8, '0o', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm4.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm4_content.test(_content))
-		throw new Error(`imaginary_literal_arm4.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm4, '_content'>;
-}
-
-export function buildImaginaryLiteralArm5$data(
-	input: string | NumberBeside<TSKindId> | bigint,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm5, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm5.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm5');
-	}
-	const _content = numberText(16, '0x', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm5.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm5_content.test(_content))
-		throw new Error(`imaginary_literal_arm5.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm5, '_content'>;
-}
-
-export function buildImaginaryLiteralArm6$data(
-	input: string | NumberBeside<TSKindId>,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm6, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm6.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm6');
-	}
-	const _content = numberText('float', '.0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm6.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm6_content.test(_content))
-		throw new Error(`imaginary_literal_arm6.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm6, '_content'>;
-}
-
-export function buildImaginaryLiteralArm7$data(
-	input: string | NumberBeside<TSKindId>,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm7, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm7.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm7');
-	}
-	const _content = numberText('float', 'e0', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm7.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm7_content.test(_content))
-		throw new Error(`imaginary_literal_arm7.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm7, '_content'>;
-}
-
-export function buildImaginaryLiteralArm8$data(
-	input: string | NumberBeside<TSKindId>,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm8, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm8.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm8');
-	}
-	const _content = numberText('float', '', value);
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm8.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm8_content.test(_content))
-		throw new Error(`imaginary_literal_arm8.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm8, '_content'>;
-}
-
-export function buildImaginaryLiteralArm9Arm1$data(
-	input: string,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm9Arm1, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm9_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm9_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm9_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm9Arm1_content.test(_content))
-		throw new Error(`imaginary_literal_arm9_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm9Arm1, '_content'>;
-}
-
-export function buildImaginaryLiteralArm9Arm2$data(
-	input: string,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm9Arm2, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm9_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm9_arm2');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm9_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm9Arm2_content.test(_content))
-		throw new Error(`imaginary_literal_arm9_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm9Arm2, '_content'>;
-}
-
-export function buildImaginaryLiteralArm9Arm3$data(
-	input: string,
-	affix: boolean
-): Pick<T.ImaginaryLiteralArm9Arm3, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`imaginary_literal_arm9_arm3.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '', 'i', 'imaginary_literal_arm9_arm3');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`imaginary_literal_arm9_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildImaginaryLiteralArm9Arm3_content.test(_content))
-		throw new Error(`imaginary_literal_arm9_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.ImaginaryLiteralArm9Arm3, '_content'>;
-}
-
-export function buildCommentArm1$data(input: string, affix: boolean): Pick<T.CommentArm1, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`comment_arm1.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '//', '', 'comment_arm1');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`comment_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildCommentArm1_content.test(_content))
-		throw new Error(`comment_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.CommentArm1, '_content'>;
-}
-
-export function buildCommentArm2$data(input: string, affix: boolean): Pick<T.CommentArm2, '_content'> {
-	let value = input;
-	if (!affix) {
-		if (typeof input !== 'string')
-			throw new Error(`comment_arm2.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, '/*', '/', 'comment_arm2');
-	}
-	const _content = value;
-	if (typeof _content !== 'string')
-		throw new Error(`comment_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildCommentArm2_content.test(_content))
-		throw new Error(`comment_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.CommentArm2, '_content'>;
-}
-
-export function buildSourceFileArm1$data(
-	config: T.SourceFileArm1.Config
-): Pick<T.SourceFileArm1, '_statement' | '_terminator'> {
-	const _statement = kindIdStorage<NonNullable<T.SourceFileArm1['_statement']>>(config.statement);
-	const _terminator = kindIdStorage<NonNullable<T.SourceFileArm1['_terminator']>>(config.terminator);
-	return { _statement, _terminator } as unknown as Pick<T.SourceFileArm1, '_statement' | '_terminator'>;
-}
-
-export function buildSourceFileArm2$data(
-	config: T.SourceFileArm2.Config
-): Pick<T.SourceFileArm2, '_top_level_declaration' | '_terminator'> {
-	const _top_level_declaration = config.topLevelDeclaration;
-	const _terminator = kindIdStorage<NonNullable<T.SourceFileArm2['_terminator']>>(config.terminator);
-	return { _top_level_declaration, _terminator } as unknown as Pick<
-		T.SourceFileArm2,
-		'_top_level_declaration' | '_terminator'
-	>;
-}
-
 export function buildImportSpecs$data(
 	elements: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>,
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null },
-	buildImportSpec: (...args: any[]) => Admit<T.ImportSpec>
-): Pick<T.ImportSpecs, '_item' | '_separator'> {
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	},
+	buildImportSpec: (...args: any[]) => T.ImportSpec.Bound
+): Pick<T.ImportSpecs, '_item' | '_separator' | '_delimiter'> {
 	const _mapped = elements.map(
 		(e): T.ImportSpec =>
 			toElement(e, { make: buildImportSpec, wrapper: { kind: TSKindId.ImportSpec, content: 'module' } }) as T.ImportSpec
 	);
 	const _item = _mapped;
 	const _separator = options.separator;
-	return { _item, _separator } as unknown as Pick<T.ImportSpecs, '_item' | '_separator'>;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<T.ImportSpecs, '_item' | '_separator' | '_delimiter'>;
 }
 
 export function buildTypeParameterDeclarations$data(
@@ -1544,7 +1054,9 @@ export function buildTypeParameterDeclarations$data(
 }
 
 export function buildParameterListElements$data(
-	elements: NonEmptyArray<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>>,
+	elements:
+		| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+		| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>],
 	options: { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken }
 ): Pick<T.ParameterListElements, '_item' | '_delimiter'> {
 	const _item = rejectBareText(
@@ -1554,15 +1066,6 @@ export function buildParameterListElements$data(
 	);
 	const _delimiter = options.delimiter;
 	return { _item, _delimiter } as unknown as Pick<T.ParameterListElements, '_item' | '_delimiter'>;
-}
-
-export function buildTypeDeclarationElements$data(
-	elements: NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>,
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-): Pick<T.TypeDeclarationElements, '_item' | '_separator'> {
-	const _item = rejectBareText(elements, 'TypeDeclarationElements.items', 'a built TypeSpec / TypeAlias');
-	const _separator = options.separator;
-	return { _item, _separator } as unknown as Pick<T.TypeDeclarationElements, '_item' | '_separator'>;
 }
 
 export function buildTypeElems$data(
@@ -1576,82 +1079,31 @@ export function buildTypeElems$data(
 
 export function buildFieldDeclarations$data(
 	elements: NonEmptyArray<Admit<T.FieldDeclaration>>,
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-): Pick<T.FieldDeclarations, '_item' | '_separator'> {
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.FieldDeclarations, '_item' | '_separator' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'FieldDeclarations.items', 'a built FieldDeclaration');
 	const _separator = options.separator;
-	return { _item, _separator } as unknown as Pick<T.FieldDeclarations, '_item' | '_separator'>;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<
+		T.FieldDeclarations,
+		'_item' | '_separator' | '_delimiter'
+	>;
 }
 
 export function buildInterfaceElems$data(
 	elements: NonEmptyArray<Admit<T.MethodElem | T.TypeElem>>,
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-): Pick<T.InterfaceElems, '_item' | '_separator'> {
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.InterfaceElems, '_item' | '_separator' | '_delimiter'> {
 	const _item = rejectBareText(elements, 'InterfaceElems.items', 'a built MethodElem / TypeElem');
 	const _separator = options.separator;
-	return { _item, _separator } as unknown as Pick<T.InterfaceElems, '_item' | '_separator'>;
-}
-
-export function buildStatements$data(
-	elements: NonEmptyArray<Admit<T.Statement>>,
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-): Pick<T.Statements, '_item' | '_separator'> {
-	const _item = rejectBareText(elements, 'Statements.items', 'a built Statement');
-	const _separator = options.separator;
-	return { _item, _separator } as unknown as Pick<T.Statements, '_item' | '_separator'>;
-}
-
-export function buildCallExpressionArm1$data(
-	config: T.CallExpressionArm1.Config,
-	buildSpecialArgumentList: (...args: any[]) => Admit<T.SpecialArgumentList>
-): Pick<T.CallExpressionArm1, '_function' | '_arguments'> {
-	const _function = config.function;
-	const _arguments = orDefault(
-		wrapHoisted(config.arguments, (v: never) => buildSpecialArgumentList(v), TSKindId.SpecialArgumentList),
-		() => buildSpecialArgumentList()
-	);
-	return { _function, _arguments } as unknown as Pick<T.CallExpressionArm1, '_function' | '_arguments'>;
-}
-
-export function buildCallExpressionArm2$data(
-	config: T.CallExpressionArm2.Config,
-	buildTypeArguments: (...args: any[]) => Admit<T.TypeArguments>,
-	buildTypeElems: (...args: any[]) => Admit<T.TypeElems>,
-	buildArgumentList: (...args: any[]) => Admit<T.ArgumentList>,
-	buildArgumentListElements: (...args: any[]) => Admit<T.ArgumentListElements>
-): Pick<T.CallExpressionArm2, '_function' | '_type_arguments' | '_arguments'> {
-	const _function = kindIdStorage<NonNullable<T.CallExpressionArm2['_function']>>(config.function);
-	const _type_arguments = wrapHoisted(
-		config.typeArguments,
-		(v: readonly never[]) =>
-			v.length === 0
-				? undefined
-				: buildTypeArguments(
-						isNodeOfKind(v, TSKindId.TypeElems)
-							? (v as never)
-							: (buildTypeElems as unknown as (...items: never[]) => never)(...(v as never[]))
-					),
-		TSKindId.TypeArguments
-	);
-	const _arguments = orDefault(
-		wrapHoisted(
-			config.arguments,
-			(v: readonly never[]) =>
-				v.length === 0
-					? buildArgumentList()
-					: buildArgumentList(
-							isNodeOfKind(v, TSKindId.ArgumentListElements)
-								? (v as never)
-								: (buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
-						),
-			TSKindId.ArgumentList
-		),
-		() => buildArgumentList()
-	);
-	return { _function, _type_arguments, _arguments } as unknown as Pick<
-		T.CallExpressionArm2,
-		'_function' | '_type_arguments' | '_arguments'
-	>;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<T.InterfaceElems, '_item' | '_separator' | '_delimiter'>;
 }
 
 export function buildArgumentListElements$data(
@@ -1681,208 +1133,889 @@ export function buildLiteralValueElements$data(
 	return { _item, _delimiter } as unknown as Pick<T.LiteralValueElements, '_item' | '_delimiter'>;
 }
 
-export function buildImportSpecListArm$text(text: string): string {
-	if (typeof text !== 'string') throw new Error(`import_spec_list_arm: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`import_spec_list_arm: text must be non-empty`);
-	if (!_leafRe_buildImportSpecListArm.test(text))
-		throw new Error(`import_spec_list_arm: text does not match pattern: ${describeValue(text)}`);
-	return text;
-}
-
-export function buildImportSpecListGroup$data(
-	config: T.ImportSpecListGroup.Config,
-	buildImportSpecs: (...args: any[]) => Admit<T.ImportSpecs>
-): Pick<T.ImportSpecListGroup, '_import_specs' | '_import_spec_list_arm'> {
-	const _import_specs = wrapHoisted(
-		config.importSpecs,
-		(v: readonly never[]) => (buildImportSpecs as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ImportSpecs
-	);
-	const _import_spec_list_arm = config.importSpecListArm;
-	return { _import_specs, _import_spec_list_arm } as unknown as Pick<
-		T.ImportSpecListGroup,
-		'_import_specs' | '_import_spec_list_arm'
-	>;
-}
-
-export function buildConstDeclarationArm$data(
-	elements: Admit<T.ConstSpec>[],
-	options: { separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null }
-): Pick<T.ConstDeclarationArm, '_const_spec' | '_separator'> {
-	const _const_spec = rejectBareText(elements, 'ConstDeclarationArm.constSpecs', 'a built ConstSpec');
-	const _separator = options.separator;
-	return { _const_spec, _separator } as unknown as Pick<T.ConstDeclarationArm, '_const_spec' | '_separator'>;
-}
-
-export function buildConstSpecGroup$data(
-	config: T.ConstSpecGroup.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>
-): Pick<T.ConstSpecGroup, '_type' | '_value'> {
-	const _type = config.type;
-	const _value = wrapHoisted(
-		config.value,
-		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
-	return { _type, _value } as unknown as Pick<T.ConstSpecGroup, '_type' | '_value'>;
-}
-
-export function buildVarSpecArm$data(
-	config: T.VarSpecArm.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>
-): Pick<T.VarSpecArm, '_type' | '_value'> {
-	const _type = config.type;
-	const _value = wrapHoisted(
-		config.value,
-		(v: readonly never[]) =>
-			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
-	return { _type, _value } as unknown as Pick<T.VarSpecArm, '_type' | '_value'>;
-}
-
-export function buildTypeDeclarationGroup$data(
-	config: T.TypeDeclarationGroup.Config,
-	buildTypeDeclarationElements: (...args: any[]) => Admit<T.TypeDeclarationElements>
-): Pick<T.TypeDeclarationGroup, '_elements' | '_import_spec_list_arm'> {
-	const _elements = wrapHoisted(
-		config.elements,
-		(v: readonly never[]) =>
-			(buildTypeDeclarationElements as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.TypeDeclarationElements
-	);
-	const _import_spec_list_arm = config.importSpecListArm;
-	return { _elements, _import_spec_list_arm } as unknown as Pick<
-		T.TypeDeclarationGroup,
-		'_elements' | '_import_spec_list_arm'
-	>;
-}
-
-export function buildTypeDeclarationArm$data(
-	value: Admit<T.TypeDeclarationGroup> | undefined
-): Pick<T.TypeDeclarationArm, '_type_declaration_group'> {
-	const _type_declaration_group = value;
-	return { _type_declaration_group } as unknown as Pick<T.TypeDeclarationArm, '_type_declaration_group'>;
-}
-
-export function buildFieldDeclarationListGroup$data(
-	config: T.FieldDeclarationListGroup.Config,
-	buildFieldDeclarations: (...args: any[]) => Admit<T.FieldDeclarations>
-): Pick<T.FieldDeclarationListGroup, '_field_declarations' | '_import_spec_list_arm'> {
-	const _field_declarations = wrapHoisted(
-		config.fieldDeclarations,
-		(v: readonly never[]) => (buildFieldDeclarations as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.FieldDeclarations
-	);
-	const _import_spec_list_arm = config.importSpecListArm;
-	return { _field_declarations, _import_spec_list_arm } as unknown as Pick<
-		T.FieldDeclarationListGroup,
-		'_field_declarations' | '_import_spec_list_arm'
-	>;
-}
-
-export function buildFieldDeclarationArm$data(
-	value: Admit<
-		| { readonly $type: TSKindId.PointerType; readonly type: () => T.Identifier | T.QualifiedType | T.GenericType }
-		| T.Identifier
-		| T.QualifiedType
-		| T.GenericType
-	>
-): Pick<T.FieldDeclarationArm, '_type'> {
-	const _type = value;
-	return { _type } as unknown as Pick<T.FieldDeclarationArm, '_type'>;
-}
-
-export function buildInterfaceTypeGroup$data(
-	config: T.InterfaceTypeGroup.Config,
-	buildInterfaceElems: (...args: any[]) => Admit<T.InterfaceElems>
-): Pick<T.InterfaceTypeGroup, '_interface_elems' | '_import_spec_list_arm'> {
-	const _interface_elems = wrapHoisted(
-		config.interfaceElems,
-		(v: readonly never[]) => (buildInterfaceElems as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.InterfaceElems
-	);
-	const _import_spec_list_arm = config.importSpecListArm;
-	return { _interface_elems, _import_spec_list_arm } as unknown as Pick<
-		T.InterfaceTypeGroup,
-		'_interface_elems' | '_import_spec_list_arm'
-	>;
-}
-
-export function buildStatementListGroup$data(
-	config: T.StatementListGroup.Config
-): Pick<T.StatementListGroup, '_source_file_text' | '_empty_labeled_statement'> {
-	const _source_file_text = kindIdStorage<NonNullable<T.StatementListGroup['_source_file_text']>>(
-		config.sourceFileText
-	);
-	const _empty_labeled_statement = config.emptyLabeledStatement;
-	return { _source_file_text, _empty_labeled_statement } as unknown as Pick<
-		T.StatementListGroup,
-		'_source_file_text' | '_empty_labeled_statement'
-	>;
-}
-
-export function buildStatementListArm$data(
-	config: T.StatementListArm.Config,
-	buildStatements: (...args: any[]) => Admit<T.Statements>
-): Pick<T.StatementListArm, '_statements' | '_statement_list_group'> {
-	const _statements = wrapHoisted(
-		config.statements,
-		(v: readonly never[]) => (buildStatements as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.Statements
-	);
-	const _statement_list_group = config.statementListGroup;
-	return { _statements, _statement_list_group } as unknown as Pick<
-		T.StatementListArm,
-		'_statements' | '_statement_list_group'
-	>;
-}
-
-export function buildReceiveStatementGroup$data(
-	config: T.ReceiveStatementGroup.Config,
-	buildExpressionList: (...args: any[]) => Admit<T.ExpressionList>
-): Pick<T.ReceiveStatementGroup, '_left' | '_operator'> {
-	const _left = wrapHoisted(
-		config.left,
-		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
-		TSKindId.ExpressionList
-	);
-	const _operator = kindIdStorage<NonNullable<T.ReceiveStatementGroup['_operator']>>(config.operator);
-	return { _left, _operator } as unknown as Pick<T.ReceiveStatementGroup, '_left' | '_operator'>;
-}
-
 export function buildSpecialArgumentListGroup$data(
 	config: T.SpecialArgumentListGroup.Config,
 	options: T.SpecialArgumentListGroup.Options | undefined
-): Pick<T.SpecialArgumentListGroup, '_type' | '_expression' | '_trailing_comma'> {
-	const _type = config.type;
-	const _expression = listStorage<NonNullable<T.SpecialArgumentListGroup['_expression']>>(
-		config.expressions ?? [],
-		kindIdStorage
-	);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SpecialArgumentListGroup['_trailing_comma']>>(
+): Pick<T.SpecialArgumentListGroup, '_type' | '_sizes' | '_trailing_comma'> {
+	const _type = kindIdStorage<NonNullable<T.SpecialArgumentListGroup['_type']>>(config.type);
+	const _sizes = listStorage<NonNullable<T.SpecialArgumentListGroup['_sizes']>>(config.sizes ?? [], kindIdStorage);
+	const _trailing_comma = _resolve1(
 		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
-	return { _type, _expression, _trailing_comma } as unknown as Pick<
+		'SpecialArgumentListGroup.trailingComma'
+	) as NonNullable<T.SpecialArgumentListGroup['_trailing_comma']>;
+	return { _type, _sizes, _trailing_comma } as unknown as Pick<
 		T.SpecialArgumentListGroup,
-		'_type' | '_expression' | '_trailing_comma'
+		'_type' | '_sizes' | '_trailing_comma'
 	>;
 }
 
-export function buildChannelTypeBidirectional$data(value: Admit<T.Type>): Pick<T.ChannelTypeBidirectional, '_value'> {
-	const _value = value;
-	return { _value } as unknown as Pick<T.ChannelTypeBidirectional, '_value'>;
+export function buildSourceFileStatements$data(
+	elements: NonEmptyArray<Admit<T.Statement | T.FunctionDeclaration | T.MethodDeclaration | T.ImportDeclaration>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.SourceFileStatements, '_item' | '_separator' | '_delimiter'> {
+	const _item = rejectBareText(
+		elements,
+		'SourceFileStatements.items',
+		'a built Statement / FunctionDeclaration / MethodDeclaration / ImportDeclaration'
+	);
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<
+		T.SourceFileStatements,
+		'_item' | '_separator' | '_delimiter'
+	>;
 }
 
-export function buildChannelTypeSendOnly$data(value: Admit<T.Type>): Pick<T.ChannelTypeSendOnly, '_value'> {
-	const _value = value;
-	return { _value } as unknown as Pick<T.ChannelTypeSendOnly, '_value'>;
+export function buildConstSpecList$data(value: Admit<T.ConstSpecs> | undefined): Pick<T.ConstSpecList, '_const_specs'> {
+	const _const_specs = hydrateStored(value);
+	return { _const_specs } as unknown as Pick<T.ConstSpecList, '_const_specs'>;
 }
 
-export function buildChannelTypeReceiveOnly$data(value: Admit<T.Type>): Pick<T.ChannelTypeReceiveOnly, '_value'> {
-	const _value = value;
-	return { _value } as unknown as Pick<T.ChannelTypeReceiveOnly, '_value'>;
+export function buildConstSpecs$data(
+	elements: NonEmptyArray<Admit<T.ConstSpec>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.ConstSpecs, '_item' | '_separator' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'ConstSpecs.items', 'a built ConstSpec');
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<T.ConstSpecs, '_item' | '_separator' | '_delimiter'>;
+}
+
+export function buildVarSpecs$data(
+	elements: NonEmptyArray<Admit<T.VarSpec>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.VarSpecs, '_item' | '_separator' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'VarSpecs.items', 'a built VarSpec');
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<T.VarSpecs, '_item' | '_separator' | '_delimiter'>;
+}
+
+export function buildTypeSpecList$data(value: Admit<T.TypeSpecs> | undefined): Pick<T.TypeSpecList, '_type_specs'> {
+	const _type_specs = hydrateStored(value);
+	return { _type_specs } as unknown as Pick<T.TypeSpecList, '_type_specs'>;
+}
+
+export function buildTypeSpecs$data(
+	elements: NonEmptyArray<Admit<T.TypeSpec | T.TypeAlias>>,
+	options: {
+		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
+		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
+	}
+): Pick<T.TypeSpecs, '_item' | '_separator' | '_delimiter'> {
+	const _item = rejectBareText(elements, 'TypeSpecs.items', 'a built TypeSpec / TypeAlias');
+	const _separator = options.separator;
+	const _delimiter = options.delimiter;
+	return { _item, _separator, _delimiter } as unknown as Pick<T.TypeSpecs, '_item' | '_separator' | '_delimiter'>;
+}
+
+export function buildIdentifierList$data(
+	children: NonEmptyArgs<Admit<T.Identifier>>
+): Pick<T.IdentifierList, '_identifier'> {
+	const _identifier = rejectBareText(children, 'IdentifierList.identifiers', 'buildIdentifier(\u2026)');
+	return { _identifier } as unknown as Pick<T.IdentifierList, '_identifier'>;
+}
+
+export function buildAssignmentStatementPlain$data(
+	config: T.AssignmentStatementPlain.Config,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound
+): Pick<T.AssignmentStatementPlain, '_targets' | '_values'> {
+	const _targets = wrapHoisted(
+		config.targets,
+		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ExpressionList
+	);
+	const _values = wrapHoisted(
+		config.values,
+		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ExpressionList
+	);
+	return { _targets, _values } as unknown as Pick<T.AssignmentStatementPlain, '_targets' | '_values'>;
+}
+
+export function buildAssignmentStatementCompound$data(
+	config: T.AssignmentStatementCompound.Config
+): Pick<T.AssignmentStatementCompound, '_left' | '_operator' | '_right'> {
+	const _left = kindIdStorage<NonNullable<T.AssignmentStatementCompound['_left']>>(config.left);
+	const _operator = kindIdStorage<NonNullable<T.AssignmentStatementCompound['_operator']>>(config.operator);
+	const _right = kindIdStorage<NonNullable<T.AssignmentStatementCompound['_right']>>(config.right);
+	return { _left, _operator, _right } as unknown as Pick<
+		T.AssignmentStatementCompound,
+		'_left' | '_operator' | '_right'
+	>;
+}
+
+export function buildCallExpressionAllocation$data(
+	config: T.CallExpressionAllocation.Config,
+	buildSpecialArgumentList: (...args: any[]) => T.SpecialArgumentList.Bound
+): Pick<T.CallExpressionAllocation, '_callee' | '_arguments'> {
+	const _callee = config.callee;
+	const _arguments = orDefault(
+		wrapHoisted(config.arguments, (v: never) => buildSpecialArgumentList(v), TSKindId.SpecialArgumentList),
+		() => buildSpecialArgumentList()
+	);
+	return { _callee, _arguments } as unknown as Pick<T.CallExpressionAllocation, '_callee' | '_arguments'>;
+}
+
+export function buildCallExpressionCall$data(
+	config: T.CallExpressionCall.Config,
+	buildTypeArguments: (...args: any[]) => T.TypeArguments.Bound,
+	buildTypeElems: (...args: any[]) => T.TypeElems.Bound,
+	buildTypeElem: (...args: any[]) => T.TypeElem.Bound,
+	buildArgumentList: (...args: any[]) => T.ArgumentList.Bound,
+	buildArgumentListElements: (...args: any[]) => T.ArgumentListElements.Bound
+): Pick<T.CallExpressionCall, '_callee' | '_type_arguments' | '_arguments'> {
+	const _callee = kindIdStorage<NonNullable<T.CallExpressionCall['_callee']>>(config.callee);
+	const _type_arguments = wrapHoisted(
+		config.typeArguments,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: buildTypeArguments(
+						isNodeOfKind(v, TSKindId.TypeElems)
+							? (v as never)
+							: (buildTypeElems as unknown as (...items: never[]) => never)(
+									...(v.map((item) => wrapHoisted(item, buildTypeElem, TSKindId.TypeElem)) as never[])
+								)
+					),
+		TSKindId.TypeArguments
+	);
+	const _arguments = orDefault(
+		wrapHoisted(
+			config.arguments,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildArgumentList()
+					: buildArgumentList(
+							isNodeOfKind(v, TSKindId.ArgumentListElements)
+								? (v as never)
+								: (buildArgumentListElements as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.ArgumentList
+		),
+		() => buildArgumentList()
+	);
+	return { _callee, _type_arguments, _arguments } as unknown as Pick<
+		T.CallExpressionCall,
+		'_callee' | '_type_arguments' | '_arguments'
+	>;
+}
+
+export function buildChannelTypeBidirectional$data(value: Admit<T.Type>): Pick<T.ChannelTypeBidirectional, '_element'> {
+	const _element = kindIdStorage<NonNullable<T.ChannelTypeBidirectional['_element']>>(value);
+	return { _element } as unknown as Pick<T.ChannelTypeBidirectional, '_element'>;
+}
+
+export function buildChannelTypeSendOnly$data(value: Admit<T.Type>): Pick<T.ChannelTypeSendOnly, '_element'> {
+	const _element = kindIdStorage<NonNullable<T.ChannelTypeSendOnly['_element']>>(value);
+	return { _element } as unknown as Pick<T.ChannelTypeSendOnly, '_element'>;
+}
+
+export function buildChannelTypeReceiveOnly$data(value: Admit<T.Type>): Pick<T.ChannelTypeReceiveOnly, '_element'> {
+	const _element = kindIdStorage<NonNullable<T.ChannelTypeReceiveOnly['_element']>>(value);
+	return { _element } as unknown as Pick<T.ChannelTypeReceiveOnly, '_element'>;
+}
+
+export function buildCommentLine$data(input: string, affix: boolean): Pick<T.CommentLine, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`comment_line.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '//', '', 'comment_line');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`comment_line.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCommentLine_content.test(_content))
+		throw new Error(`comment_line.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.CommentLine, '_content'>;
+}
+
+export function buildCommentBlock$data(input: string, affix: boolean): Pick<T.CommentBlock, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`comment_block.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '/*', '/', 'comment_block');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`comment_block.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildCommentBlock_content.test(_content))
+		throw new Error(`comment_block.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.CommentBlock, '_content'>;
+}
+
+export function buildConstSpecImplicit$data(
+	children: NonEmptyArgs<Admit<T.Identifier>>
+): Pick<T.ConstSpecImplicit, '_name'> {
+	const _name = rejectBareText(children, 'ConstSpecImplicit.names', 'buildIdentifier(\u2026)');
+	return { _name } as unknown as Pick<T.ConstSpecImplicit, '_name'>;
+}
+
+export function buildConstSpecExplicit$data(
+	config: T.ConstSpecExplicit.Config,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound
+): Pick<T.ConstSpecExplicit, '_name' | '_type' | '_values'> {
+	const _name = listStorage<NonNullable<T.ConstSpecExplicit['_name']>>(config.names);
+	const _type = kindIdStorage<NonNullable<T.ConstSpecExplicit['_type']>>(config.type);
+	const _values = wrapHoisted(
+		config.values,
+		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ExpressionList
+	);
+	return { _name, _type, _values } as unknown as Pick<T.ConstSpecExplicit, '_name' | '_type' | '_values'>;
+}
+
+export function buildEscapeSequenceSimple$data(
+	input: string,
+	affix: boolean
+): Pick<T.EscapeSequenceSimple, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceSimple_content.test(_content))
+		throw new Error(`escape_sequence_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.EscapeSequenceSimple, '_content'>;
+}
+
+export function buildEscapeSequenceOctal$data(
+	input: string | NumberBeside<TSKindId> | bigint,
+	affix: boolean
+): Pick<T.EscapeSequenceOctal, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_octal');
+	}
+	const _content = numberText(8, '0', value);
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_octal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceOctal_content.test(_content))
+		throw new Error(`escape_sequence_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.EscapeSequenceOctal, '_content'>;
+}
+
+export function buildEscapeSequenceHex$data(input: string, affix: boolean): Pick<T.EscapeSequenceHex, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_hex');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceHex_content.test(_content))
+		throw new Error(`escape_sequence_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.EscapeSequenceHex, '_content'>;
+}
+
+export function buildEscapeSequenceUnicodeFixed$data(
+	input: string,
+	affix: boolean
+): Pick<T.EscapeSequenceUnicodeFixed, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeFixed_content.test(_content))
+		throw new Error(`escape_sequence_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.EscapeSequenceUnicodeFixed, '_content'>;
+}
+
+export function buildEscapeSequenceUnicodeWide$data(
+	input: string,
+	affix: boolean
+): Pick<T.EscapeSequenceUnicodeWide, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_wide');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeWide_content.test(_content))
+		throw new Error(`escape_sequence_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.EscapeSequenceUnicodeWide, '_content'>;
+}
+
+export function buildFieldDeclarationNamed$data(
+	config: T.FieldDeclarationNamed.Config
+): Pick<T.FieldDeclarationNamed, '_name' | '_type' | '_tag'> {
+	const _name = listStorage<NonNullable<T.FieldDeclarationNamed['_name']>>(config.names);
+	const _type = kindIdStorage<NonNullable<T.FieldDeclarationNamed['_type']>>(config.type);
+	const _tag = config.tag;
+	return { _name, _type, _tag } as unknown as Pick<T.FieldDeclarationNamed, '_name' | '_type' | '_tag'>;
+}
+
+export function buildFieldDeclarationEmbedded$data(
+	config: T.FieldDeclarationEmbedded.Config
+): Pick<T.FieldDeclarationEmbedded, '_type' | '_tag'> {
+	const _type = kindIdStorage<NonNullable<T.FieldDeclarationEmbedded['_type']>>(config.type);
+	const _tag = config.tag;
+	return { _type, _tag } as unknown as Pick<T.FieldDeclarationEmbedded, '_type' | '_tag'>;
+}
+
+export function buildFloatLiteralPoint$data(
+	config: WidenSlots<
+		T.FloatLiteralPoint.Config,
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
+	>,
+	options: T.FloatLiteralPoint.Options | undefined
+): Pick<T.FloatLiteralPoint, '_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'> {
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`float_literal_point.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildFloatLiteralPoint_integer.test(_integer))
+		throw new Error(`float_literal_point.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _fraction = numberText(10, '', config.fraction);
+	if (_fraction !== undefined && typeof _fraction !== 'string')
+		throw new Error(`float_literal_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (_fraction !== undefined && !_slotRe_buildFloatLiteralPoint_fraction.test(_fraction))
+		throw new Error(`float_literal_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`float_literal_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildFloatLiteralPoint_marker.test(_marker))
+		throw new Error(`float_literal_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(`float_literal_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
+	if (_exponent_sign !== undefined && !_slotRe_buildFloatLiteralPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(`float_literal_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`float_literal_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildFloatLiteralPoint_exponent.test(_exponent))
+		throw new Error(`float_literal_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	return { _integer, _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
+		T.FloatLiteralPoint,
+		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'
+	>;
+}
+
+export function buildFloatLiteralLeadingPoint$data(
+	config: WidenSlots<
+		T.FloatLiteralLeadingPoint.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
+	options: T.FloatLiteralLeadingPoint.Options | undefined
+): Pick<T.FloatLiteralLeadingPoint, '_fraction' | '_marker' | '_exponent_sign' | '_exponent'> {
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
+		throw new Error(`float_literal_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (!_slotRe_buildFloatLiteralLeadingPoint_fraction.test(_fraction))
+		throw new Error(`float_literal_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`float_literal_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildFloatLiteralLeadingPoint_marker.test(_marker))
+		throw new Error(`float_literal_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`float_literal_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildFloatLiteralLeadingPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`float_literal_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`float_literal_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildFloatLiteralLeadingPoint_exponent.test(_exponent))
+		throw new Error(`float_literal_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	return { _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
+		T.FloatLiteralLeadingPoint,
+		'_fraction' | '_marker' | '_exponent_sign' | '_exponent'
+	>;
+}
+
+export function buildFloatLiteralScientific$data(
+	config: WidenSlots<
+		T.FloatLiteralScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
+	options: T.FloatLiteralScientific.Options | undefined
+): Pick<T.FloatLiteralScientific, '_integer' | '_marker' | '_exponent_sign' | '_exponent'> {
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`float_literal_scientific.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildFloatLiteralScientific_integer.test(_integer))
+		throw new Error(`float_literal_scientific.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _marker = options?.marker ?? 'e';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`float_literal_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildFloatLiteralScientific_marker.test(_marker))
+		throw new Error(`float_literal_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(`float_literal_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
+	if (_exponent_sign !== undefined && !_slotRe_buildFloatLiteralScientific_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`float_literal_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (typeof _exponent !== 'string')
+		throw new Error(`float_literal_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (!_slotRe_buildFloatLiteralScientific_exponent.test(_exponent))
+		throw new Error(`float_literal_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	return { _integer, _marker, _exponent_sign, _exponent } as unknown as Pick<
+		T.FloatLiteralScientific,
+		'_integer' | '_marker' | '_exponent_sign' | '_exponent'
+	>;
+}
+
+export function buildFloatLiteralHex$text(text: string | NumberBeside<TSKindId>): string {
+	text = numberText('hex-float', '0x', text);
+	if (typeof text !== 'string') throw new Error(`float_literal_hex: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`float_literal_hex: text must be non-empty`);
+	if (!_leafRe_buildFloatLiteralHex.test(text))
+		throw new Error(`float_literal_hex: text does not match pattern: ${describeValue(text)}`);
+	return text;
+}
+
+export function buildForStatementBare$data(value: Admit<T.Block> | undefined): Pick<T.ForStatementBare, '_body'> {
+	const _body = value;
+	return { _body } as unknown as Pick<T.ForStatementBare, '_body'>;
+}
+
+export function buildForStatementCondition$data(
+	config: T.ForStatementCondition.Config,
+	buildBlock: (...args: any[]) => T.Block.Bound,
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.ForStatementCondition, '_condition' | '_body'> {
+	const _condition = kindIdStorage<NonNullable<T.ForStatementCondition['_condition']>>(config.condition);
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildBlock()
+					: buildBlock(
+							isNodeOfKind(v, TSKindId.StatementList)
+								? (v as never)
+								: (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.Block
+		),
+		() => buildBlock()
+	);
+	return { _condition, _body } as unknown as Pick<T.ForStatementCondition, '_condition' | '_body'>;
+}
+
+export function buildForStatementClause$data(
+	config: Partial<T.ForStatementClause.Config>,
+	buildForClause: (...args: any[]) => T.ForClause.Bound,
+	buildBlock: (...args: any[]) => T.Block.Bound,
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.ForStatementClause, '_clause' | '_body'> {
+	const _clause = orDefault(config.clause, () => buildForClause());
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildBlock()
+					: buildBlock(
+							isNodeOfKind(v, TSKindId.StatementList)
+								? (v as never)
+								: (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.Block
+		),
+		() => buildBlock()
+	);
+	return { _clause, _body } as unknown as Pick<T.ForStatementClause, '_clause' | '_body'>;
+}
+
+export function buildForStatementRange$data(
+	config: T.ForStatementRange.Config,
+	buildBlock: (...args: any[]) => T.Block.Bound,
+	buildStatementList: (...args: any[]) => T.StatementList.Bound
+): Pick<T.ForStatementRange, '_clause' | '_body'> {
+	const _clause = config.clause;
+	const _body = orDefault(
+		wrapHoisted(
+			config.body,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildBlock()
+					: buildBlock(
+							isNodeOfKind(v, TSKindId.StatementList)
+								? (v as never)
+								: (buildStatementList as unknown as (...items: never[]) => never)(...(v as never[]))
+						),
+			TSKindId.Block
+		),
+		() => buildBlock()
+	);
+	return { _clause, _body } as unknown as Pick<T.ForStatementRange, '_clause' | '_body'>;
+}
+
+export function buildImaginaryLiteralDecimal$data(
+	input: string | NumberBeside<TSKindId> | bigint,
+	affix: boolean
+): Pick<T.ImaginaryLiteralDecimal, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`imaginary_literal_decimal.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '', 'i', 'imaginary_literal_decimal');
+	}
+	const _content = numberText(10, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`imaginary_literal_decimal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildImaginaryLiteralDecimal_content.test(_content))
+		throw new Error(`imaginary_literal_decimal.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.ImaginaryLiteralDecimal, '_content'>;
+}
+
+export function buildImaginaryLiteralBinary$data(
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
+	options: T.ImaginaryLiteralBinary.Options | undefined
+): Pick<T.ImaginaryLiteralBinary, '_radix_prefix' | '_content'> {
+	const _radix_prefix = options?.radixPrefix ?? '0b';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`imaginary_literal_binary.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildImaginaryLiteralBinary_radix_prefix.test(_radix_prefix))
+		throw new Error(
+			`imaginary_literal_binary.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+		);
+	const _content = numberText(2, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`imaginary_literal_binary.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildImaginaryLiteralBinary_content.test(_content))
+		throw new Error(`imaginary_literal_binary.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _radix_prefix, _content } as unknown as Pick<T.ImaginaryLiteralBinary, '_radix_prefix' | '_content'>;
+}
+
+export function buildImaginaryLiteralOctal$data(
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
+	options: T.ImaginaryLiteralOctal.Options | undefined
+): Pick<T.ImaginaryLiteralOctal, '_radix_prefix' | '_content'> {
+	const _radix_prefix = options?.radixPrefix ?? '0o';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`imaginary_literal_octal.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildImaginaryLiteralOctal_radix_prefix.test(_radix_prefix))
+		throw new Error(
+			`imaginary_literal_octal.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+		);
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`imaginary_literal_octal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildImaginaryLiteralOctal_content.test(_content))
+		throw new Error(`imaginary_literal_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _radix_prefix, _content } as unknown as Pick<T.ImaginaryLiteralOctal, '_radix_prefix' | '_content'>;
+}
+
+export function buildImaginaryLiteralHex$data(
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
+	options: T.ImaginaryLiteralHex.Options | undefined
+): Pick<T.ImaginaryLiteralHex, '_radix_prefix' | '_content'> {
+	const _radix_prefix = options?.radixPrefix ?? '0x';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`imaginary_literal_hex.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildImaginaryLiteralHex_radix_prefix.test(_radix_prefix))
+		throw new Error(`imaginary_literal_hex.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
+	const _content = numberText(16, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`imaginary_literal_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildImaginaryLiteralHex_content.test(_content))
+		throw new Error(`imaginary_literal_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _radix_prefix, _content } as unknown as Pick<T.ImaginaryLiteralHex, '_radix_prefix' | '_content'>;
+}
+
+export function buildImaginaryLiteralFloatPoint$data(
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatPoint.Config,
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
+	>,
+	options: T.ImaginaryLiteralFloatPoint.Options | undefined
+): Pick<T.ImaginaryLiteralFloatPoint, '_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'> {
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_point.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatPoint_integer.test(_integer))
+		throw new Error(`imaginary_literal_float_point.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _fraction = numberText(10, '', config.fraction);
+	if (_fraction !== undefined && typeof _fraction !== 'string')
+		throw new Error(`imaginary_literal_float_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (_fraction !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_fraction.test(_fraction))
+		throw new Error(`imaginary_literal_float_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_marker.test(_marker))
+		throw new Error(`imaginary_literal_float_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatPoint_exponent.test(_exponent))
+		throw new Error(`imaginary_literal_float_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	return { _integer, _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
+		T.ImaginaryLiteralFloatPoint,
+		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent'
+	>;
+}
+
+export function buildImaginaryLiteralFloatLeadingPoint$data(
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatLeadingPoint.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
+	options: T.ImaginaryLiteralFloatLeadingPoint.Options | undefined
+): Pick<T.ImaginaryLiteralFloatLeadingPoint, '_fraction' | '_marker' | '_exponent_sign' | '_exponent'> {
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`
+		);
+	if (!_slotRe_buildImaginaryLiteralFloatLeadingPoint_fraction.test(_fraction))
+		throw new Error(
+			`imaginary_literal_float_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`
+		);
+	const _marker =
+		config.exponentSign !== undefined || config.exponent !== undefined ? (options?.marker ?? 'e') : undefined;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (
+		_exponent_sign !== undefined &&
+		!_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent_sign.test(_exponent_sign)
+	)
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`
+		);
+	if (_exponent !== undefined && !_slotRe_buildImaginaryLiteralFloatLeadingPoint_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`
+		);
+	return { _fraction, _marker, _exponent_sign, _exponent } as unknown as Pick<
+		T.ImaginaryLiteralFloatLeadingPoint,
+		'_fraction' | '_marker' | '_exponent_sign' | '_exponent'
+	>;
+}
+
+export function buildImaginaryLiteralFloatScientific$data(
+	config: WidenSlots<
+		T.ImaginaryLiteralFloatScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
+	options: T.ImaginaryLiteralFloatScientific.Options | undefined
+): Pick<T.ImaginaryLiteralFloatScientific, '_integer' | '_marker' | '_exponent_sign' | '_exponent'> {
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_integer.test(_integer))
+		throw new Error(
+			`imaginary_literal_float_scientific.integer: text does not match pattern: ${describeValue(_integer)}`
+		);
+	const _marker = options?.marker ?? 'e';
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_marker.test(_marker))
+		throw new Error(
+			`imaginary_literal_float_scientific.marker: text does not match pattern: ${describeValue(_marker)}`
+		);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildImaginaryLiteralFloatScientific_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (typeof _exponent !== 'string')
+		throw new Error(`imaginary_literal_float_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatScientific_exponent.test(_exponent))
+		throw new Error(
+			`imaginary_literal_float_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`
+		);
+	return { _integer, _marker, _exponent_sign, _exponent } as unknown as Pick<
+		T.ImaginaryLiteralFloatScientific,
+		'_integer' | '_marker' | '_exponent_sign' | '_exponent'
+	>;
+}
+
+export function buildImaginaryLiteralFloatHex$data(
+	input: string | NumberBeside<TSKindId>,
+	affix: boolean
+): Pick<T.ImaginaryLiteralFloatHex, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`imaginary_literal_float_hex.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '', 'i', 'imaginary_literal_float_hex');
+	}
+	const _content = numberText('hex-float', '0x', value);
+	if (typeof _content !== 'string')
+		throw new Error(`imaginary_literal_float_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildImaginaryLiteralFloatHex_content.test(_content))
+		throw new Error(`imaginary_literal_float_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.ImaginaryLiteralFloatHex, '_content'>;
+}
+
+export function buildIntLiteralDecimal$text(text: string | NumberBeside<TSKindId> | bigint): string {
+	text = numberText(10, '', text);
+	if (typeof text !== 'string') throw new Error(`int_literal_decimal: text must be a string: ${describeValue(text)}`);
+	if (text.length === 0) throw new Error(`int_literal_decimal: text must be non-empty`);
+	if (!_leafRe_buildIntLiteralDecimal.test(text))
+		throw new Error(`int_literal_decimal: text does not match pattern: ${describeValue(text)}`);
+	return text;
+}
+
+export function buildIntLiteralBinary$data(
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
+	options: T.IntLiteralBinary.Options | undefined
+): Pick<T.IntLiteralBinary, '_radix_prefix' | '_content'> {
+	const _radix_prefix = options?.radixPrefix ?? '0b';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`int_literal_binary.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralBinary_radix_prefix.test(_radix_prefix))
+		throw new Error(`int_literal_binary.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
+	const _content = numberText(2, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_binary.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralBinary_content.test(_content))
+		throw new Error(`int_literal_binary.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _radix_prefix, _content } as unknown as Pick<T.IntLiteralBinary, '_radix_prefix' | '_content'>;
+}
+
+export function buildIntLiteralHex$data(
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
+	options: T.IntLiteralHex.Options | undefined
+): Pick<T.IntLiteralHex, '_radix_prefix' | '_content'> {
+	const _radix_prefix = options?.radixPrefix ?? '0x';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`int_literal_hex.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralHex_radix_prefix.test(_radix_prefix))
+		throw new Error(`int_literal_hex.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
+	const _content = numberText(16, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralHex_content.test(_content))
+		throw new Error(`int_literal_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _radix_prefix, _content } as unknown as Pick<T.IntLiteralHex, '_radix_prefix' | '_content'>;
+}
+
+export function buildIntLiteralOctalPrefixed$data(
+	value: Admit<string | NumberBeside<TSKindId> | bigint>,
+	options: T.IntLiteralOctalPrefixed.Options | undefined
+): Pick<T.IntLiteralOctalPrefixed, '_radix_prefix' | '_content'> {
+	const _radix_prefix = options?.radixPrefix ?? '0o';
+	if (_radix_prefix !== undefined && typeof _radix_prefix !== 'string')
+		throw new Error(`int_literal_octal_prefixed.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (_radix_prefix !== undefined && !_slotRe_buildIntLiteralOctalPrefixed_radix_prefix.test(_radix_prefix))
+		throw new Error(
+			`int_literal_octal_prefixed.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+		);
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_octal_prefixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralOctalPrefixed_content.test(_content))
+		throw new Error(`int_literal_octal_prefixed.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _radix_prefix, _content } as unknown as Pick<T.IntLiteralOctalPrefixed, '_radix_prefix' | '_content'>;
+}
+
+export function buildIntLiteralOctalLegacy$data(
+	input: string | NumberBeside<TSKindId> | bigint,
+	affix: boolean
+): Pick<T.IntLiteralOctalLegacy, '_content'> {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`int_literal_octal_legacy.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '0', '', 'int_literal_octal_legacy');
+	}
+	const _content = numberText(8, '', value);
+	if (typeof _content !== 'string')
+		throw new Error(`int_literal_octal_legacy.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntLiteralOctalLegacy_content.test(_content))
+		throw new Error(`int_literal_octal_legacy.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.IntLiteralOctalLegacy, '_content'>;
+}
+
+export function buildRangeClauseBare$data(value: Admit<T.Expression>): Pick<T.RangeClauseBare, '_iterable'> {
+	const _iterable = kindIdStorage<NonNullable<T.RangeClauseBare['_iterable']>>(value);
+	return { _iterable } as unknown as Pick<T.RangeClauseBare, '_iterable'>;
+}
+
+export function buildRangeClauseAssign$data(
+	config: T.RangeClauseAssign.Config
+): Pick<T.RangeClauseAssign, '_key' | '_value' | '_iterable'> {
+	const _key = kindIdStorage<NonNullable<T.RangeClauseAssign['_key']>>(config.key);
+	const _value = kindIdStorage<NonNullable<T.RangeClauseAssign['_value']>>(config.value);
+	const _iterable = kindIdStorage<NonNullable<T.RangeClauseAssign['_iterable']>>(config.iterable);
+	return { _key, _value, _iterable } as unknown as Pick<T.RangeClauseAssign, '_key' | '_value' | '_iterable'>;
+}
+
+export function buildRangeClauseDefine$data(
+	config: T.RangeClauseDefine.Config
+): Pick<T.RangeClauseDefine, '_key' | '_value' | '_iterable'> {
+	const _key = config.key;
+	const _value = config.value;
+	const _iterable = kindIdStorage<NonNullable<T.RangeClauseDefine['_iterable']>>(config.iterable);
+	return { _key, _value, _iterable } as unknown as Pick<T.RangeClauseDefine, '_key' | '_value' | '_iterable'>;
 }
 
 export function buildRuneLiteralPlain$data(input: string, affix: boolean): Pick<T.RuneLiteralPlain, '_content'> {
@@ -1900,90 +2033,184 @@ export function buildRuneLiteralPlain$data(input: string, affix: boolean): Pick<
 	return { _content } as unknown as Pick<T.RuneLiteralPlain, '_content'>;
 }
 
-export function buildRuneLiteralEscapedHexByte$data(
+export function buildRuneLiteralEscapedHex$data(
 	input: string,
 	affix: boolean
-): Pick<T.RuneLiteralEscapedHexByte, '_content'> {
+): Pick<T.RuneLiteralEscapedHex, '_content'> {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
-			throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_hex_byte');
+			throw new Error(`rune_literal_escaped_hex.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_hex');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_escaped_hex_byte.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralEscapedHexByte_content.test(_content))
-		throw new Error(`rune_literal_escaped_hex_byte.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.RuneLiteralEscapedHexByte, '_content'>;
+		throw new Error(`rune_literal_escaped_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedHex_content.test(_content))
+		throw new Error(`rune_literal_escaped_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.RuneLiteralEscapedHex, '_content'>;
 }
 
-export function buildRuneLiteralEscapedOctalByte$data(
+export function buildRuneLiteralEscapedOctal$data(
 	input: string | NumberBeside<TSKindId> | bigint,
 	affix: boolean
-): Pick<T.RuneLiteralEscapedOctalByte, '_content'> {
+): Pick<T.RuneLiteralEscapedOctal, '_content'> {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
-			throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_octal_byte');
+			throw new Error(`rune_literal_escaped_octal.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_octal');
 	}
 	const _content = numberText(8, '0', value);
 	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_escaped_octal_byte.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralEscapedOctalByte_content.test(_content))
-		throw new Error(`rune_literal_escaped_octal_byte.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.RuneLiteralEscapedOctalByte, '_content'>;
+		throw new Error(`rune_literal_escaped_octal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedOctal_content.test(_content))
+		throw new Error(`rune_literal_escaped_octal.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.RuneLiteralEscapedOctal, '_content'>;
 }
 
-export function buildRuneLiteralEscapedLittleU$data(
+export function buildRuneLiteralEscapedUnicodeFixed$data(
 	input: string,
 	affix: boolean
-): Pick<T.RuneLiteralEscapedLittleU, '_content'> {
+): Pick<T.RuneLiteralEscapedUnicodeFixed, '_content'> {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
-			throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_little_u');
+			throw new Error(`rune_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_unicode_fixed');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_escaped_little_u.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralEscapedLittleU_content.test(_content))
-		throw new Error(`rune_literal_escaped_little_u.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.RuneLiteralEscapedLittleU, '_content'>;
+		throw new Error(`rune_literal_escaped_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedUnicodeFixed_content.test(_content))
+		throw new Error(
+			`rune_literal_escaped_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	return { _content } as unknown as Pick<T.RuneLiteralEscapedUnicodeFixed, '_content'>;
 }
 
-export function buildRuneLiteralEscapedBigU$data(
+export function buildRuneLiteralEscapedUnicodeWide$data(
 	input: string,
 	affix: boolean
-): Pick<T.RuneLiteralEscapedBigU, '_content'> {
+): Pick<T.RuneLiteralEscapedUnicodeWide, '_content'> {
 	let value = input;
 	if (!affix) {
 		if (typeof input !== 'string')
-			throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(input)}`);
-		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_big_u');
+			throw new Error(`rune_literal_escaped_unicode_wide.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, "'\\", "'", 'rune_literal_escaped_unicode_wide');
 	}
 	const _content = value;
 	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_escaped_big_u.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralEscapedBigU_content.test(_content))
-		throw new Error(`rune_literal_escaped_big_u.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.RuneLiteralEscapedBigU, '_content'>;
+		throw new Error(`rune_literal_escaped_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedUnicodeWide_content.test(_content))
+		throw new Error(
+			`rune_literal_escaped_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`
+		);
+	return { _content } as unknown as Pick<T.RuneLiteralEscapedUnicodeWide, '_content'>;
 }
 
-export function buildRuneLiteralEscapedChar$data(
+export function buildRuneLiteralEscapedSimple$data(
 	value: Admit<'a' | 'b' | 'f' | 'n' | 'r' | 't' | 'v' | '\\' | "'" | '"'>
-): Pick<T.RuneLiteralEscapedChar, '_content'> {
+): Pick<T.RuneLiteralEscapedSimple, '_content'> {
 	const _content = value;
 	if (typeof _content !== 'string')
-		throw new Error(`rune_literal_escaped_char.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRuneLiteralEscapedChar_content.test(_content))
-		throw new Error(`rune_literal_escaped_char.content: text does not match pattern: ${describeValue(_content)}`);
-	return { _content } as unknown as Pick<T.RuneLiteralEscapedChar, '_content'>;
+		throw new Error(`rune_literal_escaped_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRuneLiteralEscapedSimple_content.test(_content))
+		throw new Error(`rune_literal_escaped_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	return { _content } as unknown as Pick<T.RuneLiteralEscapedSimple, '_content'>;
 }
 
-export function buildTypeConstraint$data(children: NonEmptyArgs<Admit<T.Type>>): Pick<T.TypeConstraint, '_type'> {
-	const _type = rejectBareText(children, 'TypeConstraint.types', 'a built Type');
-	return { _type } as unknown as Pick<T.TypeConstraint, '_type'>;
+export function buildSliceExpressionSimple$data(
+	config: T.SliceExpressionSimple.Config
+): Pick<T.SliceExpressionSimple, '_object' | '_start' | '_stop'> {
+	const _object = kindIdStorage<NonNullable<T.SliceExpressionSimple['_object']>>(config.object);
+	const _start = kindIdStorage<NonNullable<T.SliceExpressionSimple['_start']>>(config.start);
+	const _stop = kindIdStorage<NonNullable<T.SliceExpressionSimple['_stop']>>(config.stop);
+	return { _object, _start, _stop } as unknown as Pick<T.SliceExpressionSimple, '_object' | '_start' | '_stop'>;
+}
+
+export function buildSliceExpressionFull$data(
+	config: T.SliceExpressionFull.Config
+): Pick<T.SliceExpressionFull, '_object' | '_start' | '_stop' | '_capacity'> {
+	const _object = kindIdStorage<NonNullable<T.SliceExpressionFull['_object']>>(config.object);
+	const _start = kindIdStorage<NonNullable<T.SliceExpressionFull['_start']>>(config.start);
+	const _stop = kindIdStorage<NonNullable<T.SliceExpressionFull['_stop']>>(config.stop);
+	const _capacity = kindIdStorage<NonNullable<T.SliceExpressionFull['_capacity']>>(config.capacity);
+	return { _object, _start, _stop, _capacity } as unknown as Pick<
+		T.SliceExpressionFull,
+		'_object' | '_start' | '_stop' | '_capacity'
+	>;
+}
+
+export function buildVarSpecTyped$data(
+	config: T.VarSpecTyped.Config,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound
+): Pick<T.VarSpecTyped, '_name' | '_type' | '_values'> {
+	const _name = listStorage<NonNullable<T.VarSpecTyped['_name']>>(config.names);
+	const _type = kindIdStorage<NonNullable<T.VarSpecTyped['_type']>>(config.type);
+	const _values = wrapHoisted(
+		config.values,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ExpressionList
+	);
+	return { _name, _type, _values } as unknown as Pick<T.VarSpecTyped, '_name' | '_type' | '_values'>;
+}
+
+export function buildVarSpecInferred$data(
+	config: T.VarSpecInferred.Config,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound
+): Pick<T.VarSpecInferred, '_name' | '_values'> {
+	const _name = listStorage<NonNullable<T.VarSpecInferred['_name']>>(config.names);
+	const _values = wrapHoisted(
+		config.values,
+		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ExpressionList
+	);
+	return { _name, _values } as unknown as Pick<T.VarSpecInferred, '_name' | '_values'>;
+}
+
+export function buildElidedLiteralValue$data(
+	value: Admit<T.LiteralValueElements> | undefined
+): Pick<T.ElidedLiteralValue, '_elements'> {
+	const _elements = hydrateStored(value);
+	return { _elements } as unknown as Pick<T.ElidedLiteralValue, '_elements'>;
+}
+
+export function buildReceiveStatementAssign$data(
+	config: T.ReceiveStatementAssign.Config,
+	buildExpressionList: (...args: any[]) => T.ExpressionList.Bound
+): Pick<T.ReceiveStatementAssign, '_targets' | '_values'> {
+	const _targets = wrapHoisted(
+		config.targets,
+		(v: readonly never[]) => (buildExpressionList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.ExpressionList
+	);
+	const _values = kindIdStorage<NonNullable<T.ReceiveStatementAssign['_values']>>(config.values);
+	return { _targets, _values } as unknown as Pick<T.ReceiveStatementAssign, '_targets' | '_values'>;
+}
+
+export function buildReceiveStatementDefine$data(
+	config: T.ReceiveStatementDefine.Config
+): Pick<T.ReceiveStatementDefine, '_names' | '_values'> {
+	const _names = config.names;
+	const _values = kindIdStorage<NonNullable<T.ReceiveStatementDefine['_values']>>(config.values);
+	return { _names, _values } as unknown as Pick<T.ReceiveStatementDefine, '_names' | '_values'>;
+}
+
+export function buildDefaultCommunicationCase$data(
+	value: Admit<T.StatementList> | undefined
+): Pick<T.DefaultCommunicationCase, '_statements'> {
+	const _statements = hydrateStored(value);
+	return { _statements } as unknown as Pick<T.DefaultCommunicationCase, '_statements'>;
+}
+
+export function buildTypeElemUnion$data(children: TwoOrMoreArgs<Admit<T.Type>>): Pick<T.TypeElemUnion, '_types'> {
+	const _types = rejectBareText(children, 'TypeElemUnion.types', 'a built Type');
+	return { _types } as unknown as Pick<T.TypeElemUnion, '_types'>;
+}
+
+export function buildTypeConstraint$data(value: Admit<T.TypeElemUnion | T.Type>): Pick<T.TypeConstraint, '_content'> {
+	const _content = kindIdStorage<NonNullable<T.TypeConstraint['_content']>>(value);
+	return { _content } as unknown as Pick<T.TypeConstraint, '_content'>;
 }

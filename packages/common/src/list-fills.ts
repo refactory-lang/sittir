@@ -1,13 +1,9 @@
-export interface StoredDecoration {
-	readonly accessor: string;
-	readonly storage: string;
-	readonly many: boolean;
-}
+export type HoldsSlot<N extends object = object> = (node: N, accessor: string, storage: string, many: boolean) => boolean;
 
 export interface ListViewWrapper {
 	readonly kind: number;
 	readonly content: string;
-	readonly decorations: readonly (string | StoredDecoration)[];
+	readonly decorated?: <N extends object>(node: N, holds: HoldsSlot<N>) => boolean;
 }
 
 export function holdsDecoration(value: unknown): boolean {

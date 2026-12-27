@@ -66,7 +66,7 @@ const GRAMMARS: Record<'rust' | 'python' | 'typescript', Grammar> = {
 			error: 'if e:\n    f\n    $',
 			edited: 'if z:\n    f',
 			nested: 'if b:\n    c',
-			leading: 'if e:\n    f\n    # w\n    h\n',
+			leading: 'if e:\n    f\n    # w\n    h',
 			trailing: 'if e:\n    f\n    h # w\n',
 			built: 'if e:\n    f\n'
 		},
@@ -93,8 +93,8 @@ const GRAMMARS: Record<'rust' | 'python' | 'typescript', Grammar> = {
 			error: 'if (a) {\n  @;\n  b;\n}',
 			edited: 'if (z) {\n  b;\n}',
 			nested: 'if (b) {\n  c;\n}',
-			leading: 'if (a) {\n  b;\n  // w\n  c;\n}\n',
-			trailing: 'if (a) {\n  b;\n  c; // w\n}\n',
+			leading: 'if (a) {\n  b;\n  // w\n  c;\n}',
+			trailing: 'if (a) {\n  b;\n  c; // w\n}',
 			built: 'if (a) {\n  b;\n}'
 		},
 		condition: (e, name) => e.build.parenthesizedExpression(e.build.identifier(name)),
