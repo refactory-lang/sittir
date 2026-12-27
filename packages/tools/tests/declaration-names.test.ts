@@ -9,8 +9,10 @@ import { loadNodeModel } from '../src/validate/common.ts';
 const project = mkdtempSync(join(tmpdir(), 'declaration-names-'));
 afterAll(() => rmSync(project, { recursive: true, force: true }));
 mkdirSync(join(project, 'node_modules/@sittir'), { recursive: true });
-for (const name of ['common', 'types', ...allGrammars()]) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@sittir', name));
-writeFileSync(join(project, 'package.json'), '{"type":"module"}');
+const packages = ['common', 'types', ...allGrammars()];
+for (const name of packages) symlinkSync(join(REPO_ROOT, 'packages', name), join(project, 'node_modules/@sittir', name));
+const dependencies = Object.fromEntries(packages.map((name) => [`@sittir/${name}`, '*']));
+writeFileSync(join(project, 'package.json'), JSON.stringify({ type: 'module', dependencies }));
 
 /** One exported function per slot of every kind, built and parsed, each returning what the slot reads as. */
 async function readsOf(grammar: string): Promise<readonly string[]> {
@@ -34,7 +36,7 @@ function compile(name: string, skipLibCheck: boolean) {
 describe.each(allGrammars())('a project that exports a read of every slot of %s', (grammar) => {
 	it('writes declarations for all of them, each type by a name its packages export', async () => {
 		const reads = await readsOf(grammar);
-		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@sittir/${grammar}';`, "import type {} from '@sittir/types';", ...reads, ''].join('\n'));
+		writeFileSync(join(project, `${grammar}.ts`), [`import ${grammar} from '@sittir/${grammar}';`, ...reads, ''].join('\n'));
 		const diagnostics = compile(grammar, true);
 		const unnamed = diagnostics.map(({ head, message }) => /(?:reference to|using name) '(\w+)'/.exec(message)?.[1] ?? head);
 		expect([...new Set(unnamed)].sort()).toEqual([]);
