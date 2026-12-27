@@ -12138,7 +12138,7 @@ The fold positions among a slot's values: for each fold the values reference, th
 
 ### `packages/codegen/src/emitters/types.ts::bareArrayType`
 
-The `BareArray` marker for the kind an array builds at the slot `holder`: the kind's type, and the key of its slot that takes the items. Where the slot holds the kind only in a form that takes fewer items (`from.ts::arrayFormAt`), the items are the form's own: a rust macro's matcher takes matcher tokens in an array and no transcriber's repetition, as it does in a built token tree. `prefix` is the namespace the types stand under where the text is written.
+The `BareArray` marker for the kind an array builds at the slot `holder`: the kind's type, and the key of its slot that takes the items. Where the slot holds the kind only in a form that takes fewer items (`from.ts::arrayFormAt`), the items are the form's own: a rust macro's matcher takes matcher tokens in an array and no transcriber's repetition, as it does in a built token tree. Where the kind's own slot holds several kinds and an array builds one of them, the marker is that inner kind's: an array as the alternative of python's `if` takes what the block inside the `else` takes. `prefix` is the namespace the types stand under where the text is written.
 
 ### `packages/codegen/src/emitters/types.ts::foldPositionTypes`
 

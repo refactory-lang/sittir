@@ -2577,7 +2577,7 @@ export interface IfStatement {
 	};
 	readonly __looseHints__?: {
 		readonly consequence: BareArray<SuiteBlock, 'block'>;
-		readonly alternative?: BareArray<ElseClause, 'body'> | readonly [];
+		readonly alternative?: BareArray<SuiteBlock, 'block'> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
@@ -2626,7 +2626,7 @@ export interface ElifClause {
 	};
 	readonly __looseHints__?: {
 		readonly consequence: BareArray<SuiteBlock, 'block'>;
-		readonly alternative?: BareArray<ElseClause, 'body'> | readonly [];
+		readonly alternative?: BareArray<SuiteBlock, 'block'> | readonly [];
 	};
 	readonly __bareNodes__?: {
 		readonly condition: never;
