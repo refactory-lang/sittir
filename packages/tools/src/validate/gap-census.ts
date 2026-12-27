@@ -228,7 +228,7 @@ function rebuiltLists(root: TypedNode, kindName: (id: number) => string, accesso
 				const adjacent = items.slice(0, -1).map((item, at) => values.indexOf(items[at + 1]) === values.indexOf(item) + 1);
 				try {
 					if (rebuild !== undefined) {
-						lists.push({ owner: kindName(node.$type), slot: camel, items, spans: spansOf(items), adjacent, rendered: rebuild.call(node.$with, ...values).$render() });
+						lists.push({ owner: kindName(node.$type), slot: camel, items, spans: spansOf(items), adjacent, rendered: rebuild.call(node.$with, ...values, values.at(-1)).$render() });
 					}
 				} catch (error) {
 					rebuildFailures.push(`${kindName(node.$type)}.${camel}: ${String(error).slice(0, 120)}`);
