@@ -1,5 +1,5 @@
 import type * as V from '../../types/src/vocabulary/index.ts';
-import type { Flag } from '../../types/src/vocabulary/utils.ts';
+import type { Modifier } from '../../types/src/vocabulary/utils.ts';
 import type { RustMap } from '../src/portable/map.ts';
 
 type Path = keyof V.Paths<RustMap>;
@@ -29,10 +29,18 @@ export const typed: In<'declaration.constant'> = { $path: 'declaration.constant'
 export const untyped: In<'declaration.constant'> = { $path: 'declaration.constant', name, value };
 
 declare const fn: At<'declaration.function'>;
-declare const extern: NonNullable<typeof fn.extern>;
-export const externed: In<'declaration.function'> = { ...fn, extern };
-// @ts-expect-error a function states one extern
-export const twice: In<'declaration.function'> = { ...fn, extern: [extern, extern] };
+declare const abi: NonNullable<At<'declaration.function.extern'>['abi']>;
+export const externed: In<'declaration.function.extern'> = { ...fn, $path: 'declaration.function.extern', abi };
+// @ts-expect-error an extern function states one ABI
+export const twice: In<'declaration.function.extern'> = { ...fn, $path: 'declaration.function.extern', abi: [abi, abi] };
+// @ts-expect-error only an extern function states an ABI
+export const abiAlone: In<'declaration.function'> = { ...fn, abi };
+declare const reach: At<'declaration.function.public.restricted'>['path'];
+export const reachingExtern: In<'declaration.function.extern.public.restricted'> = { ...fn, $path: 'declaration.function.extern.public.restricted', abi, path: reach };
+// @ts-expect-error a restricted level names where it reaches
+export const unreaching: In<'declaration.function.public.restricted'> = { ...fn, $path: 'declaration.function.public.restricted' };
+// @ts-expect-error extern stands before the level in the path
+export const levelFirst: Path = 'declaration.function.public.extern';
 
 declare const lifetime: At<'declaration.type_parameter.lifetime'>['name'];
 export const bounded: In<'declaration.type_parameter.lifetime'> = { $path: 'declaration.type_parameter.lifetime', name: lifetime, bounds: [lifetime] };
@@ -47,7 +55,7 @@ export const boundedConstant: In<'declaration.type_parameter.value'> = { $path: 
 // @ts-expect-error a const generic's const is its refinement, not a flag
 export const flaggedConstant: In<'declaration.type_parameter.value'> = { $path: 'declaration.type_parameter.value', name, type, $modifiers: ['const'] };
 
-declare const flag: Flag;
+declare const flag: Modifier;
 declare const fnName: At<'declaration.function'>['name'];
 export const asyncFunction: In<'declaration.function'> = { $path: 'declaration.function', name: fnName, parameters: [], statements: [], $modifiers: ['async', 'unsafe'] };
 export const asyncPublic: In<'declaration.function.public'> = { $path: 'declaration.function.public', name: fnName, parameters: [], statements: [], $modifiers: ['async'] };

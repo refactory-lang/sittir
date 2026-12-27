@@ -1,10 +1,10 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Expression {
 	export interface Interpolation<G extends GrammarMap, K extends Under<'expression.interpolation'> = 'expression.interpolation'> {
 		readonly conversion?: Slot<G, K, 'conversion', V.Expression.Interpolation.Conversion<G>>;
-		readonly debug?: Flag;
+		readonly debug?: Modifier;
 		readonly formatSpec?: Slot<G, K, 'formatSpec', V.Expression.Interpolation.Format<G>>;
 	}
 	export namespace Interpolation {

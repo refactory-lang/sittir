@@ -138,11 +138,13 @@ export function mapFoldNarrowingsOf(mapInput: PortableMapInput): MapFoldNarrowin
 }
 
 export function mapArmsOf(mapInput: PortableMapInput, reads: ExactReads, map: string, exact: ExactArms, stated: MapForms['arms']): MapArms {
-	const { nodeMap, input } = mapInput;
+	const { nodeMap, input, table } = mapInput;
 	const viewed = new Set(reads.viewed);
 	const texts = new Set(reads.textPaths);
 	const held = new Map<string, HeldArms>();
-	const armsHeld = (path: string, kinds: readonly string[]): readonly string[] => (kinds.length < (exact.get(path)?.size ?? 0) && kinds.every((kind) => stated.get(path)?.has(kind) === true) ? kinds : []);
+	const pickedByHolder = (path: string): boolean => (table.paths[path]?.arms ?? []).some((arm) => arm.holders !== undefined);
+	const armsHeld = (path: string, kinds: readonly string[]): readonly string[] =>
+		(kinds.length < (exact.get(path)?.size ?? 0) || pickedByHolder(path)) && kinds.every((kind) => stated.get(path)?.has(kind) === true) ? kinds : [];
 	const namesOf = (set: ExactSet): ArmNames =>
 		Object.fromEntries(
 			set.kinds.flatMap((path) => {

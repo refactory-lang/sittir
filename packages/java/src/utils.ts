@@ -46,9 +46,7 @@ export const triviaFacts = Object.freeze({
 		[290, ['_elements']],
 		[345, ['_elements']]
 	]),
-	namedUnits: new Set<number>([
-		7, 8, 16, 64, 85, 86, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 130, 299, 305, 310
-	]),
+	namedUnits: new Set<number>([7, 8, 16, 64, 85, 86, 102, 103, 104, 105, 106, 107, 108, 109, 110, 115, 299, 305, 310]),
 	whitespace: Object.freeze({
 		run: /^(?:(?:(?:[\x09-\x0D\x20]))+)$/u,
 		kindIdByText: Object.freeze({ '': 148, ' ': 149, '\t': 150, '\n': 151, '\n\n': 152, '\n\n\n': 153 })
@@ -1821,7 +1819,7 @@ export const structure: StructureTable = Object.freeze({
 	251: {
 		kind: 'modifiers',
 		nonEmpty: [['_elements', 'modifiers.children']],
-		nodeOnly: [['_elements', 'Modifiers.elements', 'a built MarkerAnnotation / Annotation', [130, 227, 228]]],
+		nodeOnly: [['_elements', 'Modifiers.elements', 'a built MarkerAnnotation / Annotation', [227, 228]]],
 		lists: [['elements', false, 0]]
 	},
 	252: {

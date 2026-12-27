@@ -1,5 +1,5 @@
 import { holdsChildTests, resolveRoutes, uncapturedKinds, unreadClaims, unreadTokens, valueTokensOf, wrappedSlots, type GrammarInput, type GrammarRoutes, type ReadEntry } from '../../../bindings/routes.ts';
-import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, type VocabularySlot } from '../../../bindings/vocabulary.ts';
+import { byCodepoint, compositionOf, declaredModifiers, takesLists, textKind, type VocabularySlot, writtenPath } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { fixedTextKinds, kindDiscriminantExpr } from '../../kind-discriminant.ts';
 import { findKindEntry, type KindEnumEntry } from '../../../compiler/model/kind-discriminant.ts';
@@ -63,7 +63,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	const literals = [...valueTokensOf(routes, new Map(fixedText))].sort();
 	const modifierTest = (entry: ReadEntry) => readTest({ ...entry, guards: undefined });
 	const factOf = (entry: ReadEntry) =>
-		portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name);
+		portableFactOf(entry, entry.claim.modifier === undefined ? readTest(entry) : modifierTest(entry), input.model, slotSubjectOf(nodeMap), (container, slot) => routes.containers.get(container)?.slots?.find((candidate) => candidate.slot.name === slot)?.name, (path) => writtenPath(input.vocabulary, path));
 	const typesOf = (kind: string): readonly number[] => [...new Set(membershipKindsOf([kind], nodeMap).flatMap((member) => typeOf(member) ?? []))];
 	const flags = new Map<number, ReadonlyMap<string, QueryPlan | null>>();
 	const plansByKind = new Map<string, ReadonlyMap<string, QueryPlan | null>>();

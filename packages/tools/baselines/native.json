@@ -1,303 +1,6 @@
 {
-    "baselineCounterChange": {
-        "grammars": {
-            "python": {
-                "parityFixtures": {
-                    "from": {
-                        "pass": 3763,
-                        "total": 3763
-                    },
-                    "to": {
-                        "pass": 3839,
-                        "total": 3839
-                    },
-                    "cases": {
-                        "attribute": {
-                            "from": 45,
-                            "to": 44
-                        },
-                        "call": {
-                            "from": 103,
-                            "to": 102
-                        }
-                    }
-                },
-                "roundtrip": {
-                    "from": {
-                        "pass": 117,
-                        "astMatchPass": 117,
-                        "total": 118
-                    },
-                    "to": {
-                        "pass": 119,
-                        "astMatchPass": 119,
-                        "total": 122
-                    }
-                }
-            },
-            "typescript": {
-                "parityFixtures": {
-                    "from": {
-                        "pass": 2420,
-                        "total": 2420
-                    },
-                    "to": {
-                        "pass": 2995,
-                        "total": 2995
-                    },
-                    "cases": {
-                        "ambient_declaration": {
-                            "from": 28,
-                            "to": 27
-                        },
-                        "break_statement": {
-                            "from": 6,
-                            "to": 3
-                        },
-                        "catch_clause": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "catch_clause_group": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "continue_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "debugger_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "do_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "else_clause": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "export_specifier": {
-                            "from": 6,
-                            "to": 4
-                        },
-                        "finally_clause": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "function_signature": {
-                            "from": 15,
-                            "to": 12
-                        },
-                        "if_statement": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "parenthesized_expression": {
-                            "from": 12,
-                            "to": 11
-                        },
-                        "switch_body": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "switch_case": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "switch_default": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "switch_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "try_statement": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "variable_declaration": {
-                            "from": 15,
-                            "to": 13
-                        }
-                    }
-                },
-                "builtRenderParse": {
-                    "from": {
-                        "pass": 2467,
-                        "astMatchPass": 2467,
-                        "total": 2467
-                    },
-                    "to": {
-                        "pass": 2975,
-                        "astMatchPass": 2975,
-                        "total": 2975
-                    },
-                    "cases": {
-                        "break_statement": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "catch_clause": {
-                            "from": 6,
-                            "to": 4
-                        },
-                        "catch_clause_group": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "continue_statement": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "debugger_statement": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "do_statement": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "else_clause": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "finally_clause": {
-                            "from": 6,
-                            "to": 4
-                        },
-                        "function_signature": {
-                            "from": 18,
-                            "to": 14
-                        },
-                        "if_statement": {
-                            "from": 6,
-                            "to": 4
-                        },
-                        "switch_body": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "switch_case": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "switch_default": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "switch_statement": {
-                            "from": 4,
-                            "to": 2
-                        },
-                        "try_statement": {
-                            "from": 6,
-                            "to": 4
-                        },
-                        "variable_declaration": {
-                            "from": 22,
-                            "to": 20
-                        }
-                    }
-                },
-                "factoryStorage": {
-                    "from": {
-                        "pass": 1246,
-                        "astMatchPass": 1246,
-                        "total": 1246
-                    },
-                    "to": {
-                        "pass": 1498,
-                        "astMatchPass": 1498,
-                        "total": 1498
-                    },
-                    "cases": {
-                        "break_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "catch_clause": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "catch_clause_group": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "continue_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "debugger_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "do_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "else_clause": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "finally_clause": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "function_signature": {
-                            "from": 9,
-                            "to": 7
-                        },
-                        "if_statement": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "switch_body": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "switch_case": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "switch_default": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "switch_statement": {
-                            "from": 2,
-                            "to": 1
-                        },
-                        "try_statement": {
-                            "from": 3,
-                            "to": 2
-                        },
-                        "variable_declaration": {
-                            "from": 11,
-                            "to": 10
-                        }
-                    }
-                },
-                "roundtrip": {
-                    "from": {
-                        "pass": 121,
-                        "astMatchPass": 121,
-                        "total": 129
-                    },
-                    "to": {
-                        "pass": 134,
-                        "astMatchPass": 134,
-                        "total": 145
-                    }
-                }
-            }
-        },
-        "reason": "typescript: three upstream entries hold what tsc refuses, and the parser refuses it too now, so each fails and its other statements are cases no longer: `Ambient declarations` (a field named `constructor`), a function exported from an interface, and Flow's exact object types. Local entries hold them as tsc takes them, and pass. Three cases of `export_specifier` are `reexport_specifier`'s. python: two upstream entries write a comprehension that Python 3 refuses (a lambda without parentheses as an iterable, a comma before the closing parenthesis), and fail now; local entries hold both as Python takes them. The name and the call of a decorator (`@a.b`, `@d(1)`) are the decorator's own, no expressions. No case that is still read began to fail."
-    },
     "backend": "native",
-    "commit": "47846c2",
+    "commit": "cbd4a6f",
     "grammars": {
         "python": {
             "kinds": [
@@ -489,7 +192,7 @@
             "parityFixtures": {
                 "casesByKind": {
                     "_simple_pattern": 119,
-                    "_simple_statements": 449,
+                    "_simple_statements": 452,
                     "argument_list": 108,
                     "argument_list_elements": 71,
                     "as_pattern": 6,
@@ -503,8 +206,8 @@
                     "await": 4,
                     "bare_tuple_pattern": 22,
                     "binary_operator": 29,
-                    "block": 139,
-                    "block_class_declaration": 7,
+                    "block": 142,
+                    "block_class_declaration": 8,
                     "boolean_operator": 12,
                     "call": 102,
                     "case_as_pattern": 4,
@@ -515,7 +218,7 @@
                     "case_tuple_pattern": 3,
                     "case_tuple_pattern_elements": 3,
                     "chevron": 2,
-                    "class_definition": 8,
+                    "class_definition": 9,
                     "class_pattern": 20,
                     "class_pattern_arguments": 15,
                     "collection_elements": 22,
@@ -526,10 +229,10 @@
                     "concatenated_string": 3,
                     "conditional_expression": 4,
                     "decorated_definition": 2,
-                    "decorated_definition_class_declaration": 2,
+                    "decorated_definition_class_declaration": 4,
                     "decorator_call": 2,
                     "decorator_expression": 2,
-                    "decorator_plain": 1,
+                    "decorator_plain": 3,
                     "default_parameter": 7,
                     "delete_statement": 1,
                     "dict_pattern": 9,
@@ -586,16 +289,16 @@
                     "map_spread_pattern": 6,
                     "match_block": 19,
                     "match_statement": 19,
-                    "method_declaration": 5,
-                    "module": 119,
+                    "method_declaration": 8,
+                    "module": 120,
                     "named_expression": 11,
                     "names": 4,
                     "namespace_import_declaration": 2,
                     "nonlocal_statement": 1,
                     "not_operator": 6,
                     "pair": 6,
-                    "parameters": 41,
-                    "parameters_elements": 29,
+                    "parameters": 44,
+                    "parameters_elements": 32,
                     "parenthesized_expression": 9,
                     "parenthesized_import_list": 2,
                     "parenthesized_list_splat": 3,
@@ -610,7 +313,7 @@
                     "set": 3,
                     "set_comprehension": 2,
                     "simple_pattern_negative": 2,
-                    "simple_statements_elements": 457,
+                    "simple_statements_elements": 460,
                     "slice": 4,
                     "slice_group": 1,
                     "splat_type": 4,
@@ -618,8 +321,8 @@
                     "string": 142,
                     "subscript": 22,
                     "subscripts": 22,
-                    "suite_block": 139,
-                    "suite_block_class_declaration": 7,
+                    "suite_block": 142,
+                    "suite_block_class_declaration": 8,
                     "suite_inline": 8,
                     "try_statement": 3,
                     "tuple": 19,
@@ -652,15 +355,15 @@
                 "failingByKind": {},
                 "formatDeferredByKind": {},
                 "leftOutByKind": {},
-                "pass": 3839,
-                "total": 3839
+                "pass": 3868,
+                "total": 3868
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 2742,
+                    "astMatchPass": 2768,
                     "casesByKind": {
                         "_simple_pattern": 36,
-                        "_simple_statements": 238,
+                        "_simple_statements": 240,
                         "argument_list": 88,
                         "argument_list_elements": 72,
                         "as_pattern": 4,
@@ -674,8 +377,8 @@
                         "await": 2,
                         "bare_tuple_pattern": 24,
                         "binary_operator": 24,
-                        "block": 94,
-                        "block_class_declaration": 6,
+                        "block": 96,
+                        "block_class_declaration": 8,
                         "boolean_operator": 8,
                         "call": 82,
                         "case_as_pattern": 4,
@@ -686,7 +389,7 @@
                         "case_tuple_pattern": 6,
                         "case_tuple_pattern_elements": 6,
                         "chevron": 2,
-                        "class_definition": 8,
+                        "class_definition": 10,
                         "class_pattern": 10,
                         "class_pattern_arguments": 10,
                         "collection_elements": 22,
@@ -697,10 +400,10 @@
                         "concatenated_string": 6,
                         "conditional_expression": 4,
                         "decorated_definition": 2,
-                        "decorated_definition_class_declaration": 2,
+                        "decorated_definition_class_declaration": 4,
                         "decorator_call": 2,
                         "decorator_expression": 2,
-                        "decorator_plain": 2,
+                        "decorator_plain": 4,
                         "default_parameter": 12,
                         "delete_statement": 2,
                         "dict_pattern": 4,
@@ -757,16 +460,16 @@
                         "map_spread_pattern": 10,
                         "match_block": 38,
                         "match_statement": 38,
-                        "method_declaration": 6,
-                        "module": 238,
+                        "method_declaration": 8,
+                        "module": 240,
                         "named_expression": 4,
                         "names": 4,
                         "namespace_import_declaration": 4,
                         "nonlocal_statement": 2,
                         "not_operator": 8,
                         "pair": 8,
-                        "parameters": 36,
-                        "parameters_elements": 22,
+                        "parameters": 38,
+                        "parameters_elements": 24,
                         "parenthesized_expression": 4,
                         "parenthesized_import_list": 2,
                         "parenthesized_list_splat": 2,
@@ -781,7 +484,7 @@
                         "set": 4,
                         "set_comprehension": 2,
                         "simple_pattern_negative": 1,
-                        "simple_statements_elements": 238,
+                        "simple_statements_elements": 240,
                         "slice": 2,
                         "slice_group": 1,
                         "splat_type": 6,
@@ -789,8 +492,8 @@
                         "string": 68,
                         "subscript": 24,
                         "subscripts": 24,
-                        "suite_block": 94,
-                        "suite_block_class_declaration": 6,
+                        "suite_block": 96,
+                        "suite_block_class_declaration": 8,
                         "suite_inline": 8,
                         "try_statement": 2,
                         "tuple": 26,
@@ -822,8 +525,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 2742,
-                    "total": 2742
+                    "pass": 2768,
+                    "total": 2768
                 },
                 "coverage": {
                     "casesByKind": {
@@ -994,10 +697,10 @@
                     "total": 160
                 },
                 "factoryStorage": {
-                    "astMatchPass": 1426,
+                    "astMatchPass": 1439,
                     "casesByKind": {
                         "_simple_pattern": 18,
-                        "_simple_statements": 119,
+                        "_simple_statements": 120,
                         "argument_list": 44,
                         "argument_list_elements": 36,
                         "as_pattern": 2,
@@ -1011,8 +714,8 @@
                         "await": 1,
                         "bare_tuple_pattern": 12,
                         "binary_operator": 12,
-                        "block": 47,
-                        "block_class_declaration": 3,
+                        "block": 48,
+                        "block_class_declaration": 4,
                         "boolean_operator": 4,
                         "call": 41,
                         "case_as_pattern": 2,
@@ -1023,7 +726,7 @@
                         "case_tuple_pattern": 3,
                         "case_tuple_pattern_elements": 3,
                         "chevron": 1,
-                        "class_definition": 4,
+                        "class_definition": 5,
                         "class_pattern": 5,
                         "class_pattern_arguments": 5,
                         "collection_elements": 11,
@@ -1034,10 +737,10 @@
                         "concatenated_string": 3,
                         "conditional_expression": 2,
                         "decorated_definition": 1,
-                        "decorated_definition_class_declaration": 1,
+                        "decorated_definition_class_declaration": 2,
                         "decorator_call": 1,
                         "decorator_expression": 1,
-                        "decorator_plain": 1,
+                        "decorator_plain": 2,
                         "default_parameter": 6,
                         "delete_statement": 1,
                         "dict_pattern": 2,
@@ -1100,16 +803,16 @@
                         "map_spread_pattern": 5,
                         "match_block": 19,
                         "match_statement": 19,
-                        "method_declaration": 3,
-                        "module": 119,
+                        "method_declaration": 4,
+                        "module": 120,
                         "named_expression": 2,
                         "names": 2,
                         "namespace_import_declaration": 2,
                         "nonlocal_statement": 1,
                         "not_operator": 4,
                         "pair": 4,
-                        "parameters": 18,
-                        "parameters_elements": 11,
+                        "parameters": 19,
+                        "parameters_elements": 12,
                         "parenthesized_expression": 2,
                         "parenthesized_import_list": 2,
                         "parenthesized_list_splat": 1,
@@ -1124,7 +827,7 @@
                         "set": 2,
                         "set_comprehension": 1,
                         "simple_pattern_negative": 1,
-                        "simple_statements_elements": 119,
+                        "simple_statements_elements": 120,
                         "slice": 1,
                         "slice_group": 1,
                         "splat_type": 3,
@@ -1133,8 +836,8 @@
                         "string_content": 34,
                         "subscript": 12,
                         "subscripts": 12,
-                        "suite_block": 47,
-                        "suite_block_class_declaration": 3,
+                        "suite_block": 48,
+                        "suite_block_class_declaration": 4,
                         "suite_empty": 1,
                         "suite_inline": 4,
                         "try_statement": 1,
@@ -1167,8 +870,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 1426,
-                    "total": 1426
+                    "pass": 1439,
+                    "total": 1439
                 },
                 "from": {
                     "casesByKind": {
@@ -1365,11 +1068,11 @@
                     "total": 186
                 },
                 "roundtrip": {
-                    "astMatchPass": 119,
+                    "astMatchPass": 120,
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 119,
-                    "total": 122
+                    "pass": 120,
+                    "total": 123
                 }
             }
         },
@@ -1887,13 +1590,13 @@
                     "attributed_enum_variant": 9,
                     "attributed_field_declaration": 16,
                     "attributed_ordered_field": 10,
-                    "attributed_parameter": 53,
-                    "attributed_parameter_receiver": 16,
+                    "attributed_parameter": 54,
+                    "attributed_parameter_receiver": 22,
                     "attributed_type_parameter": 54,
                     "await_expression": 8,
                     "base_field_initializer": 1,
                     "binary_expression": 47,
-                    "block": 182,
+                    "block": 197,
                     "bounded_type": 1,
                     "bounded_type_elements": 1,
                     "brace_token_tree_macro": 8,
@@ -1932,9 +1635,9 @@
                     "escape_sequence_simple": 4,
                     "expression_statement": 259,
                     "expression_statement_terminated": 200,
-                    "extension_declaration_body": 24,
+                    "extension_declaration_body": 25,
                     "extern_crate_declaration": 3,
-                    "extern_modifier": 10,
+                    "extern_modifier": 27,
                     "field_declaration": 16,
                     "field_declaration_list": 14,
                     "field_declaration_list_elements": 8,
@@ -1947,7 +1650,7 @@
                     "float_literal": 11,
                     "for_expression": 8,
                     "foreign_mod_item": 5,
-                    "function_item": 92,
+                    "function_item": 97,
                     "function_signature_item": 6,
                     "function_type_pointer": 6,
                     "function_type_trait": 5,
@@ -1958,7 +1661,7 @@
                     "generic_type_with_turbofish": 3,
                     "higher_ranked_trait_bound": 3,
                     "if_expression": 19,
-                    "impl_item": 24,
+                    "impl_item": 25,
                     "impl_item_negative_clause": 1,
                     "impl_item_positive_clause": 16,
                     "index_expression": 3,
@@ -1989,7 +1692,7 @@
                     "match_expression": 17,
                     "match_pattern": 52,
                     "metavariable": 12,
-                    "method_declaration": 8,
+                    "method_declaration": 18,
                     "mod_item_external": 3,
                     "mod_item_inline": 8,
                     "mut_pattern": 1,
@@ -1999,10 +1702,10 @@
                     "or_pattern_list": 14,
                     "ordered_field_declaration_list": 8,
                     "ordered_field_declaration_list_elements": 8,
-                    "parameter": 44,
-                    "parameters": 121,
-                    "parameters_elements": 41,
-                    "parameters_elements_receiver": 16,
+                    "parameter": 45,
+                    "parameters": 138,
+                    "parameters_elements": 42,
+                    "parameters_elements_receiver": 22,
                     "parameters_elements_receiver_group": 3,
                     "paren_token_tree_macro": 18,
                     "parenthesized_expression": 10,
@@ -2032,15 +1735,15 @@
                     "removed_trait_bound": 3,
                     "return_expression": 11,
                     "scoped_use_list": 6,
-                    "self_parameter": 14,
+                    "self_parameter": 20,
                     "shebang": 2,
                     "shorthand_field_initializer": 3,
-                    "signature_method_declaration": 4,
+                    "signature_method_declaration": 6,
                     "slice_pattern": 1,
                     "slice_type": 1,
-                    "source_file": 161,
+                    "source_file": 162,
                     "static_item": 6,
-                    "string_literal": 59,
+                    "string_literal": 75,
                     "struct_expression": 7,
                     "struct_item_named": 10,
                     "struct_item_tuple": 6,
@@ -2051,8 +1754,8 @@
                     "token_repetition": 3,
                     "token_repetition_pattern": 3,
                     "trait_bounds": 35,
-                    "trait_interface_declaration_body": 13,
-                    "trait_item": 13,
+                    "trait_interface_declaration_body": 14,
+                    "trait_item": 14,
                     "try_block": 1,
                     "try_expression": 9,
                     "tuple_expression": 6,
@@ -2083,9 +1786,9 @@
                     "use_wildcard": 4,
                     "use_wildcard_group": 3,
                     "variadic_parameter": 3,
-                    "visibility_modifier": 39,
-                    "visibility_modifier_public": 34,
-                    "visibility_modifier_public_scope": 4,
+                    "visibility_modifier": 51,
+                    "visibility_modifier_public": 46,
+                    "visibility_modifier_public_scope": 13,
                     "visibility_modifier_public_scope_path": 1,
                     "where_clause": 20,
                     "where_predicate_lifetime": 2,
@@ -2097,12 +1800,12 @@
                 "failingByKind": {},
                 "formatDeferredByKind": {},
                 "leftOutByKind": {},
-                "pass": 4181,
-                "total": 4181
+                "pass": 4322,
+                "total": 4322
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 3547,
+                    "astMatchPass": 3585,
                     "casesByKind": {
                         "_let_chain": 6,
                         "abstract_type": 14,
@@ -2124,13 +1827,13 @@
                         "attributed_enum_variant": 4,
                         "attributed_field_declaration": 6,
                         "attributed_ordered_field": 6,
-                        "attributed_parameter": 22,
-                        "attributed_parameter_receiver": 12,
+                        "attributed_parameter": 23,
+                        "attributed_parameter_receiver": 13,
                         "attributed_type_parameter": 23,
                         "await_expression": 6,
                         "base_field_initializer": 2,
                         "binary_expression": 28,
-                        "block": 124,
+                        "block": 126,
                         "bounded_type": 2,
                         "bounded_type_elements": 2,
                         "brace_token_tree_macro": 6,
@@ -2169,9 +1872,9 @@
                         "escape_sequence_simple": 2,
                         "expression_statement": 144,
                         "expression_statement_terminated": 56,
-                        "extension_declaration_body": 28,
+                        "extension_declaration_body": 30,
                         "extern_crate_declaration": 2,
-                        "extern_modifier": 10,
+                        "extern_modifier": 12,
                         "field_declaration": 12,
                         "field_declaration_list": 14,
                         "field_declaration_list_elements": 12,
@@ -2184,7 +1887,7 @@
                         "float_literal": 8,
                         "for_expression": 8,
                         "foreign_mod_item": 6,
-                        "function_item": 82,
+                        "function_item": 84,
                         "function_signature_item": 6,
                         "function_type_pointer": 6,
                         "function_type_trait": 10,
@@ -2195,7 +1898,7 @@
                         "generic_type_with_turbofish": 6,
                         "higher_ranked_trait_bound": 4,
                         "if_expression": 20,
-                        "impl_item": 28,
+                        "impl_item": 30,
                         "impl_item_negative_clause": 1,
                         "impl_item_positive_clause": 9,
                         "index_expression": 2,
@@ -2226,7 +1929,7 @@
                         "match_expression": 26,
                         "match_pattern": 26,
                         "metavariable": 4,
-                        "method_declaration": 8,
+                        "method_declaration": 10,
                         "mod_item_external": 4,
                         "mod_item_inline": 10,
                         "mut_pattern": 2,
@@ -2236,10 +1939,10 @@
                         "or_pattern_list": 8,
                         "ordered_field_declaration_list": 12,
                         "ordered_field_declaration_list_elements": 12,
-                        "parameter": 44,
-                        "parameters": 106,
-                        "parameters_elements": 44,
-                        "parameters_elements_receiver": 24,
+                        "parameter": 46,
+                        "parameters": 108,
+                        "parameters_elements": 46,
+                        "parameters_elements_receiver": 26,
                         "parameters_elements_receiver_group": 3,
                         "paren_token_tree_macro": 6,
                         "parenthesized_expression": 10,
@@ -2269,15 +1972,15 @@
                         "removed_trait_bound": 2,
                         "return_expression": 10,
                         "scoped_use_list": 2,
-                        "self_parameter": 22,
+                        "self_parameter": 24,
                         "shebang": 4,
                         "shorthand_field_initializer": 4,
-                        "signature_method_declaration": 8,
+                        "signature_method_declaration": 10,
                         "slice_pattern": 2,
                         "slice_type": 2,
-                        "source_file": 320,
+                        "source_file": 322,
                         "static_item": 8,
-                        "string_literal": 46,
+                        "string_literal": 48,
                         "struct_expression": 6,
                         "struct_item_named": 8,
                         "struct_item_tuple": 8,
@@ -2288,8 +1991,8 @@
                         "token_repetition": 2,
                         "token_repetition_pattern": 2,
                         "trait_bounds": 32,
-                        "trait_interface_declaration_body": 24,
-                        "trait_item": 24,
+                        "trait_interface_declaration_body": 26,
+                        "trait_item": 26,
                         "try_block": 2,
                         "try_expression": 8,
                         "tuple_expression": 8,
@@ -2320,9 +2023,9 @@
                         "use_wildcard": 2,
                         "use_wildcard_group": 1,
                         "variadic_parameter": 4,
-                        "visibility_modifier": 44,
-                        "visibility_modifier_public": 21,
-                        "visibility_modifier_public_scope": 1,
+                        "visibility_modifier": 46,
+                        "visibility_modifier_public": 22,
+                        "visibility_modifier_public_scope": 2,
                         "visibility_modifier_public_scope_path": 1,
                         "where_clause": 12,
                         "where_predicate_lifetime": 4,
@@ -2333,8 +2036,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 3547,
-                    "total": 3547
+                    "pass": 3585,
+                    "total": 3585
                 },
                 "coverage": {
                     "casesByKind": {
@@ -2565,7 +2268,7 @@
                     "total": 220
                 },
                 "factoryStorage": {
-                    "astMatchPass": 1894,
+                    "astMatchPass": 1915,
                     "casesByKind": {
                         "_let_chain": 3,
                         "abstract_type": 7,
@@ -2587,13 +2290,13 @@
                         "attributed_enum_variant": 4,
                         "attributed_field_declaration": 6,
                         "attributed_ordered_field": 6,
-                        "attributed_parameter": 22,
-                        "attributed_parameter_receiver": 12,
+                        "attributed_parameter": 23,
+                        "attributed_parameter_receiver": 13,
                         "attributed_type_parameter": 23,
                         "await_expression": 3,
                         "base_field_initializer": 1,
                         "binary_expression": 14,
-                        "block": 62,
+                        "block": 63,
                         "bounded_type": 1,
                         "bounded_type_elements": 1,
                         "brace_token_tree_macro": 3,
@@ -2632,9 +2335,9 @@
                         "escape_sequence_simple": 1,
                         "expression_statement": 72,
                         "expression_statement_terminated": 56,
-                        "extension_declaration_body": 14,
+                        "extension_declaration_body": 15,
                         "extern_crate_declaration": 1,
-                        "extern_modifier": 5,
+                        "extern_modifier": 6,
                         "field_declaration": 6,
                         "field_declaration_list": 7,
                         "field_declaration_list_elements": 6,
@@ -2647,7 +2350,7 @@
                         "float_literal": 4,
                         "for_expression": 4,
                         "foreign_mod_item": 3,
-                        "function_item": 41,
+                        "function_item": 42,
                         "function_signature_item": 3,
                         "function_type_pointer": 3,
                         "function_type_trait": 5,
@@ -2658,7 +2361,7 @@
                         "generic_type_with_turbofish": 3,
                         "higher_ranked_trait_bound": 2,
                         "if_expression": 10,
-                        "impl_item": 14,
+                        "impl_item": 15,
                         "impl_item_negative_clause": 1,
                         "impl_item_positive_clause": 9,
                         "index_expression": 1,
@@ -2689,7 +2392,7 @@
                         "match_expression": 13,
                         "match_pattern": 13,
                         "metavariable": 2,
-                        "method_declaration": 4,
+                        "method_declaration": 5,
                         "mod_item_external": 2,
                         "mod_item_inline": 5,
                         "mut_pattern": 1,
@@ -2699,10 +2402,10 @@
                         "or_pattern_list": 4,
                         "ordered_field_declaration_list": 6,
                         "ordered_field_declaration_list_elements": 6,
-                        "parameter": 22,
-                        "parameters": 53,
-                        "parameters_elements": 22,
-                        "parameters_elements_receiver": 12,
+                        "parameter": 23,
+                        "parameters": 54,
+                        "parameters_elements": 23,
+                        "parameters_elements_receiver": 13,
                         "parameters_elements_receiver_group": 3,
                         "paren_token_tree_macro": 3,
                         "parenthesized_expression": 5,
@@ -2732,15 +2435,15 @@
                         "removed_trait_bound": 1,
                         "return_expression": 5,
                         "scoped_use_list": 1,
-                        "self_parameter": 11,
+                        "self_parameter": 12,
                         "shebang": 2,
                         "shorthand_field_initializer": 2,
-                        "signature_method_declaration": 4,
+                        "signature_method_declaration": 5,
                         "slice_pattern": 1,
                         "slice_type": 1,
-                        "source_file": 160,
+                        "source_file": 161,
                         "static_item": 4,
-                        "string_literal": 23,
+                        "string_literal": 24,
                         "struct_expression": 3,
                         "struct_item_named": 4,
                         "struct_item_tuple": 4,
@@ -2751,8 +2454,8 @@
                         "token_repetition": 1,
                         "token_repetition_pattern": 1,
                         "trait_bounds": 16,
-                        "trait_interface_declaration_body": 12,
-                        "trait_item": 12,
+                        "trait_interface_declaration_body": 13,
+                        "trait_item": 13,
                         "try_block": 1,
                         "try_expression": 4,
                         "tuple_expression": 4,
@@ -2783,9 +2486,9 @@
                         "use_wildcard": 1,
                         "use_wildcard_group": 1,
                         "variadic_parameter": 2,
-                        "visibility_modifier": 22,
-                        "visibility_modifier_public": 21,
-                        "visibility_modifier_public_scope": 1,
+                        "visibility_modifier": 23,
+                        "visibility_modifier_public": 22,
+                        "visibility_modifier_public_scope": 2,
                         "visibility_modifier_public_scope_path": 1,
                         "where_clause": 6,
                         "where_predicate_lifetime": 2,
@@ -2796,8 +2499,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 1894,
-                    "total": 1894
+                    "pass": 1915,
+                    "total": 1915
                 },
                 "from": {
                     "casesByKind": {
@@ -3064,11 +2767,11 @@
                     "total": 256
                 },
                 "roundtrip": {
-                    "astMatchPass": 161,
+                    "astMatchPass": 162,
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 161,
-                    "total": 163
+                    "pass": 162,
+                    "total": 164
                 }
             }
         },
@@ -3505,8 +3208,8 @@
             ],
             "parityFixtures": {
                 "casesByKind": {
-                    "_lhs_expression": 97,
-                    "abstract_class_declaration": 5,
+                    "_lhs_expression": 98,
+                    "abstract_class_declaration": 6,
                     "abstract_method_signature_getter": 1,
                     "abstract_method_signature_plain": 3,
                     "ambient_declaration": 27,
@@ -3530,11 +3233,11 @@
                     "catch_clause": 2,
                     "catch_clause_group": 2,
                     "class": 1,
-                    "class_body": 53,
-                    "class_body_member_declaration": 31,
-                    "class_body_member_method": 19,
+                    "class_body": 55,
+                    "class_body_member_declaration": 43,
+                    "class_body_member_method": 23,
                     "class_body_member_method_sig": 2,
-                    "class_declaration": 47,
+                    "class_declaration": 48,
                     "class_heritage": 12,
                     "class_heritage_extends_clause": 12,
                     "class_static_block": 2,
@@ -3579,7 +3282,7 @@
                     "for_in_statement": 4,
                     "for_initializer_block_scoped": 2,
                     "for_statement": 3,
-                    "formal_parameters": 127,
+                    "formal_parameters": 131,
                     "formal_parameters_elements": 65,
                     "formal_parameters_elements_receiver": 10,
                     "formal_parameters_elements_receiver_group": 1,
@@ -3620,8 +3323,10 @@
                     "mapped_type_readonly_token": 1,
                     "mapped_type_type_parameter": 7,
                     "member_expression": 24,
-                    "method_definition_plain": 21,
-                    "method_signature_plain": 16,
+                    "method_definition_getter": 1,
+                    "method_definition_plain": 23,
+                    "method_definition_setter": 1,
+                    "method_signature_plain": 18,
                     "module": 11,
                     "module_block": 10,
                     "named_imports": 13,
@@ -3643,10 +3348,12 @@
                     "pair": 12,
                     "parenthesized_expression": 11,
                     "parenthesized_type": 11,
-                    "private_property_identifier": 1,
-                    "program": 134,
+                    "private_property_identifier": 13,
+                    "program": 136,
                     "property_signature": 41,
-                    "public_field_definition_plain": 21,
+                    "public_field_definition_accessor": 5,
+                    "public_field_definition_accessor_definite": 1,
+                    "public_field_definition_plain": 25,
                     "qualified_identifier": 10,
                     "readonly_type": 8,
                     "receiver_parameter_declaration": 10,
@@ -3657,9 +3364,11 @@
                     "required_parameter": 71,
                     "rest_pattern": 3,
                     "rest_type": 1,
-                    "return_statement": 14,
+                    "return_statement": 15,
                     "satisfies_expression": 4,
-                    "statement_block": 79,
+                    "setter_parameter": 1,
+                    "setter_parameters": 1,
+                    "statement_block": 83,
                     "string_double": 49,
                     "string_single": 40,
                     "subscript_expression": 2,
@@ -3678,7 +3387,7 @@
                     "tuple_type": 9,
                     "tuple_type_members": 8,
                     "type_alias_declaration": 85,
-                    "type_annotation": 235,
+                    "type_annotation": 244,
                     "type_arguments": 68,
                     "type_assertion": 2,
                     "type_parameter": 63,
@@ -3700,15 +3409,15 @@
                 "failingByKind": {},
                 "formatDeferredByKind": {},
                 "leftOutByKind": {},
-                "pass": 2995,
-                "total": 2995
+                "pass": 3066,
+                "total": 3066
             },
             "validators": {
                 "builtRenderParse": {
-                    "astMatchPass": 2975,
+                    "astMatchPass": 3027,
                     "casesByKind": {
-                        "_lhs_expression": 74,
-                        "abstract_class_declaration": 6,
+                        "_lhs_expression": 76,
+                        "abstract_class_declaration": 8,
                         "abstract_method_signature_getter": 2,
                         "abstract_method_signature_plain": 4,
                         "ambient_declaration": 24,
@@ -3732,11 +3441,11 @@
                         "catch_clause": 4,
                         "catch_clause_group": 2,
                         "class": 2,
-                        "class_body": 64,
-                        "class_body_member_declaration": 22,
-                        "class_body_member_method": 28,
+                        "class_body": 68,
+                        "class_body_member_declaration": 26,
+                        "class_body_member_method": 30,
                         "class_body_member_method_sig": 2,
-                        "class_declaration": 60,
+                        "class_declaration": 62,
                         "class_heritage": 12,
                         "class_heritage_extends_clause": 6,
                         "class_static_block": 2,
@@ -3781,7 +3490,7 @@
                         "for_in_statement": 4,
                         "for_initializer_block_scoped": 4,
                         "for_statement": 4,
-                        "formal_parameters": 96,
+                        "formal_parameters": 98,
                         "formal_parameters_elements": 62,
                         "formal_parameters_elements_receiver": 6,
                         "formal_parameters_elements_receiver_group": 1,
@@ -3822,8 +3531,10 @@
                         "mapped_type_readonly_token": 2,
                         "mapped_type_type_parameter": 8,
                         "member_expression": 34,
-                        "method_definition_plain": 28,
-                        "method_signature_plain": 18,
+                        "method_definition_getter": 2,
+                        "method_definition_plain": 30,
+                        "method_definition_setter": 2,
+                        "method_signature_plain": 20,
                         "module": 10,
                         "module_block": 10,
                         "named_imports": 4,
@@ -3845,10 +3556,12 @@
                         "pair": 12,
                         "parenthesized_expression": 16,
                         "parenthesized_type": 14,
-                        "private_property_identifier": 2,
-                        "program": 268,
+                        "private_property_identifier": 4,
+                        "program": 272,
                         "property_signature": 32,
-                        "public_field_definition_plain": 18,
+                        "public_field_definition_accessor": 4,
+                        "public_field_definition_accessor_definite": 2,
+                        "public_field_definition_plain": 20,
                         "qualified_identifier": 20,
                         "readonly_type": 8,
                         "receiver_parameter_declaration": 6,
@@ -3859,9 +3572,11 @@
                         "required_parameter": 60,
                         "rest_pattern": 4,
                         "rest_type": 2,
-                        "return_statement": 18,
+                        "return_statement": 20,
                         "satisfies_expression": 4,
-                        "statement_block": 72,
+                        "setter_parameter": 2,
+                        "setter_parameters": 2,
+                        "statement_block": 74,
                         "string_double": 44,
                         "string_single": 34,
                         "subscript_expression": 4,
@@ -3880,7 +3595,7 @@
                         "tuple_type": 8,
                         "tuple_type_members": 8,
                         "type_alias_declaration": 70,
-                        "type_annotation": 126,
+                        "type_annotation": 130,
                         "type_arguments": 62,
                         "type_assertion": 2,
                         "type_parameter": 40,
@@ -3901,8 +3616,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 2975,
-                    "total": 2975
+                    "pass": 3027,
+                    "total": 3027
                 },
                 "coverage": {
                     "casesByKind": {
@@ -4132,10 +3847,10 @@
                     "total": 219
                 },
                 "factoryStorage": {
-                    "astMatchPass": 1498,
+                    "astMatchPass": 1524,
                     "casesByKind": {
-                        "_lhs_expression": 37,
-                        "abstract_class_declaration": 3,
+                        "_lhs_expression": 38,
+                        "abstract_class_declaration": 4,
                         "abstract_method_signature_getter": 1,
                         "abstract_method_signature_plain": 2,
                         "ambient_declaration": 12,
@@ -4159,11 +3874,11 @@
                         "catch_clause": 2,
                         "catch_clause_group": 2,
                         "class": 1,
-                        "class_body": 32,
-                        "class_body_member_declaration": 11,
-                        "class_body_member_method": 14,
+                        "class_body": 34,
+                        "class_body_member_declaration": 13,
+                        "class_body_member_method": 15,
                         "class_body_member_method_sig": 1,
-                        "class_declaration": 30,
+                        "class_declaration": 31,
                         "class_heritage": 6,
                         "class_heritage_extends_clause": 6,
                         "class_static_block": 1,
@@ -4208,7 +3923,7 @@
                         "for_in_statement": 2,
                         "for_initializer_block_scoped": 2,
                         "for_statement": 2,
-                        "formal_parameters": 48,
+                        "formal_parameters": 49,
                         "formal_parameters_elements": 31,
                         "formal_parameters_elements_receiver": 3,
                         "formal_parameters_elements_receiver_group": 1,
@@ -4249,8 +3964,10 @@
                         "mapped_type_readonly_token": 1,
                         "mapped_type_type_parameter": 4,
                         "member_expression": 17,
-                        "method_definition_plain": 14,
-                        "method_signature_plain": 9,
+                        "method_definition_getter": 1,
+                        "method_definition_plain": 15,
+                        "method_definition_setter": 1,
+                        "method_signature_plain": 10,
                         "module": 5,
                         "module_block": 5,
                         "named_imports": 2,
@@ -4272,10 +3989,12 @@
                         "pair": 6,
                         "parenthesized_expression": 8,
                         "parenthesized_type": 7,
-                        "private_property_identifier": 1,
-                        "program": 134,
+                        "private_property_identifier": 2,
+                        "program": 136,
                         "property_signature": 16,
-                        "public_field_definition_plain": 9,
+                        "public_field_definition_accessor": 2,
+                        "public_field_definition_accessor_definite": 1,
+                        "public_field_definition_plain": 10,
                         "qualified_identifier": 10,
                         "readonly_type": 4,
                         "receiver_parameter_declaration": 3,
@@ -4286,9 +4005,11 @@
                         "required_parameter": 30,
                         "rest_pattern": 2,
                         "rest_type": 1,
-                        "return_statement": 9,
+                        "return_statement": 10,
                         "satisfies_expression": 2,
-                        "statement_block": 36,
+                        "setter_parameter": 1,
+                        "setter_parameters": 1,
+                        "statement_block": 37,
                         "string_double": 22,
                         "string_single": 17,
                         "subscript_expression": 2,
@@ -4307,7 +4028,7 @@
                         "tuple_type": 4,
                         "tuple_type_members": 4,
                         "type_alias_declaration": 35,
-                        "type_annotation": 63,
+                        "type_annotation": 65,
                         "type_arguments": 31,
                         "type_assertion": 1,
                         "type_parameter": 20,
@@ -4328,8 +4049,8 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 1498,
-                    "total": 1498
+                    "pass": 1524,
+                    "total": 1524
                 },
                 "from": {
                     "casesByKind": {
@@ -4454,7 +4175,9 @@
                         "mapped_type_readonly_token": 1,
                         "mapped_type_type_parameter": 1,
                         "member_expression": 1,
+                        "method_definition_getter": 1,
                         "method_definition_plain": 1,
+                        "method_definition_setter": 1,
                         "method_signature_plain": 1,
                         "module": 1,
                         "module_block": 1,
@@ -4485,6 +4208,8 @@
                         "private_property_identifier": 1,
                         "program": 1,
                         "property_signature": 1,
+                        "public_field_definition_accessor": 1,
+                        "public_field_definition_accessor_definite": 1,
                         "public_field_definition_plain": 1,
                         "qualified_identifier": 1,
                         "readonly_type": 1,
@@ -4499,6 +4224,8 @@
                         "rest_type": 1,
                         "return_statement": 1,
                         "satisfies_expression": 1,
+                        "setter_parameter": 1,
+                        "setter_parameters": 1,
                         "statement_block": 1,
                         "string_double": 1,
                         "string_single": 1,
@@ -4545,22 +4272,22 @@
                     },
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 209,
-                    "total": 209
+                    "pass": 215,
+                    "total": 215
                 },
                 "roundtrip": {
-                    "astMatchPass": 134,
+                    "astMatchPass": 136,
                     "failingKinds": [],
                     "formatDeferredKinds": [],
-                    "pass": 134,
-                    "total": 145
+                    "pass": 136,
+                    "total": 147
                 }
             }
         }
     },
     "totals": {
         "fail": 16,
-        "pass": 28709,
-        "total": 28725
+        "pass": 29136,
+        "total": 29152
     }
 }

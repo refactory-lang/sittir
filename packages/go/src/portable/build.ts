@@ -1465,10 +1465,22 @@ type _I12 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
 	| GoMap['nodes']['type.expression.parenthesized']
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$Slots>
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$303$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303$Slots>
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| GoMap['nodes']['type.expression.unary.underlying'];
@@ -1509,10 +1521,22 @@ type _I13 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| GoMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$Slots>
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$303$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303$Slots>;
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >;
 type _I14 =
 	| ArmInput<PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration'>, declaration_parameter$Slots>
 	| GoMap['nodes']['declaration.parameter'];
@@ -12483,8 +12507,14 @@ const declaration_function$157_parameters$last = (value: declaration_function$Sl
 	}
 };
 type declaration_function$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function']['results']['declaration.parameter'];
 const declaration_function$157_results$1 = (value: declaration_function$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -13584,8 +13614,14 @@ const declaration_function_private$157_parameters$last = (value: declaration_fun
 	}
 };
 type declaration_function_private$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.private']['results']['declaration.parameter'];
 const declaration_function_private$157_results$1 = (value: declaration_function_private$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -14692,8 +14728,14 @@ const declaration_function_public$157_parameters$last = (value: declaration_func
 	}
 };
 type declaration_function_public$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.public']['results']['declaration.parameter'];
 const declaration_function_public$157_results$1 = (value: declaration_function_public$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -15800,8 +15842,14 @@ const declaration_function_signature$157_parameters$last = (
 	}
 };
 type declaration_function_signature$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.signature']['results']['declaration.parameter'];
 const declaration_function_signature$157_results$1 = (value: declaration_function_signature$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -15969,8 +16017,14 @@ const declaration_function_signature_private$157_parameters$last = (
 	}
 };
 type declaration_function_signature_private$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.signature.private']['results']['declaration.parameter'];
 const declaration_function_signature_private$157_results$1 = (
 	value: declaration_function_signature_private$Slots['results']
@@ -16142,8 +16196,14 @@ const declaration_function_signature_public$157_parameters$last = (
 	}
 };
 type declaration_function_signature_public$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.signature.public']['results']['declaration.parameter'];
 const declaration_function_signature_public$157_results$1 = (
 	value: declaration_function_signature_public$Slots['results']
@@ -17110,8 +17170,14 @@ const declaration_member_method$158_receiver = (value: declaration_member_method
 	}
 };
 type declaration_member_method$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method']['results']['declaration.parameter'];
 const declaration_member_method$158_results$1 = (value: declaration_member_method$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -18247,8 +18313,14 @@ const declaration_member_method_private$158_receiver = (value: declaration_membe
 	}
 };
 type declaration_member_method_private$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.private']['results']['declaration.parameter'];
 const declaration_member_method_private$158_results$1 = (value: declaration_member_method_private$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -19395,8 +19467,14 @@ const declaration_member_method_public$158_receiver = (value: declaration_member
 	}
 };
 type declaration_member_method_public$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.public']['results']['declaration.parameter'];
 const declaration_member_method_public$158_results$1 = (value: declaration_member_method_public$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -20555,8 +20633,14 @@ const declaration_member_method_signature$158_receiver = (
 	}
 };
 type declaration_member_method_signature$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature']['results']['declaration.parameter'];
 const declaration_member_method_signature$158_results$1 = (
 	value: declaration_member_method_signature$158$Slots['results']
@@ -20724,8 +20808,14 @@ const declaration_member_method_signature$181_parameters$last = (
 	}
 };
 type declaration_member_method_signature$181_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature']['results']['declaration.parameter'];
 const declaration_member_method_signature$181_results$1 = (
 	value: declaration_member_method_signature$181$Slots['results']
@@ -20899,8 +20989,14 @@ const declaration_member_method_signature_private$158_receiver = (
 	}
 };
 type declaration_member_method_signature_private$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.private']['results']['declaration.parameter'];
 const declaration_member_method_signature_private$158_results$1 = (
 	value: declaration_member_method_signature_private$158$Slots['results']
@@ -21078,8 +21174,14 @@ const declaration_member_method_signature_private$181_parameters$last = (
 	}
 };
 type declaration_member_method_signature_private$181_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.private']['results']['declaration.parameter'];
 const declaration_member_method_signature_private$181_results$1 = (
 	value: declaration_member_method_signature_private$181$Slots['results']
@@ -21257,8 +21359,14 @@ const declaration_member_method_signature_public$158_receiver = (
 	}
 };
 type declaration_member_method_signature_public$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.public']['results']['declaration.parameter'];
 const declaration_member_method_signature_public$158_results$1 = (
 	value: declaration_member_method_signature_public$158$Slots['results']
@@ -21436,8 +21544,14 @@ const declaration_member_method_signature_public$181_parameters$last = (
 	}
 };
 type declaration_member_method_signature_public$181_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.public']['results']['declaration.parameter'];
 const declaration_member_method_signature_public$181_results$1 = (
 	value: declaration_member_method_signature_public$181$Slots['results']
@@ -53057,8 +53171,14 @@ const expression_function$235_parameters$last = (value: expression_function$Slot
 	}
 };
 type expression_function$235_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['expression.function']['results']['declaration.parameter'];
 const expression_function$235_results$1 = (value: expression_function$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -77364,8 +77484,14 @@ const type_expression_function$185_parameters$last = (value: type_expression_fun
 	}
 };
 type type_expression_function$185_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['type.expression.function']['results']['declaration.parameter'];
 const type_expression_function$185_results$1 = (value: type_expression_function$Slots['results']) => {
 	if (typeof value === 'string') {

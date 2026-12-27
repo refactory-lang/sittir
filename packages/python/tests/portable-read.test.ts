@@ -272,10 +272,10 @@ describe('the portable read', () => {
 		['__x', 'x'],
 		['__x_', 'x_'],
 		['___x', '_x']
-	])('reads the mangled name %s as privateName with its stem as the name, and spells __ back', (name, stem) => {
+	])('reads the mangled name %s as private with its stem as the name, and spells __ back', (name, stem) => {
 		const method = `class C:\n    def ${name}(self):\n        pass\n`;
 		const member = `self.${name}\n`;
-		expect(((firstOf(method) as Read).members as readonly Read[])[0]).toMatchObject({ $path: 'declaration.member.method', $modifiers: ['privateName'], name: stem });
+		expect(((firstOf(method) as Read).members as readonly Read[])[0]).toMatchObject({ $path: 'declaration.member.method.private_name', name: stem });
 		expect(firstOf(member)).toEqual({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: stem });
 		for (const source of [method, member]) expect(roundTrip(source)).toBe(source);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: stem }) as never))).toBe(`self.${name}`);

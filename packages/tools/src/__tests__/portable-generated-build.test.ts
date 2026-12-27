@@ -482,7 +482,6 @@ describe('a fixed-text arm builds as its kind id', () => {
 		['typescript', 'type.primitive', 'number'],
 		['typescript', 'expression.meta', 'import.meta'],
 		['typescript', 'expression.meta', 'new.target'],
-		['typescript', 'modifier.visibility', 'private'],
 		['java', 'type.primitive.integral', 'long'],
 		['java', 'type.primitive.floating', 'float']
 	] as const)('%s: %s picks its arm by the text %j its read gives', async (grammar, path, text) => {
@@ -493,7 +492,6 @@ describe('a fixed-text arm builds as its kind id', () => {
 	it.each([
 		['rust', 'type.primitive'],
 		['typescript', 'expression.meta'],
-		['typescript', 'modifier.visibility'],
 		['java', 'type.primitive.integral']
 	] as const)('%s: %s picks its last arm by its text too, so a structure that states none of its texts is refused', async (grammar, path) => {
 		await expect(builtText(grammar, { $path: path })).rejects.toThrow();
@@ -503,10 +501,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 		['python', 'statement.break', 'break'],
 		['python', 'statement.continue', 'continue'],
 		['python', 'clause.import.wildcard', '*'],
-		['typescript', 'clause.case.label.default', 'default'],
-		['typescript', 'modifier.visibility.private', 'private'],
-		['typescript', 'modifier.visibility.protected', 'protected'],
-		['typescript', 'modifier.visibility.public', 'public']
+		['typescript', 'clause.case.label.default', 'default']
 	] as const)('%s: %s takes the text %j its read gives at the root, and builds what its structure builds', async (grammar, path, text) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		expect([engine.render((await textInputAt(engine, path))(text) as never).toString(), await builtText(grammar, { $path: path })]).toEqual([text, text]);
@@ -728,7 +723,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 		['pub(crate) A', 'public.internal', { name: 'A' }, 'pub(crate) A,'],
 		['crate A', 'public.internal', { name: 'A' }, 'pub(crate) A,'],
 		['pub(self) A', 'private', { name: 'A' }, 'pub(self) A,'],
-		['pub(super) A', 'public.parent', { name: 'A' }, 'pub(super) A,'],
+		['pub(super) A', 'public.restricted', { name: 'A', path: 'super' }, 'pub(super) A,'],
 		['pub A = 1', 'public', { name: 'A', value: { $path: 'literal.number.integer', $value: 1 } }, 'pub A = 1,'],
 		['pub A()', 'tuple.public', { name: 'A', fields: [] }, 'pub A(),'],
 		['pub A {}', 'struct.public', { name: 'A', fields: [] }, 'pub A {},'],
@@ -749,7 +744,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 		expect(engine.render(runtime.build(read as Structure) as never).toString().replace(/\s+/g, ' ').trim()).toBe(`enum E { ${variant}, }`);
 	});
 
-	it.each(['public', 'private', 'public.internal', 'public.parent'])('%s refuses a body in its input, as the plain path does', async (path) => {
+	it.each(['public', 'private', 'public.internal'])('%s refuses a body in its input, as the plain path does', async (path) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableOn(engine);
 		const field = { $path: 'declaration.member.field', name: 'x', type: 'u8' };

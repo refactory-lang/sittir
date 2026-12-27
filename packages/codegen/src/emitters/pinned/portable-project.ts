@@ -1,4 +1,4 @@
-import { foldedKindsOf, leftOutWhenEmpty, type PortableSlotRoute } from '@sittir/model/portable-table';
+import { foldedKindsOf, leftOutWhenEmpty, type PortableSlotRoute, type PortableTemplate } from '@sittir/model/portable-table';
 import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@sittir/model/portable-unread';
 import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
 import type { ProjectionArm, ProjectionEmitInput } from '../inputs/portable-project.ts';
@@ -442,7 +442,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			const text = `preset${i}_text`;
 			const contradicts =
 				preset.text === undefined
-					? and([binary(valueKind(id(last)), '!==', t.unaryExpression({ operator: '-', argument: num(1) })), binary(valueKind(id(last)), '!==', num(preset.kind!))])
+					? and([binary(valueKind(id(last)), '!==', t.unaryExpression({ operator: '-', argument: num(1) })), ...[preset.kind!, ...(preset.amongKinds ?? [])].map((kind) => binary(valueKind(id(last)), '!==', num(kind)))])
 					: binary(binary(id(text), '!==', id('undefined')), '&&', not(call(dot(strings(preset.among ?? [preset.text]), 'includes'), id(text))));
 			body.push(...statements);
 			if (preset.text !== undefined) body.push(constant(text, textOf(id(last))));
@@ -726,19 +726,14 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 		}
 		for (const test of built.when) if ('spelled' in test) members.push(pair(test.spelled, test.list === true ? strings([test.value]) : str(test.value)));
 		body.push(constant('structure0', object(...members)));
-		const templates = arm.readable.flatMap((flag) => (built.modifiers[flag]?.template === undefined ? [] : [[flag, built.modifiers[flag]!.template!] as const]));
-		templates.forEach(([flag, template], i) =>
-			body.push(
-				constant(
-					`structure${i + 1}`,
-					ternary(
-						call(dot(id('flags'), 'includes'), str(flag)),
-						call(value('templated'), id(`structure${i}`), str(template.slot), regexOf(t, { source: template.match, flags: 'u' }), strings(template.holes), str(flag)),
-						id(`structure${i}`)
-					)
-				)
-			)
-		);
+		const spelledTemplates: { readonly label: string; readonly template: PortableTemplate; readonly flag?: string }[] = [
+			...arm.readable.flatMap((flag) => (built.modifiers[flag]?.template === undefined ? [] : [{ label: flag, template: built.modifiers[flag]!.template!, flag }])),
+			...(built.template === undefined ? [] : [{ label: arm.path, template: built.template }])
+		];
+		spelledTemplates.forEach(({ label, template, flag }, i) => {
+			const spelled = call(value('templated'), id(`structure${i}`), str(template.slot), regexOf(t, { source: template.match, flags: 'u' }), strings(template.holes), str(label));
+			body.push(constant(`structure${i + 1}`, flag === undefined ? spelled : ternary(call(dot(id('flags'), 'includes'), str(flag)), spelled, id(`structure${i}`))));
+		});
 		const readKeys = armReadsSlots(built);
 		const blank = (accessor: string): boolean => {
 			const kinds = slotFacts.kindsIn(arm.kind, accessor);
@@ -764,12 +759,12 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			}
 		}
 		if (arm.heldSlots.length === 0) {
-			body.push(ret(id(`structure${templates.length}`)));
+			body.push(ret(id(`structure${spelledTemplates.length}`)));
 			return;
 		}
 		if (input.containers.some((container) => container.kinds.includes(arm.kind) && container.held.some((route) => arm.heldSlots.includes(route.name)) && !container.held.every((route) => arm.heldSlots.includes(route.name))))
 			throw new Error(`portable projection: ${arm.path} states only some slots of its container, which the reader doesn't generate yet`);
-		body.push(ret(call(value('withHeld'), id(`structure${templates.length}`), id('held'), ternary(placedFlags, id('undefined'), dot(id('placed'), 'taken')), lambda(readItem(id('item'), 1), 'item'))));
+		body.push(ret(call(value('withHeld'), id(`structure${spelledTemplates.length}`), id('held'), ternary(placedFlags, id('undefined'), dot(id('placed'), 'taken')), lambda(readItem(id('item'), 1), 'item'))));
 	}
 
 	const opaqueMessage = (named: Expression): Expression =>

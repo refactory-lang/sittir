@@ -13,12 +13,5 @@ export namespace Declaration {
 			readonly statements?: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 			// pt only
 		}
-		export namespace Method {
-			export interface Static<G extends GrammarMap, K extends Under<'declaration.member.method.static'> = 'declaration.member.method.static'> extends SubKindOf<V.Declaration.Member.Method<G, K>, 'name'> {
-				// claimed by prt
-				readonly $path: K;
-				readonly name: Slot<G, K, 'name', V.Expression.Any<G> | string>;
-			}
-		}
 	}
 }

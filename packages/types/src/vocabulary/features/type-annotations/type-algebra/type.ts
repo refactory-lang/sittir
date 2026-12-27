@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot, Text } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Type {
 	export namespace Declaration {
@@ -31,22 +31,6 @@ export namespace Type {
 		}
 	}
 	export namespace Expression {
-		export namespace Binary {
-			export namespace Logical {
-				export interface And<G extends GrammarMap, K extends Under<'type.expression.binary.logical.and'> = 'type.expression.binary.logical.and'> extends SubKindOf<V.Type.Expression<G, K>> {
-					// claimed by t
-					readonly $path: K;
-					readonly types: Slot<G, K, 'types', V.Identifier.Any<G> | V.Type.Any<G>>[];
-				}
-			}
-		}
-		export namespace Collection {
-			export interface Object<G extends GrammarMap, K extends Under<'type.expression.collection.object'> = 'type.expression.collection.object'> extends SubKindOf<V.Type.Expression<G, K>> {
-				// claimed by t
-				readonly $path: K;
-				readonly members?: Slot<G, K, 'members', V.Declaration.Any<G>>[];
-			}
-		}
 		export interface Conditional<G extends GrammarMap, K extends Under<'type.expression.conditional'> = 'type.expression.conditional'> extends SubKindOf<V.Type.Expression<G, K>> {
 			// claimed by t
 			readonly $path: K;
@@ -78,11 +62,6 @@ export namespace Type {
 			readonly indexType: Slot<G, K, 'indexType', V.Identifier.Any<G> | V.Type.Any<G>>;
 			readonly objectType: Slot<G, K, 'objectType', V.Identifier.Any<G> | V.Type.Any<G>>;
 		}
-		export interface Unary<G extends GrammarMap, K extends Under<'type.expression.unary'> = 'type.expression.unary'> extends SubKindOf<V.Type.Expression<G, K>> {
-			// claimed by t
-			readonly $path: K;
-			readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-		}
 		export namespace Unary {
 			export interface Keyof<G extends GrammarMap, K extends Under<'type.expression.unary.keyof'> = 'type.expression.unary.keyof'> extends SubKindOf<V.Type.Expression.Unary<G, K>, 'type'> {
 				// claimed by t
@@ -104,12 +83,11 @@ export namespace Type {
 			export type Unique<G extends GrammarMap> = Text<G, 'type.expression.unary.unique'>;
 		}
 	}
-	export type Intersection<G extends GrammarMap> = V.Type.Expression.Binary.Logical.And<G>;
 	export interface Predicate<G extends GrammarMap, K extends Under<'type.predicate'> = 'type.predicate'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t
 		readonly $path: K;
 		readonly parameter?: Slot<G, K, 'parameter', V.Identifier.Any<G> | V.Type.Primitive<G>>;
-		readonly asserts?: Flag;
+		readonly asserts?: Modifier;
 		readonly type?: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
 	}
 	export namespace Primitive {
@@ -125,8 +103,6 @@ export namespace Type {
 		export type Unchecked<G extends GrammarMap> = Text<G, 'type.primitive.unchecked'>;
 		// claimed by t
 		export type Unknown<G extends GrammarMap> = Text<G, 'type.primitive.unknown'>;
-		// claimed by t
-		export type Void<G extends GrammarMap> = Text<G, 'type.primitive.void'>;
 	}
 	export interface Template<G extends GrammarMap, K extends Under<'type.template'> = 'type.template'> extends SubKindOf<V.Type<G, K>> {
 		// claimed by t

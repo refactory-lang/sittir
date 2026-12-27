@@ -210,12 +210,27 @@
 				380
 			]
 		},
+		"declaration.member.method.class.private_name": {
+			"ids": [
+				380
+			]
+		},
+		"declaration.member.method.private_name": {
+			"ids": [
+				380
+			]
+		},
 		"declaration.member.method.special": {
 			"ids": [
 				380
 			]
 		},
 		"declaration.member.method.static": {
+			"ids": [
+				380
+			]
+		},
+		"declaration.member.method.static.private_name": {
 			"ids": [
 				380
 			]
@@ -5574,52 +5589,6 @@
 				]
 			},
 			{
-				"path": "declaration.member.method",
-				"within": [],
-				"test": [
-					{
-						"up": 0,
-						"via": [],
-						"plan": {
-							"op": "match",
-							"pattern": "^__(?<name>.*[^_]_?)$",
-							"slots": {
-								"380": 1
-							}
-						}
-					},
-					{
-						"up": 0,
-						"via": [
-							{
-								"slots": {
-									"380": 3
-								}
-							},
-							{
-								"slots": {
-									"172": 0
-								}
-							},
-							{
-								"slots": {
-									"198": 0
-								},
-								"anchor": "first"
-							}
-						],
-						"plan": {
-							"op": "eq",
-							"text": "self",
-							"self": true
-						}
-					}
-				],
-				"refines": [
-					"declaration.function"
-				]
-			},
-			{
 				"path": "declaration.member.method.special",
 				"within": [],
 				"test": [
@@ -5768,6 +5737,53 @@
 							"slots": {
 								"380": 1
 							}
+						}
+					}
+				],
+				"refines": [
+					"declaration.member.method",
+					"declaration.function"
+				]
+			},
+			{
+				"path": "declaration.member.method.private_name",
+				"within": [],
+				"test": [
+					{
+						"up": 0,
+						"via": [],
+						"plan": {
+							"op": "match",
+							"pattern": "^__(?<name>.*[^_]_?)$",
+							"slots": {
+								"380": 1
+							}
+						}
+					},
+					{
+						"up": 0,
+						"via": [
+							{
+								"slots": {
+									"380": 3
+								}
+							},
+							{
+								"slots": {
+									"172": 0
+								}
+							},
+							{
+								"slots": {
+									"198": 0
+								},
+								"anchor": "first"
+							}
+						],
+						"plan": {
+							"op": "eq",
+							"text": "self",
+							"self": true
 						}
 					}
 				],
@@ -6108,6 +6124,36 @@
 			{
 				"container": 339,
 				"name": "static",
+				"path": "declaration.member.method.static.private_name",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"339": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "staticmethod",
+					"slots": {
+						"326": 0
+					}
+				},
+				"own": {
+					"op": "match",
+					"pattern": "^__(?<name>.*[^_]_?)$",
+					"slots": {
+						"380": 1
+					}
+				},
+				"spelled": {
+					"slots": {
+						"326": 0
+					}
+				}
+			},
+			{
+				"container": 339,
+				"name": "static",
 				"path": "declaration.member.method.static",
 				"slot": "attributes",
 				"items": {
@@ -6121,6 +6167,106 @@
 					"slots": {
 						"326": 0
 					}
+				},
+				"spelled": {
+					"slots": {
+						"326": 0
+					}
+				}
+			},
+			{
+				"container": 339,
+				"name": "class",
+				"path": "declaration.member.method.class.private_name",
+				"slot": "attributes",
+				"items": {
+					"slots": {
+						"339": 0
+					}
+				},
+				"test": {
+					"op": "eq",
+					"text": "classmethod",
+					"slots": {
+						"326": 0
+					}
+				},
+				"own": {
+					"op": "and",
+					"of": [
+						{
+							"op": "child",
+							"slots": {
+								"380": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"172": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"198": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "eq",
+										"text": "cls",
+										"self": true
+									}
+								}
+							}
+						},
+						{
+							"op": "match",
+							"pattern": "^__(?<name>.*[^_]_?)$",
+							"slots": {
+								"380": 1
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"380": 3
+							},
+							"of": {
+								"op": "is",
+								"types": [
+									198
+								],
+								"slots": {
+									"172": 0
+								}
+							}
+						},
+						{
+							"op": "child",
+							"slots": {
+								"380": 3
+							},
+							"of": {
+								"op": "child",
+								"slots": {
+									"172": 0
+								},
+								"of": {
+									"op": "child",
+									"slots": {
+										"198": 0
+									},
+									"anchor": "first",
+									"of": {
+										"op": "is",
+										"types": [
+											1
+										],
+										"self": true
+									}
+								}
+							}
+						}
+					]
 				},
 				"spelled": {
 					"slots": {
@@ -6674,13 +6820,6 @@
 				"op": "present",
 				"slots": {
 					"380": 0
-				}
-			},
-			"privateName": {
-				"op": "match",
-				"pattern": "^__(?<name>.*[^_]_?)$",
-				"slots": {
-					"380": 1
 				}
 			},
 			"override": null
@@ -8362,12 +8501,6 @@
 				},
 				"override": {
 					"kind": 380
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						380
-					]
 				}
 			}
 		},
@@ -8382,12 +8515,6 @@
 				},
 				"override": {
 					"kind": 380
-				},
-				"privateName": {
-					"types": [],
-					"kinds": [
-						380
-					]
 				}
 			}
 		},

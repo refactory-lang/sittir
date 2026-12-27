@@ -448,6 +448,46 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "typescript",
+    "message": "conflict between _property_name, _abstract_property_name on '?' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_property_name",
+          "_abstract_property_name"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_property_name"
+        ],
+        [
+          "_abstract_property_name",
+          "_property_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "'class'",
+          "'{'",
+          "'abstract'",
+          "'export'"
+        ],
+        "lookahead": "'?'",
+        "interpretations": [
+          "_property_name",
+          "_abstract_property_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "typescript",
     "message": "conflict between _property_name, object_properties, object_pattern_properties on '}' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
