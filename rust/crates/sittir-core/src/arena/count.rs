@@ -1760,6 +1760,17 @@ pub(crate) mod tests {
     }
 
     #[test]
+    fn a_tree_without_a_root_gives_back_its_side_record_and_its_source() {
+        use crate::arena::ParsedWriter;
+        let mut arena = ArenaChunks::new(shape);
+        let source = arena.intern("alpha").expect("a source");
+        let mut writer = ParsedWriter::new(&mut arena);
+        let read = writer.open_read(source).expect("its side record");
+        writer.finish(source, None).expect("an end with no root");
+        assert_eq!((arena.freed(read.chunk()), arena.freed(source.chunk())), (true, true), "nobody holds a read without a root");
+    }
+
+    #[test]
     fn a_read_whose_end_finds_no_chunk_gives_back_what_it_placed() {
         use crate::arena::{ParsedWriter, RecordSpace, CHUNK_WORDS, MAX_BUILT_CHUNKS};
         let mut arena = ArenaChunks::new(shape);

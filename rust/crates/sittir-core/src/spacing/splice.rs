@@ -101,11 +101,15 @@ impl Value {
 }
 
 /// How the bytes that pass last end their line, as the template said it: the
-/// node whose own they are, and what it is part of.
+/// node whose own they are, and what it is part of. Where a token passed last
+/// it is `closes`, the changed node whose template wrote the token: a token
+/// the parser added is in the template alone, and the node's bytes may end in
+/// a line comment before it.
 #[derive(Default)]
 struct LineEnd {
     after: Option<NodeIdOrOwnedCoordinate>,
     hold: Option<LineHold>,
+    closes: Option<NodeIdOrOwnedCoordinate>,
 }
 
 /// The sink a changed node's template writes to while the node is written
@@ -412,7 +416,10 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
     /// The writer holds the line end of the bytes copied last, those before
     /// `at`.
     fn end_line(&mut self, at: u32) {
-        let LineEnd { after, hold } = std::mem::take(&mut self.line_end);
+        let LineEnd { after, hold, closes } = std::mem::take(&mut self.line_end);
+        if let Some(closes) = closes {
+            self.w.end_lines_after(closes.at());
+        }
         let mut sides = None;
         if let Some(after) = after {
             self.w.end_lines_after(after.at());
@@ -541,9 +548,18 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         self.drops() && self.value.is_none() && self.trailing == 0 && self.node.span.end == self.span.end
     }
 
+    /// The template of the node is at its end: where a token passed last, the
+    /// node says how the bytes end their line (`LineEnd::closes`).
+    fn close_line(&mut self) {
+        if self.line_end.after.is_none() && self.line_end.hold.is_none() {
+            self.line_end.closes = Some(self.node.at.clone());
+        }
+    }
+
     /// Copies what is left of the slice, and places after it what the
     /// templates of the nodes along its end place there.
     fn finish(&mut self) {
+        self.close_line();
         self.leave_start();
         let run = self.run();
         self.enter_copy();
@@ -561,6 +577,8 @@ impl<'s, 'a, O: Output + ?Sized> Splice<'s, 'a, O> {
         }
         if self.ends() {
             self.finish();
+        } else if self.drops() {
+            self.close_line();
         }
         Ok(())
     }
@@ -982,7 +1000,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     fn end_lines_after(&mut self, coord: NodeIdOrCoordinate<'_>) {
         match self.live() {
             Some(w) => w.end_lines_after(coord),
-            None => self.line_end = LineEnd { after: Some(coord.into()), hold: None },
+            None => self.line_end = LineEnd { after: Some(coord.into()), ..LineEnd::default() },
         }
     }
 

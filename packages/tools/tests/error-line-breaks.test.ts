@@ -93,6 +93,20 @@ describe.each(['object', 'arena'] as const)('a source that does not parse, in %s
 		expect(String(engine.render(root.$trivia.with({ trailing: ['/* d */'] })))).toBe('let x = 1 // c\n/* d */');
 	});
 
+	it.each([
+		['fn f() { ', 'let x = 1 // c', '\n}\n', (file: any) => file.statements()[0].body().statements()[0], (file: any) => file.statements[0].body.statements[0]],
+		['', 'let x = 1 // c;', '\n', (file: any) => file.statements()[0], (file: any) => file.statements[0]],
+		['', 'use a::b // c', '\nfn f() {}\n', (file: any) => file.statements()[0], (file: any) => file.statements[0]]
+	] as const)('starts a new line after a statement that only a token the parser added ends: %s%s', async (before, item, after, itemOf, partOf) => {
+		const engine = await open('rust', '\n');
+		const root = engine.parse(`${before}${item}${after}`);
+		expect(root.$errors.map(({ kind }: { kind: string }) => kind)).toEqual(['missing']);
+		const trailing = ['/* d */'];
+		expect(String(itemOf(root).$trivia.with({ trailing }))).toBe(`${item}\n/* d */`);
+		root.$update((draft: any) => void partOf(draft).$trivia.with({ trailing }));
+		expect(String(root).replace(/\n +/g, '\n')).toBe(`${before}${item}\n/* d */${after}`);
+	});
+
 	it('starts a new line after an ERROR that ends in a line comment, in a side and as a whole file', async () => {
 		const python = await open('python', '\n');
 		const source = 'a = 1\n( x try:\n  a\nelse:\n  b # c';
