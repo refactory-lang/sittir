@@ -1,4 +1,4 @@
-import { type Owned, type Plan, stubAlias, under } from './plan.ts';
+import { composes, type Owned, type Plan, stubAlias, under } from './plan.ts';
 import { AUGMENTATION, FEATURES, SUB_KIND_OF, type Feature, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
 
 export const FEATURES_INDEX = `${FEATURES}/index.ts`;
@@ -64,7 +64,7 @@ export function restatedChecks(p: Plan, composed: ReadonlySet<string>): Readonly
 	const present = (feature: Feature | undefined): boolean => feature === undefined || composed.has(feature.name);
 	return new Map(
 		[...p.kinds.values()]
-			.filter((kind) => kind.restated.length > 0 && present(kind.feature))
+			.filter((kind) => kind.restated.length > 0 && composes(composed, kind))
 			.map((kind) => [kind.path, kind.restated.filter((name) => present(p.owned.get(kind.path)?.get(name)?.feature))] as const)
 			.filter(([, names]) => names.length > 0)
 			.sort(([a], [b]) => byCodepoint(a, b))
@@ -181,8 +181,8 @@ export function augmentation(source: VocabularySource, p: Plan): string {
 	const pathOf = new Map([...p.kinds.values()].map((kind) => [kind.qname, kind.path]));
 	const byName = new Map([...p.kinds.values()].map((kind) => [kind.qname, kind]));
 	const gatedBy = (qname: string, type: string): string => {
-		const feature = byName.get(qname)?.feature;
-		return feature === undefined ? type : `gate.In<G, features.${feature.name}, ${type}>`;
+		const gates = byName.get(qname)?.gates ?? [];
+		return gates.length === 0 ? type : `gate.In<G, ${gates.map(({ name }) => `features.${name}`).join(' & ')}, ${type}>`;
 	};
 	const flagged = [...p.modifiers].filter(([, flags]) => flags.size > 0).sort(([a], [b]) => byCodepoint(a, b));
 	const flagRow = ([path, flags]: readonly [string, ReadonlyMap<string, Feature | undefined>]): string =>
