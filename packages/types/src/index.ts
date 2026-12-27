@@ -16,6 +16,7 @@ export type {
 	QueryPath,
 	QueryPaths,
 	QuerySlotModifiers,
+	QuerySlotPaths,
 	SlotModifierRefusal,
 	SlotModifierTest,
 	ModifierNameOf,

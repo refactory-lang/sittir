@@ -256,7 +256,7 @@ What a `where` callback receives: a Proxy whose members are the accessors of a k
 
 ### `packages/common/src/query.ts::slotsOf`
 
-A kind's query slots by accessor, each its path (`pathOf`), the keyword its row names (`undefined` for a text slot) and that keyword's kind id, read once per table and kind.
+A kind's query slots by accessor, each its path (`pathOf`), the keyword its row names (`undefined` for a text slot) and that keyword's kind id, read once per table and kind. What its accessor reads through comes from the generated `querySlotPaths`, asked then too.
 
 ### `packages/common/src/query.ts::SlotPath`
 
@@ -264,7 +264,7 @@ Where the values of a slot's accessor are: the subject of the slot itself, then 
 
 ### `packages/common/src/query.ts::pathOf`
 
-A slot's path from its row: its own number, keyed by its kind, and the row's `through` steps.
+A slot's path: its own number, keyed by its kind, and the steps `querySlotPaths` gives for it.
 
 ### `packages/common/src/query.ts::heldAt`
 

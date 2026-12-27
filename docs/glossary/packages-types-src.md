@@ -1424,7 +1424,7 @@ The row a node read and a query share for one slot, so the two number a kind's s
 
 ### `packages/types/src/query-plan.ts::QuerySlotPath`
 
-What lets a condition on a slot mean what the slot's accessor returns. The generator stamps it on the slot's row from the model's chain, so the recorder steps through the same nodes the accessor does and neither works them out. The node read has no use for it: it reads one slot of one node.
+What lets a condition on a slot mean what the slot's accessor returns. The generator writes it from the model's chain, as a constant `QuerySlotPaths` returns, so the recorder steps through the same nodes the accessor does and neither works them out.
 
 ### `packages/types/src/query-plan.ts::SelfText`
 
@@ -2523,6 +2523,10 @@ What `ofType` needs of one portable kind or namespace: the kinds it admits, and 
 ### `packages/types/src/query.ts::QueryPaths`
 
 The `queryPaths` hook, a generated `switch` on the path. `undefined` stands for a path the language does not read, and is what a caller's own text gives.
+
+### `packages/types/src/query.ts::QuerySlotPaths`
+
+The `querySlotPaths` hook, a generated `switch` on the kind and the slot's accessor. A query asks it once for each slot of a kind it meets, and no node asks it.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/statement.ts::Statement::Loop`
 

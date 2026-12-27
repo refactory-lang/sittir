@@ -604,6 +604,10 @@ The pinned builders' single-quoted string of `text`: a backslash, a quote, a new
 
 The syntax helpers every emitter that writes a module through the pinned builders shares, over the builders it is given (`pinnedGapsOf` of the pinned engine's): identifiers, member and call expressions, a builder reference under `b`, strings (`stringOf`), numbers, object literals with quoted keys only where a key is no identifier, binary, typeof and ternary expressions, `return`, blocks, `if`, `const` declarations, generic, union and `ReturnType` types, single-parameter arrow functions, `?? []` lists, `$modifiers` tests, one-member object types, `throw new Error`, and a value's kind (`number` or its `$type`). Each writes exactly the node its name says, so two emitters writing the same construct write the same text. Helpers that read an emitter's own input (a path's input type, the `uses` record) stay in that emitter.
 
+### `packages/codegen/src/emitters/pinned/code.ts::alike`
+
+Entries grouped by what they hold, so the keys that answer the same share one `case` body. The groups stand in the order of their first keys.
+
 ### `packages/codegen/src/emitters/pinned/code.ts::Unfit`
 
 An emitter's refusal of one construct of its input: the function or case holding it is not generated, and the emitter reports it instead of failing the module. `pinnedGapsOf` passes it through unchanged, so a refusal raised inside a builder call keeps its own message rather than becoming a `PinnedGap`.

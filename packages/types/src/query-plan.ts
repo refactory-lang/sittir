@@ -32,8 +32,7 @@ export interface QuerySlotPath {
  * One slot of a kind: the accessor a node reads it through, its number (`SlotSubject`), the keyword
  * when the slot holds that keyword's presence (`undefined` otherwise), the key the node stores it under, the keyword's kind id
  * when its storage stamps one, `true` when the slot is an optional preference whose blank arm its accessor reads as `null`,
- * for a slot whose grammar spells a member more than one way, each other spelling mapped to the member its accessor reads,
- * and what the accessor reads through (`QuerySlotPath`).
+ * and, for a slot whose grammar spells a member more than one way, each other spelling mapped to the member its accessor reads.
  */
 export type QuerySlotEntry = readonly [
 	accessor: string,
@@ -42,8 +41,7 @@ export type QuerySlotEntry = readonly [
 	storageKey: string,
 	keywordKind?: number,
 	blank?: true,
-	spellings?: Readonly<Record<string, string>>,
-	through?: QuerySlotPath
+	spellings?: Readonly<Record<string, string>>
 ];
 
 /** The node itself as a condition's subject, in place of a slot: its own text, or its own kind for an `is` leaf. */

@@ -1,7 +1,7 @@
 import type { IsBooleanKeyword } from './keyword-presence.ts';
 import type { CountedHintOf, ModifiersHintOf, NarrowTo, SlotModifiersHintOf, SlotHint, SlotHintsOf } from './node-surface.ts';
 import type { PortableKind, PortableNamespace } from './portable.ts';
-import type { QueryPlan, QuerySlotEntry, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
+import type { QueryPlan, QuerySlotEntry, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
 export type { ItemPlace, QueryPlan, QuerySlotEntry, QuerySlotPath, QuerySubject, SelfText, SlotSubject } from './query-plan.ts';
 
@@ -49,6 +49,9 @@ export interface QuerySlotModifiers {
 	/** Whether a kind held by a slot named `slot`, of any kind, declares `modifier`. */
 	isDeclared(slot: string, modifier: string): boolean;
 }
+
+/** What the accessor of `slot` on a node of `kind` reads through; `undefined` where it returns what the slot holds. */
+export type QuerySlotPaths = (kind: number, slot: string) => QuerySlotPath | undefined;
 
 /** What a language reads at or under a vocabulary path. */
 export interface QueryPath {

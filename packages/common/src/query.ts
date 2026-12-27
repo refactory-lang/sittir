@@ -12,6 +12,7 @@ import type {
 	QueryPlan,
 	QuerySlotModifiers,
 	QuerySlotPath,
+	QuerySlotPaths,
 	QuerySlots,
 	Recorder,
 	SlotRef,
@@ -58,6 +59,7 @@ export interface TreeQuery {
 
 export interface QueryHooks {
 	readonly querySlots: QuerySlots;
+	readonly querySlotPaths: QuerySlotPaths;
 	readonly queryPaths: QueryPaths | undefined;
 	readonly queryModifiers: QueryModifiers | undefined;
 	readonly querySlotModifiers: QuerySlotModifiers | undefined;
@@ -97,7 +99,7 @@ interface Facet {
 const FACET_NAMES = ['$children', '$descendants'] as const;
 
 function facetNames(facet: Facet): readonly string[] {
-	return [...FACET_NAMES, ...slotsOf(facet.context.hooks.querySlots, facet.kind).keys()];
+	return [...FACET_NAMES, ...slotsOf(facet.context.hooks, facet.kind).keys()];
 }
 
 const FACET: ProxyHandler<Facet> = {
@@ -105,7 +107,7 @@ const FACET: ProxyHandler<Facet> = {
 		if (typeof key !== 'string') return undefined;
 		if (key === '$children') return walkView(facet, 1);
 		if (key === '$descendants') return walkView(facet, undefined);
-		if (slotsOf(facet.context.hooks.querySlots, facet.kind).has(key))
+		if (slotsOf(facet.context.hooks, facet.kind).has(key))
 			return view(facet.context, { slot: key, node: facet.node }, []);
 		if (key === 'then') return undefined;
 		return refuse(`query: ${kindLabel(facet.context, facet.kind)} has no slot '${key}'`);
@@ -154,7 +156,7 @@ function heldAt({ subjects, items }: SlotPath, at: number | undefined, test: (su
 	return placed.slice(0, -1).reduceRight((of, subject) => ({ op: 'child', ...subject, of }), test(placed.at(-1)!));
 }
 
-function slotsOf(table: QuerySlots, kind: number): ReadonlyMap<string, QuerySlot> {
+function slotsOf({ querySlots: table, querySlotPaths }: QueryHooks, kind: number): ReadonlyMap<string, QuerySlot> {
 	let byKind = slotTables.get(table);
 	if (byKind === undefined) slotTables.set(table, (byKind = new Map()));
 	let slots = byKind.get(kind);
@@ -165,9 +167,9 @@ function slotsOf(table: QuerySlots, kind: number): ReadonlyMap<string, QuerySlot
 				table[kind] === undefined
 					? NO_SLOTS
 					: new Map(
-							table[kind].map(([accessor, slot, keyword, , keywordKind, , , through]) => [
+							table[kind].map(([accessor, slot, keyword, , keywordKind]) => [
 								accessor,
-								{ path: pathOf(kind, slot, through), keyword, keywordKind }
+								{ path: pathOf(kind, slot, querySlotPaths(kind, accessor)), keyword, keywordKind }
 							])
 						))
 		);
@@ -363,7 +365,7 @@ function* slotEntries(
 
 function viewedItems(context: Context, { slot, node }: { readonly slot: string; readonly node: object }): readonly unknown[] {
 	const items = slotItems(node, slot);
-	const held = slotsOf(context.hooks.querySlots, (node as AnyUntypedNode).$type as number).get(slot);
+	const held = slotsOf(context.hooks, (node as AnyUntypedNode).$type as number).get(slot);
 	return held?.keyword === undefined ? items : items.flatMap((item) => (typeof item === 'number' ? Array.from({ length: item }, () => held.keywordKind) : [item]));
 }
 
@@ -802,7 +804,7 @@ function shapeRef(context: Context, slot: string): SlotRef<string> {
 function recorder(context: Context, kind: number | undefined): Recorder<unknown> {
 	const table = context.hooks.querySlots;
 	const owner = kind === undefined ? 'this grammar' : kindLabel(context, kind);
-	const known = kind === undefined ? undefined : slotsOf(table, kind);
+	const known = kind === undefined ? undefined : slotsOf(context.hooks, kind);
 	const names: ReadonlySet<string> = known === undefined ? everyAccessor(table) : new Set(known.keys());
 	const refFor = (key: string): SlotRef<string> | PresenceRef =>
 		known === undefined || kind === undefined ? shapeRef(context, key) : refOf(context, `${owner}.${key}`, known.get(key)!, kind, key);
