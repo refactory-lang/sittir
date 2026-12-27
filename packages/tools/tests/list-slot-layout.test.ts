@@ -44,13 +44,13 @@ function at<T>(items: readonly T[], index: number): T {
 
 const nine = () => rs.build.integerLiteral('9');
 
-describe("a list slot's separator gaps take the options' class, whatever its source spells", () => {
+describe("a list slot's separator gaps take the options' class, whatever its source spells, and its brackets keep their text", () => {
 	it.each([
 		['let a = [1,2,3];\n', '[1, 2, 3]', '[1, 2, 9, 3]'],
 		['let a = [1, 2, 3];\n', '[1, 2, 3]', '[1, 2, 9, 3]'],
 		['let a = [1,\n    2,\n    3];\n', '[1, 2, 3]', '[1, 2, 9, 3]'],
 		['let a = [1\n    , 2\n    , 3];\n', '[1, 2, 3]', '[1, 2, 9, 3]'],
-		['let a = [\n    1,\n    2,\n    3,\n];\n', '[1, 2, 3,]', '[1, 2, 9, 3,]'],
+		['let a = [\n    1,\n    2,\n    3,\n];\n', '[1, 2, 3,]', '[\n    1, 2, 9, 3,\n]'],
 		['let a = [1, 2, 3,\n    4];\n', '[1, 2, 3, 4]', '[1, 2, 9, 3, 4]']
 	])('rust %j snapshots in the options\' class, and so does an item inserted after its second', (source, snapshot, inserted) => {
 		const array = rustArray(source);
@@ -64,7 +64,7 @@ describe("a list slot's separator gaps take the options' class, whatever its sou
 		const other = rustArray('let a = [1,2,3];\nlet b = [\n    4,\n    5,\n];\n', 1);
 		const [four, five] = [at(elementsOf(other), 0), at(elementsOf(other), 1)];
 		const two = at(elementsOf(one), 1);
-		expect(other.$with.elements(four, two, five).$render()).toBe('[4, 2, 5,]');
+		expect(other.$with.elements(four, two, five).$render()).toBe('[\n    4, 2, 5,\n]');
 		expect(one.$with.elements(...elementsOf(one), five).$render()).toBe('[1, 2, 3, 5]');
 	});
 });

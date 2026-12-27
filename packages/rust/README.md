@@ -129,7 +129,7 @@ rs.render(fn).toString(); // "fn f() {\n\ta;\n}"
 
 ## Editing a parsed tree
 
-`$with` replaces one slot of a parsed node. The edited node renders its own text, and a node the edit did not touch renders the bytes it was read from.
+`$with` replaces one slot of a parsed node. Only what the edit changed is written: everything else renders the bytes it was read from.
 
 ```ts
 import rust from '@sittir/rust';
@@ -137,7 +137,7 @@ import rust from '@sittir/rust';
 using rs = await rust.createEngine();
 
 const fn = rs.parse('fn  a( ) { 1 }\n').statements().find((statement) => rs.is.functionItem(statement));
-fn?.$with.name(rs.build.identifier('b')).$render(); // "fn b( ) { 1 }"
+fn?.$with.name(rs.build.identifier('b')).$render(); // "fn  b( ) { 1 }"
 ```
 
 ## Guards and kinds
