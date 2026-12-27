@@ -9,13 +9,13 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
 | [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | built, except the node's own text and `some` |
+| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built; the node's own text and `some` aren't |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
 | [8. Edits in a loop](#8-edits-in-a-loop) | not built |
 | [9. How a query runs](#9-how-a-query-runs) | the walk and the slot tests run in Rust; the rest is planned |
-| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with four known differences |
+| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with five known differences |
 | [11. Later](#11-later) | |
 | [12. What must hold](#12-what-must-hold) | |
 
@@ -91,8 +91,8 @@ ids.where('x');                                       // the whole text
 ids.where(/^get/);
 functions.where(f => f.name.match(/^_/).and(f.name.match(/^__/).not()));
 functions.where(f => f.parameters.some(p => p.name.eq('x')));
-classBodies.where(b => b.members.count().gt(3));
-argumentLists.where(l => l.arguments.at(0).eq('x'));
+classes.where(c => c.members.count().gt(3));
+calls.where(c => c.arguments.at(0).eq('x'));
 ```
 
 A condition is recorded: the function gets a stand-in for the node, calls its tests and returns the result. It runs once per kind, not once per node, and anew for each call of `where`, so a value from outside is the one it had at that call. A condition that can't be right is refused when the view is made, or, where the kinds aren't known yet, at the first node of the kind.
@@ -110,7 +110,6 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
-- **A list node that fills a slot is one item,** as in the slot's view. A call's `arguments` holds one, the list, and its items are asked of that list's own slot.
 - **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
@@ -262,7 +261,8 @@ Rust tests conditions for code that was read. The portable guards test the same 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
-- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages.
+- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages;
+- a word the grammar spells in more than one way, as the prefix of python's `UR'a'`: JavaScript reads the one spelling its accessor returns, `ur`, and Rust the text as it is written, which is right.
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 

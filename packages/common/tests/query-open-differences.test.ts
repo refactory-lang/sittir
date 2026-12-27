@@ -1,7 +1,9 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import type { QueryPlan } from '@sittir/types';
+import python from '@sittir/python';
 import rust from '@sittir/rust';
 import typescript from '@sittir/typescript';
+import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
 import { createEngine } from '../src/create-engine.ts';
@@ -9,7 +11,7 @@ import { Delimiter, nodeAddressOf, treeOf } from '../src/utils.ts';
 import { conditionReads, readRowsOf, type ReadRows } from './support/probed.ts';
 import { slotSubjects } from './support/slot-subjects.ts';
 
-const [rustRows, typescriptRows] = [readRowsOf('rust', rustHooks.querySlots), readRowsOf('typescript', typescriptHooks.querySlots)];
+const [pythonRows, rustRows, typescriptRows] = [readRowsOf('python', pythonHooks.querySlots), readRowsOf('rust', rustHooks.querySlots), readRowsOf('typescript', typescriptHooks.querySlots)];
 
 // The cases where the native evaluator and the JavaScript one answer a plan
 // differently today. Each test states today's answers, so the change that
@@ -28,9 +30,11 @@ const answersOf = (rows: ReadRows, node: { readonly $type: number }, plan: Query
 });
 
 describe.each(['arena', 'object'] as const)('where the evaluators still differ, in %s storage', async (nodeStorage) => {
+	const py = await createEngine(python, { nodeStorage });
 	const rs = await createEngine(rust, { nodeStorage });
 	const ts = await createEngine(typescript, { nodeStorage });
 	afterAll(() => {
+		py.dispose();
 		rs.dispose();
 		ts.dispose();
 	});
@@ -42,6 +46,13 @@ describe.each(['arena', 'object'] as const)('where the evaluators still differ, 
 		const trailing: QueryPlan = { op: 'delimiter', delimiter: Delimiter.Trailing };
 		expect(answersOf(rustRows, firstOf(root, rs.kinds.Arguments), trailing)).toEqual({ native: false, javascript: true });
 		expect(answersOf(rustRows, firstOf(root, rs.kinds.ArgumentsElements), trailing), 'on the list itself both read them').toEqual({ native: true, javascript: true });
+	});
+
+	it('a word the grammar spells in more than one way is read as written natively, and in JavaScript as the spelling its accessor returns', () => {
+		const node = firstOf(py.parse("UR'a'\n"), py.kinds.StringStart);
+		const prefix = slotSubjects(pythonHooks.querySlots)(py.kinds.StringStart, 'prefix');
+		expect(answersOf(pythonRows, node, { op: 'eq', ...prefix, text: 'UR' })).toEqual({ native: true, javascript: false });
+		expect(answersOf(pythonRows, node, { op: 'eq', ...prefix, text: 'ur' })).toEqual({ native: false, javascript: true });
 	});
 
 	it('a unit of no width has its fixed text, except natively in object storage, where it is empty', () => {
