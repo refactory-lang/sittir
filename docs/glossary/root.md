@@ -533,7 +533,7 @@ The regen's wasm step: sittir's `parser.wasm` from the sources `generate` just w
 ### `packages/codegen/src/run-codegen.ts::skipTsChain`
 
 ```text
-/** Skip the auto transpile + tree-sitter generate chain that --all normally runs. */
+/** Skip the auto transpile + tree-sitter generate chain that --all normally runs. Refused where the grammar has changed since the parser was generated. */
 ```
 
 ### `packages/codegen/src/run-codegen.ts::buildNative`

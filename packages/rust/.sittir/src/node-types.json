@@ -3546,7 +3546,7 @@
           }
         ]
       },
-      "extern_modifier": {
+      "extern": {
         "multiple": false,
         "required": true,
         "types": [

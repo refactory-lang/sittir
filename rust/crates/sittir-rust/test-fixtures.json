@@ -72444,7 +72444,7 @@
               }
             ]
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 233
           },
           "_unsafe": false
@@ -72462,7 +72462,7 @@
             "$type": 195,
             "_declarations": []
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 233,
             "_abi": {
               "$type": 329,
@@ -72486,7 +72486,7 @@
             "$type": 195,
             "_declarations": []
           },
-          "_extern_modifier": {
+          "_extern": {
             "$type": 233,
             "_abi": {
               "$type": 329,
@@ -72512,7 +72512,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(source_file statements: (foreign_mod_item extern_modifier: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier))))))))) statements: (foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)) statements: (foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)))",
+    "expectedReparseTree": "(source_file statements: (foreign_mod_item extern: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier))))))))) statements: (foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)) statements: (foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list)))",
     "expectedSourceOut": "\nextern {\n  pub fn napi_module_register(mod_: *mut napi_module);\n}\n\nextern \"C\" {}\n\nunsafe extern \"C\" {}\n",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -72575,7 +72575,7 @@
           }
         ]
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 233
       },
       "_unsafe": false
@@ -72586,7 +72586,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier)))))))))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier) body: (declaration_list declarations: (function_signature_item visibility_modifier: (visibility_modifier (visibility_modifier_public)) name: (identifier) parameters: (parameters elements: (parameters_elements item: (attributed_parameter (parameter name: (identifier) type: (pointer_type_mutable writable: (mutable_specifier) type: (identifier)))))))))",
     "expectedSourceOut": "extern {\n  pub fn napi_module_register(mod_: *mut napi_module);\n}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -72604,7 +72604,7 @@
         "$type": 195,
         "_declarations": []
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 233,
         "_abi": {
           "$type": 329,
@@ -72628,7 +72628,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
     "expectedSourceOut": "extern \"C\" {}",
     "grammar": "rust",
     "kind": "roundtrip",
@@ -72646,7 +72646,7 @@
         "$type": 195,
         "_declarations": []
       },
-      "_extern_modifier": {
+      "_extern": {
         "$type": 233,
         "_abi": {
           "$type": 329,
@@ -72670,7 +72670,7 @@
   },
   {
     "edits": [],
-    "expectedReparseTree": "(foreign_mod_item extern_modifier: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
+    "expectedReparseTree": "(foreign_mod_item extern: (extern_modifier abi: (string_literal string_open: (string_open) elements: (string_content))) body: (declaration_list))",
     "expectedSourceOut": "unsafe extern \"C\" {}",
     "grammar": "rust",
     "kind": "roundtrip",

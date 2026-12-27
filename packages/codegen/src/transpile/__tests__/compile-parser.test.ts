@@ -3,8 +3,8 @@ import { join, posix, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
-import { treeSitterToolchain } from '../tree-sitter-cli.ts';
+import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
+import { runTreeSitterCli, treeSitterToolchain } from '../tree-sitter-cli.ts';
 import { sittirDirOf } from '../../grammars.ts';
 import { sha256 } from '../../util/content-hash.ts';
 import { languageAt, treeParser } from '../../engine-loader.ts';
@@ -31,6 +31,24 @@ function copyOfPython(name: string): { readonly dir: string; readonly sittir: st
 	cpSync(sittirDirOf({ dir: pythonDir }), sittirDirOf({ dir }), { recursive: true });
 	return { dir, sittir: sittirDirOf({ dir }) };
 }
+
+describe('generatedFromCurrentGrammar', () => {
+	it('is so until the grammar names a field anew, and once the parser is generated again', () => {
+		const dir = join(tmpRoot, 'renamed-field');
+		const sittir = sittirDirOf({ dir });
+		mkdirSync(sittir, { recursive: true });
+		writeFileSync(join(sittir, 'package.json'), '{ "type": "module" }\n');
+		const write = (field: string): void => writeFileSync(join(sittir, 'grammar.js'), `export default grammar({ name: 'mini', rules: { source: ($) => field('${field}', $.word), word: () => /[a-z]+/ } });\n`);
+		write('extern_modifier');
+		expect(generatedFromCurrentGrammar(dir)).toBe(false);
+		runTreeSitterCli(['generate', '--no-parser'], sittir, 'pipe');
+		expect(generatedFromCurrentGrammar(dir)).toBe(true);
+		write('extern');
+		expect(generatedFromCurrentGrammar(dir)).toBe(false);
+		runTreeSitterCli(['generate', '--no-parser'], sittir, 'pipe');
+		expect(generatedFromCurrentGrammar(dir)).toBe(true);
+	}, 60_000);
+});
 
 describe('ensureParserWasm', () => {
 	it('builds parser.wasm from the generated sources when it is missing', () => {

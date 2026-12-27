@@ -11,7 +11,7 @@ import { portableModuleInputsOf } from './emitters/projection-input.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
-import { GrammarDiagnosticError, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping } from './compiler/diagnostics/grammar-diagnostics.ts';
+import { GrammarDiagnosticError, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping, fromStaleParser } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { blockedRecords, formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { EmitHaltedError } from './types/diagnostics.ts';
@@ -542,6 +542,14 @@ export async function runFullRegen(opts: CodegenOptions): Promise<NodeMap> {
 	return withInternalCodegenRun(() => runFullRegenInternal(opts));
 }
 
+async function refuseParserOfAnotherGrammar(grammar: string): Promise<void> {
+	const { generatedFromCurrentGrammar } = await import('./transpile/compile-parser.ts');
+	const { dir } = grammarPackage(grammar);
+	if (generatedFromCurrentGrammar(dir)) return;
+	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf({ dir }), 'parser.wasm')), 'the grammar and its bindings have changed since it was generated');
+	throw new GrammarDiagnosticError([stale], [stale]);
+}
+
 async function runFullRegenInternal(opts: CodegenOptions): Promise<NodeMap> {
 	const { grammar, skipTsChain, transpile, tsGenerate } = opts;
 	const read = sourceFingerprint(grammar);
@@ -553,7 +561,7 @@ async function runFullRegenInternal(opts: CodegenOptions): Promise<NodeMap> {
 		console.log(`  → ${transpileOverrides({ package: pkg }).outputPath}`);
 		await runTreeSitterGenerate(pkg);
 		await compileParsers(grammar, pkg);
-	}
+	} else if (skipTsChain && !transpile && !tsGenerate) await refuseParserOfAnotherGrammar(grammar);
 
 	return runCodegenInternal(opts, read);
 }
