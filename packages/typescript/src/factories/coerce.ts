@@ -436,7 +436,6 @@ function _resolve_import_specifiers(v: unknown, where: string): any {
 
 function _resolve4(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -561,7 +560,6 @@ function _resolve_variable_declarator(v: unknown, where: string): any {
 
 function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -955,7 +953,6 @@ function _resolve11(v: unknown, where: string): any {
 
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2069,7 +2066,6 @@ function _resolve26(v: unknown, where: string): any {
 
 function _resolve27(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2177,7 +2173,6 @@ function _resolve30(v: unknown, where: string): any {
 
 function _resolve31(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2225,7 +2220,6 @@ function _resolve31(v: unknown, where: string): any {
 
 function _resolve32(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3026,7 +3020,6 @@ function _resolve_enum_body_elements(v: unknown, where: string): any {
 
 function _resolve_accessibility_modifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3386,7 +3379,6 @@ function _resolve47(v: unknown, where: string): any {
 
 function _resolve48(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4383,7 +4375,6 @@ function _resolve59(v: unknown, where: string): any {
 
 function _resolve60(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4622,7 +4613,6 @@ function _resolve62(v: unknown, where: string): any {
 
 function _resolve63(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4912,7 +4902,6 @@ function _resolve66(v: unknown, where: string): any {
 
 function _resolve67(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5155,7 +5144,6 @@ function _resolve_setter_parameters(v: unknown, where: string): any {
 
 function _resolve69(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

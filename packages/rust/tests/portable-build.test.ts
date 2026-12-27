@@ -10,6 +10,8 @@ const render = (node: unknown): string => String(runtime.engine.render(node as n
 const fn = { $path: 'declaration.function', name: 'f', parameters: [], statements: [] };
 const parameter = (type: unknown) => ({ $path: 'declaration.parameter', name: 'x', type });
 
+type Structure = Parameters<typeof runtime.build>[0];
+
 describe('the portable build through the strict table', () => {
 	it("reads a function's and a method's block as their statements and the expression they end with, and builds the block from them", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
@@ -172,5 +174,15 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'expression.call.member', callee: field, arguments: [] }))).toBe('a.b()');
 		const variant = { $path: 'declaration.member.enum_member.tuple', name: 'B', fields: [{ $path: 'declaration.member.field', type: 'T' }] };
 		expect(render(runtime.build({ $path: 'declaration.type.enum', name: 'O', members: [variant] }))).toBe('enum O {\n    B(T),\n}');
+	});
+
+	it('builds a macro call that ends in a semicolon by itself as its statement, and a file and a function take that node', () => {
+		const file = runtime.read(runtime.engine.parse('a!();')) as { readonly statements: readonly Structure[] };
+		const [call] = file.statements;
+		const alone = runtime.build(call!);
+		expect(render(alone)).toBe('a!();');
+		expect(render(runtime.build({ $path: 'file', statements: [alone] } as never))).toBe(render(runtime.build(file as never)));
+		const holding = (statement: unknown): string => render(runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: [statement] } as never));
+		expect(holding(alone)).toBe(holding(call));
 	});
 });

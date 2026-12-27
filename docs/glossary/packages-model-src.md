@@ -12,21 +12,11 @@ Whether a choice's arms require a slot: no node an arm admits with the slot fill
 
 ### `packages/model/src/arms.ts::armAdmits`
 
-Whether an arm admits every node that fills at least `least` and at most `most`: the arm's needed slots are all in `least`, and it holds every slot in `most`. With `least` alone it answers for the one node that fills exactly those slots, as the run-time arm check (`armMisfit`) asks. `armsLostBy` asks it for all the nodes of an arm at once, whatever optional slots they fill.
+Whether an arm admits a node that fills exactly the slots in `filled`: the slots the arm needs are all among them, and the arm holds each of them. The run-time arm check asks it (`armMisfit`).
 
 ### `packages/model/src/arms.ts::armsAfter`
 
-The slots a node fills once a setter has set one of them. Emptying a slot takes that slot away. Filling one keeps, of the others, only those some arm holding the slot also holds, so setting a slot of another arm gives that arm. Codegen's `armCrossingClears` reads it for the slots a setter clears, and the run-time `refuseLostArm` for the slots an edited node would fill, so both follow one rule.
-
-### `packages/model/src/arms.ts::armsLostBy`
-
-Whether setting a slot can take a node from an arm to no arm: `emptied` by a value that does not fill it, `filled` by one that does. A node of an arm fills at least the slots the arm needs and at most the slots it holds, so the rule asks whether one arm admits that whole range once the slot is set (`armsAfter`, `armAdmits`). Emptying is safe for an arm that does not need the slot, and filling for an arm that holds it. A setter for which this answers no needs no check. Where several arms admit the range only between them it answers yes, and the setter then has a check that never refuses.
-
-`beside` names the one other slot that tells: every arm holding the slot needs it, and a node of another arm that fills it still has an arm once the slot is set. A node that fills `beside` therefore keeps an arm. go's field declaration keeps an arm on `type` when `names` is filled. It is absent where no one slot tells.
-
-### `packages/model/src/arms.ts::ArmLoss`
-
-What `armsLostBy` answers: `emptied`, `filled` and, for a slot whose filling can lose the arm, `beside`.
+The slots a node fills once a setter has set one of them. Emptying a slot takes that slot away. Filling one keeps, of the others, only those some arm holding the slot also holds, so setting a slot of another arm gives that arm. Codegen's `armCrossingClears` reads it for the slots a setter clears.
 
 ### `packages/model/src/blank-arm.ts::BLANK_KIND_ID`
 
@@ -604,7 +594,7 @@ Whether a route that reads only the kinds `reads` lists keeps a seat's values wh
 
 ### `packages/model/src/portable-seats.ts::wrapperSeats`
 
-The seats a built wrapper takes. A seat whose innermost container holds slots of its own (python's decorated definition, typescript's labeled statement, rust's attributed items) says where the wrapper goes: its kind is the seat's holder (`at[0]`) and its chain is the seat's without that container. A list seat (`many`) is no wrapper. The build reads these only where it places a node already built, so a portable structure never reaches them.
+The seats a built wrapper takes. A seat is a wrapper's when its innermost container holds slots of its own (python's decorated definition, typescript's labeled statement, rust's attributed items) or sets a modifier on a kind the seat holds (typescript's ambient declaration, rust's inner attribute), under the same condition by which `modifierSeatsOf` builds that container at the root. Its chain is the seat's without that container, and its kind is the seat's holder (`at[0]`). Where one builder makes the container inside another node (`through`), the kind is that node's, the container's `holder`: rust's `a!();` built alone is the `expression_statement`, not the terminated form it holds. A list seat (`many`) is no wrapper. The build reads these only where it places a node already built, so a portable structure never reaches them.
 
 ### `packages/model/src/portable-seats.ts::kindsWithWrappers`
 
@@ -2970,6 +2960,10 @@ Whether the container flattens its slot.
 ### `packages/model/src/portable-table.ts::PortableContainer::through`
 
 The keys the container passes through.
+
+### `packages/model/src/portable-table.ts::PortableContainer::holder`
+
+The kind of the node the builder returns, on a container it makes inside that node (`through`): `expressionStatement.terminated` returns an `expression_statement`. `wrapperSeats` reads it to seat such a node once built.
 
 ### `packages/model/src/portable-table.ts::PortableSeat::texts`
 

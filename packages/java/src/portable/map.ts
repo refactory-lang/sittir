@@ -17514,6 +17514,7 @@ export interface JavaMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly wrappers: {};
 	readonly tails: {
 		readonly 'argument.named': {
 			readonly value: {

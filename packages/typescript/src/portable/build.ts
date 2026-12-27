@@ -4,10 +4,12 @@ import type {
 	ArmInput,
 	BuildInput,
 	PathInput,
+	StatedInput,
 	StructureInput,
 	TailInput,
 	Text,
-	Unmapped
+	Unmapped,
+	WrappedBuild
 } from '@sittir/types/vocabulary';
 import type { TypeScriptMap, Pair$472 } from './map.js';
 import type { NarrowingMember, SupertypeSurface } from '@sittir/types';
@@ -13537,7 +13539,7 @@ const clause_case_switch$232_labels$only = (
 	if (item === undefined) return undefined;
 	return clause_case_switch$232_labels(item);
 };
-type clause_case_switch$232_statements$Item = _I5;
+type clause_case_switch$232_statements$Item = _I5 | TypeScriptMap['wrappers']['clause.case.switch']['statements'];
 const clause_case_switch$232_statements = (value: clause_case_switch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -13586,7 +13588,7 @@ const clause_case_switch$232_statements = (value: clause_case_switch$Slots['stat
 				value,
 				[
 					209, 210, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 248, 251, 253, 304,
-					313, 314, 315, 319, 321, 324
+					312, 313, 314, 315, 319, 321, 324
 				]
 			)
 		)
@@ -14117,7 +14119,7 @@ const clause_case_switch$232_statements = (value: clause_case_switch$Slots['stat
 			return unbuilt('clause.case.switch.statements', value);
 	}
 };
-type clause_case_switch$233_statements$Item = _I5;
+type clause_case_switch$233_statements$Item = _I5 | TypeScriptMap['wrappers']['clause.case.switch']['statements'];
 const clause_case_switch$233_statements = (value: clause_case_switch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -14166,7 +14168,7 @@ const clause_case_switch$233_statements = (value: clause_case_switch$Slots['stat
 				value,
 				[
 					209, 210, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 248, 251, 253, 304,
-					313, 314, 315, 319, 321, 324
+					312, 313, 314, 315, 319, 321, 324
 				]
 			)
 		)
@@ -14729,7 +14731,7 @@ const clause_catch$234_name = (value: clause_catch$Slots['name']) => {
 			return unbuilt('clause.catch.name', value);
 	}
 };
-type clause_catch$234_statements$Item = _I7;
+type clause_catch$234_statements$Item = _I7 | TypeScriptMap['wrappers']['clause.catch']['statements'];
 const clause_catch$234_statements = (value: clause_catch$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -14778,8 +14780,8 @@ const clause_catch$234_statements = (value: clause_catch$Slots['statements']) =>
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -16612,7 +16614,7 @@ const declaration_function$251_returnType = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.returnType', value);
 	}
 };
-type declaration_function$251_statements$Item = _I7;
+type declaration_function$251_statements$Item = _I7 | TypeScriptMap['wrappers']['declaration.function']['statements'];
 const declaration_function$251_statements = (value: declaration_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -16661,8 +16663,8 @@ const declaration_function$251_statements = (value: declaration_function$Slots['
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -17706,7 +17708,7 @@ const declaration_function$253_returnType = (value: declaration_function$Slots['
 			return unbuilt('declaration.function.returnType', value);
 	}
 };
-type declaration_function$253_statements$Item = _I7;
+type declaration_function$253_statements$Item = _I7 | TypeScriptMap['wrappers']['declaration.function']['statements'];
 const declaration_function$253_statements = (value: declaration_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -17755,8 +17757,8 @@ const declaration_function$253_statements = (value: declaration_function$Slots['
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -19568,7 +19570,9 @@ const declaration_member_accessor_getter$484_name$computedPropertyName = (value:
 			);
 	}
 };
-type declaration_member_accessor_getter$484_statements$Item = _I7;
+type declaration_member_accessor_getter$484_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter']['statements'];
 const declaration_member_accessor_getter$484_statements = (
 	value: declaration_member_accessor_getter$Slots['statements']
 ) => {
@@ -19619,8 +19623,8 @@ const declaration_member_accessor_getter$484_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -20883,7 +20887,9 @@ const declaration_member_accessor_getter_private$484_name$computedPropertyName =
 			);
 	}
 };
-type declaration_member_accessor_getter_private$484_statements$Item = _I7;
+type declaration_member_accessor_getter_private$484_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter.private']['statements'];
 const declaration_member_accessor_getter_private$484_statements = (
 	value: declaration_member_accessor_getter_private$Slots['statements']
 ) => {
@@ -20934,8 +20940,8 @@ const declaration_member_accessor_getter_private$484_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -22201,7 +22207,9 @@ const declaration_member_accessor_getter_protected$484_name$computedPropertyName
 			);
 	}
 };
-type declaration_member_accessor_getter_protected$484_statements$Item = _I7;
+type declaration_member_accessor_getter_protected$484_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter.protected']['statements'];
 const declaration_member_accessor_getter_protected$484_statements = (
 	value: declaration_member_accessor_getter_protected$Slots['statements']
 ) => {
@@ -22252,8 +22260,8 @@ const declaration_member_accessor_getter_protected$484_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -23519,7 +23527,9 @@ const declaration_member_accessor_getter_public$484_name$computedPropertyName = 
 			);
 	}
 };
-type declaration_member_accessor_getter_public$484_statements$Item = _I7;
+type declaration_member_accessor_getter_public$484_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.getter.public']['statements'];
 const declaration_member_accessor_getter_public$484_statements = (
 	value: declaration_member_accessor_getter_public$Slots['statements']
 ) => {
@@ -23570,8 +23580,8 @@ const declaration_member_accessor_getter_public$484_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -29944,7 +29954,9 @@ const declaration_member_accessor_setter$485_parameter = (
 			return unbuilt('declaration.member.accessor.setter.parameter', value);
 	}
 };
-type declaration_member_accessor_setter$485_statements$Item = _I7;
+type declaration_member_accessor_setter$485_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter']['statements'];
 const declaration_member_accessor_setter$485_statements = (
 	value: declaration_member_accessor_setter$Slots['statements']
 ) => {
@@ -29995,8 +30007,8 @@ const declaration_member_accessor_setter$485_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -31072,7 +31084,9 @@ const declaration_member_accessor_setter_private$485_parameter = (
 			return unbuilt('declaration.member.accessor.setter.private.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_private$485_statements$Item = _I7;
+type declaration_member_accessor_setter_private$485_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter.private']['statements'];
 const declaration_member_accessor_setter_private$485_statements = (
 	value: declaration_member_accessor_setter_private$Slots['statements']
 ) => {
@@ -31123,8 +31137,8 @@ const declaration_member_accessor_setter_private$485_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -32200,7 +32214,9 @@ const declaration_member_accessor_setter_protected$485_parameter = (
 			return unbuilt('declaration.member.accessor.setter.protected.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_protected$485_statements$Item = _I7;
+type declaration_member_accessor_setter_protected$485_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter.protected']['statements'];
 const declaration_member_accessor_setter_protected$485_statements = (
 	value: declaration_member_accessor_setter_protected$Slots['statements']
 ) => {
@@ -32251,8 +32267,8 @@ const declaration_member_accessor_setter_protected$485_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -33328,7 +33344,9 @@ const declaration_member_accessor_setter_public$485_parameter = (
 			return unbuilt('declaration.member.accessor.setter.public.parameter', value);
 	}
 };
-type declaration_member_accessor_setter_public$485_statements$Item = _I7;
+type declaration_member_accessor_setter_public$485_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.accessor.setter.public']['statements'];
 const declaration_member_accessor_setter_public$485_statements = (
 	value: declaration_member_accessor_setter_public$Slots['statements']
 ) => {
@@ -33379,8 +33397,8 @@ const declaration_member_accessor_setter_public$485_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -37578,7 +37596,9 @@ const declaration_member_constructor$408_parameters = (value: declaration_member
 			return unbuilt('declaration.member.constructor.parameters', value);
 	}
 };
-type declaration_member_constructor$408_statements$Item = _I7;
+type declaration_member_constructor$408_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor']['statements'];
 const declaration_member_constructor$408_statements = (value: declaration_member_constructor$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -37627,8 +37647,8 @@ const declaration_member_constructor$408_statements = (value: declaration_member
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -38293,7 +38313,9 @@ const declaration_member_constructor_private$408_parameters = (
 			return unbuilt('declaration.member.constructor.private.parameters', value);
 	}
 };
-type declaration_member_constructor_private$408_statements$Item = _I7;
+type declaration_member_constructor_private$408_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor.private']['statements'];
 const declaration_member_constructor_private$408_statements = (
 	value: declaration_member_constructor_private$Slots['statements']
 ) => {
@@ -38344,8 +38366,8 @@ const declaration_member_constructor_private$408_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -39011,7 +39033,9 @@ const declaration_member_constructor_protected$408_parameters = (
 			return unbuilt('declaration.member.constructor.protected.parameters', value);
 	}
 };
-type declaration_member_constructor_protected$408_statements$Item = _I7;
+type declaration_member_constructor_protected$408_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor.protected']['statements'];
 const declaration_member_constructor_protected$408_statements = (
 	value: declaration_member_constructor_protected$Slots['statements']
 ) => {
@@ -39062,8 +39086,8 @@ const declaration_member_constructor_protected$408_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -39729,7 +39753,9 @@ const declaration_member_constructor_public$408_parameters = (
 			return unbuilt('declaration.member.constructor.public.parameters', value);
 	}
 };
-type declaration_member_constructor_public$408_statements$Item = _I7;
+type declaration_member_constructor_public$408_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.constructor.public']['statements'];
 const declaration_member_constructor_public$408_statements = (
 	value: declaration_member_constructor_public$Slots['statements']
 ) => {
@@ -39780,8 +39806,8 @@ const declaration_member_constructor_public$408_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -56990,7 +57016,9 @@ const declaration_member_method$483_returnType = (value: declaration_member_meth
 			return unbuilt('declaration.member.method.returnType', value);
 	}
 };
-type declaration_member_method$483_statements$Item = _I7;
+type declaration_member_method$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method']['statements'];
 const declaration_member_method$483_statements = (value: declaration_member_method$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -57039,8 +57067,8 @@ const declaration_member_method$483_statements = (value: declaration_member_meth
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -58490,7 +58518,9 @@ const declaration_member_method_private$483_returnType = (
 			return unbuilt('declaration.member.method.private.returnType', value);
 	}
 };
-type declaration_member_method_private$483_statements$Item = _I7;
+type declaration_member_method_private$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.private']['statements'];
 const declaration_member_method_private$483_statements = (
 	value: declaration_member_method_private$Slots['statements']
 ) => {
@@ -58541,8 +58571,8 @@ const declaration_member_method_private$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -60009,7 +60039,9 @@ const declaration_member_method_protected$483_returnType = (
 			return unbuilt('declaration.member.method.protected.returnType', value);
 	}
 };
-type declaration_member_method_protected$483_statements$Item = _I7;
+type declaration_member_method_protected$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.protected']['statements'];
 const declaration_member_method_protected$483_statements = (
 	value: declaration_member_method_protected$Slots['statements']
 ) => {
@@ -60060,8 +60092,8 @@ const declaration_member_method_protected$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -61509,7 +61541,9 @@ const declaration_member_method_public$483_returnType = (
 			return unbuilt('declaration.member.method.public.returnType', value);
 	}
 };
-type declaration_member_method_public$483_statements$Item = _I7;
+type declaration_member_method_public$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.public']['statements'];
 const declaration_member_method_public$483_statements = (
 	value: declaration_member_method_public$Slots['statements']
 ) => {
@@ -61560,8 +61594,8 @@ const declaration_member_method_public$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -72708,7 +72742,9 @@ const declaration_member_method_static$483_returnType = (
 			return unbuilt('declaration.member.method.static.returnType', value);
 	}
 };
-type declaration_member_method_static$483_statements$Item = _I7;
+type declaration_member_method_static$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static']['statements'];
 const declaration_member_method_static$483_statements = (
 	value: declaration_member_method_static$Slots['statements']
 ) => {
@@ -72759,8 +72795,8 @@ const declaration_member_method_static$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -74229,7 +74265,9 @@ const declaration_member_method_static_private$483_returnType = (
 			return unbuilt('declaration.member.method.static.private.returnType', value);
 	}
 };
-type declaration_member_method_static_private$483_statements$Item = _I7;
+type declaration_member_method_static_private$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static.private']['statements'];
 const declaration_member_method_static_private$483_statements = (
 	value: declaration_member_method_static_private$Slots['statements']
 ) => {
@@ -74280,8 +74318,8 @@ const declaration_member_method_static_private$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -75751,7 +75789,9 @@ const declaration_member_method_static_protected$483_returnType = (
 			return unbuilt('declaration.member.method.static.protected.returnType', value);
 	}
 };
-type declaration_member_method_static_protected$483_statements$Item = _I7;
+type declaration_member_method_static_protected$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static.protected']['statements'];
 const declaration_member_method_static_protected$483_statements = (
 	value: declaration_member_method_static_protected$Slots['statements']
 ) => {
@@ -75802,8 +75842,8 @@ const declaration_member_method_static_protected$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -77273,7 +77313,9 @@ const declaration_member_method_static_public$483_returnType = (
 			return unbuilt('declaration.member.method.static.public.returnType', value);
 	}
 };
-type declaration_member_method_static_public$483_statements$Item = _I7;
+type declaration_member_method_static_public$483_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.method.static.public']['statements'];
 const declaration_member_method_static_public$483_statements = (
 	value: declaration_member_method_static_public$Slots['statements']
 ) => {
@@ -77324,8 +77366,8 @@ const declaration_member_method_static_public$483_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -86811,7 +86853,9 @@ const declaration_member_signature_index$367_type = (value: declaration_member_s
 			return unbuilt('declaration.member.signature.index.type', value);
 	}
 };
-type declaration_member_static_block$291_statements$Item = _I7;
+type declaration_member_static_block$291_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.member.static_block']['statements'];
 const declaration_member_static_block$291_statements = (value: declaration_member_static_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -86860,8 +86904,8 @@ const declaration_member_static_block$291_statements = (value: declaration_membe
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -87500,7 +87544,7 @@ const declaration_module$315_name = (value: declaration_module$315_name$Item) =>
 			return unbuilt('declaration.module.name', value);
 	}
 };
-type declaration_module$315_statements$Item = _I7;
+type declaration_module$315_statements$Item = _I7 | TypeScriptMap['wrappers']['declaration.module']['statements'];
 const declaration_module$315_statements = (value: declaration_module$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -87549,8 +87593,8 @@ const declaration_module$315_statements = (value: declaration_module$Slots['stat
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -88189,7 +88233,9 @@ const declaration_module_external$314_name = (value: declaration_module_external
 			return unbuilt('declaration.module.external.name', value);
 	}
 };
-type declaration_module_external$314_statements$Item = _I7;
+type declaration_module_external$314_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.module.external']['statements'];
 const declaration_module_external$314_statements = (value: declaration_module_external$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -88238,8 +88284,8 @@ const declaration_module_external$314_statements = (value: declaration_module_ex
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 388, 413, 414, 415, 432, 490, 491, 500, 501, 502,
-					503, 504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 388, 413, 414, 415, 432, 490, 491, 500, 501,
+					502, 503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -88844,7 +88890,9 @@ const declaration_module_external$314_statements = (value: declaration_module_ex
 			return unbuilt('declaration.module.external.statements', value);
 	}
 };
-type declaration_module_global$388_statements$Item = _I7;
+type declaration_module_global$388_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['declaration.module.global']['statements'];
 const declaration_module_global$388_statements = (value: declaration_module_global$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -88893,8 +88941,8 @@ const declaration_module_global$388_statements = (value: declaration_module_glob
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -99800,7 +99848,9 @@ const declaration_type_class$248_implements$1 = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.implements', value);
 	}
 };
-type declaration_type_class$248_members$item$Item = _I29;
+type declaration_type_class$248_members$item$Item =
+	| _I29
+	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$248_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -100669,7 +100719,9 @@ const declaration_type_class$313_implements$1 = (value: declaration_type_class$S
 			return unbuilt('declaration.type.class.implements', value);
 	}
 };
-type declaration_type_class$313_members$item$Item = _I29;
+type declaration_type_class$313_members$item$Item =
+	| _I29
+	| TypeScriptMap['wrappers']['declaration.type.class']['members'];
 const declaration_type_class$313_members$item = (value: declaration_type_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -136987,7 +137039,7 @@ const expression_class$247_implements$1 = (value: expression_class$Slots['implem
 			return unbuilt('expression.class.implements', value);
 	}
 };
-type expression_class$247_members$item$Item = _I29;
+type expression_class$247_members$item$Item = _I29 | TypeScriptMap['wrappers']['expression.class']['members'];
 const expression_class$247_members$item = (value: expression_class$Slots['members']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -139249,7 +139301,7 @@ const expression_function$250_returnType = (value: expression_function$Slots['re
 			return unbuilt('expression.function.returnType', value);
 	}
 };
-type expression_function$250_statements$Item = _I7;
+type expression_function$250_statements$Item = _I7 | TypeScriptMap['wrappers']['expression.function']['statements'];
 const expression_function$250_statements = (value: expression_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -139298,8 +139350,8 @@ const expression_function$250_statements = (value: expression_function$Slots['st
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -140321,7 +140373,7 @@ const expression_function$252_returnType = (value: expression_function$Slots['re
 			return unbuilt('expression.function.returnType', value);
 	}
 };
-type expression_function$252_statements$Item = _I7;
+type expression_function$252_statements$Item = _I7 | TypeScriptMap['wrappers']['expression.function']['statements'];
 const expression_function$252_statements = (value: expression_function$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -140370,8 +140422,8 @@ const expression_function$252_statements = (value: expression_function$Slots['st
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -142698,7 +142750,7 @@ const expression_lambda$254_returnType = (value: expression_lambda$Slots['return
 			return unbuilt('expression.lambda.returnType', value);
 	}
 };
-type expression_lambda$254_statements$Item = _I7;
+type expression_lambda$254_statements$Item = _I7 | TypeScriptMap['wrappers']['expression.lambda']['statements'];
 const expression_lambda$254_statements = (value: expression_lambda$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -142747,8 +142799,8 @@ const expression_lambda$254_statements = (value: expression_lambda$Slots['statem
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -149383,7 +149435,7 @@ const file$192_shebang = (value: file$192_shebang$Item) => {
 	if (value === null || typeof value !== 'object') return unbuilt('file.shebang', value);
 	throw new Error('file.shebang takes no structure');
 };
-type file$192_statements$Item = _I7;
+type file$192_statements$Item = _I7 | TypeScriptMap['wrappers']['file']['statements'];
 const file$192_statements = (value: file$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -149432,8 +149484,8 @@ const file$192_statements = (value: file$Slots['statements']) => {
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -151992,7 +152044,7 @@ const statement_block$213_label = (value: statement_block$213_label$Item) => {
 			return unbuilt('statement.block.label', value);
 	}
 };
-type statement_block$213_statements$Item = _I7;
+type statement_block$213_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.block']['statements'];
 const statement_block$213_statements = (value: statement_block$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -152041,8 +152093,8 @@ const statement_block$213_statements = (value: statement_block$Slots['statements
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -152925,7 +152977,7 @@ const statement_export$506_attributes = (value: statement_export$Slots['attribut
 			return unbuilt('statement.export.attributes', value);
 	}
 };
-type statement_export$506_declaration$Item = _I63;
+type statement_export$506_declaration$Item = _I63 | TypeScriptMap['wrappers']['statement.export']['declaration'];
 const statement_export$506_declaration = (value: statement_export$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.export.declaration', value);
@@ -152934,7 +152986,7 @@ const statement_export$506_declaration = (value: statement_export$Slots['declara
 		return unnumbered('statement.export.declaration', Number.isSafeInteger(value) ? 'integer' : 'float');
 	}
 	if (isNode(value)) {
-		if (seated(value, [209, 210, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 490, 491])) return value;
+		if (seated(value, [209, 210, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 490, 491])) return value;
 		if (seated(value, [388])) return b.ambientDeclaration(value);
 		return unseated('statement.export.declaration', value);
 	}
@@ -153840,7 +153892,7 @@ const statement_export_default$507_declaration = (value: statement_export_defaul
 			return unbuilt('statement.export.default.declaration', value);
 	}
 };
-type statement_if$215_alternative$Item = _I7;
+type statement_if$215_alternative$Item = _I7 | TypeScriptMap['wrappers']['statement.if']['alternative'];
 const statement_if$215_alternative = (value: statement_if$Slots['alternative']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -153889,8 +153941,8 @@ const statement_if$215_alternative = (value: statement_if$Slots['alternative']) 
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -154535,7 +154587,7 @@ const statement_if$215_condition = (value: statement_if$Slots['condition']) => {
 			return unbuilt('statement.if.condition', value);
 	}
 };
-type statement_if$215_statements$Item = _I7;
+type statement_if$215_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.if']['statements'];
 const statement_if$215_statements = (value: statement_if$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -154584,8 +154636,8 @@ const statement_if$215_statements = (value: statement_if$Slots['statements']) =>
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -156886,7 +156938,9 @@ const statement_loop_counted$217_label = (value: statement_loop_counted$217_labe
 			return unbuilt('statement.loop.counted.label', value);
 	}
 };
-type statement_loop_counted$217_statements$Item = _I7;
+type statement_loop_counted$217_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.counted']['statements'];
 const statement_loop_counted$217_statements = (value: statement_loop_counted$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -156935,8 +156989,8 @@ const statement_loop_counted$217_statements = (value: statement_loop_counted$Slo
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -157589,7 +157643,9 @@ const statement_loop_do_while$221_label = (value: statement_loop_do_while$221_la
 			return unbuilt('statement.loop.do_while.label', value);
 	}
 };
-type statement_loop_do_while$221_statements$Item = _I7;
+type statement_loop_do_while$221_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.do_while']['statements'];
 const statement_loop_do_while$221_statements = (value: statement_loop_do_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -157638,8 +157694,8 @@ const statement_loop_do_while$221_statements = (value: statement_loop_do_while$S
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -158624,7 +158680,9 @@ const statement_loop_for_each$218_label = (value: statement_loop_for_each$218_la
 			return unbuilt('statement.loop.for_each.label', value);
 	}
 };
-type statement_loop_for_each$218_statements$Item = _I7;
+type statement_loop_for_each$218_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.for_each']['statements'];
 const statement_loop_for_each$218_statements = (value: statement_loop_for_each$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -158673,8 +158731,8 @@ const statement_loop_for_each$218_statements = (value: statement_loop_for_each$S
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -159738,7 +159796,9 @@ const statement_loop_for_each_enumerate$218_label = (value: statement_loop_for_e
 			return unbuilt('statement.loop.for_each.enumerate.label', value);
 	}
 };
-type statement_loop_for_each_enumerate$218_statements$Item = _I7;
+type statement_loop_for_each_enumerate$218_statements$Item =
+	| _I7
+	| TypeScriptMap['wrappers']['statement.loop.for_each.enumerate']['statements'];
 const statement_loop_for_each_enumerate$218_statements = (
 	value: statement_loop_for_each_enumerate$Slots['statements']
 ) => {
@@ -159789,8 +159849,8 @@ const statement_loop_for_each_enumerate$218_statements = (
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -160523,7 +160583,7 @@ const statement_loop_while$220_label = (value: statement_loop_while$220_label$It
 			return unbuilt('statement.loop.while.label', value);
 	}
 };
-type statement_loop_while$220_statements$Item = _I7;
+type statement_loop_while$220_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.loop.while']['statements'];
 const statement_loop_while$220_statements = (value: statement_loop_while$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -160572,8 +160632,8 @@ const statement_loop_while$220_statements = (value: statement_loop_while$Slots['
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -162437,7 +162497,7 @@ const statement_throw$228_expression = (value: statement_throw$Slots['expression
 			return unbuilt('statement.throw.expression', value);
 	}
 };
-type statement_try$222_finalizer$Item = _I7;
+type statement_try$222_finalizer$Item = _I7 | TypeScriptMap['wrappers']['statement.try']['finalizer'];
 const statement_try$222_finalizer = (value: statement_try$Slots['finalizer']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -162486,8 +162546,8 @@ const statement_try$222_finalizer = (value: statement_try$Slots['finalizer']) =>
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -163122,7 +163182,7 @@ const statement_try$222_handlers$only = (
 	if (item === undefined) return undefined;
 	return statement_try$222_handlers(item);
 };
-type statement_try$222_statements$Item = _I7;
+type statement_try$222_statements$Item = _I7 | TypeScriptMap['wrappers']['statement.try']['statements'];
 const statement_try$222_statements = (value: statement_try$Slots['statements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -163171,8 +163231,8 @@ const statement_try$222_statements = (value: statement_try$Slots['statements']) 
 				value,
 				[
 					193, 198, 200, 207, 209, 210, 211, 213, 215, 216, 217, 218, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229,
-					230, 248, 251, 253, 304, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502, 503,
-					504, 505, 506, 507
+					230, 248, 251, 253, 304, 312, 313, 314, 315, 317, 319, 321, 324, 413, 414, 415, 432, 490, 491, 500, 501, 502,
+					503, 504, 505, 506, 507
 				]
 			)
 		)
@@ -183681,9 +183741,26 @@ const declaration_export_namespace = (
 	refuseOtherPath('declaration.export.namespace', input);
 	return declaration_export_namespace$194(input);
 };
-const declaration_function = (
+function declaration_function<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.generatorFunctionDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.functionDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >;
+function declaration_function(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function'>, declaration_function$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.function', input);
 	if ((input.$modifiers ?? []).includes('generator') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function$253(input);
@@ -183695,17 +183772,42 @@ const declaration_function = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_function$251(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.function: no seat of the root sets the modifiers it states');
-};
-const declaration_function_signature = (
+}
+
+function declaration_function_signature<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.functionSignature>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_function_signature(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.function.signature'>, declaration_function_signature$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.function.signature', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_function_signature$304(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_function_signature$304(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.function.signature: no seat of the root sets the modifiers it states');
-};
-const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.import.alias'>) => {
+}
+
+function declaration_import_alias<const I>(
+	input: StatedInput<I, PathInput<TypeScriptMap, 'declaration.import.alias'>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.importAliasEntityName>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.importAliasExternalModuleReference>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >;
+function declaration_import_alias(input: PathInput<TypeScriptMap, 'declaration.import.alias'>) {
 	refuseOtherPath('declaration.import.alias', input);
 	if (input.name !== undefined && input.path !== undefined && input.module === undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_import_alias$490(input);
@@ -183717,7 +183819,8 @@ const declaration_import_alias = (input: PathInput<TypeScriptMap, 'declaration.i
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_import_alias$491(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.import.alias: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_import_clause = (
 	input: PathInput<TypeScriptMap, 'declaration.import.clause'>
 ): ReturnType<typeof b.importClause> => {
@@ -183736,46 +183839,119 @@ const declaration_import_specifier = (
 	refuseOtherPath('declaration.import.specifier', input);
 	return declaration_import_specifier$205(input);
 };
-const declaration_member_accessor_getter = (
+function declaration_member_accessor_getter<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>, declaration_member_accessor_getter$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter'>,
 		declaration_member_accessor_getter$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter', 'attributes');
-	return declaration_member_accessor_getter$484(input);
-};
-const declaration_member_accessor_getter_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter$484(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter$484(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter$484_attributes)
+	});
+}
+
+function declaration_member_accessor_getter_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
+			declaration_member_accessor_getter_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.private'>,
 		declaration_member_accessor_getter_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter.private', 'attributes');
-	return declaration_member_accessor_getter_private$484(input);
-};
-const declaration_member_accessor_getter_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_private$484(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter_private$484(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_private$484_attributes)
+	});
+}
+
+function declaration_member_accessor_getter_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
+			declaration_member_accessor_getter_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.protected'>,
 		declaration_member_accessor_getter_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter.protected', 'attributes');
-	return declaration_member_accessor_getter_protected$484(input);
-};
-const declaration_member_accessor_getter_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_protected$484(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter_protected$484(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_protected$484_attributes)
+	});
+}
+
+function declaration_member_accessor_getter_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
+			declaration_member_accessor_getter_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionGetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_getter_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.public'>,
 		declaration_member_accessor_getter_public$Slots
 	>
-): ReturnType<typeof b.methodDefinitionGetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.getter.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.getter.public', 'attributes');
-	return declaration_member_accessor_getter_public$484(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_getter_public$484(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_getter_public$484(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_getter_public$484_attributes)
+	});
+}
+
 const declaration_member_accessor_getter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.getter.signature'>,
@@ -183848,46 +184024,119 @@ const declaration_member_accessor_getter_signature_public = (
 	refuseOtherPath('declaration.member.accessor.getter.signature.public', input);
 	return declaration_member_accessor_getter_signature_public$487(input);
 };
-const declaration_member_accessor_setter = (
+function declaration_member_accessor_setter<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>, declaration_member_accessor_setter$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter'>,
 		declaration_member_accessor_setter$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter', 'attributes');
-	return declaration_member_accessor_setter$485(input);
-};
-const declaration_member_accessor_setter_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter$485(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter$485(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter$485_attributes)
+	});
+}
+
+function declaration_member_accessor_setter_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
+			declaration_member_accessor_setter_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.private'>,
 		declaration_member_accessor_setter_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter.private', 'attributes');
-	return declaration_member_accessor_setter_private$485(input);
-};
-const declaration_member_accessor_setter_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_private$485(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter_private$485(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_private$485_attributes)
+	});
+}
+
+function declaration_member_accessor_setter_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
+			declaration_member_accessor_setter_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.protected'>,
 		declaration_member_accessor_setter_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter.protected', 'attributes');
-	return declaration_member_accessor_setter_protected$485(input);
-};
-const declaration_member_accessor_setter_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_protected$485(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter_protected$485(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_protected$485_attributes)
+	});
+}
+
+function declaration_member_accessor_setter_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
+			declaration_member_accessor_setter_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionSetter>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_accessor_setter_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.public'>,
 		declaration_member_accessor_setter_public$Slots
 	>
-): ReturnType<typeof b.methodDefinitionSetter> => {
+) {
 	refuseOtherPath('declaration.member.accessor.setter.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.accessor.setter.public', 'attributes');
-	return declaration_member_accessor_setter_public$485(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_accessor_setter_public$485(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_accessor_setter_public$485(input),
+		decorators: (input.attributes ?? []).map(declaration_member_accessor_setter_public$485_attributes)
+	});
+}
+
 const declaration_member_accessor_setter_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.accessor.setter.signature'>,
@@ -184171,40 +184420,104 @@ const declaration_member_field_signature_public = (
 	refuseOtherPath('declaration.member.field.signature.public', input);
 	return declaration_member_field_signature_public$361(input);
 };
-const declaration_member_method = (
+function declaration_member_method<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method'>, declaration_member_method$Slots>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method', 'attributes');
-	return declaration_member_method$483(input);
-};
-const declaration_member_method_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method$483_attributes)
+	});
+}
+
+function declaration_member_method_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.private'>, declaration_member_method_private$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.private'>,
 		declaration_member_method_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.private', 'attributes');
-	return declaration_member_method_private$483(input);
-};
-const declaration_member_method_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_private$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_private$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_private$483_attributes)
+	});
+}
+
+function declaration_member_method_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.protected'>, declaration_member_method_protected$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.protected'>,
 		declaration_member_method_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.protected', 'attributes');
-	return declaration_member_method_protected$483(input);
-};
-const declaration_member_method_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_protected$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_protected$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_protected$483_attributes)
+	});
+}
+
+function declaration_member_method_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_public(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.public'>, declaration_member_method_public$Slots>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.public', 'attributes');
-	return declaration_member_method_public$483(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_public$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_public$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_public$483_attributes)
+	});
+}
+
 const declaration_member_method_signature = (
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.signature'>,
@@ -184313,43 +184626,116 @@ const declaration_member_method_signature_static_public = (
 	refuseOtherPath('declaration.member.method.signature.static.public', input);
 	return declaration_member_method_signature_static_public$486(input);
 };
-const declaration_member_method_static = (
+function declaration_member_method_static<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.method.static'>, declaration_member_method_static$Slots>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static', 'attributes');
-	return declaration_member_method_static$483(input);
-};
-const declaration_member_method_static_private = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static$483_attributes)
+	});
+}
+
+function declaration_member_method_static_private<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
+			declaration_member_method_static_private$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_private(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.private'>,
 		declaration_member_method_static_private$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static.private', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static.private', 'attributes');
-	return declaration_member_method_static_private$483(input);
-};
-const declaration_member_method_static_protected = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_private$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static_private$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static_private$483_attributes)
+	});
+}
+
+function declaration_member_method_static_protected<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
+			declaration_member_method_static_protected$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_protected(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.protected'>,
 		declaration_member_method_static_protected$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static.protected', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static.protected', 'attributes');
-	return declaration_member_method_static_protected$483(input);
-};
-const declaration_member_method_static_public = (
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_protected$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static_protected$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static_protected$483_attributes)
+	});
+}
+
+function declaration_member_method_static_public<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
+			declaration_member_method_static_public$Slots
+		>
+	>
+): WrappedBuild<
+	I,
+	'attributes',
+	never,
+	ReturnType<typeof b.methodDefinitionPlain>,
+	ReturnType<typeof b.classBodyMemberMethod>
+>;
+function declaration_member_method_static_public(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.member.method.static.public'>,
 		declaration_member_method_static_public$Slots
 	>
-): ReturnType<typeof b.methodDefinitionPlain> => {
+) {
 	refuseOtherPath('declaration.member.method.static.public', input);
-	if (input.attributes !== undefined) return unrouted('declaration.member.method.static.public', 'attributes');
-	return declaration_member_method_static_public$483(input);
-};
+	if ((input.attributes ?? []).length === 0) return declaration_member_method_static_public$483(input);
+	return b.classBodyMemberMethod({
+		methodDefinition: declaration_member_method_static_public$483(input),
+		decorators: (input.attributes ?? []).map(declaration_member_method_static_public$483_attributes)
+	});
+}
+
 const declaration_member_property = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.member.property'>, declaration_member_property$Slots>
 ): ReturnType<typeof b.publicFieldDefinitionAccessor> => {
@@ -184461,42 +184847,75 @@ const declaration_member_static_block = (
 	refuseOtherPath('declaration.member.static_block', input);
 	return declaration_member_static_block$291(input);
 };
-const declaration_module = (
-	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>
-) => {
+function declaration_module<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.internalModule>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_module(input: ArmInput<PathInput<TypeScriptMap, 'declaration.module'>, declaration_module$Slots>) {
 	refuseOtherPath('declaration.module', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module$315(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module$315(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module: no seat of the root sets the modifiers it states');
-};
-const declaration_module_external = (
+}
+
+function declaration_module_external<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.module>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_module_external(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.external'>, declaration_module_external$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.module.external', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_external$314(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_external$314(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module.external: no seat of the root sets the modifiers it states');
-};
-const declaration_module_global = (
+}
+
+function declaration_module_global<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.globalModuleDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_module_global(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.module.global'>, declaration_module_global$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.module.global', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_module_global$388(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_module_global$388(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.module.global: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_parameter_receiver = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.parameter.receiver'>, declaration_parameter_receiver$Slots>
 ): ReturnType<typeof b.receiverParameterDeclaration> => {
 	refuseOtherPath('declaration.parameter.receiver', input);
 	return declaration_parameter_receiver$513(input);
 };
-const declaration_type_class = (
+function declaration_type_class<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>>
+):
+	| WrappedBuild<
+			I,
+			never,
+			'ambient',
+			ReturnType<typeof b.abstractClassDeclaration>,
+			ReturnType<typeof b.ambientDeclaration>
+	  >
+	| WrappedBuild<I, never, 'ambient', ReturnType<typeof b.classDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_type_class(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.class'>, declaration_type_class$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.class', input);
 	if ((input.$modifiers ?? []).includes('abstract') && input.name !== undefined) {
 		if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_class$313(input);
@@ -184508,73 +184927,127 @@ const declaration_type_class = (
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_class$248(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.class: no seat of the root sets the modifiers it states');
-};
-const declaration_type_enum = (
+}
+
+function declaration_type_enum<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.enumDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_type_enum(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.enum'>, declaration_type_enum$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.enum', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_enum$321(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_enum$321(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.enum: no seat of the root sets the modifiers it states');
-};
-const declaration_type_interface = (
+}
+
+function declaration_type_interface<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.interfaceDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_interface(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.interface'>, declaration_type_interface$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.interface', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_interface$319(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_interface$319(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.interface: no seat of the root sets the modifiers it states');
-};
-const declaration_type_type_alias = (
+}
+
+function declaration_type_type_alias<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
+	>
+): WrappedBuild<
+	I,
+	never,
+	'ambient',
+	ReturnType<typeof b.typeAliasDeclaration>,
+	ReturnType<typeof b.ambientDeclaration>
+>;
+function declaration_type_type_alias(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type.type_alias'>, declaration_type_type_alias$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.type.type_alias', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_type_type_alias$324(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_type_type_alias$324(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.type.type_alias: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_type_parameter = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
 	return declaration_type_parameter$363(input);
 };
-const declaration_variable_constant = (
+function declaration_variable_constant<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_constant(
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.constant'>, declaration_variable_constant$Slots>
-) => {
+) {
 	refuseOtherPath('declaration.variable.constant', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_constant$210(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_constant$210(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.constant: no seat of the root sets the modifiers it states');
-};
+}
+
 const declaration_variable_pattern = (
 	input: ArmInput<PathInput<TypeScriptMap, 'declaration.variable.pattern'>, declaration_variable_pattern$Slots>
 ): ReturnType<typeof b.variableDeclaratorPlain> => {
 	refuseOtherPath('declaration.variable.pattern', input);
 	return declaration_variable_pattern$443(input);
 };
-const declaration_variable_reassignable = (
+function declaration_variable_reassignable<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'declaration.variable.reassignable'>, declaration_variable_reassignable$Slots>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.lexicalDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_reassignable(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable'>,
 		declaration_variable_reassignable$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.variable.reassignable', input);
 	if (!(input.$modifiers ?? []).includes('ambient')) return declaration_variable_reassignable$210(input);
 	if ((input.$modifiers ?? []).includes('ambient'))
 		return b.ambientDeclaration(declaration_variable_reassignable$210(withoutFlags(input, ['ambient'])));
 	throw new Error('declaration.variable.reassignable: no seat of the root sets the modifiers it states');
-};
-const declaration_variable_reassignable_function_scoped = (
+}
+
+function declaration_variable_reassignable_function_scoped<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<
+			PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
+			declaration_variable_reassignable_function_scoped$Slots
+		>
+	>
+): WrappedBuild<I, never, 'ambient', ReturnType<typeof b.variableDeclaration>, ReturnType<typeof b.ambientDeclaration>>;
+function declaration_variable_reassignable_function_scoped(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'declaration.variable.reassignable.function_scoped'>,
 		declaration_variable_reassignable_function_scoped$Slots
 	>
-) => {
+) {
 	refuseOtherPath('declaration.variable.reassignable.function_scoped', input);
 	if (!(input.$modifiers ?? []).includes('ambient'))
 		return declaration_variable_reassignable_function_scoped$209(input);
@@ -184585,7 +185058,8 @@ const declaration_variable_reassignable_function_scoped = (
 	throw new Error(
 		'declaration.variable.reassignable.function_scoped: no seat of the root sets the modifiers it states'
 	);
-};
+}
+
 const element_pair = (
 	input: ArmInput<PathInput<TypeScriptMap, 'element.pair'>, element_pair$Slots>
 ): Built$Pair.Bound => {
@@ -185392,13 +185866,18 @@ const pattern_expression_collection_object = (
 	refuseOtherPath('pattern.expression.collection.object', input);
 	return pattern_expression_collection_object$241(input);
 };
-const statement_block = (
-	input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>
-): ReturnType<typeof b.statementBlock> => {
+function statement_block<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.statementBlock>, ReturnType<typeof b.labeledStatement>>;
+function statement_block(input: ArmInput<PathInput<TypeScriptMap, 'statement.block'>, statement_block$Slots>) {
 	refuseOtherPath('statement.block', input);
-	if (input.label !== undefined) return unrouted('statement.block', 'label');
-	return statement_block$213(input);
-};
+	if (input.label === undefined) return statement_block$213(input);
+	return b.labeledStatement({
+		body: statement_block$213(input),
+		label: input.label === undefined ? missing('statement.block.label') : statement_block$213_label(input.label)
+	});
+}
+
 const statement_break = (input: PathInput<TypeScriptMap, 'statement.break'>): ReturnType<typeof b.breakStatement> => {
 	refuseOtherPath('statement.break', input);
 	return statement_break$224(input);
@@ -185507,44 +185986,95 @@ const statement_labeled = (
 	refuseOtherPath('statement.labeled', input);
 	return statement_labeled$230(input);
 };
-const statement_loop_counted = (
+function statement_loop_counted<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_counted(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.counted'>, statement_loop_counted$Slots>
-): ReturnType<typeof b.forStatement> => {
+) {
 	refuseOtherPath('statement.loop.counted', input);
-	if (input.label !== undefined) return unrouted('statement.loop.counted', 'label');
-	return statement_loop_counted$217(input);
-};
-const statement_loop_do_while = (
+	if (input.label === undefined) return statement_loop_counted$217(input);
+	return b.labeledStatement({
+		body: statement_loop_counted$217(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.counted.label')
+				: statement_loop_counted$217_label(input.label)
+	});
+}
+
+function statement_loop_do_while<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.doStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_do_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.do_while'>, statement_loop_do_while$Slots>
-): ReturnType<typeof b.doStatement> => {
+) {
 	refuseOtherPath('statement.loop.do_while', input);
-	if (input.label !== undefined) return unrouted('statement.loop.do_while', 'label');
-	return statement_loop_do_while$221(input);
-};
-const statement_loop_for_each = (
+	if (input.label === undefined) return statement_loop_do_while$221(input);
+	return b.labeledStatement({
+		body: statement_loop_do_while$221(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.do_while.label')
+				: statement_loop_do_while$221_label(input.label)
+	});
+}
+
+function statement_loop_for_each<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_for_each(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each'>, statement_loop_for_each$Slots>
-): ReturnType<typeof b.forInStatement> => {
+) {
 	refuseOtherPath('statement.loop.for_each', input);
-	if (input.label !== undefined) return unrouted('statement.loop.for_each', 'label');
-	return statement_loop_for_each$218(input);
-};
-const statement_loop_for_each_enumerate = (
+	if (input.label === undefined) return statement_loop_for_each$218(input);
+	return b.labeledStatement({
+		body: statement_loop_for_each$218(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.for_each.label')
+				: statement_loop_for_each$218_label(input.label)
+	});
+}
+
+function statement_loop_for_each_enumerate<const I>(
+	input: StatedInput<
+		I,
+		ArmInput<PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>, statement_loop_for_each_enumerate$Slots>
+	>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.forInStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_for_each_enumerate(
 	input: ArmInput<
 		PathInput<TypeScriptMap, 'statement.loop.for_each.enumerate'>,
 		statement_loop_for_each_enumerate$Slots
 	>
-): ReturnType<typeof b.forInStatement> => {
+) {
 	refuseOtherPath('statement.loop.for_each.enumerate', input);
-	if (input.label !== undefined) return unrouted('statement.loop.for_each.enumerate', 'label');
-	return statement_loop_for_each_enumerate$218(input);
-};
-const statement_loop_while = (
+	if (input.label === undefined) return statement_loop_for_each_enumerate$218(input);
+	return b.labeledStatement({
+		body: statement_loop_for_each_enumerate$218(input),
+		label:
+			input.label === undefined
+				? missing('statement.loop.for_each.enumerate.label')
+				: statement_loop_for_each_enumerate$218_label(input.label)
+	});
+}
+
+function statement_loop_while<const I>(
+	input: StatedInput<I, ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>>
+): WrappedBuild<I, 'label', never, ReturnType<typeof b.whileStatement>, ReturnType<typeof b.labeledStatement>>;
+function statement_loop_while(
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.loop.while'>, statement_loop_while$Slots>
-): ReturnType<typeof b.whileStatement> => {
+) {
 	refuseOtherPath('statement.loop.while', input);
-	if (input.label !== undefined) return unrouted('statement.loop.while', 'label');
-	return statement_loop_while$220(input);
-};
+	if (input.label === undefined) return statement_loop_while$220(input);
+	return b.labeledStatement({
+		body: statement_loop_while$220(input),
+		label:
+			input.label === undefined ? missing('statement.loop.while.label') : statement_loop_while$220_label(input.label)
+	});
+}
+
 const statement_return = (
 	input: ArmInput<PathInput<TypeScriptMap, 'statement.return'>, statement_return$Slots>
 ): ReturnType<typeof b.returnStatement> => {

@@ -165,7 +165,7 @@ export const grouping$groupingGroups = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['groupExpression', 'anchor']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'groupExpression' || key === 'anchor');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['groupingGroups'];
@@ -185,7 +185,7 @@ export const namedNodeGroupChildren$namedNodeExpressions = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['left', 'right']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'left' || key === 'right');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['namedNodeExpressions'];
@@ -205,7 +205,7 @@ export const namedNodeGroupAnchoredLast$namedNodeExpressions = <
 	parent: PF,
 	child: CF
 ) => {
-	const isConfig = (e: unknown): boolean => isGroupConfig(e, ['left', 'right']);
+	const isConfig = (e: unknown): boolean => isGroupConfig(e, (key) => key === 'left' || key === 'right');
 	return (config?: unknown, options?: unknown): ReturnType<PF> => {
 		if (config === undefined) return _fwd<ReturnType<PF>>(parent, config, options);
 		const seat = _o(config)['namedNodeExpressions'];

@@ -41851,6 +41851,209 @@ export interface TypeScriptMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly wrappers: {
+		readonly 'clause.case.switch': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'clause.catch': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.getter': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.getter.private': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.getter.protected': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.getter.public': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.setter': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.setter.private': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.setter.protected': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.accessor.setter.public': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.constructor': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.constructor.private': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.constructor.protected': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.constructor.public': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.private': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.protected': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.public': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.private': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.protected': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.public': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.static_block': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.external': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.global': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.class': V.NodesOf<
+			{ readonly members: TSKindId.ClassBodyMemberMethod },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'expression.class': V.NodesOf<
+			{ readonly members: TSKindId.ClassBodyMemberMethod },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'expression.function': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'expression.lambda': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly file: V.NodesOf<{ readonly statements: TSKindId.AmbientDeclaration }, T.BoundByKindId, T.ParsedByKindId>;
+		readonly 'statement.block': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.export': V.NodesOf<
+			{ readonly declaration: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.if': V.NodesOf<
+			{ readonly alternative: TSKindId.AmbientDeclaration; readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.counted': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.do_while': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.for_each': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.for_each.enumerate': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.while': V.NodesOf<
+			{ readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.try': V.NodesOf<
+			{ readonly finalizer: TSKindId.AmbientDeclaration; readonly statements: TSKindId.AmbientDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+	};
 	readonly tails: {
 		readonly attribute: {
 			readonly arguments: {

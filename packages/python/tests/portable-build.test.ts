@@ -6,6 +6,8 @@ import python from '../src/index.ts';
 const runtime = await portableOn(await createEngine(python, { api: 'strict' }));
 const render = (node: unknown): string => String(runtime.engine.render(node as never));
 
+type Structure = Parameters<typeof runtime.build>[0];
+
 describe('the portable build through the strict table', () => {
 	it("reads a function's, a method's, a constructor's and an accessor's indented and inline suites alike as their statements, and builds each indented", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
@@ -150,7 +152,41 @@ describe('the portable build through the strict table', () => {
 		expect(render(runtime.build({ $path: 'literal.number.float.scientific', $value: 0.001 }))).toBe('1e-3');
 	});
 
+	it('builds a function given its attributes by itself in the decorated definition that writes them', () => {
+		const alone = runtime.build({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['pass'], attributes: [{ $path: 'attribute', path: 'cache' }] } as never);
+		expect(render(alone)).toBe('@cache\ndef f():\n    pass\n');
+	});
+
+	it('builds a decorated class as the definition a file holds, which another class refuses', () => {
+		const alone = runtime.build({ $path: 'declaration.type.class', name: 'B', members: [], attributes: [{ $path: 'attribute', path: 'd' }] } as never);
+		expect(render(runtime.build({ $path: 'file', statements: [alone] } as never))).toBe('@d\nclass B:\n');
+		expect(() => runtime.build({ $path: 'declaration.type.class', name: 'A', members: [alone] } as never)).toThrow('declaration.type.class.members has no seat');
+	});
+
 	it('refuses a path from a feature the grammar does not compose', () => {
 		expect(() => runtime.build({ $path: 'declaration.type.struct', name: 'S' })).toThrow('python builds no declaration.type.struct');
+	});
+
+	it.each([
+		['a decorated function', '@d\ndef f():\n    pass\n'],
+		['a decorated class', '@d\nclass A:\n    pass\n']
+	])('builds %s read from a file by itself in its decorated definition, and the file takes that node', (_, source) => {
+		const file = runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Structure[] };
+		const alone = runtime.build(file.statements[0]!);
+		expect(render(alone)).toBe(source);
+		expect(render(runtime.build({ $path: 'file', statements: [alone] } as never))).toBe(render(runtime.build(file as never)));
+	});
+
+	it.each([
+		['a static method', '    @staticmethod\n    def f():\n        pass\n'],
+		['a decorated method', '    @d\n    def f(self):\n        pass\n'],
+		['a decorated constructor', '    @d\n    def __init__(self):\n        pass\n'],
+		['a property', '    @property\n    def f(self):\n        pass\n']
+	])('builds %s read from a class by itself, and the class takes that node', (_, member) => {
+		const file = runtime.read(runtime.engine.parse(`class A:\n${member}`)) as { readonly statements: readonly [{ readonly members: readonly Structure[] }] };
+		const [holder] = file.statements;
+		const alone = runtime.build(holder.members[0]!);
+		expect(render(runtime.build({ ...holder, members: [alone] } as never))).toBe(render(runtime.build(holder as never)));
+		expect(() => runtime.build({ $path: 'file', statements: [holder.members[0]!] } as never)).toThrow('file.statements');
 	});
 });

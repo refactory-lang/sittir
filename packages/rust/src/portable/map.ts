@@ -40834,6 +40834,720 @@ export interface RustMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly wrappers: {
+		readonly 'clause.bounds.higher_ranked': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'clause.case.match': V.NodesOf<
+			{ readonly attributes: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.extension': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.private': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.public': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.public.internal': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.public.parent': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.public.restricted': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.signature': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.signature.private': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.signature.public': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.signature.public.internal': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.signature.public.parent': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.function.signature.public.restricted': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.enum_member.struct': V.NodesOf<
+			{ readonly fields: TSKindId.AttributedFieldDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.enum_member.struct.private': V.NodesOf<
+			{ readonly fields: TSKindId.AttributedFieldDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.enum_member.struct.public': V.NodesOf<
+			{ readonly fields: TSKindId.AttributedFieldDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.enum_member.struct.public.internal': V.NodesOf<
+			{ readonly fields: TSKindId.AttributedFieldDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.enum_member.struct.public.parent': V.NodesOf<
+			{ readonly fields: TSKindId.AttributedFieldDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.enum_member.struct.public.restricted': V.NodesOf<
+			{ readonly fields: TSKindId.AttributedFieldDeclaration },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.private': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.public': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.public.internal': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.public.parent': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.public.restricted': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.private': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.public': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.public.internal': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.public.parent': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.public.restricted': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.static': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.static.private': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.static.public': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.static.public.internal': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.static.public.parent': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.signature.static.public.restricted': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.private': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.public': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.public.internal': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.public.parent': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.member.method.static.public.restricted': V.NodesOf<
+			{
+				readonly receiver: TSKindId.AttributedParameterReceiver;
+				readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.foreign': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.private': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.public': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.public.internal': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.public.parent': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.module.public.restricted': V.NodesOf<
+			{ readonly statements: TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.enum': V.NodesOf<
+			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.enum.private': V.NodesOf<
+			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.enum.public': V.NodesOf<
+			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.enum.public.internal': V.NodesOf<
+			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.enum.public.parent': V.NodesOf<
+			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.enum.public.restricted': V.NodesOf<
+			{ readonly members: TSKindId.AttributedEnumVariant; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.interface.trait': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.interface.trait.private': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.interface.trait.public': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.interface.trait.public.internal': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.interface.trait.public.parent': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.interface.trait.public.restricted': V.NodesOf<
+			{ readonly members: TSKindId.InnerAttributeItem; readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.private': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.public': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.public.internal': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.public.parent': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.public.restricted': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.tuple': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.tuple.private': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.tuple.public': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.tuple.public.internal': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.tuple.public.parent': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.tuple.public.restricted': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.unit': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.unit.private': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.unit.public': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.unit.public.internal': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.unit.public.parent': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.struct.unit.public.restricted': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias.associated': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias.private': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias.public': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias.public.internal': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias.public.parent': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.type_alias.public.restricted': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.union': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.union.private': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.union.public': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.union.public.internal': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.union.public.parent': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'declaration.type.union.public.restricted': V.NodesOf<
+			{
+				readonly fields: TSKindId.AttributedFieldDeclaration;
+				readonly typeParameters: TSKindId.AttributedTypeParameter;
+			},
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'element.predicate': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'expression.lambda': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly file: V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'pattern.statement.block.const': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.block': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.block.async': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.block.const': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.block.generator': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.block.try': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.block.unsafe': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.if': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.for_each': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'statement.loop.while': V.NodesOf<
+			{ readonly statements: TSKindId.ExpressionStatement | TSKindId.InnerAttributeItem },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+		readonly 'type.expression.function': V.NodesOf<
+			{ readonly typeParameters: TSKindId.AttributedTypeParameter },
+			T.BoundByKindId,
+			T.ParsedByKindId
+		>;
+	};
 	readonly tails: {
 		readonly argument: {
 			readonly value: {

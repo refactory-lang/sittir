@@ -5,6 +5,7 @@ import {
 	LIST_VIEW_MEMBERS,
 	holdListItems,
 	listIterator,
+	holdsDecoration,
 	listItems,
 	listOption,
 	ownerElements,
@@ -12,7 +13,7 @@ import {
 	refuseParsedStub
 } from '../src/utils.ts';
 
-const wrapperSpec = { kind: 5, content: 'content', decorations: ['attributes'] };
+const wrapperSpec = { kind: 5, content: 'content', decorated: (node: object) => ((node as { attributes(): readonly unknown[] | undefined }).attributes()?.length ?? 0) > 0 };
 
 const listNode = (elements: readonly unknown[], stored: Record<string, unknown> = {}) => ({
 	_element: elements,
@@ -139,5 +140,17 @@ describe('a list owner', () => {
 		expect(LIST_VIEW_MEMBERS).toContain('entries');
 		expect(LIST_VIEW_MEMBERS).toContain('length');
 		expect(LIST_VIEW_MEMBERS).toContain('toString');
+	});
+});
+
+describe('holdsDecoration', () => {
+	const holds = (value: unknown): boolean => holdsDecoration({ _mark: value }, 'mark', '_mark', false);
+
+	it('is false for a slot that is absent, off or an empty list', () => {
+		expect([undefined, false, []].map(holds)).toEqual([false, false, false]);
+	});
+
+	it('is true for a value and for a list with items', () => {
+		expect([1, true, ['a']].map(holds)).toEqual([true, true, true]);
 	});
 });

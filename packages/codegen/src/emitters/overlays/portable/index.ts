@@ -217,12 +217,13 @@ function unwrittenModifiers({ readEntries }: GrammarRoutes, table: PortableBuild
 }
 
 function emitSlotsOf(
-	{ slots: mapped, exact, slotArms }: Pick<PortableMapOutput, 'slots' | 'exact' | 'slotArms'>,
+	{ slots: mapped, exact, slotArms, wrappers }: Pick<PortableMapOutput, 'slots' | 'exact' | 'slotArms' | 'wrappers'>,
 	table: PortableBuildTable,
 	factsOf: (path: string, slot: string) => VocabularySlot | undefined
 ): PortableEmitInput<PortableBuildTable>['slots'] {
 	const scalars = scalarInputsOf(table);
 	const routed = new Map(mapped);
+	const wrapped = new Map(wrappers.map(([path, slots]) => [path, new Set(slots.map(([slot]) => slot))]));
 	for (const [path, row] of Object.entries(table.paths))
 		for (const { name } of row.arms.flatMap((arm) => arm.slots)) {
 			const set = exact.get(path)?.get(name);
@@ -242,6 +243,7 @@ function emitSlotsOf(
 					optional: factsOf(path, slot)?.optional === true,
 					...(takesLists(factsOf(path, slot)) ? { lists: true as const } : {}),
 					narrowed: Object.keys(set.narrowings).filter((child) => set.kinds.includes(child)),
+					...(wrapped.get(path)?.has(slot) ? { wrapped: true as const } : {}),
 					...(set.holes ? { holes: true as const } : {}),
 					...(set.textPath === undefined ? {} : { textPath: set.textPath }),
 					...(set.structured === undefined ? {} : { structured: set.structured }),

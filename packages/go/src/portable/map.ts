@@ -15082,6 +15082,7 @@ export interface GoMap extends V.GrammarMap {
 			};
 		};
 	};
+	readonly wrappers: {};
 	readonly tails: {
 		readonly 'clause.case.select': {
 			readonly communication: {

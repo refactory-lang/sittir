@@ -454,7 +454,7 @@ The members of a supertype union whose `$with` setter for a slot admits a given 
 
 ### `packages/types/src/index.ts::PlainBuilders`
 
-A builder's own public overloads are generic, and a generic parameter gives no contextual type to its argument, so a coercer's inner helper whose result is inferred from the parameter it fills (`coerceMixedEnumStorage`, `_keywordOr`) would infer `unknown`. The first signature takes any overload's arguments, so a call with none, or a forwarding builder's first form, still resolves; the last is the builder's own last overload, so `Parameters<typeof F.buildX>` and `ReturnType<typeof F.buildX>` read what they read on the builder itself.
+A builder's own public overloads are generic, and a generic parameter gives no contextual type to its argument, so a coercer's inner helper whose result is inferred from the parameter it fills (`_keywordOr`) would infer `unknown`. The first signature takes any overload's arguments, so a call with none, or a forwarding builder's first form, still resolves; the last is the builder's own last overload, so `Parameters<typeof F.buildX>` and `ReturnType<typeof F.buildX>` read what they read on the builder itself.
 
 ### `packages/types/src/vocabulary/utils.ts::Flag`
 
@@ -2241,6 +2241,14 @@ A list type `A` with each item replaced by `E`, its shape kept: a mapped type ov
 ### `packages/types/src/vocabulary/input.ts::InputLists`
 
 The lists of inputs in a slot type `V`: its list members, less those that hold only built nodes or kind ids (a list whose items are all `{ $type }` or numbers). `ArmSlot` reads it to tell a slot of one value or a list, whose list it narrows item by item, from a slot whose only list is the node of a list-shaped path, which it keeps only as far as the narrowed items hold it.
+
+### `packages/types/src/vocabulary/input.ts::StatedInput`
+
+The parameter type of a builder whose return depends on what the caller states: `T`, with the argument's own type inferred as `I`. TypeScript infers into both branches of a conditional type before it evaluates it, so `I` takes the argument's type and the parameter then is `T` itself. An argument is therefore checked against `T` alone, and its errors read as those of a builder that takes `T`. An intersection with `I` would let an unknown member through, and a type parameter that extends `T` would too.
+
+### `packages/types/src/vocabulary/input.ts::WrappedBuild`
+
+What a builder returns that puts its node in a wrapper where the caller states one of the wrapper's slots (`S`) or modifiers (`F`): `Wrapper` where the argument's type `I` surely states one, `Inner` where it surely states none, and both where its type leaves it open (an optional member, a list of unknown length, `any`, `never`). An empty list and `undefined` state nothing, as at run time. A member the type of `I` doesn't have counts as not stated. TypeScript can't tell a literal without `decorators` from a variable whose declared type leaves them out, so a value that holds more than its type says gets `Inner`'s type. Several wrappers nest, the first the build tries outermost: `Inner` is then another `WrappedBuild`.
 
 ### `packages/types/src/vocabulary/map.ts::NodesAt`
 
