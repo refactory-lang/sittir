@@ -2118,7 +2118,6 @@ function _resolve_literal_element(v: unknown, where: string): any {
 
 function _resolve19(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2146,7 +2145,6 @@ function _resolve19(v: unknown, where: string): any {
 
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2686,7 +2684,6 @@ function _resolve27(v: unknown, where: string): any {
 
 function _resolve28(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

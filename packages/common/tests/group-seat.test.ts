@@ -33,17 +33,9 @@ const seated: (Group | undefined)[] = [];
 const made: unknown[] = [];
 
 const parent = (inner: Group | undefined): Seated => {
-	const spec = {
-		slot: 'seat',
-		stored: '_seat',
-		make: ((config: { left?: string; right?: string }) => (made.push(config), group(config.left ?? 'm', config.right))) as (
-			config: never
-		) => unknown,
-		keys: [
-			{ name: 'seatLeft', field: 'left', rest: false, required: true },
-			{ name: 'right', rest: false }
-		]
-	};
+	const make = ((config: { left?: string; right?: string }) => (made.push(config), group(config.left ?? 'm', config.right))) as (config: never) => unknown;
+	const seatLeft = { slot: 'seat', key: 'seatLeft', field: 'left', make };
+	const right = { slot: 'seat', key: 'right', field: 'right', missing: 'seatLeft', make };
 	const readGroup = () => inner;
 	const setSeat = (value?: Group) => (seated.push(value), 'rebuilt');
 	const node = {
@@ -53,8 +45,8 @@ const parent = (inner: Group | undefined): Seated => {
 		seat: () => inner,
 		$with: {
 			seat: setSeat,
-			seatLeft: (...args: unknown[]) => seatWith(spec, 'seatLeft', args, setSeat, () => readGroup()),
-			right: (...args: unknown[]) => seatWith(spec, 'right', args, setSeat, () => readGroup())
+			seatLeft: (...args: unknown[]) => seatWith(seatLeft, args, setSeat, () => readGroup()),
+			right: (...args: unknown[]) => seatWith(right, args, setSeat, () => readGroup())
 		},
 		seatLeft: inner === undefined ? undefined : () => groupField(readGroup(), 'left'),
 		right: inner === undefined ? undefined : () => groupField(readGroup(), 'right')

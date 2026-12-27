@@ -552,7 +552,6 @@ function _resolve_metavariable(v: unknown, where: string): any {
 
 function _resolve_fragment_specifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -709,7 +708,6 @@ function _resolve_token_repetition_pattern_text(v: unknown, where: string): any 
 
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3195,7 +3193,6 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3215,7 +3212,6 @@ function _resolve20(v: unknown, where: string): any {
 
 function _resolve21(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3269,7 +3265,6 @@ function _resolve21(v: unknown, where: string): any {
 
 function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -4933,7 +4928,6 @@ function _resolve_trait_bounds1(v: unknown, where: string): any {
 
 function _resolve49(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5208,7 +5202,6 @@ function _resolve52(v: unknown, where: string): any {
 
 function _resolve53(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -5226,7 +5219,6 @@ function _resolve53(v: unknown, where: string): any {
 
 function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

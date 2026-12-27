@@ -71,8 +71,8 @@ describe('a separated list without a trailing separator, the default beside a fo
 	});
 
 	it("builds the list before the wrapper's setter, which takes one value, also where the copy at the slot holds only the list", () => {
-		expect(setterOf('Method')).toContain('forms: [TSKindId.Lead]');
-		expect(setterOf('Record')).toContain('forms: []');
+		expect(setterOf('Method')).toContain('forms: (kind) => kind === TSKindId.Lead,');
+		expect(setterOf('Record')).toContain('forms: () => false');
 	});
 
 	it('tells its kind to the wrapper, which holds several, where the copy at the slot holds only the list', () => {

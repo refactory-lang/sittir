@@ -41,15 +41,11 @@ function refuseBareText(value: unknown, where: string, expected: string, at: str
 	}
 }
 
-export type AliasBuilder = readonly [storage: readonly number[], build: (content: unknown) => unknown];
-
-export function admitAliasContent<T = unknown>(value: unknown, aliases: readonly AliasBuilder[]): T {
-	if (Array.isArray(value)) return value.map((item) => admitAliasContent(item, aliases)) as T;
+export function admitAliasContent<T = unknown>(value: unknown, build: (kind: number, content: unknown) => unknown): T {
+	if (Array.isArray(value)) return value.map((item) => admitAliasContent(item, build)) as T;
 	const id =
 		isRecord(value) && typeof value.$type === 'number' ? value.$type : typeof value === 'number' ? value : undefined;
-	if (id === undefined) return value as T;
-	const hit = aliases.find(([storage]) => storage.includes(id));
-	return (hit === undefined ? value : hit[1](value)) as T;
+	return (id === undefined ? value : build(id, value)) as T;
 }
 
 export type SplicedEnvelope = readonly [kind: number, content: string, name: string];
@@ -88,44 +84,6 @@ export function kindIdStorage<T = unknown>(value: unknown): T {
 export function memberStorage<T = unknown>(value: unknown, where: string): T {
 	if (typeof value === 'string') throw new Error(`${where}: an enum member is given by its kind id, never by its spelling (${JSON.stringify(value)})`);
 	return kindIdStorage<T>(value);
-}
-
-export function coerceMixedEnumStorage<T = unknown>(
-	value: unknown,
-	byText: readonly (readonly [string, number])[] = []
-): T {
-	if (value === undefined || value === null) return undefined as T;
-	if (typeof value === 'number') return value as T;
-	if (typeof value === 'string') {
-		const mapped = byText.find(([candidate]) => candidate === value);
-		return (mapped ? mapped[1] : value) as T;
-	}
-	if (isRecord(value) && typeof value.$type === 'number' && byText.some(([, id]) => id === value.$type)) {
-		return value.$type as T;
-	}
-	return value as T;
-}
-
-export function coerceKindEnumStorage<T = unknown>(
-	value: unknown,
-	byText: readonly (readonly [string, number])[] = []
-): T {
-	if (value === undefined || value === null) return undefined as T;
-	if (typeof value === 'number') return value as T;
-	const text = extractNodeText(value);
-	if (text !== undefined) {
-		const mapped = byText.find(([candidate]) => candidate === text);
-		if (mapped) return mapped[1] as T;
-	}
-	if (isRecord(value) && typeof value.$type === 'number') return value.$type as T;
-	if (typeof value === 'string') {
-		const mapped = byText.find(([candidate]) => candidate === value);
-		if (mapped) return mapped[1] as T;
-		throw new Error(
-			`kind-enum slot: ${JSON.stringify(value)} is not a valid value (expected one of: ${byText.map(([t]) => t).join(', ')})`
-		);
-	}
-	return value as T;
 }
 
 export function strictBooleanStorage(value: unknown): boolean | string | bigint {

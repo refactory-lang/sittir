@@ -36,7 +36,7 @@ describe.each(Object.entries(engines))('a setter crosses arms (%s storage)', (_,
 		expect(text(argumentsArm().$with.arguments(argumentsArm().arguments()!))).toBe('(b)');
 	});
 
-	it('refuses to clear the only slot its arm has', () => {
-		expect(() => valueArm().$with.value(undefined)).toThrow(/attribute_input: fills none of 'value', 'arguments', which no arm of its choice admits/);
+	it('writes what it was given by default, also where that leaves no arm', () => {
+		expect(text(valueArm().$with.value(undefined))).toBe('');
 	});
 });

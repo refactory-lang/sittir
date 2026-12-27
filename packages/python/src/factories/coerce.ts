@@ -1994,7 +1994,6 @@ function _resolve19(v: unknown, where: string): any {
 
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2156,7 +2155,6 @@ function _resolve_as_pattern_target(v: unknown, where: string): any {
 
 function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2229,7 +2227,6 @@ function _resolve_primary_expression(v: unknown, where: string): any {
 
 function _resolve23(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2269,7 +2266,6 @@ function _resolve23(v: unknown, where: string): any {
 
 function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -2310,7 +2306,6 @@ function _resolve_comparison_operator_comparator(v: unknown, where: string): any
 
 function _resolve25(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3851,7 +3846,6 @@ function _resolve_block(v: unknown, where: string): any {
 
 function _resolve_newline(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;
@@ -3868,7 +3862,6 @@ function _resolve_newline(v: unknown, where: string): any {
 
 function _resolve48(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			return v;

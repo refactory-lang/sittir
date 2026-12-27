@@ -3,6 +3,15 @@
 import type * as T from '../types-internal.js';
 import { Delimiter } from '@sittir/common/utils';
 import { TSKindId } from '../kinds.js';
+import {
+	_resolve0,
+	_resolve_automatic_semicolon,
+	_resolve1,
+	_resolve2,
+	_resolve3,
+	_resolve4,
+	_resolve5
+} from './option-slots.js';
 import type {
 	Admit,
 	LeafLiteral,
@@ -22,7 +31,7 @@ import type {
 	RefusedWordsAt
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
-import type { Held, HoistHop, WithMembers } from '@sittir/common/utils';
+import type { Held, WithMembers } from '@sittir/common/utils';
 import {
 	currentHandle,
 	recordBuilders,
@@ -31,7 +40,8 @@ import {
 	hasSlot,
 	hoistedWith,
 	hoistRead,
-	listElementsHop,
+	hoistElements,
+	ownerElements,
 	wrapHoisted,
 	wrapHoistedEach,
 	isNodeOfKind,
@@ -57,6 +67,7 @@ import {
 	RECEIVER,
 	SOURCE,
 	Source,
+	holdsDecoration,
 	HANDLE,
 	INPUT,
 	OPTIONS,
@@ -65,10 +76,10 @@ import {
 	callSetter,
 	objectSlot,
 	objectSlots,
-	objectHop,
 	listSeparatorOf,
 	applySetter,
 	refuseLoneDelimiter,
+	storedSlotRead,
 	objectLeading,
 	objectTrailing,
 	objectRender,
@@ -88,7 +99,6 @@ import {
 	toElement,
 	admitHoles,
 	admitSplicedEnvelope,
-	coerceKindEnumStorage,
 	kindIdStorage,
 	listStorage,
 	numberText,
@@ -145,8 +155,7 @@ export const _delimited_buildCommentBlock: DelimitedSpec = {
 	excluded: /[\u{a}\u{d}\u{2a}]/u,
 	open: '/*',
 	close: '*/',
-	host: '$r',
-	nodeKinds: []
+	host: '$r'
 };
 
 export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
@@ -3850,7 +3859,7 @@ function buildNamespaceExport$with(node: Held, setter: string, args: readonly un
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<NonNullable<T.Identifier | T.String | TSKindId.DefaultKeyword>>) =>
 							buildNamespaceExport(place0(value))
@@ -4021,15 +4030,20 @@ function buildExportClause$with(node: Held, setter: string, args: readonly unkno
 									...(placeEach(v, place55) as never[])
 								))(args)
 				],
-				[TSKindId.ExportSpecifiers],
-				[TSKindId.ExportSpecifiers]
+				(kind) => kind === TSKindId.ExportSpecifiers,
+				(kind) => kind === TSKindId.ExportSpecifiers
 			);
 	}
 	throw new Error(`export_clause has no $with.${setter}`);
 }
-const objectExportClause$exportSpecifiers$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectExportClause$exportSpecifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_export_specifiers'), objectExportClause$exportSpecifiers$hops, true);
+	return hoistRead(
+		objectSlot(this, '_export_specifiers'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectExportClause$with$exportSpecifiers(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'exportSpecifiers', args);
@@ -4102,7 +4116,7 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<NonNullable<T.ExportSpecifier.Config>['name']>) =>
 							buildExportSpecifier({ ...config, name: place0(value) })
@@ -4123,7 +4137,7 @@ function buildExportSpecifier$with(node: Held, setter: string, args: readonly un
 							empty: () => buildStringDouble(),
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value?: Admit<NonNullable<T.ExportSpecifier.Config>['alias']>) =>
 							buildExportSpecifier({ ...config, alias: place0(value) })
@@ -4172,10 +4186,9 @@ export function buildImportStatement(
 	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _module_specifier = config.moduleSpecifier;
 	const _attributes = config.attributes;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'ImportStatement.terminator') as NonNullable<
+		T.ImportStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_statement', {
@@ -4242,7 +4255,7 @@ function buildImportStatement$with(node: Held, setter: string, args: readonly un
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.ImportStatementClause | T.String>) =>
 							buildImportStatement({ ...config, moduleSpecifier: place2(value) }, options)
@@ -4336,7 +4349,7 @@ function buildImportClause$with(node: Held, setter: string, args: readonly unkno
 								),
 							arrays: true,
 							inner: TSKindId.ImportSpecifiers,
-							alone: [TSKindId.ImportSpecifiers]
+							alone: (kind) => kind === TSKindId.ImportSpecifiers
 						},
 						(value: Admit<T.NamespaceImport | T.NamedImports | T.ImportClauseDefaultImport>) =>
 							buildImportClause(place3(value))
@@ -4547,15 +4560,20 @@ function buildNamedImports$with(node: Held, setter: string, args: readonly unkno
 									...(placeEach(v, placeImportSpecifier) as never[])
 								))(args)
 				],
-				[TSKindId.ImportSpecifiers],
-				[TSKindId.ImportSpecifiers]
+				(kind) => kind === TSKindId.ImportSpecifiers,
+				(kind) => kind === TSKindId.ImportSpecifiers
 			);
 	}
 	throw new Error(`named_imports has no $with.${setter}`);
 }
-const objectNamedImports$importSpecifiers$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectNamedImports$importSpecifiers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_import_specifiers'), objectNamedImports$importSpecifiers$hops, true);
+	return hoistRead(
+		objectSlot(this, '_import_specifiers'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectNamedImports$with$importSpecifiers(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'importSpecifiers', args);
@@ -4650,8 +4668,8 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 							? undefined
 							: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.ImportAttributeElements],
-				[TSKindId.ImportAttributeElements]
+				(kind) => kind === TSKindId.ImportAttributeElements,
+				(kind) => kind === TSKindId.ImportAttributeElements
 			);
 	}
 	throw new Error(`import_attribute has no $with.${setter}`);
@@ -4659,9 +4677,14 @@ function buildImportAttribute$with(node: Held, setter: string, args: readonly un
 export function objectImportAttribute$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-const objectImportAttribute$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectImportAttribute$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_elements'), objectImportAttribute$elements$hops, true);
+	return hoistRead(
+		objectSlot(this, '_elements'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectImportAttribute$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
@@ -4679,10 +4702,9 @@ export function buildExpressionStatement(
 	options?: T.ExpressionStatement.Options
 ): T.ExpressionStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ExpressionStatement['_expression']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExpressionStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'ExpressionStatement.terminator') as NonNullable<
+		T.ExpressionStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'expression_statement', { expression: _expression, terminator: _terminator });
@@ -4765,16 +4787,15 @@ export function buildVariableDeclaration(...args: unknown[]): T.VariableDeclarat
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['terminator'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.VariableDeclaration.Options;
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const children = restItems(given) as unknown as NonEmptyArgs<Admit<T.VariableDeclarator>>;
 	currentHandle()?.admit?.(TSKindId.VariableDeclaration, args);
 	const _declarators = rejectBareText(children, 'VariableDeclaration.declarators', 'a built VariableDeclarator');
-	const _terminator = coerceKindEnumStorage<NonNullable<T.VariableDeclaration['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'VariableDeclaration.terminator') as NonNullable<
+		T.VariableDeclaration['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'variable_declaration', { declarators: _declarators, terminator: _terminator });
@@ -4820,7 +4841,7 @@ function buildVariableDeclaration$with(node: Held, setter: string, args: readonl
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['terminator'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'terminator')
 						? withOptions(
 								buildVariableDeclaration(
 									options,
@@ -4862,10 +4883,9 @@ export function buildLexicalDeclaration(
 	currentHandle()?.admit?.(TSKindId.LexicalDeclaration, [config]);
 	const _kind = kindIdStorage<NonNullable<T.LexicalDeclaration['_kind']>>(config.kind);
 	const _declarators = listStorage<NonNullable<T.LexicalDeclaration['_declarators']>>(config.declarators);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.LexicalDeclaration['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'LexicalDeclaration.terminator') as NonNullable<
+		T.LexicalDeclaration['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'lexical_declaration', { kind: _kind, declarators: _declarators, terminator: _terminator });
@@ -4957,10 +4977,9 @@ export function buildUsingDeclaration(
 	currentHandle()?.admit?.(TSKindId.UsingDeclaration, [config]);
 	const _async = strictBooleanStorage(config.async);
 	const _declarators = listStorage<NonNullable<T.UsingDeclaration['_declarators']>>(config.declarators);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.UsingDeclaration['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'UsingDeclaration.terminator') as NonNullable<
+		T.UsingDeclaration['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'using_declaration', { async: _async, declarators: _declarators, terminator: _terminator });
@@ -5062,16 +5081,16 @@ export function buildStatementBlock(...args: unknown[]): T.StatementBlock.Bound 
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['terminator'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'terminator');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as T.StatementBlock.Options;
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const children = restItems(given) as unknown as Admit<T.Statement[]>;
 	currentHandle()?.admit?.(TSKindId.StatementBlock, args);
 	const _statements = rejectBareText(children, 'StatementBlock.statements', 'a built Statement');
-	const _terminator = coerceKindEnumStorage<NonNullable<T.StatementBlock['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'StatementBlock.terminator'
+	) as NonNullable<T.StatementBlock['_terminator']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'statement_block', { statements: _statements, terminator: _terminator });
@@ -5117,7 +5136,7 @@ function buildStatementBlock$with(node: Held, setter: string, args: readonly unk
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['terminator'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'terminator')
 						? withOptions(
 								buildStatementBlock(
 									options,
@@ -5325,8 +5344,8 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				[TSKindId.ParenthesizedExpression],
-				[],
+				(kind) => kind === TSKindId.ParenthesizedExpression,
+				undefined,
 				undefined,
 				true
 			);
@@ -5370,22 +5389,31 @@ function buildIfStatement$with(node: Held, setter: string, args: readonly unknow
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildElseClause(place6(v)), TSKindId.ElseClause)),
-				[TSKindId.ElseClause],
-				[]
+				(kind) => kind === TSKindId.ElseClause
 			);
 	}
 	throw new Error(`if_statement has no $with.${setter}`);
 }
-const objectIfStatement$condition$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectIfStatement$condition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_condition'), objectIfStatement$condition$hops, false);
+	return hoistRead(
+		objectSlot(this, '_condition'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		false
+	);
 }
 export function objectIfStatement$consequence(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_consequence');
 }
-const objectIfStatement$alternative$hops: readonly HoistHop[] = [objectHop('body', '_body', false)];
 export function objectIfStatement$alternative(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_alternative'), objectIfStatement$alternative$hops, false);
+	return hoistRead(
+		objectSlot(this, '_alternative'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'body', '_body', false);
+		},
+		false
+	);
 }
 export function objectIfStatement$with$condition(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'condition', args);
@@ -5470,8 +5498,8 @@ function buildSwitchStatement$with(node: Held, setter: string, args: readonly un
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				[TSKindId.ParenthesizedExpression],
-				[],
+				(kind) => kind === TSKindId.ParenthesizedExpression,
+				undefined,
 				undefined,
 				true
 			);
@@ -5511,19 +5539,29 @@ function buildSwitchStatement$with(node: Held, setter: string, args: readonly un
 							? buildSwitchBody()
 							: (buildSwitchBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.SwitchBody],
-				[TSKindId.SwitchBody]
+				(kind) => kind === TSKindId.SwitchBody,
+				(kind) => kind === TSKindId.SwitchBody
 			);
 	}
 	throw new Error(`switch_statement has no $with.${setter}`);
 }
-const objectSwitchStatement$value$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectSwitchStatement$value(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_value'), objectSwitchStatement$value$hops, false);
+	return hoistRead(
+		objectSlot(this, '_value'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		false
+	);
 }
-const objectSwitchStatement$body$hops: readonly HoistHop[] = [objectHop('cases', '_cases', true)];
 export function objectSwitchStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_body'), objectSwitchStatement$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'cases', '_cases', true);
+		},
+		true
+	);
 }
 export function objectSwitchStatement$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);
@@ -5833,8 +5871,8 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				[TSKindId.ParenthesizedExpression],
-				[],
+				(kind) => kind === TSKindId.ParenthesizedExpression,
+				undefined,
 				undefined,
 				true
 			);
@@ -5845,9 +5883,14 @@ function buildWhileStatement$with(node: Held, setter: string, args: readonly unk
 	}
 	throw new Error(`while_statement has no $with.${setter}`);
 }
-const objectWhileStatement$condition$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectWhileStatement$condition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_condition'), objectWhileStatement$condition$hops, false);
+	return hoistRead(
+		objectSlot(this, '_condition'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		false
+	);
 }
 export function objectWhileStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -5874,10 +5917,9 @@ export function buildDoStatement(config: T.DoStatement.Config, options?: T.DoSta
 		(v: never) => buildParenthesizedExpression(v),
 		TSKindId.ParenthesizedExpression
 	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.DoStatement['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(blankArmStored(options?.terminator), 'DoStatement.terminator') as NonNullable<
+		T.DoStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'do_statement', { body: _body, condition: _condition, terminator: _terminator });
@@ -5943,8 +5985,8 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				[TSKindId.ParenthesizedExpression],
-				[],
+				(kind) => kind === TSKindId.ParenthesizedExpression,
+				undefined,
 				undefined,
 				true
 			);
@@ -5958,9 +6000,14 @@ function buildDoStatement$with(node: Held, setter: string, args: readonly unknow
 export function objectDoStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
 }
-const objectDoStatement$condition$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectDoStatement$condition(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_condition'), objectDoStatement$condition$hops, false);
+	return hoistRead(
+		objectSlot(this, '_condition'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		false
+	);
 }
 export function objectDoStatement$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
@@ -6089,8 +6136,7 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 						rebuilt(node, handle, () => buildTryStatement({ ...config, finalizer: value }))
 					),
 				undefined,
-				[TSKindId.FinallyClause],
-				[]
+				(kind) => kind === TSKindId.FinallyClause
 			);
 	}
 	throw new Error(`try_statement has no $with.${setter}`);
@@ -6101,9 +6147,14 @@ export function objectTryStatement$body(this: Held & Readonly<Record<string, unk
 export function objectTryStatement$handlers(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_handlers');
 }
-const objectTryStatement$finalizer$hops: readonly HoistHop[] = [objectHop('body', '_body', false)];
 export function objectTryStatement$finalizer(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_finalizer'), objectTryStatement$finalizer$hops, false);
+	return hoistRead(
+		objectSlot(this, '_finalizer'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'body', '_body', false);
+		},
+		false
+	);
 }
 export function objectTryStatement$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
@@ -6178,8 +6229,8 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => buildParenthesizedExpression(v), TSKindId.ParenthesizedExpression)
 					),
-				[TSKindId.ParenthesizedExpression],
-				[],
+				(kind) => kind === TSKindId.ParenthesizedExpression,
+				undefined,
 				undefined,
 				true
 			);
@@ -6190,9 +6241,14 @@ function buildWithStatement$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`with_statement has no $with.${setter}`);
 }
-const objectWithStatement$object$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectWithStatement$object(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_object'), objectWithStatement$object$hops, false);
+	return hoistRead(
+		objectSlot(this, '_object'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		false
+	);
 }
 export function objectWithStatement$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -6213,10 +6269,9 @@ export function buildBreakStatement(
 	options?: T.BreakStatement.Options
 ): T.BreakStatement.Bound {
 	const _label = value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.BreakStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'BreakStatement.terminator') as NonNullable<
+		T.BreakStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'break_statement', { label: _label, terminator: _terminator });
 	const node = {
@@ -6287,10 +6342,9 @@ export function buildContinueStatement(
 	options?: T.ContinueStatement.Options
 ): T.ContinueStatement.Bound {
 	const _label = value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ContinueStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'ContinueStatement.terminator') as NonNullable<
+		T.ContinueStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'continue_statement', { label: _label, terminator: _terminator });
 	const node = {
@@ -6357,10 +6411,9 @@ export function buildDebuggerStatement(
 	options?: T.DebuggerStatement.Options
 ): T.DebuggerStatement.Bound {
 	currentHandle()?.admit?.(TSKindId.DebuggerStatement, [config]);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.DebuggerStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'DebuggerStatement.terminator') as NonNullable<
+		T.DebuggerStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'debugger_statement', { terminator: _terminator });
 	const node = {
@@ -6415,10 +6468,9 @@ export function buildReturnStatement(
 	options?: T.ReturnStatement.Options
 ): T.ReturnStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ReturnStatement['_expression']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ReturnStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'ReturnStatement.terminator') as NonNullable<
+		T.ReturnStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'return_statement', { expression: _expression, terminator: _terminator });
@@ -6490,10 +6542,9 @@ export function buildThrowStatement(
 	options?: T.ThrowStatement.Options
 ): T.ThrowStatement.Bound {
 	const _expression = kindIdStorage<NonNullable<T.ThrowStatement['_expression']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ThrowStatement['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'ThrowStatement.terminator') as NonNullable<
+		T.ThrowStatement['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'throw_statement', { expression: _expression, terminator: _terminator });
@@ -6890,16 +6941,7 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'catchClauseGroup',
-							stored: '_catch_clause_group',
-							make: buildCatchClauseGroup,
-							keys: [
-								{ name: 'parameter', rest: false, required: true },
-								{ name: 'type', rest: false }
-							]
-						},
-						'parameter',
+						{ slot: 'catchClauseGroup', key: 'parameter', field: 'parameter', make: buildCatchClauseGroup },
 						args,
 						(value?: Admit<T.CatchClauseGroup>) => buildCatchClause({ ...config, catchClauseGroup: value }),
 						() => readGroup_catchClauseGroup.call(node),
@@ -6913,16 +6955,7 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
 					seatWith(
-						{
-							slot: 'catchClauseGroup',
-							stored: '_catch_clause_group',
-							make: buildCatchClauseGroup,
-							keys: [
-								{ name: 'parameter', rest: false, required: true },
-								{ name: 'type', rest: false }
-							]
-						},
-						'type',
+						{ slot: 'catchClauseGroup', key: 'type', field: 'type', missing: 'parameter', make: buildCatchClauseGroup },
 						args,
 						(value?: Admit<T.CatchClauseGroup>) => buildCatchClause({ ...config, catchClauseGroup: value }),
 						() => readGroup_catchClauseGroup.call(node),
@@ -6944,8 +6977,7 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 									args.map((v) =>
 										wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)
 									),
-								[TSKindId.TypeAnnotation],
-								[]
+								(kind) => kind === TSKindId.TypeAnnotation
 							);
 						}
 					)
@@ -7328,15 +7360,20 @@ function buildObject$with(node: Held, setter: string, args: readonly unknown[]):
 							? undefined
 							: (buildObjectProperties as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.ObjectProperties],
-				[TSKindId.ObjectProperties]
+				(kind) => kind === TSKindId.ObjectProperties,
+				(kind) => kind === TSKindId.ObjectProperties
 			);
 	}
 	throw new Error(`object has no $with.${setter}`);
 }
-const objectObject$properties$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectObject$properties(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_properties'), objectObject$properties$hops, true);
+	return hoistRead(
+		objectSlot(this, '_properties'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectObject$with$properties(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'properties', args);
@@ -7495,15 +7532,20 @@ function buildObjectPattern$with(node: Held, setter: string, args: readonly unkn
 							? undefined
 							: (buildObjectPatternProperties as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.ObjectPatternProperties],
-				[TSKindId.ObjectPatternProperties]
+				(kind) => kind === TSKindId.ObjectPatternProperties,
+				(kind) => kind === TSKindId.ObjectPatternProperties
 			);
 	}
 	throw new Error(`object_pattern has no $with.${setter}`);
 }
-const objectObjectPattern$properties$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectObjectPattern$properties(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_properties'), objectObjectPattern$properties$hops, true);
+	return hoistRead(
+		objectSlot(this, '_properties'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectObjectPattern$with$properties(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'properties', args);
@@ -7886,8 +7928,7 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'name':
 			return applySetter(args, (value?: Admit<T.Identifier>) =>
@@ -7936,10 +7977,10 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'heritage':
 			return hoistedWith(
@@ -7959,8 +8000,7 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildClassHeritage(place24(v)), TSKindId.ClassHeritage)),
-				[TSKindId.ClassHeritage],
-				[]
+				(kind) => kind === TSKindId.ClassHeritage
 			);
 		case 'body':
 			return hoistedWith(
@@ -8002,30 +8042,50 @@ function buildClass$with(node: Held, setter: string, args: readonly unknown[]): 
 									...(placeEach(v, placeClassBodyMember) as never[])
 								))(args)
 				],
-				[TSKindId.ClassBody],
-				[TSKindId.ClassBody]
+				(kind) => kind === TSKindId.ClassBody,
+				(kind) => kind === TSKindId.ClassBody
 			);
 	}
 	throw new Error(`class has no $with.${setter}`);
 }
-const objectClass$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectClass$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectClass$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectClass$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectClass$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectClass$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectClass$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectClass$heritage$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectClass$heritage(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_heritage'), objectClass$heritage$hops, false);
+	return hoistRead(
+		objectSlot(this, '_heritage'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
-const objectClass$body$hops: readonly HoistHop[] = [objectHop('members', '_members', true)];
 export function objectClass$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_body'), objectClass$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'members', '_members', true);
+		},
+		true
+	);
 }
 export function objectClass$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'attributes', args);
@@ -8096,10 +8156,10 @@ export function buildClassDeclaration(
 		),
 		() => buildClassBody()
 	);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ClassDeclaration['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'ClassDeclaration.terminator'
+	) as NonNullable<T.ClassDeclaration['_terminator']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_declaration', {
@@ -8181,8 +8241,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -8231,10 +8290,10 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'heritage':
 			return hoistedWith(
@@ -8254,8 +8313,7 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildClassHeritage(place24(v)), TSKindId.ClassHeritage)),
-				[TSKindId.ClassHeritage],
-				[]
+				(kind) => kind === TSKindId.ClassHeritage
 			);
 		case 'body':
 			return hoistedWith(
@@ -8298,8 +8356,8 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 									...(placeEach(v, placeClassBodyMember) as never[])
 								))(args)
 				],
-				[TSKindId.ClassBody],
-				[TSKindId.ClassBody]
+				(kind) => kind === TSKindId.ClassBody,
+				(kind) => kind === TSKindId.ClassBody
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
@@ -8308,24 +8366,44 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 	}
 	throw new Error(`class_declaration has no $with.${setter}`);
 }
-const objectClassDeclaration$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectClassDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectClassDeclaration$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectClassDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectClassDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectClassDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectClassDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectClassDeclaration$heritage$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectClassDeclaration$heritage(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_heritage'), objectClassDeclaration$heritage$hops, false);
+	return hoistRead(
+		objectSlot(this, '_heritage'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
-const objectClassDeclaration$body$hops: readonly HoistHop[] = [objectHop('members', '_members', true)];
 export function objectClassDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_body'), objectClassDeclaration$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'members', '_members', true);
+		},
+		true
+	);
 }
 export function objectClassDeclaration$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
@@ -8544,10 +8622,10 @@ function buildFunctionExpression$with(node: Held, setter: string, args: readonly
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -8564,7 +8642,7 @@ function buildFunctionExpression$with(node: Held, setter: string, args: readonly
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -8587,8 +8665,8 @@ function buildFunctionExpression$with(node: Held, setter: string, args: readonly
 						rebuilt(node, handle, () => buildFunctionExpression({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -8622,13 +8700,23 @@ export function objectFunctionExpression$async(this: Held & Readonly<Record<stri
 export function objectFunctionExpression$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectFunctionExpression$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectFunctionExpression$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectFunctionExpression$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectFunctionExpression$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectFunctionExpression$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectFunctionExpression$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectFunctionExpression$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -8700,10 +8788,10 @@ export function buildFunctionDeclaration(
 	);
 	const _return_type = config.returnType;
 	const _body = orDefault(config.body, () => buildStatementBlock());
-	const _terminator = coerceKindEnumStorage<NonNullable<T.FunctionDeclaration['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'FunctionDeclaration.terminator'
+	) as NonNullable<T.FunctionDeclaration['_terminator']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_declaration', {
@@ -8816,10 +8904,10 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -8836,7 +8924,7 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -8859,8 +8947,8 @@ function buildFunctionDeclaration$with(node: Held, setter: string, args: readonl
 						rebuilt(node, handle, () => buildFunctionDeclaration({ ...config, parameters: value }, options))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -8898,13 +8986,23 @@ export function objectFunctionDeclaration$async(this: Held & Readonly<Record<str
 export function objectFunctionDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectFunctionDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectFunctionDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectFunctionDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectFunctionDeclaration$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectFunctionDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectFunctionDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectFunctionDeclaration$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -9084,10 +9182,10 @@ function buildGeneratorFunction$with(node: Held, setter: string, args: readonly 
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -9104,7 +9202,7 @@ function buildGeneratorFunction$with(node: Held, setter: string, args: readonly 
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -9127,8 +9225,8 @@ function buildGeneratorFunction$with(node: Held, setter: string, args: readonly 
 						rebuilt(node, handle, () => buildGeneratorFunction({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -9162,13 +9260,23 @@ export function objectGeneratorFunction$async(this: Held & Readonly<Record<strin
 export function objectGeneratorFunction$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectGeneratorFunction$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectGeneratorFunction$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectGeneratorFunction$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectGeneratorFunction$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectGeneratorFunction$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectGeneratorFunction$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectGeneratorFunction$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -9240,10 +9348,10 @@ export function buildGeneratorFunctionDeclaration(
 	);
 	const _return_type = config.returnType;
 	const _body = orDefault(config.body, () => buildStatementBlock());
-	const _terminator = coerceKindEnumStorage<NonNullable<T.GeneratorFunctionDeclaration['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'GeneratorFunctionDeclaration.terminator'
+	) as NonNullable<T.GeneratorFunctionDeclaration['_terminator']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'generator_function_declaration', {
@@ -9356,10 +9464,10 @@ function buildGeneratorFunctionDeclaration$with(node: Held, setter: string, args
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -9376,7 +9484,7 @@ function buildGeneratorFunctionDeclaration$with(node: Held, setter: string, args
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -9401,8 +9509,8 @@ function buildGeneratorFunctionDeclaration$with(node: Held, setter: string, args
 						rebuilt(node, handle, () => buildGeneratorFunctionDeclaration({ ...config, parameters: value }, options))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -9443,19 +9551,25 @@ export function objectGeneratorFunctionDeclaration$async(this: Held & Readonly<R
 export function objectGeneratorFunctionDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectGeneratorFunctionDeclaration$typeParameters$hops: readonly HoistHop[] = [
-	listElementsHop('elements', 'items')
-];
 export function objectGeneratorFunctionDeclaration$typeParameters(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectGeneratorFunctionDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectGeneratorFunctionDeclaration$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_elements', false)
-];
 export function objectGeneratorFunctionDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectGeneratorFunctionDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectGeneratorFunctionDeclaration$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -9683,10 +9797,10 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 									isNodeOfKind(v, TSKindId.Types)
 										? (v as never)
 										: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-								))(wholeOr(args, [TSKindId.Types]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 		case 'arguments':
 			return applySetter(args, (...args: unknown[]) =>
@@ -9701,7 +9815,7 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 							optional: true,
 							empty: () => buildArguments(),
 							make: buildArguments,
-							alone: [TSKindId.Arguments]
+							alone: (kind) => kind === TSKindId.Arguments
 						},
 						(value?: Admit<T.Arguments>) => buildNewExpression({ ...config, arguments: place29(value) })
 					)
@@ -9713,9 +9827,14 @@ function buildNewExpression$with(node: Held, setter: string, args: readonly unkn
 export function objectNewExpression$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_callee');
 }
-const objectNewExpression$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectNewExpression$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectNewExpression$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectNewExpression$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_arguments');
@@ -11145,10 +11264,10 @@ function buildDecoratorCallExpression$with(node: Held, setter: string, args: rea
 									isNodeOfKind(v, TSKindId.Types)
 										? (v as never)
 										: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-								))(wholeOr(args, [TSKindId.Types]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -11186,8 +11305,8 @@ function buildDecoratorCallExpression$with(node: Held, setter: string, args: rea
 							? buildArguments()
 							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.Arguments],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.Arguments,
+				(kind) => kind === TSKindId.Arguments
 			);
 	}
 	throw new Error(`decorator_call_expression has no $with.${setter}`);
@@ -11195,13 +11314,23 @@ function buildDecoratorCallExpression$with(node: Held, setter: string, args: rea
 export function objectDecoratorCallExpression$function(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_function');
 }
-const objectDecoratorCallExpression$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectDecoratorCallExpression$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectDecoratorCallExpression$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
-const objectDecoratorCallExpression$arguments$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
 export function objectDecoratorCallExpression$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_arguments'), objectDecoratorCallExpression$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', true);
+		},
+		true
+	);
 }
 export function objectDecoratorCallExpression$with$function(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'function', args);
@@ -11316,7 +11445,7 @@ function buildFormalParameters$with(node: Held, setter: string, args: readonly u
 									...placeEach(items, place56)
 								),
 							arrays: true,
-							alone: [TSKindId.FormalParametersElements]
+							alone: (kind) => kind === TSKindId.FormalParametersElements
 						},
 						(value?: Admit<T.FormalParametersElements | T.FormalParametersElementsReceiver>) =>
 							buildFormalParameters(place34(value))
@@ -11369,10 +11498,10 @@ function _buildClassStaticBlock(
 	value?: Admit<T.StatementBlock>,
 	options?: T.ClassStaticBlock.Options
 ): T.ClassStaticBlock.Bound {
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ClassStaticBlock['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'ClassStaticBlock.terminator'
+	) as NonNullable<T.ClassStaticBlock['_terminator']>;
 	const _body = value;
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'class_static_block', { terminator: _terminator, body: _body });
@@ -11594,7 +11723,7 @@ function buildPair$with(node: Held, setter: string, args: readonly unknown[]): u
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildPair({ ...config, key: place35(value) })
@@ -11673,7 +11802,7 @@ function buildPairPattern$with(node: Held, setter: string, args: readonly unknow
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildPairPattern({ ...config, key: place35(value) })
@@ -11833,11 +11962,9 @@ export function buildFunctionSignature(
 		() => buildFormalParameters()
 	);
 	const _return_type = config.returnType;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.FunctionSignature['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const,
-		['\n', TSKindId.FunctionSignatureAutomaticSemicolon] as const
-	]);
+	const _terminator = _resolve1(options?.terminator, 'FunctionSignature.terminator') as NonNullable<
+		T.FunctionSignature['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'function_signature', {
@@ -11946,10 +12073,10 @@ function buildFunctionSignature$with(node: Held, setter: string, args: readonly 
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -11966,7 +12093,7 @@ function buildFunctionSignature$with(node: Held, setter: string, args: readonly 
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -11989,8 +12116,8 @@ function buildFunctionSignature$with(node: Held, setter: string, args: readonly 
 						rebuilt(node, handle, () => buildFunctionSignature({ ...config, parameters: value }, options))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -12011,13 +12138,23 @@ export function objectFunctionSignature$async(this: Held & Readonly<Record<strin
 export function objectFunctionSignature$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectFunctionSignature$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectFunctionSignature$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectFunctionSignature$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectFunctionSignature$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectFunctionSignature$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectFunctionSignature$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectFunctionSignature$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -12354,10 +12491,10 @@ function buildInstantiationExpression$with(node: Held, setter: string, args: rea
 							isNodeOfKind(v, TSKindId.Types)
 								? (v as never)
 								: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-						))(wholeOr(args, [TSKindId.Types]))
+						))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 	}
 	throw new Error(`instantiation_expression has no $with.${setter}`);
@@ -12365,9 +12502,14 @@ function buildInstantiationExpression$with(node: Held, setter: string, args: rea
 export function objectInstantiationExpression$function(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_function');
 }
-const objectInstantiationExpression$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectInstantiationExpression$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectInstantiationExpression$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectInstantiationExpression$with$function(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'function', args);
@@ -12532,10 +12674,10 @@ function buildExtendsClauseSingle$with(node: Held, setter: string, args: readonl
 									isNodeOfKind(v, TSKindId.Types)
 										? (v as never)
 										: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-								))(wholeOr(args, [TSKindId.Types]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 	}
 	throw new Error(`extends_clause_single has no $with.${setter}`);
@@ -12543,9 +12685,14 @@ function buildExtendsClauseSingle$with(node: Held, setter: string, args: readonl
 export function objectExtendsClauseSingle$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
 }
-const objectExtendsClauseSingle$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectExtendsClauseSingle$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectExtendsClauseSingle$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectExtendsClauseSingle$with$value(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'value', args);
@@ -12785,8 +12932,7 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'name':
 			return applySetter(args, (value: Admit<T.Identifier>) =>
@@ -12835,10 +12981,10 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'heritage':
 			return hoistedWith(
@@ -12858,8 +13004,7 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildClassHeritage(place24(v)), TSKindId.ClassHeritage)),
-				[TSKindId.ClassHeritage],
-				[]
+				(kind) => kind === TSKindId.ClassHeritage
 			);
 		case 'body':
 			return hoistedWith(
@@ -12902,32 +13047,50 @@ function buildAbstractClassDeclaration$with(node: Held, setter: string, args: re
 									...(placeEach(v, placeClassBodyMember) as never[])
 								))(args)
 				],
-				[TSKindId.ClassBody],
-				[TSKindId.ClassBody]
+				(kind) => kind === TSKindId.ClassBody,
+				(kind) => kind === TSKindId.ClassBody
 			);
 	}
 	throw new Error(`abstract_class_declaration has no $with.${setter}`);
 }
-const objectAbstractClassDeclaration$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectAbstractClassDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectAbstractClassDeclaration$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectAbstractClassDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectAbstractClassDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectAbstractClassDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectAbstractClassDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectAbstractClassDeclaration$heritage$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectAbstractClassDeclaration$heritage(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_heritage'), objectAbstractClassDeclaration$heritage$hops, false);
+	return hoistRead(
+		objectSlot(this, '_heritage'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
-const objectAbstractClassDeclaration$body$hops: readonly HoistHop[] = [objectHop('members', '_members', true)];
 export function objectAbstractClassDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_body'), objectAbstractClassDeclaration$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'members', '_members', true);
+		},
+		true
+	);
 }
 export function objectAbstractClassDeclaration$with$attributes(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'attributes', args);
@@ -12996,7 +13159,7 @@ function buildModule$with(node: Held, setter: string, args: readonly unknown[]):
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
 							buildModule({ ...config, name: place37(value) })
@@ -13093,7 +13256,7 @@ function buildInternalModule$with(node: Held, setter: string, args: readonly unk
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String | T.Identifier | T.QualifiedIdentifier>) =>
 							buildInternalModule({ ...config, name: place37(value) })
@@ -13266,10 +13429,10 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'extendsTypeClause':
 			return hoistedWith(
@@ -13307,8 +13470,8 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 							? undefined
 							: (buildExtendsTypeClause as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.ExtendsTypeClause],
-				[TSKindId.ExtendsTypeClause]
+				(kind) => kind === TSKindId.ExtendsTypeClause,
+				(kind) => kind === TSKindId.ExtendsTypeClause
 			);
 		case 'body':
 			return applySetter(args, (value: Admit<T.InterfaceBody>) =>
@@ -13320,13 +13483,23 @@ function buildInterfaceDeclaration$with(node: Held, setter: string, args: readon
 export function objectInterfaceDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectInterfaceDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectInterfaceDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectInterfaceDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectInterfaceDeclaration$extendsTypeClause$hops: readonly HoistHop[] = [objectHop('types', '_type', true)];
 export function objectInterfaceDeclaration$extendsTypeClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_extends_type_clause'), objectInterfaceDeclaration$extendsTypeClause$hops, true);
+	return hoistRead(
+		objectSlot(this, '_extends_type_clause'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true);
+		},
+		true
+	);
 }
 export function objectInterfaceDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -13512,10 +13685,10 @@ function buildEnumDeclaration$with(node: Held, setter: string, args: readonly un
 										: (buildEnumBodyElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, placeEnumBodyElement) as never[])
 											)
-								))(wholeOr(args, [TSKindId.EnumBodyElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.EnumBodyElements))
 				],
-				[TSKindId.EnumBody],
-				[TSKindId.EnumBodyElements]
+				(kind) => kind === TSKindId.EnumBody,
+				(kind) => kind === TSKindId.EnumBodyElements
 			);
 	}
 	throw new Error(`enum_declaration has no $with.${setter}`);
@@ -13526,9 +13699,14 @@ export function objectEnumDeclaration$const(this: Held & Readonly<Record<string,
 export function objectEnumDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectEnumDeclaration$body$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectEnumDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_body'), objectEnumDeclaration$body$hops, true);
+	return hoistRead(
+		objectSlot(this, '_body'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectEnumDeclaration$with$const(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'const', args);
@@ -13688,15 +13866,20 @@ function buildEnumBody$with(node: Held, setter: string, args: readonly unknown[]
 									...(placeEach(v, placeEnumBodyElement) as never[])
 								))(args)
 				],
-				[TSKindId.EnumBodyElements],
-				[TSKindId.EnumBodyElements]
+				(kind) => kind === TSKindId.EnumBodyElements,
+				(kind) => kind === TSKindId.EnumBodyElements
 			);
 	}
 	throw new Error(`enum_body has no $with.${setter}`);
 }
-const objectEnumBody$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectEnumBody$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_elements'), objectEnumBody$elements$hops, true);
+	return hoistRead(
+		objectSlot(this, '_elements'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectEnumBody$with$elements(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'elements', args);
@@ -13756,7 +13939,7 @@ function buildEnumAssignment$with(node: Held, setter: string, args: readonly unk
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildEnumAssignment({ ...config, name: place35(value) })
@@ -13814,10 +13997,9 @@ export function buildTypeAliasDeclaration(
 		TSKindId.TypeParameters
 	);
 	const _value = kindIdStorage<NonNullable<T.TypeAliasDeclaration['_value']>>(config.value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.TypeAliasDeclaration['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'TypeAliasDeclaration.terminator') as NonNullable<
+		T.TypeAliasDeclaration['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'type_alias_declaration', {
@@ -13914,10 +14096,10 @@ function buildTypeAliasDeclaration$with(node: Held, setter: string, args: readon
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'value':
 			return applySetter(args, (value: Admit<NonNullable<T.TypeAliasDeclaration.Config>['value']>) =>
@@ -13933,9 +14115,14 @@ function buildTypeAliasDeclaration$with(node: Held, setter: string, args: readon
 export function objectTypeAliasDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectTypeAliasDeclaration$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectTypeAliasDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectTypeAliasDeclaration$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectTypeAliasDeclaration$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -14068,8 +14255,7 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.RequiredParameter.Config>['accessibilityModifier']>) =>
@@ -14105,8 +14291,7 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.RequiredParameter.Config>['value']>) =>
@@ -14115,9 +14300,14 @@ function buildRequiredParameter$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`required_parameter has no $with.${setter}`);
 }
-const objectRequiredParameter$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectRequiredParameter$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectRequiredParameter$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectRequiredParameter$accessibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._accessibility_modifier;
@@ -14131,9 +14321,14 @@ export function objectRequiredParameter$readonly(this: Held & Readonly<Record<st
 export function objectRequiredParameter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectRequiredParameter$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectRequiredParameter$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectRequiredParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectRequiredParameter$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -14270,8 +14465,7 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.OptionalParameter.Config>['accessibilityModifier']>) =>
@@ -14307,8 +14501,7 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.OptionalParameter.Config>['value']>) =>
@@ -14317,9 +14510,14 @@ function buildOptionalParameter$with(node: Held, setter: string, args: readonly 
 	}
 	throw new Error(`optional_parameter has no $with.${setter}`);
 }
-const objectOptionalParameter$attributes$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectOptionalParameter$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectOptionalParameter$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectOptionalParameter$accessibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._accessibility_modifier;
@@ -14333,9 +14531,14 @@ export function objectOptionalParameter$readonly(this: Held & Readonly<Record<st
 export function objectOptionalParameter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectOptionalParameter$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectOptionalParameter$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectOptionalParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectOptionalParameter$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -14592,8 +14795,7 @@ function buildTupleParameter$with(node: Held, setter: string, args: readonly unk
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`tuple_parameter has no $with.${setter}`);
@@ -14601,9 +14803,14 @@ function buildTupleParameter$with(node: Held, setter: string, args: readonly unk
 export function objectTupleParameter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectTupleParameter$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectTupleParameter$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectTupleParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectTupleParameter$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -14679,8 +14886,7 @@ function buildOptionalTupleParameter$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`optional_tuple_parameter has no $with.${setter}`);
@@ -14688,9 +14894,14 @@ function buildOptionalTupleParameter$with(node: Held, setter: string, args: read
 export function objectOptionalTupleParameter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectOptionalTupleParameter$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectOptionalTupleParameter$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectOptionalTupleParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectOptionalTupleParameter$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -14916,10 +15127,10 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -14936,7 +15147,7 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -14959,8 +15170,8 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 						rebuilt(node, handle, () => buildConstructorType({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.ConstructorType.Config>['type']>) =>
@@ -14972,13 +15183,23 @@ function buildConstructorType$with(node: Held, setter: string, args: readonly un
 export function objectConstructorType$abstract(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._abstract;
 }
-const objectConstructorType$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectConstructorType$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectConstructorType$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectConstructorType$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectConstructorType$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectConstructorType$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectConstructorType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
@@ -15366,10 +15587,10 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 							isNodeOfKind(v, TSKindId.Types)
 								? (v as never)
 								: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-						))(wholeOr(args, [TSKindId.Types]))
+						))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 	}
 	throw new Error(`generic_type has no $with.${setter}`);
@@ -15377,9 +15598,14 @@ function buildGenericType$with(node: Held, setter: string, args: readonly unknow
 export function objectGenericType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
 }
-const objectGenericType$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectGenericType$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectGenericType$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectGenericType$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
@@ -15708,7 +15934,7 @@ function buildTypeQuerySubscriptExpression$with(node: Held, setter: string, args
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<NonNullable<T.TypeQuerySubscriptExpression.Config>['index']>) =>
 							buildTypeQuerySubscriptExpression({ ...config, index: place45(value) })
@@ -15847,10 +16073,10 @@ function buildTypeQueryInstantiationExpression$with(node: Held, setter: string, 
 							isNodeOfKind(v, TSKindId.Types)
 								? (v as never)
 								: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-						))(wholeOr(args, [TSKindId.Types]))
+						))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 	}
 	throw new Error(`type_query_instantiation_expression has no $with.${setter}`);
@@ -15860,15 +16086,14 @@ export function objectTypeQueryInstantiationExpression$function(
 ): unknown {
 	return objectSlot(this, '_function');
 }
-const objectTypeQueryInstantiationExpression$typeArguments$hops: readonly HoistHop[] = [
-	listElementsHop('types', 'items')
-];
 export function objectTypeQueryInstantiationExpression$typeArguments(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
 	return hoistRead(
 		objectSlot(this, '_type_arguments'),
-		objectTypeQueryInstantiationExpression$typeArguments$hops,
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
 		true
 	);
 }
@@ -16136,7 +16361,7 @@ function buildLiteralType$with(node: Held, setter: string, args: readonly unknow
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(
 							value: Admit<
@@ -16351,15 +16576,20 @@ function buildTypeArguments$with(node: Held, setter: string, args: readonly unkn
 					((v: readonly never[]) =>
 						(buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[])))(args)
 				],
-				[TSKindId.Types],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.Types,
+				(kind) => kind === TSKindId.Types
 			);
 	}
 	throw new Error(`type_arguments has no $with.${setter}`);
 }
-const objectTypeArguments$types$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectTypeArguments$types(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_types'), objectTypeArguments$types$hops, true);
+	return hoistRead(
+		objectSlot(this, '_types'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectTypeArguments$with$types(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'types', args);
@@ -16473,8 +16703,8 @@ function buildObjectType$with(node: Held, setter: string, args: readonly unknown
 									...(placeEach(v, place62) as never[])
 								))(args)
 				],
-				[TSKindId.ObjectTypeContent],
-				[TSKindId.ObjectTypeContent]
+				(kind) => kind === TSKindId.ObjectTypeContent,
+				(kind) => kind === TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`object_type has no $with.${setter}`);
@@ -16482,9 +16712,14 @@ function buildObjectType$with(node: Held, setter: string, args: readonly unknown
 export function objectObjectType$opening(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._opening;
 }
-const objectObjectType$members$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectObjectType$members(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_members'), objectObjectType$members$hops, true);
+	return hoistRead(
+		objectSlot(this, '_members'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectObjectType$closing(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._closing;
@@ -16608,10 +16843,10 @@ function buildCallSignature$with(node: Held, setter: string, args: readonly unkn
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -16628,7 +16863,7 @@ function buildCallSignature$with(node: Held, setter: string, args: readonly unkn
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -16651,8 +16886,8 @@ function buildCallSignature$with(node: Held, setter: string, args: readonly unkn
 						rebuilt(node, handle, () => buildCallSignature({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -16661,13 +16896,23 @@ function buildCallSignature$with(node: Held, setter: string, args: readonly unkn
 	}
 	throw new Error(`call_signature has no $with.${setter}`);
 }
-const objectCallSignature$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectCallSignature$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectCallSignature$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectCallSignature$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectCallSignature$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectCallSignature$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectCallSignature$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -16785,7 +17030,7 @@ function buildPropertySignature$with(node: Held, setter: string, args: readonly 
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildPropertySignature({ ...config, name: place35(value) })
@@ -16814,8 +17059,7 @@ function buildPropertySignature$with(node: Held, setter: string, args: readonly 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`property_signature has no $with.${setter}`);
@@ -16838,9 +17082,14 @@ export function objectPropertySignature$name(this: Held & Readonly<Record<string
 export function objectPropertySignature$optional(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._optional;
 }
-const objectPropertySignature$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectPropertySignature$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectPropertySignature$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectPropertySignature$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'accessibilityModifier', args);
@@ -17012,15 +17261,20 @@ function buildTypeParameters$with(node: Held, setter: string, args: readonly unk
 							...(placeEach(v, place57) as never[])
 						))(args)
 				],
-				[TSKindId.TypeParametersElements],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParametersElements,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 	}
 	throw new Error(`type_parameters has no $with.${setter}`);
 }
-const objectTypeParameters$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectTypeParameters$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_elements'), objectTypeParameters$elements$hops, true);
+	return hoistRead(
+		objectSlot(this, '_elements'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectTypeParameters$with$elements(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'elements', args);
@@ -17115,8 +17369,7 @@ function buildTypeParameter$with(node: Held, setter: string, args: readonly unkn
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDefaultType(placeType(v)), TSKindId.DefaultType)),
-				[TSKindId.DefaultType],
-				[]
+				(kind) => kind === TSKindId.DefaultType
 			);
 	}
 	throw new Error(`type_parameter has no $with.${setter}`);
@@ -17130,9 +17383,14 @@ export function objectTypeParameter$name(this: Held & Readonly<Record<string, un
 export function objectTypeParameter$constraint(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_constraint');
 }
-const objectTypeParameter$default$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectTypeParameter$default(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_default'), objectTypeParameter$default$hops, false);
+	return hoistRead(
+		objectSlot(this, '_default'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectTypeParameter$with$const(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'const', args);
@@ -17198,10 +17456,7 @@ export function buildConstraint<V extends Admit<T.Type>>(
 	options?: T.Constraint.Options
 ): T.Constraint.Bound;
 export function buildConstraint(value: Admit<T.Type>, options?: T.Constraint.Options): T.Constraint.Bound {
-	const _operator = coerceKindEnumStorage<NonNullable<T.Constraint['_operator']>>(options?.operator, [
-		['extends', TSKindId.ExtendsKeyword] as const,
-		[':', TSKindId.Colon] as const
-	]);
+	const _operator = _resolve2(options?.operator, 'Constraint.operator') as NonNullable<T.Constraint['_operator']>;
 	const _type = kindIdStorage<NonNullable<T.Constraint['_type']>>(value);
 	const handle = currentHandle();
 	if (handle !== undefined) admitChildren(handle, 'constraint', { operator: _operator, type: _type });
@@ -17384,10 +17639,10 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -17404,7 +17659,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -17427,8 +17682,8 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 						rebuilt(node, handle, () => buildConstructSignature({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'type':
 			return hoistedWith(
@@ -17448,8 +17703,7 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`construct_signature has no $with.${setter}`);
@@ -17457,17 +17711,32 @@ function buildConstructSignature$with(node: Held, setter: string, args: readonly
 export function objectConstructSignature$abstract(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._abstract;
 }
-const objectConstructSignature$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectConstructSignature$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectConstructSignature$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectConstructSignature$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectConstructSignature$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectConstructSignature$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
-const objectConstructSignature$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectConstructSignature$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectConstructSignature$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectConstructSignature$with$abstract(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'abstract', args);
@@ -17571,8 +17840,7 @@ function buildIndexSignature$with(node: Held, setter: string, args: readonly unk
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`index_signature has no $with.${setter}`);
@@ -17586,9 +17854,14 @@ export function objectIndexSignature$name(this: Held & Readonly<Record<string, u
 export function objectIndexSignature$indexType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_index_type');
 }
-const objectIndexSignature$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectIndexSignature$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectIndexSignature$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectIndexSignature$with$readonly(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'readonly', args);
@@ -17805,15 +18078,20 @@ function buildTupleType$with(node: Held, setter: string, args: readonly unknown[
 									...(placeEach(v, place58) as never[])
 								))(args)
 				],
-				[TSKindId.TupleTypeMembers],
-				[TSKindId.TupleTypeMembers]
+				(kind) => kind === TSKindId.TupleTypeMembers,
+				(kind) => kind === TSKindId.TupleTypeMembers
 			);
 	}
 	throw new Error(`tuple_type has no $with.${setter}`);
 }
-const objectTupleType$tupleTypeMembers$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectTupleType$tupleTypeMembers(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_tuple_type_members'), objectTupleType$tupleTypeMembers$hops, true);
+	return hoistRead(
+		objectSlot(this, '_tuple_type_members'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectTupleType$with$tupleTypeMembers(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'tupleTypeMembers', args);
@@ -17981,10 +18259,10 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -18001,7 +18279,7 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -18024,8 +18302,8 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 						rebuilt(node, handle, () => buildFunctionType({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value: Admit<NonNullable<T.FunctionType.Config>['returnType']>) =>
@@ -18034,13 +18312,23 @@ function buildFunctionType$with(node: Held, setter: string, args: readonly unkno
 	}
 	throw new Error(`function_type has no $with.${setter}`);
 }
-const objectFunctionType$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectFunctionType$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectFunctionType$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectFunctionType$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectFunctionType$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectFunctionType$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectFunctionType$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -18058,10 +18346,8 @@ export function objectFunctionType$with$returnType(this: WithMembers, ...args: u
 const buildExportSpecifiers$wrapper = {
 	kind: TSKindId.ExportSpecifier,
 	content: 'name',
-	decorations: [
-		{ accessor: 'typeOnly', storage: '_type_only', many: false },
-		{ accessor: 'alias', storage: '_alias', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'typeOnly', '_type_only', false) || holdsDecoration(node, 'alias', '_alias', false)
 };
 export function buildExportSpecifiers<
 	A extends NonEmptyArgs<Admit<T.ExportSpecifier | T.Identifier | T.String | TSKindId.DefaultKeyword>>
@@ -18087,7 +18373,7 @@ export function buildExportSpecifiers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18199,7 +18485,7 @@ function buildExportSpecifiers$with(node: Held, setter: string, args: readonly u
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										buildExportSpecifiers(
 											options,
@@ -18248,7 +18534,7 @@ export function buildImportSpecifiers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18340,7 +18626,7 @@ function buildImportSpecifiers$with(node: Held, setter: string, args: readonly u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								buildImportSpecifiers(
 									options,
@@ -18390,7 +18676,7 @@ export function buildFormalParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18486,7 +18772,7 @@ function buildFormalParametersElements$with(node: Held, setter: string, args: re
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								buildFormalParametersElements(
 									options,
@@ -18561,7 +18847,7 @@ function buildEnumBodyElementName$with(node: Held, setter: string, args: readonl
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildEnumBodyElementName(place35(value))
@@ -18598,7 +18884,7 @@ export function buildEnumBodyElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18690,7 +18976,7 @@ function buildEnumBodyElements$with(node: Held, setter: string, args: readonly u
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								buildEnumBodyElements(
 									options,
@@ -18738,7 +19024,7 @@ export function buildTypes(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18826,7 +19112,7 @@ function buildTypes$with(node: Held, setter: string, args: readonly unknown[]): 
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								buildTypes(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, placeType)),
 								vs[0] as object
@@ -18854,11 +19140,10 @@ export function objectTypes$with$delimiter(this: WithMembers, ...args: unknown[]
 const buildTypeParametersElements$wrapper = {
 	kind: TSKindId.TypeParameter,
 	content: 'name',
-	decorations: [
-		{ accessor: 'const', storage: '_const', many: false },
-		{ accessor: 'constraint', storage: '_constraint', many: false },
-		{ accessor: 'default', storage: '_default', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'const', '_const', false) ||
+		holdsDecoration(node, 'constraint', '_constraint', false) ||
+		holdsDecoration(node, 'default', '_default', false)
 };
 export function buildTypeParametersElements<A extends NonEmptyArgs<Admit<T.TypeParameter | T.Identifier>>>(
 	...elements: A & RefuseUndeclared<A>
@@ -18880,7 +19165,7 @@ export function buildTypeParametersElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -18984,7 +19269,7 @@ function buildTypeParametersElements$with(node: Held, setter: string, args: read
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
 							!('$type' in (vs[0] as object)) &&
-							Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										buildTypeParametersElements(
 											options,
@@ -19045,7 +19330,7 @@ export function buildTupleTypeMembers(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19151,7 +19436,7 @@ function buildTupleTypeMembers$with(node: Held, setter: string, args: readonly u
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									buildTupleTypeMembers(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place58)),
 									vs[0] as object
@@ -19225,7 +19510,7 @@ function buildImportClauseGroup$with(node: Held, setter: string, args: readonly 
 								),
 							arrays: true,
 							inner: TSKindId.ImportSpecifiers,
-							alone: [TSKindId.ImportSpecifiers]
+							alone: (kind) => kind === TSKindId.ImportSpecifiers
 						},
 						(value: Admit<T.NamespaceImport | T.NamedImports>) => buildImportClauseGroup(place59(value))
 					)
@@ -19308,8 +19593,7 @@ function buildCatchClauseGroup$with(node: Held, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`catch_clause_group has no $with.${setter}`);
@@ -19317,9 +19601,14 @@ function buildCatchClauseGroup$with(node: Held, setter: string, args: readonly u
 export function objectCatchClauseGroup$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_parameter');
 }
-const objectCatchClauseGroup$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectCatchClauseGroup$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectCatchClauseGroup$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectCatchClauseGroup$with$parameter(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'parameter', args);
@@ -19407,7 +19696,7 @@ export function buildImportAttributeElements(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -19505,7 +19794,7 @@ function buildImportAttributeElements$with(node: Held, setter: string, args: rea
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									buildImportAttributeElements(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -19567,10 +19856,10 @@ function _buildImportTypeAttributes(
 	options?: T.ImportTypeAttributes.Options
 ): T.ImportTypeAttributes.Bound {
 	const _elements = hydrateStored(value);
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.ImportTypeAttributes['_trailing_comma']>>(
+	const _trailing_comma = _resolve3(
 		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+		'ImportTypeAttributes.trailingComma'
+	) as NonNullable<T.ImportTypeAttributes['_trailing_comma']>;
 	const listView = ownerView(_elements, '_item');
 	if (listView.length === undefined) refuseParsedStub('_elements');
 	const handle = currentHandle();
@@ -19679,8 +19968,8 @@ function buildImportTypeAttributes$with(node: Held, setter: string, args: readon
 							? undefined
 							: (buildImportAttributeElements as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.ImportAttributeElements],
-				[TSKindId.ImportAttributeElements]
+				(kind) => kind === TSKindId.ImportAttributeElements,
+				(kind) => kind === TSKindId.ImportAttributeElements
 			);
 		case 'trailingComma':
 			return applySetter(args, (spelling: TSKindId.Comma | null) =>
@@ -19689,9 +19978,14 @@ function buildImportTypeAttributes$with(node: Held, setter: string, args: readon
 	}
 	throw new Error(`import_type_attributes has no $with.${setter}`);
 }
-const objectImportTypeAttributes$elements$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectImportTypeAttributes$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_elements'), objectImportTypeAttributes$elements$hops, true);
+	return hoistRead(
+		objectSlot(this, '_elements'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectImportTypeAttributes$trailingComma(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._trailing_comma);
@@ -19791,7 +20085,7 @@ function buildImportType$with(node: Held, setter: string, args: readonly unknown
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String>) => buildImportType({ ...config, source: placeString(value) })
 					)
@@ -19814,7 +20108,7 @@ function buildImportType$with(node: Held, setter: string, args: readonly unknown
 									(buildImportAttributeElements as unknown as (...items: never[]) => never)(...items)
 								),
 							arrays: true,
-							alone: [TSKindId.ImportAttributeElements]
+							alone: (kind) => kind === TSKindId.ImportAttributeElements
 						},
 						(value?: Admit<T.ImportTypeAttributes>) => buildImportType({ ...config, attributes: place60(value) })
 					)
@@ -19864,10 +20158,10 @@ function buildImportType$with(node: Held, setter: string, args: readonly unknown
 									isNodeOfKind(v, TSKindId.Types)
 										? (v as never)
 										: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-								))(wholeOr(args, [TSKindId.Types]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 	}
 	throw new Error(`import_type has no $with.${setter}`);
@@ -19881,9 +20175,14 @@ export function objectImportType$attributes(this: Held & Readonly<Record<string,
 export function objectImportType$qualifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_qualifier');
 }
-const objectImportType$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectImportType$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectImportType$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
 export function objectImportType$with$source(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'source', args);
@@ -20098,10 +20397,9 @@ export function buildMappedType(config: T.MappedType.Config, options?: T.MappedT
 	const _name_type = kindIdStorage<NonNullable<T.MappedType['_name_type']>>(config.nameType);
 	const _question_token = config.questionToken;
 	const _type = wrapHoisted(config.type, (v: never) => buildTypeAnnotation(v), TSKindId.TypeAnnotation);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.MappedType['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'MappedType.terminator') as NonNullable<
+		T.MappedType['_terminator']
+	>;
 	const _members = wrapHoisted(
 		config.members,
 		(v: readonly never[]) =>
@@ -20205,8 +20503,7 @@ function buildMappedType$with(node: Held, setter: string, args: readonly unknown
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | TSKindId.Semi) =>
@@ -20251,8 +20548,8 @@ function buildMappedType$with(node: Held, setter: string, args: readonly unknown
 									...(placeEach(v, place62) as never[])
 								))(args)
 				],
-				[TSKindId.ObjectTypeContent],
-				[TSKindId.ObjectTypeContent]
+				(kind) => kind === TSKindId.ObjectTypeContent,
+				(kind) => kind === TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`mapped_type has no $with.${setter}`);
@@ -20269,16 +20566,26 @@ export function objectMappedType$nameType(this: Held & Readonly<Record<string, u
 export function objectMappedType$questionToken(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_question_token');
 }
-const objectMappedType$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectMappedType$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectMappedType$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectMappedType$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._terminator;
 }
-const objectMappedType$members$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectMappedType$members(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_members'), objectMappedType$members$hops, true);
+	return hoistRead(
+		objectSlot(this, '_members'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectMappedType$with$readonlyToken(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'readonlyToken', args);
@@ -20418,7 +20725,7 @@ export function buildObjectTypeContent(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['separator', 'delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'separator' || key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		separator?: TSKindId.Comma | TSKindId.Semi | TSKindId.AutomaticSemicolon;
 		delimiter?: Delimiter.None | Delimiter.Leading | Delimiter.Trailing | Delimiter.Both | Delimiter.TrailingIfBroken;
@@ -20565,7 +20872,7 @@ function buildObjectTypeContent$with(node: Held, setter: string, args: readonly 
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['separator', 'delimiter'].includes(k))
+						Object.keys(vs[0] as object).every((key) => key === 'separator' || key === 'delimiter')
 							? withOptions(
 									buildObjectTypeContent(
 										options,
@@ -22020,10 +22327,9 @@ export function buildClassBodyMemberMethod(
 		wrapHoistedEach(config.decorators, (v: never) => buildDecorator(v), TSKindId.Decorator) ?? []
 	);
 	const _method_definition = config.methodDefinition;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ClassBodyMemberMethod['_terminator']>>(
-		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(blankArmStored(options?.terminator), 'ClassBodyMemberMethod.terminator') as NonNullable<
+		T.ClassBodyMemberMethod['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_body_member_method', {
@@ -22098,8 +22404,7 @@ function buildClassBodyMemberMethod$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'methodDefinition':
 			return applySetter(args, (value: Admit<T.MethodDefinition | T.ConstructorDeclaration>) =>
@@ -22112,11 +22417,14 @@ function buildClassBodyMemberMethod$with(node: Held, setter: string, args: reado
 	}
 	throw new Error(`class_body_member_method has no $with.${setter}`);
 }
-const objectClassBodyMemberMethod$decorators$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectClassBodyMemberMethod$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectClassBodyMemberMethod$decorators$hops, true);
+	return hoistRead(
+		objectSlots(this, '_decorator'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectClassBodyMemberMethod$methodDefinition(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_method_definition');
@@ -22143,10 +22451,9 @@ export function buildClassBodyMemberMethodSig(
 	options?: T.ClassBodyMemberMethodSig.Options
 ): T.ClassBodyMemberMethodSig.Bound {
 	const _method_signature = value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ClassBodyMemberMethodSig['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.FunctionSignatureAutomaticSemicolon] as const, [',', TSKindId.Comma] as const]
-	);
+	const _terminator = _resolve4(options?.terminator, 'ClassBodyMemberMethodSig.terminator') as NonNullable<
+		T.ClassBodyMemberMethodSig['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_body_member_method_sig', {
@@ -22222,10 +22529,9 @@ export function buildClassBodyMemberDeclaration(
 	options?: T.ClassBodyMemberDeclaration.Options
 ): T.ClassBodyMemberDeclaration.Bound {
 	const _member = value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ClassBodyMemberDeclaration['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const, [',', TSKindId.Comma] as const]
-	);
+	const _terminator = _resolve5(options?.terminator, 'ClassBodyMemberDeclaration.terminator') as NonNullable<
+		T.ClassBodyMemberDeclaration['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'class_body_member_declaration', { member: _member, terminator: _terminator });
@@ -22464,7 +22770,7 @@ function buildImportStatementClause$with(node: Held, setter: string, args: reado
 					optional: false,
 					make: (...items: never[]) =>
 						(buildNamedImports as unknown as (...items: never[]) => never)(...placeEach(items, placeImportSpecifier)),
-					forms: [TSKindId.NamespaceImport, TSKindId.ImportClauseDefaultImport],
+					forms: (kind) => kind === TSKindId.NamespaceImport || kind === TSKindId.ImportClauseDefaultImport,
 					place: place3,
 					inner: TSKindId.ImportSpecifiers
 				},
@@ -22488,8 +22794,8 @@ function buildImportStatementClause$with(node: Held, setter: string, args: reado
 						rebuilt(node, handle, () => buildImportStatementClause({ ...config, importClause: value }))
 					),
 				undefined,
-				[TSKindId.ImportClause],
-				[TSKindId.NamedImports, TSKindId.ImportSpecifiers]
+				(kind) => kind === TSKindId.ImportClause,
+				(kind) => kind === TSKindId.NamedImports || kind === TSKindId.ImportSpecifiers
 			);
 		case 'source':
 			return applySetter(args, (...args: unknown[]) =>
@@ -22504,7 +22810,7 @@ function buildImportStatementClause$with(node: Held, setter: string, args: reado
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String>) => buildImportStatementClause({ ...config, source: placeString(value) })
 					)
@@ -22513,9 +22819,14 @@ function buildImportStatementClause$with(node: Held, setter: string, args: reado
 	}
 	throw new Error(`import_statement_clause has no $with.${setter}`);
 }
-const objectImportStatementClause$importClause$hops: readonly HoistHop[] = [objectHop('content', '_content', false)];
 export function objectImportStatementClause$importClause(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_import_clause'), objectImportStatementClause$importClause$hops, false);
+	return hoistRead(
+		objectSlot(this, '_import_clause'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
+		false
+	);
 }
 export function objectImportStatementClause$source(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_source');
@@ -22712,7 +23023,7 @@ function buildImportSpecifierRenamed$with(node: Held, setter: string, args: read
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<NonNullable<T.ImportSpecifierRenamed.Config>['export']>) =>
 							buildImportSpecifierRenamed({ ...config, export: place0(value) })
@@ -22754,10 +23065,9 @@ export function buildExportStatementAssignment(
 	options?: T.ExportStatementAssignment.Options
 ): T.ExportStatementAssignment.Bound {
 	const _value = kindIdStorage<NonNullable<T.ExportStatementAssignment['_value']>>(value);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementAssignment['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(options?.terminator, 'ExportStatementAssignment.terminator') as NonNullable<
+		T.ExportStatementAssignment['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'export_statement_assignment', { value: _value, terminator: _terminator });
@@ -22829,10 +23139,9 @@ export function buildExportStatementNamespaceExport(
 	options?: T.ExportStatementNamespaceExport.Options
 ): T.ExportStatementNamespaceExport.Bound {
 	const _name = value;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementNamespaceExport['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(options?.terminator, 'ExportStatementNamespaceExport.terminator') as NonNullable<
+		T.ExportStatementNamespaceExport['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'export_statement_namespace_export', { name: _name, terminator: _terminator });
@@ -23021,10 +23330,10 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 									isNodeOfKind(v, TSKindId.Types)
 										? (v as never)
 										: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-								))(wholeOr(args, [TSKindId.Types]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -23062,8 +23371,8 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 							? buildArguments()
 							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.Arguments],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.Arguments,
+				(kind) => kind === TSKindId.Arguments
 			);
 	}
 	throw new Error(`call_expression_call has no $with.${setter}`);
@@ -23071,13 +23380,23 @@ function buildCallExpressionCall$with(node: Held, setter: string, args: readonly
 export function objectCallExpressionCall$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_callee');
 }
-const objectCallExpressionCall$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectCallExpressionCall$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectCallExpressionCall$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
-const objectCallExpressionCall$arguments$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
 export function objectCallExpressionCall$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_arguments'), objectCallExpressionCall$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', true);
+		},
+		true
+	);
 }
 export function objectCallExpressionCall$with$callee(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'callee', args);
@@ -23194,8 +23513,8 @@ function buildCallExpressionTemplateCall$with(node: Held, setter: string, args: 
 									...(placeEach(v, place32) as never[])
 								))(args)
 				],
-				[TSKindId.TemplateString],
-				[TSKindId.TemplateString]
+				(kind) => kind === TSKindId.TemplateString,
+				(kind) => kind === TSKindId.TemplateString
 			);
 	}
 	throw new Error(`call_expression_template_call has no $with.${setter}`);
@@ -23203,9 +23522,14 @@ function buildCallExpressionTemplateCall$with(node: Held, setter: string, args: 
 export function objectCallExpressionTemplateCall$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_callee');
 }
-const objectCallExpressionTemplateCall$arguments$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
 export function objectCallExpressionTemplateCall$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_arguments'), objectCallExpressionTemplateCall$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', true);
+		},
+		true
+	);
 }
 export function objectCallExpressionTemplateCall$with$callee(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'callee', args);
@@ -23338,10 +23662,10 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 									isNodeOfKind(v, TSKindId.Types)
 										? (v as never)
 										: (buildTypes as unknown as (...items: never[]) => never)(...(placeEach(v, placeType) as never[]))
-								))(wholeOr(args, [TSKindId.Types]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Types))
 				],
-				[TSKindId.TypeArguments],
-				[TSKindId.Types]
+				(kind) => kind === TSKindId.TypeArguments,
+				(kind) => kind === TSKindId.Types
 			);
 		case 'arguments':
 			return hoistedWith(
@@ -23379,8 +23703,8 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 							? buildArguments()
 							: (buildArguments as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.Arguments],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.Arguments,
+				(kind) => kind === TSKindId.Arguments
 			);
 	}
 	throw new Error(`call_expression_member has no $with.${setter}`);
@@ -23388,13 +23712,23 @@ function buildCallExpressionMember$with(node: Held, setter: string, args: readon
 export function objectCallExpressionMember$callee(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_callee');
 }
-const objectCallExpressionMember$typeArguments$hops: readonly HoistHop[] = [listElementsHop('types', 'items')];
 export function objectCallExpressionMember$typeArguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_arguments'), objectCallExpressionMember$typeArguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_arguments'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['types']!(), 'items'));
+		},
+		true
+	);
 }
-const objectCallExpressionMember$arguments$hops: readonly HoistHop[] = [objectHop('elements', '_elements', true)];
 export function objectCallExpressionMember$arguments(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_arguments'), objectCallExpressionMember$arguments$hops, true);
+	return hoistRead(
+		objectSlot(this, '_arguments'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', true);
+		},
+		true
+	);
 }
 export function objectCallExpressionMember$with$callee(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'callee', args);
@@ -23792,8 +24126,8 @@ function buildClassHeritageExtendsClause$with(node: Held, setter: string, args: 
 						args
 					)
 				],
-				[TSKindId.ExtendsClause],
-				[TSKindId.ExtendsClause]
+				(kind) => kind === TSKindId.ExtendsClause,
+				(kind) => kind === TSKindId.ExtendsClause
 			);
 		case 'implementsClause':
 			return hoistedWith(
@@ -23834,25 +24168,31 @@ function buildClassHeritageExtendsClause$with(node: Held, setter: string, args: 
 									...(placeEach(v, placeType) as never[])
 								))(args)
 				],
-				[TSKindId.ImplementsClause],
-				[TSKindId.ImplementsClause]
+				(kind) => kind === TSKindId.ImplementsClause,
+				(kind) => kind === TSKindId.ImplementsClause
 			);
 	}
 	throw new Error(`class_heritage_extends_clause has no $with.${setter}`);
 }
-const objectClassHeritageExtendsClause$extendsClause$hops: readonly HoistHop[] = [objectHop('types', '_types', true)];
 export function objectClassHeritageExtendsClause$extendsClause(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_extends_clause'), objectClassHeritageExtendsClause$extendsClause$hops, true);
+	return hoistRead(
+		objectSlot(this, '_extends_clause'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_types', true);
+		},
+		true
+	);
 }
-const objectClassHeritageExtendsClause$implementsClause$hops: readonly HoistHop[] = [objectHop('types', '_type', true)];
 export function objectClassHeritageExtendsClause$implementsClause(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
 	return hoistRead(
 		objectSlot(this, '_implements_clause'),
-		objectClassHeritageExtendsClause$implementsClause$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true);
+		},
 		true
 	);
 }
@@ -23940,7 +24280,7 @@ function buildImportClauseDefaultImport$with(node: Held, setter: string, args: r
 					optional: true,
 					make: (...items: never[]) =>
 						(buildNamedImports as unknown as (...items: never[]) => never)(...placeEach(items, placeImportSpecifier)),
-					forms: [TSKindId.NamespaceImport],
+					forms: (kind) => kind === TSKindId.NamespaceImport,
 					place: place59,
 					inner: TSKindId.ImportSpecifiers
 				},
@@ -23964,8 +24304,8 @@ function buildImportClauseDefaultImport$with(node: Held, setter: string, args: r
 						rebuilt(node, handle, () => buildImportClauseDefaultImport({ ...config, importClauseGroup: value }))
 					),
 				undefined,
-				[TSKindId.ImportClauseGroup],
-				[TSKindId.NamedImports, TSKindId.ImportSpecifiers]
+				(kind) => kind === TSKindId.ImportClauseGroup,
+				(kind) => kind === TSKindId.NamedImports || kind === TSKindId.ImportSpecifiers
 			);
 	}
 	throw new Error(`import_clause_default_import has no $with.${setter}`);
@@ -23973,15 +24313,14 @@ function buildImportClauseDefaultImport$with(node: Held, setter: string, args: r
 export function objectImportClauseDefaultImport$identifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_identifier');
 }
-const objectImportClauseDefaultImport$importClauseGroup$hops: readonly HoistHop[] = [
-	objectHop('content', '_content', false)
-];
 export function objectImportClauseDefaultImport$importClauseGroup(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
 	return hoistRead(
 		objectSlot(this, '_import_clause_group'),
-		objectImportClauseDefaultImport$importClauseGroup$hops,
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'content', '_content', false);
+		},
 		false
 	);
 }
@@ -24003,10 +24342,9 @@ export function buildExportStatementDefaultFrom(
 	currentHandle()?.admit?.(TSKindId.ExportStatementDefaultFrom, [config]);
 	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _content = config.content;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ExportStatementDefaultFrom['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(options?.terminator, 'ExportStatementDefaultFrom.terminator') as NonNullable<
+		T.ExportStatementDefaultFrom['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'export_statement_default_from', {
@@ -24174,8 +24512,7 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'content':
 			return applySetter(
@@ -24186,13 +24523,16 @@ function buildExportStatementDefaultDeclaration$with(node: Held, setter: string,
 	}
 	throw new Error(`export_statement_default_declaration has no $with.${setter}`);
 }
-const objectExportStatementDefaultDeclaration$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectExportStatementDefaultDeclaration$attributes(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectExportStatementDefaultDeclaration$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectExportStatementDefaultDeclaration$content(
 	this: Held & Readonly<Record<string, unknown>>
@@ -24254,7 +24594,7 @@ function buildExportStatementDefaultFromAll$with(node: Held, setter: string, arg
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String>) => buildExportStatementDefaultFromAll(placeString(value))
 					)
@@ -24338,7 +24678,7 @@ function buildExportStatementDefaultFromNamespace$with(node: Held, setter: strin
 							make: (...items: never[]) =>
 								buildNamespaceExport((buildStringDouble as unknown as (...items: never[]) => never)(...items)),
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.NamespaceExport>) =>
 							buildExportStatementDefaultFromNamespace({ ...config, namespaceExport: place70(value) })
@@ -24358,7 +24698,7 @@ function buildExportStatementDefaultFromNamespace$with(node: Held, setter: strin
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String>) =>
 							buildExportStatementDefaultFromNamespace({ ...config, source: placeString(value) })
@@ -24499,10 +24839,10 @@ function buildExportStatementDefaultFromNamed$with(node: Held, setter: string, a
 										: (buildExportSpecifiers as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place55) as never[])
 											)
-								))(wholeOr(args, [TSKindId.ExportSpecifiers]))
+								))(wholeOr(args, (kind) => kind === TSKindId.ExportSpecifiers))
 				],
-				[TSKindId.ExportClause],
-				[TSKindId.ExportSpecifiers]
+				(kind) => kind === TSKindId.ExportClause,
+				(kind) => kind === TSKindId.ExportSpecifiers
 			);
 		case 'source':
 			return applySetter(args, (...args: unknown[]) =>
@@ -24518,7 +24858,7 @@ function buildExportStatementDefaultFromNamed$with(node: Held, setter: string, a
 							empty: () => buildStringDouble(),
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value?: Admit<T.String>) => buildExportStatementDefaultFromNamed({ ...config, source: placeString(value) })
 					)
@@ -24527,13 +24867,18 @@ function buildExportStatementDefaultFromNamed$with(node: Held, setter: string, a
 	}
 	throw new Error(`export_statement_default_from_named has no $with.${setter}`);
 }
-const objectExportStatementDefaultFromNamed$exportClause$hops: readonly HoistHop[] = [
-	listElementsHop('exportSpecifiers', 'items')
-];
 export function objectExportStatementDefaultFromNamed$exportClause(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_export_clause'), objectExportStatementDefaultFromNamed$exportClause$hops, true);
+	return hoistRead(
+		objectSlot(this, '_export_clause'),
+		function (this: Held): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['exportSpecifiers']!(), 'items')
+			);
+		},
+		true
+	);
 }
 export function objectExportStatementDefaultFromNamed$source(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_source');
@@ -24660,9 +25005,10 @@ export function buildExportStatementDefaultDeclarationDefaultValue(
 	options?: T.ExportStatementDefaultDeclarationDefaultValue.Options
 ): T.ExportStatementDefaultDeclarationDefaultValue.Bound {
 	const _value = kindIdStorage<NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_value']>>(value);
-	const _automatic_semicolon = coerceKindEnumStorage<
-		NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>
-	>(options?.automaticSemicolon, [['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]);
+	const _automatic_semicolon = _resolve0(
+		options?.automaticSemicolon,
+		'ExportStatementDefaultDeclarationDefaultValue.automaticSemicolon'
+	) as NonNullable<T.ExportStatementDefaultDeclarationDefaultValue['_automatic_semicolon']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'export_statement_default_declaration_default_value', {
@@ -24823,8 +25169,7 @@ function buildVariableDeclaratorPlain$with(node: Held, setter: string, args: rea
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.VariableDeclaratorPlain.Config>['value']>) =>
@@ -24836,9 +25181,14 @@ function buildVariableDeclaratorPlain$with(node: Held, setter: string, args: rea
 export function objectVariableDeclaratorPlain$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectVariableDeclaratorPlain$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectVariableDeclaratorPlain$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectVariableDeclaratorPlain$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectVariableDeclaratorPlain$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -24926,8 +25276,7 @@ function buildVariableDeclaratorDefinite$with(node: Held, setter: string, args: 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`variable_declarator_definite has no $with.${setter}`);
@@ -24935,9 +25284,14 @@ function buildVariableDeclaratorDefinite$with(node: Held, setter: string, args: 
 export function objectVariableDeclaratorDefinite$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectVariableDeclaratorDefinite$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectVariableDeclaratorDefinite$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectVariableDeclaratorDefinite$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectVariableDeclaratorDefinite$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
@@ -25033,17 +25387,21 @@ function buildForDeclarationFunctionScoped$with(node: Held, setter: string, args
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(place18(v)), TSKindId.ForBinding)),
-				[TSKindId.ForBinding],
-				[]
+				(kind) => kind === TSKindId.ForBinding
 			);
 	}
 	throw new Error(`for_declaration_function_scoped has no $with.${setter}`);
 }
-const objectForDeclarationFunctionScoped$declarators$hops: readonly HoistHop[] = [objectHop('name', '_name', false)];
 export function objectForDeclarationFunctionScoped$declarators(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_declarators'), objectForDeclarationFunctionScoped$declarators$hops, false);
+	return hoistRead(
+		objectSlot(this, '_declarators'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false);
+		},
+		false
+	);
 }
 export function objectForDeclarationFunctionScoped$with$declarators(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'declarators', args);
@@ -25062,10 +25420,10 @@ export function buildForDeclarationBlockScoped(
 	currentHandle()?.admit?.(TSKindId.ForDeclarationBlockScoped, [config]);
 	const _kind = kindIdStorage<NonNullable<T.ForDeclarationBlockScoped['_kind']>>(config.kind);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationBlockScoped['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'ForDeclarationBlockScoped.terminator'
+	) as NonNullable<T.ForDeclarationBlockScoped['_terminator']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_declaration_block_scoped', {
@@ -25133,8 +25491,7 @@ function buildForDeclarationBlockScoped$with(node: Held, setter: string, args: r
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(place18(v)), TSKindId.ForBinding)),
-				[TSKindId.ForBinding],
-				[]
+				(kind) => kind === TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
@@ -25146,9 +25503,14 @@ function buildForDeclarationBlockScoped$with(node: Held, setter: string, args: r
 export function objectForDeclarationBlockScoped$kind(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._kind;
 }
-const objectForDeclarationBlockScoped$declarators$hops: readonly HoistHop[] = [objectHop('name', '_name', false)];
 export function objectForDeclarationBlockScoped$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_declarators'), objectForDeclarationBlockScoped$declarators$hops, false);
+	return hoistRead(
+		objectSlot(this, '_declarators'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false);
+		},
+		false
+	);
 }
 export function objectForDeclarationBlockScoped$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
@@ -25174,10 +25536,10 @@ export function buildForDeclarationDisposable(
 	currentHandle()?.admit?.(TSKindId.ForDeclarationDisposable, [config]);
 	const _async = strictBooleanStorage(config.async);
 	const _declarators = wrapHoisted(config.declarators, (v: never) => buildForBinding(v), TSKindId.ForBinding);
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ForDeclarationDisposable['_terminator']>>(
+	const _terminator = _resolve_automatic_semicolon(
 		blankArmStored(options?.terminator),
-		[['\n', TSKindId.AutomaticSemicolon] as const]
-	);
+		'ForDeclarationDisposable.terminator'
+	) as NonNullable<T.ForDeclarationDisposable['_terminator']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'for_declaration_disposable', {
@@ -25245,8 +25607,7 @@ function buildForDeclarationDisposable$with(node: Held, setter: string, args: re
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildForBinding(place18(v)), TSKindId.ForBinding)),
-				[TSKindId.ForBinding],
-				[]
+				(kind) => kind === TSKindId.ForBinding
 			);
 		case 'terminator':
 			return applySetter(args, (spelling: TSKindId.AutomaticSemicolon | null) =>
@@ -25258,9 +25619,14 @@ function buildForDeclarationDisposable$with(node: Held, setter: string, args: re
 export function objectForDeclarationDisposable$async(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._async;
 }
-const objectForDeclarationDisposable$declarators$hops: readonly HoistHop[] = [objectHop('name', '_name', false)];
 export function objectForDeclarationDisposable$declarators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_declarators'), objectForDeclarationDisposable$declarators$hops, false);
+	return hoistRead(
+		objectSlot(this, '_declarators'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false);
+		},
+		false
+	);
 }
 export function objectForDeclarationDisposable$terminator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return blankArmRead(this._terminator);
@@ -25532,10 +25898,10 @@ function _buildSetterParameters(
 	options?: T.SetterParameters.Options
 ): T.SetterParameters.Bound {
 	const _parameter = value;
-	const _trailing_comma = coerceKindEnumStorage<NonNullable<T.SetterParameters['_trailing_comma']>>(
+	const _trailing_comma = _resolve3(
 		blankArmStored(options?.trailingComma),
-		[[',', TSKindId.Comma] as const]
-	);
+		'SetterParameters.trailingComma'
+	) as NonNullable<T.SetterParameters['_trailing_comma']>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'setter_parameters', { parameter: _parameter, trailingComma: _trailing_comma });
@@ -25695,8 +26061,7 @@ function buildSetterParameter$with(node: Held, setter: string, args: readonly un
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'accessibilityModifier':
 			return applySetter(args, (value?: Admit<NonNullable<T.SetterParameter.Config>['accessibilityModifier']>) =>
@@ -25732,15 +26097,19 @@ function buildSetterParameter$with(node: Held, setter: string, args: readonly un
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`setter_parameter has no $with.${setter}`);
 }
-const objectSetterParameter$decorators$hops: readonly HoistHop[] = [objectHop('expression', '_expression', false)];
 export function objectSetterParameter$decorators(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_decorator'), objectSetterParameter$decorators$hops, true);
+	return hoistRead(
+		objectSlots(this, '_decorator'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectSetterParameter$accessibilityModifier(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._accessibility_modifier;
@@ -25754,9 +26123,14 @@ export function objectSetterParameter$readonly(this: Held & Readonly<Record<stri
 export function objectSetterParameter$pattern(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_pattern');
 }
-const objectSetterParameter$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectSetterParameter$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectSetterParameter$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectSetterParameter$with$decorators(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'decorators', args);
@@ -25941,7 +26315,7 @@ function buildMethodDefinitionPlain$with(node: Held, setter: string, args: reado
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildMethodDefinitionPlain({ ...config, name: place35(value) })
@@ -25995,10 +26369,10 @@ function buildMethodDefinitionPlain$with(node: Held, setter: string, args: reado
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -26015,7 +26389,7 @@ function buildMethodDefinitionPlain$with(node: Held, setter: string, args: reado
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -26038,8 +26412,8 @@ function buildMethodDefinitionPlain$with(node: Held, setter: string, args: reado
 						rebuilt(node, handle, () => buildMethodDefinitionPlain({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -26093,13 +26467,23 @@ export function objectMethodDefinitionPlain$name(this: Held & Readonly<Record<st
 export function objectMethodDefinitionPlain$optional(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._optional;
 }
-const objectMethodDefinitionPlain$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectMethodDefinitionPlain$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectMethodDefinitionPlain$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectMethodDefinitionPlain$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectMethodDefinitionPlain$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectMethodDefinitionPlain$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectMethodDefinitionPlain$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -26241,7 +26625,7 @@ function buildMethodDefinitionGetter$with(node: Held, setter: string, args: read
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildMethodDefinitionGetter({ ...config, name: place35(value) })
@@ -26413,7 +26797,7 @@ function buildMethodDefinitionSetter$with(node: Held, setter: string, args: read
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildMethodDefinitionSetter({ ...config, name: place35(value) })
@@ -26438,8 +26822,7 @@ function buildMethodDefinitionSetter$with(node: Held, setter: string, args: read
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place75(v)), TSKindId.SetterParameters)),
-				[TSKindId.SetterParameters],
-				[]
+				(kind) => kind === TSKindId.SetterParameters
 			);
 		case 'body':
 			return applySetter(args, (...args: unknown[]) =>
@@ -26477,9 +26860,14 @@ export function objectMethodDefinitionSetter$override(this: Held & Readonly<Reco
 export function objectMethodDefinitionSetter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectMethodDefinitionSetter$parameter$hops: readonly HoistHop[] = [objectHop('parameter', '_parameter', false)];
 export function objectMethodDefinitionSetter$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameter'), objectMethodDefinitionSetter$parameter$hops, false);
+	return hoistRead(
+		objectSlot(this, '_parameter'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'parameter', '_parameter', false);
+		},
+		false
+	);
 }
 export function objectMethodDefinitionSetter$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -26658,7 +27046,7 @@ function buildMethodSignaturePlain$with(node: Held, setter: string, args: readon
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildMethodSignaturePlain({ ...config, name: place35(value) })
@@ -26712,10 +27100,10 @@ function buildMethodSignaturePlain$with(node: Held, setter: string, args: readon
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -26732,7 +27120,7 @@ function buildMethodSignaturePlain$with(node: Held, setter: string, args: readon
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -26755,8 +27143,8 @@ function buildMethodSignaturePlain$with(node: Held, setter: string, args: readon
 						rebuilt(node, handle, () => buildMethodSignaturePlain({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -26791,13 +27179,23 @@ export function objectMethodSignaturePlain$name(this: Held & Readonly<Record<str
 export function objectMethodSignaturePlain$optional(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._optional;
 }
-const objectMethodSignaturePlain$typeParameters$hops: readonly HoistHop[] = [listElementsHop('elements', 'items')];
 export function objectMethodSignaturePlain$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectMethodSignaturePlain$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectMethodSignaturePlain$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectMethodSignaturePlain$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectMethodSignaturePlain$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectMethodSignaturePlain$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -26927,7 +27325,7 @@ function buildMethodSignatureGetter$with(node: Held, setter: string, args: reado
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildMethodSignatureGetter({ ...config, name: place35(value) })
@@ -27065,7 +27463,7 @@ function buildMethodSignatureSetter$with(node: Held, setter: string, args: reado
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildMethodSignatureSetter({ ...config, name: place35(value) })
@@ -27090,8 +27488,7 @@ function buildMethodSignatureSetter$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place75(v)), TSKindId.SetterParameters)),
-				[TSKindId.SetterParameters],
-				[]
+				(kind) => kind === TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`method_signature_setter has no $with.${setter}`);
@@ -27110,9 +27507,14 @@ export function objectMethodSignatureSetter$override(this: Held & Readonly<Recor
 export function objectMethodSignatureSetter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectMethodSignatureSetter$parameter$hops: readonly HoistHop[] = [objectHop('parameter', '_parameter', false)];
 export function objectMethodSignatureSetter$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameter'), objectMethodSignatureSetter$parameter$hops, false);
+	return hoistRead(
+		objectSlot(this, '_parameter'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'parameter', '_parameter', false);
+		},
+		false
+	);
 }
 export function objectMethodSignatureSetter$with$accessibilityModifier(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'accessibilityModifier', args);
@@ -27144,10 +27546,9 @@ export function buildImportAliasEntityName(
 	currentHandle()?.admit?.(TSKindId.ImportAliasEntityName, [config]);
 	const _name = config.name;
 	const _path = config.path;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasEntityName['_terminator']>>(options?.terminator, [
-		['\n', TSKindId.AutomaticSemicolon] as const,
-		[';', TSKindId.Semi] as const
-	]);
+	const _terminator = _resolve0(options?.terminator, 'ImportAliasEntityName.terminator') as NonNullable<
+		T.ImportAliasEntityName['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_alias_entity_name', { name: _name, path: _path, terminator: _terminator });
@@ -27242,10 +27643,9 @@ export function buildImportAliasExternalModuleReference(
 	const _type_only = strictBooleanStorage(config.typeOnly);
 	const _name = config.name;
 	const _module = config.module;
-	const _terminator = coerceKindEnumStorage<NonNullable<T.ImportAliasExternalModuleReference['_terminator']>>(
-		options?.terminator,
-		[['\n', TSKindId.AutomaticSemicolon] as const, [';', TSKindId.Semi] as const]
-	);
+	const _terminator = _resolve0(options?.terminator, 'ImportAliasExternalModuleReference.terminator') as NonNullable<
+		T.ImportAliasExternalModuleReference['_terminator']
+	>;
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'import_alias_external_module_reference', {
@@ -27316,7 +27716,7 @@ function buildImportAliasExternalModuleReference$with(node: Held, setter: string
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.String>) =>
 							buildImportAliasExternalModuleReference({ ...config, module: placeString(value) }, options)
@@ -27495,7 +27895,7 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildAbstractMethodSignaturePlain({ ...config, name: place35(value) })
@@ -27549,10 +27949,10 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 										: (buildTypeParametersElements as unknown as (...items: never[]) => never)(
 												...(placeEach(v, place57) as never[])
 											)
-								))(wholeOr(args, [TSKindId.TypeParametersElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.TypeParametersElements))
 				],
-				[TSKindId.TypeParameters],
-				[TSKindId.TypeParametersElements]
+				(kind) => kind === TSKindId.TypeParameters,
+				(kind) => kind === TSKindId.TypeParametersElements
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -27569,7 +27969,7 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -27592,8 +27992,8 @@ function buildAbstractMethodSignaturePlain$with(node: Held, setter: string, args
 						rebuilt(node, handle, () => buildAbstractMethodSignaturePlain({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'returnType':
 			return applySetter(args, (value?: Admit<T.TypeAnnotation | T.AssertsAnnotation | T.TypePredicateAnnotation>) =>
@@ -27619,19 +28019,25 @@ export function objectAbstractMethodSignaturePlain$name(this: Held & Readonly<Re
 export function objectAbstractMethodSignaturePlain$optional(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._optional;
 }
-const objectAbstractMethodSignaturePlain$typeParameters$hops: readonly HoistHop[] = [
-	listElementsHop('elements', 'items')
-];
 export function objectAbstractMethodSignaturePlain$typeParameters(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_type_parameters'), objectAbstractMethodSignaturePlain$typeParameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
-const objectAbstractMethodSignaturePlain$parameters$hops: readonly HoistHop[] = [
-	objectHop('elements', '_elements', false)
-];
 export function objectAbstractMethodSignaturePlain$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectAbstractMethodSignaturePlain$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectAbstractMethodSignaturePlain$returnType(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_return_type');
@@ -27750,7 +28156,7 @@ function buildAbstractMethodSignatureGetter$with(node: Held, setter: string, arg
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildAbstractMethodSignatureGetter({ ...config, name: place35(value) })
@@ -27880,7 +28286,7 @@ function buildAbstractMethodSignatureSetter$with(node: Held, setter: string, arg
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildAbstractMethodSignatureSetter({ ...config, name: place35(value) })
@@ -27905,8 +28311,7 @@ function buildAbstractMethodSignatureSetter$with(node: Held, setter: string, arg
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildSetterParameters(place75(v)), TSKindId.SetterParameters)),
-				[TSKindId.SetterParameters],
-				[]
+				(kind) => kind === TSKindId.SetterParameters
 			);
 	}
 	throw new Error(`abstract_method_signature_setter has no $with.${setter}`);
@@ -27922,11 +28327,14 @@ export function objectAbstractMethodSignatureSetter$override(this: Held & Readon
 export function objectAbstractMethodSignatureSetter$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectAbstractMethodSignatureSetter$parameter$hops: readonly HoistHop[] = [
-	objectHop('parameter', '_parameter', false)
-];
 export function objectAbstractMethodSignatureSetter$parameter(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameter'), objectAbstractMethodSignatureSetter$parameter$hops, false);
+	return hoistRead(
+		objectSlot(this, '_parameter'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'parameter', '_parameter', false);
+		},
+		false
+	);
 }
 export function objectAbstractMethodSignatureSetter$with$accessibilityModifier(
 	this: WithMembers,
@@ -28077,8 +28485,7 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'ambient':
 			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['ambient']>) =>
@@ -28119,7 +28526,7 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildPublicFieldDefinitionPlain({ ...config, name: place35(value) })
@@ -28148,8 +28555,7 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionPlain.Config>['value']>) =>
@@ -28158,11 +28564,14 @@ function buildPublicFieldDefinitionPlain$with(node: Held, setter: string, args: 
 	}
 	throw new Error(`public_field_definition_plain has no $with.${setter}`);
 }
-const objectPublicFieldDefinitionPlain$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectPublicFieldDefinitionPlain$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectPublicFieldDefinitionPlain$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectPublicFieldDefinitionPlain$ambient(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._ambient;
@@ -28190,9 +28599,14 @@ export function objectPublicFieldDefinitionPlain$name(this: Held & Readonly<Reco
 export function objectPublicFieldDefinitionPlain$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-const objectPublicFieldDefinitionPlain$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectPublicFieldDefinitionPlain$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectPublicFieldDefinitionPlain$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectPublicFieldDefinitionPlain$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -28354,8 +28768,7 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'accessibilityModifier':
 			return applySetter(
@@ -28388,7 +28801,7 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildPublicFieldDefinitionAccessor({ ...config, name: place35(value) })
@@ -28413,8 +28826,7 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.PublicFieldDefinitionAccessor.Config>['value']>) =>
@@ -28423,13 +28835,16 @@ function buildPublicFieldDefinitionAccessor$with(node: Held, setter: string, arg
 	}
 	throw new Error(`public_field_definition_accessor has no $with.${setter}`);
 }
-const objectPublicFieldDefinitionAccessor$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectPublicFieldDefinitionAccessor$attributes(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectPublicFieldDefinitionAccessor$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectPublicFieldDefinitionAccessor$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
@@ -28448,9 +28863,14 @@ export function objectPublicFieldDefinitionAccessor$override(this: Held & Readon
 export function objectPublicFieldDefinitionAccessor$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-const objectPublicFieldDefinitionAccessor$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectPublicFieldDefinitionAccessor$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectPublicFieldDefinitionAccessor$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectPublicFieldDefinitionAccessor$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -28590,8 +29010,7 @@ function buildPublicFieldDefinitionAccessorDefinite$with(
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'accessibilityModifier':
 			return applySetter(
@@ -28620,7 +29039,7 @@ function buildPublicFieldDefinitionAccessorDefinite$with(
 							optional: false,
 							make: buildStringDouble,
 							arrays: true,
-							alone: [TSKindId.StringDouble]
+							alone: (kind) => kind === TSKindId.StringDouble
 						},
 						(value: Admit<T.Identifier | T.PrivatePropertyIdentifier | T.String | T.Number | T.ComputedPropertyName>) =>
 							buildPublicFieldDefinitionAccessorDefinite({ ...config, name: place35(value) })
@@ -28645,19 +29064,21 @@ function buildPublicFieldDefinitionAccessorDefinite$with(
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 	}
 	throw new Error(`public_field_definition_accessor_definite has no $with.${setter}`);
 }
-const objectPublicFieldDefinitionAccessorDefinite$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectPublicFieldDefinitionAccessorDefinite$attributes(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectPublicFieldDefinitionAccessorDefinite$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectPublicFieldDefinitionAccessorDefinite$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
@@ -28674,11 +29095,16 @@ export function objectPublicFieldDefinitionAccessorDefinite$name(
 ): unknown {
 	return objectSlot(this, '_name');
 }
-const objectPublicFieldDefinitionAccessorDefinite$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectPublicFieldDefinitionAccessorDefinite$type(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectPublicFieldDefinitionAccessorDefinite$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectPublicFieldDefinitionAccessorDefinite$with$attributes(
 	this: WithMembers,
@@ -28733,7 +29159,7 @@ export function buildObjectProperties(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -28829,7 +29255,7 @@ function buildObjectProperties$with(node: Held, setter: string, args: readonly u
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									buildObjectProperties(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -28882,7 +29308,7 @@ export function buildObjectPatternProperties(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as {
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 	};
@@ -28980,7 +29406,7 @@ function buildObjectPatternProperties$with(node: Held, setter: string, args: rea
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									buildObjectPatternProperties(options, ...(restItems(vs.slice(1)) as unknown as typeof vs)),
 									vs[0] as object
@@ -29200,7 +29626,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 					empty: () => buildFormalParameters(),
 					make: (...items: never[]) =>
 						(buildFormalParametersElements as unknown as (...items: never[]) => never)(...placeEach(items, place56)),
-					forms: [TSKindId.FormalParametersElementsReceiver],
+					forms: (kind) => kind === TSKindId.FormalParametersElementsReceiver,
 					place: place34
 				},
 				handle,
@@ -29223,8 +29649,8 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 						rebuilt(node, handle, () => buildConstructorDeclaration({ ...config, parameters: value }))
 					),
 				undefined,
-				[TSKindId.FormalParameters],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParameters,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 		case 'body':
 			return applySetter(args, (...args: unknown[]) =>
@@ -29253,9 +29679,14 @@ export function objectConstructorDeclaration$accessibilityModifier(
 ): unknown {
 	return this._accessibility_modifier;
 }
-const objectConstructorDeclaration$parameters$hops: readonly HoistHop[] = [objectHop('elements', '_elements', false)];
 export function objectConstructorDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_parameters'), objectConstructorDeclaration$parameters$hops, true);
+	return hoistRead(
+		objectSlot(this, '_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'elements', '_elements', false);
+		},
+		true
+	);
 }
 export function objectConstructorDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -29382,8 +29813,7 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildDecorator(place33(v)), TSKindId.Decorator)),
-				[TSKindId.Decorator],
-				[]
+				(kind) => kind === TSKindId.Decorator
 			);
 		case 'accessibilityModifier':
 			return applySetter(
@@ -29417,8 +29847,7 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => buildTypeAnnotation(placeType(v)), TSKindId.TypeAnnotation)),
-				[TSKindId.TypeAnnotation],
-				[]
+				(kind) => kind === TSKindId.TypeAnnotation
 			);
 		case 'value':
 			return applySetter(args, (value?: Admit<NonNullable<T.ReceiverParameterDeclaration.Config>['value']>) =>
@@ -29427,11 +29856,14 @@ function buildReceiverParameterDeclaration$with(node: Held, setter: string, args
 	}
 	throw new Error(`receiver_parameter_declaration has no $with.${setter}`);
 }
-const objectReceiverParameterDeclaration$attributes$hops: readonly HoistHop[] = [
-	objectHop('expression', '_expression', false)
-];
 export function objectReceiverParameterDeclaration$attributes(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlots(this, '_attributes'), objectReceiverParameterDeclaration$attributes$hops, true);
+	return hoistRead(
+		objectSlots(this, '_attributes'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		true
+	);
 }
 export function objectReceiverParameterDeclaration$accessibilityModifier(
 	this: Held & Readonly<Record<string, unknown>>
@@ -29444,9 +29876,14 @@ export function objectReceiverParameterDeclaration$override(this: Held & Readonl
 export function objectReceiverParameterDeclaration$readonly(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._readonly;
 }
-const objectReceiverParameterDeclaration$type$hops: readonly HoistHop[] = [objectHop('type', '_type', false)];
 export function objectReceiverParameterDeclaration$type(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_type'), objectReceiverParameterDeclaration$type$hops, false);
+	return hoistRead(
+		objectSlot(this, '_type'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'type', '_type', false);
+		},
+		false
+	);
 }
 export function objectReceiverParameterDeclaration$value(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_value');
@@ -29549,7 +29986,8 @@ function buildFormalParametersElementsReceiver$with(node: Held, setter: string, 
 									...placeEach(items, place56)
 								),
 							inner: TSKindId.FormalParametersElements,
-							alone: [TSKindId.FormalParametersElementsReceiverGroup, TSKindId.FormalParametersElements]
+							alone: (kind) =>
+								kind === TSKindId.FormalParametersElementsReceiverGroup || kind === TSKindId.FormalParametersElements
 						},
 						(value?: Admit<T.FormalParametersElementsReceiverGroup>) =>
 							buildFormalParametersElementsReceiver({
@@ -29748,19 +30186,22 @@ function buildFormalParametersElementsReceiverGroup$with(
 									...(placeEach(v, place56) as never[])
 								))(args)
 				],
-				[TSKindId.FormalParametersElements],
-				[TSKindId.FormalParametersElements]
+				(kind) => kind === TSKindId.FormalParametersElements,
+				(kind) => kind === TSKindId.FormalParametersElements
 			);
 	}
 	throw new Error(`formal_parameters_elements_receiver_group has no $with.${setter}`);
 }
-const objectFormalParametersElementsReceiverGroup$elements$hops: readonly HoistHop[] = [
-	listElementsHop(undefined, 'items')
-];
 export function objectFormalParametersElementsReceiverGroup$elements(
 	this: Held & Readonly<Record<string, unknown>>
 ): unknown {
-	return hoistRead(objectSlot(this, '_elements'), objectFormalParametersElementsReceiverGroup$elements$hops, true);
+	return hoistRead(
+		objectSlot(this, '_elements'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectFormalParametersElementsReceiverGroup$with$elements(
 	this: WithMembers,
@@ -30016,8 +30457,8 @@ function buildInterfaceBody$with(node: Held, setter: string, args: readonly unkn
 									...(placeEach(v, place62) as never[])
 								))(args)
 				],
-				[TSKindId.ObjectTypeContent],
-				[TSKindId.ObjectTypeContent]
+				(kind) => kind === TSKindId.ObjectTypeContent,
+				(kind) => kind === TSKindId.ObjectTypeContent
 			);
 	}
 	throw new Error(`interface_body has no $with.${setter}`);
@@ -30025,9 +30466,14 @@ function buildInterfaceBody$with(node: Held, setter: string, args: readonly unkn
 export function objectInterfaceBody$opening(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._opening;
 }
-const objectInterfaceBody$members$hops: readonly HoistHop[] = [listElementsHop(undefined, 'items')];
 export function objectInterfaceBody$members(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return hoistRead(objectSlot(this, '_members'), objectInterfaceBody$members$hops, true);
+	return hoistRead(
+		objectSlot(this, '_members'),
+		function (this: Held): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 export function objectInterfaceBody$closing(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._closing;
@@ -30066,7 +30512,7 @@ export function buildOrTypeExpression(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
@@ -30167,7 +30613,7 @@ function buildOrTypeExpression$with(node: Held, setter: string, args: readonly u
 						vs[0] !== null &&
 						!Array.isArray(vs[0]) &&
 						!('$type' in (vs[0] as object)) &&
-						Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+						Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									buildOrTypeExpression(
 										(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 &&
@@ -30227,7 +30673,7 @@ export function buildAndTypeExpression(...args: unknown[]) {
 		args[0] !== null &&
 		!Array.isArray(args[0]) &&
 		!('$type' in (args[0] as object)) &&
-		Object.keys(args[0] as object).every((k) => ['delimiter'].includes(k));
+		Object.keys(args[0] as object).every((key) => key === 'delimiter');
 	const options = (_optsFirst ? (args[0] as unknown) : {}) as { delimiter?: Delimiter.None | Delimiter.Leading };
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<Admit<T.PrimaryType | T.ReadonlyType | T.InferType>>;
@@ -30318,7 +30764,7 @@ function buildAndTypeExpression$with(node: Held, setter: string, args: readonly 
 					vs[0] !== null &&
 					!Array.isArray(vs[0]) &&
 					!('$type' in (vs[0] as object)) &&
-					Object.keys(vs[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								buildAndTypeExpression(
 									(restItems(vs.slice(1)) as unknown as typeof vs).length === 1 && options.delimiter === Delimiter.None

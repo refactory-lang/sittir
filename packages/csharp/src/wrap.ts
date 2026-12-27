@@ -3,7 +3,6 @@
 import {
 	restItems,
 	fillsSlot,
-	refuseLostArm,
 	withOptions,
 	admitSplicedEnvelope,
 	admitSlot,
@@ -18,7 +17,8 @@ import {
 	currentHandle,
 	listSlotWith,
 	hoistedWith,
-	listElementsHop,
+	hoistThrough,
+	hoistElements,
 	wrapHoisted,
 	isNodeOfKind,
 	wholeOr,
@@ -26,6 +26,7 @@ import {
 	LIST_METHODS,
 	listIterator,
 	listItems,
+	holdsDecoration,
 	holdReadItems,
 	storedElements,
 	ownerView,
@@ -451,8 +452,8 @@ function wrapGlobalAttribute$with(node: Held, setter: string, args: readonly unk
 							...(RAW.placeEach(v, RAW.place57) as never[])
 						))(args)
 				],
-				[TSKindId.Attributes],
-				[TSKindId.Attributes]
+				(kind) => kind === TSKindId.Attributes,
+				(kind) => kind === TSKindId.Attributes
 			);
 	}
 	throw new Error(`global_attribute has no $with.${setter}`);
@@ -522,7 +523,7 @@ function wrapAttribute$with(node: Held, setter: string, args: readonly unknown[]
 								(RAW.buildAttributeArgumentList as unknown as (...items: never[]) => never)(
 									...RAW.placeEach(items, RAW.place3)
 								),
-							alone: [TSKindId.AttributeArgumentList]
+							alone: (kind) => kind === TSKindId.AttributeArgumentList
 						},
 						(v: NonNullable<T.Attribute['_attribute_argument_list']>) =>
 							wrapAttribute(
@@ -754,8 +755,8 @@ function wrapAttributeList$with(node: Held, setter: string, args: readonly unkno
 							...(RAW.placeEach(v, RAW.place57) as never[])
 						))(args)
 				],
-				[TSKindId.Attributes],
-				[TSKindId.Attributes]
+				(kind) => kind === TSKindId.Attributes,
+				(kind) => kind === TSKindId.Attributes
 			);
 	}
 	throw new Error(`attribute_list has no $with.${setter}`);
@@ -856,8 +857,8 @@ function wrapNamespaceDeclaration$with(node: Held, setter: string, args: readonl
 							? RAW.buildDeclarationList()
 							: (RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.DeclarationList],
-				[TSKindId.DeclarationList]
+				(kind) => kind === TSKindId.DeclarationList,
+				(kind) => kind === TSKindId.DeclarationList
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.NamespaceDeclaration['_terminator']> | null) =>
@@ -1047,7 +1048,7 @@ function wrapClassDeclaration$with(node: Held, setter: string, args: readonly un
 									(RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...items)
 								),
 							arrays: true,
-							alone: [TSKindId.DeclarationList]
+							alone: (kind) => kind === TSKindId.DeclarationList
 						},
 						(v: NonNullable<T.ClassDeclaration['_declaration_list_body']>) =>
 							wrapClassDeclaration(
@@ -1199,7 +1200,7 @@ function wrapStructDeclaration$with(node: Held, setter: string, args: readonly u
 									(RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...items)
 								),
 							arrays: true,
-							alone: [TSKindId.DeclarationList]
+							alone: (kind) => kind === TSKindId.DeclarationList
 						},
 						(v: NonNullable<T.StructDeclaration['_declaration_list_body']>) =>
 							wrapStructDeclaration(
@@ -1345,8 +1346,8 @@ function wrapEnumMemberDeclarationList$with(node: Held, setter: string, args: re
 									...(RAW.placeEach(v, RAW.place58) as never[])
 								))(args)
 				],
-				[TSKindId.EnumMemberDeclarationListElements],
-				[TSKindId.EnumMemberDeclarationListElements]
+				(kind) => kind === TSKindId.EnumMemberDeclarationListElements,
+				(kind) => kind === TSKindId.EnumMemberDeclarationListElements
 			);
 	}
 	throw new Error(`enum_member_declaration_list has no $with.${setter}`);
@@ -1563,8 +1564,8 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 									...(RAW.placeEach(v, RAW.place10) as never[])
 								))(args)
 				],
-				[TSKindId.TypeParameterList],
-				[TSKindId.TypeParameterList]
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
 			);
 		case 'baseList':
 			return hoistedWith(
@@ -1605,8 +1606,8 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 							? undefined
 							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.BaseList],
-				[TSKindId.BaseList]
+				(kind) => kind === TSKindId.BaseList,
+				(kind) => kind === TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(
@@ -1643,7 +1644,7 @@ function wrapInterfaceDeclaration$with(node: Held, setter: string, args: readonl
 									(RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...items)
 								),
 							arrays: true,
-							alone: [TSKindId.DeclarationList]
+							alone: (kind) => kind === TSKindId.DeclarationList
 						},
 						(v: NonNullable<T.InterfaceDeclaration['_declaration_list_body']>) =>
 							wrapInterfaceDeclaration(
@@ -1808,8 +1809,8 @@ function wrapDelegateDeclaration$with(node: Held, setter: string, args: readonly
 									...(RAW.placeEach(v, RAW.place10) as never[])
 								))(args)
 				],
-				[TSKindId.TypeParameterList],
-				[TSKindId.TypeParameterList]
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -1855,8 +1856,8 @@ function wrapDelegateDeclaration$with(node: Held, setter: string, args: readonly
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(
@@ -2032,7 +2033,7 @@ function wrapRecordDeclaration$with(node: Held, setter: string, args: readonly u
 									(RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...items)
 								),
 							arrays: true,
-							alone: [TSKindId.DeclarationList]
+							alone: (kind) => kind === TSKindId.DeclarationList
 						},
 						(v: NonNullable<T.RecordDeclaration['_declaration_list_body']>) =>
 							wrapRecordDeclaration(
@@ -2150,8 +2151,8 @@ function wrapPrimaryConstructorBaseType$with(node: Held, setter: string, args: r
 									...(RAW.placeEach(v, RAW.place19) as never[])
 								))(args)
 				],
-				[TSKindId.ArgumentList],
-				[TSKindId.ArgumentList]
+				(kind) => kind === TSKindId.ArgumentList,
+				(kind) => kind === TSKindId.ArgumentList
 			);
 	}
 	throw new Error(`primary_constructor_base_type has no $with.${setter}`);
@@ -2514,8 +2515,7 @@ function wrapOperatorDeclaration$with(node: Held, setter: string, args: readonly
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				[TSKindId.ExplicitInterfaceSpecifier],
-				[]
+				(kind) => kind === TSKindId.ExplicitInterfaceSpecifier
 			);
 		case 'checked':
 			return applySetter(args, (v: NonNullable<T.OperatorDeclaration['_checked']>) =>
@@ -2579,8 +2579,8 @@ function wrapOperatorDeclaration$with(node: Held, setter: string, args: readonly
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.OperatorDeclaration['_body']>) =>
@@ -2768,8 +2768,8 @@ function wrapConversionOperatorDeclaration$with(node: Held, setter: string, args
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.ConversionOperatorDeclaration['_body']>) =>
@@ -3044,8 +3044,8 @@ function wrapConstructorDeclaration$with(node: Held, setter: string, args: reado
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'constructorInitializer':
 			return applySetter(args, (v: NonNullable<T.ConstructorDeclaration['_constructor_initializer']>) =>
@@ -3200,8 +3200,8 @@ function wrapDestructorDeclaration$with(node: Held, setter: string, args: readon
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'body':
 			return applySetter(args, (v: NonNullable<T.DestructorDeclaration['_body']>) =>
@@ -3335,8 +3335,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				[TSKindId.ExplicitInterfaceSpecifier],
-				[]
+				(kind) => kind === TSKindId.ExplicitInterfaceSpecifier
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.MethodDeclaration['_name']>) =>
@@ -3394,8 +3393,8 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									...(RAW.placeEach(v, RAW.place10) as never[])
 								))(args)
 				],
-				[TSKindId.TypeParameterList],
-				[TSKindId.TypeParameterList]
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -3441,8 +3440,8 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(
@@ -3599,8 +3598,7 @@ function wrapEventDeclaration$with(node: Held, setter: string, args: readonly un
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				[TSKindId.ExplicitInterfaceSpecifier],
-				[]
+				(kind) => kind === TSKindId.ExplicitInterfaceSpecifier
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.EventDeclaration['_name']>) =>
@@ -3624,7 +3622,7 @@ function wrapEventDeclaration$with(node: Held, setter: string, args: readonly un
 							optional: true,
 							empty: () => RAW.buildAccessorList(),
 							make: RAW.buildAccessorList,
-							alone: [TSKindId.AccessorList]
+							alone: (kind) => kind === TSKindId.AccessorList
 						},
 						(v: NonNullable<T.EventDeclaration['_accessors']>) =>
 							wrapEventDeclaration(
@@ -3970,8 +3968,7 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				[TSKindId.ExplicitInterfaceSpecifier],
-				[]
+				(kind) => kind === TSKindId.ExplicitInterfaceSpecifier
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -4017,8 +4014,8 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.BracketedParameterList],
-				[TSKindId.BracketedParameterList]
+				(kind) => kind === TSKindId.BracketedParameterList,
+				(kind) => kind === TSKindId.BracketedParameterList
 			);
 		case 'accessors':
 			return applySetter(args, (...args: unknown[]) =>
@@ -4033,7 +4030,7 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 							optional: true,
 							empty: () => RAW.buildAccessorList(),
 							make: RAW.buildAccessorList,
-							alone: [TSKindId.AccessorList]
+							alone: (kind) => kind === TSKindId.AccessorList
 						},
 						(v: NonNullable<T.IndexerDeclaration['_accessors']>) =>
 							fillsSlot(v)
@@ -4045,14 +4042,13 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 										},
 										tree
 									)
-								: (refuseLostArm(node, handle, '_accessors', false),
-									wrapIndexerDeclaration(
+								: wrapIndexerDeclaration(
 										{
 											...$edited(data),
 											_accessors: admitSlot(handle, TSKindId.IndexerDeclaration, 'accessors', RAW.place14(v))
 										},
 										tree
-									))
+									)
 					)
 				)
 			);
@@ -4079,11 +4075,10 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 										},
 										tree
 									)
-								: (refuseLostArm(node, handle, '_value', false),
-									wrapIndexerDeclaration(
+								: wrapIndexerDeclaration(
 										{ ...$edited(data), _value: admitSlot(handle, TSKindId.IndexerDeclaration, 'value', v) },
 										tree
-									))
+									)
 						)
 					),
 				undefined,
@@ -4091,8 +4086,7 @@ function wrapIndexerDeclaration$with(node: Held, setter: string, args: readonly 
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildArrowExpressionClause(v), TSKindId.ArrowExpressionClause)
 					),
-				[TSKindId.ArrowExpressionClause],
-				[]
+				(kind) => kind === TSKindId.ArrowExpressionClause
 			);
 	}
 	throw new Error(`indexer_declaration has no $with.${setter}`);
@@ -4277,8 +4271,7 @@ function wrapPropertyDeclaration$with(node: Held, setter: string, args: readonly
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
 					),
-				[TSKindId.ExplicitInterfaceSpecifier],
-				[]
+				(kind) => kind === TSKindId.ExplicitInterfaceSpecifier
 			);
 		case 'name':
 			return applySetter(args, (v: NonNullable<T.PropertyDeclaration['_name']>) =>
@@ -4665,8 +4658,8 @@ function wrapConstructorInitializer$with(node: Held, setter: string, args: reado
 									...(RAW.placeEach(v, RAW.place19) as never[])
 								))(args)
 				],
-				[TSKindId.ArgumentList],
-				[TSKindId.ArgumentList]
+				(kind) => kind === TSKindId.ArgumentList,
+				(kind) => kind === TSKindId.ArgumentList
 			);
 	}
 	throw new Error(`constructor_initializer has no $with.${setter}`);
@@ -5194,10 +5187,10 @@ function wrapVariableDeclarator$with(node: Held, setter: string, args: readonly 
 										: (RAW.buildArguments as unknown as (...items: never[]) => never)(
 												...(RAW.placeEach(v, RAW.place19) as never[])
 											)
-								))(wholeOr(args, [TSKindId.Arguments]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Arguments))
 				],
-				[TSKindId.BracketedArgumentList],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.BracketedArgumentList,
+				(kind) => kind === TSKindId.Arguments
 			);
 		case 'expression':
 			return applySetter(args, (v: NonNullable<T.VariableDeclarator['_expression']>) =>
@@ -5282,10 +5275,8 @@ function wrapUsingVariableDeclarator$with(node: Held, setter: string, args: read
 const wrapBracketedArgumentList$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function wrapBracketedArgumentList$listRead(this: { readonly arguments: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.arguments(), 'items'), wrapBracketedArgumentList$wrapper);
@@ -5412,8 +5403,8 @@ function wrapBracketedArgumentList$with(node: Held, setter: string, args: readon
 							...(RAW.placeEach(v, RAW.place19) as never[])
 						))(args)
 				],
-				[TSKindId.Arguments],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.Arguments,
+				(kind) => kind === TSKindId.Arguments
 			);
 	}
 	throw new Error(`bracketed_argument_list has no $with.${setter}`);
@@ -5673,8 +5664,8 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 							? RAW.buildArrayRankSpecifier()
 							: (RAW.buildArrayRankSpecifier as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.ArrayRankSpecifier],
-				[TSKindId.ArrayRankSpecifier]
+				(kind) => kind === TSKindId.ArrayRankSpecifier,
+				(kind) => kind === TSKindId.ArrayRankSpecifier
 			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
@@ -5872,7 +5863,7 @@ function wrapFunctionPointerType$with(node: Held, setter: string, args: readonly
 									(RAW.buildCallingConventionArm as unknown as (...items: never[]) => never)(...items)
 								),
 							arrays: true,
-							alone: [TSKindId.CallingConventionArm]
+							alone: (kind) => kind === TSKindId.CallingConventionArm
 						},
 						(v: NonNullable<T.FunctionPointerType['_calling_convention']>) =>
 							wrapFunctionPointerType(
@@ -5964,8 +5955,8 @@ function wrapCallingConvention$with(node: Held, setter: string, args: readonly u
 							items: 'elements',
 							optional: false,
 							make: RAW.buildCallingConventionArm,
-							units: [TSKindId.ManagedKeyword],
-							alone: [TSKindId.CallingConventionArm]
+							units: (kind) => kind === TSKindId.ManagedKeyword,
+							alone: (kind) => kind === TSKindId.CallingConventionArm
 						},
 						(v: NonNullable<T.CallingConvention['_calling_convention_arm']>) =>
 							wrapCallingConvention(
@@ -6333,8 +6324,8 @@ function wrapCheckedStatement$with(node: Held, setter: string, args: readonly un
 									...(RAW.placeEach(v, RAW.placeStatement) as never[])
 								))(args)
 				],
-				[TSKindId.Block],
-				[],
+				(kind) => kind === TSKindId.Block,
+				undefined,
 				undefined,
 				true
 			);
@@ -6605,8 +6596,8 @@ function wrapForStatement$with(node: Held, setter: string, args: readonly unknow
 									...(v as never[])
 								))(args)
 				],
-				[TSKindId.ForStatementConditionsInitializer],
-				[TSKindId.ForStatementConditionsInitializer]
+				(kind) => kind === TSKindId.ForStatementConditionsInitializer,
+				(kind) => kind === TSKindId.ForStatementConditionsInitializer
 			);
 		case 'condition':
 			return applySetter(args, (v: NonNullable<T.ForStatement['_condition']>) =>
@@ -7043,8 +7034,8 @@ function wrapTryStatement$with(node: Held, setter: string, args: readonly unknow
 									...(RAW.placeEach(v, RAW.placeStatement) as never[])
 								))(args)
 				],
-				[TSKindId.Block],
-				[],
+				(kind) => kind === TSKindId.Block,
+				undefined,
 				undefined,
 				true
 			);
@@ -7187,8 +7178,8 @@ function wrapCatchClause$with(node: Held, setter: string, args: readonly unknown
 									...(RAW.placeEach(v, RAW.placeStatement) as never[])
 								))(args)
 				],
-				[TSKindId.Block],
-				[],
+				(kind) => kind === TSKindId.Block,
+				undefined,
 				undefined,
 				true
 			);
@@ -7378,8 +7369,8 @@ function wrapFinallyClause$with(node: Held, setter: string, args: readonly unkno
 									...(RAW.placeEach(v, RAW.placeStatement) as never[])
 								))(args)
 				],
-				[TSKindId.Block],
-				[],
+				(kind) => kind === TSKindId.Block,
+				undefined,
 				undefined,
 				true
 			);
@@ -7469,8 +7460,8 @@ function wrapUnsafeStatement$with(node: Held, setter: string, args: readonly unk
 									...(RAW.placeEach(v, RAW.placeStatement) as never[])
 								))(args)
 				],
-				[TSKindId.Block],
-				[],
+				(kind) => kind === TSKindId.Block,
+				undefined,
 				undefined,
 				true
 			);
@@ -8118,8 +8109,8 @@ function wrapLocalFunctionStatement$with(node: Held, setter: string, args: reado
 									...(RAW.placeEach(v, RAW.place10) as never[])
 								))(args)
 				],
-				[TSKindId.TypeParameterList],
-				[TSKindId.TypeParameterList]
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
 			);
 		case 'parameters':
 			return hoistedWith(
@@ -8168,8 +8159,8 @@ function wrapLocalFunctionStatement$with(node: Held, setter: string, args: reado
 									...(RAW.placeEach(v, RAW.place17) as never[])
 								))(args)
 				],
-				[TSKindId.ParameterList],
-				[TSKindId.ParameterList]
+				(kind) => kind === TSKindId.ParameterList,
+				(kind) => kind === TSKindId.ParameterList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(
@@ -8569,7 +8560,7 @@ function wrapListPattern$with(node: Held, setter: string, args: readonly unknown
 								(RAW.buildListPatternElements as unknown as (...items: never[]) => never)(
 									...RAW.placeEach(items, RAW.place59)
 								),
-							alone: [TSKindId.ListPatternElements]
+							alone: (kind) => kind === TSKindId.ListPatternElements
 						},
 						(v: NonNullable<T.ListPattern['_elements']>) =>
 							wrapListPattern(
@@ -8593,8 +8584,8 @@ function wrapListPattern$with(node: Held, setter: string, args: readonly unknown
 					nests: true,
 					optional: true,
 					make: RAW.buildParenthesizedVariableDesignation,
-					forms: [TSKindId.Discard, TSKindId.Identifier],
-					units: [TSKindId.Discard]
+					forms: (kind) => kind === TSKindId.Discard || kind === TSKindId.Identifier,
+					units: (kind) => kind === TSKindId.Discard
 				},
 				handle,
 				args,
@@ -8636,8 +8627,7 @@ function wrapListPattern$with(node: Held, setter: string, args: readonly unknown
 						)
 					),
 				undefined,
-				[TSKindId.VariableDesignation],
-				[]
+				(kind) => kind === TSKindId.VariableDesignation
 			);
 	}
 	throw new Error(`list_pattern has no $with.${setter}`);
@@ -8691,15 +8681,10 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'type':
 			return applySetter(args, (v: NonNullable<T.RecursivePattern['_type']>) =>
-				rebuilt(
-					node,
-					handle,
-					() => (
-						fillsSlot(v) || refuseLostArm(node, handle, '_type', false),
-						wrapRecursivePattern(
-							{ ...$edited(data), _type: admitSlot(handle, TSKindId.RecursivePattern, 'type', v) },
-							tree
-						)
+				rebuilt(node, handle, () =>
+					wrapRecursivePattern(
+						{ ...$edited(data), _type: admitSlot(handle, TSKindId.RecursivePattern, 'type', v) },
+						tree
 					)
 				)
 			);
@@ -8719,10 +8704,9 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								(RAW.buildPositionalPatternClause as unknown as (...items: never[]) => never)(
 									...RAW.placeEach(items, RAW.place37)
 								),
-							alone: [TSKindId.PositionalPatternClause]
+							alone: (kind) => kind === TSKindId.PositionalPatternClause
 						},
-						(v: NonNullable<T.RecursivePattern['_positional_pattern_clause']>) => (
-							fillsSlot(v) || refuseLostArm(node, handle, '_positional_pattern_clause', false),
+						(v: NonNullable<T.RecursivePattern['_positional_pattern_clause']>) =>
 							wrapRecursivePattern(
 								{
 									...$edited(data),
@@ -8735,7 +8719,6 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								},
 								tree
 							)
-						)
 					)
 				)
 			);
@@ -8760,10 +8743,9 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								wrapper: { kind: TSKindId.Subpattern, content: 'pattern', place: RAW.placePattern }
 							},
 							inner: TSKindId.Subpatterns,
-							alone: [TSKindId.Subpatterns]
+							alone: (kind) => kind === TSKindId.Subpatterns
 						},
-						(v: NonNullable<T.RecursivePattern['_property_pattern_clause']>) => (
-							fillsSlot(v) || refuseLostArm(node, handle, '_property_pattern_clause', false),
+						(v: NonNullable<T.RecursivePattern['_property_pattern_clause']>) =>
 							wrapRecursivePattern(
 								{
 									...$edited(data),
@@ -8776,7 +8758,6 @@ function wrapRecursivePattern$with(node: Held, setter: string, args: readonly un
 								},
 								tree
 							)
-						)
 					)
 				)
 			);
@@ -8879,7 +8860,7 @@ function wrapPositionalPatternClause$with(node: Held, setter: string, args: read
 const wrapPropertyPatternClause$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function wrapPropertyPatternClause$listRead(this: { readonly subpatterns: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.subpatterns(), 'items'), wrapPropertyPatternClause$wrapper);
@@ -9014,8 +8995,8 @@ function wrapPropertyPatternClause$with(node: Held, setter: string, args: readon
 									...(RAW.placeEach(v, RAW.place37) as never[])
 								))(args)
 				],
-				[TSKindId.Subpatterns],
-				[TSKindId.Subpatterns]
+				(kind) => kind === TSKindId.Subpatterns,
+				(kind) => kind === TSKindId.Subpatterns
 			);
 	}
 	throw new Error(`property_pattern_clause has no $with.${setter}`);
@@ -9918,7 +9899,7 @@ function wrapQueryExpression$with(node: Held, setter: string, args: readonly unk
 						args,
 						{
 							slot: 'queryBodyGroups',
-							keys: ['identifier', 'queryClauses', 'selectOrGroupClause'],
+							keys: (key) => key === 'identifier' || key === 'queryClauses' || key === 'selectOrGroupClause',
 							make: RAW.buildQueryBodyGroup
 						},
 						(...v: NonNullable<T.QueryExpression['_query_body_group']>[number][]) =>
@@ -10890,8 +10871,8 @@ function wrapInvocationExpression$with(node: Held, setter: string, args: readonl
 									...(RAW.placeEach(v, RAW.place19) as never[])
 								))(args)
 				],
-				[TSKindId.ArgumentList],
-				[TSKindId.ArgumentList]
+				(kind) => kind === TSKindId.ArgumentList,
+				(kind) => kind === TSKindId.ArgumentList
 			);
 	}
 	throw new Error(`invocation_expression has no $with.${setter}`);
@@ -10990,8 +10971,8 @@ function wrapSwitchExpression$with(node: Held, setter: string, args: readonly un
 							? undefined
 							: (RAW.buildSwitchExpressionArms as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.SwitchExpressionArms],
-				[TSKindId.SwitchExpressionArms]
+				(kind) => kind === TSKindId.SwitchExpressionArms,
+				(kind) => kind === TSKindId.SwitchExpressionArms
 			);
 	}
 	throw new Error(`switch_expression has no $with.${setter}`);
@@ -11076,8 +11057,7 @@ function wrapSwitchExpressionArm$with(node: Held, setter: string, args: readonly
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildWhenClause(v), TSKindId.WhenClause)),
-				[TSKindId.WhenClause],
-				[]
+				(kind) => kind === TSKindId.WhenClause
 			);
 		case 'expression':
 			return applySetter(args, (v: NonNullable<T.SwitchExpressionArm['_expression']>) =>
@@ -11330,10 +11310,10 @@ function wrapElementAccessExpression$with(node: Held, setter: string, args: read
 								: (RAW.buildArguments as unknown as (...items: never[]) => never)(
 										...(RAW.placeEach(v, RAW.place19) as never[])
 									)
-						))(wholeOr(args, [TSKindId.Arguments]))
+						))(wholeOr(args, (kind) => kind === TSKindId.Arguments))
 				],
-				[TSKindId.BracketedArgumentList],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.BracketedArgumentList,
+				(kind) => kind === TSKindId.Arguments
 			);
 	}
 	throw new Error(`element_access_expression has no $with.${setter}`);
@@ -11402,9 +11382,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(v))
-							? (fillsSlot(data._interpolation_regular_start) ||
-									refuseLostArm(node, handle, '_interpolated_string_contents', true),
-								wrapInterpolatedStringExpression(
+							? wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
 										_interpolated_verbatim_string_contents: [],
@@ -11421,7 +11399,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 										)
 									},
 									tree
-								))
+								)
 							: wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
@@ -11442,9 +11420,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_verbatim_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(v))
-							? (fillsSlot(data._interpolation_verbatim_start) ||
-									refuseLostArm(node, handle, '_interpolated_verbatim_string_contents', true),
-								wrapInterpolatedStringExpression(
+							? wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
 										_interpolated_string_contents: [],
@@ -11461,7 +11437,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 										)
 									},
 									tree
-								))
+								)
 							: wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
@@ -11482,9 +11458,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 				(...v: NonNullable<T.InterpolatedStringExpression['_interpolated_raw_string_contents']>[number][]) =>
 					rebuilt(node, handle, () =>
 						fillsSlot(restItems(v))
-							? (fillsSlot(data._interpolation_raw_start) ||
-									refuseLostArm(node, handle, '_interpolated_raw_string_contents', true),
-								wrapInterpolatedStringExpression(
+							? wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
 										_interpolated_string_contents: [],
@@ -11499,7 +11473,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 										)
 									},
 									tree
-								))
+								)
 							: wrapInterpolatedStringExpression(
 									{
 										...$edited(data),
@@ -11536,8 +11510,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_interpolation_regular_start', false),
-							wrapInterpolatedStringExpression(
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_regular_start: admitSlot(
@@ -11548,7 +11521,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationVerbatimStart':
@@ -11573,8 +11546,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_interpolation_verbatim_start', false),
-							wrapInterpolatedStringExpression(
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_verbatim_start: admitSlot(
@@ -11585,16 +11557,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationRawStart':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_raw_start']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (fillsSlot(data._interpolation_start_quote) ||
-								refuseLostArm(node, handle, '_interpolation_raw_start', true),
-							wrapInterpolatedStringExpression(
+						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -11609,9 +11579,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
-						: (refuseLostArm(node, handle, '_interpolation_raw_start', false),
-							wrapInterpolatedStringExpression(
+							)
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_raw_start: admitSlot(
@@ -11622,16 +11591,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationStartQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_start_quote']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (fillsSlot(data._interpolation_raw_start) ||
-								refuseLostArm(node, handle, '_interpolation_start_quote', true),
-							wrapInterpolatedStringExpression(
+						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -11646,9 +11613,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
-						: (refuseLostArm(node, handle, '_interpolation_start_quote', false),
-							wrapInterpolatedStringExpression(
+							)
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_start_quote: admitSlot(
@@ -11659,16 +11625,14 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 		case 'interpolationEndQuote':
 			return applySetter(args, (v: NonNullable<T.InterpolatedStringExpression['_interpolation_end_quote']>) =>
 				rebuilt(node, handle, () =>
 					fillsSlot(v)
-						? (fillsSlot(data._interpolation_raw_start) ||
-								refuseLostArm(node, handle, '_interpolation_end_quote', true),
-							wrapInterpolatedStringExpression(
+						? wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolated_string_contents: [],
@@ -11683,9 +11647,8 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
-						: (refuseLostArm(node, handle, '_interpolation_end_quote', false),
-							wrapInterpolatedStringExpression(
+							)
+						: wrapInterpolatedStringExpression(
 								{
 									...$edited(data),
 									_interpolation_end_quote: admitSlot(
@@ -11696,7 +11659,7 @@ function wrapInterpolatedStringExpression$with(node: Held, setter: string, args:
 									)
 								},
 								tree
-							))
+							)
 				)
 			);
 	}
@@ -11804,8 +11767,7 @@ function wrapInterpolation$with(node: Held, setter: string, args: readonly unkno
 							TSKindId.InterpolationAlignmentClause
 						)
 					),
-				[TSKindId.InterpolationAlignmentClause],
-				[]
+				(kind) => kind === TSKindId.InterpolationAlignmentClause
 			);
 		case 'interpolationFormatClause':
 			return applySetter(args, (v: NonNullable<T.Interpolation['_interpolation_format_clause']>) =>
@@ -12079,7 +12041,7 @@ function wrapObjectCreationExpression$with(node: Held, setter: string, args: rea
 								(RAW.buildArgumentList as unknown as (...items: never[]) => never)(
 									...RAW.placeEach(items, RAW.place19)
 								),
-							alone: [TSKindId.ArgumentList]
+							alone: (kind) => kind === TSKindId.ArgumentList
 						},
 						(v: NonNullable<T.ObjectCreationExpression['_arguments']>) =>
 							wrapObjectCreationExpression(
@@ -12107,7 +12069,7 @@ function wrapObjectCreationExpression$with(node: Held, setter: string, args: rea
 							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression,
 							inner: TSKindId.Expressions,
-							alone: [TSKindId.Expressions]
+							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(v: NonNullable<T.ObjectCreationExpression['_initializer']>) =>
 							wrapObjectCreationExpression(
@@ -12326,7 +12288,7 @@ function wrapLambdaExpression$with(node: Held, setter: string, args: readonly un
 									...RAW.placeEach(items, RAW.place17)
 								),
 							arrays: true,
-							alone: [TSKindId.ParameterList]
+							alone: (kind) => kind === TSKindId.ParameterList
 						},
 						(v: NonNullable<T.LambdaExpression['_parameters']>) =>
 							wrapLambdaExpression(
@@ -12416,7 +12378,7 @@ function wrapArrayCreationExpression$with(node: Held, setter: string, args: read
 							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression,
 							inner: TSKindId.Expressions,
-							alone: [TSKindId.Expressions]
+							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(v: NonNullable<T.ArrayCreationExpression['_initializer_expression']>) =>
 							wrapArrayCreationExpression(
@@ -12516,7 +12478,7 @@ function wrapAnonymousMethodExpression$with(node: Held, setter: string, args: re
 								(RAW.buildParameterList as unknown as (...items: never[]) => never)(
 									...RAW.placeEach(items, RAW.place17)
 								),
-							alone: [TSKindId.ParameterList]
+							alone: (kind) => kind === TSKindId.ParameterList
 						},
 						(v: NonNullable<T.AnonymousMethodExpression['_parameters']>) =>
 							wrapAnonymousMethodExpression(
@@ -12574,8 +12536,8 @@ function wrapAnonymousMethodExpression$with(node: Held, setter: string, args: re
 									...(RAW.placeEach(v, RAW.placeStatement) as never[])
 								))(args)
 				],
-				[TSKindId.Block],
-				[],
+				(kind) => kind === TSKindId.Block,
+				undefined,
 				undefined,
 				true
 			);
@@ -12693,7 +12655,10 @@ function wrapAnonymousObjectCreationExpression$with(node: Held, setter: string, 
 									items: 'items',
 									optional: true,
 									make: RAW.buildAnonymousObjectMemberDeclarators,
-									element: { keys: ['name', 'value'], make: RAW.buildAnonymousObjectMemberDeclaratorArm }
+									element: {
+										keys: (key) => key === 'name' || key === 'value',
+										make: RAW.buildAnonymousObjectMemberDeclaratorArm
+									}
 								},
 								(v: NonNullable<T.AnonymousObjectCreationExpression['_anonymous_object_member_declarators']>) =>
 									wrapAnonymousObjectCreationExpression(
@@ -12720,8 +12685,8 @@ function wrapAnonymousObjectCreationExpression$with(node: Held, setter: string, 
 									...(v as never[])
 								))(args)
 				],
-				[TSKindId.AnonymousObjectMemberDeclarators],
-				[TSKindId.AnonymousObjectMemberDeclarators]
+				(kind) => kind === TSKindId.AnonymousObjectMemberDeclarators,
+				(kind) => kind === TSKindId.AnonymousObjectMemberDeclarators
 			);
 	}
 	throw new Error(`anonymous_object_creation_expression has no $with.${setter}`);
@@ -12844,10 +12809,10 @@ function wrapImplicitArrayCreationExpression$with(node: Held, setter: string, ar
 									isNodeOfKind(v, TSKindId.Expressions)
 										? (v as never)
 										: (RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(wholeOr(args, [TSKindId.Expressions]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Expressions))
 				],
-				[TSKindId.InitializerExpression],
-				[TSKindId.Expressions],
+				(kind) => kind === TSKindId.InitializerExpression,
+				(kind) => kind === TSKindId.Expressions,
 				undefined,
 				true
 			);
@@ -12947,8 +12912,8 @@ function wrapImplicitObjectCreationExpression$with(node: Held, setter: string, a
 									...(RAW.placeEach(v, RAW.place19) as never[])
 								))(args)
 				],
-				[TSKindId.ArgumentList],
-				[TSKindId.ArgumentList]
+				(kind) => kind === TSKindId.ArgumentList,
+				(kind) => kind === TSKindId.ArgumentList
 			);
 		case 'initializerExpression':
 			return applySetter(args, (...args: unknown[]) =>
@@ -12965,7 +12930,7 @@ function wrapImplicitObjectCreationExpression$with(node: Held, setter: string, a
 							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression,
 							inner: TSKindId.Expressions,
-							alone: [TSKindId.Expressions]
+							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(v: NonNullable<T.ImplicitObjectCreationExpression['_initializer_expression']>) =>
 							wrapImplicitObjectCreationExpression(
@@ -13081,10 +13046,10 @@ function wrapImplicitStackallocExpression$with(node: Held, setter: string, args:
 									isNodeOfKind(v, TSKindId.Expressions)
 										? (v as never)
 										: (RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[]))
-								))(wholeOr(args, [TSKindId.Expressions]))
+								))(wholeOr(args, (kind) => kind === TSKindId.Expressions))
 				],
-				[TSKindId.InitializerExpression],
-				[TSKindId.Expressions],
+				(kind) => kind === TSKindId.InitializerExpression,
+				(kind) => kind === TSKindId.Expressions,
 				undefined,
 				true
 			);
@@ -13231,8 +13196,8 @@ function wrapCollectionExpression$with(node: Held, setter: string, args: readonl
 									) as never[])
 								))(args)
 				],
-				[TSKindId.CollectionElements],
-				[TSKindId.CollectionElements]
+				(kind) => kind === TSKindId.CollectionElements,
+				(kind) => kind === TSKindId.CollectionElements
 			);
 	}
 	throw new Error(`collection_expression has no $with.${setter}`);
@@ -13497,8 +13462,8 @@ function wrapInitializerExpression$with(node: Held, setter: string, args: readon
 							? undefined
 							: (RAW.buildExpressions as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.Expressions],
-				[TSKindId.Expressions]
+				(kind) => kind === TSKindId.Expressions,
+				(kind) => kind === TSKindId.Expressions
 			);
 	}
 	throw new Error(`initializer_expression has no $with.${setter}`);
@@ -13704,8 +13669,8 @@ function wrapWithExpression$with(node: Held, setter: string, args: readonly unkn
 							? undefined
 							: (RAW.buildWithInitializers as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.WithInitializers],
-				[TSKindId.WithInitializers]
+				(kind) => kind === TSKindId.WithInitializers,
+				(kind) => kind === TSKindId.WithInitializers
 			);
 	}
 	throw new Error(`with_expression has no $with.${setter}`);
@@ -14123,7 +14088,7 @@ function wrapStackallocExpression$with(node: Held, setter: string, args: readonl
 							empty: () => RAW.buildInitializerExpression(),
 							make: RAW.buildInitializerExpression,
 							inner: TSKindId.Expressions,
-							alone: [TSKindId.Expressions]
+							alone: (kind) => kind === TSKindId.Expressions
 						},
 						(v: NonNullable<T.StackallocExpression['_initializer_expression']>) =>
 							wrapStackallocExpression(
@@ -16869,7 +16834,7 @@ function wrapCommentArm2$with(node: Held, setter: string, args: readonly unknown
 const wrapAttributes$wrapper = {
 	kind: TSKindId.Attribute,
 	content: 'name',
-	decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeArgumentList', '_attribute_argument_list', false)
 };
 function wrapAttributes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapAttributes$wrapper);
@@ -16952,7 +16917,7 @@ function wrapAttributes$with(node: Held, setter: string, args: readonly unknown[
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapAttributes(
 											{
@@ -17074,7 +17039,7 @@ function wrapEnumMemberDeclarationListElements$with(node: Held, setter: string, 
 						v[0] !== null &&
 						!Array.isArray(v[0]) &&
 						!('$type' in (v[0] as object)) &&
-						Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+						Object.keys(v[0] as object).every((key) => key === 'delimiter')
 							? withOptions(
 									wrapEnumMemberDeclarationListElements(
 										{
@@ -17119,10 +17084,8 @@ function wrapEnumMemberDeclarationListElements$with(node: Held, setter: string, 
 const wrapArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function wrapArguments$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapArguments$wrapper);
@@ -17205,7 +17168,7 @@ function wrapArguments$with(node: Held, setter: string, args: readonly unknown[]
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapArguments(
 											{
@@ -17375,7 +17338,7 @@ function wrapListPatternElements$with(node: Held, setter: string, args: readonly
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapListPatternElements(
 									{
@@ -17419,7 +17382,7 @@ function wrapListPatternElements$with(node: Held, setter: string, args: readonly
 const wrapSubpatterns$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function wrapSubpatterns$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), wrapSubpatterns$wrapper);
@@ -17510,7 +17473,7 @@ function wrapSubpatterns$with(node: Held, setter: string, args: readonly unknown
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapSubpatterns(
 											{
@@ -17630,7 +17593,7 @@ function wrapSwitchExpressionArms$with(node: Held, setter: string, args: readonl
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapSwitchExpressionArms(
 									{
@@ -17745,13 +17708,17 @@ function wrapAnonymousObjectMemberDeclarators$with(node: Held, setter: string, a
 					elementsWith(
 						node,
 						args,
-						{ slot: 'items', keys: ['name', 'value'], make: RAW.buildAnonymousObjectMemberDeclaratorArm },
+						{
+							slot: 'items',
+							keys: (key) => key === 'name' || key === 'value',
+							make: RAW.buildAnonymousObjectMemberDeclaratorArm
+						},
 						(...v: NonEmptyArray<NonNullable<T.AnonymousObjectMemberDeclarators['_item']>[number]>) =>
 							typeof v[0] === 'object' &&
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapAnonymousObjectMemberDeclarators(
 											{
@@ -17880,7 +17847,7 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 							v[0] !== null &&
 							!Array.isArray(v[0]) &&
 							!('$type' in (v[0] as object)) &&
-							Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+							Object.keys(v[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
 										wrapCollectionElements(
 											{
@@ -17907,8 +17874,7 @@ function wrapCollectionElements$with(node: Held, setter: string, args: readonly 
 					args.map((v) =>
 						wrapHoisted(v, (v: never) => RAW.buildCollectionElement(RAW.place51(v)), TSKindId.CollectionElement)
 					),
-				[TSKindId.CollectionElement],
-				[]
+				(kind) => kind === TSKindId.CollectionElement
 			);
 		case 'delimiter':
 			return applySetter(
@@ -18006,7 +17972,7 @@ function wrapExpressions$with(node: Held, setter: string, args: readonly unknown
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapExpressions(
 									{
@@ -18119,7 +18085,7 @@ function wrapWithInitializers$with(node: Held, setter: string, args: readonly un
 					v[0] !== null &&
 					!Array.isArray(v[0]) &&
 					!('$type' in (v[0] as object)) &&
-					Object.keys(v[0] as object).every((k) => ['delimiter'].includes(k))
+					Object.keys(v[0] as object).every((key) => key === 'delimiter')
 						? withOptions(
 								wrapWithInitializers(
 									{
@@ -18579,8 +18545,8 @@ function wrapPropertyDeclarationArm$with(node: Held, setter: string, args: reado
 							? RAW.buildAccessorList()
 							: (RAW.buildAccessorList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.AccessorList],
-				[TSKindId.AccessorList]
+				(kind) => kind === TSKindId.AccessorList,
+				(kind) => kind === TSKindId.AccessorList
 			);
 		case 'value':
 			return applySetter(args, (v: NonNullable<T.PropertyDeclarationArm['_value']>) =>
@@ -18776,11 +18742,10 @@ function wrapSubpatternArm$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_expression', false),
-							wrapSubpatternArm(
+						: wrapSubpatternArm(
 								{ ...$edited(data), _expression: admitSlot(handle, TSKindId.SubpatternArm, 'expression', v) },
 								tree
-							))
+							)
 				)
 			);
 		case 'identifier':
@@ -18795,11 +18760,10 @@ function wrapSubpatternArm$with(node: Held, setter: string, args: readonly unkno
 								},
 								tree
 							)
-						: (refuseLostArm(node, handle, '_identifier', false),
-							wrapSubpatternArm(
+						: wrapSubpatternArm(
 								{ ...$edited(data), _identifier: admitSlot(handle, TSKindId.SubpatternArm, 'identifier', v) },
 								tree
-							))
+							)
 				)
 			);
 	}
@@ -19120,8 +19084,8 @@ function wrapSwitchStatementParenthesized$with(node: Held, setter: string, args:
 							? RAW.buildSwitchBody()
 							: (RAW.buildSwitchBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.SwitchBody],
-				[TSKindId.SwitchBody]
+				(kind) => kind === TSKindId.SwitchBody,
+				(kind) => kind === TSKindId.SwitchBody
 			);
 	}
 	throw new Error(`switch_statement_parenthesized has no $with.${setter}`);
@@ -19215,8 +19179,8 @@ function wrapSwitchStatementTuple$with(node: Held, setter: string, args: readonl
 							...(RAW.placeEach(v, RAW.place19) as never[])
 						))(args)
 				],
-				[TSKindId.TupleExpression],
-				[TSKindId.TupleExpression]
+				(kind) => kind === TSKindId.TupleExpression,
+				(kind) => kind === TSKindId.TupleExpression
 			);
 		case 'body':
 			return hoistedWith(
@@ -19257,8 +19221,8 @@ function wrapSwitchStatementTuple$with(node: Held, setter: string, args: readonl
 							? RAW.buildSwitchBody()
 							: (RAW.buildSwitchBody as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.SwitchBody],
-				[TSKindId.SwitchBody]
+				(kind) => kind === TSKindId.SwitchBody,
+				(kind) => kind === TSKindId.SwitchBody
 			);
 	}
 	throw new Error(`switch_statement_tuple has no $with.${setter}`);
@@ -19445,8 +19409,8 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 							? undefined
 							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.BaseList],
-				[TSKindId.BaseList]
+				(kind) => kind === TSKindId.BaseList,
+				(kind) => kind === TSKindId.BaseList
 			);
 		case 'body':
 			return hoistedWith(
@@ -19495,10 +19459,10 @@ function wrapEnumDeclarationWithBody$with(node: Held, setter: string, args: read
 										: (RAW.buildEnumMemberDeclarationListElements as unknown as (...items: never[]) => never)(
 												...(RAW.placeEach(v, RAW.place58) as never[])
 											)
-								))(wholeOr(args, [TSKindId.EnumMemberDeclarationListElements]))
+								))(wholeOr(args, (kind) => kind === TSKindId.EnumMemberDeclarationListElements))
 				],
-				[TSKindId.EnumMemberDeclarationList],
-				[TSKindId.EnumMemberDeclarationListElements]
+				(kind) => kind === TSKindId.EnumMemberDeclarationList,
+				(kind) => kind === TSKindId.EnumMemberDeclarationListElements
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.EnumDeclarationWithBody['_terminator']> | null) =>
@@ -19645,8 +19609,8 @@ function wrapEnumDeclarationWithoutBody$with(node: Held, setter: string, args: r
 							? undefined
 							: (RAW.buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.BaseList],
-				[TSKindId.BaseList]
+				(kind) => kind === TSKindId.BaseList,
+				(kind) => kind === TSKindId.BaseList
 			);
 	}
 	throw new Error(`enum_declaration_without_body has no $with.${setter}`);
@@ -19736,8 +19700,8 @@ function wrapDeclarationListBodyWithBody$with(node: Held, setter: string, args: 
 							? RAW.buildDeclarationList()
 							: (RAW.buildDeclarationList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
 				],
-				[TSKindId.DeclarationList],
-				[TSKindId.DeclarationList]
+				(kind) => kind === TSKindId.DeclarationList,
+				(kind) => kind === TSKindId.DeclarationList
 			);
 		case 'terminator':
 			return applySetter(args, (v: NonNullable<T.DeclarationListBodyWithBody['_terminator']> | null) =>
@@ -20108,8 +20072,7 @@ function wrapSwitchSectionCase$with(node: Held, setter: string, args: readonly u
 				undefined,
 				(args: readonly never[]) =>
 					args.map((v) => wrapHoisted(v, (v: never) => RAW.buildWhenClause(v), TSKindId.WhenClause)),
-				[TSKindId.WhenClause],
-				[]
+				(kind) => kind === TSKindId.WhenClause
 			);
 	}
 	throw new Error(`switch_section_case has no $with.${setter}`);
@@ -20201,8 +20164,8 @@ function wrapElementBindingExpression$with(node: Held, setter: string, args: rea
 							...(RAW.placeEach(v, RAW.place19) as never[])
 						))(args)
 				],
-				[TSKindId.Arguments],
-				[TSKindId.Arguments]
+				(kind) => kind === TSKindId.Arguments,
+				(kind) => kind === TSKindId.Arguments
 			);
 	}
 	throw new Error(`element_binding_expression has no $with.${setter}`);
@@ -20365,7 +20328,13 @@ function viewGlobalAttribute$operator(this: RecordHandle) {
 	return childSlot(this, 2);
 }
 function viewGlobalAttribute$attributes(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Attributes>(this, 3), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.Attributes>(this, 3),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewGlobalAttribute$attributes$native(this: RecordHandle) {
 	return viewSlot<T.Attributes>(this, 3);
@@ -20492,7 +20461,13 @@ function viewAttributeList$attributeTargetSpecifier(this: RecordHandle) {
 	return viewSlot<T.AttributeTargetSpecifier | undefined>(this, 2);
 }
 function viewAttributeList$attributes(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Attributes>(this, 3), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.Attributes>(this, 3),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewAttributeList$attributes$native(this: RecordHandle) {
 	return viewSlot<T.Attributes>(this, 3);
@@ -20533,11 +20508,9 @@ function viewNamespaceDeclaration$name(this: RecordHandle) {
 function viewNamespaceDeclaration$body(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.DeclarationList>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Declaration>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Declaration>(this, 2, true);
+		},
 		true
 	);
 }
@@ -20725,7 +20698,9 @@ function viewStructDeclaration(data: RecordPosition, tree: TreeHandle): T.Struct
 function viewEnumMemberDeclarationList$elements(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.EnumMemberDeclarationListElements | undefined>(this, 2),
-		[listElementsHop(undefined, 'items')],
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
 		true
 	);
 }
@@ -20844,22 +20819,18 @@ function viewInterfaceDeclaration$name(this: RecordHandle) {
 function viewInterfaceDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.TypeParameterList | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.TypeParameter>(this, 2, true);
+		},
 		true
 	);
 }
 function viewInterfaceDeclaration$baseList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.BaseList | undefined>(this, 6),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+		},
 		true
 	);
 }
@@ -20930,22 +20901,18 @@ function viewDelegateDeclaration$name(this: RecordHandle) {
 function viewDelegateDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.TypeParameterList | undefined>(this, 6),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.TypeParameter>(this, 2, true);
+		},
 		true
 	);
 }
 function viewDelegateDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 7),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21070,11 +21037,9 @@ function viewPrimaryConstructorBaseType$type(this: RecordHandle) {
 function viewPrimaryConstructorBaseType$argumentList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ArgumentList>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Argument>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Argument>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21250,11 +21215,9 @@ function viewOperatorDeclaration$type(this: RecordHandle) {
 function viewOperatorDeclaration$explicitInterfaceSpecifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExplicitInterfaceSpecifier | undefined>(this, 6),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
+		},
 		false
 	);
 }
@@ -21267,11 +21230,9 @@ function viewOperatorDeclaration$operator(this: RecordHandle) {
 function viewOperatorDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 8),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21344,11 +21305,9 @@ function viewConversionOperatorDeclaration$type(this: RecordHandle) {
 function viewConversionOperatorDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 7),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21482,11 +21441,9 @@ function viewConstructorDeclaration$name(this: RecordHandle) {
 function viewConstructorDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21549,11 +21506,9 @@ function viewDestructorDeclaration$name(this: RecordHandle) {
 function viewDestructorDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21611,11 +21566,9 @@ function viewMethodDeclaration$returns(this: RecordHandle) {
 function viewMethodDeclaration$explicitInterfaceSpecifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExplicitInterfaceSpecifier | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
+		},
 		false
 	);
 }
@@ -21625,22 +21578,18 @@ function viewMethodDeclaration$name(this: RecordHandle) {
 function viewMethodDeclaration$typeParameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.TypeParameterList | undefined>(this, 7),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.TypeParameter>(this, 2, true);
+		},
 		true
 	);
 }
 function viewMethodDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 8),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21715,11 +21664,9 @@ function viewEventDeclaration$type(this: RecordHandle) {
 function viewEventDeclaration$explicitInterfaceSpecifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExplicitInterfaceSpecifier | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
+		},
 		false
 	);
 }
@@ -21904,22 +21851,18 @@ function viewIndexerDeclaration$type(this: RecordHandle) {
 function viewIndexerDeclaration$explicitInterfaceSpecifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExplicitInterfaceSpecifier | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
+		},
 		false
 	);
 }
 function viewIndexerDeclaration$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.BracketedParameterList>(this, 6),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -21929,11 +21872,9 @@ function viewIndexerDeclaration$accessors(this: RecordHandle) {
 function viewIndexerDeclaration$value(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ArrowExpressionClause | undefined>(this, 8),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Expression>(this, 2);
+		},
 		false
 	);
 }
@@ -22026,11 +21967,9 @@ function viewPropertyDeclaration$type(this: RecordHandle) {
 function viewPropertyDeclaration$explicitInterfaceSpecifier(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ExplicitInterfaceSpecifier | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.AliasQualifiedName | T.QualifiedName | T.Identifier | T.GenericName>(this, 2);
+		},
 		false
 	);
 }
@@ -22240,11 +22179,9 @@ function viewConstructorInitializer$operator(this: RecordHandle) {
 function viewConstructorInitializer$argumentList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ArgumentList>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Argument>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Argument>(this, 2, true);
+		},
 		true
 	);
 }
@@ -22495,7 +22432,9 @@ function viewVariableDeclarator$content(this: RecordHandle) {
 function viewVariableDeclarator$bracketedArgumentList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.BracketedArgumentList | undefined>(this, 3),
-		[listElementsHop('arguments', 'items')],
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['arguments']!(), 'items'));
+		},
 		true
 	);
 }
@@ -22570,7 +22509,13 @@ function viewUsingVariableDeclarator(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewBracketedArgumentList$arguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Arguments>(this, 2), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.Arguments>(this, 2),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewBracketedArgumentList$arguments$native(this: RecordHandle) {
 	return viewSlot<T.Arguments>(this, 2);
@@ -22578,10 +22523,8 @@ function viewBracketedArgumentList$arguments$native(this: RecordHandle) {
 const viewBracketedArgumentList$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function viewBracketedArgumentList$listRead(this: { readonly arguments: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.arguments(), 'items'), viewBracketedArgumentList$wrapper);
@@ -22777,11 +22720,9 @@ function viewArrayType$type(this: RecordHandle) {
 function viewArrayType$rank(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ArrayRankSpecifier>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Expression>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Expression>(this, 2, true);
+		},
 		true
 	);
 }
@@ -23206,11 +23147,9 @@ function viewCheckedStatement$operator(this: RecordHandle) {
 function viewCheckedStatement$block(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Block>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Statement>(this, 2, true);
+		},
 		true
 	);
 }
@@ -23346,11 +23285,9 @@ function viewFixedStatement(data: RecordPosition, tree: TreeHandle): T.FixedStat
 function viewForStatement$initializer(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ForStatementConditionsInitializer | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.VariableDeclaration | T.Expression>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.VariableDeclaration | T.Expression>(this, 2, true);
+		},
 		true
 	);
 }
@@ -23579,11 +23516,9 @@ function viewThrowStatement(data: RecordPosition, tree: TreeHandle): T.ThrowStat
 function viewTryStatement$body(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Block>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Statement>(this, 2, true);
+		},
 		true
 	);
 }
@@ -23634,11 +23569,9 @@ function viewCatchClause$elements(this: RecordHandle) {
 function viewCatchClause$body(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Block>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Statement>(this, 2, true);
+		},
 		true
 	);
 }
@@ -23734,11 +23667,9 @@ function viewCatchFilterClause(data: RecordPosition, tree: TreeHandle): T.CatchF
 function viewFinallyClause$block(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Block>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Statement>(this, 2, true);
+		},
 		true
 	);
 }
@@ -23773,11 +23704,9 @@ function viewFinallyClause(data: RecordPosition, tree: TreeHandle): T.FinallyCla
 function viewUnsafeStatement$block(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Block>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Statement>(this, 2, true);
+		},
 		true
 	);
 }
@@ -24083,22 +24012,18 @@ function viewLocalFunctionStatement$name(this: RecordHandle) {
 function viewLocalFunctionStatement$typeParameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.TypeParameterList | undefined>(this, 6),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.TypeParameter>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.TypeParameter>(this, 2, true);
+		},
 		true
 	);
 }
 function viewLocalFunctionStatement$parameters(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ParameterList>(this, 7),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Parameter | T.ParameterArray>(this, 2, true);
+		},
 		true
 	);
 }
@@ -24309,11 +24234,9 @@ function viewListPattern$elements(this: RecordHandle) {
 function viewListPattern$variableDesignation(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.VariableDesignation | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<TSKindId.Discard | T.ParenthesizedVariableDesignation | T.Identifier>(this, 2);
+		},
 		false
 	);
 }
@@ -24449,7 +24372,13 @@ function viewPositionalPatternClause(data: RecordPosition, tree: TreeHandle): T.
 }
 
 function viewPropertyPatternClause$subpatterns(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Subpatterns | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.Subpatterns | undefined>(this, 2),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewPropertyPatternClause$subpatterns$native(this: RecordHandle) {
 	return viewSlot<T.Subpatterns | undefined>(this, 2);
@@ -24457,7 +24386,7 @@ function viewPropertyPatternClause$subpatterns$native(this: RecordHandle) {
 const viewPropertyPatternClause$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function viewPropertyPatternClause$listRead(this: { readonly subpatterns: () => unknown }): readonly unknown[] {
 	return listItems(ownerElements(this.subpatterns(), 'items'), viewPropertyPatternClause$wrapper);
@@ -25645,11 +25574,9 @@ function viewInvocationExpression$function(this: RecordHandle) {
 function viewInvocationExpression$arguments(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ArgumentList>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Argument>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Argument>(this, 2, true);
+		},
 		true
 	);
 }
@@ -25686,7 +25613,13 @@ function viewSwitchExpression$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewSwitchExpression$switchExpressionArms(this: RecordHandle) {
-	return hoistRead(viewSlot<T.SwitchExpressionArms | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.SwitchExpressionArms | undefined>(this, 3),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewSwitchExpression$switchExpressionArms$native(this: RecordHandle) {
 	return viewSlot<T.SwitchExpressionArms | undefined>(this, 3);
@@ -25723,11 +25656,9 @@ function viewSwitchExpressionArm$pattern(this: RecordHandle) {
 function viewSwitchExpressionArm$whenClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.WhenClause | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Expression>(this, 2);
+		},
 		false
 	);
 }
@@ -25883,7 +25814,13 @@ function viewElementAccessExpression$expression(this: RecordHandle) {
 	>(this, 2);
 }
 function viewElementAccessExpression$subscript(this: RecordHandle) {
-	return hoistRead(viewSlot<T.BracketedArgumentList>(this, 3), [listElementsHop('arguments', 'items')], true);
+	return hoistRead(
+		viewSlot<T.BracketedArgumentList>(this, 3),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['arguments']!(), 'items'));
+		},
+		true
+	);
 }
 function viewElementAccessExpression$subscript$native(this: RecordHandle) {
 	return viewSlot<T.BracketedArgumentList>(this, 3);
@@ -25992,11 +25929,9 @@ function viewInterpolation$expression(this: RecordHandle) {
 function viewInterpolation$interpolationAlignmentClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.InterpolationAlignmentClause | undefined>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Expression>(this, 2);
+		},
 		false
 	);
 }
@@ -26385,11 +26320,9 @@ function viewAnonymousMethodExpression$parameters(this: RecordHandle) {
 function viewAnonymousMethodExpression$block(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.Block>(this, 4),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Statement>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Statement>(this, 2, true);
+		},
 		true
 	);
 }
@@ -26433,7 +26366,9 @@ function viewAnonymousMethodExpression(data: RecordPosition, tree: TreeHandle): 
 function viewAnonymousObjectCreationExpression$anonymousObjectMemberDeclarators(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.AnonymousObjectMemberDeclarators | undefined>(this, 2),
-		[listElementsHop(undefined, 'items')],
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
 		true
 	);
 }
@@ -26513,7 +26448,15 @@ function viewImplicitArrayCreationExpression$commas(this: RecordHandle) {
 	return recordCount(this, 2);
 }
 function viewImplicitArrayCreationExpression$initializerExpression(this: RecordHandle) {
-	return hoistRead(viewSlot<T.InitializerExpression>(this, 3), [listElementsHop('expressions', 'items')], true);
+	return hoistRead(
+		viewSlot<T.InitializerExpression>(this, 3),
+		function (this: RecordHandle): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['expressions']!(), 'items')
+			);
+		},
+		true
+	);
 }
 function viewImplicitArrayCreationExpression$initializerExpression$native(this: RecordHandle) {
 	return viewSlot<T.InitializerExpression>(this, 3);
@@ -26550,11 +26493,9 @@ function viewImplicitArrayCreationExpression(
 function viewImplicitObjectCreationExpression$argumentList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.ArgumentList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Argument>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Argument>(this, 2, true);
+		},
 		true
 	);
 }
@@ -26598,7 +26539,15 @@ function viewImplicitObjectCreationExpression(
 }
 
 function viewImplicitStackallocExpression$initializerExpression(this: RecordHandle) {
-	return hoistRead(viewSlot<T.InitializerExpression>(this, 2), [listElementsHop('expressions', 'items')], true);
+	return hoistRead(
+		viewSlot<T.InitializerExpression>(this, 2),
+		function (this: RecordHandle): unknown {
+			return hoistElements(
+				ownerElements((this as unknown as Record<string, () => unknown>)['expressions']!(), 'items')
+			);
+		},
+		true
+	);
 }
 function viewImplicitStackallocExpression$initializerExpression$native(this: RecordHandle) {
 	return viewSlot<T.InitializerExpression>(this, 2);
@@ -26634,14 +26583,11 @@ function viewImplicitStackallocExpression(
 function viewCollectionExpression$collectionElements(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.CollectionElements | undefined>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.CollectionElement>(this, 2, true);
-			},
-			function (this: RecordHandle) {
+		function (this: RecordHandle): unknown {
+			return hoistThrough(viewSlots<T.CollectionElement>(this, 2, true), function (this: RecordHandle): unknown {
 				return viewSlot<T.ExpressionElement | T.SpreadElement>(this, 2);
-			}
-		],
+			});
+		},
 		true
 	);
 }
@@ -26797,7 +26743,13 @@ function viewSpreadElement(data: RecordPosition, tree: TreeHandle): T.SpreadElem
 }
 
 function viewInitializerExpression$expressions(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Expressions | undefined>(this, 2), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.Expressions | undefined>(this, 2),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewInitializerExpression$expressions$native(this: RecordHandle) {
 	return viewSlot<T.Expressions | undefined>(this, 2);
@@ -26930,7 +26882,13 @@ function viewWithExpression$expression(this: RecordHandle) {
 	return viewSlot<T.Expression>(this, 2);
 }
 function viewWithExpression$withInitializers(this: RecordHandle) {
-	return hoistRead(viewSlot<T.WithInitializers | undefined>(this, 3), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.WithInitializers | undefined>(this, 3),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewWithExpression$withInitializers$native(this: RecordHandle) {
 	return viewSlot<T.WithInitializers | undefined>(this, 3);
@@ -28854,7 +28812,7 @@ function viewAttributes$items(this: RecordHandle) {
 const viewAttributes$wrapper = {
 	kind: TSKindId.Attribute,
 	content: 'name',
-	decorations: [{ accessor: 'attributeArgumentList', storage: '_attribute_argument_list', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'attributeArgumentList', '_attribute_argument_list', false)
 };
 function viewAttributes$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewAttributes$wrapper);
@@ -28994,10 +28952,8 @@ function viewArguments$items(this: RecordHandle) {
 const viewArguments$wrapper = {
 	kind: TSKindId.Argument,
 	content: 'content',
-	decorations: [
-		{ accessor: 'name', storage: '_name', many: false },
-		{ accessor: 'modifier', storage: '_modifier', many: false }
-	]
+	decorated: (node: object) =>
+		holdsDecoration(node, 'name', '_name', false) || holdsDecoration(node, 'modifier', '_modifier', false)
 };
 function viewArguments$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewArguments$wrapper);
@@ -29165,7 +29121,7 @@ function viewSubpatterns$items(this: RecordHandle) {
 const viewSubpatterns$wrapper = {
 	kind: TSKindId.Subpattern,
 	content: 'pattern',
-	decorations: [{ accessor: 'subpatternArm', storage: '_subpattern_arm', many: false }]
+	decorated: (node: object) => holdsDecoration(node, 'subpatternArm', '_subpattern_arm', false)
 };
 function viewSubpatterns$listRead(this: object): readonly unknown[] {
 	return listItems(ownerElements(this, 'items'), viewSubpatterns$wrapper);
@@ -29368,11 +29324,9 @@ function viewAnonymousObjectMemberDeclarators(
 function viewCollectionElements$items(this: RecordHandle) {
 	return hoistRead(
 		viewSlots<T.CollectionElement>(this, 2, true),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.ExpressionElement | T.SpreadElement>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.ExpressionElement | T.SpreadElement>(this, 2);
+		},
 		true
 	);
 }
@@ -29757,11 +29711,9 @@ function viewAttributeArgumentArm(data: RecordPosition, tree: TreeHandle): T.Att
 function viewPropertyDeclarationArm$accessors(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.AccessorList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.AccessorDeclaration>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.AccessorDeclaration>(this, 2, true);
+		},
 		true
 	);
 }
@@ -30036,11 +29988,9 @@ function viewSwitchStatementParenthesized$value(this: RecordHandle) {
 function viewSwitchStatementParenthesized$body(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.SwitchBody>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.SwitchSection>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.SwitchSection>(this, 2, true);
+		},
 		true
 	);
 }
@@ -30079,22 +30029,18 @@ function viewSwitchStatementParenthesized(
 function viewSwitchStatementTuple$value(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.TupleExpression>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Argument>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Argument>(this, 2, true);
+		},
 		true
 	);
 }
 function viewSwitchStatementTuple$body(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.SwitchBody>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.SwitchSection>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.SwitchSection>(this, 2, true);
+		},
 		true
 	);
 }
@@ -30173,16 +30119,20 @@ function viewEnumDeclarationWithBody$name(this: RecordHandle) {
 function viewEnumDeclarationWithBody$baseList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.BaseList | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+		},
 		true
 	);
 }
 function viewEnumDeclarationWithBody$body(this: RecordHandle) {
-	return hoistRead(viewSlot<T.EnumMemberDeclarationList>(this, 6), [listElementsHop('elements', 'items')], true);
+	return hoistRead(
+		viewSlot<T.EnumMemberDeclarationList>(this, 6),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
+		},
+		true
+	);
 }
 function viewEnumDeclarationWithBody$terminator(this: RecordHandle) {
 	return blankArmRead(childSlot(this, 7));
@@ -30243,11 +30193,9 @@ function viewEnumDeclarationWithoutBody$name(this: RecordHandle) {
 function viewEnumDeclarationWithoutBody$baseList(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.BaseList | undefined>(this, 5),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Type | T.PrimaryConstructorBaseType>(this, 2, true);
+		},
 		true
 	);
 }
@@ -30291,11 +30239,9 @@ function viewEnumDeclarationWithoutBody(data: RecordPosition, tree: TreeHandle):
 function viewDeclarationListBodyWithBody$body(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.DeclarationList>(this, 2),
-		[
-			function (this: RecordHandle) {
-				return viewSlots<T.Declaration>(this, 2, true);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlots<T.Declaration>(this, 2, true);
+		},
 		true
 	);
 }
@@ -30488,11 +30434,9 @@ function viewSwitchSectionCase$pattern(this: RecordHandle) {
 function viewSwitchSectionCase$whenClause(this: RecordHandle) {
 	return hoistRead(
 		viewSlot<T.WhenClause | undefined>(this, 3),
-		[
-			function (this: RecordHandle) {
-				return viewSlot<T.Expression>(this, 2);
-			}
-		],
+		function (this: RecordHandle): unknown {
+			return viewSlot<T.Expression>(this, 2);
+		},
 		false
 	);
 }
@@ -30526,7 +30470,13 @@ function viewSwitchSectionCase(data: RecordPosition, tree: TreeHandle): T.Switch
 }
 
 function viewElementBindingExpression$arguments(this: RecordHandle) {
-	return hoistRead(viewSlot<T.Arguments>(this, 2), [listElementsHop(undefined, 'items')], true);
+	return hoistRead(
+		viewSlot<T.Arguments>(this, 2),
+		function (this: RecordHandle): unknown {
+			return hoistElements(ownerElements(this, 'items'));
+		},
+		true
+	);
 }
 function viewElementBindingExpression$arguments$native(this: RecordHandle) {
 	return viewSlot<T.Arguments>(this, 2);
