@@ -813,9 +813,7 @@ function _resolve_match_block(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place10(v);
-		return placed === v && v.$type !== TSKindId.MatchBlock && !(Symbol.iterator in v)
-			? coerceToMatchBlock(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.MatchBlock ? coerceToMatchBlock(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1189,9 +1187,7 @@ function _resolve_type_params(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place16(v);
-		return placed === v && v.$type !== TSKindId.TypeParams && !(Symbol.iterator in v)
-			? coerceToTypeParams(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TypeParams ? coerceToTypeParams(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1216,9 +1212,7 @@ function _resolve_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place17(v);
-		return placed === v && v.$type !== TSKindId.Parameters && !(Symbol.iterator in v)
-			? coerceToParameters(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.Parameters ? coerceToParameters(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2400,9 +2394,7 @@ function _resolve_subscripts(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place36(v);
-		return placed === v && v.$type !== TSKindId.Subscripts && !(Symbol.iterator in v)
-			? coerceToSubscripts(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.Subscripts ? coerceToSubscripts(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2809,7 +2801,7 @@ function _resolve_comprehension_clauses(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place43(v);
-		return placed === v && v.$type !== TSKindId.ComprehensionClauses && !(Symbol.iterator in v)
+		return placed === v && v.$type !== TSKindId.ComprehensionClauses
 			? coerceToComprehensionClauses(v as never)
 			: placed;
 	}
@@ -3548,7 +3540,7 @@ function _resolve_print_chevron_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place51(v);
-		return placed === v && v.$type !== TSKindId.PrintChevronArguments && !(Symbol.iterator in v)
+		return placed === v && v.$type !== TSKindId.PrintChevronArguments
 			? coerceToPrintChevronArguments(v as never)
 			: placed;
 	}
@@ -4170,9 +4162,7 @@ function _resolve_lambda_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place34(v);
-		return placed === v && v.$type !== TSKindId.LambdaParameters && !(Symbol.iterator in v)
-			? coerceToLambdaParameters(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.LambdaParameters ? coerceToLambdaParameters(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':

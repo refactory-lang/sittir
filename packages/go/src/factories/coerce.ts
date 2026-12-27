@@ -265,7 +265,7 @@ function _resolve_source_file_statements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place1(v);
-		return placed === v && v.$type !== TSKindId.SourceFileStatements && !(Symbol.iterator in v)
+		return placed === v && v.$type !== TSKindId.SourceFileStatements
 			? coerceToSourceFileStatements(v as never)
 			: placed;
 	}
@@ -458,9 +458,7 @@ function _resolve_type_parameter_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place8(v);
-		return placed === v && v.$type !== TSKindId.TypeParameterList && !(Symbol.iterator in v)
-			? coerceToTypeParameterList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TypeParameterList ? coerceToTypeParameterList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -485,9 +483,7 @@ function _resolve_parameter_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place9(v);
-		return placed === v && v.$type !== TSKindId.ParameterList && !(Symbol.iterator in v)
-			? coerceToParameterList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ParameterList ? coerceToParameterList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -601,9 +597,7 @@ function _resolve_parameter_list1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place12(v);
-		return placed === v && v.$type !== TSKindId.ParameterList && !(Symbol.iterator in v)
-			? coerceToParameterList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ParameterList ? coerceToParameterList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1411,9 +1405,7 @@ function _resolve_expression_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place25(v);
-		return placed === v && v.$type !== TSKindId.ExpressionList && !(Symbol.iterator in v)
-			? coerceToExpressionList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ExpressionList ? coerceToExpressionList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1597,7 +1589,7 @@ function _resolve_block1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place11(v);
-		return placed === v && v.$type !== TSKindId.Block && !(Symbol.iterator in v) ? coerceToBlock(v as never) : placed;
+		return placed === v && v.$type !== TSKindId.Block ? coerceToBlock(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1676,9 +1668,7 @@ function _resolve_statement_list1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place22(v);
-		return placed === v && v.$type !== TSKindId.StatementList && !(Symbol.iterator in v)
-			? coerceToStatementList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.StatementList ? coerceToStatementList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1912,7 +1902,7 @@ function _resolve_types(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place31(v);
-		return placed === v && v.$type !== TSKindId.Types && !(Symbol.iterator in v) ? coerceToTypes(v as never) : placed;
+		return placed === v && v.$type !== TSKindId.Types ? coerceToTypes(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1979,9 +1969,7 @@ function _resolve_literal_value(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place32(v);
-		return placed === v && v.$type !== TSKindId.LiteralValue && !(Symbol.iterator in v)
-			? coerceToLiteralValue(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.LiteralValue ? coerceToLiteralValue(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2101,9 +2089,7 @@ function _resolve_literal_element(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place35(v);
-		return placed === v && v.$type !== TSKindId.LiteralElement && !(Symbol.iterator in v)
-			? coerceToLiteralElement(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.LiteralElement ? coerceToLiteralElement(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2819,9 +2805,7 @@ function _resolve_argument_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place45(v);
-		return placed === v && v.$type !== TSKindId.ArgumentList && !(Symbol.iterator in v)
-			? coerceToArgumentList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ArgumentList ? coerceToArgumentList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -3002,9 +2986,7 @@ function _resolve_expression_list2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place25(v);
-		return placed === v && v.$type !== TSKindId.ExpressionList && !(Symbol.iterator in v)
-			? coerceToExpressionList(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ExpressionList ? coerceToExpressionList(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':

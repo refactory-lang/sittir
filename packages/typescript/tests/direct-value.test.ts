@@ -27,4 +27,9 @@ describe.each(engines)("a builder given its one slot's value ($nodeStorage stora
 		expect(build.newExpression(made)).toBe(made);
 		expect(String(build.newExpression({ callee: made }))).not.toBe(String(made));
 	});
+
+	it('writes a list of another kind whole, given alone or in its config, and never as loose items', () => {
+		const object = build.object('a', 'b');
+		for (const made of [build.class(object as never), build.class({ body: object as never })]) expect(String(made)).toContain(String(object));
+	});
 });

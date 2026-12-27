@@ -460,7 +460,7 @@ function _resolve_import_attribute_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place5(v);
-		return placed === v && v.$type !== TSKindId.ImportAttributeElements && !(Symbol.iterator in v)
+		return placed === v && v.$type !== TSKindId.ImportAttributeElements
 			? coerceToImportAttributeElements(v as never)
 			: placed;
 	}
@@ -775,9 +775,7 @@ function _resolve_switch_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place10(v);
-		return placed === v && v.$type !== TSKindId.SwitchBody && !(Symbol.iterator in v)
-			? coerceToSwitchBody(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.SwitchBody ? coerceToSwitchBody(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1033,9 +1031,7 @@ function _resolve_finally_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place13(v);
-		return placed === v && v.$type !== TSKindId.FinallyClause && !(Symbol.iterator in v)
-			? coerceToFinallyClause(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.FinallyClause ? coerceToFinallyClause(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1614,9 +1610,7 @@ function _resolve_type_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place21(v);
-		return placed === v && v.$type !== TSKindId.TypeParameters && !(Symbol.iterator in v)
-			? coerceToTypeParameters(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TypeParameters ? coerceToTypeParameters(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1663,9 +1657,7 @@ function _resolve_class_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place23(v);
-		return placed === v && v.$type !== TSKindId.ClassBody && !(Symbol.iterator in v)
-			? coerceToClassBody(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ClassBody ? coerceToClassBody(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1709,9 +1701,7 @@ function _resolve_formal_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place25(v);
-		return placed === v && v.$type !== TSKindId.FormalParameters && !(Symbol.iterator in v)
-			? coerceToFormalParameters(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.FormalParameters ? coerceToFormalParameters(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -1922,9 +1912,7 @@ function _resolve_type_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place28(v);
-		return placed === v && v.$type !== TSKindId.TypeArguments && !(Symbol.iterator in v)
-			? coerceToTypeArguments(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TypeArguments ? coerceToTypeArguments(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2392,9 +2380,7 @@ function _resolve_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place29(v);
-		return placed === v && v.$type !== TSKindId.Arguments && !(Symbol.iterator in v)
-			? coerceToArguments(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.Arguments ? coerceToArguments(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2744,9 +2730,7 @@ function _resolve_type_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place28(v);
-		return placed === v && v.$type !== TSKindId.TypeArguments && !(Symbol.iterator in v)
-			? coerceToTypeArguments(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TypeArguments ? coerceToTypeArguments(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2856,9 +2840,7 @@ function _resolve_extends_type_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place39(v);
-		return placed === v && v.$type !== TSKindId.ExtendsTypeClause && !(Symbol.iterator in v)
-			? coerceToExtendsTypeClause(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ExtendsTypeClause ? coerceToExtendsTypeClause(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -2922,9 +2904,7 @@ function _resolve_enum_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place40(v);
-		return placed === v && v.$type !== TSKindId.EnumBody && !(Symbol.iterator in v)
-			? coerceToEnumBody(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.EnumBody ? coerceToEnumBody(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -3723,9 +3703,7 @@ function _resolve_object_type_content(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place51(v);
-		return placed === v && v.$type !== TSKindId.ObjectTypeContent && !(Symbol.iterator in v)
-			? coerceToObjectTypeContent(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ObjectTypeContent ? coerceToObjectTypeContent(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -4650,9 +4628,7 @@ function _resolve_import_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place66(v);
-		return placed === v && v.$type !== TSKindId.ImportClause && !(Symbol.iterator in v)
-			? coerceToImportClause(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ImportClause ? coerceToImportClause(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -4676,9 +4652,7 @@ function _resolve_template_string(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place67(v);
-		return placed === v && v.$type !== TSKindId.TemplateString && !(Symbol.iterator in v)
-			? coerceToTemplateString(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.TemplateString ? coerceToTemplateString(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -4831,9 +4805,7 @@ function _resolve_extends_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place68(v);
-		return placed === v && v.$type !== TSKindId.ExtendsClause && !(Symbol.iterator in v)
-			? coerceToExtendsClause(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ExtendsClause ? coerceToExtendsClause(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -4869,9 +4841,7 @@ function _resolve_implements_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place69(v);
-		return placed === v && v.$type !== TSKindId.ImplementsClause && !(Symbol.iterator in v)
-			? coerceToImplementsClause(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ImplementsClause ? coerceToImplementsClause(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -4916,9 +4886,7 @@ function _resolve_import_clause_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place70(v);
-		return placed === v && v.$type !== TSKindId.ImportClauseGroup && !(Symbol.iterator in v)
-			? coerceToImportClauseGroup(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ImportClauseGroup ? coerceToImportClauseGroup(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':
@@ -5020,9 +4988,7 @@ function _resolve_export_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
 		const placed = F.place74(v);
-		return placed === v && v.$type !== TSKindId.ExportClause && !(Symbol.iterator in v)
-			? coerceToExportClause(v as never)
-			: placed;
+		return placed === v && v.$type !== TSKindId.ExportClause ? coerceToExportClause(v as never) : placed;
 	}
 	switch (typeof v) {
 		case 'number':

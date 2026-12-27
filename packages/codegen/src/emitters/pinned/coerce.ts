@@ -159,7 +159,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 					? ret(placedBy(place, v))
 					: (block(
 							constant('placed', placedBy(place, v)),
-							ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never), t.unaryExpression({ operator: '!', argument: paren(t.binaryExpression.in({ left: dot(id('Symbol'), 'iterator') as never, right: v })) })])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
+							ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never)])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
 						) as Consequence)
 			)]
 				: []),
