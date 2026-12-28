@@ -4,7 +4,8 @@ import typescript from '../src/index.ts';
 
 const ts = await createEngine(typescript);
 
-const itemsOf = (source: string) => [...(ts.parse(source).statements()[0] as any).value().members()];
+const membersOf = (engine: Pick<typeof ts, 'parse'>, source: string) => ((engine.parse(source).statements()[0] as typescript.TypeAliasDeclaration.Parsed).value() as typescript.ObjectType.Parsed).members();
+const itemsOf = (source: string) => membersOf(ts, source);
 const rendered = (source: string, options: object) => (ts.build.objectTypeContent(options as never, ...itemsOf(source)) as { $render(): string }).$render();
 
 const MIXED = 'type T = { a: string, b: number; c: boolean };';
@@ -36,7 +37,7 @@ describe.each(['object', 'arena'] as const)('a list built over parsed items with
 		['all commas', COMMAS, 'a: string;\nb: number;\nc: boolean;']
 	])('%s source: the list\'s separator, the options\', is every gap', async (_name, source, expected) => {
 		using engine = await createEngine(typescript, { nodeStorage });
-		const items = [...(engine.parse(source).statements()[0] as any).value().members()];
+		const items = membersOf(engine, source);
 		expect((engine.build.objectTypeContent({} as never, ...items) as { $render(): string }).$render()).toBe(expected);
 	});
 });

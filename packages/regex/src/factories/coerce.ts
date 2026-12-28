@@ -3,7 +3,7 @@ import * as F from './raw.js';
 import { spelledInterior } from '@sittir/common/utils';
 import type * as T from '../types-internal.js';
 import { TSKindId } from '../kinds.js';
-import type { AnyUntypedNode, RefusingInput } from '@sittir/types';
+import type { AnyUntypedNode, Admit, RefusingInput } from '@sittir/types';
 import {
 	configArguments,
 	configFieldOr,
@@ -47,6 +47,12 @@ function _only(items: readonly unknown[]): unknown {
 	return items.length === 1 && isNodeValue(items[0]) ? items[0] : items;
 }
 
+function _each<Item>(
+	v: unknown,
+	one: (item: unknown, where: string) => Item,
+	where: string,
+	takesList?: (kind: unknown) => boolean
+): readonly Item[];
 function _each(
 	v: unknown,
 	one: (item: unknown, where: string) => any,
@@ -85,6 +91,7 @@ function _number(v: number | bigint, where: string): any {
 	return _refuse(v, where, 'a number the language can write');
 }
 
+function _resolve0(v: unknown, where: string): Admit<NonNullable<T.Pattern['_content']>>;
 function _resolve0(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -100,6 +107,7 @@ function _resolve0(v: unknown, where: string): any {
 	return _refuse(v, where, 'alternation, term');
 }
 
+function _resolve_term(v: unknown, where: string): Admit<NonNullable<T.Alternation['_terms']>[number]>;
 function _resolve_term(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -133,6 +141,7 @@ function _resolve_term(v: unknown, where: string): any {
 	return _refuse(v, where, 'term');
 }
 
+function _resolve_term_group(v: unknown, where: string): Admit<NonNullable<T.Term['_term_group']>[number]>;
 function _resolve_term_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place1(v);
@@ -163,6 +172,7 @@ function _resolve_term_group(v: unknown, where: string): any {
 	return _refuse(v, where, 'term_group');
 }
 
+function _resolve1(v: unknown, where: string): Admit<NonNullable<T.LookaroundAssertion['_content']>>;
 function _resolve1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -178,6 +188,7 @@ function _resolve1(v: unknown, where: string): any {
 	return _refuse(v, where, 'lookahead_assertion, lookbehind_assertion');
 }
 
+function _resolve2(v: unknown, where: string): Admit<NonNullable<T.LookaheadAssertion['_operator']>>;
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -195,6 +206,7 @@ function _resolve2(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "=", "!"');
 }
 
+function _resolve_pattern(v: unknown, where: string): Admit<NonNullable<T.LookaheadAssertion['_pattern']>>;
 function _resolve_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -219,6 +231,7 @@ function _resolve_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, 'pattern');
 }
 
+function _resolve3(v: unknown, where: string): Admit<NonNullable<T.CharacterClass['_class_atoms']>[number]>;
 function _resolve3(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place3(v);
@@ -245,6 +258,10 @@ function _resolve3(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_posix_class_name(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.PosixCharacterClass['_posix_class_name']>>;
 function _resolve_posix_class_name(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -262,6 +279,7 @@ function _resolve_posix_class_name(v: unknown, where: string): any {
 	return _refuse(v, where, 'posix_class_name');
 }
 
+function _resolve4(v: unknown, where: string): Admit<NonNullable<T.ClassRange['_start']>>;
 function _resolve4(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -295,6 +313,7 @@ function _resolve4(v: unknown, where: string): any {
 	return _refuse(v, where, 'class_character, character_class_escape, control_escape');
 }
 
+function _resolve5(v: unknown, where: string): Admit<NonNullable<T.NamedCapturingGroup['_operator']>>;
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -312,6 +331,7 @@ function _resolve5(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "(?<", "(?P<"');
 }
 
+function _resolve_group_name(v: unknown, where: string): Admit<NonNullable<T.NamedCapturingGroup['_group_name']>>;
 function _resolve_group_name(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -329,6 +349,7 @@ function _resolve_group_name(v: unknown, where: string): any {
 	return _refuse(v, where, 'group_name');
 }
 
+function _resolve6(v: unknown, where: string): Admit<NonNullable<T.CountQuantifier['_content']>>;
 function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -353,6 +374,7 @@ function _resolve6(v: unknown, where: string): any {
 	return _refuse(v, where, 'count_quantifier_arm, decimal_digits');
 }
 
+function _resolve7(v: unknown, where: string): Admit<NonNullable<T.CharacterClassEscape['_content']>>;
 function _resolve7(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -375,6 +397,10 @@ function _resolve7(v: unknown, where: string): any {
 	return _refuse(v, where, 'character_class_escape_text1, character_class_escape_arm, unicode_character_escape');
 }
 
+function _resolve_unicode_property_value_expression_group(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.UnicodePropertyValueExpression['_unicode_property_value_expression_group']>>;
 function _resolve_unicode_property_value_expression_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -400,6 +426,10 @@ function _resolve_unicode_property_value_expression_group(v: unknown, where: str
 	return _refuse(v, where, 'unicode_property_value_expression_group');
 }
 
+function _resolve_unicode_property_value(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.UnicodePropertyValueExpression['_unicode_property_value']>>;
 function _resolve_unicode_property_value(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -417,6 +447,7 @@ function _resolve_unicode_property_value(v: unknown, where: string): any {
 	return _refuse(v, where, 'unicode_property_value');
 }
 
+function _resolve8(v: unknown, where: string): Admit<NonNullable<T.IdentityEscape['_content']>>;
 function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -427,6 +458,7 @@ function _resolve8(v: unknown, where: string): any {
 	return _refuse(v, where, 'text');
 }
 
+function _resolve9(v: unknown, where: string): Admit<NonNullable<T.TermGroup['_content']>>;
 function _resolve9(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place6(v);
@@ -476,6 +508,7 @@ function _resolve9(v: unknown, where: string): any {
 	);
 }
 
+function _resolve10(v: unknown, where: string): Admit<NonNullable<T.TermGroup['_quantifier']>>;
 function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -491,6 +524,10 @@ function _resolve10(v: unknown, where: string): any {
 	return _refuse(v, where, 'zero_or_more, one_or_more, optional, count_quantifier');
 }
 
+function _resolve_decimal_digits(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.CountQuantifierGroup['_decimal_digits']>>;
 function _resolve_decimal_digits(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -511,6 +548,10 @@ function _resolve_decimal_digits(v: unknown, where: string): any {
 	return _refuse(v, where, 'decimal_digits');
 }
 
+function _resolve_count_quantifier_group(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.CountQuantifierArm['_count_quantifier_group']>>;
 function _resolve_count_quantifier_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -536,6 +577,10 @@ function _resolve_count_quantifier_group(v: unknown, where: string): any {
 	return _refuse(v, where, 'count_quantifier_group');
 }
 
+function _resolve_character_class_escape_text2(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.CharacterClassEscapeArm['_character_class_escape_text2']>>;
 function _resolve_character_class_escape_text2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -553,6 +598,10 @@ function _resolve_character_class_escape_text2(v: unknown, where: string): any {
 	return _refuse(v, where, 'character_class_escape_text2');
 }
 
+function _resolve_unicode_property_value_expression(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.CharacterClassEscapeArm['_unicode_property_value_expression']>>;
 function _resolve_unicode_property_value_expression(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place8(v);
@@ -574,6 +623,10 @@ function _resolve_unicode_property_value_expression(v: unknown, where: string): 
 	return _refuse(v, where, 'unicode_property_value_expression');
 }
 
+function _resolve_unicode_property_name(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.UnicodePropertyValueExpressionGroup['_unicode_property_name']>>;
 function _resolve_unicode_property_name(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -591,6 +644,7 @@ function _resolve_unicode_property_name(v: unknown, where: string): any {
 	return _refuse(v, where, 'unicode_property_name');
 }
 
+function _resolve_flags(v: unknown, where: string): Admit<NonNullable<T.InlineFlagsGroupEnable['_enabled']>>;
 function _resolve_flags(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -608,6 +662,7 @@ function _resolve_flags(v: unknown, where: string): any {
 	return _refuse(v, where, 'flags');
 }
 
+function _resolve_pattern1(v: unknown, where: string): Admit<NonNullable<T.InlineFlagsGroupEnable['_pattern']>>;
 function _resolve_pattern1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1012,7 +1067,9 @@ export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnTy
 			...configArguments(input[0], 'terms')
 		);
 	const _elems = restItems(input);
-	return F.buildAlternation(..._each(_elems, _resolve_term, 'Alternation.terms'));
+	return F.buildAlternation(
+		...(_each(_elems, _resolve_term, 'Alternation.terms') as Admit<NonNullable<T.Alternation['_terms']>>)
+	);
 }
 
 export function coerceToTerm<const A extends T.Term.LooseArgs>(
@@ -1028,7 +1085,9 @@ export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.bu
 			...configArguments(input[0], 'termGroups')
 		);
 	const _elems = restItems(input);
-	return F.buildTerm(..._each(_elems, _resolve_term_group, 'Term.termGroups'));
+	return F.buildTerm(
+		...(_each(_elems, _resolve_term_group, 'Term.termGroups') as Admit<NonNullable<T.Term['_term_group']>>)
+	);
 }
 
 export function coerceToAnyCharacter(_input?: T.AnyCharacter.Loose): typeof F.buildAnyCharacter {

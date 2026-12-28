@@ -322,7 +322,7 @@ describe('a node that can only be read, in object storage', () => {
 		const engine = (await createEngine(rust, { nodeStorage: 'object' })) as never as Engine;
 		for (const [title, edit] of Object.entries(edits)) expect([title, rendered(engine, edit(pastOf(engine), engine))]).toEqual([title, rendered(engine, edit(engine.parse(text) as unknown as File, engine))]);
 		const past = pastOf(engine);
-		expect(() => engine.build.block({ statements: [past.statements()[0]] })).toThrow(/can be read|belongs to what a callback/);
+		expect(() => engine.build.block({ statements: [past.statements()[0] as rust.FunctionItem.Parsed] })).toThrow(/can be read|belongs to what a callback/);
 		expect(() => (engine.parse(text) as unknown as File).$with.statements(past.statements()[0])).toThrow(/can be read|belongs to what a callback/);
 		expect(() => past.$with.statements(pastOf(engine).statements()[0])).toThrow(/can be read|belongs to what a callback/);
 		engine.dispose();
