@@ -1,4 +1,5 @@
-
+import type { ReparseHostsShape } from '@sittir/model/node-model';
+import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
 
 export const REPARSE_HOST_PRIORITY: readonly string[] = [
 	'declaration',
@@ -15,3 +16,7 @@ export const REPARSE_HOST_PRIORITY: readonly string[] = [
 	'_literal_pattern',
 	'_pattern'
 ];
+
+export function resolvedReparseHosts(config: ReparseHostsConfig | undefined): ReparseHostsShape | null {
+	return config === undefined ? null : { hosts: config.hosts, priority: config.priority ?? REPARSE_HOST_PRIORITY, gated: config.gated ?? [] };
+}

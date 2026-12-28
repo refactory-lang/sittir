@@ -15,7 +15,7 @@ describe('factory storage that cannot load what it validates reports the run fai
 		mocked.push(path);
 		vi.doMock(path, async (importOriginal) => {
 			const actual = await importOriginal<Record<string, unknown>>();
-			return Object.defineProperty({ ...actual }, '_factoryMap', {
+			return Object.defineProperty({ ...actual }, 'buildPatternCharacter', {
 				get() {
 					throw new Error('factories/raw.ts: broken for the test');
 				}
@@ -29,17 +29,17 @@ describe('factory storage that cannot load what it validates reports the run fai
 		expect(formatFactoryStorageReport(result)).toMatch(/^ {2}x /);
 	});
 
-	it('factory storage: a factory module that exports no _factoryMap', async () => {
+	it('factory storage: a factory module that lacks a builder the node model names', async () => {
 		const path = grammarModulePath('regex', 'factories/raw.ts');
 		if (path === undefined) throw new Error('regex has no factories/raw.ts');
 		mocked.push(path);
 		vi.doMock(path, async (importOriginal) => {
-			return { ...(await importOriginal<Record<string, unknown>>()), _factoryMap: undefined };
+			return { ...(await importOriginal<Record<string, unknown>>()), buildPatternCharacter: undefined };
 		});
 		vi.resetModules();
 		const { validateFactoryStorage } = await import('../src/validate/factory-storage.ts');
 		const result = await validateFactoryStorage('regex');
-		expect(result.errors.some((error) => error.message.includes("no export '_factoryMap'"))).toBe(true);
+		expect(result.errors.some((error) => error.message.includes("src/factories/raw.ts has no export 'buildPatternCharacter', the builder of 'pattern_character'"))).toBe(true);
 		expect(result.fail).toBeGreaterThan(0);
 	});
 });

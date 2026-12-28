@@ -57,7 +57,6 @@ describe('round-trip validation', () => {
 	it('factory round-trip is valid: NodeMap → factories reference correct types', () => {
 		// Basic sanity — factories should export functions and reference types
 		expect(python.factories).toContain('export function');
-		expect(python.factories).toContain('_factoryMap');
 		// Types should have interfaces
 		expect(python.types).toContain('export interface');
 		expect(python.types).toContain('TSKindId');

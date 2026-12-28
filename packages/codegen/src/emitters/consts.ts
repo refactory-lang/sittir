@@ -1,7 +1,6 @@
 import type { NodeMap } from '../compiler/types.ts';
 import { storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 
-import { collectInteriors } from './interior.ts';
 import { innerKinds, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { kindTypeName, pascalCase } from '../compiler/model/casing.ts';
 import { keywordPresenceKind, keywordPresenceValues, keywordPresenceIsNonEmptyRepeat } from '../compiler/model/field-storage.ts';
@@ -15,9 +14,6 @@ export interface EmitConstsConfig extends InnerSideCtx {
 export function constsEmitInput(config: EmitConstsConfig): ConstsEmitInput {
 	const { nodeMap } = config;
 	return {
-		interiors: [...collectInteriors(nodeMap)]
-			.sort(([a], [b]) => compareOrdinal(a, b))
-			.map(([kind, interior]) => ({ kind, regex: interior.regex, slots: interior.slots })),
 		innerKinds: [...innerKinds(config)].sort(compareOrdinal),
 		bitflags: bitflagEnumsOf(collectBitflagBindings(nodeMap))
 	};

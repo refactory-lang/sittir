@@ -22,6 +22,7 @@ function makeNodeMap(nodes: [string, AssembledNode][]): NodeMap {
 		root: null,
 		displayUnions: new Map(),
 		fixedNameLiterals: {},
+		reparseHosts: null,
 		fileTypes: [],
 		irSurface: undefined!,
 		layout: new Set(),
@@ -68,7 +69,7 @@ describe('constsEmitInput', () => {
 			]
 		]);
 		const input = constsEmitInput({ grammar: 'test', nodeMap });
-		expect(Object.keys(input).sort()).toEqual(['bitflags', 'innerKinds', 'interiors']);
+		expect(Object.keys(input).sort()).toEqual(['bitflags', 'innerKinds']);
 	});
 
 	it('emits an enum for a bitflag field (repeat1 of choice-of-literals)', () => {

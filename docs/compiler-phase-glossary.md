@@ -224,7 +224,7 @@ Link also structures token interiors (`compiler/token-interior.ts`). A `token(se
 with a pattern-bearing slot, and a bare pattern that draws named groups, become a seq of literals and FIELD-named
 slots on the sittir side; the parser rule is untouched. The kind is then a compound stamped `lexed`: its text is read
 as one token, its template writes the literal runs with adjacency marks, and `interiorOf` (emitters) serializes the
-structure once for the node model, the runtime `TOKEN_INTERIORS` table, the wrap projection, the leaf registry and
+structure once for the node model, the wrap projection, the leaf registry and
 the per-slot guards.
 
 Reference: [glossary/compiler.md](glossary/compiler.md).
