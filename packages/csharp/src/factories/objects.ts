@@ -1185,9 +1185,20 @@ export function buildEnumMemberDeclarationList<
 export function buildEnumMemberDeclarationList<
 	V extends ListItems<NonEmptyArgs<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildEnumMemberDeclarationList>;
+export function buildEnumMemberDeclarationList<
+	A extends Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildEnumMemberDeclarationList>;
+export function buildEnumMemberDeclarationList<
+	V extends ListItems<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>[]>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildEnumMemberDeclarationList>;
 export function buildEnumMemberDeclarationList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildEnumMemberDeclarationList(args[0] as Parameters<typeof _buildEnumMemberDeclarationList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildEnumMemberDeclarationList(
+			undefined as unknown as Parameters<typeof _buildEnumMemberDeclarationList>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -4601,7 +4612,7 @@ export function buildBracketedArgumentList<
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildBracketedArgumentList>;
 export function buildBracketedArgumentList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildBracketedArgumentList(args[0] as Parameters<typeof _buildBracketedArgumentList>[0]);
+		return _buildBracketedArgumentList(undefined as unknown as Parameters<typeof _buildBracketedArgumentList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -6557,6 +6568,12 @@ export function buildFinallyClause<A extends Admit<T.Statement[]>>(
 export function buildFinallyClause<V extends ListItems<Admit<T.Statement[]>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<V extends ListItems<Admit<T.Statement>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildFinallyClause>;
 export function buildFinallyClause(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildFinallyClause(
@@ -6564,7 +6581,7 @@ export function buildFinallyClause(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFinallyClause(args[0] as Parameters<typeof _buildFinallyClause>[0]);
+		return _buildFinallyClause(undefined as unknown as Parameters<typeof _buildFinallyClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -6645,6 +6662,12 @@ export function buildUnsafeStatement<A extends Admit<T.Statement[]>>(
 export function buildUnsafeStatement<V extends ListItems<Admit<T.Statement[]>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildUnsafeStatement>;
+export function buildUnsafeStatement<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildUnsafeStatement>;
+export function buildUnsafeStatement<V extends ListItems<Admit<T.Statement>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildUnsafeStatement>;
 export function buildUnsafeStatement(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildUnsafeStatement(
@@ -6652,7 +6675,7 @@ export function buildUnsafeStatement(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildUnsafeStatement(args[0] as Parameters<typeof _buildUnsafeStatement>[0]);
+		return _buildUnsafeStatement(undefined as unknown as Parameters<typeof _buildUnsafeStatement>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -7880,9 +7903,18 @@ export function buildPropertyPatternClause<V extends ListItems<NonEmptyArgs<Admi
 export function buildPropertyPatternClause<V extends ListItems<NonEmptyArgs<Admit<T.Subpattern | T.Pattern>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildPropertyPatternClause>;
+export function buildPropertyPatternClause<A extends Admit<T.Subpattern | T.Pattern>[]>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildPropertyPatternClause>;
+export function buildPropertyPatternClause<V extends ListItems<Admit<T.Subpattern | T.Pattern>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildPropertyPatternClause>;
 export function buildPropertyPatternClause(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPropertyPatternClause(args[0] as Parameters<typeof _buildPropertyPatternClause>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildPropertyPatternClause(undefined as unknown as Parameters<typeof _buildPropertyPatternClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -11184,10 +11216,23 @@ export function buildAnonymousObjectCreationExpression<
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
 ): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
+export function buildAnonymousObjectCreationExpression<
+	A extends Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>[]
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
+): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
+export function buildAnonymousObjectCreationExpression<
+	V extends ListItems<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>[]>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.AnonymousObjectMemberDeclarators, 'items'>>
+): ReturnType<typeof _buildAnonymousObjectCreationExpression>;
 export function buildAnonymousObjectCreationExpression(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
 		return _buildAnonymousObjectCreationExpression(
-			args[0] as Parameters<typeof _buildAnonymousObjectCreationExpression>[0]
+			undefined as unknown as Parameters<typeof _buildAnonymousObjectCreationExpression>[0]
 		);
 	}
 	const built =
@@ -11510,6 +11555,12 @@ export function buildImplicitStackallocExpression<V extends ListItems<NonEmptyAr
 export function buildImplicitStackallocExpression<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildImplicitStackallocExpression>;
+export function buildImplicitStackallocExpression<A extends Admit<T.Expression>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
+): ReturnType<typeof _buildImplicitStackallocExpression>;
+export function buildImplicitStackallocExpression<V extends ListItems<Admit<T.Expression>[]>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Expressions, 'items'>>
+): ReturnType<typeof _buildImplicitStackallocExpression>;
 export function buildImplicitStackallocExpression(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildImplicitStackallocExpression(
@@ -11519,7 +11570,9 @@ export function buildImplicitStackallocExpression(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImplicitStackallocExpression(args[0] as Parameters<typeof _buildImplicitStackallocExpression>[0]);
+		return _buildImplicitStackallocExpression(
+			undefined as unknown as Parameters<typeof _buildImplicitStackallocExpression>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -11628,9 +11681,18 @@ export function buildCollectionExpression<V extends ListItems<NonEmptyArgs<Admit
 export function buildCollectionExpression<V extends ListItems<NonEmptyArgs<Admit<T.CollectionElement>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCollectionExpression>;
+export function buildCollectionExpression<A extends Admit<T.CollectionElement>[]>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCollectionExpression>;
+export function buildCollectionExpression<V extends ListItems<Admit<T.CollectionElement>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCollectionExpression>;
 export function buildCollectionExpression(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCollectionExpression(args[0] as Parameters<typeof _buildCollectionExpression>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildCollectionExpression(undefined as unknown as Parameters<typeof _buildCollectionExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -11923,9 +11985,18 @@ export function buildInitializerExpression<V extends ListItems<NonEmptyArgs<Admi
 export function buildInitializerExpression<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Expressions, 'items'>>
 ): ReturnType<typeof _buildInitializerExpression>;
+export function buildInitializerExpression<A extends Admit<T.Expression>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Expressions, 'items'>>
+): ReturnType<typeof _buildInitializerExpression>;
+export function buildInitializerExpression<V extends ListItems<Admit<T.Expression>[]>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Expressions, 'items'>>
+): ReturnType<typeof _buildInitializerExpression>;
 export function buildInitializerExpression(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildInitializerExpression(args[0] as Parameters<typeof _buildInitializerExpression>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildInitializerExpression(undefined as unknown as Parameters<typeof _buildInitializerExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -13973,7 +14044,7 @@ export function buildPreprocElseInEnumMemberDeclaration<
 export function buildPreprocElseInEnumMemberDeclaration(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildPreprocElseInEnumMemberDeclaration(
-			args[0] as Parameters<typeof _buildPreprocElseInEnumMemberDeclaration>[0]
+			undefined as unknown as Parameters<typeof _buildPreprocElseInEnumMemberDeclaration>[0]
 		);
 	}
 	const built =
@@ -14295,7 +14366,9 @@ export function buildPreprocElseInAttributeList<
 ): ReturnType<typeof _buildPreprocElseInAttributeList>;
 export function buildPreprocElseInAttributeList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPreprocElseInAttributeList(args[0] as Parameters<typeof _buildPreprocElseInAttributeList>[0]);
+		return _buildPreprocElseInAttributeList(
+			undefined as unknown as Parameters<typeof _buildPreprocElseInAttributeList>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -18500,6 +18573,14 @@ function objectEnumDeclarationWithoutBody$view(
 export function buildDeclarationListBodyWithBody<V extends Admit<T.DeclarationList>>(
 	...value: [value?: V, options?: T.DeclarationListBodyWithBody.Options] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDeclarationListBodyWithBody>;
+export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration[]>>>(
+	children: V & RefuseUndeclared<V>,
+	options?: T.DeclarationListBodyWithBody.Options
+): ReturnType<typeof _buildDeclarationListBodyWithBody>;
+export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration>[]>>(
+	children: V & RefuseUndeclared<V>,
+	options?: T.DeclarationListBodyWithBody.Options
+): ReturnType<typeof _buildDeclarationListBodyWithBody>;
 export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(
@@ -18509,7 +18590,7 @@ export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	}
 	if (args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(
-			args[0] as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			undefined as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
 			args[1] as never
 		);
 	}
@@ -19074,7 +19155,7 @@ export function buildElementBindingExpression<
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildElementBindingExpression>;
 export function buildElementBindingExpression(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildElementBindingExpression(args[0] as Parameters<typeof _buildElementBindingExpression>[0]);
+		return _buildElementBindingExpression(undefined as unknown as Parameters<typeof _buildElementBindingExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&

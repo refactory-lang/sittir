@@ -11,6 +11,7 @@
 import type * as T from '../src/types.ts';
 import python from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import type { View } from '@sittir/types';
 
 type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B ? 1 : 2 ? true : false;
 function expectTrue<_T extends true>(): void {}
@@ -20,6 +21,7 @@ const engine = await createEngine(python);
 const root = engine.parse('def f():\n    pass\n');
 const descendants = root.$query().$descendants;
 const defs = descendants.ofType(engine.kinds.FunctionDefinition);
+declare const either: View<T.FunctionDefinition.Parsed | T.ClassDefinition.Parsed>;
 
 export function recorder(): unknown[] {
 	return [
@@ -30,6 +32,14 @@ export function recorder(): unknown[] {
 		[...defs.where((c) => c.parameters.at(0).eq('self').and(c.parameters.at(-1).match(/=/)))],
 		[...defs.where((c) => c.parameters.count().gt(3).or(c.parameters.count().eq(0)))],
 		[...defs.where((c) => c.async.count().lte(0))],
+		[...defs.where((c) => c.parameters.some())],
+		[...defs.where((c) => c.parameters.some((p) => p.name.eq('x').and(p.type.match(/int/)).or(p.pattern.eq('x'))))],
+		// @ts-expect-error a slot no kind of parameter has
+		defs.where((c) => c.parameters.some((p) => p.callee.eq('x'))),
+		// @ts-expect-error a condition on an item is recorded, not a plain value
+		defs.where((c) => c.parameters.some(() => true)),
+		// @ts-expect-error a keyword has no items to test
+		defs.where((c) => c.async.some()),
 		// @ts-expect-error a count compares numbers
 		defs.where((c) => c.parameters.count().eq('2')),
 		// @ts-expect-error a count is compared, not returned
@@ -48,6 +58,9 @@ export function recorder(): unknown[] {
 		defs.where((c) => c.function.eq('print')),
 		// @ts-expect-error over every kind, `name` is not a slot they all share
 		descendants.where((c) => c.name.eq('main')),
+		[...either.where((c) => c.name.eq('main').and(c.body.some()))],
+		// @ts-expect-error `where` over two kinds takes only the slots they share, where `some` takes any
+		either.where((c) => c.parameters.eq('x')),
 		// @ts-expect-error a slot is not callable on the recorder
 		defs.where((c) => c.name() === 'main'),
 		// @ts-expect-error a plain predicate returns a boolean, not a recorded condition

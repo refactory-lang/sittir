@@ -226,7 +226,7 @@ function emitStages(config: EmitAllConfig, collector: EmitCollector): EmitAllRes
 	const options = collector.guard(() => optionsEmitInput({ nodeMap, kindEntries, renderRules, options: optionsBlock, layout, sites: sitePreferences, addresses: addressTables }));
 	const is = collector.guard(() => isEmitInput({ grammar, nodeMap, generatedIdTables }));
 	const tests = templates === undefined ? undefined : collector.guard(() => nodeTestsEmitInput({ grammar, nodeMap, generatedIdTables, expectTestFailures, renderBodies: templates.bodies }));
-	const utils = collector.guard(() => utilsEmitInput({ grammar, nodeMap, tight, triviaKinds, structure: factoryEmitter.structure }));
+	const utils = collector.guard(() => utilsEmitInput({ grammar, nodeMap, kindEntries, tight, triviaKinds, structure: factoryEmitter.structure }));
 
 	collector.assertClear();
 	if (

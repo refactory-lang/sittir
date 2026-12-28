@@ -545,10 +545,7 @@ export interface String {
 		readonly string_content: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly stringContent: SlotHint<
-			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.String['stringContent']>,
-			true
-		>;
+		readonly stringContent: SlotHint<NonNullable<T.StringContent>, true>;
 		readonly $placed: {
 			readonly stringContent: PlacedHint<T.String.LooseConfig['stringContent'], never, never>;
 		};
@@ -557,7 +554,7 @@ export interface String {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<String>;
-	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
+	readonly stringContent: () => readonly (StringContentText | EscapeSequence)[];
 }
 
 export interface ImmediateString {
@@ -579,10 +576,7 @@ export interface ImmediateString {
 		readonly string_content: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly stringContent: SlotHint<
-			Exclude<NonNullable<T.StringContent>, readonly unknown[]> | ReturnType<T.ImmediateString['stringContent']>,
-			true
-		>;
+		readonly stringContent: SlotHint<NonNullable<T.StringContent>, true>;
 		readonly $placed: {
 			readonly stringContent: PlacedHint<T.ImmediateString.LooseConfig['stringContent'], never, never>;
 		};
@@ -591,7 +585,7 @@ export interface ImmediateString {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ImmediateString>;
-	readonly stringContent: () => NonEmptyArray<StringContentText | EscapeSequence> | undefined;
+	readonly stringContent: () => readonly (StringContentText | EscapeSequence)[];
 }
 
 export interface StringContent {
@@ -832,11 +826,7 @@ export interface Predicate {
 		readonly prefix: SlotHint<NonNullable<T.Predicate.Config>['prefix']>;
 		readonly name: SlotHint<T.ImmediateIdentifier>;
 		readonly type: SlotHint<NonNullable<T.Predicate.Config>['type']>;
-		readonly parameters: SlotHint<
-			| Exclude<NonNullable<T.Predicate.Config>['parameters'], readonly unknown[]>
-			| ReturnType<T.Predicate['parameters']>,
-			true
-		>;
+		readonly parameters: SlotHint<NonNullable<T.Predicate.Config>['parameters'], true>;
 		readonly $placed: {
 			readonly parameters: PlacedHint<T.Predicate.LooseConfig['parameters'], never, never>;
 		};
@@ -848,7 +838,7 @@ export interface Predicate {
 	readonly prefix: () => TSKindId.Pound | TSKindId.Dot;
 	readonly name: () => ImmediateIdentifier;
 	readonly type: () => TSKindId.Qmark | TSKindId.Bang;
-	readonly parameters: () => NonEmptyArray<Capture | String | Identifier> | undefined;
+	readonly parameters: () => readonly (Capture | String | Identifier)[];
 }
 
 export interface ListElementQuantifier {
@@ -2333,7 +2323,11 @@ export namespace String {
 	}
 	export type Loose = LooseFor<TSKindId.String>;
 	export type LooseConfig = LooseConfigFor<TSKindId.String>;
-	export type BuildArgs = [value?: Admit<T.StringContent>] | T.StringContent.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StringContent>]
+		| T.StringContent.BuildArgs
+		| Admit<T.StringContentText | T.EscapeSequence>[]
+		| [elements: ListItems<Admit<T.StringContentText | T.EscapeSequence>[]>];
 	export type LooseArgs = [value?: T.String.Loose] | T.StringContent.LooseArgs;
 	export type Kind = TSKindId.String;
 }
@@ -2352,7 +2346,11 @@ export namespace ImmediateString {
 	}
 	export type Loose = LooseFor<TSKindId.ImmediateString>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImmediateString>;
-	export type BuildArgs = [value?: Admit<T.StringContent>] | T.StringContent.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StringContent>]
+		| T.StringContent.BuildArgs
+		| Admit<T.StringContentText | T.EscapeSequence>[]
+		| [elements: ListItems<Admit<T.StringContentText | T.EscapeSequence>[]>];
 	export type LooseArgs = [value?: T.ImmediateString.Loose] | T.StringContent.LooseArgs;
 	export type Kind = TSKindId.ImmediateString;
 }

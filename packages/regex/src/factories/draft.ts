@@ -101,7 +101,7 @@ export function buildClassCharacter(text: string): LeafLiteral<T.ClassCharacter.
 
 export function buildAnonymousCapturingGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAnonymousCapturingGroup(args[0] as Parameters<typeof _buildAnonymousCapturingGroup>[0]);
+		return _buildAnonymousCapturingGroup(undefined as unknown as Parameters<typeof _buildAnonymousCapturingGroup>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -145,7 +145,7 @@ export function buildNamedCapturingGroup(config: T.NamedCapturingGroup.Config): 
 
 export function buildNonCapturingGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildNonCapturingGroup(args[0] as Parameters<typeof _buildNonCapturingGroup>[0]);
+		return _buildNonCapturingGroup(undefined as unknown as Parameters<typeof _buildNonCapturingGroup>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -561,6 +561,10 @@ export function groupAt(_kind: number, _slot: string): string | undefined {
 
 export function listAt(_kind: number, _slot: string): number | undefined {
 	return undefined;
+}
+
+export function readsAsList(_kind: number, _slot: string): boolean {
+	return false;
 }
 
 export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {}

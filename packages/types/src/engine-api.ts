@@ -3,7 +3,7 @@ import type { IndentOption } from './options.ts';
 import type { Admit, HoldsTree, NodeMarker, Snapshot } from './node-surface.ts';
 import type { DraftBuilders, DraftCallback } from './draft-surface.ts';
 import type { IsExactly } from './type-utils.ts';
-import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotModifiers, QuerySlotPaths, QuerySlots } from './query.ts';
+import type { KindMembership, QueryFacet, QueryModifiers, NativeSlots, QueryPaths, QuerySlotKinds, QuerySlotModifiers, QuerySlotPaths, QuerySlots } from './query.ts';
 import type { PortableCarried, PortableModules, PortableSurface } from './portable.ts';
 import type { ReadOf } from './vocabulary/input.ts';
 import type { Read } from './vocabulary/index.ts';
@@ -336,6 +336,8 @@ export interface LanguageHooks<API extends LanguageAPI> {
 	readonly rootKinds: readonly number[];
 	readonly querySlots: QuerySlots;
 	readonly querySlotPaths: QuerySlotPaths;
+	/** The kinds the items of a slot can be, which the callback of a condition's `some` is recorded for. */
+	readonly querySlotKinds: QuerySlotKinds;
 	readonly nativeSlots?: NativeSlots;
 	readonly queryPaths?: QueryPaths;
 	readonly queryModifiers?: QueryModifiers;

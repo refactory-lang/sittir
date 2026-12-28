@@ -55,8 +55,11 @@ export const buildBlankIdentifier: TSKindId.BlankIdentifier = TSKindId.BlankIden
 
 export function buildImportSpecList(): T.EmptyImportSpecList;
 export function buildImportSpecList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImportSpecList(args[0] as Parameters<typeof _buildImportSpecList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildImportSpecList(undefined as unknown as Parameters<typeof _buildImportSpecList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -97,8 +100,11 @@ export function buildVarDeclaration(value: Admit<T.VarSpec | T.VarSpecList>): T.
 
 export function buildVarSpecList(): T.EmptyVarSpecList;
 export function buildVarSpecList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildVarSpecList(args[0] as Parameters<typeof _buildVarSpecList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildVarSpecList(undefined as unknown as Parameters<typeof _buildVarSpecList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -164,7 +170,7 @@ export function buildMethodDeclaration(config: T.MethodDeclaration.Config): T.Me
 
 export function buildTypeParameterList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeParameterList(args[0] as Parameters<typeof _buildTypeParameterList>[0]);
+		return _buildTypeParameterList(undefined as unknown as Parameters<typeof _buildTypeParameterList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -209,8 +215,11 @@ export function buildTypeParameterDeclaration(
 
 export function buildParameterList(): T.EmptyParameterList;
 export function buildParameterList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParameterList(args[0] as Parameters<typeof _buildParameterList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildParameterList(undefined as unknown as Parameters<typeof _buildParameterList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -297,7 +306,7 @@ export function buildGenericType(config: T.GenericType.Config): T.GenericType.Bo
 
 export function buildTypeArguments(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeArguments(args[0] as Parameters<typeof _buildTypeArguments>[0]);
+		return _buildTypeArguments(undefined as unknown as Parameters<typeof _buildTypeArguments>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -355,7 +364,7 @@ export function buildStructType(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildStructType(args[0] as Parameters<typeof _buildStructType>[0]);
+		return _buildStructType(undefined as unknown as Parameters<typeof _buildStructType>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -391,8 +400,11 @@ export function buildNegatedType(value: Admit<T.Type>): T.NegatedType.Bound {
 
 export function buildFieldDeclarationList(): T.EmptyFieldDeclarationList;
 export function buildFieldDeclarationList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFieldDeclarationList(args[0] as Parameters<typeof _buildFieldDeclarationList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildFieldDeclarationList(undefined as unknown as Parameters<typeof _buildFieldDeclarationList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -427,8 +439,11 @@ function _buildFieldDeclarationList(value?: Admit<T.FieldDeclarations>): T.Field
 
 export function buildInterfaceType(): T.EmptyInterfaceType;
 export function buildInterfaceType(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildInterfaceType(args[0] as Parameters<typeof _buildInterfaceType>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildInterfaceType(undefined as unknown as Parameters<typeof _buildInterfaceType>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -483,8 +498,11 @@ export function buildFunctionType(config: Partial<T.FunctionType.Config> = {}): 
 
 export function buildBlock(): T.EmptyBlock;
 export function buildBlock(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildBlock(args[0] as Parameters<typeof _buildBlock>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildBlock(undefined as unknown as Parameters<typeof _buildBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -610,8 +628,11 @@ export function buildGotoStatement(value: Admit<T.Identifier>): T.GotoStatement.
 }
 
 export function buildReturnStatement(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildReturnStatement(args[0] as Parameters<typeof _buildReturnStatement>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildReturnStatement(undefined as unknown as Parameters<typeof _buildReturnStatement>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -686,8 +707,11 @@ export function buildExpressionCase(config: T.ExpressionCase.Config): T.Expressi
 }
 
 export function buildDefaultCase(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDefaultCase(args[0] as Parameters<typeof _buildDefaultCase>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildDefaultCase(undefined as unknown as Parameters<typeof _buildDefaultCase>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -768,8 +792,11 @@ export function buildSpecialArgumentList(value?: Admit<T.SpecialArgumentListGrou
 
 export function buildArgumentList(): T.EmptyArgumentList;
 export function buildArgumentList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArgumentList(args[0] as Parameters<typeof _buildArgumentList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArgumentList(undefined as unknown as Parameters<typeof _buildArgumentList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -850,8 +877,11 @@ export function buildCompositeLiteral(config: T.CompositeLiteral.Config): T.Comp
 
 export function buildLiteralValue(): T.EmptyLiteralValue;
 export function buildLiteralValue(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildLiteralValue(args[0] as Parameters<typeof _buildLiteralValue>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildLiteralValue(undefined as unknown as Parameters<typeof _buildLiteralValue>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1270,8 +1300,11 @@ export const buildLineBreak: TSKindId.LineBreak = TSKindId.LineBreak;
 
 export function buildConstSpecList(): T.EmptyConstSpecList;
 export function buildConstSpecList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildConstSpecList(args[0] as Parameters<typeof _buildConstSpecList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildConstSpecList(undefined as unknown as Parameters<typeof _buildConstSpecList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1354,8 +1387,11 @@ function _buildVarSpecs(
 
 export function buildTypeSpecList(): T.EmptyTypeSpecList;
 export function buildTypeSpecList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeSpecList(args[0] as Parameters<typeof _buildTypeSpecList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTypeSpecList(undefined as unknown as Parameters<typeof _buildTypeSpecList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1634,7 +1670,7 @@ export function buildForStatementBare(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildForStatementBare(args[0] as Parameters<typeof _buildForStatementBare>[0]);
+		return _buildForStatementBare(undefined as unknown as Parameters<typeof _buildForStatementBare>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1942,8 +1978,11 @@ export function buildVarSpecInferred(config: T.VarSpecInferred.Config): T.VarSpe
 
 export function buildElidedLiteralValue(): T.EmptyElidedLiteralValue;
 export function buildElidedLiteralValue(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildElidedLiteralValue(args[0] as Parameters<typeof _buildElidedLiteralValue>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildElidedLiteralValue(undefined as unknown as Parameters<typeof _buildElidedLiteralValue>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1991,8 +2030,11 @@ export function buildReceiveStatementDefine(config: T.ReceiveStatementDefine.Con
 }
 
 export function buildDefaultCommunicationCase(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDefaultCommunicationCase(args[0] as Parameters<typeof _buildDefaultCommunicationCase>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildDefaultCommunicationCase(undefined as unknown as Parameters<typeof _buildDefaultCommunicationCase>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -3038,6 +3080,79 @@ export function listAt(kind: number, slot: string): number | undefined {
 			return slot === 'content' ? 298 /* ElidedLiteralValue */ : undefined;
 	}
 	return undefined;
+}
+
+export function readsAsList(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 145 /* SourceFile */:
+		case 186 /* Block */:
+		case 213 /* DefaultCase */:
+		case 216 /* TypeCase */:
+		case 218 /* CommunicationCase */:
+		case 301 /* DefaultCommunicationCase */:
+			return slot === 'statements';
+		case 150 /* ImportSpecList */:
+			return slot === 'importSpecs';
+		case 156 /* VarSpecList */:
+			return slot === 'varSpecs';
+		case 157 /* FunctionDeclaration */:
+			return slot === 'typeParameters' || slot === 'parameters';
+		case 158 /* MethodDeclaration */:
+			return slot === 'receiver' || slot === 'typeParameters' || slot === 'parameters';
+		case 159 /* TypeParameterList */:
+			return slot === 'typeParameterDeclarations';
+		case 161 /* ParameterList */:
+		case 224 /* ArgumentList */:
+		case 232 /* LiteralValue */:
+		case 298 /* ElidedLiteralValue */:
+			return slot === 'elements';
+		case 164 /* TypeAlias */:
+		case 166 /* TypeSpec */:
+			return slot === 'typeParameters';
+		case 170 /* GenericType */:
+		case 230 /* TypeInstantiationExpression */:
+			return slot === 'typeArguments';
+		case 171 /* TypeArguments */:
+			return slot === 'typeElems';
+		case 176 /* StructType */:
+			return slot === 'members';
+		case 178 /* FieldDeclarationList */:
+			return slot === 'fieldDeclarations';
+		case 180 /* InterfaceType */:
+			return slot === 'interfaceElems';
+		case 181 /* MethodElem */:
+		case 185 /* FunctionType */:
+			return slot === 'parameters';
+		case 197 /* ShortVarDeclaration */:
+		case 204 /* ReturnStatement */:
+		case 278 /* ConstSpecExplicit */:
+		case 293 /* VarSpecTyped */:
+		case 294 /* VarSpecInferred */:
+			return slot === 'values';
+		case 207 /* IfStatement */:
+			return slot === 'consequence';
+		case 212 /* ExpressionCase */:
+			return slot === 'labels' || slot === 'statements';
+		case 231 /* CompositeLiteral */:
+		case 282 /* ForStatementBare */:
+		case 283 /* ForStatementCondition */:
+		case 284 /* ForStatementClause */:
+		case 285 /* ForStatementRange */:
+			return slot === 'body';
+		case 235 /* FuncLiteral */:
+			return slot === 'parameters' || slot === 'body';
+		case 261 /* ConstSpecList */:
+			return slot === 'constSpecs';
+		case 264 /* TypeSpecList */:
+			return slot === 'typeSpecs';
+		case 270 /* AssignmentStatementPlain */:
+			return slot === 'targets' || slot === 'values';
+		case 273 /* CallExpressionCall */:
+			return slot === 'typeArguments' || slot === 'arguments';
+		case 299 /* ReceiveStatementAssign */:
+			return slot === 'targets';
+	}
+	return false;
 }
 
 export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {}

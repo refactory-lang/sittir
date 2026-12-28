@@ -1026,7 +1026,8 @@ export function slotValuesOf(
 	accessorOf: SlotAccessorOf,
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void
 ): [storageKey: string, value: unknown][] {
-	return readSlotValues(node, accessorOf(node.$type).slots, accessorThrown(node, onAccessorThrow));
+	const storesNone = (key: string): boolean => Object.hasOwn(node, key) && (node as unknown as Record<string, unknown>)[key] === undefined;
+	return readSlotValues(node, accessorOf(node.$type).slots, accessorThrown(node, onAccessorThrow)).map(([key, value]) => [key, Array.isArray(value) && value.length === 0 && storesNone(key) ? undefined : value]);
 }
 
 export function storedSlotValues(node: object, accessorOf: SlotAccessorOf): [storageKey: string, value: unknown][] {

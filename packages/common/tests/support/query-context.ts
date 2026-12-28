@@ -39,6 +39,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 	const hooks: QueryHooks = {
 		querySlots,
 		querySlotPaths: () => undefined,
+		querySlotKinds: () => [],
 		...modifierHooks(modifiers),
 		membership,
 		kindTest: holdsKinds,

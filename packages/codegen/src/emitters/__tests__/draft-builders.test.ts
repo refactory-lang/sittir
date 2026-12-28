@@ -46,7 +46,7 @@ describe('the draft builders', () => {
 	});
 });
 
-const NO_FACTS: DraftFacts = { many: [], units: [], texts: [], counts: [], crosses: [], branch: undefined, settings: [], wrappers: [], keys: [], lists: [], items: undefined, lone: undefined, check: undefined };
+const NO_FACTS: DraftFacts = { many: [], units: [], texts: [], counts: [], crosses: [], branch: undefined, settings: [], wrappers: [], keys: [], lists: [], listed: [], items: undefined, lone: undefined, check: undefined };
 
 describe('the questions a draft asks about a kind', () => {
 	const written = (fill: (table: DraftKindTable) => void): string => {

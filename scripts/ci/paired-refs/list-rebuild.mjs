@@ -22,15 +22,13 @@ const sequence = (seed) => {
   };
 };
 
-const textOf = (name) => (typeof name === 'string' ? name : name.$text());
-
 const SHAPES = {
   flat: {
     items: 1000,
     steps: 8000,
     source: (i) => `fn f${i}() { ${i} }\n`,
     names: (i) => [`f${i}`],
-    namesOf: (item) => [textOf(item.name())],
+    namesOf: (item) => [item.name().$text()],
     rebuild: (build, item, i, step, _next, names) => {
       names[0] = `f${i}_${step}`;
       return item.$with.name(build.identifier(names[0]));
@@ -41,7 +39,7 @@ const SHAPES = {
     steps: 6000,
     source: (i) => `fn f${i}() {${Array.from({ length: INNER }, (_, at) => ` fn g${at}() {}`).join('')} }\n`,
     names: () => Array.from({ length: INNER }, (_, at) => `g${at}`),
-    namesOf: (item) => [...item.body().statements()].map((inner) => textOf(inner.name())),
+    namesOf: (item) => [...item.body().statements()].map((inner) => inner.name().$text()),
     rebuild: (build, item, _i, step, next, names) => {
       const inner = [...item.body().statements()];
       const within = next(INNER);

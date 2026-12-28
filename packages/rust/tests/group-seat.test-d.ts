@@ -76,6 +76,6 @@ export function aRequiredSeatHasOneShape(arm: T.LastMatchArm.Bound): void {
 	expectTrue<Equals<Extract<ReturnType<typeof arm.pattern>, { readonly $type: T.MatchPattern['$type'] }>, never>>();
 }
 
-export function anAbsentArmListReadsAsAbsent(block: T.MatchBlock.Parsed): void {
-	expectTrue<Equals<undefined extends ReturnType<typeof block.matchBlockArms> ? true : false, true>>();
+export function anAbsentArmListReadsAsEmpty(block: T.MatchBlock.Parsed): void {
+	expectTrue<Equals<undefined extends ReturnType<typeof block.matchBlockArms> ? true : false, false>>();
 }

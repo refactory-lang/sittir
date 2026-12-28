@@ -73,7 +73,7 @@ describe('the portable read', () => {
 	it('reads a function as its most specific path, the modifiers that hold, its name and one parameter structure', () => {
 		const fn = readFirst('pub async fn f(a: u8) {}');
 		expect(fn).toMatchObject({ $path: 'declaration.function.public', $modifiers: ['async'], name: 'f' });
-		expect(fn.parameters).toEqual([{ $path: 'declaration.parameter', name: 'a', type: 'u8' }]);
+		expect(fn.parameters).toEqual([{ $path: 'declaration.parameter', name: 'a', type: 'u8', attributes: [] }]);
 	});
 
 	it.each([
@@ -100,10 +100,10 @@ describe('the portable read', () => {
 	});
 
 	it.each([
-		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32' }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8' }], typeParameters: [], bounds: [] }],
+		['struct P {\n    x: i32,\n    pub y: u8,\n}\n', { $path: 'declaration.type.struct', name: 'P', fields: [{ $path: 'declaration.member.field', name: 'x', type: 'i32', attributes: [] }, { $path: 'declaration.member.field.public', name: 'y', type: 'u8', attributes: [] }], typeParameters: [], bounds: [] }],
 		['struct T(i32);\n', { $path: 'declaration.type.struct.tuple', name: 'T', fields: [{ $path: 'declaration.member.field', type: 'i32', attributes: [] }], typeParameters: [], bounds: [] }],
 		['struct U;\n', { $path: 'declaration.type.struct.unit', name: 'U', typeParameters: [], bounds: [] }],
-		['struct V<T> where T: Copy;\n', { $path: 'declaration.type.struct.unit', name: 'V', typeParameters: [{ $path: 'declaration.type_parameter', name: 'T', bounds: [] }], bounds: [{ $path: 'element.predicate', typeParameters: [], bounded: 'T', bounds: ['Copy'] }] }]
+		['struct V<T> where T: Copy;\n', { $path: 'declaration.type.struct.unit', name: 'V', typeParameters: [{ $path: 'declaration.type_parameter', name: 'T', bounds: [], attributes: [] }], bounds: [{ $path: 'element.predicate', typeParameters: [], bounded: 'T', bounds: ['Copy'] }] }]
 	] as const)('reads the struct %j with its fields in fields, and builds it back', (source, read) => {
 		expect(readFirst(source)).toEqual(read);
 		expect(roundTrip(source)).toBe(source);
@@ -112,18 +112,40 @@ describe('the portable read', () => {
 	it('reads an enum variant with fields as its struct or tuple form holding them, and a unit variant with none', () => {
 		const source = 'enum E {\n    V {},\n    W(),\n    X,\n    Y {\n        a: i32,\n    },\n    Z(u8),\n}\n';
 		expect((readFirst(source).members as readonly Read[]).map((member) => ({ ...member }))).toEqual([
-			{ $path: 'declaration.member.enum_member.struct', name: 'V', fields: [] },
-			{ $path: 'declaration.member.enum_member.tuple', name: 'W', fields: [] },
-			{ $path: 'declaration.member.enum_member', name: 'X' },
-			{ $path: 'declaration.member.enum_member.struct', name: 'Y', fields: [{ $path: 'declaration.member.field', name: 'a', type: 'i32' }] },
-			{ $path: 'declaration.member.enum_member.tuple', name: 'Z', fields: [{ $path: 'declaration.member.field', type: 'u8', attributes: [] }] }
+			{ $path: 'declaration.member.enum_member.struct', name: 'V', fields: [], attributes: [] },
+			{ $path: 'declaration.member.enum_member.tuple', name: 'W', fields: [], attributes: [] },
+			{ $path: 'declaration.member.enum_member', name: 'X', attributes: [] },
+			{ $path: 'declaration.member.enum_member.struct', name: 'Y', fields: [{ $path: 'declaration.member.field', name: 'a', type: 'i32', attributes: [] }], attributes: [] },
+			{ $path: 'declaration.member.enum_member.tuple', name: 'Z', fields: [{ $path: 'declaration.member.field', type: 'u8', attributes: [] }], attributes: [] }
 		]);
 		expect(roundTrip(source)).toBe(source);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'declaration.member.enum_member.struct', name: 'V' } as never) as never))).toBe('V {}');
 	});
 
+	it('builds an enum variant or a field alone from what it read without attributes, and refuses attributes only their list can hold', () => {
+		const variant = (readFirst('enum E { X }').members as readonly Read[])[0]!;
+		expect(variant.attributes).toEqual([]);
+		expect(String(runtime.engine.render(runtime.build(variant as never) as never))).toBe('X');
+		const attributed = (readFirst('enum E { #[a] X }').members as readonly Read[])[0]!;
+		expect(() => runtime.build(attributed as never)).toThrow('declaration.member.enum_member has no slot attributes');
+		for (const malformed of ['', { length: 0, name: 'lost' }]) expect(() => runtime.build({ ...variant, attributes: malformed } as never)).toThrow('declaration.member.enum_member has no slot attributes');
+	});
+
+	it.each([['|x: u8| x;', '|x: u8| x;\n'], ['|x| x;', '|x| x;\n']])('reads the attributes of the parameter in %j as none, and builds it back', (source, rendered) => {
+		const [held] = readFirst(source).parameters as readonly unknown[];
+		if (typeof held === 'object') expect(held).toMatchObject({ $path: 'declaration.parameter', name: 'x', attributes: [] });
+		expect(roundTrip(source)).toBe(rendered);
+	});
+
+	it('refuses attributes on a closure parameter, which nothing there can hold', () => {
+		const attribute = ((readFirst('fn g(#[a] y: u8) {}').parameters as readonly Read[])[0]!.attributes as readonly unknown[])[0];
+		const lambda = (attributes: unknown) => ({ $path: 'expression.lambda', parameters: [{ $path: 'declaration.parameter', name: 'x', attributes }], body: 'x' });
+		expect(String(runtime.engine.render(runtime.build(lambda([]) as never) as never))).toBe('|x| x');
+		expect(() => runtime.build(lambda([attribute]) as never)).toThrow('declaration.parameter has no slot attributes');
+	});
+
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {
-		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: [], bounds: [] });
+		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', typeParameters: [], parameters: [], statements: [], bounds: [] });
 		const built = runtime.build(readFirst('fn f() {}')) as { readonly $type: number };
 		expect((runtime.read(built) as Read).parameters).toEqual([]);
 		expect(roundTrip('fn f() {}')).toBe('fn f() {}\n');
@@ -233,7 +255,7 @@ describe('the portable read', () => {
 	it('reads extern in the path with its ABI in a slot and builds it back, refuses to build a list of ABIs, and carries a function stating two, which rustc refuses, as a parse error', () => {
 		const fn = readFirst('extern "C" fn f() {}');
 		expect(fn).toMatchObject({ $path: 'declaration.function.extern', abi: { $path: 'literal.string', elements: ['C'] } });
-		expect(readFirst('pub(crate) extern fn f() {}')).toEqual({ $path: 'declaration.function.extern.public.internal', name: 'f', parameters: [], bounds: [], statements: [] });
+		expect(readFirst('pub(crate) extern fn f() {}')).toEqual({ $path: 'declaration.function.extern.public.internal', name: 'f', typeParameters: [], parameters: [], bounds: [], statements: [] });
 		expect(roundTrip('extern "C" fn f() {}')).toBe('extern "C" fn f() {}\n');
 		expect(roundTrip('type F = extern "C" fn();')).toBe('type F = extern "C" fn();\n');
 		for (const abi of [[fn.abi, fn.abi], [fn.abi]]) expect(() => runtime.build({ ...fn, abi } as Read)).toThrow('declaration.function.extern.abi takes no list');

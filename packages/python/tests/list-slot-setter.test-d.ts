@@ -16,30 +16,21 @@ declare const typeParamsItems: T.TypeParamsItems.Parsed;
 
 export function anOptionalNeverEmptyListTakesWhatItReads(): void {
 	const read = fn.typeParameters();
-	fn.$with.typeParameters(read);
+	fn.$with.typeParameters(fn.typeParameters());
+	fn.$with.typeParameters(...fn.typeParameters());
+	fn.$with.typeParameters([...fn.typeParameters()]);
 	fn.$with.typeParameters(undefined);
 	fn.$with.typeParameters();
 	fn.$with.typeParameters(typeParams);
 	fn.$with.typeParameters(typeParamsItems);
-	if (read === undefined) return;
-	const [first] = read;
+	const [first] = fn.typeParameters();
+	if (read.length === 0 || first === undefined) return;
 	fn.$with.typeParameters(first);
 	fn.$with.typeParameters([first]);
-	fn.$with.typeParameters(...read);
 }
 
-export function anEmptyArrayClearsAnOptionalNeverEmptyList(): undefined {
-	return fn.$with.typeParameters([]).typeParameters();
-}
-
-export function anArrayThatMayBeEmptyMayLeaveTheSlotOut(): unknown {
-	const read = fn.typeParameters();
-	if (read === undefined) return undefined;
-	const many = [...read];
-	const set = fn.$with.typeParameters(many).typeParameters();
-	// @ts-expect-error the array may have been empty
-	const [first] = set;
-	return set === undefined ? first : set[0];
+export function anEmptyArrayReadsBackAsAList(): number {
+	return fn.$with.typeParameters([]).typeParameters().length + fn.$with.typeParameters().typeParameters().length;
 }
 
 const { build } = await createEngine(python);

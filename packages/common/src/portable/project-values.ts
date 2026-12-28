@@ -83,6 +83,8 @@ export const kept = <T extends { readonly $type: number }>(node: T, carry: Porta
 	return handed(node);
 };
 
+const holdsNothing = (value: unknown): boolean => value === undefined || (Array.isArray(value) && value.length === 0);
+
 export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown, accessor: string])[]>(
 	container: T,
 	element: unknown,
@@ -90,14 +92,14 @@ export const keptWhole = <T extends { readonly $type: number }, H extends readon
 	carried: PortableCarried | undefined,
 	read: (carried: PortableCarried | undefined, held: H) => unknown
 ): unknown => {
-	if (held.every(([, value]) => value === undefined)) return read(carried, held);
+	if (held.every(([, value]) => holdsNothing(value))) return read(carried, held);
 	let why: PortableCarry | undefined;
 	const result = read((node, carry) => {
 		if (node === element) why = carry;
 		else carried?.(node, carry);
 	}, held);
 	if (result === element && why !== undefined) return kept(container, why, carried);
-	const lost = held.find(([name, value]) => value !== undefined && !(typeof result === 'object' && result !== null && name in result));
+	const lost = held.find(([name, value]) => !holdsNothing(value) && !(typeof result === 'object' && result !== null && name in result));
 	return lost === undefined ? result : kept(container, { reason: 'unread', slot: lost[2] }, carried);
 };
 
@@ -157,15 +159,26 @@ const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough 
 export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough?: ReadThrough): unknown =>
 	result === node || parseErrorsOf(node)?.length === 0 || !usedUpErred(node, readThrough) ? result : kept(node, { reason: 'error' }, carried);
 
+type Held = readonly (readonly [name: string, value: unknown])[] | undefined;
+type Taken = Readonly<Record<string, readonly number[]>> | undefined;
+
+const itemsLeft = (name: string, items: readonly unknown[], taken: Taken, read: (item: unknown) => unknown): unknown[] =>
+	items.filter((_, position) => taken?.[name]?.includes(position) !== true).map(read);
+
+export const heldItems = (held: Held, name: string, taken: Taken, read: (item: unknown) => unknown): unknown[] => {
+	const items = held?.find(([slot]) => slot === name)?.[1];
+	return items === undefined ? [] : itemsLeft(name, items as readonly unknown[], taken, read);
+};
+
 export const withHeld = (
 	structure: Readonly<Record<string, unknown>>,
-	held: readonly (readonly [name: string, value: unknown])[] | undefined,
-	taken: Readonly<Record<string, readonly number[]>> | undefined,
+	held: Held,
+	taken: Taken,
 	read: (item: unknown) => unknown
 ): Readonly<Record<string, unknown>> => {
 	if (held === undefined) return structure;
 	const added = held.flatMap(([name, value]) =>
-		name in structure || value === undefined ? [] : [[name, Array.isArray(value) ? value.filter((_, position) => taken?.[name]?.includes(position) !== true).map(read) : read(value)] as const]
+		name in structure || value === undefined ? [] : [[name, Array.isArray(value) ? itemsLeft(name, value, taken, read) : read(value)] as const]
 	);
 	return added.length === 0 ? structure : { ...structure, ...Object.fromEntries(added) };
 };

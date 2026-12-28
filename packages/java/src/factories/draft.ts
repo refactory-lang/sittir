@@ -398,7 +398,7 @@ export function buildFinallyClause(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFinallyClause(args[0] as Parameters<typeof _buildFinallyClause>[0]);
+		return _buildFinallyClause(undefined as unknown as Parameters<typeof _buildFinallyClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -447,7 +447,7 @@ export function buildTryWithResourcesStatement(
 
 export function buildResourceSpecification(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildResourceSpecification(args[0] as Parameters<typeof _buildResourceSpecification>[0]);
+		return _buildResourceSpecification(undefined as unknown as Parameters<typeof _buildResourceSpecification>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -541,8 +541,13 @@ export function buildElementValuePair(config: T.ElementValuePair.Config): T.Elem
 
 export function buildElementValueArrayInitializer(): T.EmptyElementValueArrayInitializer;
 export function buildElementValueArrayInitializer(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildElementValueArrayInitializer(args[0] as Parameters<typeof _buildElementValueArrayInitializer>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildElementValueArrayInitializer(
+			undefined as unknown as Parameters<typeof _buildElementValueArrayInitializer>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -783,7 +788,7 @@ export function buildSuperclass(value: Admit<T.Type>): T.Superclass.Bound {
 
 export function buildSuperInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuperInterfaces(args[0] as Parameters<typeof _buildSuperInterfaces>[0]);
+		return _buildSuperInterfaces(undefined as unknown as Parameters<typeof _buildSuperInterfaces>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -820,7 +825,7 @@ export function buildTypeList(...args: unknown[]): T.TypeList.Bound {
 
 export function buildPermits(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPermits(args[0] as Parameters<typeof _buildPermits>[0]);
+		return _buildPermits(undefined as unknown as Parameters<typeof _buildPermits>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -875,7 +880,7 @@ export function buildStaticInitializer(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildStaticInitializer(args[0] as Parameters<typeof _buildStaticInitializer>[0]);
+		return _buildStaticInitializer(undefined as unknown as Parameters<typeof _buildStaticInitializer>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1027,7 +1032,7 @@ export function buildInterfaceDeclaration(config: T.InterfaceDeclaration.Config)
 
 export function buildExtendsInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildExtendsInterfaces(args[0] as Parameters<typeof _buildExtendsInterfaces>[0]);
+		return _buildExtendsInterfaces(undefined as unknown as Parameters<typeof _buildExtendsInterfaces>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1093,8 +1098,11 @@ export function buildVariableDeclarator(config: T.VariableDeclarator.Config): T.
 
 export function buildArrayInitializer(): T.EmptyArrayInitializer;
 export function buildArrayInitializer(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArrayInitializer(args[0] as Parameters<typeof _buildArrayInitializer>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArrayInitializer(undefined as unknown as Parameters<typeof _buildArrayInitializer>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1828,7 +1836,7 @@ export function buildFormalParametersElementsReceiver(
 export function buildFormalParametersElementsReceiverGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildFormalParametersElementsReceiverGroup(
-			args[0] as Parameters<typeof _buildFormalParametersElementsReceiverGroup>[0]
+			undefined as unknown as Parameters<typeof _buildFormalParametersElementsReceiverGroup>[0]
 		);
 	}
 	const built =
@@ -3132,6 +3140,76 @@ export function listAt(kind: number, slot: string): number | undefined {
 			return slot === 'typeArguments' ? 190 /* TypeArguments */ : slot === 'body' ? 259 /* ClassBody */ : undefined;
 	}
 	return undefined;
+}
+
+export function readsAsList(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 187 /* MethodInvocation */:
+		case 198 /* RecordPattern */:
+		case 228 /* Annotation */:
+		case 329 /* ExplicitConstructorInvocationUnqualified */:
+		case 330 /* ExplicitConstructorInvocationQualified */:
+		case 332 /* ObjectCreationExpressionQualified */:
+			return slot === 'arguments';
+		case 193 /* SwitchExpression */:
+		case 212 /* SynchronizedStatement */:
+		case 215 /* CatchClause */:
+		case 218 /* FinallyClause */:
+		case 234 /* ModuleDeclaration */:
+		case 260 /* StaticInitializer */:
+		case 268 /* AnnotationTypeDeclaration */:
+		case 297 /* CompactConstructorDeclaration */:
+		case 336 /* TryStatementCatches */:
+		case 342 /* SwitchStatement */:
+			return slot === 'body';
+		case 216 /* CatchFormalParameter */:
+		case 270 /* AnnotationTypeElementDeclaration */:
+		case 277 /* VariableDeclarator */:
+		case 291 /* FormalParameter */:
+		case 317 /* EnhancedForVariable */:
+		case 323 /* ArrayCreationExpressionSized */:
+		case 333 /* ResourceDeclaration */:
+			return slot === 'dimensions';
+		case 219 /* TryWithResourcesStatement */:
+			return slot === 'resources' || slot === 'body';
+		case 220 /* ResourceSpecification */:
+			return slot === 'resources';
+		case 232 /* ElementValueArrayInitializer */:
+			return slot === 'elementValues';
+		case 246 /* EnumDeclaration */:
+			return slot === 'implements';
+		case 247 /* EnumBody */:
+			return slot === 'enumConstants';
+		case 250 /* ClassDeclaration */:
+			return slot === 'typeParameters' || slot === 'implements' || slot === 'permitting' || slot === 'body';
+		case 253 /* TypeParameter */:
+			return slot === 'bounds';
+		case 256 /* SuperInterfaces */:
+		case 258 /* Permits */:
+		case 273 /* ExtendsInterfaces */:
+			return slot === 'typeList';
+		case 261 /* ConstructorDeclaration */:
+			return slot === 'typeParameters' || slot === 'parameters' || slot === 'thrown' || slot === 'body';
+		case 267 /* RecordDeclaration */:
+			return slot === 'typeParameters' || slot === 'parameters' || slot === 'implements' || slot === 'body';
+		case 272 /* InterfaceDeclaration */:
+			return slot === 'typeParameters' || slot === 'extends' || slot === 'permitting' || slot === 'body';
+		case 279 /* ArrayInitializer */:
+			return slot === 'variableInitializers';
+		case 284 /* GenericType */:
+			return slot === 'typeArguments';
+		case 296 /* MethodDeclaration */:
+			return slot === 'typeParameters' || slot === 'parameters' || slot === 'dimensions' || slot === 'thrown';
+		case 324 /* ArrayCreationExpressionInitialized */:
+			return slot === 'dimensions' || slot === 'value';
+		case 337 /* TryStatementFinally */:
+			return slot === 'body' || slot === 'finallyClause';
+		case 347 /* FormalParametersElementsReceiver */:
+			return slot === 'formalParametersElementsReceiverGroup';
+		case 348 /* FormalParametersElementsReceiverGroup */:
+			return slot === 'elements';
+	}
+	return false;
 }
 
 export function clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void {

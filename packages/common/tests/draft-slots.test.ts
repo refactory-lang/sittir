@@ -117,6 +117,45 @@ describe.each(['object', 'arena'] as const)('a slot of a draft in %s storage tak
 		expect(printed(jv, second.$withEdits((d: any) => void d.modifiers.elements.push(d.modifiers.elements[0], StaticKeyword, 'abstract')))).toBe('final final static abstract class B {}');
 	});
 
+	describe('whose list is left out', () => {
+		const parsed = (): any => rs.parse('fn f() {}\n\n\nfn g() {}\n').statements()[0];
+		const built = (): any => rb().functionItem({ name: 'f', parameters: [], body: rb().block() });
+
+		it.each([['a parsed', parsed], ['a built', built]] as const)('reads as an empty list on %s node, takes a push and keeps it', (_, make) => {
+			const node = make();
+			const reads: unknown[] = [];
+			const edited = node.$withEdits((d: any) => {
+				reads.push(Array.isArray(d.typeParameters), d.typeParameters.length, d.typeParameters === d.typeParameters);
+				d.typeParameters.push('T');
+				reads.push(d.typeParameters.length);
+			});
+			expect(node.typeParameters()).toEqual([]);
+			expect(reads).toEqual([true, 0, true, 1]);
+			expect(printed(rs, edited)).toBe('fn f<T>() {}');
+			expect(edited.typeParameters()).toHaveLength(1);
+		});
+
+		it('changes nothing when it is only read, or filled and emptied again', () => {
+			const file = rs.parse('fn  f () {}\n\n\nstruct S ;\n') as any;
+			const edits: readonly Callback[] = [(d) => void [d.statements[0].typeParameters.length, d.statements[1].typeParameters.length], (d) => void (d.statements[0].typeParameters.push('T'), d.statements[0].typeParameters.pop())];
+			expect(edits.map((edit) => String(rs.render(file.$withEdits(edit))))).toEqual(['fn  f () {}\n\n\nstruct S ;\n', 'fn  f () {}\n\n\nstruct S ;\n']);
+		});
+
+		it('is left out again once it is cleared, whether or not it is read after that, and takes items again', () => {
+			const node = (): any => (rs.parse('fn f<T>() {}\n') as any).statements()[0];
+			const edits: readonly Callback[] = [(d) => void (d.typeParameters = undefined), (d) => void ((d.typeParameters = undefined), d.typeParameters.length), (d) => void (d.typeParameters = []), (d) => void ((d.typeParameters = undefined), d.typeParameters.push('U'))];
+			expect(edits.map((edit) => printed(rs, node().$withEdits(edit)))).toEqual(['fn f() {}', 'fn f() {}', 'fn f() {}', 'fn f<U>() {}']);
+		});
+
+		it('reads as undefined where the node does: a slot whose value is one of a list and other kinds', () => {
+			const [clause] = (ts.parse("import a from 'a';\n") as any).$query().$descendants.ofType(typescript.kinds.ImportClauseDefaultImport);
+			let read: unknown = 'nothing';
+			clause.$withEdits((d: any) => void (read = d.importClauseGroup));
+			expect(clause.importClauseGroup()).toBeUndefined();
+			expect(read).toBeUndefined();
+		});
+	});
+
 	describe('of an engine with the strict builders', () => {
 		const strictFn = (): any => {
 			const b = strictRust.build as any;

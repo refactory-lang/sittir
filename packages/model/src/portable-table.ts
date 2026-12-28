@@ -270,8 +270,14 @@ export const builtSteps = (steps: readonly PortableSlotStep[]): readonly Portabl
 
 export const builtSlots = (arm: Pick<PortableBuildArm, 'slots' | 'content'>): readonly PortableSlotRoute[] => (arm.content === undefined ? arm.slots : [...arm.slots, arm.content]);
 
+export const keptApart = (routes: readonly Pick<PortableSlotRoute, 'emptyContainer' | 'seats'>[]): boolean =>
+	routes.some((route) => route.emptyContainer === true) && !routes.some((route) => route.emptyContainer !== true && route.seats.some((seat) => seat.many === true));
+
 export const readsEmptyWhenAbsent = (arms: readonly Pick<PortableBuildArm, 'slots'>[], name: string): boolean =>
-	arms.every((arm) => arm.slots.some((route) => route.name === name) && arm.slots.every((route) => route.name !== name || (route.list === true && route.emptyContainer !== true)));
+	arms.every((arm) => {
+		const routes = arm.slots.filter((route) => route.name === name);
+		return routes.length > 0 && routes.every((route) => route.list === true) && !keptApart(routes);
+	});
 
 export const takesTextValue = (table: PortableBuildTable, arm: PortableBuildArm): boolean => arm.content !== undefined || textBuilt(table, arm);
 
@@ -314,6 +320,16 @@ export const tableSeats = (table: PortableBuildTable): readonly PortableSeat[] =
 export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
 	const out = new Map<number, Set<string>>();
 	for (const seat of tableSeats(table)) for (const kind of seat.kinds) for (const flag of seatSets(seat, kind)) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(flag);
+	return out;
+};
+
+export const readsList = (route: PortableSlotRoute): boolean => (route.list ?? route.multiple) === true && !keptApart([route]);
+
+export const containerLists = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
+	const out = new Map<number, Set<string>>();
+	for (const seat of tableSeats(table))
+		for (const route of (seat.within ?? []).flatMap((container) => container.slots ?? []))
+			if (readsList(route)) for (const kind of seat.kinds) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(route.name);
 	return out;
 };
 

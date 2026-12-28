@@ -14,6 +14,7 @@ export interface DraftFunctions {
 	contentSlot(wrapper: number): string | undefined;
 	groupAt(kind: number, key: string): string | undefined;
 	listAt(kind: number, slot: string): number | undefined;
+	readsAsList(kind: number, slot: string): boolean;
 	clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void;
 	clearBranch(kind: number, slot: string, clear: (slot: string) => void): void;
 	branchSlots(kind: number): readonly string[];

@@ -147,8 +147,13 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 
 export function buildEnumMemberDeclarationList(): T.EmptyEnumMemberDeclarationList;
 export function buildEnumMemberDeclarationList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildEnumMemberDeclarationList(args[0] as Parameters<typeof _buildEnumMemberDeclarationList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildEnumMemberDeclarationList(
+			undefined as unknown as Parameters<typeof _buildEnumMemberDeclarationList>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -607,7 +612,7 @@ export function buildUsingVariableDeclarator(
 
 export function buildBracketedArgumentList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildBracketedArgumentList(args[0] as Parameters<typeof _buildBracketedArgumentList>[0]);
+		return _buildBracketedArgumentList(undefined as unknown as Parameters<typeof _buildBracketedArgumentList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -905,7 +910,7 @@ export function buildFinallyClause(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFinallyClause(args[0] as Parameters<typeof _buildFinallyClause>[0]);
+		return _buildFinallyClause(undefined as unknown as Parameters<typeof _buildFinallyClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -941,7 +946,7 @@ export function buildUnsafeStatement(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildUnsafeStatement(args[0] as Parameters<typeof _buildUnsafeStatement>[0]);
+		return _buildUnsafeStatement(undefined as unknown as Parameters<typeof _buildUnsafeStatement>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1115,8 +1120,11 @@ export function buildPositionalPatternClause(...args: unknown[]): T.PositionalPa
 
 export function buildPropertyPatternClause(): T.EmptyPropertyPatternClause;
 export function buildPropertyPatternClause(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPropertyPatternClause(args[0] as Parameters<typeof _buildPropertyPatternClause>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildPropertyPatternClause(undefined as unknown as Parameters<typeof _buildPropertyPatternClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1580,9 +1588,12 @@ export function buildAnonymousMethodExpression(
 
 export function buildAnonymousObjectCreationExpression(): T.EmptyAnonymousObjectCreationExpression;
 export function buildAnonymousObjectCreationExpression(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
 		return _buildAnonymousObjectCreationExpression(
-			args[0] as Parameters<typeof _buildAnonymousObjectCreationExpression>[0]
+			undefined as unknown as Parameters<typeof _buildAnonymousObjectCreationExpression>[0]
 		);
 	}
 	const built =
@@ -1656,7 +1667,9 @@ export function buildImplicitStackallocExpression(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImplicitStackallocExpression(args[0] as Parameters<typeof _buildImplicitStackallocExpression>[0]);
+		return _buildImplicitStackallocExpression(
+			undefined as unknown as Parameters<typeof _buildImplicitStackallocExpression>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1695,8 +1708,11 @@ function _buildImplicitStackallocExpression(
 
 export function buildCollectionExpression(): T.EmptyCollectionExpression;
 export function buildCollectionExpression(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCollectionExpression(args[0] as Parameters<typeof _buildCollectionExpression>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildCollectionExpression(undefined as unknown as Parameters<typeof _buildCollectionExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1746,8 +1762,11 @@ export function buildSpreadElement(value: Admit<T.Expression>): T.SpreadElement.
 
 export function buildInitializerExpression(): T.EmptyInitializerExpression;
 export function buildInitializerExpression(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildInitializerExpression(args[0] as Parameters<typeof _buildInitializerExpression>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildInitializerExpression(undefined as unknown as Parameters<typeof _buildInitializerExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2054,7 +2073,7 @@ export function buildPreprocIfInEnumMemberDeclaration(
 export function buildPreprocElseInEnumMemberDeclaration(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildPreprocElseInEnumMemberDeclaration(
-			args[0] as Parameters<typeof _buildPreprocElseInEnumMemberDeclaration>[0]
+			undefined as unknown as Parameters<typeof _buildPreprocElseInEnumMemberDeclaration>[0]
 		);
 	}
 	const built =
@@ -2119,7 +2138,9 @@ export function buildPreprocIfInAttributeList(
 
 export function buildPreprocElseInAttributeList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPreprocElseInAttributeList(args[0] as Parameters<typeof _buildPreprocElseInAttributeList>[0]);
+		return _buildPreprocElseInAttributeList(
+			undefined as unknown as Parameters<typeof _buildPreprocElseInAttributeList>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -2885,7 +2906,7 @@ export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	}
 	if (args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(
-			args[0] as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
+			undefined as unknown as Parameters<typeof _buildDeclarationListBodyWithBody>[0],
 			args[1] as never
 		);
 	}
@@ -3066,7 +3087,7 @@ export const buildDedent: TSKindId.Dedent = TSKindId.Dedent;
 
 export function buildElementBindingExpression(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildElementBindingExpression(args[0] as Parameters<typeof _buildElementBindingExpression>[0]);
+		return _buildElementBindingExpression(undefined as unknown as Parameters<typeof _buildElementBindingExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -4879,6 +4900,79 @@ export function listAt(kind: number, slot: string): number | undefined {
 			return slot === 'left' ? 314 /* TuplePattern */ : undefined;
 	}
 	return undefined;
+}
+
+export function readsAsList(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 258 /* GlobalAttribute */:
+		case 262 /* AttributeList */:
+			return slot === 'attributes';
+		case 265 /* NamespaceDeclaration */:
+		case 365 /* TryStatement */:
+		case 366 /* CatchClause */:
+		case 545 /* SwitchStatementParenthesized */:
+		case 554 /* DeclarationListBodyWithBody */:
+			return slot === 'body';
+		case 274 /* EnumMemberDeclarationList */:
+			return slot === 'elements';
+		case 276 /* InterfaceDeclaration */:
+			return slot === 'typeParameters' || slot === 'baseList';
+		case 278 /* DelegateDeclaration */:
+		case 300 /* MethodDeclaration */:
+		case 379 /* LocalFunctionStatement */:
+			return slot === 'typeParameters' || slot === 'parameters';
+		case 284 /* PrimaryConstructorBaseType */:
+		case 312 /* ConstructorInitializer */:
+		case 457 /* ImplicitObjectCreationExpression */:
+			return slot === 'argumentList';
+		case 292 /* OperatorDeclaration */:
+		case 293 /* ConversionOperatorDeclaration */:
+		case 297 /* ConstructorDeclaration */:
+		case 299 /* DestructorDeclaration */:
+		case 305 /* IndexerDeclaration */:
+			return slot === 'parameters';
+		case 321 /* VariableDeclarator */:
+			return slot === 'bracketedArgumentList';
+		case 323 /* BracketedArgumentList */:
+		case 429 /* InvocationExpression */:
+		case 616 /* ElementBindingExpression */:
+			return slot === 'arguments';
+		case 332 /* ArrayType */:
+			return slot === 'rank';
+		case 350 /* CheckedStatement */:
+		case 369 /* FinallyClause */:
+		case 370 /* UnsafeStatement */:
+		case 453 /* AnonymousMethodExpression */:
+			return slot === 'block';
+		case 356 /* ForStatement */:
+			return slot === 'initializer';
+		case 390 /* PropertyPatternClause */:
+			return slot === 'subpatterns';
+		case 430 /* SwitchExpression */:
+			return slot === 'switchExpressionArms';
+		case 436 /* ElementAccessExpression */:
+			return slot === 'subscript';
+		case 454 /* AnonymousObjectCreationExpression */:
+			return slot === 'anonymousObjectMemberDeclarators';
+		case 456 /* ImplicitArrayCreationExpression */:
+		case 458 /* ImplicitStackallocExpression */:
+			return slot === 'initializerExpression';
+		case 459 /* CollectionExpression */:
+			return slot === 'collectionElements';
+		case 463 /* InitializerExpression */:
+			return slot === 'expressions';
+		case 466 /* WithExpression */:
+			return slot === 'withInitializers';
+		case 531 /* PropertyDeclarationArm */:
+			return slot === 'accessors';
+		case 546 /* SwitchStatementTuple */:
+			return slot === 'value' || slot === 'body';
+		case 552 /* EnumDeclarationWithBody */:
+			return slot === 'baseList' || slot === 'body';
+		case 553 /* EnumDeclarationWithoutBody */:
+			return slot === 'baseList';
+	}
+	return false;
 }
 
 export function clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void {

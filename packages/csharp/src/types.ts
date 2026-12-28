@@ -4351,11 +4351,7 @@ export interface EnumMemberDeclarationList {
 		readonly elements: _N9;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			| Exclude<NonNullable<T.EnumMemberDeclarationListElements>, readonly unknown[]>
-			| ReturnType<T.EnumMemberDeclarationList['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.EnumMemberDeclarationListElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.EnumMemberDeclarationList.LooseConfig['elements'], never, never>;
 		};
@@ -4370,7 +4366,7 @@ export interface EnumMemberDeclarationList {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<EnumMemberDeclarationList>;
-	readonly elements: () => NonEmptyArray<EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration> | undefined;
+	readonly elements: () => readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 }
 
 export interface EnumMemberDeclaration {
@@ -4557,16 +4553,8 @@ export interface InterfaceDeclaration {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.InterfaceDeclaration['typeParameters']>,
-			true
-		>;
-		readonly baseList: SlotHint<
-			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['baseList'], readonly unknown[]>
-			| ReturnType<T.InterfaceDeclaration['baseList']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], true>;
+		readonly baseList: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['baseList'], true>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly declarationListBody: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['declarationListBody']>;
 		readonly $placed: {
@@ -4605,8 +4593,8 @@ export interface InterfaceDeclaration {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
-	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
+	readonly baseList: () => readonly (Type | PrimaryConstructorBaseType)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 	readonly declarationListBody: () => DeclarationListBody;
 }
@@ -4748,11 +4736,7 @@ export interface DelegateDeclaration {
 		>;
 		readonly type: SlotHint<NonNullable<T.DelegateDeclaration.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.DelegateDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.DelegateDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.DelegateDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.DelegateDeclaration.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly $placed: {
@@ -4790,7 +4774,7 @@ export interface DelegateDeclaration {
 	)[];
 	readonly type: () => Type;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 }
@@ -6084,11 +6068,7 @@ export interface MethodDeclaration {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.MethodDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly body: SlotHint<T.Block | T.ArrowExpressionClause, true>;
@@ -6134,7 +6114,7 @@ export interface MethodDeclaration {
 	readonly returns: () => Type;
 	readonly explicitInterfaceSpecifier: () => AliasQualifiedName | QualifiedName | Identifier | GenericName | undefined;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 	readonly body: () => Block | ArrowExpressionClause | undefined;
@@ -7584,11 +7564,7 @@ export interface VariableDeclarator {
 	};
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.TuplePattern | T.Identifier>;
-		readonly bracketedArgumentList: SlotHint<
-			| Exclude<NonNullable<T.VariableDeclarator.Config>['bracketedArgumentList'], readonly unknown[]>
-			| ReturnType<T.VariableDeclarator['bracketedArgumentList']>,
-			true
-		>;
+		readonly bracketedArgumentList: SlotHint<NonNullable<T.VariableDeclarator.Config>['bracketedArgumentList'], true>;
 		readonly expression: SlotHint<NonNullable<T.VariableDeclarator.Config>['expression'], true>;
 		readonly $placed: {
 			readonly content: PlacedHint<T.VariableDeclarator.LooseConfig['content'], _N21, never>;
@@ -7601,7 +7577,7 @@ export interface VariableDeclarator {
 	};
 	readonly __draftSlots__?: DraftSlots<VariableDeclarator>;
 	readonly content: () => TuplePattern | Identifier;
-	readonly bracketedArgumentList: () => NonEmptyArray<Argument> | undefined;
+	readonly bracketedArgumentList: () => readonly Argument[];
 	readonly expression: () => Expression | undefined;
 }
 
@@ -8916,11 +8892,7 @@ export interface ForStatement {
 		readonly updates: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly initializer: SlotHint<
-			| Exclude<NonNullable<T.ForStatement.Config>['initializer'], readonly unknown[]>
-			| ReturnType<T.ForStatement['initializer']>,
-			true
-		>;
+		readonly initializer: SlotHint<NonNullable<T.ForStatement.Config>['initializer'], true>;
 		readonly condition: SlotHint<NonNullable<T.ForStatement.Config>['condition'], true>;
 		readonly updates: SlotHint<
 			Extract<NonNullable<NonNullable<T.ForStatement.Config>['updates']>, readonly unknown[]>[number][],
@@ -8940,7 +8912,7 @@ export interface ForStatement {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ForStatement>;
-	readonly initializer: () => NonEmptyArray<VariableDeclaration | Expression> | undefined;
+	readonly initializer: () => readonly (VariableDeclaration | Expression)[];
 	readonly condition: () => Expression | undefined;
 	readonly updates: () => readonly Expression[];
 	readonly body: () => Statement;
@@ -9951,11 +9923,7 @@ export interface LocalFunctionStatement {
 		>;
 		readonly type: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['type']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.LocalFunctionStatement.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.LocalFunctionStatement['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.LocalFunctionStatement.Config>['parameters']>;
 		readonly typeParameterConstraintsClauses: SlotHint<T.TypeParameterConstraintsClause[], true, true>;
 		readonly body: SlotHint<T.Block | T.ArrowExpressionClause, true>;
@@ -9995,7 +9963,7 @@ export interface LocalFunctionStatement {
 	)[];
 	readonly type: () => Type;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly parameters: () => readonly (Parameter | ParameterArray)[];
 	readonly typeParameterConstraintsClauses: () => readonly TypeParameterConstraintsClause[];
 	readonly body: () => Block | ArrowExpressionClause | undefined;
@@ -10479,10 +10447,7 @@ export interface PropertyPatternClause {
 		readonly subpatterns: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly subpatterns: SlotHint<
-			Exclude<NonNullable<T.Subpatterns>, readonly unknown[]> | ReturnType<T.PropertyPatternClause['subpatterns']>,
-			true
-		>;
+		readonly subpatterns: SlotHint<NonNullable<T.Subpatterns>, true>;
 		readonly $placed: {
 			readonly subpatterns: PlacedHint<T.PropertyPatternClause.LooseConfig['subpatterns'], _N37, _N37>;
 		};
@@ -10497,7 +10462,7 @@ export interface PropertyPatternClause {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<PropertyPatternClause>;
-	readonly subpatterns: () => NonEmptyArray<Subpattern> | undefined;
+	readonly subpatterns: () => readonly Subpattern[];
 }
 
 export interface Subpattern {
@@ -12652,11 +12617,7 @@ export interface SwitchExpression {
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.SwitchExpression.Config>['expression']>;
-		readonly switchExpressionArms: SlotHint<
-			| Exclude<NonNullable<T.SwitchExpression.Config>['switchExpressionArms'], readonly unknown[]>
-			| ReturnType<T.SwitchExpression['switchExpressionArms']>,
-			true
-		>;
+		readonly switchExpressionArms: SlotHint<NonNullable<T.SwitchExpression.Config>['switchExpressionArms'], true>;
 		readonly $placed: {
 			readonly switchExpressionArms: PlacedHint<T.SwitchExpression.LooseConfig['switchExpressionArms'], never, never>;
 		};
@@ -12669,7 +12630,7 @@ export interface SwitchExpression {
 	};
 	readonly __draftSlots__?: DraftSlots<SwitchExpression>;
 	readonly expression: () => Expression;
-	readonly switchExpressionArms: () => NonEmptyArray<SwitchExpressionArm> | undefined;
+	readonly switchExpressionArms: () => readonly SwitchExpressionArm[];
 }
 
 export interface SwitchExpressionArm {
@@ -13816,11 +13777,7 @@ export interface AnonymousObjectCreationExpression {
 		readonly anonymousObjectMemberDeclarators: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly anonymousObjectMemberDeclarators: SlotHint<
-			| Exclude<NonNullable<T.AnonymousObjectMemberDeclarators>, readonly unknown[]>
-			| ReturnType<T.AnonymousObjectCreationExpression['anonymousObjectMemberDeclarators']>,
-			true
-		>;
+		readonly anonymousObjectMemberDeclarators: SlotHint<NonNullable<T.AnonymousObjectMemberDeclarators>, true>;
 		readonly $placed: {
 			readonly anonymousObjectMemberDeclarators: PlacedHint<
 				T.AnonymousObjectCreationExpression.LooseConfig['anonymousObjectMemberDeclarators'],
@@ -13839,9 +13796,7 @@ export interface AnonymousObjectCreationExpression {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<AnonymousObjectCreationExpression>;
-	readonly anonymousObjectMemberDeclarators: () =>
-		| NonEmptyArray<AnonymousObjectMemberDeclaratorArm | Expression>
-		| undefined;
+	readonly anonymousObjectMemberDeclarators: () => readonly (AnonymousObjectMemberDeclaratorArm | Expression)[];
 }
 
 export interface ImplicitArrayCreationExpression {
@@ -14028,7 +13983,7 @@ export interface CollectionExpression {
 		readonly _collection_elements: 'collectionElements';
 	};
 	readonly __inputHints__?: {
-		readonly collection_elements?: readonly (ExpressionElement | SpreadElement)[] | undefined;
+		readonly collection_elements?: readonly (ExpressionElement | SpreadElement)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly collection_elements: CollectionElements;
@@ -14061,7 +14016,7 @@ export interface CollectionExpression {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<CollectionExpression>;
-	readonly collectionElements: () => readonly (ExpressionElement | SpreadElement)[] | undefined;
+	readonly collectionElements: () => readonly (ExpressionElement | SpreadElement)[];
 }
 
 export interface CollectionElement {
@@ -14194,10 +14149,7 @@ export interface InitializerExpression {
 		readonly expressions: _W1;
 	};
 	readonly __slotHints__?: {
-		readonly expressions: SlotHint<
-			Exclude<NonNullable<T.Expressions>, readonly unknown[]> | ReturnType<T.InitializerExpression['expressions']>,
-			true
-		>;
+		readonly expressions: SlotHint<NonNullable<T.Expressions>, true>;
 		readonly $placed: {
 			readonly expressions: PlacedHint<T.InitializerExpression.LooseConfig['expressions'], _N5, _N5>;
 		};
@@ -14212,7 +14164,7 @@ export interface InitializerExpression {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<InitializerExpression>;
-	readonly expressions: () => NonEmptyArray<Expression> | undefined;
+	readonly expressions: () => readonly Expression[];
 }
 
 export interface DeclarationExpression {
@@ -14390,11 +14342,7 @@ export interface WithExpression {
 	};
 	readonly __slotHints__?: {
 		readonly expression: SlotHint<NonNullable<T.WithExpression.Config>['expression']>;
-		readonly withInitializers: SlotHint<
-			| Exclude<NonNullable<T.WithExpression.Config>['withInitializers'], readonly unknown[]>
-			| ReturnType<T.WithExpression['withInitializers']>,
-			true
-		>;
+		readonly withInitializers: SlotHint<NonNullable<T.WithExpression.Config>['withInitializers'], true>;
 		readonly $placed: {
 			readonly withInitializers: PlacedHint<T.WithExpression.LooseConfig['withInitializers'], never, never>;
 		};
@@ -14407,7 +14355,7 @@ export interface WithExpression {
 	};
 	readonly __draftSlots__?: DraftSlots<WithExpression>;
 	readonly expression: () => Expression;
-	readonly withInitializers: () => NonEmptyArray<WithInitializer> | undefined;
+	readonly withInitializers: () => readonly WithInitializer[];
 }
 
 export interface WithInitializer {
@@ -17603,11 +17551,7 @@ export interface EnumDeclarationWithBody {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly baseList: SlotHint<
-			| Exclude<NonNullable<T.EnumDeclarationWithBody.Config>['baseList'], readonly unknown[]>
-			| ReturnType<T.EnumDeclarationWithBody['baseList']>,
-			true
-		>;
+		readonly baseList: SlotHint<NonNullable<T.EnumDeclarationWithBody.Config>['baseList'], true>;
 		readonly body: SlotHint<NonNullable<T.EnumDeclarationWithBody.Config>['body']>;
 		readonly terminator: SlotHint<NonNullable<T.EnumDeclarationWithBody.Options>['terminator'], true>;
 		readonly $placed: {
@@ -17644,7 +17588,7 @@ export interface EnumDeclarationWithBody {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly name: () => Identifier;
-	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
+	readonly baseList: () => readonly (Type | PrimaryConstructorBaseType)[];
 	readonly body: () => readonly (EnumMemberDeclaration | PreprocIfInEnumMemberDeclaration)[];
 	readonly terminator: () => NonNullable<T.EnumDeclarationWithBody.Options>['terminator'] | undefined;
 }
@@ -17778,11 +17722,7 @@ export interface EnumDeclarationWithoutBody {
 			true
 		>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly baseList: SlotHint<
-			| Exclude<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList'], readonly unknown[]>
-			| ReturnType<T.EnumDeclarationWithoutBody['baseList']>,
-			true
-		>;
+		readonly baseList: SlotHint<NonNullable<T.EnumDeclarationWithoutBody.Config>['baseList'], true>;
 		readonly $placed: {
 			readonly baseList: PlacedHint<T.EnumDeclarationWithoutBody.LooseConfig['baseList'], _N11, _N11>;
 		};
@@ -17815,7 +17755,7 @@ export interface EnumDeclarationWithoutBody {
 		| TSKindId.VolatileKeyword
 	)[];
 	readonly name: () => Identifier;
-	readonly baseList: () => NonEmptyArray<Type | PrimaryConstructorBaseType> | undefined;
+	readonly baseList: () => readonly (Type | PrimaryConstructorBaseType)[];
 }
 
 export interface DeclarationListBodyWithBody {
@@ -32527,7 +32467,9 @@ export namespace EnumMemberDeclarationList {
 	export type LooseConfig = LooseConfigFor<TSKindId.EnumMemberDeclarationList>;
 	export type BuildArgs =
 		| [value?: Admit<T.EnumMemberDeclarationListElements>]
-		| T.EnumMemberDeclarationListElements.BuildArgs;
+		| T.EnumMemberDeclarationListElements.BuildArgs
+		| Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>[]
+		| [elements: ListItems<Admit<T.EnumMemberDeclaration | T.PreprocIfInEnumMemberDeclaration>[]>];
 	export type LooseArgs = [value?: T.EnumMemberDeclarationList.Loose] | T.EnumMemberDeclarationListElements.LooseArgs;
 	export type Kind = TSKindId.EnumMemberDeclarationList;
 }
@@ -34268,7 +34210,11 @@ export namespace FinallyClause {
 	}
 	export type Loose = LooseFor<TSKindId.FinallyClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FinallyClause>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| Admit<T.Statement>[]
+		| [elements: ListItems<Admit<T.Statement>[]>];
 	export type LooseArgs = [value?: T.FinallyClause.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.FinallyClause;
 }
@@ -34287,7 +34233,11 @@ export namespace UnsafeStatement {
 	}
 	export type Loose = LooseFor<TSKindId.UnsafeStatement>;
 	export type LooseConfig = LooseConfigFor<TSKindId.UnsafeStatement>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| Admit<T.Statement>[]
+		| [elements: ListItems<Admit<T.Statement>[]>];
 	export type LooseArgs = [value?: T.UnsafeStatement.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.UnsafeStatement;
 }
@@ -34762,7 +34712,11 @@ export namespace PropertyPatternClause {
 	}
 	export type Loose = LooseFor<TSKindId.PropertyPatternClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.PropertyPatternClause>;
-	export type BuildArgs = [value?: Admit<T.Subpatterns>] | T.Subpatterns.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Subpatterns>]
+		| T.Subpatterns.BuildArgs
+		| Admit<T.Subpattern | T.Pattern>[]
+		| [elements: ListItems<Admit<T.Subpattern | T.Pattern>[]>];
 	export type LooseArgs = [value?: T.PropertyPatternClause.Loose] | T.Subpatterns.LooseArgs;
 	export type Kind = TSKindId.PropertyPatternClause;
 }
@@ -35922,7 +35876,9 @@ export namespace AnonymousObjectCreationExpression {
 	export type LooseConfig = LooseConfigFor<TSKindId.AnonymousObjectCreationExpression>;
 	export type BuildArgs =
 		| [value?: Admit<T.AnonymousObjectMemberDeclarators>]
-		| T.AnonymousObjectMemberDeclarators.BuildArgs;
+		| T.AnonymousObjectMemberDeclarators.BuildArgs
+		| Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>[]
+		| [elements: ListItems<Admit<T.AnonymousObjectMemberDeclaratorArm | T.Expression>[]>];
 	export type LooseArgs =
 		| [value?: T.AnonymousObjectCreationExpression.Loose]
 		| T.AnonymousObjectMemberDeclarators.LooseArgs;
@@ -35986,7 +35942,11 @@ export namespace ImplicitStackallocExpression {
 	}
 	export type Loose = LooseFor<TSKindId.ImplicitStackallocExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImplicitStackallocExpression>;
-	export type BuildArgs = [value?: Admit<T.InitializerExpression>] | T.InitializerExpression.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.InitializerExpression>]
+		| T.InitializerExpression.BuildArgs
+		| Admit<T.Expression>[]
+		| [elements: ListItems<Admit<T.Expression>[]>];
 	export type LooseArgs = [value?: T.ImplicitStackallocExpression.Loose] | T.InitializerExpression.LooseArgs;
 	export type Kind = TSKindId.ImplicitStackallocExpression;
 }
@@ -36006,7 +35966,11 @@ export namespace CollectionExpression {
 	}
 	export type Loose = LooseFor<TSKindId.CollectionExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CollectionExpression>;
-	export type BuildArgs = [value?: Admit<T.CollectionElements>] | T.CollectionElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.CollectionElements>]
+		| T.CollectionElements.BuildArgs
+		| Admit<T.CollectionElement>[]
+		| [elements: ListItems<Admit<T.CollectionElement>[]>];
 	export type LooseArgs = [value?: T.CollectionExpression.Loose] | T.CollectionElements.LooseArgs;
 	export type Kind = TSKindId.CollectionExpression;
 }
@@ -36083,7 +36047,11 @@ export namespace InitializerExpression {
 	}
 	export type Loose = LooseFor<TSKindId.InitializerExpression>;
 	export type LooseConfig = LooseConfigFor<TSKindId.InitializerExpression>;
-	export type BuildArgs = [value?: Admit<T.Expressions>] | T.Expressions.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Expressions>]
+		| T.Expressions.BuildArgs
+		| Admit<T.Expression>[]
+		| [elements: ListItems<Admit<T.Expression>[]>];
 	export type LooseArgs = [value?: T.InitializerExpression.Loose] | T.Expressions.LooseArgs;
 	export type Kind = TSKindId.InitializerExpression;
 }
@@ -38906,7 +38874,10 @@ export namespace DeclarationListBodyWithBody {
 	}
 	export type Loose = LooseFor<TSKindId.DeclarationListBodyWithBody>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DeclarationListBodyWithBody>;
-	export type BuildArgs = [value?: Admit<T.DeclarationList>, options?: T.DeclarationListBodyWithBody.Options];
+	export type BuildArgs =
+		| [value?: Admit<T.DeclarationList>, options?: T.DeclarationListBodyWithBody.Options]
+		| [children: ListItems<Admit<T.Declaration[]>>, options?: T.DeclarationListBodyWithBody.Options]
+		| [children: ListItems<Admit<T.Declaration>[]>, options?: T.DeclarationListBodyWithBody.Options];
 	export type LooseArgs = [
 		value?: T.DeclarationListBodyWithBody.Loose,
 		options?: T.DeclarationListBodyWithBody.Options
@@ -40797,7 +40768,7 @@ export namespace EmptyAttributeArgumentList {
 
 export interface EmptyEnumMemberDeclarationList extends EnumMemberDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: EnumMemberDeclarationList.Bound['elements'] & (() => undefined);
+	readonly elements: EnumMemberDeclarationList.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyEnumMemberDeclarationList {
@@ -40967,7 +40938,7 @@ export namespace EmptyPositionalPatternClause {
 
 export interface EmptyPropertyPatternClause extends PropertyPatternClause.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly subpatterns: PropertyPatternClause.Bound['subpatterns'] & (() => undefined);
+	readonly subpatterns: PropertyPatternClause.Bound['subpatterns'] & (() => readonly []);
 }
 
 export namespace EmptyPropertyPatternClause {
@@ -40992,7 +40963,7 @@ export namespace EmptyParenthesizedVariableDesignation {
 export interface EmptyAnonymousObjectCreationExpression extends AnonymousObjectCreationExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
 	readonly anonymousObjectMemberDeclarators: AnonymousObjectCreationExpression.Bound['anonymousObjectMemberDeclarators'] &
-		(() => undefined);
+		(() => readonly []);
 }
 
 export namespace EmptyAnonymousObjectCreationExpression {
@@ -41004,7 +40975,7 @@ export namespace EmptyAnonymousObjectCreationExpression {
 
 export interface EmptyCollectionExpression extends CollectionExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly collectionElements: CollectionExpression.Bound['collectionElements'] & (() => undefined);
+	readonly collectionElements: CollectionExpression.Bound['collectionElements'] & (() => readonly []);
 }
 
 export namespace EmptyCollectionExpression {
@@ -41015,7 +40986,7 @@ export namespace EmptyCollectionExpression {
 
 export interface EmptyInitializerExpression extends InitializerExpression.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly expressions: InitializerExpression.Bound['expressions'] & (() => undefined);
+	readonly expressions: InitializerExpression.Bound['expressions'] & (() => readonly []);
 }
 
 export namespace EmptyInitializerExpression {

@@ -28,7 +28,7 @@ export function buildModule(...args: unknown[]): T.Module.Bound {
 
 export function buildSimpleStatements(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSimpleStatements(args[0] as Parameters<typeof _buildSimpleStatements>[0]);
+		return _buildSimpleStatements(undefined as unknown as Parameters<typeof _buildSimpleStatements>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -290,8 +290,11 @@ export function buildFunctionDefinition(config: T.FunctionDefinition.Config): T.
 
 export function buildParameters(): T.EmptyParameters;
 export function buildParameters(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParameters(args[0] as Parameters<typeof _buildParameters>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildParameters(undefined as unknown as Parameters<typeof _buildParameters>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -322,7 +325,7 @@ function _buildParameters(value?: Admit<T.ParametersElements>): T.Parameters.Bou
 
 export function buildLambdaParameters(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildLambdaParameters(args[0] as Parameters<typeof _buildLambdaParameters>[0]);
+		return _buildLambdaParameters(undefined as unknown as Parameters<typeof _buildLambdaParameters>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -410,7 +413,7 @@ export function buildClassDefinition(config: T.ClassDefinition.Config): T.ClassD
 
 export function buildTypeParameter(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeParameter(args[0] as Parameters<typeof _buildTypeParameter>[0]);
+		return _buildTypeParameter(undefined as unknown as Parameters<typeof _buildTypeParameter>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -450,8 +453,11 @@ export function buildParenthesizedListSplat(
 
 export function buildArgumentList(): T.EmptyArgumentList;
 export function buildArgumentList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArgumentList(args[0] as Parameters<typeof _buildArgumentList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArgumentList(undefined as unknown as Parameters<typeof _buildArgumentList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -591,8 +597,11 @@ export function buildUnionPattern(...args: unknown[]): T.UnionPattern.Bound {
 
 export function buildDictPattern(): T.EmptyDictPattern;
 export function buildDictPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDictPattern(args[0] as Parameters<typeof _buildDictPattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildDictPattern(undefined as unknown as Parameters<typeof _buildDictPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -717,8 +726,11 @@ function _buildPatterns(
 
 export function buildTuplePattern(): T.EmptyTuplePattern;
 export function buildTuplePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTuplePattern(args[0] as Parameters<typeof _buildTuplePattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTuplePattern(undefined as unknown as Parameters<typeof _buildTuplePattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -749,8 +761,11 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 
 export function buildListPattern(): T.EmptyListPattern;
 export function buildListPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildListPattern(args[0] as Parameters<typeof _buildListPattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildListPattern(undefined as unknown as Parameters<typeof _buildListPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -921,8 +936,11 @@ export function buildKeywordArgument(config: T.KeywordArgument.Config): T.Keywor
 
 export function buildList(): T.EmptyList;
 export function buildList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildList(args[0] as Parameters<typeof _buildList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildList(undefined as unknown as Parameters<typeof _buildList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -953,7 +971,7 @@ function _buildList(value?: Admit<T.CollectionElements>): T.List.Bound {
 
 export function buildSet(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSet(args[0] as Parameters<typeof _buildSet>[0]);
+		return _buildSet(undefined as unknown as Parameters<typeof _buildSet>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -982,8 +1000,11 @@ function _buildSet(value: Admit<T.CollectionElements>): T.Set.Bound {
 
 export function buildTuple(): T.EmptyTuple;
 export function buildTuple(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTuple(args[0] as Parameters<typeof _buildTuple>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTuple(undefined as unknown as Parameters<typeof _buildTuple>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1012,8 +1033,11 @@ function _buildTuple(value?: Admit<T.TupleElements>): T.Tuple.Bound {
 
 export function buildDictionary(): T.EmptyDictionary;
 export function buildDictionary(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDictionary(args[0] as Parameters<typeof _buildDictionary>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildDictionary(undefined as unknown as Parameters<typeof _buildDictionary>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1437,7 +1461,7 @@ export function buildSliceGroup(value?: Admit<T.Expression>): T.SliceGroup.Bound
 
 export function buildTypeParams(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeParams(args[0] as Parameters<typeof _buildTypeParams>[0]);
+		return _buildTypeParams(undefined as unknown as Parameters<typeof _buildTypeParams>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1621,7 +1645,7 @@ export function buildPrintStatementChevron(config: T.PrintStatementChevron.Confi
 
 export function buildPrintStatementPlain(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPrintStatementPlain(args[0] as Parameters<typeof _buildPrintStatementPlain>[0]);
+		return _buildPrintStatementPlain(undefined as unknown as Parameters<typeof _buildPrintStatementPlain>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1964,7 +1988,7 @@ export function buildExceptClauseException(
 
 export function buildParenthesizedImportList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParenthesizedImportList(args[0] as Parameters<typeof _buildParenthesizedImportList>[0]);
+		return _buildParenthesizedImportList(undefined as unknown as Parameters<typeof _buildParenthesizedImportList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2070,7 +2094,7 @@ function _buildWithClauseBare(
 
 export function buildWithClauseParenthesized(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0]);
+		return _buildWithClauseParenthesized(undefined as unknown as Parameters<typeof _buildWithClauseParenthesized>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2107,7 +2131,7 @@ function _buildWithClauseParenthesized(value: Admit<T.WithClauseWithItems>): T.W
 
 export function buildSuiteInline(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteInline(args[0] as Parameters<typeof _buildSuiteInline>[0]);
+		return _buildSuiteInline(undefined as unknown as Parameters<typeof _buildSuiteInline>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2146,7 +2170,7 @@ export function buildSuiteBlock(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteBlock(args[0] as Parameters<typeof _buildSuiteBlock>[0]);
+		return _buildSuiteBlock(undefined as unknown as Parameters<typeof _buildSuiteBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2204,8 +2228,11 @@ export function buildYieldFromClause(value: Admit<T.Expression>): T.YieldFromCla
 
 export function buildCaseListPattern(): T.EmptyCaseListPattern;
 export function buildCaseListPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseListPattern(args[0] as Parameters<typeof _buildCaseListPattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildCaseListPattern(undefined as unknown as Parameters<typeof _buildCaseListPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2238,8 +2265,11 @@ function _buildCaseListPattern(value?: Admit<T.ListPatternCasePatterns>): T.Case
 
 export function buildCaseTuplePattern(): T.EmptyCaseTuplePattern;
 export function buildCaseTuplePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseTuplePattern(args[0] as Parameters<typeof _buildCaseTuplePattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildCaseTuplePattern(undefined as unknown as Parameters<typeof _buildCaseTuplePattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2272,7 +2302,7 @@ function _buildCaseTuplePattern(value?: Admit<T.CaseTuplePatternElements>): T.Ca
 
 export function buildCaseParenthesizedPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseParenthesizedPattern(args[0] as Parameters<typeof _buildCaseParenthesizedPattern>[0]);
+		return _buildCaseParenthesizedPattern(undefined as unknown as Parameters<typeof _buildCaseParenthesizedPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2464,7 +2494,9 @@ export function buildSuiteBlockClassDeclaration(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteBlockClassDeclaration(args[0] as Parameters<typeof _buildSuiteBlockClassDeclaration>[0]);
+		return _buildSuiteBlockClassDeclaration(
+			undefined as unknown as Parameters<typeof _buildSuiteBlockClassDeclaration>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -3767,6 +3799,67 @@ export function listAt(kind: number, slot: string): number | undefined {
 			return slot === 'formatSpec' ? 257 /* FormatSpecifier */ : undefined;
 	}
 	return undefined;
+}
+
+export function readsAsList(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 137 /* ImportStatement */:
+			return slot === 'names';
+		case 160 /* MatchStatement */:
+			return slot === 'body';
+		case 171 /* FunctionDefinition */:
+		case 335 /* ConstructorDeclaration */:
+		case 380 /* MethodDeclaration */:
+			return slot === 'typeParameters' || slot === 'parameters';
+		case 172 /* Parameters */:
+		case 193 /* DictPattern */:
+		case 202 /* TuplePattern */:
+		case 203 /* ListPattern */:
+		case 236 /* List */:
+		case 237 /* Set */:
+		case 238 /* Tuple */:
+		case 239 /* Dictionary */:
+		case 321 /* CaseListPattern */:
+		case 322 /* CaseTuplePattern */:
+			return slot === 'elements';
+		case 173 /* LambdaParameters */:
+			return slot === 'parametersElements';
+		case 179 /* TypeAliasStatement */:
+		case 180 /* ClassDefinition */:
+			return slot === 'typeParameters';
+		case 181 /* TypeParameter */:
+			return slot === 'types';
+		case 183 /* ArgumentList */:
+		case 196 /* ClassPattern */:
+		case 285 /* PrintStatementChevron */:
+		case 286 /* PrintStatementPlain */:
+		case 327 /* DecoratorCall */:
+			return slot === 'arguments';
+		case 218 /* Lambda */:
+			return slot === 'parameters';
+		case 225 /* Subscript */:
+			return slot === 'index';
+		case 231 /* GenericType */:
+			return slot === 'typeParameter';
+		case 241 /* ListComprehension */:
+		case 242 /* DictionaryComprehension */:
+		case 243 /* SetComprehension */:
+		case 244 /* GeneratorExpression */:
+			return slot === 'clauses';
+		case 277 /* TypeParams */:
+			return slot === 'items';
+		case 299 /* ParenthesizedImportList */:
+			return slot === 'importList';
+		case 307 /* WithClauseParenthesized */:
+			return slot === 'withItems';
+		case 308 /* SuiteInline */:
+			return slot === 'statements';
+		case 309 /* SuiteBlock */:
+			return slot === 'block';
+		case 338 /* SuiteBlockClassDeclaration */:
+			return slot === 'blockClassDeclaration';
+	}
+	return false;
 }
 
 export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {}

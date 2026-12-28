@@ -28,6 +28,7 @@ export interface DraftFacts {
 	readonly wrappers: readonly (readonly [slot: string, wrapper: string])[];
 	readonly keys: readonly DraftGroupKey[];
 	readonly lists: readonly (readonly [slot: string, list: string])[];
+	readonly listed: readonly string[];
 	readonly items: DraftItems | undefined;
 	readonly check: string | undefined;
 }
@@ -79,6 +80,7 @@ const DRAFT_FUNCTIONS: readonly DraftFunction[] = [
 	{ name: 'wrapperAt', params: [KIND, SLOT], returns: 'number | undefined', answer: ({ facts }) => answerBySlot([...facts.wrappers, ...facts.keys.map(({ name, group }) => [name, group] as const)], 'undefined'), otherwise: 'undefined' },
 	{ name: 'groupAt', params: [KIND, SLOT], returns: 'string | undefined', answer: ({ facts }) => answerBySlot(facts.keys.map(({ name, slot }) => [name, asciiJson(slot)]), 'undefined'), otherwise: 'undefined' },
 	{ name: 'listAt', params: [KIND, SLOT], returns: 'number | undefined', answer: ({ facts }) => answerBySlot(facts.lists, 'undefined'), otherwise: 'undefined' },
+	{ name: 'readsAsList', params: [KIND, SLOT], returns: 'boolean', answer: ({ facts }) => answerIfOneOf(facts.listed), otherwise: 'false' },
 	{ name: 'clearCrossed', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { crosses } }) => (crosses.length === 0 ? undefined : `${crosses.map(([slot, others]) => `if (slot === ${asciiJson(slot)}) { ${callingEach('clear', others)} }`).join(' ')} return;`) },
 	{ name: 'clearBranch', params: [KIND, SLOT, ['clear', ON_SLOT]], returns: 'void', answer: ({ facts: { branch } }) => (branch === undefined ? undefined : `if (${branch.required.map((slot) => `slot === ${asciiJson(slot)}`).join(' || ')}) { ${callingEach('clear', branch.slots)} } return;`) },
 	{ name: 'branchSlots', params: [KIND], returns: 'readonly string[]', answer: ({ facts: { branch } }) => answering(branch === undefined ? undefined : asciiJson(branch.slots)), otherwise: '[]' },

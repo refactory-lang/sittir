@@ -180,7 +180,7 @@ export function buildNonSpecialToken(
 
 export function buildAttributeItem(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAttributeItem(args[0] as Parameters<typeof _buildAttributeItem>[0]);
+		return _buildAttributeItem(undefined as unknown as Parameters<typeof _buildAttributeItem>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -209,7 +209,7 @@ function _buildAttributeItem(value: Admit<T.Attribute>): T.AttributeItem.Bound {
 
 export function buildInnerAttributeItem(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildInnerAttributeItem(args[0] as Parameters<typeof _buildInnerAttributeItem>[0]);
+		return _buildInnerAttributeItem(undefined as unknown as Parameters<typeof _buildInnerAttributeItem>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -298,8 +298,11 @@ export function buildEnumItem(config: T.EnumItem.Config): T.EnumItem.Bound {
 
 export function buildEnumVariantList(): T.EmptyEnumVariantList;
 export function buildEnumVariantList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildEnumVariantList(args[0] as Parameters<typeof _buildEnumVariantList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildEnumVariantList(undefined as unknown as Parameters<typeof _buildEnumVariantList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -342,8 +345,11 @@ export function buildEnumVariant(config: T.EnumVariant.Config): T.EnumVariant.Bo
 
 export function buildFieldDeclarationList(): T.EmptyFieldDeclarationList;
 export function buildFieldDeclarationList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFieldDeclarationList(args[0] as Parameters<typeof _buildFieldDeclarationList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildFieldDeclarationList(undefined as unknown as Parameters<typeof _buildFieldDeclarationList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -385,8 +391,13 @@ export function buildFieldDeclaration(config: T.FieldDeclaration.Config): T.Fiel
 
 export function buildOrderedFieldDeclarationList(): T.EmptyOrderedFieldDeclarationList;
 export function buildOrderedFieldDeclarationList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildOrderedFieldDeclarationList(args[0] as Parameters<typeof _buildOrderedFieldDeclarationList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildOrderedFieldDeclarationList(
+			undefined as unknown as Parameters<typeof _buildOrderedFieldDeclarationList>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -546,8 +557,11 @@ export function buildFunctionSignatureItem(config: T.FunctionSignatureItem.Confi
 }
 
 export function buildWhereClause(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildWhereClause(args[0] as Parameters<typeof _buildWhereClause>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildWhereClause(undefined as unknown as Parameters<typeof _buildWhereClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -663,7 +677,7 @@ export function buildRemovedTraitBound(
 
 export function buildTypeParameters(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeParameters(args[0] as Parameters<typeof _buildTypeParameters>[0]);
+		return _buildTypeParameters(undefined as unknown as Parameters<typeof _buildTypeParameters>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -735,8 +749,11 @@ export function buildScopedUseList(config: Partial<T.ScopedUseList.Config> = {})
 
 export function buildUseList(): T.EmptyUseList;
 export function buildUseList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildUseList(args[0] as Parameters<typeof _buildUseList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildUseList(undefined as unknown as Parameters<typeof _buildUseList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -770,7 +787,7 @@ export function buildUseAsClause(config: T.UseAsClause.Config): T.UseAsClause.Bo
 
 export function buildUseWildcard(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildUseWildcard(args[0] as Parameters<typeof _buildUseWildcard>[0]);
+		return _buildUseWildcard(undefined as unknown as Parameters<typeof _buildUseWildcard>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -827,7 +844,7 @@ export function buildParameter(config: T.Parameter.Config): T.Parameter.Bound {
 
 export function buildExternModifier(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildExternModifier(args[0] as Parameters<typeof _buildExternModifier>[0]);
+		return _buildExternModifier(undefined as unknown as Parameters<typeof _buildExternModifier>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -878,7 +895,7 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 
 export function buildTupleType(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTupleType(args[0] as Parameters<typeof _buildTupleType>[0]);
+		return _buildTupleType(undefined as unknown as Parameters<typeof _buildTupleType>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -942,7 +959,7 @@ export function buildGenericTypeWithTurbofish(
 
 export function buildBoundedType(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildBoundedType(args[0] as Parameters<typeof _buildBoundedType>[0]);
+		return _buildBoundedType(undefined as unknown as Parameters<typeof _buildBoundedType>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -973,8 +990,11 @@ function _buildBoundedType(value: Admit<T.BoundedTypeElements>): T.BoundedType.B
 
 export function buildUseBounds(): T.EmptyUseBounds;
 export function buildUseBounds(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildUseBounds(args[0] as Parameters<typeof _buildUseBounds>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildUseBounds(undefined as unknown as Parameters<typeof _buildUseBounds>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1005,8 +1025,11 @@ function _buildUseBounds(value?: Admit<T.UseBoundsElements>): T.UseBounds.Bound 
 
 export function buildTypeArguments(): T.EmptyTypeArguments;
 export function buildTypeArguments(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeArguments(args[0] as Parameters<typeof _buildTypeArguments>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTypeArguments(undefined as unknown as Parameters<typeof _buildTypeArguments>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1059,7 +1082,7 @@ export const buildNeverType: TSKindId.NeverType = TSKindId.NeverType;
 
 export function buildAbstractType(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAbstractType(args[0] as Parameters<typeof _buildAbstractType>[0]);
+		return _buildAbstractType(undefined as unknown as Parameters<typeof _buildAbstractType>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1090,7 +1113,7 @@ function _buildAbstractType(value: Admit<T.AbstractTypeElements>): T.AbstractTyp
 
 export function buildDynamicType(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDynamicType(args[0] as Parameters<typeof _buildDynamicType>[0]);
+		return _buildDynamicType(undefined as unknown as Parameters<typeof _buildDynamicType>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1187,8 +1210,11 @@ export function buildCallExpression(config: T.CallExpression.Config): T.CallExpr
 
 export function buildArguments(): T.EmptyArguments;
 export function buildArguments(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArguments(args[0] as Parameters<typeof _buildArguments>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArguments(undefined as unknown as Parameters<typeof _buildArguments>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1226,7 +1252,7 @@ export function buildParenthesizedExpression(value: Admit<T.Expression>): T.Pare
 
 export function buildTupleExpression(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTupleExpression(args[0] as Parameters<typeof _buildTupleExpression>[0]);
+		return _buildTupleExpression(undefined as unknown as Parameters<typeof _buildTupleExpression>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1270,8 +1296,11 @@ export function buildStructExpression(config: T.StructExpression.Config): T.Stru
 
 export function buildFieldInitializerList(): T.EmptyFieldInitializerList;
 export function buildFieldInitializerList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFieldInitializerList(args[0] as Parameters<typeof _buildFieldInitializerList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildFieldInitializerList(undefined as unknown as Parameters<typeof _buildFieldInitializerList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1359,8 +1388,11 @@ export function buildMatchExpression(config: T.MatchExpression.Config): T.MatchE
 
 export function buildMatchBlock(): T.EmptyMatchBlock;
 export function buildMatchBlock(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildMatchBlock(args[0] as Parameters<typeof _buildMatchBlock>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildMatchBlock(undefined as unknown as Parameters<typeof _buildMatchBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1438,7 +1470,7 @@ export function buildConstBlock(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildConstBlock(args[0] as Parameters<typeof _buildConstBlock>[0]);
+		return _buildConstBlock(undefined as unknown as Parameters<typeof _buildConstBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -1465,8 +1497,11 @@ function _buildConstBlock(value?: Admit<T.Block>): T.ConstBlock.Bound {
 
 export function buildClosureParameters(): T.EmptyClosureParameters;
 export function buildClosureParameters(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildClosureParameters(args[0] as Parameters<typeof _buildClosureParameters>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildClosureParameters(undefined as unknown as Parameters<typeof _buildClosureParameters>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1534,7 +1569,7 @@ export function buildUnsafeBlock(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildUnsafeBlock(args[0] as Parameters<typeof _buildUnsafeBlock>[0]);
+		return _buildUnsafeBlock(undefined as unknown as Parameters<typeof _buildUnsafeBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -1578,7 +1613,7 @@ export function buildTryBlock(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTryBlock(args[0] as Parameters<typeof _buildTryBlock>[0]);
+		return _buildTryBlock(undefined as unknown as Parameters<typeof _buildTryBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -1615,8 +1650,11 @@ export function buildGenericPattern(config: T.GenericPattern.Config): T.GenericP
 
 export function buildTuplePattern(): T.EmptyTuplePattern;
 export function buildTuplePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTuplePattern(args[0] as Parameters<typeof _buildTuplePattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTuplePattern(undefined as unknown as Parameters<typeof _buildTuplePattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1647,8 +1685,11 @@ function _buildTuplePattern(value?: Admit<T.TuplePatternElements>): T.TuplePatte
 
 export function buildSlicePattern(): T.EmptySlicePattern;
 export function buildSlicePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSlicePattern(args[0] as Parameters<typeof _buildSlicePattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildSlicePattern(undefined as unknown as Parameters<typeof _buildSlicePattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2589,7 +2630,7 @@ export function buildVisibilityModifierPublicScope(
 
 export function buildVisibilityModifierPublic(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildVisibilityModifierPublic(args[0] as Parameters<typeof _buildVisibilityModifierPublic>[0]);
+		return _buildVisibilityModifierPublic(undefined as unknown as Parameters<typeof _buildVisibilityModifierPublic>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -2985,7 +3026,7 @@ export function buildParenthesizedPattern(
 
 export function buildOrPatternList(...args: unknown[]) {
 	if (args[0] === undefined) {
-		return _buildOrPatternList(args[0] as unknown as Parameters<typeof _buildOrPatternList>[0], args[1] as never);
+		return _buildOrPatternList(undefined as unknown as Parameters<typeof _buildOrPatternList>[0], args[1] as never);
 	}
 	const prebuilt =
 		typeof args[0] === 'object' &&
@@ -3054,8 +3095,11 @@ export function buildArrayExpressionRepeat(config: T.ArrayExpressionRepeat.Confi
 
 export function buildArrayExpressionList(): T.EmptyArrayExpressionList;
 export function buildArrayExpressionList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArrayExpressionList(args[0] as Parameters<typeof _buildArrayExpressionList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArrayExpressionList(undefined as unknown as Parameters<typeof _buildArrayExpressionList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -3274,9 +3318,12 @@ export function buildParametersElementsReceiver(
 }
 
 export function buildParametersElementsReceiverGroup(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
 		return _buildParametersElementsReceiverGroup(
-			args[0] as Parameters<typeof _buildParametersElementsReceiverGroup>[0]
+			undefined as unknown as Parameters<typeof _buildParametersElementsReceiverGroup>[0]
 		);
 	}
 	const built =
@@ -3397,7 +3444,7 @@ export function buildConstPattern(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildConstPattern(args[0] as Parameters<typeof _buildConstPattern>[0]);
+		return _buildConstPattern(undefined as unknown as Parameters<typeof _buildConstPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
@@ -5116,6 +5163,91 @@ export function listAt(kind: number, slot: string): number | undefined {
 			return slot === 'parametersElementsReceiverGroup' ? 461 /* ParametersElementsReceiverGroup */ : undefined;
 	}
 	return undefined;
+}
+
+export function readsAsList(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 197 /* ForeignModItem */:
+		case 282 /* StructExpression */:
+		case 292 /* MatchExpression */:
+		case 397 /* ModItemInline */:
+			return slot === 'body';
+		case 200 /* UnionItem */:
+		case 201 /* EnumItem */:
+		case 215 /* ImplItem */:
+		case 452 /* StructItemNamed */:
+		case 453 /* StructItemTuple */:
+			return slot === 'typeParameters' || slot === 'body';
+		case 202 /* EnumVariantList */:
+		case 204 /* FieldDeclarationList */:
+		case 206 /* OrderedFieldDeclarationList */:
+		case 221 /* TypeParameters */:
+		case 243 /* TupleType */:
+		case 248 /* BoundedType */:
+		case 250 /* TypeArguments */:
+		case 255 /* AbstractType */:
+		case 256 /* DynamicType */:
+		case 277 /* Arguments */:
+		case 280 /* TupleExpression */:
+		case 316 /* TuplePattern */:
+		case 317 /* SlicePattern */:
+		case 444 /* OrPatternList */:
+		case 451 /* ArrayExpressionList */:
+		case 461 /* ParametersElementsReceiverGroup */:
+			return slot === 'elements';
+		case 210 /* TypeItem */:
+		case 219 /* HigherRankedTraitBound */:
+		case 454 /* StructItemUnit */:
+			return slot === 'typeParameters';
+		case 211 /* FunctionItem */:
+		case 212 /* FunctionSignatureItem */:
+		case 393 /* FunctionTypePointer */:
+		case 502 /* MethodDeclaration */:
+		case 504 /* SignatureMethodDeclaration */:
+			return slot === 'typeParameters' || slot === 'parameters';
+		case 213 /* WhereClause */:
+			return slot === 'wherePredicates';
+		case 216 /* TraitItem */:
+			return slot === 'typeParameters' || slot === 'bounds' || slot === 'body';
+		case 217 /* AssociatedType */:
+		case 395 /* WherePredicateTypeBound */:
+			return slot === 'typeParameters' || slot === 'bounds';
+		case 223 /* TypeParameter */:
+		case 224 /* LifetimeParameter */:
+		case 249 /* UseBounds */:
+		case 394 /* WherePredicateLifetime */:
+			return slot === 'bounds';
+		case 228 /* ScopedUseList */:
+			return slot === 'list';
+		case 229 /* UseList */:
+			return slot === 'useClauses';
+		case 245 /* GenericFunction */:
+		case 246 /* GenericType */:
+		case 247 /* GenericTypeWithTurbofish */:
+		case 315 /* GenericPattern */:
+			return slot === 'typeArguments';
+		case 276 /* CallExpression */:
+		case 318 /* TupleStructPattern */:
+			return slot === 'arguments';
+		case 283 /* FieldInitializerList */:
+			return slot === 'initializers';
+		case 293 /* MatchBlock */:
+			return slot === 'matchBlockArms';
+		case 302 /* ClosureParameters */:
+		case 381 /* ClosureExpressionBlock */:
+		case 382 /* ClosureExpressionExpr */:
+		case 392 /* FunctionTypeTrait */:
+			return slot === 'parameters';
+		case 319 /* StructPattern */:
+			return slot === 'fields';
+		case 425 /* MacroDefinitionParen */:
+		case 426 /* MacroDefinitionBracket */:
+		case 427 /* MacroDefinitionBrace */:
+			return slot === 'macroRules';
+		case 435 /* TypeArgument */:
+			return slot === 'traitBounds';
+	}
+	return false;
 }
 
 export function clearCrossed(kind: number, slot: string, clear: (slot: string) => void): void {

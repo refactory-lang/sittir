@@ -17,10 +17,10 @@ describe.each(['arena', 'object'] as const)('the rust hoist reads through its wr
 		e[Symbol.dispose]();
 	});
 
-	it('reads absent type parameters as undefined', async () => {
+	it('reads absent type parameters as the empty list', async () => {
 		const { e, item } = await firstItem('fn f() {}\n');
 		if (!e.is.functionItem(item)) throw new Error('expected a function');
-		expect(item.typeParameters()).toBeUndefined();
+		expect(item.typeParameters()).toEqual([]);
 		e[Symbol.dispose]();
 	});
 

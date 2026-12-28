@@ -3,6 +3,7 @@ import type {
 	AnyUntypedNode,
 	QuerySlotPath,
 	QuerySlotPaths,
+	QuerySlotKinds,
 	QuerySlots,
 	StructureTable,
 	TriviaFacts
@@ -1284,6 +1285,2072 @@ export const querySlotPaths: QuerySlotPaths = (kind, slot) => {
 			}
 		default:
 			return undefined;
+	}
+};
+
+const kinds0: readonly number[] = [195];
+const kinds1: readonly number[] = [255, 256, 257, 258, 265, 266, 268, 270, 276, 278, 280, 489, 552, 553];
+const kinds2: readonly number[] = [
+	316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 364, 365, 370, 371, 372, 374, 375, 376, 377, 378, 379,
+	489, 545, 546
+];
+const kinds3: readonly number[] = [1];
+const kinds4: readonly number[] = [1, 325, 327, 328, 560];
+const kinds5: readonly number[] = [7, 8];
+const kinds6: readonly number[] = [259];
+const kinds7: readonly number[] = [1, 325, 327, 328];
+const kinds8: readonly number[] = [260];
+const kinds9: readonly number[] = [261];
+const kinds10: readonly number[] = [530];
+const kinds11: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 403, 404, 405, 406, 407, 408, 422, 423, 424,
+	425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 463,
+	465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+];
+const kinds12: readonly number[] = [264];
+const kinds13: readonly number[] = [
+	257, 265, 268, 270, 276, 278, 280, 292, 293, 296, 297, 299, 300, 301, 302, 305, 307, 486, 552, 553
+];
+const kinds14: readonly number[] = [4];
+const kinds15: readonly number[] = [262, 498];
+const kinds16: readonly number[] = [2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48];
+const kinds17: readonly number[] = [286, 288, 309];
+const kinds18: readonly number[] = [289];
+const kinds19: readonly number[] = [554, 555];
+const kinds20: readonly number[] = [275, 495];
+const kinds21: readonly number[] = [287];
+const kinds22: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 284, 325, 327, 328, 331, 332, 335, 336,
+	338, 342, 344, 346
+];
+const kinds23: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 331, 332, 335, 336, 338,
+	342, 344, 346
+];
+const kinds24: readonly number[] = [310, 311];
+const kinds25: readonly number[] = [22, 23];
+const kinds26: readonly number[] = [286, 309];
+const kinds27: readonly number[] = [558, 559];
+const kinds28: readonly number[] = [315];
+const kinds29: readonly number[] = [52, 53];
+const kinds30: readonly number[] = [547, 548, 549, 550, 551];
+const kinds31: readonly number[] = [
+	49, 51, 58, 74, 114, 115, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 134, 135, 136, 172, 173
+];
+const kinds32: readonly number[] = [316, 317];
+const kinds33: readonly number[] = [56, 57];
+const kinds34: readonly number[] = [55, 95, 308];
+const kinds35: readonly number[] = [319];
+const kinds36: readonly number[] = [312];
+const kinds37: readonly number[] = [303];
+const kinds38: readonly number[] = [304];
+const kinds39: readonly number[] = [1, 59, 60, 61, 62, 63];
+const kinds40: readonly number[] = [317, 531];
+const kinds41: readonly number[] = [52, 53, 67, 543];
+const kinds42: readonly number[] = [64, 69];
+const kinds43: readonly number[] = [1, 113, 314];
+const kinds44: readonly number[] = [52, 53, 67];
+const kinds45: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 403, 404, 405, 406, 407, 408, 422, 423, 424,
+	425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 463,
+	464, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+];
+const kinds46: readonly number[] = [321];
+const kinds47: readonly number[] = [322];
+const kinds48: readonly number[] = [1, 314];
+const kinds49: readonly number[] = [1, 328];
+const kinds50: readonly number[] = [556, 557];
+const kinds51: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 332, 335, 336, 338, 346
+];
+const kinds52: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 332, 346
+];
+const kinds53: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 335, 336, 338, 346
+];
+const kinds54: readonly number[] = [339];
+const kinds55: readonly number[] = [340];
+const kinds56: readonly number[] = [75, 532];
+const kinds57: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 331, 332, 335, 336, 338, 346
+];
+const kinds58: readonly number[] = [1, 325, 327, 328, 342];
+const kinds59: readonly number[] = [347];
+const kinds60: readonly number[] = [95, 96];
+const kinds61: readonly number[] = [403, 405, 406, 429, 434, 446, 447];
+const kinds62: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 319, 328, 403, 404, 405, 406, 407, 408, 422, 423,
+	424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459,
+	463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+];
+const kinds63: readonly number[] = [363];
+const kinds64: readonly number[] = [103, 561];
+const kinds65: readonly number[] = [366];
+const kinds66: readonly number[] = [369];
+const kinds67: readonly number[] = [367, 368];
+const kinds68: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 320, 328, 403, 404, 405, 406, 407, 408, 422, 423,
+	424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459,
+	463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+];
+const kinds69: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 403, 404, 405, 406, 407, 408, 422, 423, 424,
+	425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 463,
+	465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 533
+];
+const kinds70: readonly number[] = [103, 111];
+const kinds71: readonly number[] = [113, 382, 383, 384, 385, 386, 387, 388, 392, 393, 394, 395, 396];
+const kinds72: readonly number[] = [1, 113, 398];
+const kinds73: readonly number[] = [519];
+const kinds74: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 325, 327, 328, 331, 332, 335, 346
+];
+const kinds75: readonly number[] = [389];
+const kinds76: readonly number[] = [390];
+const kinds77: readonly number[] = [391];
+const kinds78: readonly number[] = [534];
+const kinds79: readonly number[] = [49, 51, 114, 115];
+const kinds80: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 403, 404, 405, 406, 407, 408, 422, 423, 424,
+	425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 463,
+	465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 616
+];
+const kinds81: readonly number[] = [143, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229];
+const kinds82: readonly number[] = [
+	49, 51, 74, 114, 115, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133
+];
+const kinds83: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 405, 423, 428, 429, 436, 437, 444, 446, 447,
+	448, 452, 453, 454, 456, 457, 458, 459, 465, 469, 470, 471, 473, 474, 475, 477, 479, 482, 484
+];
+const kinds84: readonly number[] = [134, 135, 136];
+const kinds85: readonly number[] = [58, 124, 125, 127, 128, 134, 135, 136];
+const kinds86: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 405, 406, 407, 423, 427, 428, 429, 434, 436,
+	437, 444, 446, 447, 448, 452, 453, 454, 456, 457, 458, 459, 465, 469, 470, 471, 473, 474, 475, 477, 479, 482, 484
+];
+const kinds87: readonly number[] = [409];
+const kinds88: readonly number[] = [409, 412, 416, 417, 418];
+const kinds89: readonly number[] = [420, 421];
+const kinds90: readonly number[] = [535];
+const kinds91: readonly number[] = [415];
+const kinds92: readonly number[] = [544];
+const kinds93: readonly number[] = [445, 616];
+const kinds94: readonly number[] = [432];
+const kinds95: readonly number[] = [204, 205, 206, 207, 241, 441];
+const kinds96: readonly number[] = [241, 441];
+const kinds97: readonly number[] = [234];
+const kinds98: readonly number[] = [617];
+const kinds99: readonly number[] = [239];
+const kinds100: readonly number[] = [443];
+const kinds101: readonly number[] = [
+	1, 64, 69, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 163, 170, 172, 173, 197, 198, 199,
+	200, 201, 202, 203, 325, 328, 405, 423, 428, 429, 436, 437, 444, 446, 447, 448, 452, 453, 454, 456, 457, 458, 459,
+	465, 469, 470, 471, 473, 474, 475, 477, 479, 482, 484
+];
+const kinds102: readonly number[] = [65, 154];
+const kinds103: readonly number[] = [313];
+const kinds104: readonly number[] = [463];
+const kinds105: readonly number[] = [
+	69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 403, 404, 405, 406, 408, 422, 423, 424, 425, 426, 427, 428,
+	429, 430, 434, 435, 437, 446, 447, 449, 452, 453, 454, 456, 457, 458, 459, 463, 465, 466, 469, 470, 471, 472, 473,
+	474, 475, 476, 479, 482, 484, 492
+];
+const kinds106: readonly number[] = [1, 64, 328, 407, 436, 444, 448, 477];
+const kinds107: readonly number[] = [1, 309];
+const kinds108: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 316, 328, 403, 404, 405, 406, 407, 408, 422, 423,
+	424, 425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459,
+	463, 465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492
+];
+const kinds109: readonly number[] = [332];
+const kinds110: readonly number[] = [309];
+const kinds111: readonly number[] = [
+	1, 64, 69, 163, 170, 172, 173, 197, 198, 199, 200, 201, 202, 203, 328, 403, 404, 405, 406, 407, 408, 422, 423, 424,
+	425, 426, 427, 428, 429, 430, 434, 435, 436, 437, 444, 446, 447, 448, 449, 452, 453, 454, 456, 457, 458, 459, 463,
+	465, 466, 469, 470, 471, 472, 473, 474, 475, 476, 477, 479, 482, 484, 492, 536
+];
+const kinds112: readonly number[] = [461, 462];
+const kinds113: readonly number[] = [468];
+const kinds114: readonly number[] = [166, 204, 205, 206, 207];
+const kinds115: readonly number[] = [168, 204, 205, 206, 207];
+const kinds116: readonly number[] = [169];
+const kinds117: readonly number[] = [242];
+const kinds118: readonly number[] = [244];
+const kinds119: readonly number[] = [243];
+const kinds120: readonly number[] = [171];
+const kinds121: readonly number[] = [1, 172, 173, 197, 198, 199, 479, 502, 503, 504];
+const kinds122: readonly number[] = [175];
+const kinds123: readonly number[] = [487, 488];
+const kinds124: readonly number[] = [
+	256, 257, 258, 265, 266, 268, 270, 276, 278, 280, 316, 349, 350, 351, 352, 353, 354, 355, 356, 358, 359, 360, 364,
+	365, 370, 371, 372, 374, 375, 376, 377, 378, 379, 489, 545, 546, 552, 553
+];
+const kinds125: readonly number[] = [490, 491];
+const kinds126: readonly number[] = [493, 494];
+const kinds127: readonly number[] = [275];
+const kinds128: readonly number[] = [496, 497];
+const kinds129: readonly number[] = [262];
+const kinds130: readonly number[] = [499, 500];
+const kinds131: readonly number[] = [119, 120, 131, 132];
+const kinds132: readonly number[] = [179];
+const kinds133: readonly number[] = [103, 182, 526, 527];
+const kinds134: readonly number[] = [528, 529];
+const kinds135: readonly number[] = [185, 186, 187];
+const kinds136: readonly number[] = [188, 189];
+const kinds137: readonly number[] = [113, 156, 382, 383, 384, 385, 386, 387, 388, 392, 393, 394, 395, 396, 540];
+const kinds138: readonly number[] = [197, 198, 199];
+const kinds139: readonly number[] = [482];
+const kinds140: readonly number[] = [186, 187];
+const kinds141: readonly number[] = [1, 197, 198, 199];
+const kinds142: readonly number[] = [9, 143];
+const kinds143: readonly number[] = [1, 210, 211, 212, 213];
+const kinds144: readonly number[] = [230, 231];
+const kinds145: readonly number[] = [
+	1, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 291, 325, 327, 328, 331, 332, 335, 336,
+	338, 342, 344, 346
+];
+const kinds146: readonly number[] = [284];
+export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
+	switch (kind) {
+		case 253:
+			switch (slot) {
+				case 'shebangDirective':
+					return kinds0;
+				case 'topLevelItems':
+					return kinds1;
+				default:
+					return [];
+			}
+		case 255:
+			switch (slot) {
+				case 'statement':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 256:
+			switch (slot) {
+				case 'name':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 257:
+			switch (slot) {
+				case 'content':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 258:
+			switch (slot) {
+				case 'operator':
+					return kinds5;
+				case 'attributes':
+					return kinds6;
+				default:
+					return [];
+			}
+		case 259:
+			switch (slot) {
+				case 'name':
+					return kinds7;
+				case 'attributeArgumentList':
+					return kinds8;
+				default:
+					return [];
+			}
+		case 260:
+			switch (slot) {
+				case 'attributeArguments':
+					return kinds9;
+				default:
+					return [];
+			}
+		case 261:
+			switch (slot) {
+				case 'attributeArgumentArm':
+					return kinds10;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 262:
+			switch (slot) {
+				case 'attributeTargetSpecifier':
+					return kinds12;
+				case 'attributes':
+					return kinds6;
+				default:
+					return [];
+			}
+		case 265:
+			switch (slot) {
+				case 'name':
+					return kinds7;
+				case 'body':
+					return kinds13;
+				case 'terminator':
+					return kinds14;
+				default:
+					return [];
+			}
+		case 266:
+		case 308:
+			switch (slot) {
+				case 'name':
+					return kinds7;
+				default:
+					return [];
+			}
+		case 268:
+		case 270:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'name':
+					return kinds3;
+				case 'elements':
+					return kinds17;
+				case 'typeParameterConstraintsClauses':
+					return kinds18;
+				case 'declarationListBody':
+					return kinds19;
+				default:
+					return [];
+			}
+		case 274:
+			switch (slot) {
+				case 'elements':
+					return kinds20;
+				default:
+					return [];
+			}
+		case 275:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'name':
+					return kinds3;
+				case 'value':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 276:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'name':
+					return kinds3;
+				case 'typeParameters':
+					return kinds21;
+				case 'baseList':
+					return kinds22;
+				case 'typeParameterConstraintsClauses':
+					return kinds18;
+				case 'declarationListBody':
+					return kinds19;
+				default:
+					return [];
+			}
+		case 278:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				case 'typeParameters':
+					return kinds21;
+				case 'parameters':
+					return kinds24;
+				case 'typeParameterConstraintsClauses':
+					return kinds18;
+				default:
+					return [];
+			}
+		case 280:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'operator':
+					return kinds25;
+				case 'name':
+					return kinds3;
+				case 'elements':
+					return kinds26;
+				case 'recordBase':
+					return kinds27;
+				case 'typeParameterConstraintsClauses':
+					return kinds18;
+				case 'declarationListBody':
+					return kinds19;
+				default:
+					return [];
+			}
+		case 284:
+			switch (slot) {
+				case 'type':
+					return kinds7;
+				case 'argumentList':
+					return kinds28;
+				default:
+					return [];
+			}
+		case 286:
+			switch (slot) {
+				case 'typeParameters':
+					return kinds21;
+				default:
+					return [];
+			}
+		case 287:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'operator':
+					return kinds29;
+				case 'name':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 288:
+			switch (slot) {
+				case 'types':
+					return kinds22;
+				default:
+					return [];
+			}
+		case 289:
+			switch (slot) {
+				case 'identifier':
+					return kinds3;
+				case 'typeParameterConstraints':
+					return kinds30;
+				default:
+					return [];
+			}
+		case 292:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'type':
+					return kinds23;
+				case 'explicitInterfaceSpecifier':
+					return kinds7;
+				case 'operator':
+					return kinds31;
+				case 'parameters':
+					return kinds24;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 293:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'operator':
+					return kinds33;
+				case 'elements':
+					return kinds34;
+				case 'type':
+					return kinds23;
+				case 'parameters':
+					return kinds24;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 294:
+		case 487:
+			switch (slot) {
+				case 'declarations':
+					return kinds13;
+				default:
+					return [];
+			}
+		case 296:
+		case 302:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'variableDeclaration':
+					return kinds35;
+				default:
+					return [];
+			}
+		case 297:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'name':
+					return kinds3;
+				case 'parameters':
+					return kinds24;
+				case 'constructorInitializer':
+					return kinds36;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 299:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'name':
+					return kinds3;
+				case 'parameters':
+					return kinds24;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 300:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'returns':
+					return kinds23;
+				case 'explicitInterfaceSpecifier':
+					return kinds7;
+				case 'name':
+					return kinds3;
+				case 'typeParameters':
+					return kinds21;
+				case 'parameters':
+					return kinds24;
+				case 'typeParameterConstraintsClauses':
+					return kinds18;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 301:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'type':
+					return kinds23;
+				case 'explicitInterfaceSpecifier':
+					return kinds7;
+				case 'name':
+					return kinds3;
+				case 'accessors':
+					return kinds37;
+				default:
+					return [];
+			}
+		case 303:
+			switch (slot) {
+				case 'accessorDeclarations':
+					return kinds38;
+				default:
+					return [];
+			}
+		case 304:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'name':
+					return kinds39;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 305:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'type':
+					return kinds23;
+				case 'explicitInterfaceSpecifier':
+					return kinds7;
+				case 'parameters':
+					return kinds24;
+				case 'accessors':
+					return kinds37;
+				case 'value':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 306:
+		case 309:
+			switch (slot) {
+				case 'elements':
+					return kinds24;
+				default:
+					return [];
+			}
+		case 307:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'type':
+					return kinds23;
+				case 'explicitInterfaceSpecifier':
+					return kinds7;
+				case 'name':
+					return kinds3;
+				case 'content':
+					return kinds40;
+				default:
+					return [];
+			}
+		case 310:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'mode':
+					return kinds41;
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 311:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 312:
+			switch (slot) {
+				case 'operator':
+					return kinds42;
+				case 'argumentList':
+					return kinds28;
+				default:
+					return [];
+			}
+		case 313:
+		case 323:
+		case 477:
+		case 616:
+			switch (slot) {
+				case 'arguments':
+					return kinds28;
+				default:
+					return [];
+			}
+		case 314:
+			switch (slot) {
+				case 'elements':
+					return kinds43;
+				default:
+					return [];
+			}
+		case 315:
+		case 562:
+			switch (slot) {
+				case 'name':
+					return kinds3;
+				case 'modifier':
+					return kinds44;
+				case 'content':
+					return kinds45;
+				default:
+					return [];
+			}
+		case 316:
+			switch (slot) {
+				case 'statements':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 317:
+		case 358:
+		case 360:
+		case 364:
+		case 368:
+		case 383:
+		case 418:
+		case 421:
+		case 433:
+		case 434:
+		case 435:
+		case 442:
+		case 461:
+		case 462:
+		case 471:
+		case 472:
+		case 473:
+		case 493:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 319:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'variableDeclarators':
+					return kinds46;
+				default:
+					return [];
+			}
+		case 320:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'usingVariableDeclarators':
+					return kinds47;
+				default:
+					return [];
+			}
+		case 321:
+			switch (slot) {
+				case 'content':
+					return kinds48;
+				case 'bracketedArgumentList':
+					return kinds28;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 322:
+			switch (slot) {
+				case 'name':
+					return kinds3;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 325:
+			switch (slot) {
+				case 'alias':
+					return kinds3;
+				case 'name':
+					return kinds49;
+				default:
+					return [];
+			}
+		case 327:
+			switch (slot) {
+				case 'qualifier':
+					return kinds7;
+				case 'name':
+					return kinds49;
+				default:
+					return [];
+			}
+		case 328:
+			switch (slot) {
+				case 'identifier':
+					return kinds3;
+				case 'typeArgumentList':
+					return kinds50;
+				default:
+					return [];
+			}
+		case 332:
+			switch (slot) {
+				case 'type':
+					return kinds51;
+				case 'rank':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 334:
+		case 463:
+			switch (slot) {
+				case 'expressions':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 335:
+			switch (slot) {
+				case 'type':
+					return kinds52;
+				default:
+					return [];
+			}
+		case 336:
+			switch (slot) {
+				case 'type':
+					return kinds53;
+				default:
+					return [];
+			}
+		case 338:
+			switch (slot) {
+				case 'callingConvention':
+					return kinds54;
+				case 'functionPointerParameters':
+					return kinds55;
+				case 'returns':
+					return kinds23;
+				default:
+					return [];
+			}
+		case 339:
+			switch (slot) {
+				case 'callingConventionArm':
+					return kinds56;
+				default:
+					return [];
+			}
+		case 340:
+			switch (slot) {
+				case 'operator':
+					return kinds44;
+				case 'type':
+					return kinds57;
+				default:
+					return [];
+			}
+		case 342:
+		case 386:
+		case 465:
+		case 469:
+		case 470:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				default:
+					return [];
+			}
+		case 344:
+			switch (slot) {
+				case 'type':
+					return kinds58;
+				default:
+					return [];
+			}
+		case 346:
+			switch (slot) {
+				case 'tupleElements':
+					return kinds59;
+				default:
+					return [];
+			}
+		case 347:
+		case 367:
+		case 464:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 350:
+			switch (slot) {
+				case 'operator':
+					return kinds60;
+				case 'block':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 352:
+			switch (slot) {
+				case 'body':
+					return kinds2;
+				case 'condition':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 354:
+			switch (slot) {
+				case 'expressionStatementExpression':
+					return kinds61;
+				default:
+					return [];
+			}
+		case 355:
+			switch (slot) {
+				case 'variableDeclaration':
+					return kinds35;
+				case 'statement':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 356:
+			switch (slot) {
+				case 'initializer':
+					return kinds62;
+				case 'condition':
+				case 'updates':
+					return kinds11;
+				case 'body':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 359:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				case 'statement':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 362:
+			switch (slot) {
+				case 'switchSections':
+					return kinds63;
+				default:
+					return [];
+			}
+		case 363:
+			switch (slot) {
+				case 'switchSectionCase':
+					return kinds64;
+				case 'statements':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 365:
+			switch (slot) {
+				case 'body':
+					return kinds2;
+				case 'catchClauses':
+					return kinds65;
+				case 'finallyClause':
+					return kinds66;
+				default:
+					return [];
+			}
+		case 366:
+			switch (slot) {
+				case 'elements':
+					return kinds67;
+				case 'body':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 369:
+		case 370:
+			switch (slot) {
+				case 'block':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 371:
+			switch (slot) {
+				case 'content':
+					return kinds68;
+				case 'body':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 372:
+			switch (slot) {
+				case 'content':
+					return kinds69;
+				case 'right':
+					return kinds11;
+				case 'body':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 374:
+			switch (slot) {
+				case 'operator':
+					return kinds70;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 375:
+			switch (slot) {
+				case 'identifier':
+					return kinds3;
+				case 'statement':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 376:
+			switch (slot) {
+				case 'condition':
+					return kinds11;
+				case 'consequence':
+				case 'alternative':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 377:
+			switch (slot) {
+				case 'condition':
+					return kinds11;
+				case 'body':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 378:
+			switch (slot) {
+				case 'modifiers':
+					return kinds16;
+				case 'variableDeclaration':
+					return kinds35;
+				default:
+					return [];
+			}
+		case 379:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				case 'typeParameters':
+					return kinds21;
+				case 'parameters':
+					return kinds24;
+				case 'typeParameterConstraintsClauses':
+					return kinds18;
+				case 'body':
+					return kinds32;
+				default:
+					return [];
+			}
+		case 382:
+			switch (slot) {
+				case 'pattern':
+					return kinds71;
+				case 'variableDesignation':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 384:
+		case 393:
+		case 540:
+			switch (slot) {
+				case 'pattern':
+					return kinds71;
+				default:
+					return [];
+			}
+		case 385:
+			switch (slot) {
+				case 'variableDesignation':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 387:
+			switch (slot) {
+				case 'elements':
+					return kinds73;
+				case 'variableDesignation':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 388:
+			switch (slot) {
+				case 'type':
+					return kinds74;
+				case 'positionalPatternClause':
+					return kinds75;
+				case 'propertyPatternClause':
+					return kinds76;
+				case 'variableDesignation':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 389:
+		case 390:
+			switch (slot) {
+				case 'subpatterns':
+					return kinds77;
+				default:
+					return [];
+			}
+		case 391:
+			switch (slot) {
+				case 'subpatternArm':
+					return kinds78;
+				case 'pattern':
+					return kinds71;
+				default:
+					return [];
+			}
+		case 392:
+			switch (slot) {
+				case 'operator':
+					return kinds79;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 394:
+		case 395:
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return kinds71;
+				default:
+					return [];
+			}
+		case 396:
+			switch (slot) {
+				case 'type':
+					return kinds74;
+				case 'variableDesignation':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 397:
+			switch (slot) {
+				case 'content':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 398:
+			switch (slot) {
+				case 'variableDesignations':
+					return kinds72;
+				default:
+					return [];
+			}
+		case 403:
+			switch (slot) {
+				case 'left':
+					return kinds80;
+				case 'operator':
+					return kinds81;
+				case 'right':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 404:
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return kinds11;
+				case 'operator':
+					return kinds82;
+				default:
+					return [];
+			}
+		case 405:
+			switch (slot) {
+				case 'expression':
+					return kinds83;
+				case 'operator':
+					return kinds84;
+				default:
+					return [];
+			}
+		case 406:
+			switch (slot) {
+				case 'operator':
+					return kinds85;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 407:
+			switch (slot) {
+				case 'expression':
+					return kinds86;
+				default:
+					return [];
+			}
+		case 408:
+			switch (slot) {
+				case 'fromClause':
+					return kinds87;
+				case 'queryClauses':
+					return kinds88;
+				case 'selectOrGroupClause':
+					return kinds89;
+				case 'queryBodyGroups':
+					return kinds90;
+				default:
+					return [];
+			}
+		case 409:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 412:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'name':
+					return kinds3;
+				case 'source':
+				case 'left':
+				case 'right':
+					return kinds11;
+				case 'joinIntoClause':
+					return kinds91;
+				default:
+					return [];
+			}
+		case 415:
+			switch (slot) {
+				case 'identifier':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 416:
+		case 468:
+			switch (slot) {
+				case 'identifier':
+					return kinds3;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 417:
+			switch (slot) {
+				case 'orderings':
+					return kinds92;
+				default:
+					return [];
+			}
+		case 420:
+			switch (slot) {
+				case 'expression1':
+				case 'expression2':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 422:
+			switch (slot) {
+				case 'condition':
+				case 'consequence':
+				case 'alternative':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 423:
+			switch (slot) {
+				case 'condition':
+					return kinds83;
+				case 'content':
+					return kinds93;
+				default:
+					return [];
+			}
+		case 424:
+		case 425:
+			switch (slot) {
+				case 'left':
+					return kinds11;
+				case 'right':
+					return kinds23;
+				default:
+					return [];
+			}
+		case 426:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				case 'pattern':
+					return kinds71;
+				default:
+					return [];
+			}
+		case 427:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'value':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 428:
+			switch (slot) {
+				case 'operator':
+					return kinds60;
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 429:
+			switch (slot) {
+				case 'function':
+					return kinds83;
+				case 'arguments':
+					return kinds28;
+				default:
+					return [];
+			}
+		case 430:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				case 'switchExpressionArms':
+					return kinds94;
+				default:
+					return [];
+			}
+		case 432:
+			switch (slot) {
+				case 'pattern':
+					return kinds71;
+				case 'whenClause':
+				case 'expression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 436:
+			switch (slot) {
+				case 'expression':
+					return kinds83;
+				case 'subscript':
+					return kinds28;
+				default:
+					return [];
+			}
+		case 437:
+			switch (slot) {
+				case 'interpolatedStringContents':
+					return kinds95;
+				case 'interpolatedVerbatimStringContents':
+				case 'interpolatedRawStringContents':
+					return kinds96;
+				case 'interpolationRegularStart':
+				case 'interpolationVerbatimStart':
+				case 'interpolationRawStart':
+					return kinds97;
+				case 'interpolationStartQuote':
+				case 'interpolationEndQuote':
+					return kinds98;
+				default:
+					return [];
+			}
+		case 441:
+			switch (slot) {
+				case 'interpolationOpenBrace':
+				case 'interpolationCloseBrace':
+					return kinds99;
+				case 'expression':
+				case 'interpolationAlignmentClause':
+					return kinds11;
+				case 'interpolationFormatClause':
+					return kinds100;
+				default:
+					return [];
+			}
+		case 444:
+			switch (slot) {
+				case 'expression':
+					return kinds101;
+				case 'operator':
+					return kinds102;
+				case 'name':
+					return kinds49;
+				default:
+					return [];
+			}
+		case 445:
+			switch (slot) {
+				case 'name':
+					return kinds49;
+				default:
+					return [];
+			}
+		case 446:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'arguments':
+					return kinds103;
+				case 'initializer':
+					return kinds104;
+				default:
+					return [];
+			}
+		case 447:
+			switch (slot) {
+				case 'nonLvalueExpression':
+					return kinds105;
+				default:
+					return [];
+			}
+		case 448:
+			switch (slot) {
+				case 'lvalueExpression':
+					return kinds106;
+				default:
+					return [];
+			}
+		case 449:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'type':
+					return kinds23;
+				case 'parameters':
+					return kinds107;
+				case 'body':
+					return kinds108;
+				default:
+					return [];
+			}
+		case 452:
+		case 475:
+			switch (slot) {
+				case 'type':
+					return kinds109;
+				case 'initializerExpression':
+					return kinds104;
+				default:
+					return [];
+			}
+		case 453:
+			switch (slot) {
+				case 'parameters':
+					return kinds110;
+				case 'block':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 454:
+			switch (slot) {
+				case 'anonymousObjectMemberDeclarators':
+					return kinds111;
+				default:
+					return [];
+			}
+		case 456:
+		case 458:
+			switch (slot) {
+				case 'initializerExpression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 457:
+			switch (slot) {
+				case 'argumentList':
+					return kinds28;
+				case 'initializerExpression':
+					return kinds104;
+				default:
+					return [];
+			}
+		case 459:
+			switch (slot) {
+				case 'collectionElements':
+					return kinds112;
+				default:
+					return [];
+			}
+		case 460:
+			switch (slot) {
+				case 'content':
+					return kinds112;
+				default:
+					return [];
+			}
+		case 466:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				case 'withInitializers':
+					return kinds113;
+				default:
+					return [];
+			}
+		case 474:
+			switch (slot) {
+				case 'value':
+					return kinds11;
+				case 'type':
+					return kinds23;
+				default:
+					return [];
+			}
+		case 476:
+			switch (slot) {
+				case 'expression1':
+					return kinds11;
+				case 'expression2':
+					return kinds86;
+				default:
+					return [];
+			}
+		case 479:
+			switch (slot) {
+				case 'content':
+					return kinds114;
+				default:
+					return [];
+			}
+		case 482:
+			switch (slot) {
+				case 'elements':
+					return kinds115;
+				case 'stringLiteralEncoding':
+					return kinds116;
+				default:
+					return [];
+			}
+		case 484:
+			switch (slot) {
+				case 'rawStringStart':
+					return kinds117;
+				case 'rawStringContent':
+					return kinds118;
+				case 'rawStringEnd':
+					return kinds119;
+				case 'rawStringLiteralText':
+					return kinds120;
+				default:
+					return [];
+			}
+		case 486:
+		case 488:
+			switch (slot) {
+				case 'condition':
+					return kinds121;
+				case 'preprocIfText2':
+					return kinds122;
+				case 'declarations':
+					return kinds13;
+				case 'alternative':
+					return kinds123;
+				default:
+					return [];
+			}
+		case 489:
+		case 491:
+			switch (slot) {
+				case 'condition':
+					return kinds121;
+				case 'preprocIfText2':
+					return kinds122;
+				case 'elements':
+					return kinds124;
+				case 'alternative':
+					return kinds125;
+				default:
+					return [];
+			}
+		case 490:
+			switch (slot) {
+				case 'elements':
+					return kinds124;
+				default:
+					return [];
+			}
+		case 492:
+		case 494:
+			switch (slot) {
+				case 'condition':
+					return kinds121;
+				case 'preprocIfText2':
+					return kinds122;
+				case 'expression':
+					return kinds11;
+				case 'alternative':
+					return kinds126;
+				default:
+					return [];
+			}
+		case 495:
+		case 497:
+			switch (slot) {
+				case 'condition':
+					return kinds121;
+				case 'preprocIfText2':
+					return kinds122;
+				case 'enumMemberDeclaration':
+					return kinds127;
+				case 'alternative':
+					return kinds128;
+				default:
+					return [];
+			}
+		case 496:
+			switch (slot) {
+				case 'enumMemberDeclaration':
+					return kinds127;
+				default:
+					return [];
+			}
+		case 498:
+		case 500:
+			switch (slot) {
+				case 'condition':
+					return kinds121;
+				case 'preprocIfText2':
+					return kinds122;
+				case 'attributeList':
+					return kinds129;
+				case 'alternative':
+					return kinds130;
+				default:
+					return [];
+			}
+		case 499:
+			switch (slot) {
+				case 'attributeList':
+					return kinds129;
+				default:
+					return [];
+			}
+		case 502:
+			switch (slot) {
+				case 'preprocExpression':
+					return kinds121;
+				default:
+					return [];
+			}
+		case 503:
+			switch (slot) {
+				case 'argument':
+					return kinds121;
+				default:
+					return [];
+			}
+		case 504:
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return kinds121;
+				case 'operator':
+					return kinds131;
+				default:
+					return [];
+			}
+		case 505:
+		case 506:
+			switch (slot) {
+				case 'content':
+					return kinds132;
+				case 'preprocIfText2':
+					return kinds122;
+				default:
+					return [];
+			}
+		case 507:
+			switch (slot) {
+				case 'content':
+					return kinds133;
+				case 'preprocIfText2':
+					return kinds122;
+				default:
+					return [];
+			}
+		case 508:
+			switch (slot) {
+				case 'content':
+					return kinds134;
+				case 'preprocIfText2':
+					return kinds122;
+				default:
+					return [];
+			}
+		case 509:
+			switch (slot) {
+				case 'setting':
+					return kinds135;
+				case 'target':
+					return kinds136;
+				case 'preprocIfText2':
+					return kinds122;
+				default:
+					return [];
+			}
+		case 510:
+		case 511:
+		case 512:
+		case 513:
+			switch (slot) {
+				case 'preprocArg':
+					return kinds132;
+				case 'preprocIfText2':
+					return kinds122;
+				default:
+					return [];
+			}
+		case 514:
+			switch (slot) {
+				case 'items':
+					return kinds6;
+				default:
+					return [];
+			}
+		case 515:
+			switch (slot) {
+				case 'items':
+					return kinds20;
+				default:
+					return [];
+			}
+		case 517:
+			switch (slot) {
+				case 'items':
+					return kinds28;
+				default:
+					return [];
+			}
+		case 518:
+			switch (slot) {
+				case 'contents':
+					return kinds62;
+				default:
+					return [];
+			}
+		case 519:
+			switch (slot) {
+				case 'items':
+					return kinds137;
+				default:
+					return [];
+			}
+		case 520:
+			switch (slot) {
+				case 'items':
+					return kinds77;
+				default:
+					return [];
+			}
+		case 521:
+			switch (slot) {
+				case 'items':
+					return kinds94;
+				default:
+					return [];
+			}
+		case 522:
+			switch (slot) {
+				case 'items':
+					return kinds111;
+				default:
+					return [];
+			}
+		case 523:
+			switch (slot) {
+				case 'items':
+					return kinds112;
+				default:
+					return [];
+			}
+		case 524:
+			switch (slot) {
+				case 'items':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 525:
+			switch (slot) {
+				case 'items':
+					return kinds113;
+				default:
+					return [];
+			}
+		case 526:
+			switch (slot) {
+				case 'integerLiteral':
+					return kinds138;
+				case 'stringLiteral':
+					return kinds139;
+				default:
+					return [];
+			}
+		case 527:
+			switch (slot) {
+				case 'startLine':
+				case 'startCharacter':
+				case 'endLine':
+				case 'endCharacter':
+				case 'characterOffset':
+					return kinds138;
+				case 'stringLiteral':
+					return kinds139;
+				default:
+					return [];
+			}
+		case 528:
+			switch (slot) {
+				case 'operator':
+					return kinds140;
+				case 'elements':
+					return kinds141;
+				default:
+					return [];
+			}
+		case 529:
+			switch (slot) {
+				case 'fileName':
+				case 'guid':
+				case 'checksum':
+					return kinds139;
+				default:
+					return [];
+			}
+		case 530:
+			switch (slot) {
+				case 'name':
+					return kinds3;
+				case 'operator':
+					return kinds142;
+				default:
+					return [];
+			}
+		case 531:
+			switch (slot) {
+				case 'accessors':
+					return kinds38;
+				case 'value':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 532:
+			switch (slot) {
+				case 'elements':
+					return kinds143;
+				default:
+					return [];
+			}
+		case 533:
+			switch (slot) {
+				case 'type':
+					return kinds23;
+				case 'left':
+					return kinds48;
+				default:
+					return [];
+			}
+		case 534:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				case 'identifier':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 535:
+			switch (slot) {
+				case 'identifier':
+					return kinds3;
+				case 'queryClauses':
+					return kinds88;
+				case 'selectOrGroupClause':
+					return kinds89;
+				default:
+					return [];
+			}
+		case 536:
+			switch (slot) {
+				case 'name':
+					return kinds3;
+				case 'value':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 544:
+			switch (slot) {
+				case 'expression':
+					return kinds11;
+				case 'direction':
+					return kinds144;
+				default:
+					return [];
+			}
+		case 545:
+			switch (slot) {
+				case 'value':
+					return kinds11;
+				case 'body':
+					return kinds63;
+				default:
+					return [];
+			}
+		case 546:
+			switch (slot) {
+				case 'value':
+					return kinds28;
+				case 'body':
+					return kinds63;
+				default:
+					return [];
+			}
+		case 551:
+			switch (slot) {
+				case 'content':
+					return kinds145;
+				default:
+					return [];
+			}
+		case 552:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'name':
+					return kinds3;
+				case 'baseList':
+					return kinds22;
+				case 'body':
+					return kinds20;
+				case 'terminator':
+					return kinds14;
+				default:
+					return [];
+			}
+		case 553:
+			switch (slot) {
+				case 'attributeLists':
+					return kinds15;
+				case 'modifiers':
+					return kinds16;
+				case 'name':
+					return kinds3;
+				case 'baseList':
+					return kinds22;
+				default:
+					return [];
+			}
+		case 554:
+			switch (slot) {
+				case 'body':
+					return kinds13;
+				case 'terminator':
+					return kinds14;
+				default:
+					return [];
+			}
+		case 557:
+			switch (slot) {
+				case 'types':
+					return kinds23;
+				default:
+					return [];
+			}
+		case 558:
+			switch (slot) {
+				case 'names':
+					return kinds7;
+				default:
+					return [];
+			}
+		case 559:
+			switch (slot) {
+				case 'primaryConstructorBaseType':
+					return kinds146;
+				case 'names':
+					return kinds7;
+				default:
+					return [];
+			}
+		case 560:
+			switch (slot) {
+				case 'name':
+					return kinds3;
+				case 'type':
+					return kinds23;
+				default:
+					return [];
+			}
+		case 561:
+			switch (slot) {
+				case 'pattern':
+					return kinds71;
+				case 'whenClause':
+					return kinds11;
+				default:
+					return [];
+			}
+		default:
+			return [];
 	}
 };
 

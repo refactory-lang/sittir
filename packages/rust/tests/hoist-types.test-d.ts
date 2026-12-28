@@ -13,7 +13,7 @@ type Equals<A, B> = (<X>() => X extends A ? 1 : 2) extends <X>() => X extends B 
 function expectTrue<_T extends true>(): void {}
 
 export function chainOfTwoReadsAsItsElements(): void {
-	expectTrue<Equals<ReturnType<T.FunctionItem['typeParameters']>, NonEmptyArray<T.AttributedTypeParameter> | undefined>>();
+	expectTrue<Equals<ReturnType<T.FunctionItem['typeParameters']>, readonly T.AttributedTypeParameter[]>>();
 	expectTrue<Equals<ReturnType<T.TypeParameters['elements']>, NonEmptyArray<T.AttributedTypeParameter>>>();
 	expectTrue<Equals<ReturnType<T.CallExpression['arguments']>, readonly T.Argument[]>>();
 }
@@ -28,6 +28,14 @@ export function externModifierReadsItsAbi(): void {
 
 export function wrapperWithAReceiverFormKeepsTheForm(): void {
 	expectTrue<Equals<ReturnType<T.FunctionItem['parameters']>, T.ParametersElements | T.ParametersElementsReceiver | readonly never[] | undefined>>();
+}
+
+export function aDraftReadsALeftOutListAsItsNodeDoes(fn: T.FunctionItem.Bound): void {
+	fn.$withEdits((draft) => {
+		expectTrue<undefined extends typeof draft.typeParameters ? false : true>();
+		draft.typeParameters.push('T');
+		draft.typeParameters = undefined;
+	});
 }
 
 type ArgumentAttributeItems = NonNullable<T.Argument.Config>['attributeItems'];

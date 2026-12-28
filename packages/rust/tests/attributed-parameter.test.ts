@@ -11,13 +11,13 @@ const attribute = (path: string) => ({ $path: 'attribute', path });
 describe("a parameter's attributes are a list, read and built through its attributed parameter", () => {
 	it("reads a parameter's attribute as a one-element list", () => {
 		expect(JSON.stringify(readOf('fn g(#[cfg(x)] y: u8) {}\n'))).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.function","name":"g","parameters":[{"$path":"declaration.parameter","name":"y","type":"u8","attributes":[{"$path":"attribute","path":"cfg","tokens":{"$path":"macro.group.paren","tokens":["x"]}}]}],"statements":[],"bounds":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.function","name":"g","typeParameters":[],"parameters":[{"$path":"declaration.parameter","name":"y","type":"u8","attributes":[{"$path":"attribute","path":"cfg","tokens":{"$path":"macro.group.paren","tokens":["x"]}}]}],"statements":[],"bounds":[]}]}'
 		);
 	});
 
 	it("reads a receiver's attribute as a one-element list", () => {
 		expect(JSON.stringify(readOf('impl S { fn f(#[a] &self) {} }\n'))).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.extension","typeParameters":[],"type":"S","members":[{"$path":"declaration.member.method","name":"f","receiver":{"$path":"declaration.parameter.receiver","$modifiers":["reference"],"attributes":[{"$path":"attribute","path":"a"}]},"parameters":[],"statements":[],"bounds":[]}],"bounds":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.extension","typeParameters":[],"type":"S","members":[{"$path":"declaration.member.method","name":"f","typeParameters":[],"receiver":{"$path":"declaration.parameter.receiver","$modifiers":["reference"],"attributes":[{"$path":"attribute","path":"a"}]},"parameters":[],"statements":[],"bounds":[]}],"bounds":[]}]}'
 		);
 	});
 
@@ -54,7 +54,7 @@ describe("a parameter's attributes are a list, read and built through its attrib
 		['type F = Fn(#[a] KindId);\n', [typed('KindId')]],
 		['type F = fn(KindId, #[a] x::Y);\n', ['KindId', typed({ $path: 'identifier.qualified', qualifier: 'x', name: 'Y' })]],
 		['type F = fn(#[a] _, u8);\n', [typed('_'), 'u8']],
-		['type F = fn(#[a] x: u8, y: u8);\n', [{ ...typed('u8'), name: 'x' }, { $path: 'declaration.parameter', name: 'y', type: 'u8' }]],
+		['type F = fn(#[a] x: u8, y: u8);\n', [{ ...typed('u8'), name: 'x' }, { $path: 'declaration.parameter', name: 'y', type: 'u8', attributes: [] }]],
 		['type F = fn(u8, #[a] ...);\n', ['u8', { $path: 'declaration.parameter.variadic', attributes: [attribute('a')] }]],
 		['trait T {\n    fn f(#[a] u8, u8);\n}\n', [typed('u8'), 'u8']]
 	] as const)('reads an attributed parameter with no name as its type and attributes, and one without attributes as its type: %j', (source, parameters) => {

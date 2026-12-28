@@ -39,8 +39,11 @@ export function buildCapture(value: Admit<T.ImmediateIdentifier>): T.Capture.Bou
 }
 
 export function buildString(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildString(args[0] as Parameters<typeof _buildString>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildString(undefined as unknown as Parameters<typeof _buildString>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -68,8 +71,11 @@ function _buildString(value?: Admit<T.StringContent>): T.String.Bound {
 }
 
 export function buildImmediateString(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImmediateString(args[0] as Parameters<typeof _buildImmediateString>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildImmediateString(undefined as unknown as Parameters<typeof _buildImmediateString>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -413,6 +419,17 @@ export function groupAt(_kind: number, _slot: string): string | undefined {
 
 export function listAt(_kind: number, _slot: string): number | undefined {
 	return undefined;
+}
+
+export function readsAsList(kind: number, slot: string): boolean {
+	switch (kind) {
+		case 40 /* String */:
+		case 41 /* ImmediateString */:
+			return slot === 'stringContent';
+		case 52 /* Predicate */:
+			return slot === 'parameters';
+	}
+	return false;
 }
 
 export function clearCrossed(_kind: number, _slot: string, _clear: (slot: string) => void): void {}

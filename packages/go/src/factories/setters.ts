@@ -901,10 +901,7 @@ function withFunctionDeclaration(node: object, setter: string, args: readonly un
 						},
 						(
 							value?: Admit<
-								| {
-										readonly $type: TSKindId.ParameterList;
-										readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-								  }
+								| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 								| {
 										readonly $type: TSKindId.ParameterDeclaration;
 										readonly names: () => readonly [];
@@ -1285,10 +1282,7 @@ function withMethodDeclaration(node: object, setter: string, args: readonly unkn
 						},
 						(
 							value?: Admit<
-								| {
-										readonly $type: TSKindId.ParameterList;
-										readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-								  }
+								| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 								| {
 										readonly $type: TSKindId.ParameterDeclaration;
 										readonly names: () => readonly [];
@@ -2759,10 +2753,7 @@ function withMethodElem(node: object, setter: string, args: readonly unknown[]):
 						},
 						(
 							value?: Admit<
-								| {
-										readonly $type: TSKindId.ParameterList;
-										readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-								  }
+								| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 								| {
 										readonly $type: TSKindId.ParameterDeclaration;
 										readonly names: () => readonly [];
@@ -3001,10 +2992,7 @@ function withFunctionType(node: object, setter: string, args: readonly unknown[]
 						},
 						(
 							value?: Admit<
-								| {
-										readonly $type: TSKindId.ParameterList;
-										readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-								  }
+								| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 								| {
 										readonly $type: TSKindId.ParameterDeclaration;
 										readonly names: () => readonly [];
@@ -6021,10 +6009,7 @@ function withFuncLiteral(node: object, setter: string, args: readonly unknown[])
 						},
 						(
 							value?: Admit<
-								| {
-										readonly $type: TSKindId.ParameterList;
-										readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-								  }
+								| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 								| {
 										readonly $type: TSKindId.ParameterDeclaration;
 										readonly names: () => readonly [];

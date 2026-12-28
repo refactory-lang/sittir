@@ -53,6 +53,9 @@ export interface QuerySlotModifiers {
 /** What the accessor of `slot` on a node of `kind` reads through; `undefined` where it returns what the slot holds. */
 export type QuerySlotPaths = (kind: number, slot: string) => QuerySlotPath | undefined;
 
+/** The kinds of the nodes and keywords the accessor of `slot` on a node of `kind` can give; none where the slot holds only texts, or `kind` has no such slot. */
+export type QuerySlotKinds = (kind: number, slot: string) => readonly number[];
+
 /** What a language reads at or under a vocabulary path. */
 export interface QueryPath {
 	/** The kinds of the nodes read there. */
@@ -113,8 +116,20 @@ export interface TextRef {
 	match(pattern: RegExp): Cond;
 }
 
-/** One slot of a `where` recorder. A comparison holds when some value in the slot has the text or matches, or carries the modifier. */
-export interface SlotRef<F extends string = never> extends TextRef, Counted {
+/** One slot of a `where` recorder, whose items are `Item`. A comparison holds when some value in the slot has the text or matches, or carries the modifier. */
+export interface SlotRef<F extends string = never, Item = never> extends TextRef, Counted {
+	/**
+	 * Holds when the slot has an item, or, given `condition`, when one item meets all of it. `p.ps.some(a).and(p.ps.some(b))` can
+	 * be met by two items; `p.ps.some((p) => a(p).and(b(p)))` asks for one that meets both.
+	 *
+	 * @param condition - Records the condition on an item. It runs once for each kind the item can be, which can be dozens, so it
+	 * must only record. It can read a slot that any kind the item can be has. The
+	 * condition is about the items that have the slots it reads: `p.name.eq('x').not()` asks for a name other than `x`, and an
+	 * item without a name doesn't meet it. An `or` is met by either side alone.
+	 * @throws When `condition` returns anything but a recorded condition, reads a slot or a modifier no kind the slot holds has, or
+	 * asks for slots that no one kind has together.
+	 */
+	some(condition?: (item: ItemRecorder<Item>) => Cond): Cond;
 	/**
 	 * The one value at `index`, counted from the end when negative, as an array's `at` counts. A comparison on it fails where the
 	 * slot holds no value there.
@@ -148,17 +163,27 @@ type HintsOrNone<N> = N extends unknown ? ([SlotHintsOf<N>] extends [never] ? {}
 /** The slots of a parsed node type, by accessor name. Over a union, only the slots every member has. */
 export type SlotNameOf<N> = keyof HintsOrNone<N> & string;
 
-type SlotRefOf<N, S> = N extends unknown
-	? S extends keyof CountedHintOf<N>
-		? PresenceRef
-		: S extends keyof SlotHintsOf<N>
-			? SlotHintsOf<N>[S] extends SlotHint<infer I, boolean, boolean, unknown>
-				? IsBooleanKeyword<NonNullable<I>> extends true
-					? PresenceRef
-					: SlotRef<SlotModifierNameOf<N, S>>
-				: SlotRef<SlotModifierNameOf<N, S>>
-			: never
-	: never;
+type AnySlotNameOf<N> = N extends unknown ? SlotNameOf<N> : never;
+
+type HoldsPresence<N, S> = S extends keyof CountedHintOf<N>
+	? true
+	: S extends keyof SlotHintsOf<N>
+		? SlotHintsOf<N>[S] extends SlotHint<infer I, boolean, boolean, unknown>
+			? IsBooleanKeyword<NonNullable<I>> extends true
+				? true
+				: false
+			: false
+		: never;
+
+type HoldersOf<N, S, Presence extends boolean> = N extends unknown ? (S extends SlotNameOf<N> ? ([HoldsPresence<N, S>] extends [Presence] ? N : never) : never) : never;
+
+type PresenceRefOf<N, S> = [HoldersOf<N, S, true>] extends [never] ? never : PresenceRef;
+type HeldItem<N, S> = N extends unknown ? SlotItem<N, S> : never;
+type SharedSlotModifiers<N, S> = (N extends unknown ? (flags: SlotModifierNameOf<N, S>) => void : never) extends (flags: infer F) => void ? F & string : never;
+type AnySlotModifier<N, S> = N extends unknown ? SlotModifierNameOf<N, S> : never;
+
+type SlotRefOf<N, S> = PresenceRefOf<N, S> | ([HoldersOf<N, S, false>] extends [never] ? never : SlotRef<SharedSlotModifiers<HoldersOf<N, S, false>, S>, HeldItem<HoldersOf<N, S, false>, S>>);
+type ItemSlotRefOf<N, S> = PresenceRefOf<N, S> | ([HoldersOf<N, S, false>] extends [never] ? never : SlotRef<AnySlotModifier<HoldersOf<N, S, false>, S>, HeldItem<HoldersOf<N, S, false>, S>>);
 
 type SlotModifierNameOf<N, S> = S extends keyof SlotModifiersHintOf<N> ? SlotModifiersHintOf<N>[S] & string : never;
 
@@ -178,6 +203,22 @@ export type Recorder<N> = { readonly [S in SlotNameOf<N>]: SlotRefOf<N, S> } & {
 	 * @throws When the node's kind does not declare `flag`, or declares it only in a context a condition on the node cannot see.
 	 */
 	is(flag: ModifierNameOf<N>): Cond;
+};
+
+type AnyModifierOf<N> = N extends unknown ? ModifiersHintOf<N> & string : never;
+
+/**
+ * What the callback of a slot's `some` receives: one member per slot that any kind the item can be has, where a view's
+ * {@link Recorder} has only the slots they share, and `is`, which takes a modifier any of them declares. A condition is about
+ * the items that have the slots and modifiers it reads, `not` included.
+ */
+export type ItemRecorder<N> = { readonly [S in AnySlotNameOf<N>]: ItemSlotRefOf<N, S> } & {
+	/**
+	 * Holds when the item carries the vocabulary modifier `flag`.
+	 *
+	 * @throws When no kind the item can be declares `flag`, or one declares it only in a context a condition on the node cannot see.
+	 */
+	is(flag: AnyModifierOf<N>): Cond;
 };
 
 type KindOf<T> = T extends number ? T : T extends { readonly $type: infer K extends number } ? K : never;

@@ -496,12 +496,13 @@ export class DraftEdit implements PartEdit {
 			const group = this.#through(item, grouped, name);
 			return group === undefined ? undefined : this.#read(group, name);
 		}
-		if (this.#onlyOpened(item.cells.get(name))) return undefined;
+		const listed = this.#kinds.readsAsList(item.kind, name);
+		if (!listed && this.#onlyOpened(item.cells.get(name))) return undefined;
 		const { sites } = this.#path(item, name);
 		const { item: holder, slot } = sites.at(-1)!;
 		const held = this.#readable(holder, slot, this.#cell(holder, slot));
 		if (held !== undefined) return this.#exposed(holder !== item && this.#standsForNoItems(holder, slot, held) ? this.#itemsOf(held) : held, holder !== item);
-		const list = sites.length === 1 ? undefined : this.#listAt(item, name);
+		const list = listed ? this.#listAt(item, name) : undefined;
 		return list === undefined ? undefined : this.#exposed(list, true);
 	}
 
@@ -993,6 +994,10 @@ export class DraftEdit implements PartEdit {
 			const given = this.#readParts(item);
 			for (const [slot, held] of item.cells) {
 				if (!item.written.has(slot) && !this.#changed(held)) continue;
+				if (this.#onlyOpened(held)) {
+					changes.set(slot, undefined);
+					continue;
+				}
 				const made = held instanceof DraftList ? (this.#keepsRuns(item, slot, held, copies) ? this.#listMade(item, slot, held) : this.#itemsMade(item, slot, held, copies)) : this.#made(held);
 				if (made === EMPTIED ? this.#requires(item.kind, slot) : (made instanceof ListChange || Array.isArray(made)) && made.length === 0 && this.#requiresItems(item.kind, slot)) {
 					if (item.hopped) return EMPTIED;

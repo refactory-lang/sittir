@@ -315,8 +315,13 @@ export function chainWrapExpr(chain: WrapperChain, nodeMap: NodeMap, holderOptio
 	return arrow(`v.length === 0 ? ${emptied} : ${filled}`);
 }
 
+export function alwaysHeld(chain: WrapperChain, slot: AssembledNonterminal): boolean {
+	return isRequired(slot) && chain.slots.every(isRequired);
+}
+
 export function hoistedCardinality(chain: WrapperChain, slot: AssembledNonterminal, nodeMap: NodeMap): SlotCardinality {
 	const multiple = isMultiple(slot) || chain.storage.some((_, hop) => isListHop(nodeMap, chain, hop));
 	const last = chain.slots[chain.slots.length - 1]!;
-	return { required: isRequired(slot) && chain.slots.every(isRequired), multiple, nonEmpty: isMultiple(slot) ? isNonEmpty(slot) : isNonEmpty(last) };
+	const required = alwaysHeld(chain, slot);
+	return { required, multiple, nonEmpty: required && isNonEmpty(isMultiple(slot) ? slot : last) };
 }

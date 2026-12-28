@@ -8,7 +8,7 @@ import { isMember, membersOf, type is } from './is.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, RegexNode, RegexTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, structure, triviaFacts } from './utils.js';
+import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
 import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type PatternRoot } from './render-engine.js';
@@ -46,6 +46,7 @@ export const hooks: LanguageHooks<RegexAPI> = Object.freeze<LanguageHooks<RegexA
 	rootKinds: Object.freeze([51]),
 	querySlots,
 	querySlotPaths,
+	querySlotKinds,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

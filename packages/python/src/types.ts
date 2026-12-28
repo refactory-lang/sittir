@@ -3184,11 +3184,7 @@ export interface FunctionDefinition {
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.FunctionDefinition.Config>['async'], true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.FunctionDefinition.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.FunctionDefinition['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.FunctionDefinition.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionDefinition.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.FunctionDefinition.Config>['returnType'], true>;
 		readonly body: SlotHint<T.Suite>;
@@ -3207,7 +3203,7 @@ export interface FunctionDefinition {
 	readonly __draftSlots__?: DraftSlots<FunctionDefinition>;
 	readonly async: () => boolean;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParam> | undefined;
+	readonly typeParameters: () => readonly TypeParam[];
 	readonly parameters: () => readonly Parameter[];
 	readonly returnType: () =>
 		| Expression
@@ -3244,10 +3240,7 @@ export interface Parameters {
 		readonly elements: _N20;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.ParametersElements>, readonly unknown[]> | ReturnType<T.Parameters['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.ParametersElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.Parameters.LooseConfig['elements'], _N20, _N20>;
 		};
@@ -3262,7 +3255,7 @@ export interface Parameters {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<Parameters>;
-	readonly elements: () => NonEmptyArray<Parameter> | undefined;
+	readonly elements: () => readonly Parameter[];
 }
 
 export interface LambdaParameters {
@@ -3460,11 +3453,7 @@ export interface TypeAliasStatement {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.TypeAliasStatement.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.TypeAliasStatement['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.TypeAliasStatement.Config>['typeParameters'], true>;
 		readonly value: SlotHint<NonNullable<T.TypeAliasStatement.Config>['value']>;
 		readonly $placed: {
 			readonly typeParameters: PlacedHint<T.TypeAliasStatement.LooseConfig['typeParameters'], never, never>;
@@ -3476,7 +3465,7 @@ export interface TypeAliasStatement {
 	};
 	readonly __draftSlots__?: DraftSlots<TypeAliasStatement>;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParam> | undefined;
+	readonly typeParameters: () => readonly TypeParam[];
 	readonly value: () => Expression | SplatType | GenericType | UnionType | ConstrainedType | MemberType;
 }
 
@@ -3524,11 +3513,7 @@ export interface ClassDefinition {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.ClassDefinition.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.ClassDefinition['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.ClassDefinition.Config>['typeParameters'], true>;
 		readonly bases: SlotHint<T.ArgumentList, true>;
 		readonly body: SlotHint<Exclude<T.Suite, T.SuiteBlock> | T.SuiteBlockClassDeclaration>;
 		readonly $placed: {
@@ -3544,7 +3529,7 @@ export interface ClassDefinition {
 	};
 	readonly __draftSlots__?: DraftSlots<ClassDefinition>;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParam> | undefined;
+	readonly typeParameters: () => readonly TypeParam[];
 	readonly bases: () => ArgumentList | undefined;
 	readonly body: () => Exclude<Suite, SuiteBlock> | SuiteBlockClassDeclaration;
 }
@@ -3641,10 +3626,7 @@ export interface ArgumentList {
 		readonly arguments: _N3;
 	};
 	readonly __slotHints__?: {
-		readonly arguments: SlotHint<
-			Exclude<NonNullable<T.ArgumentListElements>, readonly unknown[]> | ReturnType<T.ArgumentList['arguments']>,
-			true
-		>;
+		readonly arguments: SlotHint<NonNullable<T.ArgumentListElements>, true>;
 		readonly $placed: {
 			readonly arguments: PlacedHint<T.ArgumentList.LooseConfig['arguments'], _N3, _N3>;
 		};
@@ -3659,9 +3641,13 @@ export interface ArgumentList {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ArgumentList>;
-	readonly arguments: () =>
-		| NonEmptyArray<Expression | ListSplat | DictionarySplat | ParenthesizedListSplat | KeywordArgument>
-		| undefined;
+	readonly arguments: () => readonly (
+		| Expression
+		| ListSplat
+		| DictionarySplat
+		| ParenthesizedListSplat
+		| KeywordArgument
+	)[];
 }
 
 export interface DecoratedDefinition {
@@ -4041,10 +4027,7 @@ export interface DictPattern {
 		readonly elements: _N26;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.DictPatternElements>, readonly unknown[]> | ReturnType<T.DictPattern['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.DictPatternElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.DictPattern.LooseConfig['elements'], never, never>;
 		};
@@ -4062,7 +4045,7 @@ export interface DictPattern {
 	readonly elements: () =>
 		| NonEmptyArray<KeyValuePattern>
 		| readonly [...KeyValuePattern[], KeyValuePattern | MapSpreadPattern.Case]
-		| undefined;
+		| readonly KeyValuePattern[];
 }
 
 export interface KeyValuePattern {
@@ -4231,7 +4214,7 @@ export interface ClassPattern {
 		readonly _arguments: 'arguments';
 	};
 	readonly __inputHints__?: {
-		readonly arguments?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
+		readonly arguments?: readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
 	};
 	readonly __wrapperHints__?: {
 		readonly arguments: ClassPatternArguments;
@@ -4258,7 +4241,7 @@ export interface ClassPattern {
 	};
 	readonly __draftSlots__?: DraftSlots<ClassPattern>;
 	readonly type: () => DottedName;
-	readonly arguments: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[] | undefined;
+	readonly arguments: () => readonly (CaseAsPattern | KeywordPattern | SimplePattern)[];
 }
 
 export interface ComplexPattern {
@@ -4370,10 +4353,7 @@ export interface TuplePattern {
 		readonly elements: _N28;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.TuplePatternElements>, readonly unknown[]> | ReturnType<T.TuplePattern['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.TuplePatternElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.TuplePattern.LooseConfig['elements'], never, never>;
 		};
@@ -4388,7 +4368,7 @@ export interface TuplePattern {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<TuplePattern>;
-	readonly elements: () => NonEmptyArray<Pattern> | undefined;
+	readonly elements: () => readonly Pattern[];
 }
 
 export interface ListPattern {
@@ -4410,10 +4390,7 @@ export interface ListPattern {
 		readonly elements: _N28;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.Patterns>, readonly unknown[]> | ReturnType<T.ListPattern['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.Patterns>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.ListPattern.LooseConfig['elements'], never, never>;
 		};
@@ -4428,7 +4405,7 @@ export interface ListPattern {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<ListPattern>;
-	readonly elements: () => NonEmptyArray<Pattern> | undefined;
+	readonly elements: () => readonly Pattern[];
 }
 
 export interface DefaultParameter {
@@ -4781,10 +4758,7 @@ export interface Lambda {
 		readonly body: _W0;
 	};
 	readonly __slotHints__?: {
-		readonly parameters: SlotHint<
-			Exclude<NonNullable<T.Lambda.Config>['parameters'], readonly unknown[]> | ReturnType<T.Lambda['parameters']>,
-			true
-		>;
+		readonly parameters: SlotHint<NonNullable<T.Lambda.Config>['parameters'], true>;
 		readonly body: SlotHint<NonNullable<T.Lambda.Config>['body']>;
 		readonly $placed: {
 			readonly parameters: PlacedHint<T.Lambda.LooseConfig['parameters'], _N20, _N20>;
@@ -4794,7 +4768,7 @@ export interface Lambda {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<Lambda>;
-	readonly parameters: () => NonEmptyArray<Parameter> | undefined;
+	readonly parameters: () => readonly Parameter[];
 	readonly body: () => Expression;
 }
 
@@ -5400,10 +5374,7 @@ export interface List {
 		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.CollectionElements>, readonly unknown[]> | ReturnType<T.List['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.CollectionElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.List.LooseConfig['elements'], _N3, _N3>;
 		};
@@ -5418,7 +5389,7 @@ export interface List {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<List>;
-	readonly elements: () => NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat> | undefined;
+	readonly elements: () => readonly (Expression | Yield | ListSplat | ParenthesizedListSplat)[];
 }
 
 export interface Set {
@@ -5505,10 +5476,7 @@ export interface Tuple {
 		readonly elements: _N3;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.TupleElements>, readonly unknown[]> | ReturnType<T.Tuple['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.TupleElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.Tuple.LooseConfig['elements'], _N3, _N3>;
 		};
@@ -5523,7 +5491,7 @@ export interface Tuple {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<Tuple>;
-	readonly elements: () => NonEmptyArray<Expression | Yield | ListSplat | ParenthesizedListSplat> | undefined;
+	readonly elements: () => readonly (Expression | Yield | ListSplat | ParenthesizedListSplat)[];
 }
 
 export interface Dictionary {
@@ -5545,10 +5513,7 @@ export interface Dictionary {
 		readonly elements: _N35;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.DictionaryElements>, readonly unknown[]> | ReturnType<T.Dictionary['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.DictionaryElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.Dictionary.LooseConfig['elements'], never, never>;
 		};
@@ -5563,7 +5528,7 @@ export interface Dictionary {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<Dictionary>;
-	readonly elements: () => NonEmptyArray<Pair | DictionarySplat> | undefined;
+	readonly elements: () => readonly (Pair | DictionarySplat)[];
 }
 
 export interface Pair {
@@ -6628,11 +6593,7 @@ export interface PrintStatementChevron {
 	};
 	readonly __slotHints__?: {
 		readonly chevron: SlotHint<NonNullable<T.PrintStatementChevron.Config>['chevron']>;
-		readonly arguments: SlotHint<
-			| Exclude<NonNullable<T.PrintStatementChevron.Config>['arguments'], readonly unknown[]>
-			| ReturnType<T.PrintStatementChevron['arguments']>,
-			true
-		>;
+		readonly arguments: SlotHint<NonNullable<T.PrintStatementChevron.Config>['arguments'], true>;
 		readonly $placed: {
 			readonly chevron: PlacedHint<T.PrintStatementChevron.LooseConfig['chevron'], _N3, never>;
 			readonly arguments: PlacedHint<T.PrintStatementChevron.LooseConfig['arguments'], _N3, _N3>;
@@ -6643,7 +6604,7 @@ export interface PrintStatementChevron {
 	};
 	readonly __draftSlots__?: DraftSlots<PrintStatementChevron>;
 	readonly chevron: () => Expression;
-	readonly arguments: () => NonEmptyArray<Expression> | undefined;
+	readonly arguments: () => readonly Expression[];
 }
 
 export interface PrintStatementPlain {
@@ -7739,10 +7700,7 @@ export interface CaseListPattern {
 		readonly elements: _N14;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.ListPatternCasePatterns>, readonly unknown[]> | ReturnType<T.CaseListPattern['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.ListPatternCasePatterns>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.CaseListPattern.LooseConfig['elements'], _N14, _N14>;
 		};
@@ -7757,7 +7715,7 @@ export interface CaseListPattern {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<CaseListPattern>;
-	readonly elements: () => NonEmptyArray<CasePattern | SpreadPattern.Case> | undefined;
+	readonly elements: () => readonly (CasePattern | SpreadPattern.Case)[];
 }
 
 export interface CaseTuplePattern {
@@ -7782,10 +7740,7 @@ export interface CaseTuplePattern {
 		readonly elements: _N14;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.CaseTuplePatternElements>, readonly unknown[]> | ReturnType<T.CaseTuplePattern['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.CaseTuplePatternElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.CaseTuplePattern.LooseConfig['elements'], _N14, _N14>;
 		};
@@ -7800,7 +7755,7 @@ export interface CaseTuplePattern {
 		};
 	};
 	readonly __draftSlots__?: DraftSlots<CaseTuplePattern>;
-	readonly elements: () => NonEmptyArray<CasePattern | SpreadPattern.Case> | undefined;
+	readonly elements: () => readonly (CasePattern | SpreadPattern.Case)[];
 }
 
 export interface CaseParenthesizedPattern {
@@ -8252,11 +8207,7 @@ export interface ConstructorDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['async'], true>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.ConstructorDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['returnType'], true>;
 		readonly body: SlotHint<T.Suite>;
@@ -8274,7 +8225,7 @@ export interface ConstructorDeclaration {
 	};
 	readonly __draftSlots__?: DraftSlots<ConstructorDeclaration>;
 	readonly async: () => boolean;
-	readonly typeParameters: () => NonEmptyArray<TypeParam> | undefined;
+	readonly typeParameters: () => readonly TypeParam[];
 	readonly parameters: () => readonly Parameter[];
 	readonly returnType: () =>
 		| Expression
@@ -8614,11 +8565,7 @@ export interface MethodDeclaration {
 	readonly __slotHints__?: {
 		readonly async: SlotHint<NonNullable<T.MethodDeclaration.Config>['async'], true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.MethodDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly returnType: SlotHint<NonNullable<T.MethodDeclaration.Config>['returnType'], true>;
 		readonly body: SlotHint<T.Suite>;
@@ -8637,7 +8584,7 @@ export interface MethodDeclaration {
 	readonly __draftSlots__?: DraftSlots<MethodDeclaration>;
 	readonly async: () => boolean;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParam> | undefined;
+	readonly typeParameters: () => readonly TypeParam[];
 	readonly parameters: () => readonly Parameter[];
 	readonly returnType: () =>
 		| Expression
@@ -18693,7 +18640,11 @@ export namespace Parameters {
 	}
 	export type Loose = LooseFor<TSKindId.Parameters>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Parameters>;
-	export type BuildArgs = [value?: Admit<T.ParametersElements>] | T.ParametersElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ParametersElements>]
+		| T.ParametersElements.BuildArgs
+		| Admit<T.Parameter>[]
+		| [elements: ListItems<Admit<T.Parameter>[]>];
 	export type LooseArgs = [value?: T.Parameters.Loose] | T.ParametersElements.LooseArgs;
 	export type Kind = TSKindId.Parameters;
 }
@@ -18947,7 +18898,15 @@ export namespace ArgumentList {
 	}
 	export type Loose = LooseFor<TSKindId.ArgumentList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ArgumentList>;
-	export type BuildArgs = [value?: Admit<T.ArgumentListElements>] | T.ArgumentListElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ArgumentListElements>]
+		| T.ArgumentListElements.BuildArgs
+		| Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>[]
+		| [
+				elements: ListItems<
+					Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.ArgumentList.Loose] | T.ArgumentListElements.LooseArgs;
 	export type Kind = TSKindId.ArgumentList;
 }
@@ -19379,7 +19338,19 @@ export namespace DictPattern {
 	}
 	export type Loose = LooseFor<TSKindId.DictPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DictPattern>;
-	export type BuildArgs = [value?: Admit<T.DictPatternElements>] | T.DictPatternElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.DictPatternElements>]
+		| T.DictPatternElements.BuildArgs
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+		| Admit<T.KeyValuePattern>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+					| Admit<T.KeyValuePattern>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.DictPattern.Loose] | T.DictPatternElements.LooseArgs;
 	export type Kind = TSKindId.DictPattern;
 }
@@ -19726,7 +19697,11 @@ export namespace TuplePattern {
 	}
 	export type Loose = LooseFor<TSKindId.TuplePattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TuplePattern>;
-	export type BuildArgs = [value?: Admit<T.TuplePatternElements>] | T.TuplePatternElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.TuplePatternElements>]
+		| T.TuplePatternElements.BuildArgs
+		| Admit<T.Pattern>[]
+		| [elements: ListItems<Admit<T.Pattern>[]>];
 	export type LooseArgs = [value?: T.TuplePattern.Loose] | T.TuplePatternElements.LooseArgs;
 	export type Kind = TSKindId.TuplePattern;
 }
@@ -19745,7 +19720,11 @@ export namespace ListPattern {
 	}
 	export type Loose = LooseFor<TSKindId.ListPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ListPattern>;
-	export type BuildArgs = [value?: Admit<T.Patterns>] | T.Patterns.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Patterns>]
+		| T.Patterns.BuildArgs
+		| Admit<T.Pattern>[]
+		| [elements: ListItems<Admit<T.Pattern>[]>];
 	export type LooseArgs = [value?: T.ListPattern.Loose] | T.Patterns.LooseArgs;
 	export type Kind = TSKindId.ListPattern;
 }
@@ -20317,7 +20296,11 @@ export namespace List {
 	}
 	export type Loose = LooseFor<TSKindId.List>;
 	export type LooseConfig = LooseConfigFor<TSKindId.List>;
-	export type BuildArgs = [value?: Admit<T.CollectionElements>] | T.CollectionElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.CollectionElements>]
+		| T.CollectionElements.BuildArgs
+		| Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]
+		| [elements: ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>];
 	export type LooseArgs = [value?: T.List.Loose] | T.CollectionElements.LooseArgs;
 	export type Kind = TSKindId.List;
 }
@@ -20355,7 +20338,11 @@ export namespace Tuple {
 	}
 	export type Loose = LooseFor<TSKindId.Tuple>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Tuple>;
-	export type BuildArgs = [value?: Admit<T.TupleElements>] | T.TupleElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.TupleElements>]
+		| T.TupleElements.BuildArgs
+		| Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]
+		| [elements: ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>];
 	export type LooseArgs = [value?: T.Tuple.Loose] | T.TupleElements.LooseArgs;
 	export type Kind = TSKindId.Tuple;
 }
@@ -20374,7 +20361,11 @@ export namespace Dictionary {
 	}
 	export type Loose = LooseFor<TSKindId.Dictionary>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Dictionary>;
-	export type BuildArgs = [value?: Admit<T.DictionaryElements>] | T.DictionaryElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.DictionaryElements>]
+		| T.DictionaryElements.BuildArgs
+		| Admit<T.Pair | T.DictionarySplat>[]
+		| [elements: ListItems<Admit<T.Pair | T.DictionarySplat>[]>];
 	export type LooseArgs = [value?: T.Dictionary.Loose] | T.DictionaryElements.LooseArgs;
 	export type Kind = TSKindId.Dictionary;
 }
@@ -23707,7 +23698,11 @@ export namespace SuiteBlock {
 	}
 	export type Loose = LooseFor<TSKindId.SuiteBlock>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SuiteBlock>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| Admit<T.Statement>[]
+		| [elements: ListItems<Admit<T.Statement>[]>];
 	export type LooseArgs = [value?: T.SuiteBlock.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.SuiteBlock;
 }
@@ -23804,7 +23799,11 @@ export namespace CaseListPattern {
 	}
 	export type Loose = LooseFor<TSKindId.CaseListPattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CaseListPattern>;
-	export type BuildArgs = [value?: Admit<T.ListPatternCasePatterns>] | T.ListPatternCasePatterns.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ListPatternCasePatterns>]
+		| T.ListPatternCasePatterns.BuildArgs
+		| Admit<T.CasePattern | T.SpreadPattern.Case>[]
+		| [elements: ListItems<Admit<T.CasePattern | T.SpreadPattern.Case>[]>];
 	export type LooseArgs = [value?: T.CaseListPattern.Loose] | T.ListPatternCasePatterns.LooseArgs;
 	export type Kind = TSKindId.CaseListPattern;
 }
@@ -23823,7 +23822,11 @@ export namespace CaseTuplePattern {
 	}
 	export type Loose = LooseFor<TSKindId.CaseTuplePattern>;
 	export type LooseConfig = LooseConfigFor<TSKindId.CaseTuplePattern>;
-	export type BuildArgs = [value?: Admit<T.CaseTuplePatternElements>] | T.CaseTuplePatternElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.CaseTuplePatternElements>]
+		| T.CaseTuplePatternElements.BuildArgs
+		| Admit<T.CasePattern | T.SpreadPattern.Case>[]
+		| [elements: ListItems<Admit<T.CasePattern | T.SpreadPattern.Case>[]>];
 	export type LooseArgs = [value?: T.CaseTuplePattern.Loose] | T.CaseTuplePatternElements.LooseArgs;
 	export type Kind = TSKindId.CaseTuplePattern;
 }
@@ -24231,7 +24234,25 @@ export namespace SuiteBlockClassDeclaration {
 	}
 	export type Loose = LooseFor<TSKindId.SuiteBlockClassDeclaration>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SuiteBlockClassDeclaration>;
-	export type BuildArgs = [value?: Admit<T.BlockClassDeclaration>] | T.BlockClassDeclaration.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.BlockClassDeclaration>]
+		| T.BlockClassDeclaration.BuildArgs
+		| Admit<
+				| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+				| T.ConstructorDeclaration
+				| T.DecoratedDefinitionClassDeclaration
+				| T.MethodDeclaration
+		  >[]
+		| [
+				elements: ListItems<
+					Admit<
+						| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+						| T.ConstructorDeclaration
+						| T.DecoratedDefinitionClassDeclaration
+						| T.MethodDeclaration
+					>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.SuiteBlockClassDeclaration.Loose] | T.BlockClassDeclaration.LooseArgs;
 	export type Kind = TSKindId.SuiteBlockClassDeclaration;
 }
@@ -25379,7 +25400,7 @@ export namespace EmptyMatchBlock {
 
 export interface EmptyParameters extends Parameters.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: Parameters.Bound['elements'] & (() => undefined);
+	readonly elements: Parameters.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyParameters {
@@ -25390,7 +25411,7 @@ export namespace EmptyParameters {
 
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly arguments: ArgumentList.Bound['arguments'] & (() => undefined);
+	readonly arguments: ArgumentList.Bound['arguments'] & (() => readonly []);
 }
 
 export namespace EmptyArgumentList {
@@ -25401,7 +25422,7 @@ export namespace EmptyArgumentList {
 
 export interface EmptyDictPattern extends DictPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: DictPattern.Bound['elements'] & (() => undefined);
+	readonly elements: DictPattern.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyDictPattern {
@@ -25412,7 +25433,7 @@ export namespace EmptyDictPattern {
 
 export interface EmptyTuplePattern extends TuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: TuplePattern.Bound['elements'] & (() => undefined);
+	readonly elements: TuplePattern.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyTuplePattern {
@@ -25423,7 +25444,7 @@ export namespace EmptyTuplePattern {
 
 export interface EmptyListPattern extends ListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: ListPattern.Bound['elements'] & (() => undefined);
+	readonly elements: ListPattern.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyListPattern {
@@ -25434,7 +25455,7 @@ export namespace EmptyListPattern {
 
 export interface EmptyList extends List.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: List.Bound['elements'] & (() => undefined);
+	readonly elements: List.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyList {
@@ -25445,7 +25466,7 @@ export namespace EmptyList {
 
 export interface EmptyTuple extends Tuple.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: Tuple.Bound['elements'] & (() => undefined);
+	readonly elements: Tuple.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyTuple {
@@ -25456,7 +25477,7 @@ export namespace EmptyTuple {
 
 export interface EmptyDictionary extends Dictionary.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: Dictionary.Bound['elements'] & (() => undefined);
+	readonly elements: Dictionary.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyDictionary {
@@ -25467,7 +25488,7 @@ export namespace EmptyDictionary {
 
 export interface EmptyCaseListPattern extends CaseListPattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: CaseListPattern.Bound['elements'] & (() => undefined);
+	readonly elements: CaseListPattern.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyCaseListPattern {
@@ -25478,7 +25499,7 @@ export namespace EmptyCaseListPattern {
 
 export interface EmptyCaseTuplePattern extends CaseTuplePattern.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: CaseTuplePattern.Bound['elements'] & (() => undefined);
+	readonly elements: CaseTuplePattern.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyCaseTuplePattern {
