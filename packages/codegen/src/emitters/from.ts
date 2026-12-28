@@ -963,7 +963,7 @@ function slotValue(value: string, slot: AssembledNonterminal, owner: string, fun
 	const asStored = (call: string, holds: boolean): string => (holds ? call : `(${call} as ${stored})`);
 	if (!many) return asStored(`${name}(${value}, ${where})`, stated);
 	const each = `_each(${value}, ${name}, ${where})`;
-	return absent === 'undefined' ? `listStorage<${stored}>(${each})` : asStored(each, stated && !isNonEmpty(slot));
+	return absent === 'undefined' ? `listStorage<${stored}>(${asStored(each, false)})` : asStored(each, stated && !isNonEmpty(slot));
 }
 
 export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): string {

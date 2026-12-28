@@ -5871,7 +5871,7 @@ export function coerceToProgram(input?: T.Program.Loose): ReturnType<typeof F.bu
 	return F.buildProgram({
 		package: _resolve_package_declaration(input?.package, 'Program.package'),
 		statements: listStorage<Admit<NonNullable<T.Program['_statements']>>>(
-			_each(input?.statements, _resolve0, 'Program.statements')
+			_each(input?.statements, _resolve0, 'Program.statements') as Admit<NonNullable<T.Program['_statements']>>
 		)
 	});
 }
@@ -6451,7 +6451,9 @@ export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): Return
 	const _elems = restItems(input);
 	return F.buildArgumentList(
 		...listStorage<Admit<NonNullable<T.ArgumentList['_expression']>>>(
-			_each(_elems, _resolve_expression, 'ArgumentList.expressions')
+			_each(_elems, _resolve_expression, 'ArgumentList.expressions') as Admit<
+				NonNullable<T.ArgumentList['_expression']>
+			>
 		)
 	);
 }
@@ -6489,7 +6491,9 @@ export function coerceToTypeArguments(...input: T.TypeArguments.LooseArgs): Retu
 		);
 	const _elems = restItems(input);
 	return F.buildTypeArguments(
-		...listStorage<Admit<NonNullable<T.TypeArguments['_element']>>>(_each(_elems, _resolve18, 'TypeArguments.elements'))
+		...listStorage<Admit<NonNullable<T.TypeArguments['_element']>>>(
+			_each(_elems, _resolve18, 'TypeArguments.elements') as Admit<NonNullable<T.TypeArguments['_element']>>
+		)
 	);
 }
 
@@ -6565,7 +6569,9 @@ export function coerceToSwitchBlockStatementGroup(
 	return F.buildSwitchBlockStatementGroup({
 		switchLabel: _resolve_switch_label(_cfg.switchLabel, 'SwitchBlockStatementGroup.switchLabel'),
 		statements: listStorage<Admit<NonNullable<T.SwitchBlockStatementGroup['_statements']>>>(
-			_each(_cfg.statements, _resolve_statement, 'SwitchBlockStatementGroup.statements')
+			_each(_cfg.statements, _resolve_statement, 'SwitchBlockStatementGroup.statements') as Admit<
+				NonNullable<T.SwitchBlockStatementGroup['_statements']>
+			>
 		)
 	});
 }
@@ -6695,7 +6701,9 @@ export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.
 		);
 	const _elems = restItems(input);
 	return F.buildBlock(
-		...listStorage<Admit<NonNullable<T.Block['_statements']>>>(_each(_elems, _resolve_statement, 'Block.statements'))
+		...listStorage<Admit<NonNullable<T.Block['_statements']>>>(
+			_each(_elems, _resolve_statement, 'Block.statements') as Admit<NonNullable<T.Block['_statements']>>
+		)
 	);
 }
 
@@ -7144,7 +7152,9 @@ export function coerceToAnnotationArgumentList(
 	const _elems = restItems(input);
 	return F.buildAnnotationArgumentList(
 		...listStorage<Admit<NonNullable<T.AnnotationArgumentList['_content']>>>(
-			_each(_elems, _resolve27, 'AnnotationArgumentList.contents')
+			_each(_elems, _resolve27, 'AnnotationArgumentList.contents') as Admit<
+				NonNullable<T.AnnotationArgumentList['_content']>
+			>
 		)
 	);
 }
@@ -7257,7 +7267,9 @@ export function coerceToRequiresModuleDirective(
 	currentHandle()?.admit?.(TSKindId.RequiresModuleDirective, [_cfg], undefined, true);
 	return F.buildRequiresModuleDirective({
 		modifiers: listStorage<Admit<NonNullable<T.RequiresModuleDirective['_modifiers']>>>(
-			_each(_cfg.modifiers, _resolve_requires_modifier, 'RequiresModuleDirective.modifiers')
+			_each(_cfg.modifiers, _resolve_requires_modifier, 'RequiresModuleDirective.modifiers') as Admit<
+				NonNullable<T.RequiresModuleDirective['_modifiers']>
+			>
 		),
 		module: _resolve26(_cfg.module, 'RequiresModuleDirective.module')
 	});
@@ -7461,7 +7473,9 @@ export function coerceToEnumBodyDeclarations(
 	const _elems = restItems(input);
 	return F.buildEnumBodyDeclarations(
 		...listStorage<Admit<NonNullable<T.EnumBodyDeclarations['_class_body_declarations']>>>(
-			_each(_elems, _resolve30, 'EnumBodyDeclarations.classBodyDeclarations')
+			_each(_elems, _resolve30, 'EnumBodyDeclarations.classBodyDeclarations') as Admit<
+				NonNullable<T.EnumBodyDeclarations['_class_body_declarations']>
+			>
 		)
 	);
 }
@@ -7534,7 +7548,9 @@ export function coerceToModifiers(...input: T.Modifiers.LooseArgs): ReturnType<t
 		);
 	const _elems = restItems(input);
 	return F.buildModifiers(
-		...listStorage<Admit<NonNullable<T.Modifiers['_elements']>>>(_each(_elems, _resolve31, 'Modifiers.elements'))
+		...listStorage<Admit<NonNullable<T.Modifiers['_elements']>>>(
+			_each(_elems, _resolve31, 'Modifiers.elements') as Admit<NonNullable<T.Modifiers['_elements']>>
+		)
 	);
 }
 
@@ -7593,7 +7609,9 @@ export function coerceToTypeBound(...input: T.TypeBound.LooseArgs): ReturnType<t
 		);
 	const _elems = restItems(input);
 	return F.buildTypeBound(
-		...listStorage<Admit<NonNullable<T.TypeBound['_type']>>>(_each(_elems, _resolve_type, 'TypeBound.types'))
+		...listStorage<Admit<NonNullable<T.TypeBound['_type']>>>(
+			_each(_elems, _resolve_type, 'TypeBound.types') as Admit<NonNullable<T.TypeBound['_type']>>
+		)
 	);
 }
 
@@ -7659,7 +7677,9 @@ export function coerceToTypeList(...input: T.TypeList.LooseArgs): ReturnType<typ
 		);
 	const _elems = restItems(input);
 	return F.buildTypeList(
-		...listStorage<Admit<NonNullable<T.TypeList['_type']>>>(_each(_elems, _resolve_type, 'TypeList.types'))
+		...listStorage<Admit<NonNullable<T.TypeList['_type']>>>(
+			_each(_elems, _resolve_type, 'TypeList.types') as Admit<NonNullable<T.TypeList['_type']>>
+		)
 	);
 }
 
@@ -7706,7 +7726,9 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 	const _elems = restItems(input);
 	return F.buildClassBody(
 		...listStorage<Admit<NonNullable<T.ClassBody['_class_body_declarations']>>>(
-			_each(_elems, _resolve30, 'ClassBody.classBodyDeclarations')
+			_each(_elems, _resolve30, 'ClassBody.classBodyDeclarations') as Admit<
+				NonNullable<T.ClassBody['_class_body_declarations']>
+			>
 		)
 	);
 }
@@ -7794,7 +7816,7 @@ export function coerceToConstructorBody(
 	const _elems = restItems(input);
 	return F.buildConstructorBody(
 		...listStorage<Admit<NonNullable<T.ConstructorBody['_statements']>>>(
-			_each(_elems, _resolve32, 'ConstructorBody.statements')
+			_each(_elems, _resolve32, 'ConstructorBody.statements') as Admit<NonNullable<T.ConstructorBody['_statements']>>
 		)
 	);
 }
@@ -7918,7 +7940,7 @@ export function coerceToAnnotationTypeBody(
 	const _elems = restItems(input);
 	return F.buildAnnotationTypeBody(
 		...listStorage<Admit<NonNullable<T.AnnotationTypeBody['_elements']>>>(
-			_each(_elems, _resolve33, 'AnnotationTypeBody.elements')
+			_each(_elems, _resolve33, 'AnnotationTypeBody.elements') as Admit<NonNullable<T.AnnotationTypeBody['_elements']>>
 		)
 	);
 }
@@ -8029,7 +8051,7 @@ export function coerceToInterfaceBody(...input: T.InterfaceBody.LooseArgs): Retu
 	const _elems = restItems(input);
 	return F.buildInterfaceBody(
 		...listStorage<Admit<NonNullable<T.InterfaceBody['_elements']>>>(
-			_each(_elems, _resolve34, 'InterfaceBody.elements')
+			_each(_elems, _resolve34, 'InterfaceBody.elements') as Admit<NonNullable<T.InterfaceBody['_elements']>>
 		)
 	);
 }
@@ -8280,7 +8302,9 @@ export function coerceToThrows(...input: T.Throws.LooseArgs): ReturnType<typeof 
 		);
 	const _elems = restItems(input);
 	return F.buildThrows(
-		...listStorage<Admit<NonNullable<T.Throws['_type']>>>(_each(_elems, _resolve_type, 'Throws.types'))
+		...listStorage<Admit<NonNullable<T.Throws['_type']>>>(
+			_each(_elems, _resolve_type, 'Throws.types') as Admit<NonNullable<T.Throws['_type']>>
+		)
 	);
 }
 
@@ -8781,7 +8805,7 @@ export function coerceToIntersectionType(
 	const _elems = restItems(input);
 	return F.buildIntersectionType(
 		...listStorage<Admit<NonNullable<T.IntersectionType['_types']>>>(
-			_each(_elems, _resolve_type, 'IntersectionType.types')
+			_each(_elems, _resolve_type, 'IntersectionType.types') as Admit<NonNullable<T.IntersectionType['_types']>>
 		)
 	);
 }
@@ -8801,7 +8825,7 @@ export function coerceToUnionType(...input: T.UnionType.LooseArgs): ReturnType<t
 	const _elems = restItems(input);
 	return F.buildUnionType(
 		...listStorage<Admit<NonNullable<T.UnionType['_types']>>>(
-			_each(_elems, _resolve_unannotated_type, 'UnionType.types')
+			_each(_elems, _resolve_unannotated_type, 'UnionType.types') as Admit<NonNullable<T.UnionType['_types']>>
 		)
 	);
 }
@@ -8921,7 +8945,9 @@ export function coerceToCaseLabelConstant(
 	currentHandle()?.admit?.(TSKindId.CaseLabelConstant, [_cfg], undefined, true);
 	return F.buildCaseLabelConstant({
 		labels: listStorage<Admit<NonNullable<T.CaseLabelConstant['_labels']>>>(
-			_each(_cfg.labels, _resolve_expression, 'CaseLabelConstant.labels')
+			_each(_cfg.labels, _resolve_expression, 'CaseLabelConstant.labels') as Admit<
+				NonNullable<T.CaseLabelConstant['_labels']>
+			>
 		),
 		defaultLabel: typeof _cfg.defaultLabel === 'string' ? true : _cfg.defaultLabel
 	});

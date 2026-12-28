@@ -441,7 +441,7 @@ type TakesFirst<Lists, Value> = Lists extends unknown ? ([Value] extends Lists ?
  * @typeParam Value - the value the setter must admit.
  * @example `FormsHolding<CallExpression.Parsed, 'arguments', Arguments.Parsed>` is the call and member forms.
  */
-export type FormsHolding<Union, Slot extends string, Value> = [Refusals<Value, never, false>] extends [never]
+export type FormsHolding<Union, Slot extends string, Value> = [WholeRefusals<Value, never, false>] extends [never]
 	? Union extends {
 			readonly $with: { readonly [K in Slot]: infer Setter };
 		}
@@ -705,7 +705,7 @@ type KeyRefusals<V, Shapes, Path extends string> = [Shapes] extends [never]
 type KeyText<K> = K extends string | number ? `${K}` : '[symbol]';
 
 type FieldRefusals<V, Shapes, Signed extends boolean, Depth extends readonly 0[], Path extends string> = {
-	[K in keyof V]-?: K extends '$type' ? never : Refusals<V extends { readonly $type: unknown } ? UntakenText<V[K], Shapes, K> : V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
+	[K in keyof V]-?: K extends '$type' ? (0 extends 1 & V[K] ? Refusals<V[K], never, false, Depth, Step<Path, KeyText<K>>> : never) : Refusals<V extends { readonly $type: unknown } ? UntakenText<V[K], Shapes, K> : V[K], FieldOf<Shapes, K>, Signed, Depth, Step<Path, KeyText<K>>>;
 }[keyof V];
 
 type UntakenText<V, Shapes, K> = V extends string
@@ -747,11 +747,11 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  *   holds, `a value typed any: <path>` for one inside a config or an argument list, or
  *   `an input nested too deep to check: <path>`. A whole value typed `any` is not refused.
  */
-export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = 0 extends 1 & V
+export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = [WholeRefusals<V, Declared, Signed>] extends [never]
 	? unknown
-	: [Refusals<V, Declared, Signed>] extends [never]
-	? unknown
-	: { readonly refused: Refusals<V, Declared, Signed> };
+	: { readonly refused: WholeRefusals<V, Declared, Signed> };
+
+type WholeRefusals<V, Declared, Signed extends boolean> = 0 extends 1 & V ? never : Refusals<V, Declared, Signed>;
 
 /**
  * A seat's parameter: the value as inferred, refusing what {@link RefuseUndeclared} refuses against the seat's declared

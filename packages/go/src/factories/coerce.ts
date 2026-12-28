@@ -5672,7 +5672,9 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 	const _elems = restItems(input);
 	return F.buildExpressionList(
 		...listStorage<Admit<NonNullable<T.ExpressionList['_expression']>>>(
-			_each(_elems, _resolve_expression, 'ExpressionList.expressions')
+			_each(_elems, _resolve_expression, 'ExpressionList.expressions') as Admit<
+				NonNullable<T.ExpressionList['_expression']>
+			>
 		)
 	);
 }
@@ -6516,7 +6518,7 @@ export function coerceToTypeCase(input: T.TypeCase.Loose): ReturnType<typeof F.b
 	currentHandle()?.admit?.(TSKindId.TypeCase, [_cfg], undefined, true);
 	return F.buildTypeCase({
 		labels: listStorage<Admit<NonNullable<T.TypeCase['_labels']>>>(
-			_each(_cfg.labels, _resolve_type, 'TypeCase.labels')
+			_each(_cfg.labels, _resolve_type, 'TypeCase.labels') as Admit<NonNullable<T.TypeCase['_labels']>>
 		),
 		statements:
 			Array.isArray(_cfg.statements) && _cfg.statements.length > 0
@@ -7512,7 +7514,9 @@ export function coerceToSpecialArgumentListGroup(
 		{
 			type: _resolve_type(_cfg.type, 'SpecialArgumentListGroup.type'),
 			sizes: listStorage<Admit<NonNullable<T.SpecialArgumentListGroup['_sizes']>>>(
-				_each(_cfg.sizes, _resolve_expression, 'SpecialArgumentListGroup.sizes')
+				_each(_cfg.sizes, _resolve_expression, 'SpecialArgumentListGroup.sizes') as Admit<
+					NonNullable<T.SpecialArgumentListGroup['_sizes']>
+				>
 			)
 		},
 		options
@@ -9971,7 +9975,9 @@ export function coerceToTypeElemUnion(...input: T.TypeElemUnion.LooseArgs): Retu
 		);
 	const _elems = restItems(input);
 	return F.buildTypeElemUnion(
-		...listStorage<Admit<NonNullable<T.TypeElemUnion['_types']>>>(_each(_elems, _resolve_type, 'TypeElemUnion.types'))
+		...listStorage<Admit<NonNullable<T.TypeElemUnion['_types']>>>(
+			_each(_elems, _resolve_type, 'TypeElemUnion.types') as Admit<NonNullable<T.TypeElemUnion['_types']>>
+		)
 	);
 }
 

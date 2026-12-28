@@ -9007,7 +9007,7 @@ export function coerceToProgram(input?: T.Program.Loose): ReturnType<typeof F.bu
 	return F.buildProgram({
 		shebang: _resolve_hash_bang_line(input?.shebang, 'Program.shebang'),
 		statements: listStorage<Admit<NonNullable<T.Program['_statements']>>>(
-			_each(input?.statements, _resolve_statement, 'Program.statements')
+			_each(input?.statements, _resolve_statement, 'Program.statements') as Admit<NonNullable<T.Program['_statements']>>
 		)
 	});
 }
@@ -9422,7 +9422,9 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 	return F.buildStatementBlock(
 		options,
 		...listStorage<Admit<NonNullable<T.StatementBlock['_statements']>>>(
-			_each(_elems, _resolve_statement, 'StatementBlock.statements')
+			_each(_elems, _resolve_statement, 'StatementBlock.statements') as Admit<
+				NonNullable<T.StatementBlock['_statements']>
+			>
 		)
 	);
 }
@@ -9807,7 +9809,7 @@ export function coerceToSwitchCase(input: T.SwitchCase.Loose): ReturnType<typeof
 	return F.buildSwitchCase({
 		labels: _resolve5(_cfg.labels, 'SwitchCase.labels'),
 		statements: listStorage<Admit<NonNullable<T.SwitchCase['_statements']>>>(
-			_each(_cfg.statements, _resolve15, 'SwitchCase.statements')
+			_each(_cfg.statements, _resolve15, 'SwitchCase.statements') as Admit<NonNullable<T.SwitchCase['_statements']>>
 		)
 	});
 }
@@ -9827,7 +9829,7 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 	const _elems = restItems(input);
 	return F.buildSwitchDefault(
 		...listStorage<Admit<NonNullable<T.SwitchDefault['_statements']>>>(
-			_each(_elems, _resolve15, 'SwitchDefault.statements')
+			_each(_elems, _resolve15, 'SwitchDefault.statements') as Admit<NonNullable<T.SwitchDefault['_statements']>>
 		)
 	);
 }
@@ -10521,7 +10523,9 @@ export function coerceToSequenceExpression(
 	const _elems = restItems(input);
 	return F.buildSequenceExpression(
 		...listStorage<Admit<NonNullable<T.SequenceExpression['_expression']>>>(
-			_each(_elems, _resolve_expression, 'SequenceExpression.expressions')
+			_each(_elems, _resolve_expression, 'SequenceExpression.expressions') as Admit<
+				NonNullable<T.SequenceExpression['_expression']>
+			>
 		)
 	);
 }
@@ -10803,7 +10807,7 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 	const _elems = restItems(input);
 	return F.buildClassBody(
 		...listStorage<Admit<NonNullable<T.ClassBody['_members']>>>(
-			_each(_elems, _resolve_class_body_member, 'ClassBody.members')
+			_each(_elems, _resolve_class_body_member, 'ClassBody.members') as Admit<NonNullable<T.ClassBody['_members']>>
 		)
 	);
 }
@@ -11125,7 +11129,7 @@ export function coerceToImplementsClause(
 	const _elems = restItems(input);
 	return F.buildImplementsClause(
 		...listStorage<Admit<NonNullable<T.ImplementsClause['_type']>>>(
-			_each(_elems, _resolve_type, 'ImplementsClause.types')
+			_each(_elems, _resolve_type, 'ImplementsClause.types') as Admit<NonNullable<T.ImplementsClause['_type']>>
 		)
 	);
 }
@@ -12659,7 +12663,7 @@ export function coerceToModuleBlock(...input: T.ModuleBlock.LooseArgs): ReturnTy
 	return F.buildModuleBlock(
 		options,
 		...listStorage<Admit<NonNullable<T.ModuleBlock['_statements']>>>(
-			_each(_elems, _resolve58, 'ModuleBlock.statements')
+			_each(_elems, _resolve58, 'ModuleBlock.statements') as Admit<NonNullable<T.ModuleBlock['_statements']>>
 		)
 	);
 }

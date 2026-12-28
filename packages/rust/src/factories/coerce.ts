@@ -9908,7 +9908,9 @@ export function coerceToSourceFile(input?: T.SourceFile.Loose): ReturnType<typeo
 	return F.buildSourceFile({
 		shebang: _resolve_shebang(input?.shebang, 'SourceFile.shebang'),
 		statements: listStorage<Admit<NonNullable<T.SourceFile['_statements']>>>(
-			_each(input?.statements, _resolve_statement, 'SourceFile.statements')
+			_each(input?.statements, _resolve_statement, 'SourceFile.statements') as Admit<
+				NonNullable<T.SourceFile['_statements']>
+			>
 		)
 	});
 }
@@ -10144,7 +10146,9 @@ export function coerceToDeclarationList(
 	const _elems = restItems(input);
 	return F.buildDeclarationList(
 		...listStorage<Admit<NonNullable<T.DeclarationList['_declarations']>>>(
-			_each(_elems, _resolve_declaration_statement, 'DeclarationList.declarations')
+			_each(_elems, _resolve_declaration_statement, 'DeclarationList.declarations') as Admit<
+				NonNullable<T.DeclarationList['_declarations']>
+			>
 		)
 	);
 }
@@ -10669,7 +10673,9 @@ export function coerceToTraitBounds(...input: T.TraitBounds.LooseArgs): ReturnTy
 		);
 	const _elems = restItems(input);
 	return F.buildTraitBounds(
-		...listStorage<Admit<NonNullable<T.TraitBounds['_bounds']>>>(_each(_elems, _resolve9, 'TraitBounds.bounds'))
+		...listStorage<Admit<NonNullable<T.TraitBounds['_bounds']>>>(
+			_each(_elems, _resolve9, 'TraitBounds.bounds') as Admit<NonNullable<T.TraitBounds['_bounds']>>
+		)
 	);
 }
 
@@ -11806,7 +11812,9 @@ export function coerceToLetChain(input: T.LetChain.Loose): ReturnType<typeof F.b
 	currentHandle()?.admit?.(TSKindId.LetChain, [_cfg], undefined, true);
 	return F.buildLetChain({
 		left: _resolve27(_cfg.left, 'LetChain.left'),
-		rights: listStorage<Admit<NonNullable<T.LetChain['_right']>>>(_each(_cfg.rights, _resolve28, 'LetChain.rights'))
+		rights: listStorage<Admit<NonNullable<T.LetChain['_right']>>>(
+			_each(_cfg.rights, _resolve28, 'LetChain.rights') as Admit<NonNullable<T.LetChain['_right']>>
+		)
 	});
 }
 
@@ -12240,7 +12248,7 @@ export function coerceToBlock(input?: T.Block.Loose): ReturnType<typeof F.buildB
 	currentHandle()?.admit?.(TSKindId.Block, [input], undefined, true);
 	return F.buildBlock({
 		statements: listStorage<Admit<NonNullable<T.Block['_statements']>>>(
-			_each(input?.statements, _resolve_statement, 'Block.statements')
+			_each(input?.statements, _resolve_statement, 'Block.statements') as Admit<NonNullable<T.Block['_statements']>>
 		),
 		trailingExpression: _resolve_expression(input?.trailingExpression, 'Block.trailingExpression')
 	});
@@ -13336,7 +13344,9 @@ export function coerceToOrPatternElements(
 	const _elems = restItems(input);
 	return F.buildOrPatternElements(
 		...listStorage<Admit<NonNullable<T.OrPatternElements['_item']>>>(
-			_each(_elems, _resolve_pattern_no_top_alt, 'OrPatternElements.items')
+			_each(_elems, _resolve_pattern_no_top_alt, 'OrPatternElements.items') as Admit<
+				NonNullable<T.OrPatternElements['_item']>
+			>
 		)
 	);
 }
@@ -14834,7 +14844,7 @@ export function coerceToDelimTokenTreeParen(
 	const _elems = restItems(input);
 	return F.buildDelimTokenTreeParen(
 		...listStorage<Admit<NonNullable<T.DelimTokenTreeParen['_tokens']>>>(
-			_each(_elems, _resolve52, 'DelimTokenTreeParen.tokens')
+			_each(_elems, _resolve52, 'DelimTokenTreeParen.tokens') as Admit<NonNullable<T.DelimTokenTreeParen['_tokens']>>
 		)
 	);
 }
@@ -14856,7 +14866,9 @@ export function coerceToDelimTokenTreeBracket(
 	const _elems = restItems(input);
 	return F.buildDelimTokenTreeBracket(
 		...listStorage<Admit<NonNullable<T.DelimTokenTreeBracket['_tokens']>>>(
-			_each(_elems, _resolve52, 'DelimTokenTreeBracket.tokens')
+			_each(_elems, _resolve52, 'DelimTokenTreeBracket.tokens') as Admit<
+				NonNullable<T.DelimTokenTreeBracket['_tokens']>
+			>
 		)
 	);
 }
@@ -14878,7 +14890,7 @@ export function coerceToDelimTokenTreeBrace(
 	const _elems = restItems(input);
 	return F.buildDelimTokenTreeBrace(
 		...listStorage<Admit<NonNullable<T.DelimTokenTreeBrace['_tokens']>>>(
-			_each(_elems, _resolve52, 'DelimTokenTreeBrace.tokens')
+			_each(_elems, _resolve52, 'DelimTokenTreeBrace.tokens') as Admit<NonNullable<T.DelimTokenTreeBrace['_tokens']>>
 		)
 	);
 }
@@ -15647,7 +15659,9 @@ export function coerceToTraitInterfaceDeclarationBody(
 	const _elems = restItems(input);
 	return F.buildTraitInterfaceDeclarationBody(
 		...listStorage<Admit<NonNullable<T.TraitInterfaceDeclarationBody['_declarations']>>>(
-			_each(_elems, _resolve59, 'TraitInterfaceDeclarationBody.declarations')
+			_each(_elems, _resolve59, 'TraitInterfaceDeclarationBody.declarations') as Admit<
+				NonNullable<T.TraitInterfaceDeclarationBody['_declarations']>
+			>
 		)
 	);
 }
@@ -15673,7 +15687,9 @@ export function coerceToExtensionDeclarationBody(
 	const _elems = restItems(input);
 	return F.buildExtensionDeclarationBody(
 		...listStorage<Admit<NonNullable<T.ExtensionDeclarationBody['_declarations']>>>(
-			_each(_elems, _resolve60, 'ExtensionDeclarationBody.declarations')
+			_each(_elems, _resolve60, 'ExtensionDeclarationBody.declarations') as Admit<
+				NonNullable<T.ExtensionDeclarationBody['_declarations']>
+			>
 		)
 	);
 }

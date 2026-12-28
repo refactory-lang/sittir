@@ -8231,7 +8231,9 @@ export function coerceToUnionPattern(...input: T.UnionPattern.LooseArgs): Return
 		);
 	const _elems = restItems(input);
 	return F.buildUnionPattern(
-		...listStorage<Admit<NonNullable<T.UnionPattern['_patterns']>>>(_each(_elems, _resolve17, 'UnionPattern.patterns'))
+		...listStorage<Admit<NonNullable<T.UnionPattern['_patterns']>>>(
+			_each(_elems, _resolve17, 'UnionPattern.patterns') as Admit<NonNullable<T.UnionPattern['_patterns']>>
+		)
 	);
 }
 
@@ -9245,7 +9247,7 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	const _elems = restItems(input);
 	return F.buildStringContent(
 		...listStorage<Admit<NonNullable<T.StringContent['_elements']>>>(
-			_each(_elems, _resolve38, 'StringContent.elements')
+			_each(_elems, _resolve38, 'StringContent.elements') as Admit<NonNullable<T.StringContent['_elements']>>
 		)
 	);
 }
@@ -11851,7 +11853,9 @@ export function coerceToExceptClauseExceptionList(
 	const _elems = restItems(input);
 	return F.buildExceptClauseExceptionList(
 		...listStorage<Admit<NonNullable<T.ExceptClauseExceptionList['_value']>>>(
-			_each(_elems, _resolve_expression, 'ExceptClauseExceptionList.values')
+			_each(_elems, _resolve_expression, 'ExceptClauseExceptionList.values') as Admit<
+				NonNullable<T.ExceptClauseExceptionList['_value']>
+			>
 		)
 	);
 }

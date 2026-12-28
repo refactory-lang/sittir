@@ -9637,7 +9637,9 @@ export function coerceToClassDeclaration(input: T.ClassDeclaration.Loose): Retur
 	return F.buildClassDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'ClassDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.ClassDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'ClassDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'ClassDeclaration.modifiers') as Admit<
+				NonNullable<T.ClassDeclaration['_modifier']>
+			>
 		),
 		name: _resolve_identifier(input.name, 'ClassDeclaration.name'),
 		elements: _each(input.elements, _resolve5, 'ClassDeclaration.elements'),
@@ -9668,7 +9670,9 @@ export function coerceToStructDeclaration(
 	return F.buildStructDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'StructDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.StructDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'StructDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'StructDeclaration.modifiers') as Admit<
+				NonNullable<T.StructDeclaration['_modifier']>
+			>
 		),
 		ref: typeof input.ref === 'string' ? true : input.ref,
 		name: _resolve_identifier(input.name, 'StructDeclaration.name'),
@@ -9757,7 +9761,9 @@ export function coerceToInterfaceDeclaration(
 	return F.buildInterfaceDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'InterfaceDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.InterfaceDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'InterfaceDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'InterfaceDeclaration.modifiers') as Admit<
+				NonNullable<T.InterfaceDeclaration['_modifier']>
+			>
 		),
 		name: _resolve_identifier(input.name, 'InterfaceDeclaration.name'),
 		typeParameters:
@@ -9797,7 +9803,9 @@ export function coerceToDelegateDeclaration(
 	return F.buildDelegateDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'DelegateDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.DelegateDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'DelegateDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'DelegateDeclaration.modifiers') as Admit<
+				NonNullable<T.DelegateDeclaration['_modifier']>
+			>
 		),
 		type: _resolve_type(input.type, 'DelegateDeclaration.type'),
 		name: _resolve_identifier(input.name, 'DelegateDeclaration.name'),
@@ -9834,7 +9842,9 @@ export function coerceToRecordDeclaration(
 	return F.buildRecordDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'RecordDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.RecordDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'RecordDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'RecordDeclaration.modifiers') as Admit<
+				NonNullable<T.RecordDeclaration['_modifier']>
+			>
 		),
 		operator: _resolve6(input.operator, 'RecordDeclaration.operator'),
 		name: _resolve_identifier(input.name, 'RecordDeclaration.name'),
@@ -9927,7 +9937,9 @@ export function coerceToBaseList(...input: T.BaseList.LooseArgs): ReturnType<typ
 		);
 	const _elems = restItems(input);
 	return F.buildBaseList(
-		...listStorage<Admit<NonNullable<T.BaseList['_type']>>>(_each(_elems, _resolve9, 'BaseList.types'))
+		...listStorage<Admit<NonNullable<T.BaseList['_type']>>>(
+			_each(_elems, _resolve9, 'BaseList.types') as Admit<NonNullable<T.BaseList['_type']>>
+		)
 	);
 }
 
@@ -9952,7 +9964,7 @@ export function coerceToTypeParameterConstraintsClause(
 				input.typeParameterConstraints,
 				_resolve_type_parameter_constraint,
 				'TypeParameterConstraintsClause.typeParameterConstraints'
-			)
+			) as Admit<NonNullable<T.TypeParameterConstraintsClause['_type_parameter_constraint']>>
 		)
 	});
 }
@@ -9978,7 +9990,9 @@ export function coerceToOperatorDeclaration(
 	return F.buildOperatorDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'OperatorDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.OperatorDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'OperatorDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'OperatorDeclaration.modifiers') as Admit<
+				NonNullable<T.OperatorDeclaration['_modifier']>
+			>
 		),
 		type: _resolve_type(input.type, 'OperatorDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
@@ -10010,11 +10024,15 @@ export function coerceToConversionOperatorDeclaration(
 	return F.buildConversionOperatorDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'ConversionOperatorDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.ConversionOperatorDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'ConversionOperatorDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'ConversionOperatorDeclaration.modifiers') as Admit<
+				NonNullable<T.ConversionOperatorDeclaration['_modifier']>
+			>
 		),
 		operator: _resolve12(input.operator, 'ConversionOperatorDeclaration.operator'),
 		elements: listStorage<Admit<NonNullable<T.ConversionOperatorDeclaration['_elements']>>>(
-			_each(input.elements, _resolve13, 'ConversionOperatorDeclaration.elements')
+			_each(input.elements, _resolve13, 'ConversionOperatorDeclaration.elements') as Admit<
+				NonNullable<T.ConversionOperatorDeclaration['_elements']>
+			>
 		),
 		type: _resolve_type(input.type, 'ConversionOperatorDeclaration.type'),
 		parameters:
@@ -10060,7 +10078,9 @@ export function coerceToFieldDeclaration(input: T.FieldDeclaration.Loose): Retur
 	return F.buildFieldDeclaration({
 		attributeLists: _each(_cfg.attributeLists, _resolve4, 'FieldDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.FieldDeclaration['_modifier']>>>(
-			_each(_cfg.modifiers, _resolve_modifier, 'FieldDeclaration.modifiers')
+			_each(_cfg.modifiers, _resolve_modifier, 'FieldDeclaration.modifiers') as Admit<
+				NonNullable<T.FieldDeclaration['_modifier']>
+			>
 		),
 		variableDeclaration: _resolve_variable_declaration(_cfg.variableDeclaration, 'FieldDeclaration.variableDeclaration')
 	});
@@ -10081,7 +10101,9 @@ export function coerceToConstructorDeclaration(
 	return F.buildConstructorDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'ConstructorDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.ConstructorDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'ConstructorDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'ConstructorDeclaration.modifiers') as Admit<
+				NonNullable<T.ConstructorDeclaration['_modifier']>
+			>
 		),
 		name: _resolve_identifier(input.name, 'ConstructorDeclaration.name'),
 		parameters:
@@ -10135,7 +10157,9 @@ export function coerceToMethodDeclaration(
 	return F.buildMethodDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'MethodDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.MethodDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'MethodDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'MethodDeclaration.modifiers') as Admit<
+				NonNullable<T.MethodDeclaration['_modifier']>
+			>
 		),
 		returns: _resolve_type(input.returns, 'MethodDeclaration.returns'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
@@ -10175,7 +10199,9 @@ export function coerceToEventDeclaration(input: T.EventDeclaration.Loose): Retur
 	return F.buildEventDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'EventDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.EventDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'EventDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'EventDeclaration.modifiers') as Admit<
+				NonNullable<T.EventDeclaration['_modifier']>
+			>
 		),
 		type: _resolve_type(input.type, 'EventDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
@@ -10204,7 +10230,9 @@ export function coerceToEventFieldDeclaration(
 	return F.buildEventFieldDeclaration({
 		attributeLists: _each(_cfg.attributeLists, _resolve4, 'EventFieldDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.EventFieldDeclaration['_modifier']>>>(
-			_each(_cfg.modifiers, _resolve_modifier, 'EventFieldDeclaration.modifiers')
+			_each(_cfg.modifiers, _resolve_modifier, 'EventFieldDeclaration.modifiers') as Admit<
+				NonNullable<T.EventFieldDeclaration['_modifier']>
+			>
 		),
 		variableDeclaration: _resolve_variable_declaration(
 			_cfg.variableDeclaration,
@@ -10248,7 +10276,9 @@ export function coerceToAccessorDeclaration(
 	return F.buildAccessorDeclaration({
 		attributeLists: _each(_cfg.attributeLists, _resolve4, 'AccessorDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.AccessorDeclaration['_modifier']>>>(
-			_each(_cfg.modifiers, _resolve_modifier, 'AccessorDeclaration.modifiers')
+			_each(_cfg.modifiers, _resolve_modifier, 'AccessorDeclaration.modifiers') as Admit<
+				NonNullable<T.AccessorDeclaration['_modifier']>
+			>
 		),
 		name: _resolve14(_cfg.name, 'AccessorDeclaration.name'),
 		body: _resolve11(_cfg.body, 'AccessorDeclaration.body')
@@ -10270,7 +10300,9 @@ export function coerceToIndexerDeclaration(
 	return F.buildIndexerDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'IndexerDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.IndexerDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'IndexerDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'IndexerDeclaration.modifiers') as Admit<
+				NonNullable<T.IndexerDeclaration['_modifier']>
+			>
 		),
 		type: _resolve_type(input.type, 'IndexerDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
@@ -10325,7 +10357,9 @@ export function coerceToPropertyDeclaration(
 	return F.buildPropertyDeclaration({
 		attributeLists: _each(input.attributeLists, _resolve4, 'PropertyDeclaration.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.PropertyDeclaration['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'PropertyDeclaration.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'PropertyDeclaration.modifiers') as Admit<
+				NonNullable<T.PropertyDeclaration['_modifier']>
+			>
 		),
 		type: _resolve_type(input.type, 'PropertyDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
@@ -10465,7 +10499,9 @@ export function coerceToTuplePattern(...input: T.TuplePattern.LooseArgs): Return
 	const _elems = restItems(input);
 	return F.buildTuplePattern(
 		...listStorage<Admit<NonNullable<T.TuplePattern['_element']>>>(
-			_each(_elems, _resolve_tuple_pattern_element, 'TuplePattern.elements')
+			_each(_elems, _resolve_tuple_pattern_element, 'TuplePattern.elements') as Admit<
+				NonNullable<T.TuplePattern['_element']>
+			>
 		)
 	);
 }
@@ -10502,7 +10538,9 @@ export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.
 		);
 	const _elems = restItems(input);
 	return F.buildBlock(
-		...listStorage<Admit<NonNullable<T.Block['_statements']>>>(_each(_elems, _resolve_statement, 'Block.statements'))
+		...listStorage<Admit<NonNullable<T.Block['_statements']>>>(
+			_each(_elems, _resolve_statement, 'Block.statements') as Admit<NonNullable<T.Block['_statements']>>
+		)
 	);
 }
 
@@ -11015,7 +11053,7 @@ export function coerceToForStatement(input: T.ForStatement.Loose): ReturnType<ty
 				: _resolve_for_statement_conditions_initializer(_cfg.initializer, 'ForStatement.initializer'),
 		condition: _resolve_expression(_cfg.condition, 'ForStatement.condition'),
 		updates: listStorage<Admit<NonNullable<T.ForStatement['_update']>>>(
-			_each(_cfg.updates, _resolve_expression, 'ForStatement.updates')
+			_each(_cfg.updates, _resolve_expression, 'ForStatement.updates') as Admit<NonNullable<T.ForStatement['_update']>>
 		),
 		body: _resolve_statement(_cfg.body, 'ForStatement.body')
 	});
@@ -11121,7 +11159,9 @@ export function coerceToSwitchSection(input: T.SwitchSection.Loose): ReturnType<
 	return F.buildSwitchSection({
 		switchSectionCase: _resolve31(_cfg.switchSectionCase, 'SwitchSection.switchSectionCase'),
 		statements: listStorage<Admit<NonNullable<T.SwitchSection['_statements']>>>(
-			_each(_cfg.statements, _resolve_statement, 'SwitchSection.statements')
+			_each(_cfg.statements, _resolve_statement, 'SwitchSection.statements') as Admit<
+				NonNullable<T.SwitchSection['_statements']>
+			>
 		)
 	});
 }
@@ -11411,7 +11451,9 @@ export function coerceToLocalDeclarationStatement(
 		await: typeof _cfg.await === 'string' ? true : _cfg.await,
 		using: typeof _cfg.using === 'string' ? true : _cfg.using,
 		modifiers: listStorage<Admit<NonNullable<T.LocalDeclarationStatement['_modifier']>>>(
-			_each(_cfg.modifiers, _resolve_modifier, 'LocalDeclarationStatement.modifiers')
+			_each(_cfg.modifiers, _resolve_modifier, 'LocalDeclarationStatement.modifiers') as Admit<
+				NonNullable<T.LocalDeclarationStatement['_modifier']>
+			>
 		),
 		variableDeclaration: _resolve_variable_declaration(
 			_cfg.variableDeclaration,
@@ -11435,7 +11477,9 @@ export function coerceToLocalFunctionStatement(
 	return F.buildLocalFunctionStatement({
 		attributeLists: _each(input.attributeLists, _resolve4, 'LocalFunctionStatement.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.LocalFunctionStatement['_modifier']>>>(
-			_each(input.modifiers, _resolve_modifier, 'LocalFunctionStatement.modifiers')
+			_each(input.modifiers, _resolve_modifier, 'LocalFunctionStatement.modifiers') as Admit<
+				NonNullable<T.LocalFunctionStatement['_modifier']>
+			>
 		),
 		type: _resolve_type(input.type, 'LocalFunctionStatement.type'),
 		name: _resolve_identifier(input.name, 'LocalFunctionStatement.name'),
@@ -11819,7 +11863,9 @@ export function coerceToParenthesizedVariableDesignation(
 	const _elems = restItems(input);
 	return F.buildParenthesizedVariableDesignation(
 		...listStorage<Admit<NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>>>(
-			_each(_elems, _resolve36, 'ParenthesizedVariableDesignation.variableDesignations')
+			_each(_elems, _resolve36, 'ParenthesizedVariableDesignation.variableDesignations') as Admit<
+				NonNullable<T.ParenthesizedVariableDesignation['_variable_designation']>
+			>
 		)
 	);
 }
@@ -13438,7 +13484,9 @@ export function coerceToPreprocIfInTopLevel(
 		condition: _resolve61(input.condition, 'PreprocIfInTopLevel.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocIfInTopLevel.preprocIfText2'),
 		elements: listStorage<Admit<NonNullable<T.PreprocIfInTopLevel['_elements']>>>(
-			_each(input.elements, _resolve63, 'PreprocIfInTopLevel.elements')
+			_each(input.elements, _resolve63, 'PreprocIfInTopLevel.elements') as Admit<
+				NonNullable<T.PreprocIfInTopLevel['_elements']>
+			>
 		),
 		alternative: _resolve64(input.alternative, 'PreprocIfInTopLevel.alternative')
 	});
@@ -13461,7 +13509,9 @@ export function coerceToPreprocElseInTopLevel(
 	const _elems = restItems(input);
 	return F.buildPreprocElseInTopLevel(
 		...listStorage<Admit<NonNullable<T.PreprocElseInTopLevel['_elements']>>>(
-			_each(_elems, _resolve63, 'PreprocElseInTopLevel.elements')
+			_each(_elems, _resolve63, 'PreprocElseInTopLevel.elements') as Admit<
+				NonNullable<T.PreprocElseInTopLevel['_elements']>
+			>
 		)
 	);
 }
@@ -13482,7 +13532,9 @@ export function coerceToPreprocElifInTopLevel(
 		condition: _resolve61(input.condition, 'PreprocElifInTopLevel.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocElifInTopLevel.preprocIfText2'),
 		elements: listStorage<Admit<NonNullable<T.PreprocElifInTopLevel['_elements']>>>(
-			_each(input.elements, _resolve63, 'PreprocElifInTopLevel.elements')
+			_each(input.elements, _resolve63, 'PreprocElifInTopLevel.elements') as Admit<
+				NonNullable<T.PreprocElifInTopLevel['_elements']>
+			>
 		),
 		alternative: _resolve64(input.alternative, 'PreprocElifInTopLevel.alternative')
 	});
@@ -14404,7 +14456,9 @@ export function coerceToForStatementConditionsInitializer(
 	const _elems = restItems(input);
 	return F.buildForStatementConditionsInitializer(
 		...listStorage<Admit<NonNullable<T.ForStatementConditionsInitializer['_content']>>>(
-			_each(_elems, _resolve74, 'ForStatementConditionsInitializer.contents')
+			_each(_elems, _resolve74, 'ForStatementConditionsInitializer.contents') as Admit<
+				NonNullable<T.ForStatementConditionsInitializer['_content']>
+			>
 		)
 	);
 }
@@ -14866,7 +14920,9 @@ export function coerceToCallingConventionArm(
 	const _elems = restItems(input);
 	return F.buildCallingConventionArm(
 		...listStorage<Admit<NonNullable<T.CallingConventionArm['_element']>>>(
-			_each(_elems, _resolve80, 'CallingConventionArm.elements')
+			_each(_elems, _resolve80, 'CallingConventionArm.elements') as Admit<
+				NonNullable<T.CallingConventionArm['_element']>
+			>
 		)
 	);
 }
@@ -15112,7 +15168,9 @@ export function coerceToEnumDeclarationWithBody(
 		{
 			attributeLists: _each(input.attributeLists, _resolve4, 'EnumDeclarationWithBody.attributeLists'),
 			modifiers: listStorage<Admit<NonNullable<T.EnumDeclarationWithBody['_modifier']>>>(
-				_each(input.modifiers, _resolve_modifier, 'EnumDeclarationWithBody.modifiers')
+				_each(input.modifiers, _resolve_modifier, 'EnumDeclarationWithBody.modifiers') as Admit<
+					NonNullable<T.EnumDeclarationWithBody['_modifier']>
+				>
 			),
 			name: _resolve_identifier(input.name, 'EnumDeclarationWithBody.name'),
 			baseList:
@@ -15149,7 +15207,9 @@ export function coerceToEnumDeclarationWithoutBody(
 	return F.buildEnumDeclarationWithoutBody({
 		attributeLists: _each(_cfg.attributeLists, _resolve4, 'EnumDeclarationWithoutBody.attributeLists'),
 		modifiers: listStorage<Admit<NonNullable<T.EnumDeclarationWithoutBody['_modifier']>>>(
-			_each(_cfg.modifiers, _resolve_modifier, 'EnumDeclarationWithoutBody.modifiers')
+			_each(_cfg.modifiers, _resolve_modifier, 'EnumDeclarationWithoutBody.modifiers') as Admit<
+				NonNullable<T.EnumDeclarationWithoutBody['_modifier']>
+			>
 		),
 		name: _resolve_identifier(_cfg.name, 'EnumDeclarationWithoutBody.name'),
 		baseList:
@@ -15243,7 +15303,9 @@ export function coerceToTypeArgumentListBound(
 	const _elems = restItems(input);
 	return F.buildTypeArgumentListBound(
 		...listStorage<Admit<NonNullable<T.TypeArgumentListBound['_type']>>>(
-			_each(_elems, _resolve_type, 'TypeArgumentListBound.types')
+			_each(_elems, _resolve_type, 'TypeArgumentListBound.types') as Admit<
+				NonNullable<T.TypeArgumentListBound['_type']>
+			>
 		)
 	);
 }
