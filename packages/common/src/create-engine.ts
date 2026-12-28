@@ -439,6 +439,7 @@ function assembleEngine<API extends LanguageAPI, M extends BuilderMode>(
 		);
 	const queryHooks: QueryHooks = {
 		querySlots: hooks.querySlots,
+		querySlotPaths: hooks.querySlotPaths,
 		queryPaths: hooks.queryPaths,
 		queryModifiers: hooks.queryModifiers,
 		querySlotModifiers: hooks.querySlotModifiers,

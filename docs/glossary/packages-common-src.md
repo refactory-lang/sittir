@@ -366,7 +366,11 @@ The one plan a `where` pushes down with a walk over several kinds: each kind's p
 
 ### `packages/common/src/query.ts::mergedAt`
 
-Plans merged position by position: equal values stay, arrays of one length and objects of one key set merge item by item, and the `slots` maps union, each kind keeping its own number; any other difference is a `CONFLICT`. The kinds' plans name disjoint kinds, so the union never overwrites a number.
+Plans merged position by position: equal values stay, arrays of one length and objects of one key set merge item by item, and the `slots` maps union (`mergedSlots`), each kind keeping its own number; any other difference is a `CONFLICT`.
+
+### `packages/common/src/query.ts::mergedSlots`
+
+The `slots` maps of several kinds' plans as one, or `CONFLICT` when one kind has two numbers among them. The kinds a view selects are distinct, but a plan also names the nodes an accessor reads through, and two kinds can read through one such kind.
 
 ### `packages/common/src/query.ts::CONFLICT`
 
@@ -378,7 +382,19 @@ What a `where` callback receives: a Proxy whose members are the accessors of a k
 
 ### `packages/common/src/query.ts::slotsOf`
 
-A kind's query slots by accessor, each its subject (its number keyed by the kind), the keyword its row names (`undefined` for a text slot) and that keyword's kind id, read once per table and kind.
+A kind's query slots by accessor, each its path (`pathOf`), the keyword its row names (`undefined` for a text slot) and that keyword's kind id, read once per table and kind. What its accessor reads through comes from the generated `querySlotPaths`, asked then too.
+
+### `packages/common/src/query.ts::SlotPath`
+
+Where the values of a slot's accessor are: the subject of the slot itself, then one for each node the accessor reads through, the outermost first, and the level whose slot holds the list (`QuerySlotPath`).
+
+### `packages/common/src/query.ts::pathOf`
+
+A slot's path: its own number, keyed by its kind, and the steps `querySlotPaths` gives for it.
+
+### `packages/common/src/query.ts::heldAt`
+
+A test asked of the values a slot's accessor returns: a `child` step for every level but the last, and the test over the last one. A place goes to the level that holds the list, which is a step when each item of the list is itself read through.
 
 ### `packages/common/src/query.ts::everyAccessor`
 
@@ -390,7 +406,7 @@ A recorder's `is`: for a known kind, the plan `queryModifiers` gives the flag; a
 
 ### `packages/common/src/query.ts::slotFlagRef`
 
-A text slot's `is`: the test `querySlotModifiers` gives for the kind, the slot's accessor and the flag. The test's `types` record an `is` leaf over the slot, which holds when a value the slot holds is of a kind that always carries the flag: a membership test the native walk runs on the id the read stores for each value, kind-id leaves included, with no text compared at run time. Its `kinds` record a `child` step over the slot whose condition holds on a node that is one of those kinds and passes that kind's own plan for the flag (`carriedBy`). The two combine by `or` (`anyOf`). A flag with no test is refused naming the slot, and one whose answer is a refusal is refused naming the kind whose context decides it.
+A text slot's `is`: the test `querySlotModifiers` gives for the kind, the slot's accessor and the flag. The test's `types` record an `is` leaf over the slot, which holds when a value the slot holds is of a kind that always carries the flag: a membership test the native walk runs on the id the read stores for each value, kind-id leaves included, with no text compared at run time. Its `kinds` record a `child` step over the slot whose condition holds on a node that is one of those kinds and passes that kind's own plan for the flag (`carriedBy`). The two combine by `or` (`anyOf`), and are asked of the slot the accessor's value is held in (`heldAt`). A flag with no test is refused naming the slot, and one whose answer is a refusal is refused naming the kind whose context decides it.
 
 ### `packages/common/src/query.ts::anyOf`
 
@@ -410,7 +426,7 @@ The plan that always holds (`and` over no plans), which the shape check records 
 
 ### `packages/common/src/query.ts::NO_SLOT`
 
-The subject of a slot recorded before its view's kinds are known: it numbers no kind. Only the shape check records it, and its plan is never run.
+The path of a slot recorded before its view's kinds are known: it numbers no kind. Only the shape check records it, and its plan is never run.
 
 ### `packages/common/src/query.ts::shapeRef`
 
@@ -419,6 +435,18 @@ An accessor's member in the check a `where` runs before its view's kinds are kno
 ### `packages/common/src/query.ts::presenceRef`
 
 The member of a slot that holds a keyword's presence. `eq(true)` records a `present` leaf over the slot and `eq(false)` an `absent` one, so the leaf carries no boolean. The two are not each other's negation: on a node without the slot both fail, and only `eq(true).not()` holds. A text, and `match`, are refused with a message naming `eq(true)` and `eq(false)`, never compiled to a text leaf that would match the keyword's spelling.
+
+### `packages/common/src/query.ts::textRef`
+
+The text comparisons over the values a slot's accessor returns, or over the one at the place given, inside the nodes the accessor reads through (`heldAt`). `slotRef` spreads them for the whole slot and calls it again for `at`, so both are refused and recorded by one code.
+
+### `packages/common/src/query.ts::countRef`
+
+A slot's `count()`: each of the five comparisons as one `count` leaf, by its `min` and `below`. The leaf tests that the node has the slot, so `eq(0)`, `lt` and `lte` fail on a node without it, where a negated minimum would hold. A list the accessor reads through other nodes to is counted inside them. A node missing on the way holds no items, so a comparison that none passes holds there too: each step is then `or` over the holder's slot being `absent` and the step into it. `lt(0)` is passed by no number and takes no such arm.
+
+### `packages/common/src/query.ts::wholeCount`
+
+The operand of a count's comparison, refused unless it is a whole number from 0. The bounds a leaf carries are whole and never negative, and no other number can be right there.
 
 ### `packages/common/src/query-pattern.ts::patternRefusal`
 

@@ -80,6 +80,9 @@ export const pinnedGapsOf = <T extends object>(builders: T, pin: string): T => {
 	return wrap(builders, 'b') as T;
 };
 
+export const alike = <K, V>(entries: readonly (readonly [K, V])[]): readonly (readonly [readonly K[], V])[] =>
+	[...Map.groupBy(entries, ([, held]) => JSON.stringify(held)).values()].map((group) => [group.map(([key]) => key), group[0]![1]] as const);
+
 export function codeKit(t: B, kinds: PinnedKinds) {
 	const id = (name: string) => t.identifier(name);
 	const dot = (object: Primary, property: string) => t.memberExpression({ object, operator: '.', property });

@@ -13,7 +13,7 @@ const node = (kindId: number | undefined, kind: string, slots: readonly Slot[]) 
 const rows = (nodes: readonly unknown[], plans: Readonly<Record<string, Readonly<Record<string, QueryPlan | null>>>>) =>
 	slotModifiersOf({
 		nodes: nodes as never,
-		kindsOf: (slot) => (slot as unknown as Slot).kinds,
+		kindsOf: (_, slot) => (slot as unknown as Slot).kinds,
 		plans: new Map(Object.entries(plans).map(([kind, row]) => [kind, new Map(Object.entries(row))])),
 		typeOf: (kind) => IDS[kind],
 		typesOf: (kind) => TYPES[kind] ?? (IDS[kind] === undefined ? [] : [IDS[kind]!])

@@ -1,6 +1,8 @@
 import type {
 	AnyUntypedNode,
 	Cond,
+	CountRef,
+	ItemPlace,
 	KindMembership,
 	PortableKind,
 	PortableNamespace,
@@ -9,10 +11,13 @@ import type {
 	QueryPaths,
 	QueryPlan,
 	QuerySlotModifiers,
+	QuerySlotPath,
+	QuerySlotPaths,
 	QuerySlots,
 	Recorder,
 	SlotRef,
 	SlotSubject,
+	TextRef,
 	NodeCoordinate
 } from '@sittir/types';
 import { inTreeEngine, treeEngineHandle, type ViewNode } from './engine-scope.ts';
@@ -63,6 +68,7 @@ export interface TreeQuery {
 
 export interface QueryHooks {
 	readonly querySlots: QuerySlots;
+	readonly querySlotPaths: QuerySlotPaths;
 	readonly queryPaths: QueryPaths | undefined;
 	readonly queryModifiers: QueryModifiers | undefined;
 	readonly querySlotModifiers: QuerySlotModifiers | undefined;
@@ -112,7 +118,7 @@ interface Facet {
 const FACET_NAMES = ['$children', '$descendants'] as const;
 
 function facetNames(facet: Facet): readonly string[] {
-	return [...FACET_NAMES, ...slotsOf(facet.context.hooks.querySlots, facet.kind).keys()];
+	return [...FACET_NAMES, ...slotsOf(facet.context.hooks, facet.kind).keys()];
 }
 
 const FACET: ProxyHandler<Facet> = {
@@ -120,7 +126,7 @@ const FACET: ProxyHandler<Facet> = {
 		if (typeof key !== 'string') return undefined;
 		if (key === '$children') return walkView(facet, 1);
 		if (key === '$descendants') return walkView(facet, undefined);
-		if (slotsOf(facet.context.hooks.querySlots, facet.kind).has(key))
+		if (slotsOf(facet.context.hooks, facet.kind).has(key))
 			return view(facet.context, { slot: key, node: facet.node }, []);
 		if (key === 'then') return undefined;
 		return refuse(`query: ${kindLabel(facet.context, facet.kind)} has no slot '${key}'`);
@@ -145,17 +151,31 @@ function kindLabel(context: Context, kind: number): string {
 	return context.hooks.kindName(kind) ?? `kind ${kind}`;
 }
 
+interface SlotPath {
+	readonly subjects: readonly SlotSubject[];
+	readonly items: number;
+}
+
 interface QuerySlot {
-	readonly subject: SlotSubject;
+	readonly path: SlotPath;
 	readonly keyword: string | undefined;
 	readonly keywordKind: number | undefined;
 }
 
 const slotTables = new WeakMap<QuerySlots, Map<number, ReadonlyMap<string, QuerySlot>>>();
 const NO_SLOTS: ReadonlyMap<string, QuerySlot> = new Map();
-const NO_SLOT: SlotSubject = Object.freeze({ slots: Object.freeze({}) });
+const NO_SLOT: SlotPath = Object.freeze({ subjects: [{ slots: {} }], items: 0 });
 
-function slotsOf(table: QuerySlots, kind: number): ReadonlyMap<string, QuerySlot> {
+function pathOf(kind: number, slot: number, through: QuerySlotPath | undefined): SlotPath {
+	return { subjects: [[kind, slot] as const, ...(through?.steps ?? [])].map(([holder, number]) => Object.freeze({ slots: Object.freeze({ [holder]: number }) })), items: through?.items ?? 0 };
+}
+
+function heldAt({ subjects, items }: SlotPath, at: number | undefined, test: (subject: SlotSubject & ItemPlace) => QueryPlan): QueryPlan {
+	const placed = subjects.map((subject, level) => (level === items && at !== undefined ? { at, ...subject } : subject));
+	return placed.slice(0, -1).reduceRight((of, subject) => ({ op: 'child', ...subject, of }), test(placed.at(-1)!));
+}
+
+function slotsOf({ querySlots: table, querySlotPaths }: QueryHooks, kind: number): ReadonlyMap<string, QuerySlot> {
 	let byKind = slotTables.get(table);
 	if (byKind === undefined) slotTables.set(table, (byKind = new Map()));
 	let slots = byKind.get(kind);
@@ -168,7 +188,7 @@ function slotsOf(table: QuerySlots, kind: number): ReadonlyMap<string, QuerySlot
 					: new Map(
 							table[kind].map(([accessor, slot, keyword, , keywordKind]) => [
 								accessor,
-								{ subject: Object.freeze({ slots: Object.freeze({ [kind]: slot }) }), keyword, keywordKind }
+								{ path: pathOf(kind, slot, querySlotPaths(kind, accessor)), keyword, keywordKind }
 							])
 						))
 		);
@@ -196,16 +216,20 @@ function carriedBy(context: Context, kind: number, flag: string): QueryPlan {
 	return { op: 'and', of: [{ op: 'is', self: true, types: [kind] }, plan] };
 }
 
-function slotFlagRef(context: Context, slot: string, subject: SlotSubject, kind: number, accessor: string): (flag: string) => Cond {
+function slotFlagRef(context: Context, slot: string, path: SlotPath, kind: number, accessor: string): (flag: string) => Cond {
 	return (flag) => {
 		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a modifier`);
 		const held = context.hooks.querySlotModifiers?.testOf(kind, accessor, flag);
 		if (held === undefined) refuse(`query: no kind ${slot} holds declares the modifier ${flag}`);
 		if ('kind' in held) refuse(`query: ${flag} on ${kindLabel(context, held.kind)}, which ${slot} holds, depends on the node's context`);
 		const { types, kinds } = held;
-		const always: QueryPlan[] = types.length === 0 ? [] : [{ op: 'is', slots: subject.slots, types }];
-		const carried: QueryPlan[] = kinds.length === 0 ? [] : [{ op: 'child', slots: subject.slots, of: anyOf(kinds.map((kind) => carriedBy(context, kind, flag))) }];
-		return cond(anyOf([...always, ...carried]));
+		return cond(
+			heldAt(path, undefined, ({ slots }) => {
+				const always: QueryPlan[] = types.length === 0 ? [] : [{ op: 'is', slots, types }];
+				const carried: QueryPlan[] = kinds.length === 0 ? [] : [{ op: 'child', slots, of: anyOf(kinds.map((kind) => carriedBy(context, kind, flag))) }];
+				return anyOf([...always, ...carried]);
+			})
+		);
 	};
 }
 
@@ -368,7 +392,7 @@ function* slotEntries(
 
 function viewedItems(context: Context, { slot, node }: { readonly slot: string; readonly node: object }): readonly unknown[] {
 	const items = slotItems(node, slot);
-	const held = slotsOf(context.hooks.querySlots, (node as AnyUntypedNode).$type as number).get(slot);
+	const held = slotsOf(context.hooks, (node as AnyUntypedNode).$type as number).get(slot);
 	return held?.keyword === undefined ? items : items.flatMap((item) => (typeof item === 'number' ? Array.from({ length: item }, () => held.keywordKind) : [item]));
 }
 
@@ -721,9 +745,19 @@ function sharedPlan(planFor: PlanFor, kinds: ReadonlySet<number>): QueryPlan | u
 
 const CONFLICT = Symbol('sittir.conflict');
 
+function mergedSlots(tables: readonly SlotSubject['slots'][]): unknown {
+	const merged: Record<number, number> = {};
+	for (const table of tables)
+		for (const [kind, slot] of Object.entries(table)) {
+			if ((merged[Number(kind)] ?? slot) !== slot) return CONFLICT;
+			merged[Number(kind)] = slot;
+		}
+	return merged;
+}
+
 function mergedAt(values: readonly unknown[], key: string | undefined): unknown {
 	const [first] = values;
-	if (key === 'slots') return Object.assign({}, ...values);
+	if (key === 'slots') return mergedSlots(values as readonly SlotSubject['slots'][]);
 	if (typeof first !== 'object' || first === null) return values.every((value) => value === first) ? first : CONFLICT;
 	if (Array.isArray(first)) {
 		if (!values.every((value) => Array.isArray(value) && value.length === first.length)) return CONFLICT;
@@ -761,12 +795,47 @@ function cond(plan: QueryPlan): Cond {
 	}) as unknown as Cond;
 }
 
-function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond): SlotRef<string> {
+function wholeCount(name: string, value: number): number {
+	if (!Number.isSafeInteger(value) || value < 0) refuse(`query: ${name} takes a whole number from 0`);
+	return value;
+}
+
+function countRef(slot: string, { subjects, items }: SlotPath): () => CountRef {
+	const counted = (min: number, below?: number): Cond => {
+		const count: QueryPlan = { op: 'count', min, ...(below === undefined ? {} : { below }), ...subjects[items]! };
+		const inside = (of: QueryPlan, holder: SlotSubject): QueryPlan => {
+			const child: QueryPlan = { op: 'child', ...holder, of };
+			return min === 0 && below !== 0 ? { op: 'or', of: [{ op: 'absent', ...holder }, child] } : child;
+		};
+		return cond(subjects.slice(0, items).reduceRight(inside, count));
+	};
+	return () =>
+		Object.freeze({
+			eq: (count: number) => counted(wholeCount(`${slot}.count().eq`, count), count + 1),
+			lt: (count: number) => counted(0, wholeCount(`${slot}.count().lt`, count)),
+			lte: (count: number) => counted(0, wholeCount(`${slot}.count().lte`, count) + 1),
+			gt: (count: number) => counted(wholeCount(`${slot}.count().gt`, count) + 1),
+			gte: (count: number) => counted(wholeCount(`${slot}.count().gte`, count))
+		});
+}
+
+function slotRef(slot: string, path: SlotPath, is: (flag: string) => Cond): SlotRef<string> {
 	return Object.freeze({
 		is,
+		count: countRef(slot, path),
+		at(index: number) {
+			if (!Number.isSafeInteger(index)) refuse(`query: ${slot}.at takes a whole number`);
+			return textRef(`${slot}.at(${index})`, path, index + 0);
+		},
+		...textRef(slot, path, undefined)
+	});
+}
+
+function textRef(slot: string, path: SlotPath, at: number | undefined): TextRef {
+	return Object.freeze({
 		eq(text: string) {
 			if (typeof text !== 'string') refuse(`query: ${slot}.eq takes the text to compare`);
-			return cond({ op: 'eq', slots: subject.slots, text });
+			return cond(heldAt(path, at, (subject) => ({ op: 'eq', ...subject, text })));
 		},
 		match(pattern: RegExp) {
 			if (!(pattern instanceof RegExp)) refuse(`query: ${slot}.match takes a RegExp`);
@@ -774,25 +843,26 @@ function slotRef(slot: string, subject: SlotSubject, is: (flag: string) => Cond)
 				refuse(`query: ${slot}.match: flags ${pattern.flags} have no native equivalent`);
 			const refusal = patternRefusal(pattern.source);
 			if (refusal !== undefined) refuse(`query: ${slot}.match: ${refusal}`);
-			return cond({ op: 'match', slots: subject.slots, pattern: pattern.source });
+			return cond(heldAt(path, at, (subject) => ({ op: 'match', ...subject, pattern: pattern.source })));
 		}
 	});
 }
 
-function presenceRef(slot: string, subject: SlotSubject, keyword: string): PresenceRef {
+function presenceRef(slot: string, path: SlotPath, keyword: string): PresenceRef {
 	const refuseText = (): never =>
 		refuse(`query: ${slot} holds the presence of ${JSON.stringify(keyword)}; compare it with eq(true) or eq(false)`);
 	return Object.freeze({
+		count: countRef(slot, path),
 		eq(present: boolean) {
 			if (typeof present !== 'boolean') refuseText();
-			return cond({ op: present ? 'present' : 'absent', slots: subject.slots });
+			return cond({ op: present ? 'present' : 'absent', ...path.subjects[0]! });
 		},
 		match: refuseText
 	});
 }
 
 const refOf = (context: Context, label: string, slot: QuerySlot, kind: number, accessor: string): SlotRef<string> | PresenceRef =>
-	slot.keyword === undefined ? slotRef(label, slot.subject, slotFlagRef(context, label, slot.subject, kind, accessor)) : presenceRef(label, slot.subject, slot.keyword);
+	slot.keyword === undefined ? slotRef(label, slot.path, slotFlagRef(context, label, slot.path, kind, accessor)) : presenceRef(label, slot.path, slot.keyword);
 
 function shapeRef(context: Context, slot: string): SlotRef<string> {
 	const text = slotRef(slot, NO_SLOT, shapeFlagRef(context, slot));
@@ -800,14 +870,16 @@ function shapeRef(context: Context, slot: string): SlotRef<string> {
 	return Object.freeze({
 		eq: (value: string) => (typeof value === 'boolean' ? presence.eq(value) : text.eq(value)),
 		match: text.match,
-		is: text.is
+		is: text.is,
+		at: text.at,
+		count: text.count
 	});
 }
 
 function recorder(context: Context, kind: number | undefined): Recorder<unknown> {
 	const table = context.hooks.querySlots;
 	const owner = kind === undefined ? 'this grammar' : kindLabel(context, kind);
-	const known = kind === undefined ? undefined : slotsOf(table, kind);
+	const known = kind === undefined ? undefined : slotsOf(context.hooks, kind);
 	const names: ReadonlySet<string> = known === undefined ? everyAccessor(table) : new Set(known.keys());
 	const refFor = (key: string): SlotRef<string> | PresenceRef =>
 		known === undefined || kind === undefined ? shapeRef(context, key) : refOf(context, `${owner}.${key}`, known.get(key)!, kind, key);

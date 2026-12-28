@@ -111,7 +111,7 @@ export type SlotModifier = SlotModifierTest | SlotModifierRefusal;
 
 export interface SlotModifiersInput {
 	readonly nodes: Iterable<AssembledNode>;
-	readonly kindsOf: (slot: AssembledNonterminal) => readonly string[];
+	readonly kindsOf: (holder: AssembledNode, slot: AssembledNonterminal) => readonly string[];
 	readonly plans: ReadonlyMap<string, ReadonlyMap<string, QueryPlan | null>>;
 	readonly typeOf: (kind: string) => number | undefined;
 	readonly typesOf: (kind: string) => readonly number[];
@@ -132,7 +132,7 @@ export function slotModifiersOf({ nodes, kindsOf, plans, typeOf, typesOf }: Slot
 		const slots = new Map<string, Map<string, SlotModifier>>();
 		for (const slot of storage.slots) {
 			const flags = new Map<string, SlotModifierRefusal | { readonly types: Set<number>; readonly kinds: Set<number> }>();
-			for (const kind of kindsOf(slot)) {
+			for (const kind of kindsOf(node, slot)) {
 				for (const [flag, plan] of plans.get(kind) ?? []) {
 					const held = flags.get(flag) ?? { types: new Set<number>(), kinds: new Set<number>() };
 					if ('kind' in held) continue;

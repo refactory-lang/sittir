@@ -38,6 +38,7 @@ export function queryContext<View>(querySlots: QuerySlots, membership = IDENTITY
 	holdTreeOn(node, token);
 	const hooks: QueryHooks = {
 		querySlots,
+		querySlotPaths: () => undefined,
 		...modifierHooks(modifiers),
 		membership,
 		kindTest: holdsKinds,
