@@ -5,12 +5,13 @@ import { declaredVocabulary } from '../../../../__tests__/helpers/vocabulary.ts'
 import { readBindings, slotModelOf } from '../../../../bindings/index.ts';
 import { resolveModifiers, type VocabularySlot } from '../../../../bindings/vocabulary.ts';
 import { hydrateSlotRefs } from '../../../../compiler/assemble.ts';
+import { REFUSED_PORTABLE_CODES } from '../../../../compiler/diagnostics/grammar-diagnostics.ts';
 import { collectKindEntries } from '../../../../compiler/model/kind-discriminant.ts';
 import { storageNodeOf, type AssembledSupertype } from '../../../../compiler/model/node-map.ts';
 import { buildNodeModel } from '../../../node-model.ts';
 import { emitPortable } from '../index.ts';
 
-const one: Partial<VocabularySlot> = { arity: 'one' };
+const one: Partial<VocabularySlot> = {};
 const PATHS = { 'declaration.variable': { value: one }, 'identifier.qualified': { qualifier: one, name: one }, identifier: {}, 'literal.number': {} };
 
 async function emittedWith(second: 'word' | 'capital' | 'digits') {
@@ -54,8 +55,9 @@ async function emittedWith(second: 'word' | 'capital' | 'digits') {
 const QUALIFIED = { kinds: ['identifier.qualified'], unmapped: [] };
 
 describe('a supertype over two kinds of one fold', () => {
-	it.each(['digits', 'capital'] as const)('takes the path at its holder for either kind, and reports that no test picks between them: %s', async (second) => {
+	it.each(['digits', 'capital'] as const)('takes the path at its holder for either kind, and stops generation, since no test picks between them: %s', async (second) => {
 		expect(await emittedWith(second)).toEqual({ held: 2, value: QUALIFIED, undecided: [['first', 'other']] });
+		expect(REFUSED_PORTABLE_CODES).toContain('portable-pick-undecided');
 	});
 
 	it('holds one of them where they hold the same', async () => {
