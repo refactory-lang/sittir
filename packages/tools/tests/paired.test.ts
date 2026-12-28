@@ -918,12 +918,38 @@ describe("a paired run's rebuilt rows", () => {
 		await expect(run({ ...rebuiltOptions(harness(lowered).out, 'arena'), ceilings: ['nobody'] }, h.seams)).rejects.toThrow('--ceilings nobody names no measured version');
 	});
 
-	it('are not decided again from a summary an earlier runner wrote, whose memory figures this one cannot show', async () => {
+	it('fail a reference that reads no figure, though no ceiling holds it', async () => {
+		const h = harness({ time: () => 100, rows: (request) => (isFeature(request) ? ['rebuilt-flat.heapUsedBytes', 'rebuilt-flat.arenaChunkBytes'] : ['rebuilt-flat.heapUsedBytes']), rowTime: () => 1_031_132 });
+		const spy = vi.spyOn(process.stderr, 'write').mockImplementation(() => true);
+		try {
+			expect(await run({ ...rebuiltOptions(h.out, 'arena'), ceilings: ['feature'] }, h.seams)).toBe(1);
+			expect(h.summary().arena).toMatchObject([
+				{ version: 'master', judged: false, unread: true },
+				{ version: 'feature', judged: true, unread: false }
+			]);
+		} finally {
+			spy.mockRestore();
+		}
+	});
+
+	it('refuse, in an A/A run, a ceiling on a version the run does not measure', async () => {
+		const h = harness({ time: () => 100 });
+		await expect(run({ ...rebuiltOptions(h.out, 'arena'), aa: 1, ceilings: ['feature'] }, h.seams)).rejects.toThrow('--ceilings feature names no measured version');
+	});
+
+	it.each([
+		['with no memory readings', { arena: [], rebuilt: [] }, false],
+		['with memory readings it cannot show', { arena: [], rebuilt: [{ kind: 'rebuilt-flat', bytes: 9, ceiling: 1, overCeiling: true }] }, true]
+	])('are decided again from a summary an earlier runner wrote %s', async (_, earlier, noted) => {
 		const h = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
 		expect(await exitOf(h, 'arena')).toBe(0);
-		const summary = h.summary();
-		writeFileSync(join(h.out, 'summary.json'), JSON.stringify({ ...summary, arena: [], rebuilt: [{ kind: 'rebuilt-flat', bytes: 9, ceiling: 1, overCeiling: true }] }));
-		expect(() => redecide(h.out, mkdtempSync(join(tmpdir(), 'paired-redecided-')))).toThrow('written by an earlier runner');
+		writeFileSync(join(h.out, 'summary.json'), JSON.stringify({ ...h.summary(), ...earlier }));
+		const into = mkdtempSync(join(tmpdir(), 'paired-redecided-'));
+		redecide(h.out, into);
+		const markdown = readFileSync(join(into, 'summary.md'), 'utf8');
+		expect(markdown.includes(`recorded by an earlier runner and stand as written in ${join(h.out, 'summary.md')}`)).toBe(noted);
+		expect(markdown).not.toContain('undefined');
+		expect(JSON.parse(readFileSync(join(into, 'summary.json'), 'utf8'))).toMatchObject(earlier);
 	});
 
 	it('fail an arena worker that reads no figure, and let an object worker omit it', async () => {

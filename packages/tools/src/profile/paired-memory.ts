@@ -83,7 +83,7 @@ export function arenaSection(readings: readonly ArenaReading[]): string[] {
 	return [
 		'## Arena memory',
 		'',
-		'A held row has a ceiling per grammar, a rebuilt row one for its kind, both in bytes. A version held to the ceilings fails the run with a figure over one, or with an arena worker that read no finite figure. Each figure is the largest a version\'s workers read.',
+		'A held row has a ceiling per grammar, a rebuilt row one for its kind, both in bytes. A version held to the ceilings fails the run with a figure over one. An arena worker of any version that read no finite figure fails it too. Each figure is the largest a version\'s workers read.',
 		'',
 		'| grammar | kind | figure | version | bytes | ceiling | verdict |',
 		'|---|---|---|---|---|---|---|',

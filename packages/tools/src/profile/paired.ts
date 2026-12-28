@@ -242,7 +242,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	if (options.aa !== undefined && !(Number.isSafeInteger(options.aa) && options.aa > 0)) throw new Error(`--aa takes a positive whole number of pairs, not ${options.aa}`);
 	if (options.seed !== undefined && !Number.isSafeInteger(options.seed)) throw new Error(`--seed takes a whole number, not ${options.seed}`);
 	const comparisons = options.aa === undefined ? comparisonsOf(versions, options.versus) : [];
-	const stranger = options.ceilings?.find((name) => !names.has(name));
+	const stranger = options.ceilings?.find((name) => (options.aa === undefined ? !names.has(name) : name !== base.name));
 	if (stranger !== undefined) throw new Error(`--ceilings ${stranger} names no measured version`);
 	if (options.aa === undefined && !comparisons.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
 	const bases = options.aa === undefined ? [...new Set(comparisons.map((comparison) => comparison.base))] : [base];
@@ -559,7 +559,7 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	writeFileSync(join(out, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
 	writeFileSync(join(out, 'summary.md'), summaryMarkdown(summary));
 	for (const name of moved) process.stderr.write(`paired-refs: ${name}'s tree changed during the run\n`);
-	const failed = arena.filter((reading) => reading.judged && (reading.overCeiling || reading.unread));
+	const failed = arena.filter((reading) => reading.unread || (reading.judged && reading.overCeiling));
 	for (const over of failed.filter((reading) => reading.overCeiling)) process.stderr.write(`paired-refs: ${over.kind} ${over.grammar} of ${over.version}: ${over.figure} is over its ceiling\n`);
 	for (const unread of failed.filter((reading) => reading.unread)) process.stderr.write(`paired-refs: ${unread.kind} ${unread.grammar} of ${unread.version}: an arena worker read no finite ${unread.figure}\n`);
 	return mismatches.length || moved.length || failed.length ? 1 : 0;

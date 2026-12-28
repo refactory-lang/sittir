@@ -764,7 +764,7 @@ One version's figure for one kind and grammar: the largest any of its workers re
 
 ### `packages/tools/src/profile/paired-memory.ts::arenaReadings`
 
-One reading for each held or rebuilt kind, grammar, version and figure. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports. A held worker must report both figures and a rebuilt one its chunk bytes: an arena worker that lacks one, or reports one that is not a finite number, leaves the reading unread, which fails the run as an over-ceiling reading does, so a missing counter cannot pass as a clean run. A worker in object storage has no arena and yields none. `held` names the versions that can fail the run, every version unless named: the ceilings are the ones of the code under test, and a reference tree built before one came down is over it.
+One reading for each held or rebuilt kind, grammar, version and figure. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports. A held worker must report both figures and a rebuilt one its chunk bytes: an arena worker that lacks one, or reports one that is not a finite number, leaves the reading unread, which fails the run as an over-ceiling reading does, so a missing counter cannot pass as a clean run. A worker in object storage has no arena and yields none. `held` names the versions that fail the run with a figure over a ceiling, every version unless named: the ceilings are the ones of the code under test, and a reference tree built before one came down is over it. A missing figure fails the run whichever version lacks it.
 
 ### `packages/tools/src/profile/paired-memory.ts::arenaSection`
 
