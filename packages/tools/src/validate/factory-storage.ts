@@ -3,7 +3,7 @@
  * same materialization rrp uses) → config object → factory() → compare
  * storage.
  *
- * Uses direct factory calls (via `_factoryMap`) to isolate the factory
+ * Uses direct factory calls (via `loadBuilders`) to isolate the factory
  * API's own correctness from `from()` resolver bugs:
  * 1. Parse corpus source with tree-sitter.
  * 2. Walk the wrapped tree (rrp's own read path) and fully materialize
@@ -27,7 +27,7 @@ import type { FactorySlotMeta } from '../codegen-surface.ts';
 import type { FactoryShape } from '@sittir/model/node-model-members';
 import { load } from '../codegen-surface.ts';
 
-import { requireGrammarModule, type FactoryEntry } from '../grammar-internals.ts';
+import type { FactoryEntry } from '../grammar-internals.ts';
 import { deriveRuleKinds } from './render-bodies.ts';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
@@ -57,7 +57,7 @@ import {
 	seatProjects,
 	tableSides,
 	type ReadNodeLike,
-	loadScopedFactoryMap,
+	loadScopedBuilders,
 	loadNativeRender,
 	loadKindNameFromId,
 	loadStorageKindNameFromId,
@@ -361,10 +361,9 @@ interface FactoryArtifacts {
 
 async function loadFactoryModuleForGrammar(grammar: string): Promise<FactoryArtifacts | { readonly importFailure: string }> {
 	try {
-		const factoryModule = await requireGrammarModule(grammar, 'factories/raw.ts');
 		const model = await loadNodeModel(grammar);
 		const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, derivedSlots } = model;
-		const scopedMap = await loadScopedFactoryMap(grammar, factoryModule._factoryMap);
+		const scopedMap = await loadScopedBuilders(grammar);
 		const storageNameFromId = await loadStorageKindNameFromId(grammar);
 		const displayNameFromId = await loadKindNameFromId(grammar);
 		return {

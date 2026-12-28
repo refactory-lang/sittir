@@ -1,3 +1,4 @@
+import type { TokenInteriorShape } from '@sittir/model/node-model';
 import type { VariantChild } from './variant-children.ts';
 import { anchoredLeafRegexLiteral } from './leaf-pattern.ts';
 import type { FlagTokens } from '@sittir/model/node-model-members';
@@ -1318,6 +1319,7 @@ export interface RecordFacts {
 	readonly bareAccepts: ReadonlySet<string> | undefined;
 	readonly textLeavesThrough: readonly string[];
 	readonly interiorPart: string | undefined;
+	readonly tokenInterior: TokenInteriorShape | undefined;
 	readonly factoryShape: FactoryShape | undefined;
 	readonly coercer: string | undefined;
 	readonly forwardsTo: string | undefined;
@@ -1366,6 +1368,10 @@ export abstract class SurfacedNode {
 
 	get interiorPart(): string | undefined {
 		return this.recorded().interiorPart;
+	}
+
+	get tokenInterior(): TokenInteriorShape | undefined {
+		return this.recorded().tokenInterior;
 	}
 
 	get factoryShape(): FactoryShape | undefined {

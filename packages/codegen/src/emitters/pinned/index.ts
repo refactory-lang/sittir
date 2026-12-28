@@ -13,7 +13,7 @@ import { emitTypes } from './types.ts';
 import { emitIs } from './guards.ts';
 import { emitOptions } from './options.ts';
 import { emitPortableBuild } from './portable-build.ts';
-import { emitConfig, emitDescriptor, emitIndex, emitReparseHosts } from './small-modules.ts';
+import { emitConfig, emitDescriptor, emitIndex } from './small-modules.ts';
 import { emitPortableIs } from './portable-is.ts';
 import { emitPortablePaths } from './portable-paths.ts';
 import { emitPortableProjection } from './portable-project.ts';
@@ -22,7 +22,7 @@ import { emitRebuild } from './rebuild.ts';
 import { emitRefusedWords } from './refused-words.ts';
 import { emitBuildRs, emitLibRs } from './native-crate.ts';
 import { emitRenderOptions } from './render-options.ts';
-import { emitHashTs, emitRecords } from './render-module-files.ts';
+import { emitHashTs } from './render-module-files.ts';
 import { emitHashRs, emitRenderMod } from './native-modules.ts';
 import { emitNodeRs } from './render-node.ts';
 import { emitFieldIds, emitKindIds } from './id-tables.ts';
@@ -53,7 +53,6 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'vitest.config.ts': emitConfig,
 	'src/index.ts': emitIndex,
 	'src/descriptor.ts': emitDescriptor,
-	'src/reparse-hosts.ts': emitReparseHosts,
 	'src/render-engine.ts': emitRenderEngine,
 	'src/backend.ts': emitBackend,
 	'src/api.ts': emitApi,
@@ -85,8 +84,7 @@ export const EMITTERS: { readonly [M in EmitModule]: PinnedEmitter<M> } = {
 	'src/render/options.rs': emitRenderOptions,
 	'src/render/hash.rs': emitHashRs,
 	'src/render/node.rs': emitNodeRs,
-	'src/hash.ts': emitHashTs,
-	'src/records.ts': emitRecords
+	'src/hash.ts': emitHashTs
 };
 
 const WIDTHS: { readonly [M in EmitModule]?: number } = { 'src/render/node.rs': 330 };

@@ -8,7 +8,7 @@ import { isMember, membersOf, type is } from './is.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, ScmNode, ScmTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, structure, triviaFacts } from './utils.js';
+import { querySlots, querySlotPaths, structure, triviaFacts } from './utils.js';
 import { coerceToComment } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
@@ -42,6 +42,7 @@ export const hooks: LanguageHooks<ScmAPI> = Object.freeze<LanguageHooks<ScmAPI>>
 	trivia: Object.freeze({ ...triviaFacts, comment: coerceToComment }),
 	rootKinds: Object.freeze([33]),
 	querySlots,
+	querySlotPaths,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

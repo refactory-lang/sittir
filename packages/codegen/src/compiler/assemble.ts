@@ -1,3 +1,4 @@
+import { resolvedReparseHosts } from '../dsl/wire/reparse-hosts.ts';
 import { emitShapeFailure, type EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import { collapseRenamesOf, ownedVariants, variantChildrenOfGrammar, type VariantChild } from './model/variant-children.ts';
 import { copyBaseOf, type CopyBase } from '../dsl/automatic-variants.ts';
@@ -400,6 +401,7 @@ export function assemble(ctx: AssembleCtx): AssembledNodeMap {
 		wordMatcher: normalized.wordMatcher,
 		reserved: normalized.reserved,
 		fixedNameLiterals: normalized.fixedNameLiterals ?? {},
+		reparseHosts: resolvedReparseHosts(normalized.reparseHosts),
 		fileTypes: normalized.fileTypes,
 		provenance: normalized.provenance,
 		externals: normalized.externals,

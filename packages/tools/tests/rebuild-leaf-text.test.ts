@@ -14,13 +14,17 @@ afterEach(async () => {
 
 describe('a fold with no builder fails the row', () => {
 	it("fails go's pointer copy, whose fold is shown under its own name, instead of skipping it", async () => {
-		const path = grammarModulePath('go', 'factories/raw.ts');
-		if (path === undefined) throw new Error('go has no factories/raw.ts');
+		const path = '../src/validate/common.ts';
 		mocked.push(path);
 		vi.doMock(path, async (importOriginal) => {
-			const actual = await importOriginal<{ _factoryMap: Record<string, unknown> }>();
-			const { pointer_type: _removed, ...rest } = actual._factoryMap;
-			return { ...actual, _factoryMap: rest };
+			const actual = await importOriginal<typeof import('../src/validate/common.ts')>();
+			return {
+				...actual,
+				loadScopedBuilders: async (grammar: string) => {
+					const { pointer_type: _removed, ...rest } = await actual.loadScopedBuilders(grammar);
+					return rest;
+				}
+			};
 		});
 		vi.resetModules();
 		const { validateFactoryStorage } = await import('../src/validate/factory-storage.ts');
@@ -36,11 +40,11 @@ describe('a rebuild that changes the text under a kind fails the row', () => {
 		if (path === undefined) throw new Error('regex has no factories/raw.ts');
 		mocked.push(path);
 		vi.doMock(path, async (importOriginal) => {
-			const actual = await importOriginal<{ _factoryMap: Record<string, (...args: unknown[]) => unknown> }>();
-			const original = actual._factoryMap['decimal_digits']!;
+			const actual = await importOriginal<Record<string, (...args: unknown[]) => unknown>>();
+			const original = actual.buildDecimalDigits!;
 			return {
 				...actual,
-				_factoryMap: { ...actual._factoryMap, decimal_digits: (input: unknown, ...rest: unknown[]) => original(typeof input === 'string' ? `${input}9` : input, ...rest) }
+				buildDecimalDigits: (input: unknown, ...rest: unknown[]) => original(typeof input === 'string' ? `${input}9` : input, ...rest)
 			};
 		});
 		vi.resetModules();

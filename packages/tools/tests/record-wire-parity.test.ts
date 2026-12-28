@@ -61,31 +61,6 @@ async function engines(grammar: string) {
 
 describe('a read on the arena wire says what the object wire says', () => {
 	for (const grammar of stableGrammars()) {
-		it(`${grammar}: public accessors are independent of runtime layout tables`, async () => {
-			const { object, arena, accessorOf } = await engines(grammar);
-			const { records } = await import(`../../${grammar}/src/records.ts`);
-			const descriptors = Object.getOwnPropertyDescriptors(records);
-			try {
-				for (const key of Object.keys(descriptors)) {
-					Object.defineProperty(records, key, {
-						configurable: true,
-						get() {
-							throw new Error(`runtime record layout lookup: ${key}`);
-						}
-					});
-				}
-				for (const entry of loadCorpusEntries(grammar)) {
-					expect(surfaceOf(arena.parse(entry.source), accessorOf), entry.name).toEqual(
-						surfaceOf(object.parse(entry.source), accessorOf)
-					);
-				}
-			} finally {
-				Object.defineProperties(records, descriptors);
-				object.dispose();
-				arena.dispose();
-			}
-		}, 600_000);
-
 		it(`${grammar}: every corpus node's kinds, texts, coordinates and slots`, async () => {
 			const { object, arena, accessorOf } = await engines(grammar);
 			let compared = 0;

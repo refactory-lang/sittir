@@ -3133,6 +3133,12 @@ declare module '../types.js' {
 	interface ImaginaryLiteralFloatScientific {
 		readonly __modifiers__?: 'imaginary';
 	}
+	interface SourceFile {
+		readonly __slotModifiers__?: { readonly statements: 'define' };
+	}
+	interface TypeParameterDeclaration {
+		readonly __slotModifiers__?: { readonly bounds: 'unsigned' };
+	}
 	interface ParameterDeclaration {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
 	}
@@ -3150,6 +3156,12 @@ declare module '../types.js' {
 	}
 	interface ParenthesizedType {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
+	}
+	interface GenericType {
+		readonly __slotModifiers__?: { readonly typeArguments: 'unsigned' };
+	}
+	interface TypeArguments {
+		readonly __slotModifiers__?: { readonly typeElems: 'unsigned' };
 	}
 	interface PointerType {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
@@ -3172,6 +3184,9 @@ declare module '../types.js' {
 	interface MapType {
 		readonly __slotModifiers__?: { readonly key: 'unsigned'; readonly value: 'unsigned' };
 	}
+	interface Block {
+		readonly __slotModifiers__?: { readonly statements: 'define' };
+	}
 	interface StatementList {
 		readonly __slotModifiers__?: { readonly items: 'define' };
 	}
@@ -3190,8 +3205,14 @@ declare module '../types.js' {
 	interface DecStatement {
 		readonly __slotModifiers__?: { readonly argument: 'imaginary' };
 	}
+	interface ShortVarDeclaration {
+		readonly __slotModifiers__?: { readonly values: 'imaginary' };
+	}
 	interface LabeledStatement {
 		readonly __slotModifiers__?: { readonly body: 'define' };
+	}
+	interface ReturnStatement {
+		readonly __slotModifiers__?: { readonly values: 'imaginary' };
 	}
 	interface GoStatement {
 		readonly __slotModifiers__?: { readonly call: 'imaginary' };
@@ -3200,7 +3221,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly call: 'imaginary' };
 	}
 	interface IfStatement {
-		readonly __slotModifiers__?: { readonly condition: 'imaginary' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary'; readonly consequence: 'define' };
 	}
 	interface ForClause {
 		readonly __slotModifiers__?: { readonly condition: 'imaginary' };
@@ -3208,17 +3229,29 @@ declare module '../types.js' {
 	interface ExpressionSwitchStatement {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' };
 	}
+	interface ExpressionCase {
+		readonly __slotModifiers__?: { readonly labels: 'imaginary'; readonly statements: 'define' };
+	}
+	interface DefaultCase {
+		readonly __slotModifiers__?: { readonly statements: 'define' };
+	}
 	interface TypeSwitchStatement {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' };
 	}
 	interface TypeCase {
-		readonly __slotModifiers__?: { readonly labels: 'unsigned' };
+		readonly __slotModifiers__?: { readonly labels: 'unsigned'; readonly statements: 'define' };
+	}
+	interface CommunicationCase {
+		readonly __slotModifiers__?: { readonly statements: 'define' };
 	}
 	interface ParenthesizedExpression {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' };
 	}
 	interface VariadicArgument {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' };
+	}
+	interface ArgumentList {
+		readonly __slotModifiers__?: { readonly elements: 'imaginary' };
 	}
 	interface SelectorExpression {
 		readonly __slotModifiers__?: { readonly object: 'imaginary' };
@@ -3233,16 +3266,25 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' };
 	}
 	interface TypeInstantiationExpression {
-		readonly __slotModifiers__?: { readonly function: 'unsigned' };
+		readonly __slotModifiers__?: { readonly function: 'unsigned'; readonly typeArguments: 'unsigned' };
 	}
 	interface LiteralElement {
 		readonly __slotModifiers__?: { readonly content: 'imaginary' };
+	}
+	interface KeyedElement {
+		readonly __slotModifiers__?: { readonly key: 'imaginary'; readonly value: 'imaginary' };
+	}
+	interface FuncLiteral {
+		readonly __slotModifiers__?: { readonly body: 'define' };
 	}
 	interface UnaryExpression {
 		readonly __slotModifiers__?: { readonly argument: 'imaginary' };
 	}
 	interface BinaryExpression {
 		readonly __slotModifiers__?: { readonly left: 'imaginary'; readonly right: 'imaginary' };
+	}
+	interface TypeElems {
+		readonly __slotModifiers__?: { readonly items: 'unsigned' };
 	}
 	interface ArgumentListElements {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' };
@@ -3256,11 +3298,18 @@ declare module '../types.js' {
 	interface SourceFileStatements {
 		readonly __slotModifiers__?: { readonly items: 'define' };
 	}
+	interface AssignmentStatementPlain {
+		readonly __slotModifiers__?: { readonly targets: 'imaginary'; readonly values: 'imaginary' };
+	}
 	interface AssignmentStatementCompound {
 		readonly __slotModifiers__?: { readonly left: 'imaginary'; readonly right: 'imaginary' };
 	}
 	interface CallExpressionCall {
-		readonly __slotModifiers__?: { readonly callee: 'imaginary' };
+		readonly __slotModifiers__?: {
+			readonly callee: 'imaginary';
+			readonly typeArguments: 'unsigned';
+			readonly arguments: 'imaginary';
+		};
 	}
 	interface ChannelTypeBidirectional {
 		readonly __slotModifiers__?: { readonly element: 'unsigned' };
@@ -3272,7 +3321,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly element: 'unsigned' };
 	}
 	interface ConstSpecExplicit {
-		readonly __slotModifiers__?: { readonly type: 'unsigned' };
+		readonly __slotModifiers__?: { readonly type: 'unsigned'; readonly values: 'imaginary' };
 	}
 	interface FieldDeclarationNamed {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
@@ -3280,8 +3329,17 @@ declare module '../types.js' {
 	interface FieldDeclarationEmbedded {
 		readonly __slotModifiers__?: { readonly type: 'unsigned' };
 	}
+	interface ForStatementBare {
+		readonly __slotModifiers__?: { readonly body: 'define' };
+	}
 	interface ForStatementCondition {
-		readonly __slotModifiers__?: { readonly condition: 'imaginary' };
+		readonly __slotModifiers__?: { readonly condition: 'imaginary'; readonly body: 'define' };
+	}
+	interface ForStatementClause {
+		readonly __slotModifiers__?: { readonly body: 'define' };
+	}
+	interface ForStatementRange {
+		readonly __slotModifiers__?: { readonly body: 'define' };
 	}
 	interface RangeClauseBare {
 		readonly __slotModifiers__?: { readonly iterable: 'imaginary' };
@@ -3312,13 +3370,19 @@ declare module '../types.js' {
 		};
 	}
 	interface VarSpecTyped {
-		readonly __slotModifiers__?: { readonly type: 'unsigned' };
+		readonly __slotModifiers__?: { readonly type: 'unsigned'; readonly values: 'imaginary' };
+	}
+	interface VarSpecInferred {
+		readonly __slotModifiers__?: { readonly values: 'imaginary' };
 	}
 	interface ReceiveStatementAssign {
-		readonly __slotModifiers__?: { readonly values: 'imaginary' };
+		readonly __slotModifiers__?: { readonly targets: 'imaginary'; readonly values: 'imaginary' };
 	}
 	interface ReceiveStatementDefine {
 		readonly __slotModifiers__?: { readonly values: 'imaginary' };
+	}
+	interface DefaultCommunicationCase {
+		readonly __slotModifiers__?: { readonly statements: 'define' };
 	}
 	interface TypeElemUnion {
 		readonly __slotModifiers__?: { readonly types: 'unsigned' };

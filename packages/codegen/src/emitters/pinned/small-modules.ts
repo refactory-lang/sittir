@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
-import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from '../inputs/small-modules.ts';
+import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput } from '../inputs/small-modules.ts';
 import { codeKit, pinnedGapsOf, type B, type Built, type Expression, type TypeNode } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
@@ -41,22 +41,6 @@ export function emitIndex(builders: B, _input: IndexEmitInput, pin: string, kind
 			t.exportStatementDefaultFrom.nsFrom({ namespaceExport: t.namespaceExport.default(), source: str(source) }).$trivia.leading(t.comment.line(` ${GENERATED_HEADER_TEXT}`)),
 			t.exportStatementDefaultFrom.starFrom({ typeOnly: true, content: str(source) })
 		]
-	});
-	return { root, diagnostics: [] };
-}
-
-export function emitReparseHosts(builders: B, input: ReparseHostsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
-	const t = pinnedGapsOf(builders, pin);
-	const { str, obj } = codeKit(t, kinds);
-	const strings = (values: readonly string[]) => t.array(...values.map(str));
-	const hosts = obj([
-		['hosts', obj(Object.entries(input.hosts).map(([kind, template]) => [kind, str(template)] as const))],
-		['priority', strings(input.priority)],
-		['gated', strings(input.gated)]
-	]);
-	const declaration = t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name: 'REPARSE_HOSTS', value: t.asExpression({ expression: hosts, type: 'const' }) })] });
-	const root = t.program({
-		statements: [t.exportStatementDefaultDeclaration({ content: declaration }).$trivia.leading(t.comment.line(` ${GENERATED_HEADER_TEXT}`))]
 	});
 	return { root, diagnostics: [] };
 }

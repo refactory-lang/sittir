@@ -1,13 +1,13 @@
 import type { PinnedKinds } from './engine.ts';
 import type { QuerySlotInput, UtilsEmitInput } from '../inputs/utils.ts';
 import { arrayType, literalType, lookupType, predefinedType, readonlyType, typeIdentifier } from '../type-expression.ts';
-import { codeKit, pinnedGapsOf, regexOf, type B, type Expression } from './code.ts';
+import { alike, codeKit, pinnedGapsOf, regexOf, type B, type Expression } from './code.ts';
 import type { EmitBuilt } from './index.ts';
 import { typeNodeOf } from './type-expression.ts';
 
 export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, num, str, obj, objectOf, key, header, imported, typeImported, specifier, typeSpecifier, freeze, ternary, typeIs, paren, typeRef } = codeKit(t, kinds);
+	const { id, dot, call, num, str, obj, objectOf, key, header, imported, typeImported, specifier, typeSpecifier, freeze, ternary, typeIs, paren, typeRef, lambda, block, ret, switched } = codeKit(t, kinds);
 	const jsonOf = (value: unknown): Expression => {
 		if (value === undefined) return id('undefined');
 		if (value === null) return t.null;
@@ -26,8 +26,20 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 		if (slot.blank === true) return jsonOf([...base, slot.keywordKind, true]);
 		return jsonOf(slot.keywordKind === undefined ? base : [...base, slot.keywordKind]);
 	};
-	const exported = (name: string, value: Expression, type?: Parameters<B['typeAnnotation']>[0]) =>
-		t.exportStatementDefaultDeclaration({ content: t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] }) });
+	const declared = (name: string, value: Expression, type?: Parameters<B['typeAnnotation']>[0]) =>
+		t.lexicalDeclaration({ kind: 'const', declarators: [t.variableDeclaratorPlain({ name, ...(type === undefined ? {} : { type: t.typeAnnotation(type) }), value })] });
+	const exported = (...declaration: Parameters<typeof declared>) => t.exportStatementDefaultDeclaration({ content: declared(...declaration) });
+	const slotPaths = input.querySlots.flatMap(([kindId, slots]) => {
+		const through = slots.flatMap(({ accessor, through }) => (through === undefined ? [] : [[accessor, through] as const]));
+		return through.length === 0 ? [] : [[kindId, alike(through)] as const];
+	});
+	const pathNames = new Map(alike(slotPaths.flatMap(([, held]) => held)).map(([, path], i) => [JSON.stringify(path), { name: `path${i}`, path }]));
+	const slotPathOf = lambda(
+		slotPaths.length === 0 ? [] : ['kind', 'slot'],
+		slotPaths.length === 0
+			? id('undefined')
+			: block(switched('kind', alike(slotPaths).map(([held, paths]) => [held, switched('slot', paths.map(([names, path]) => [names, ret(id(pathNames.get(JSON.stringify(path))!.name))]), str, id('undefined'))]), num, id('undefined')))
+	);
 	const { trivia } = input;
 	const kindName = t.arrowFunction.callSignature({
 		parameters: t.formalParameters(
@@ -67,13 +79,15 @@ export function emitUtils(builders: B, input: UtilsEmitInput, pin: string, kinds
 	]);
 	const root = t.program({
 		statements: [
-			typeImported('@sittir/types', ...['AnyUntypedNode', 'QuerySlots', 'StructureTable', 'TriviaFacts'].map(specifier)).$trivia.leading(header()),
+			typeImported('@sittir/types', ...['AnyUntypedNode', ...(pathNames.size === 0 ? [] : ['QuerySlotPath']), 'QuerySlotPaths', 'QuerySlots', 'StructureTable', 'TriviaFacts'].map(specifier)).$trivia.leading(header()),
 			imported('@sittir/common/utils', specifier('bindRuntime')),
 			imported('./types.js', specifier('KIND_NAMES'), typeSpecifier(input.typeMap)),
 			imported('./consts.js', specifier('INNER_SITES')),
 			typeImported('./kinds.js', specifier('TSKindId')),
 			exported('triviaFacts', freeze(t.satisfiesExpression({ expression: facts, type: typeRef('TriviaFacts', 'TSKindId') }))),
 			exported('querySlots', tableOf(input.querySlots.map(([kindId, slots]) => [kindId, t.array(...slots.map(slotEntry))] as const)), 'QuerySlots'),
+			...[...pathNames.values()].map(({ name, path }) => declared(name, jsonOf(path), 'QuerySlotPath')),
+			exported('querySlotPaths', slotPathOf, 'QuerySlotPaths'),
 			exported('structure', tableOf(input.structure.map(([kindId, row]) => [kindId, jsonOf(row)] as const)), 'StructureTable'),
 			t.exportStatementDefaultDeclaration({
 				content: t.lexicalDeclaration({

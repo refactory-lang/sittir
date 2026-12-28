@@ -148,8 +148,7 @@ function countConditionOf(entry: ReadEntry, child: CountedChild, model: SlotMode
 	const via = [...reached.steps];
 	const last = via.pop();
 	if (last === undefined) return 'a count reaches no slot';
-	const counted = { slots: last.slots };
-	return { up: child.subject.up, via, plan: { op: 'and', of: [{ op: 'count', min: child.exactly, ...counted }, { op: 'not', of: { op: 'count', min: child.exactly + 1, ...counted } }] } };
+	return { up: child.subject.up, via, plan: { op: 'count', min: child.exactly, below: child.exactly + 1, slots: last.slots } };
 }
 
 function childPredicate(child: Exclude<ChildTest, CountedChild | AbsentChild>): PredicateFact | string {

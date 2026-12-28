@@ -8,13 +8,13 @@ import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import {
 	buildFactoryNodeFromReference,
 	loadCorpusEntries,
+	loadBuilders,
 	loadNodeModel,
 	loadSlotAccessorOf,
 	loadStorageKindNameFromId,
 	type FactoryDispatchArtifacts,
 	type ReadNodeLike
 } from '../src/validate/common.ts';
-import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 import { releaseTrackedEngines } from './helpers/track-engines.ts';
 
@@ -69,7 +69,7 @@ async function censusOf(grammar: string, storage: (typeof STORAGES)[number]): Pr
 	const engine = await createEngine(await languageByName(grammar), { nodeStorage: storage });
 	const model = await loadNodeModel(grammar);
 	const artifacts: FactoryDispatchArtifacts = {
-		factoryMap: scopeBuilders(engine, (await requireGrammarModule(grammar, 'factories/raw.ts'))._factoryMap),
+		factoryMap: scopeBuilders(engine, await loadBuilders(grammar)),
 		factoryShapes: model.factoryShapes,
 		fieldAliasMap: model.fieldAliasMap,
 		factoryFields: model.factoryFields,

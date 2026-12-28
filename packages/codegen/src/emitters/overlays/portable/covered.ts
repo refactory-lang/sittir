@@ -96,7 +96,7 @@ function testedOf(conditions: readonly PortableCondition[]): Tested {
 				add(plan);
 				return visit(plan.of);
 			case 'count':
-				longest = Math.max(longest, plan.min);
+				longest = Math.max(longest, plan.min, plan.below ?? 0);
 				return add(plan);
 			case 'delimiter':
 				return;

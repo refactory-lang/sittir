@@ -1,5 +1,5 @@
 import type { CoerceEmitInput } from './coerce.ts';
-import type { NodeRsEmitInput, RecordsEmitInput, RenderHashEmitInput } from './render-module.ts';
+import type { NodeRsEmitInput, RenderHashEmitInput } from './render-module.ts';
 import type { RenderOptionsEmitInput } from './render-options.ts';
 import type { PortableBuildTable } from '@sittir/model/portable-table';
 import type { GrammarBindingsEmitInput } from './grammar-bindings.ts';
@@ -19,7 +19,7 @@ import type { PathsEmitInput, ProjectionEmitInput } from './portable-project.ts'
 import type { PortableQueryEmitInput } from './portable-query.ts';
 import type { RebuildEmitInput } from './rebuild.ts';
 import type { RefusedWordsEmitInput } from './refused-words.ts';
-import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput, ReparseHostsEmitInput } from './small-modules.ts';
+import type { ConfigEmitInput, DescriptorEmitInput, IndexEmitInput } from './small-modules.ts';
 
 export interface EmitInputs {
 	'src/portable/build.ts': PortableEmitInput<PortableBuildTable>;
@@ -31,7 +31,6 @@ export interface EmitInputs {
 	'vitest.config.ts': ConfigEmitInput;
 	'src/index.ts': IndexEmitInput;
 	'src/descriptor.ts': DescriptorEmitInput;
-	'src/reparse-hosts.ts': ReparseHostsEmitInput;
 	'src/render-engine.ts': RenderEngineEmitInput;
 	'src/backend.ts': BackendEmitInput;
 	'src/api.ts': ApiEmitInput;
@@ -64,7 +63,6 @@ export interface EmitInputs {
 	'src/render/hash.rs': RenderHashEmitInput;
 	'src/render/node.rs': NodeRsEmitInput;
 	'src/hash.ts': RenderHashEmitInput;
-	'src/records.ts': RecordsEmitInput;
 }
 
 export type EmitModule = keyof EmitInputs;
