@@ -18,7 +18,7 @@ use crate::slot::SlotValue;
 pub enum TriviaEntry<T> {
     Value(SlotValue<T>),
     #[cfg(feature = "arena")]
-    Record(RecordEntry<T>),
+    Record(RecordEntry),
 }
 
 impl<T> TriviaEntry<T> {
@@ -55,13 +55,12 @@ pub struct RecordRef {
     pub at: crate::arena::Address,
 }
 
-/// A built record a side holds. Read from a store, it holds that store,
-/// which holds the record's own sides and reaches the arena that wrote it.
+/// A record a side holds, of the arena the side was read from: the table a
+/// render reads through (`SourceTable::render_record_entry`) reaches it.
 #[cfg(feature = "arena")]
-#[derive(Debug, Clone, PartialEq)]
-pub struct RecordEntry<T> {
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct RecordEntry {
     pub record: RecordRef,
-    pub store: Option<crate::trivia_store::TriviaStore<T>>,
     /// Set on a record a read left whose node renders as its source bytes.
     pub as_source: Option<SourceEntry>,
 }
@@ -85,10 +84,7 @@ impl<T: Render + 'static> Render for TriviaEntry<T> {
                 crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default(), facet: None }, false, w)
             }
             #[cfg(feature = "arena")]
-            Self::Record(entry) => {
-                let store = entry.store.as_ref().ok_or(crate::render::RenderError::Record(crate::arena::ARENA_RELEASED))?;
-                w.render_record_entry(entry.record, store)
-            }
+            Self::Record(entry) => w.render_record_entry(entry.record),
         }
     }
 }
@@ -692,24 +688,13 @@ pub fn render_inner<T: Render + TriviaSeam>(trivia: Option<&NodeTrivia<T>>, w: &
 impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::FromNapiValue
     for TriviaEntry<T>
 {
-    /// A built record is `{ $type, $record }`, its kind and its address.
-    /// Any other entry is a slot value: a node, a coordinate, bare text, a
+    /// An entry is a slot value: a node, a coordinate, bare text, a
     /// whitespace member's kind id, or text with its stamped kind (`{ $type,
     /// $text }`, which the entry type decodes).
     unsafe fn from_napi_value(
         env: ::napi::sys::napi_env,
         napi_val: ::napi::sys::napi_value,
     ) -> ::napi::Result<Self> {
-        #[cfg(feature = "arena")]
-        // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
-        if unsafe { crate::slot::node_value_type(env, napi_val)? } == ::napi::ValueType::Object {
-            // SAFETY: `napi_val` is a live object in `env`.
-            if let Some(at) = unsafe { crate::boundary::property_whole::<u32>(env, napi_val, c"$record", "TriviaEntry")? } {
-                // SAFETY: `napi_val` is a live object in `env`.
-                let kind = unsafe { crate::boundary::required(env, napi_val, c"$type", "TriviaEntry")? };
-                return Ok(Self::Record(RecordEntry { record: RecordRef { kind, at: crate::arena::Address(at) }, store: None, as_source: None }));
-            }
-        }
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
         Ok(Self::new(unsafe { SlotValue::from_napi_value(env, napi_val)? }))
     }

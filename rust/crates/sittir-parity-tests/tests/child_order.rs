@@ -324,11 +324,11 @@ fn read_and_built_walks<G: RecordGrammar + Copy, N: ReadNode + HydrateNode + Rec
     };
     let mut engine = Engine::new(grammar, options()).expect("an engine");
     let read = engine.parse_records::<N>(source).expect("a read").root.expect("a root");
-    let store = engine.written().clone();
+    let store = engine.written();
     let built_root = {
         let mut built = engine.written().built_mut();
         let mut link = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a child with no record"));
-        let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
+        let word = node.write_cell(&mut RecordSink::built(&mut built, store, &mut link)).expect("a built record");
         match Cell::decode(word, &*built) {
             Ok(Cell::Child { at, .. }) => at,
             other => panic!("a built root: {other:?}"),

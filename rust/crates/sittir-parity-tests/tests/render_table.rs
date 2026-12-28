@@ -316,7 +316,7 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
     let source = rebuilt_source(shape, items);
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<RustNode>(&source).expect("a parse").root.expect("a root");
-    let store = engine.written().clone();
+    let store = engine.written();
     let at = {
         let mut chunks = engine.written().built_mut();
         let lists = lists_of(&chunks, root, items);
@@ -339,7 +339,7 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
                 })
                 .collect(),
         };
-        RebuiltRecord::of(&*chunks, first, RustNode::shape, Some(cells)).written(&mut chunks, &store)
+        RebuiltRecord::of(&*chunks, first, RustNode::shape, Some(cells)).written(&mut chunks, store)
     };
     (engine, at)
 }

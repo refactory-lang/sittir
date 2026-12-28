@@ -52,7 +52,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
                 })
                 .collect()
         };
-        let store = engine.written().clone();
+        let store = engine.written();
         let mut chunks = engine.written().built_mut();
         for (coordinate, own_text, held_kind) in leaves {
             let leaf = coordinate.name().expect("a name");
@@ -61,7 +61,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
             let kind = header_of(chunks.words(Address(leaf.address()), 1).expect("a header")[0]).0;
             let value = SlotValue::<N>::Coord(coordinate.clone());
             let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
-            let record = write_record(&mut RecordSink::built(&mut chunks, &store, &mut unlinked), kind, 3, None, |_, item| Some((2, item)), |sink, words, _| {
+            let record = write_record(&mut RecordSink::built(&mut chunks, store, &mut unlinked), kind, 3, None, |_, item| Some((2, item)), |sink, words, _| {
                 words[2] = write_slot(sink, &value, "_placed")?.0;
                 Ok(())
             })

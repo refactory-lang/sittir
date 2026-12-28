@@ -1134,7 +1134,7 @@ pub struct Records<'a, G: EngineGrammar> {
     facts: &'a crate::byte_facts::ByteFacts,
     caches: ReadCaches,
     options: &'a ResolvedOptions,
-    store: TriviaStore<G::Trivia>,
+    store: &'a TriviaStore<G::Trivia>,
     work: crate::layout::LayoutWorkCounter,
     /// The wire key and item of the slot a record of a kind holds a site of
     /// (`RecordGrammar::slot_key`).
@@ -1340,7 +1340,7 @@ impl<G: EngineGrammar> Backing<G> for Records<'_, G> {
     }
 
     fn unit_text(&self, kind: KindId) -> Option<Vec<u8>> {
-        kind_text(self.grammar, kind, self.built, &self.store, self.options)
+        kind_text(self.grammar, kind, self.built, self.store, self.options)
     }
 
     fn named(&self, name: crate::types::NodeId) -> Option<crate::arena::NodeSite> {
@@ -1413,7 +1413,7 @@ impl<'a, G: crate::arena::RecordGrammar> Records<'a, G> {
             facts: crate::arena::ArenaRead::byte_facts(built, entry),
             caches: ReadCaches::default(),
             options: &engine.options,
-            store: engine.written.clone(),
+            store: &engine.written,
             work: crate::layout::LayoutWorkCounter::default(),
             slot_key: G::slot_key,
         })
@@ -2858,17 +2858,16 @@ pub trait Trees<G: EngineGrammar, B: Backing<G> = ParsedTree<G>> {
         self.tree(at.tree()?)
     }
 
-    /// Renders the built record `record`, which the store `held` answered,
-    /// into `w` as a trivia entry, under `options` over `table`, from the
-    /// arena these trees are read from. Trees that reach no arena refuse.
+    /// Renders the built record `record` into `w` as a trivia entry, under
+    /// `options` over `table`, from the arena these trees are read from. Trees that reach no arena refuse.
     ///
     /// # Errors
     ///
     /// What the record's render refuses, and `RenderError::Record` when no
     /// arena is reachable from here.
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        let _ = (record, held, options, table, w);
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        let _ = (record, options, table, w);
         Err(crate::render::RenderError::Record(crate::render::NO_ARENA))
     }
 
@@ -2989,7 +2988,7 @@ impl<'a, G: EngineGrammar> SourceRecords<'a, G> {
 
 #[cfg(feature = "arena")]
 impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceRecords<'a, G> {
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::arena::ArenaRead;
         if G::shape(record.kind).is_none() {
             let bytes = || -> Result<_, crate::arena::ArenaError> {
@@ -3001,10 +3000,7 @@ impl<'a, G: crate::arena::RecordGrammar> Trees<G, Records<'a, G>> for SourceReco
             return crate::trivia::TriviaText::write(record.kind, text, Some(&facts), w);
         }
         (self.admit)(record.kind).map_err(crate::render::RenderError::Record)?;
-        let store = held
-            .downcast_ref::<crate::trivia_store::TriviaStore<G::Trivia>>()
-            .ok_or(crate::render::RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another grammar's")))?;
-        crate::arena::render_entry_at(self.engine.grammar(), self.built, record, store, &crate::prepare::RenderContext::new(options, table), w)
+        crate::arena::render_entry_at(self.engine.grammar(), self.built, record, self.engine.written(), &crate::prepare::RenderContext::new(options, table), w)
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
@@ -3123,8 +3119,8 @@ impl<'t, G: EngineGrammar, B: Backing<G>> ReadSources<'t, G, B> {
 impl<G: EngineGrammar, B: Backing<G>> SourceTable for ReadSources<'_, G, B> {
 
     #[cfg(feature = "arena")]
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
-        self.trees.render_record_entry(record, held, options, self, w)
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+        self.trees.render_record_entry(record, options, self, w)
     }
 
     fn render_through_template(&self, at: crate::slot::NodeIdOrCoordinate<'_>, options: &crate::options::ResolvedOptions, table: &dyn SourceTable, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {

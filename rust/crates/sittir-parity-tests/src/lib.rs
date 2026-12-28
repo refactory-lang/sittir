@@ -1226,9 +1226,9 @@ impl<G: sittir_core::arena::RecordGrammar> OverRead<G> {
         use sittir_core::arena::{Cell, Linked, RecordSink};
         let at = {
             let mut link = |coord: &sittir_core::slot::NodeCoordinate| self.records.get(&coord.index).map(|&at| Linked::Record(at)).ok_or(sittir_core::arena::ArenaError::Unwritable("a child with no record"));
-            let store = self.engine.written().clone();
+            let store = self.engine.written();
             let mut built = self.engine.written().built_mut();
-            let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
+            let word = node.write_cell(&mut RecordSink::built(&mut built, store, &mut link)).expect("a built record");
             match Cell::decode(word, &*built) {
                 Ok(Cell::Child { at, .. }) => at,
                 other => panic!("a built root: {other:?}"),

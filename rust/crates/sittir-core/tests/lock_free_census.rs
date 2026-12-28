@@ -32,7 +32,7 @@ const CEILINGS: &[(&str, u32)] = &[
     ("napi_engine.rs", 12),
     ("nodes.rs", 2),
     ("read.rs", 5),
-    ("trivia_store.rs", 18),
+    ("trivia_store.rs", 14),
     ("trivia_table/place.rs", 42),
 ];
 

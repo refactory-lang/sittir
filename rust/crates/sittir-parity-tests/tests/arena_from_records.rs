@@ -415,9 +415,9 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
     let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
     let at = {
         let mut link = |coord: &sittir_core::slot::NodeCoordinate| over.records.get(&coord.index).map(|&at| Linked::Record(at)).ok_or(sittir_core::arena::ArenaError::Unwritable("a child with no record"));
-        let store = over.engine.written().clone();
+        let store = over.engine.written();
         let mut built = over.engine.written().built_mut();
-        let word = node.write_cell(&mut RecordSink::built(&mut built, &store, &mut link)).expect("a built record");
+        let word = node.write_cell(&mut RecordSink::built(&mut built, store, &mut link)).expect("a built record");
         match Cell::decode(word, &*built) {
             Ok(Cell::Child { at, .. }) => at,
             other => panic!("a built root: {other:?}"),

@@ -2344,17 +2344,11 @@ where
         self.table(at).is_source_root(at)
     }
 
-    fn render_record_entry(&self, record: crate::trivia::RecordRef, held: &dyn std::any::Any, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
+    fn render_record_entry(&self, record: crate::trivia::RecordRef, options: &crate::options::ResolvedOptions, w: &mut dyn crate::render::RenderSink) -> crate::render::RenderResult {
         use crate::render::RenderError;
         admit_entry::<G>(record.kind).map_err(RenderError::Record)?;
-        let store = held
-            .downcast_ref::<crate::trivia_store::TriviaStore<G::Trivia>>()
-            .ok_or(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another grammar's")))?;
-        if store != self.store {
-            return Err(RenderError::Record(crate::arena::ArenaError::Unwritable("a trivia entry's store is another engine's")));
-        }
         let arena = self.built.readable().map_err(RenderError::Record)?;
-        crate::arena::render_record_entry(self.grammar, arena, record, store, &crate::prepare::RenderContext::new(options, self), w)
+        crate::arena::render_record_entry(self.grammar, arena, record, self.store, &crate::prepare::RenderContext::new(options, self), w)
     }
 
     fn is_built(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {

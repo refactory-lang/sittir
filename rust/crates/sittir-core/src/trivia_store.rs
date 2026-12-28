@@ -150,8 +150,7 @@ fn leaf_text(arena: &dyn ArenaRead, at: Address, kind: KindId) -> Result<&[u8], 
     }
 }
 
-/// One engine's sides of built nodes. Every handle cloned from it shares
-/// them: the engine holds one, and each tree it parses another.
+/// One engine's sides of built nodes. The engine owns it.
 ///
 /// A built record's sides, and those of the units and leaves at its sites,
 /// are rows in the built arena's chunks, in a side record of rows its
@@ -181,39 +180,6 @@ pub struct TriviaStore<T> {
     #[cfg(all(feature = "arena", feature = "napi-bindings"))]
     buffers: Arc<std::sync::Mutex<crate::napi_engine::Buffers>>,
     trivia: std::marker::PhantomData<fn() -> T>,
-}
-
-impl<T> Clone for TriviaStore<T> {
-    fn clone(&self) -> Self {
-        Self {
-            #[cfg(feature = "arena")]
-            root: self.root.clone(),
-            #[cfg(feature = "arena")]
-            built: Arc::clone(&self.built),
-            #[cfg(feature = "arena")]
-            shape: self.shape,
-            #[cfg(feature = "arena")]
-            whitespace: self.whitespace,
-            #[cfg(all(feature = "arena", feature = "napi-bindings"))]
-            buffers: Arc::clone(&self.buffers),
-            trivia: std::marker::PhantomData,
-        }
-    }
-}
-
-/// Two handles are equal when they share one store: a record's address
-/// names a record only in the store of the arena that wrote it. A store
-/// with no arena holds nothing one handle could tell from another's.
-impl<T> PartialEq for TriviaStore<T> {
-    #[cfg(feature = "arena")]
-    fn eq(&self, other: &Self) -> bool {
-        Arc::ptr_eq(&self.built, &other.built)
-    }
-
-    #[cfg(not(feature = "arena"))]
-    fn eq(&self, _: &Self) -> bool {
-        true
-    }
 }
 
 impl<T> Default for TriviaStore<T> {
@@ -331,7 +297,7 @@ impl<T: Clone> TriviaStore<T> {
     /// built arena its caller holds: a record answered by this store, a
     /// layout member and text built by the grammar's trivia type.
     #[cfg(feature = "arena")]
-    fn expanded(&self, kept: &[CompactEntry], arena: &dyn ArenaRead) -> Result<Vec<TriviaEntry<T>>, ArenaError>
+    fn expanded(kept: &[CompactEntry], arena: &dyn ArenaRead) -> Result<Vec<TriviaEntry<T>>, ArenaError>
     where
         T: crate::trivia::FromTriviaText,
     {
@@ -340,7 +306,7 @@ impl<T: Clone> TriviaStore<T> {
         kept.iter()
             .map(|&entry| {
                 Ok(match entry {
-                    CompactEntry::Record { kind, at } => TriviaEntry::Record(RecordEntry { record: RecordRef { kind, at }, store: Some(self.clone()), as_source: None }),
+                    CompactEntry::Record { kind, at } => TriviaEntry::Record(RecordEntry { record: RecordRef { kind, at }, as_source: None }),
                     CompactEntry::Layout { kind } => {
                         let member = T::from_layout(TriviaText::of(kind, "")).ok_or(ArenaError::Malformed { what: "layout member kind", word: u32::from(kind.0) })?;
                         TriviaEntry::new(SlotValue::Node(member))
@@ -363,7 +329,7 @@ impl<T: Clone> TriviaStore<T> {
     where
         T: crate::trivia::FromTriviaText,
     {
-        self.kept_of(place, side, arena)?.map(|kept| self.expanded(&kept, arena)).transpose()
+        self.kept_of(place, side, arena)?.map(|kept| Self::expanded(&kept, arena)).transpose()
     }
 
     /// The entries `side` of the node at `place` holds as this store keeps
@@ -483,7 +449,7 @@ impl<T: Clone> TriviaStore<T> {
             if !Self::keeps(place, side) {
                 return Ok(None);
             }
-            self.kept_side(place, side, header.as_ref(), rows, arena)?.map(|kept| self.expanded(&kept, arena)).transpose()
+            self.kept_side(place, side, header.as_ref(), rows, arena)?.map(|kept| Self::expanded(&kept, arena)).transpose()
         };
         let trivia = crate::trivia::NodeTrivia { leading: side(TriviaSide::Leading)?, trailing: side(TriviaSide::Trailing)?, inner: side(TriviaSide::Inner)? };
         Ok((trivia.leading.is_some() || trivia.trailing.is_some() || trivia.inner.is_some()).then_some(trivia))
@@ -525,7 +491,7 @@ impl<T: Clone> TriviaStore<T> {
             }
             let Some(unit) = units.last_mut() else { continue };
             let held = if side == crate::arena::RowFields::site_side(TriviaSide::Trailing) { &mut unit.2.trailing } else { &mut unit.2.leading };
-            *held = Some(self.expanded(&Self::entries(cell, arena)?, arena)?);
+            *held = Some(Self::expanded(&Self::entries(cell, arena)?, arena)?);
         }
         Ok(units)
     }
@@ -828,12 +794,6 @@ impl<T: Clone> TriviaStore<T> {
         };
         Ok(store)
     }
-
-    /// How many handles of the store are held.
-    #[cfg(all(test, feature = "arena"))]
-    pub(crate) fn handles(&self) -> usize {
-        Arc::strong_count(&self.built)
-    }
 }
 
 #[cfg(all(test, feature = "arena"))]
@@ -899,16 +859,15 @@ mod tests {
     }
 
     #[test]
-    fn a_built_place_keeps_its_sides_in_its_record_s_rows_for_every_handle() {
+    fn a_built_place_keeps_its_sides_in_its_record_s_rows() {
         let store = TriviaStore::<TriviaText>::for_records(holder_shape);
         let at = holder(&store);
         let record = Place::record(at);
         let unit = Place::site(Site { holder: at, word: 2, item: crate::types::ItemIndex(0) });
-        let other = store.clone();
         write(&store, record, TriviaSide::Leading, &[entry("// a")]).expect("kept");
-        write(&other, record, TriviaSide::Leading, &[entry("// r")]).expect("kept");
+        write(&store, record, TriviaSide::Leading, &[entry("// r")]).expect("kept");
         write(&store, unit, TriviaSide::Trailing, &[entry("// u")]).expect("kept");
-        assert_eq!(read_side(&store, record, TriviaSide::Leading), Some(vec![entry("// r")]), "every handle writes the one store");
+        assert_eq!(read_side(&store, record, TriviaSide::Leading), Some(vec![entry("// r")]), "the last write stands");
         assert_eq!(read_side(&store, unit, TriviaSide::Trailing), Some(vec![entry("// u")]));
         let rows = rows_of(&store, at).expect("a side record of rows");
         assert!(rows.leading.is_some() && rows.site_row(crate::arena::RowFields::site_key(2, 0, 1)).is_some(), "the record's own row and its unit's, in the side record of rows its header names: {rows:?}");
@@ -986,32 +945,18 @@ mod tests {
         assert_eq!(order, [(2, ItemIndex(1)), (3, ItemIndex(0))]);
     }
 
-    fn record(at: u32, store: Option<TriviaStore<TriviaText>>) -> TriviaEntry<TriviaText> {
-        TriviaEntry::Record(crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: KindId(1), at: crate::arena::Address(at) }, store, as_source: None })
-    }
-
-    fn store_of(entry: &TriviaEntry<TriviaText>) -> Option<&TriviaStore<TriviaText>> {
-        match entry {
-            TriviaEntry::Record(record) => record.store.as_ref(),
-            TriviaEntry::Value(_) => None,
-        }
+    fn record(at: u32) -> TriviaEntry<TriviaText> {
+        TriviaEntry::Record(crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: HOLDER, at: crate::arena::Address(at) }, as_source: None })
     }
 
     #[test]
-    fn a_record_entry_is_answered_by_the_store_that_holds_it_and_no_store_holds_itself() {
-        let (one, two) = (TriviaStore::<TriviaText>::for_records(holder_shape), TriviaStore::<TriviaText>::new());
-        let handle = one.clone();
-        assert!(one == handle && one != two, "a handle equals another only when they share one store");
-        let [four, five, six, seven] = [(); 4].map(|()| holder(&one));
-        write(&one, Place::record(four), TriviaSide::Leading, &[record(five.0, Some(one.clone())), entry("// x"), record(seven.0, None)]).expect("kept");
-        let read = read_side(&one, Place::record(four), TriviaSide::Leading).expect("written");
-        assert_eq!(store_of(&read[1]), None, "an entry that names no record holds no store");
-        assert_eq!((store_of(&read[0]), store_of(&read[2])), (Some(&one), Some(&one)), "a record is answered by the store that holds it");
-        write(&one, Place::record(five), TriviaSide::Trailing, &[record(six.0, None)]).expect("kept");
-        let trailing = one.sides(Place::record(five), &*one.built()).expect("read").and_then(|sides| sides.trailing).expect("written");
-        assert_eq!(store_of(&trailing[0]), Some(&one), "a record's own sides answer with their store too");
-        drop((read, trailing));
-        assert_eq!(one.handles(), 2, "no store holds itself: the handles are `one` and `handle`");
+    fn a_record_in_a_side_reads_back_by_its_address_and_so_do_the_record_s_own_sides() {
+        let store = TriviaStore::<TriviaText>::for_records(holder_shape);
+        let [four, five, six, seven] = [(); 4].map(|()| holder(&store));
+        write(&store, Place::record(four), TriviaSide::Leading, &[record(five.0), entry("// x"), record(seven.0)]).expect("kept");
+        assert_eq!(read_side(&store, Place::record(four), TriviaSide::Leading), Some(vec![record(five.0), entry("// x"), record(seven.0)]));
+        write(&store, Place::record(five), TriviaSide::Trailing, &[record(six.0)]).expect("kept");
+        assert_eq!(read_side(&store, Place::record(five), TriviaSide::Trailing), Some(vec![record(six.0)]));
     }
 
     const NEWLINE: KindId = KindId(3);
@@ -1241,14 +1186,14 @@ mod tests {
         let store = TriviaStore::<Probe>::new();
         let (place, named) = (Place::record(built_record(&store)), built_record(&store));
         let record = RecordRef { kind: KindId(2), at: named };
-        write(&store, place, TriviaSide::Leading, &[TriviaEntry::Record(RecordEntry { record, store: None, as_source: None }), member(), text("// x")]).expect("kept");
+        write(&store, place, TriviaSide::Leading, &[TriviaEntry::Record(RecordEntry { record, as_source: None }), member(), text("// x")]).expect("kept");
         let kept = kept_row(&store, place, TriviaSide::Leading).expect("written");
         assert!(
             matches!(kept[..], [CompactEntry::Record { kind: KindId(2), at }, CompactEntry::Layout { kind: NEWLINE }, CompactEntry::Text { kind: KindId(1), .. }] if at == named),
             "a record by its kind and address, a member by its kind, text by its kind and its TextRef: {kept:?}"
         );
         let read = read_side(&store, place, TriviaSide::Leading);
-        assert_eq!(read, Some(vec![TriviaEntry::Record(RecordEntry { record, store: Some(store), as_source: None }), member(), text("// x")]));
+        assert_eq!(read, Some(vec![TriviaEntry::Record(RecordEntry { record, as_source: None }), member(), text("// x")]));
     }
 
     #[test]
@@ -1274,7 +1219,7 @@ mod tests {
         coordinate.kind = Some(KindId(2));
         let place = Place::record(built_record(&store));
         write_held(&store, place, TriviaSide::Leading, &[TriviaEntry::new(SlotValue::Coord(coordinate))]).expect("kept");
-        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![TriviaEntry::Record(RecordEntry { record: RecordRef { kind: KindId(2), at: read }, store: Some(store.clone()), as_source: None })]));
+        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![TriviaEntry::Record(RecordEntry { record: RecordRef { kind: KindId(2), at: read }, as_source: None })]));
     }
 
     #[test]

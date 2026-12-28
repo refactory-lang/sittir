@@ -138,8 +138,8 @@ fn a_built_record_named_by_its_id_renders_through_the_object_render_as_the_arena
     for (source, expected) in [("a = 'p'\nb = \"q'r\"\n", "\"q'r\""), ("a = \"p\"\nb = 'q\"r'\n", "'q\"r'"), ("a = 'p'\nb = 'q'\n", "'q'")] {
         let (engine, root) = parsed(source);
         let strings = records_of(&engine.written().built(), root, STRING);
-        let store = engine.written().clone();
-        let at = spliced_string(&mut engine.written().built_mut(), &store, strings[0], strings[1]);
+        let store = engine.written();
+        let at = spliced_string(&mut engine.written().built_mut(), store, strings[0], strings[1]);
         assert_eq!(arena_render(&engine, at).as_deref(), Ok(expected), "{source:?}");
         assert_eq!(object_render(&engine, named(STRING, Span { start: 0, end: 0 }, NodeId::record(at.0))).as_deref(), Ok(expected), "{source:?}");
     }
