@@ -85595,7 +85595,6 @@ const declaration_type_class_record$267 = (
 		['strictfp']
 	);
 	if (input.members === undefined) return missing('declaration.type.class.record.members');
-	if (input.parameters === undefined) return missing('declaration.type.class.record.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -85675,7 +85674,6 @@ const declaration_type_class_record_private$267 = (
 	);
 	if (input.attributes === undefined) return missing('declaration.type.class.record.private.attributes');
 	if (input.members === undefined) return missing('declaration.type.class.record.private.members');
-	if (input.parameters === undefined) return missing('declaration.type.class.record.private.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -85752,7 +85750,6 @@ const declaration_type_class_record_protected$267 = (
 	);
 	if (input.attributes === undefined) return missing('declaration.type.class.record.protected.attributes');
 	if (input.members === undefined) return missing('declaration.type.class.record.protected.members');
-	if (input.parameters === undefined) return missing('declaration.type.class.record.protected.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const implements$first = (input.implements ?? [])[0];
@@ -85833,7 +85830,6 @@ const declaration_type_class_record_public$267 = (
 	);
 	if (input.attributes === undefined) return missing('declaration.type.class.record.public.attributes');
 	if (input.members === undefined) return missing('declaration.type.class.record.public.members');
-	if (input.parameters === undefined) return missing('declaration.type.class.record.public.parameters');
 	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
 	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const implements$first = (input.implements ?? [])[0];

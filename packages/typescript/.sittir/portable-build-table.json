@@ -18927,11 +18927,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite": {
@@ -19468,11 +19468,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite.private": {
@@ -20018,11 +20018,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite.private_name": {
@@ -20960,11 +20960,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.definite.public": {
@@ -21510,11 +21510,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional": {
@@ -22051,11 +22051,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional.private": {
@@ -22601,11 +22601,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional.private_name": {
@@ -23543,11 +23543,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.optional.public": {
@@ -24093,11 +24093,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.private": {
@@ -24634,11 +24634,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.private_name": {
@@ -25558,11 +25558,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.public": {
@@ -26099,11 +26099,11 @@
 			],
 			"modifiers": [
 				"computed",
+				"abstract",
 				"override",
 				"static",
 				"readonly",
-				"ambient",
-				"abstract"
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature": {
@@ -26490,8 +26490,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature.private": {
@@ -26889,8 +26889,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature.private_name": {
@@ -27557,8 +27557,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.field.signature.public": {
@@ -27956,8 +27956,8 @@
 				"readonly",
 				"optional",
 				"computed",
-				"ambient",
-				"abstract"
+				"abstract",
+				"ambient"
 			]
 		},
 		"declaration.member.method": {
@@ -101853,6 +101853,7 @@
 	},
 	"features": [
 		"AbstractClasses",
+		"AbstractFields",
 		"AccessorAnnotations",
 		"AccessorSignatures",
 		"Accessors",
@@ -101953,7 +101954,9 @@
 		"ModuleDeclarations",
 		"Modules",
 		"MultiwayBranch",
+		"NamedAccessors",
 		"NamedImports",
+		"NamedTupleMembers",
 		"NamespaceImports",
 		"NewExpressions",
 		"NonNullAssertions",

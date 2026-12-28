@@ -26,14 +26,8 @@ export const buildAttribute = /* @__PURE__ */ dispatched(() => records()?.buildA
 export const buildAttributeArgumentList = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributeArgumentList ?? O.buildAttributeArgumentList
 );
-export const buildAttributeArgument = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributeArgument ?? O.buildAttributeArgument
-);
 export const buildAttributeList = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributeList ?? O.buildAttributeList
-);
-export const buildAttributeTargetSpecifier = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributeTargetSpecifier ?? O.buildAttributeTargetSpecifier
 );
 export const buildNamespaceDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildNamespaceDeclaration ?? O.buildNamespaceDeclaration
@@ -131,7 +125,6 @@ export const buildConstructorInitializer = /* @__PURE__ */ dispatched(
 );
 export const buildArgumentList = /* @__PURE__ */ dispatched(() => records()?.buildArgumentList ?? O.buildArgumentList);
 export const buildTuplePattern = /* @__PURE__ */ dispatched(() => records()?.buildTuplePattern ?? O.buildTuplePattern);
-export const buildArgument = /* @__PURE__ */ dispatched(() => records()?.buildArgument ?? O.buildArgument);
 export const buildBlock = /* @__PURE__ */ dispatched(() => records()?.buildBlock ?? O.buildBlock);
 export const buildArrowExpressionClause = /* @__PURE__ */ dispatched(
 	() => records()?.buildArrowExpressionClause ?? O.buildArrowExpressionClause
@@ -158,6 +151,9 @@ export const buildQualifiedName = /* @__PURE__ */ dispatched(
 	() => records()?.buildQualifiedName ?? O.buildQualifiedName
 );
 export const buildGenericName = /* @__PURE__ */ dispatched(() => records()?.buildGenericName ?? O.buildGenericName);
+export const buildTypeArgumentList = /* @__PURE__ */ dispatched(
+	() => records()?.buildTypeArgumentList ?? O.buildTypeArgumentList
+);
 export const buildImplicitType = O.buildImplicitType;
 export const buildArrayType = /* @__PURE__ */ dispatched(() => records()?.buildArrayType ?? O.buildArrayType);
 export const buildArrayRankSpecifier = /* @__PURE__ */ dispatched(
@@ -284,12 +280,6 @@ export const buildAssignmentExpression = /* @__PURE__ */ dispatched(
 export const buildBinaryExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildBinaryExpression ?? O.buildBinaryExpression
 );
-export const buildPostfixUnaryExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildPostfixUnaryExpression ?? O.buildPostfixUnaryExpression
-);
-export const buildPrefixUnaryExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildPrefixUnaryExpression ?? O.buildPrefixUnaryExpression
-);
 export const buildPointerIndirectionExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildPointerIndirectionExpression ?? O.buildPointerIndirectionExpression
 );
@@ -310,9 +300,6 @@ export const buildGroupClause = /* @__PURE__ */ dispatched(() => records()?.buil
 export const buildSelectClause = /* @__PURE__ */ dispatched(() => records()?.buildSelectClause ?? O.buildSelectClause);
 export const buildConditionalExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildConditionalExpression ?? O.buildConditionalExpression
-);
-export const buildConditionalAccessExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildConditionalAccessExpression ?? O.buildConditionalAccessExpression
 );
 export const buildAsExpression = /* @__PURE__ */ dispatched(() => records()?.buildAsExpression ?? O.buildAsExpression);
 export const buildIsExpression = /* @__PURE__ */ dispatched(() => records()?.buildIsExpression ?? O.buildIsExpression);
@@ -562,14 +549,10 @@ export const buildEscapeSequenceArm4 = /* @__PURE__ */ dispatched(
 );
 export const buildCommentArm1 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm1 ?? O.buildCommentArm1);
 export const buildCommentArm2 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm2 ?? O.buildCommentArm2);
-export const buildAttributes = /* @__PURE__ */ dispatched(() => records()?.buildAttributes ?? O.buildAttributes);
 export const buildEnumMemberDeclarationListElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildEnumMemberDeclarationListElements ?? O.buildEnumMemberDeclarationListElements
 );
 export const buildArguments = /* @__PURE__ */ dispatched(() => records()?.buildArguments ?? O.buildArguments);
-export const buildForStatementConditionsInitializer = /* @__PURE__ */ dispatched(
-	() => records()?.buildForStatementConditionsInitializer ?? O.buildForStatementConditionsInitializer
-);
 export const buildListPatternElements = /* @__PURE__ */ dispatched(
 	() => records()?.buildListPatternElements ?? O.buildListPatternElements
 );
@@ -599,9 +582,6 @@ export const buildPreprocPragmaArm1 = /* @__PURE__ */ dispatched(
 export const buildPreprocPragmaArm2 = /* @__PURE__ */ dispatched(
 	() => records()?.buildPreprocPragmaArm2 ?? O.buildPreprocPragmaArm2
 );
-export const buildAttributeArgumentArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributeArgumentArm ?? O.buildAttributeArgumentArm
-);
 export const buildPropertyDeclarationArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildPropertyDeclarationArm ?? O.buildPropertyDeclarationArm
 );
@@ -614,13 +594,29 @@ export const buildForeachStatementInitializerArm = /* @__PURE__ */ dispatched(
 export const buildSubpatternArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildSubpatternArm ?? O.buildSubpatternArm
 );
-export const buildQueryBodyGroup = /* @__PURE__ */ dispatched(
-	() => records()?.buildQueryBodyGroup ?? O.buildQueryBodyGroup
-);
 export const buildAnonymousObjectMemberDeclaratorArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildAnonymousObjectMemberDeclaratorArm ?? O.buildAnonymousObjectMemberDeclaratorArm
 );
 export const buildSlicePattern = /* @__PURE__ */ dispatched(() => records()?.buildSlicePattern ?? O.buildSlicePattern);
+export const buildNamedArgument = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedArgument ?? O.buildNamedArgument
+);
+export const buildReferenceArgument = /* @__PURE__ */ dispatched(
+	() => records()?.buildReferenceArgument ?? O.buildReferenceArgument
+);
+export const buildNamedAttributeArgument = /* @__PURE__ */ dispatched(
+	() => records()?.buildNamedAttributeArgument ?? O.buildNamedAttributeArgument
+);
+export const buildPositionalAttributeArgument = /* @__PURE__ */ dispatched(
+	() => records()?.buildPositionalAttributeArgument ?? O.buildPositionalAttributeArgument
+);
+export const buildModifiers = /* @__PURE__ */ dispatched(() => records()?.buildModifiers ?? O.buildModifiers);
+export const buildQueryContinuation = /* @__PURE__ */ dispatched(
+	() => records()?.buildQueryContinuation ?? O.buildQueryContinuation
+);
+export const buildUsingDirectiveNamespace = /* @__PURE__ */ dispatched(
+	() => records()?.buildUsingDirectiveNamespace ?? O.buildUsingDirectiveNamespace
+);
 export const buildRefReadonly = O.buildRefReadonly;
 export const buildOrdering = /* @__PURE__ */ dispatched(() => records()?.buildOrdering ?? O.buildOrdering);
 export const buildSwitchStatementParenthesized = /* @__PURE__ */ dispatched(
@@ -668,6 +664,21 @@ export const buildInterpolatedStringExpressionVerbatim = /* @__PURE__ */ dispatc
 export const buildInterpolatedStringExpressionRaw = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpolatedStringExpressionRaw ?? O.buildInterpolatedStringExpressionRaw
 );
+export const buildPostfixUnaryExpressionUpdate = /* @__PURE__ */ dispatched(
+	() => records()?.buildPostfixUnaryExpressionUpdate ?? O.buildPostfixUnaryExpressionUpdate
+);
+export const buildPostfixUnaryExpressionNonNull = /* @__PURE__ */ dispatched(
+	() => records()?.buildPostfixUnaryExpressionNonNull ?? O.buildPostfixUnaryExpressionNonNull
+);
+export const buildPrefixUnaryExpressionOperator = /* @__PURE__ */ dispatched(
+	() => records()?.buildPrefixUnaryExpressionOperator ?? O.buildPrefixUnaryExpressionOperator
+);
+export const buildPrefixUnaryExpressionUpdate = /* @__PURE__ */ dispatched(
+	() => records()?.buildPrefixUnaryExpressionUpdate ?? O.buildPrefixUnaryExpressionUpdate
+);
+export const buildPrefixUnaryExpressionReference = /* @__PURE__ */ dispatched(
+	() => records()?.buildPrefixUnaryExpressionReference ?? O.buildPrefixUnaryExpressionReference
+);
 export const buildYieldStatementReturn = /* @__PURE__ */ dispatched(
 	() => records()?.buildYieldStatementReturn ?? O.buildYieldStatementReturn
 );
@@ -682,11 +693,11 @@ export const buildDeclarationListBodyWithBody = /* @__PURE__ */ dispatched(
 	() => records()?.buildDeclarationListBodyWithBody ?? O.buildDeclarationListBodyWithBody
 );
 export const buildDeclarationListBodyWithoutBody = O.buildDeclarationListBodyWithoutBody;
-export const buildTypeArgumentListUnbound = /* @__PURE__ */ dispatched(
-	() => records()?.buildTypeArgumentListUnbound ?? O.buildTypeArgumentListUnbound
+export const buildConditionalAccessExpressionMember = /* @__PURE__ */ dispatched(
+	() => records()?.buildConditionalAccessExpressionMember ?? O.buildConditionalAccessExpressionMember
 );
-export const buildTypeArgumentListBound = /* @__PURE__ */ dispatched(
-	() => records()?.buildTypeArgumentListBound ?? O.buildTypeArgumentListBound
+export const buildConditionalAccessExpressionSubscript = /* @__PURE__ */ dispatched(
+	() => records()?.buildConditionalAccessExpressionSubscript ?? O.buildConditionalAccessExpressionSubscript
 );
 export const buildRecordBaseNames = /* @__PURE__ */ dispatched(
 	() => records()?.buildRecordBaseNames ?? O.buildRecordBaseNames
@@ -758,9 +769,7 @@ export const _factoryMap = {
 	global_attribute: buildGlobalAttribute,
 	attribute: buildAttribute,
 	attribute_argument_list: buildAttributeArgumentList,
-	attribute_argument: buildAttributeArgument,
 	attribute_list: buildAttributeList,
-	attribute_target_specifier: buildAttributeTargetSpecifier,
 	namespace_declaration: buildNamespaceDeclaration,
 	file_scoped_namespace_declaration: buildFileScopedNamespaceDeclaration,
 	class_declaration: buildClassDeclaration,
@@ -797,7 +806,6 @@ export const _factoryMap = {
 	constructor_initializer: buildConstructorInitializer,
 	argument_list: buildArgumentList,
 	tuple_pattern: buildTuplePattern,
-	argument: buildArgument,
 	block: buildBlock,
 	arrow_expression_clause: buildArrowExpressionClause,
 	variable_declaration: buildVariableDeclaration,
@@ -808,6 +816,7 @@ export const _factoryMap = {
 	alias_qualified_name: buildAliasQualifiedName,
 	qualified_name: buildQualifiedName,
 	generic_name: buildGenericName,
+	type_argument_list: buildTypeArgumentList,
 	implicit_type: buildImplicitType,
 	array_type: buildArrayType,
 	array_rank_specifier: buildArrayRankSpecifier,
@@ -866,8 +875,6 @@ export const _factoryMap = {
 	parenthesized_variable_designation: buildParenthesizedVariableDesignation,
 	assignment_expression: buildAssignmentExpression,
 	binary_expression: buildBinaryExpression,
-	postfix_unary_expression: buildPostfixUnaryExpression,
-	prefix_unary_expression: buildPrefixUnaryExpression,
 	pointer_indirection_expression: buildPointerIndirectionExpression,
 	query_expression: buildQueryExpression,
 	from_clause: buildFromClause,
@@ -879,7 +886,6 @@ export const _factoryMap = {
 	group_clause: buildGroupClause,
 	select_clause: buildSelectClause,
 	conditional_expression: buildConditionalExpression,
-	conditional_access_expression: buildConditionalAccessExpression,
 	as_expression: buildAsExpression,
 	is_expression: buildIsExpression,
 	is_pattern_expression: buildIsPatternExpression,
@@ -971,10 +977,8 @@ export const _factoryMap = {
 	escape_sequence_arm4: buildEscapeSequenceArm4,
 	comment_arm1: buildCommentArm1,
 	comment_arm2: buildCommentArm2,
-	attributes: buildAttributes,
 	enum_member_declaration_list_elements: buildEnumMemberDeclarationListElements,
 	arguments: buildArguments,
-	for_statement_conditions_initializer: buildForStatementConditionsInitializer,
 	list_pattern_elements: buildListPatternElements,
 	subpatterns: buildSubpatterns,
 	switch_expression_arms: buildSwitchExpressionArms,
@@ -986,14 +990,19 @@ export const _factoryMap = {
 	preproc_line_arm2: buildPreprocLineArm2,
 	preproc_pragma_arm1: buildPreprocPragmaArm1,
 	preproc_pragma_arm2: buildPreprocPragmaArm2,
-	attribute_argument_arm: buildAttributeArgumentArm,
 	property_declaration_arm: buildPropertyDeclarationArm,
 	calling_convention_arm: buildCallingConventionArm,
 	foreach_statement_initializer_arm: buildForeachStatementInitializerArm,
 	subpattern_arm: buildSubpatternArm,
-	query_body_group: buildQueryBodyGroup,
 	anonymous_object_member_declarator_arm: buildAnonymousObjectMemberDeclaratorArm,
 	slice_pattern: buildSlicePattern,
+	named_argument: buildNamedArgument,
+	reference_argument: buildReferenceArgument,
+	named_attribute_argument: buildNamedAttributeArgument,
+	positional_attribute_argument: buildPositionalAttributeArgument,
+	modifiers: buildModifiers,
+	query_continuation: buildQueryContinuation,
+	using_directive_namespace: buildUsingDirectiveNamespace,
 	ref_readonly: buildRefReadonly,
 	ordering: buildOrdering,
 	switch_statement_parenthesized: buildSwitchStatementParenthesized,
@@ -1013,14 +1022,19 @@ export const _factoryMap = {
 	interpolated_string_expression_regular: buildInterpolatedStringExpressionRegular,
 	interpolated_string_expression_verbatim: buildInterpolatedStringExpressionVerbatim,
 	interpolated_string_expression_raw: buildInterpolatedStringExpressionRaw,
+	postfix_unary_expression_update: buildPostfixUnaryExpressionUpdate,
+	postfix_unary_expression_non_null: buildPostfixUnaryExpressionNonNull,
+	prefix_unary_expression_operator: buildPrefixUnaryExpressionOperator,
+	prefix_unary_expression_update: buildPrefixUnaryExpressionUpdate,
+	prefix_unary_expression_reference: buildPrefixUnaryExpressionReference,
 	yield_statement_return: buildYieldStatementReturn,
 	yield_statement_break: buildYieldStatementBreak,
 	enum_declaration_with_body: buildEnumDeclarationWithBody,
 	enum_declaration_without_body: buildEnumDeclarationWithoutBody,
 	declaration_list_body_with_body: buildDeclarationListBodyWithBody,
 	declaration_list_body_without_body: buildDeclarationListBodyWithoutBody,
-	type_argument_list_unbound: buildTypeArgumentListUnbound,
-	type_argument_list_bound: buildTypeArgumentListBound,
+	conditional_access_expression_member: buildConditionalAccessExpressionMember,
+	conditional_access_expression_subscript: buildConditionalAccessExpressionSubscript,
 	record_base_names: buildRecordBaseNames,
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,

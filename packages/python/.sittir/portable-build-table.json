@@ -16063,6 +16063,9 @@
 					"valueless": true
 				}
 			],
+			"modifiers": [
+				"abstract"
+			],
 			"heldSlots": [
 				"attributes"
 			]
@@ -47055,7 +47058,9 @@
 		}
 	},
 	"features": [
+		"AbstractClasses",
 		"AccessorAnnotations",
+		"AccessorSignatures",
 		"Accessors",
 		"Annotated",
 		"AnnotatedConstants",
@@ -47068,7 +47073,9 @@
 		"Asynchronous",
 		"AttributeArguments",
 		"Attributes",
+		"AutoAccessors",
 		"BareTuples",
+		"BaseLists",
 		"BigIntegerRadixes",
 		"BoundedQuantification",
 		"ByteStrings",
@@ -47095,6 +47102,7 @@
 		"ForEachTargets",
 		"FormatStrings",
 		"FromImports",
+		"FunctionAttributes",
 		"FunctionReturnTypes",
 		"Generators",
 		"Generic",
@@ -47107,6 +47115,7 @@
 		"ImportAliases",
 		"ImportBindings",
 		"ImportLists",
+		"Interfaces",
 		"InterpolatedStrings",
 		"KeyValuePairs",
 		"KeyValuePatterns",
@@ -47121,7 +47130,7 @@
 		"Modules",
 		"MultilineByteStrings",
 		"MultilineStrings",
-		"MultipleInheritance",
+		"NamedAccessors",
 		"NamedArguments",
 		"NamedImports",
 		"NamespaceImports",

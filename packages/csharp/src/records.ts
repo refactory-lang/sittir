@@ -14,20 +14,23 @@ export const records = {
 		global: { word: 2, bit: 0 },
 		static_: { word: 2, bit: 1 },
 		unsafe_: { word: 2, bit: 2 },
-		content: { word: 3 }
+		argument: { word: 3 }
 	},
-	GlobalAttributeNode: { words: 4, operator: { word: 2 }, attributes: { word: 3 } },
+	GlobalAttributeNode: {
+		words: 5,
+		target: { word: 2 },
+		attributes: { word: 3, run: true },
+		trailing_comma: { word: 4 }
+	},
 	AttributeNode: { words: 4, name: { word: 2 }, attribute_argument_list: { word: 3 } },
 	AttributeArgumentListNode: { words: 3, attribute_argument: { word: 2, run: true } },
-	AttributeArgumentNode: { words: 4, attribute_argument_arm: { word: 2 }, expression: { word: 3 } },
-	AttributeListNode: { words: 4, attribute_target_specifier: { word: 2 }, attributes: { word: 3 } },
-	AttributeTargetSpecifierNode: { words: 2 },
+	AttributeListNode: { words: 5, target: { word: 2 }, attributes: { word: 3, run: true }, trailing_comma: { word: 4 } },
 	NamespaceDeclarationNode: { words: 5, name: { word: 2 }, body: { word: 3 }, terminator: { word: 4 } },
 	FileScopedNamespaceDeclarationNode: { words: 3, name: { word: 2 } },
 	ClassDeclarationNode: {
 		words: 10,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		name: { word: 4 },
 		type_parameters: { word: 5 },
 		parameters: { word: 6 },
@@ -38,7 +41,7 @@ export const records = {
 	StructDeclarationNode: {
 		words: 11,
 		attribute_lists: { word: 3, run: true },
-		modifier: { word: 4, run: true },
+		modifiers: { word: 4 },
 		ref_: { word: 2, bit: 0 },
 		name: { word: 5 },
 		type_parameters: { word: 6 },
@@ -57,7 +60,7 @@ export const records = {
 	InterfaceDeclarationNode: {
 		words: 9,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		name: { word: 4 },
 		type_parameters: { word: 5 },
 		base_list: { word: 6 },
@@ -67,7 +70,7 @@ export const records = {
 	DelegateDeclarationNode: {
 		words: 9,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		type_: { word: 4 },
 		name: { word: 5 },
 		type_parameters: { word: 6 },
@@ -77,7 +80,7 @@ export const records = {
 	RecordDeclarationNode: {
 		words: 11,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		operator: { word: 4 },
 		name: { word: 5 },
 		type_parameters: { word: 6 },
@@ -98,7 +101,7 @@ export const records = {
 	OperatorDeclarationNode: {
 		words: 10,
 		attribute_lists: { word: 3, run: true },
-		modifier: { word: 4, run: true },
+		modifiers: { word: 4 },
 		type_: { word: 5 },
 		explicit_interface_specifier: { word: 6 },
 		checked: { word: 2, bit: 0 },
@@ -109,7 +112,7 @@ export const records = {
 	ConversionOperatorDeclarationNode: {
 		words: 10,
 		attribute_lists: { word: 3, run: true },
-		modifier: { word: 4, run: true },
+		modifiers: { word: 4 },
 		operator: { word: 5 },
 		explicit_interface_specifier: { word: 6 },
 		checked: { word: 2, bit: 0 },
@@ -121,13 +124,13 @@ export const records = {
 	FieldDeclarationNode: {
 		words: 5,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		variable_declaration: { word: 4 }
 	},
 	ConstructorDeclarationNode: {
 		words: 8,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		name: { word: 4 },
 		parameters: { word: 5 },
 		constructor_initializer: { word: 6 },
@@ -144,7 +147,7 @@ export const records = {
 	MethodDeclarationNode: {
 		words: 11,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		returns: { word: 4 },
 		explicit_interface_specifier: { word: 5 },
 		name: { word: 6 },
@@ -156,7 +159,7 @@ export const records = {
 	EventDeclarationNode: {
 		words: 8,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		type_: { word: 4 },
 		explicit_interface_specifier: { word: 5 },
 		name: { word: 6 },
@@ -165,21 +168,21 @@ export const records = {
 	EventFieldDeclarationNode: {
 		words: 5,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		variable_declaration: { word: 4 }
 	},
 	AccessorListNode: { words: 3, accessor_declaration: { word: 2, run: true } },
 	AccessorDeclarationNode: {
 		words: 6,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		name: { word: 4 },
 		body: { word: 5 }
 	},
 	IndexerDeclarationNode: {
 		words: 9,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		type_: { word: 4 },
 		explicit_interface_specifier: { word: 5 },
 		parameters: { word: 6 },
@@ -190,7 +193,7 @@ export const records = {
 	PropertyDeclarationNode: {
 		words: 8,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		type_: { word: 4 },
 		explicit_interface_specifier: { word: 5 },
 		name: { word: 6 },
@@ -211,8 +214,7 @@ export const records = {
 	ParameterArrayNode: { words: 5, attribute_lists: { word: 2, run: true }, type_: { word: 3 }, name: { word: 4 } },
 	ConstructorInitializerNode: { words: 4, operator: { word: 2 }, argument_list: { word: 3 } },
 	ArgumentListNode: { words: 3, argument: { word: 2, run: true } },
-	TuplePatternNode: { words: 3, element: { word: 2, run: true } },
-	ArgumentNode: { words: 5, name: { word: 2 }, modifier: { word: 3 }, content: { word: 4 } },
+	TuplePatternNode: { words: 3, elements: { word: 2, run: true } },
 	BlockNode: { words: 3, statements: { word: 2, run: true } },
 	ArrowExpressionClauseNode: { words: 3, expression: { word: 2 } },
 	VariableDeclarationNode: { words: 4, type_: { word: 2 }, variable_declarator: { word: 3, run: true } },
@@ -228,6 +230,7 @@ export const records = {
 	AliasQualifiedNameNode: { words: 4, alias: { word: 2 }, name: { word: 3 } },
 	QualifiedNameNode: { words: 4, qualifier: { word: 2 }, name: { word: 3 } },
 	GenericNameNode: { words: 4, identifier: { word: 2 }, type_argument_list: { word: 3 } },
+	TypeArgumentListNode: { words: 3, types: { word: 2, run: true } },
 	ArrayTypeNode: { words: 4, type_: { word: 2 }, rank: { word: 3 } },
 	ArrayRankSpecifierNode: { words: 3, expressions: { word: 2, run: true } },
 	NullableTypeNode: { words: 3, type_: { word: 2 } },
@@ -250,7 +253,7 @@ export const records = {
 	FixedStatementNode: { words: 4, variable_declaration: { word: 2 }, statement: { word: 3 } },
 	ForStatementNode: {
 		words: 6,
-		initializer: { word: 2 },
+		initializers: { word: 2 },
 		condition: { word: 3 },
 		update: { word: 4, run: true },
 		body: { word: 5 }
@@ -266,11 +269,11 @@ export const records = {
 	CatchFilterClauseNode: { words: 3, expression: { word: 2 } },
 	FinallyClauseNode: { words: 3, block: { word: 2 } },
 	UnsafeStatementNode: { words: 3, block: { word: 2 } },
-	UsingStatementNode: { words: 5, await_: { word: 2, bit: 0 }, content: { word: 3 }, body: { word: 4 } },
+	UsingStatementNode: { words: 5, await_: { word: 2, bit: 0 }, resources: { word: 3 }, body: { word: 4 } },
 	ForeachStatementNode: {
 		words: 6,
 		await_: { word: 2, bit: 0 },
-		content: { word: 3 },
+		target: { word: 3 },
 		right: { word: 4 },
 		body: { word: 5 }
 	},
@@ -278,16 +281,16 @@ export const records = {
 	IfStatementNode: { words: 5, condition: { word: 2 }, consequence: { word: 3 }, alternative: { word: 4 } },
 	WhileStatementNode: { words: 4, condition: { word: 2 }, body: { word: 3 } },
 	LocalDeclarationStatementNode: {
-		words: 5,
+		words: 4,
 		await_: { word: 2, bit: 0 },
 		using: { word: 2, bit: 1 },
-		modifier: { word: 3, run: true },
-		variable_declaration: { word: 4 }
+		const_: { word: 2, bit: 2 },
+		variable_declaration: { word: 3 }
 	},
 	LocalFunctionStatementNode: {
 		words: 10,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		type_: { word: 4 },
 		name: { word: 5 },
 		type_parameters: { word: 6 },
@@ -320,15 +323,12 @@ export const records = {
 	ParenthesizedVariableDesignationNode: { words: 3, variable_designation: { word: 2, run: true } },
 	AssignmentExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
 	BinaryExpressionNode: { words: 5, left: { word: 2 }, operator: { word: 3 }, right: { word: 4 } },
-	PostfixUnaryExpressionNode: { words: 4, expression: { word: 2 }, operator: { word: 3 } },
-	PrefixUnaryExpressionNode: { words: 4, operator: { word: 2 }, expression: { word: 3 } },
 	PointerIndirectionExpressionNode: { words: 3, expression: { word: 2 } },
 	QueryExpressionNode: {
-		words: 6,
-		from_clause: { word: 2 },
-		query_clauses: { word: 3, run: true },
-		select_or_group_clause: { word: 4 },
-		query_body_group: { word: 5, run: true }
+		words: 5,
+		clauses: { word: 2, run: true },
+		body: { word: 3 },
+		continuations: { word: 4, run: true }
 	},
 	FromClauseNode: { words: 5, type_: { word: 2 }, name: { word: 3 }, expression: { word: 4 } },
 	JoinClauseNode: {
@@ -347,7 +347,6 @@ export const records = {
 	GroupClauseNode: { words: 4, expression1: { word: 2 }, expression2: { word: 3 } },
 	SelectClauseNode: { words: 3, expression: { word: 2 } },
 	ConditionalExpressionNode: { words: 5, condition: { word: 2 }, consequence: { word: 3 }, alternative: { word: 4 } },
-	ConditionalAccessExpressionNode: { words: 4, condition: { word: 2 }, content: { word: 3 } },
 	AsExpressionNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
 	IsExpressionNode: { words: 4, left: { word: 2 }, right: { word: 3 } },
 	IsPatternExpressionNode: { words: 4, expression: { word: 2 }, pattern: { word: 3 } },
@@ -393,11 +392,7 @@ export const records = {
 		block: { word: 4 }
 	},
 	AnonymousObjectCreationExpressionNode: { words: 3, anonymous_object_member_declarators: { word: 2 } },
-	ImplicitArrayCreationExpressionNode: {
-		words: 4,
-		comma: { word: 2, count: true },
-		initializer_expression: { word: 3 }
-	},
+	ImplicitArrayCreationExpressionNode: { words: 4, rank: { word: 2 }, initializer_expression: { word: 3 } },
 	ImplicitObjectCreationExpressionNode: { words: 4, argument_list: { word: 2 }, initializer_expression: { word: 3 } },
 	ImplicitStackallocExpressionNode: { words: 3, initializer_expression: { word: 2 } },
 	CollectionExpressionNode: { words: 3, collection_elements: { word: 2 } },
@@ -417,7 +412,7 @@ export const records = {
 	RefvalueExpressionNode: { words: 4, value: { word: 2 }, type_: { word: 3 } },
 	StackallocExpressionNode: { words: 4, type_: { word: 2 }, initializer_expression: { word: 3 } },
 	RangeExpressionNode: { words: 4, expression1: { word: 2 }, expression2: { word: 3 } },
-	TupleExpressionNode: { words: 3, argument: { word: 2, run: true } },
+	TupleExpressionNode: { words: 3, elements: { word: 2, run: true } },
 	CharacterLiteralNode: { words: 3, content: { word: 2 } },
 	CharacterLiteralContentNode: { words: 2 },
 	StringLiteralNode: { words: 4, elements: { word: 2, run: true }, string_literal_encoding: { word: 3 } },
@@ -529,10 +524,8 @@ export const records = {
 	EscapeSequenceArm4Node: { words: 2 },
 	CommentArm1Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
 	CommentArm2Node: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	AttributesNode: { words: 3, item: { word: 2, run: true } },
 	EnumMemberDeclarationListElementsNode: { words: 3, item: { word: 2, run: true } },
 	ArgumentsNode: { words: 3, item: { word: 2, run: true } },
-	ForStatementConditionsInitializerNode: { words: 3, content: { word: 2, run: true } },
 	ListPatternElementsNode: { words: 3, item: { word: 2, run: true } },
 	SubpatternsNode: { words: 3, item: { word: 2, run: true } },
 	SwitchExpressionArmsNode: { words: 3, item: { word: 2, run: true } },
@@ -552,23 +545,23 @@ export const records = {
 	},
 	PreprocPragmaArm1Node: { words: 4, operator: { word: 2 }, element: { word: 3, run: true } },
 	PreprocPragmaArm2Node: { words: 5, file_name: { word: 2 }, guid: { word: 3 }, checksum: { word: 4 } },
-	AttributeArgumentArmNode: { words: 4, name: { word: 2 }, operator: { word: 3 } },
 	PropertyDeclarationArmNode: { words: 4, accessors: { word: 2 }, value: { word: 3 } },
 	CallingConventionArmNode: { words: 3, element: { word: 2, run: true } },
 	ForeachStatementInitializerArmNode: { words: 4, type_: { word: 2 }, left: { word: 3 } },
-	SubpatternArmNode: { words: 4, expression: { word: 2 }, identifier: { word: 3 } },
-	QueryBodyGroupNode: {
-		words: 5,
-		identifier: { word: 2 },
-		query_clauses: { word: 3, run: true },
-		select_or_group_clause: { word: 4 }
-	},
+	SubpatternArmNode: { words: 3, member: { word: 2 } },
 	AnonymousObjectMemberDeclaratorArmNode: { words: 4, name: { word: 2 }, value: { word: 3 } },
 	SlicePatternNode: { words: 3, pattern: { word: 2 } },
+	NamedArgumentNode: { words: 4, name: { word: 2 }, value: { word: 3 } },
+	ReferenceArgumentNode: { words: 4, mode: { word: 2 }, value: { word: 3 } },
+	NamedAttributeArgumentNode: { words: 4, name: { word: 2 }, value: { word: 3 } },
+	PositionalAttributeArgumentNode: { words: 4, name: { word: 2 }, value: { word: 3 } },
+	ModifiersNode: { words: 3, elements: { word: 2, run: true } },
+	QueryContinuationNode: { words: 5, name: { word: 2 }, clauses: { word: 3, run: true }, body: { word: 4 } },
+	UsingDirectiveNamespaceNode: { words: 3, name: { word: 2 } },
 	OrderingNode: { words: 4, expression: { word: 2 }, direction: { word: 3 } },
 	SwitchStatementParenthesizedNode: { words: 4, value: { word: 2 }, body: { word: 3 } },
 	SwitchStatementTupleNode: { words: 4, value: { word: 2 }, body: { word: 3 } },
-	TypeParameterConstraintClassNode: { words: 2 },
+	TypeParameterConstraintClassNode: { words: 3, nullable: { word: 2, bit: 0 } },
 	TypeParameterConstraintDefaultNode: { words: 3, content: { word: 2 } },
 	IntegerLiteralDecimalNode: { words: 5, content: { word: 2 }, suffix: { word: 3 }, verbatim: { word: 4 } },
 	IntegerLiteralHexNode: {
@@ -631,11 +624,16 @@ export const records = {
 		interpolated_raw_string_contents: { word: 4, run: true },
 		interpolation_end_quote: { word: 5 }
 	},
+	PostfixUnaryExpressionUpdateNode: { words: 4, expression: { word: 2 }, operator: { word: 3 } },
+	PostfixUnaryExpressionNonNullNode: { words: 3, expression: { word: 2 } },
+	PrefixUnaryExpressionOperatorNode: { words: 4, operator: { word: 2 }, expression: { word: 3 } },
+	PrefixUnaryExpressionUpdateNode: { words: 4, operator: { word: 2 }, expression: { word: 3 } },
+	PrefixUnaryExpressionReferenceNode: { words: 3, expression: { word: 2 } },
 	YieldStatementReturnNode: { words: 3, expression: { word: 2 } },
 	EnumDeclarationWithBodyNode: {
 		words: 8,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		name: { word: 4 },
 		base_list: { word: 5 },
 		body: { word: 6 },
@@ -644,13 +642,17 @@ export const records = {
 	EnumDeclarationWithoutBodyNode: {
 		words: 6,
 		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
+		modifiers: { word: 3 },
 		name: { word: 4 },
 		base_list: { word: 5 }
 	},
 	DeclarationListBodyWithBodyNode: { words: 4, body: { word: 2 }, terminator: { word: 3 } },
-	TypeArgumentListUnboundNode: { words: 3, comma: { word: 2, count: true } },
-	TypeArgumentListBoundNode: { words: 3, type_: { word: 2, run: true } },
+	ConditionalAccessExpressionMemberNode: { words: 4, condition: { word: 2 }, member_binding_expression: { word: 3 } },
+	ConditionalAccessExpressionSubscriptNode: {
+		words: 4,
+		condition: { word: 2 },
+		element_binding_expression: { word: 3 }
+	},
 	RecordBaseNamesNode: { words: 3, name: { word: 2, run: true } },
 	RecordBasePrimaryConstructorNode: {
 		words: 4,

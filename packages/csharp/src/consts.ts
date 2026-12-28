@@ -106,5 +106,29 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'return_statement',
 	'switch_body',
 	'throw_statement',
-	'type_argument_list_unbound'
+	'type_argument_list'
 ]);
+
+/** Bitflag set for `modifiers.elements`. */
+export enum Elements {
+	Abstract = 1 << 0,
+	Async = 1 << 1,
+	Const = 1 << 2,
+	Extern = 1 << 3,
+	File = 1 << 4,
+	Fixed = 1 << 5,
+	Internal = 1 << 6,
+	New = 1 << 7,
+	Override = 1 << 8,
+	Partial = 1 << 9,
+	Private = 1 << 10,
+	Protected = 1 << 11,
+	Public = 1 << 12,
+	Readonly = 1 << 13,
+	Required = 1 << 14,
+	Sealed = 1 << 15,
+	Static = 1 << 16,
+	Unsafe = 1 << 17,
+	Virtual = 1 << 18,
+	Volatile = 1 << 19
+}

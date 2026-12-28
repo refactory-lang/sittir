@@ -3,9 +3,6 @@ import type { Modifier, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export namespace Member {
-		export interface Field<G extends GrammarMap, K extends Under<'declaration.member.field'> = 'declaration.member.field'> {
-			readonly abstract?: Modifier;
-		}
 		export namespace Signature {
 			export interface Construct<G extends GrammarMap, K extends Under<'declaration.member.signature.construct'> = 'declaration.member.signature.construct'> {
 				readonly abstract?: Modifier;

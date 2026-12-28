@@ -5,7 +5,6 @@ import type * as features from '../index.ts';
 import type * as V from '../../index.ts';
 export namespace Declaration {
 	export interface Function<G extends GrammarMap, K extends Under<'declaration.function'> = 'declaration.function'> {
-		readonly attributes?: Slot<G, K, 'attributes', V.Attribute.Any<G>>[];
 		readonly doc?: Slot<G, K, 'doc', V.Literal.String.Any<G>>;
 		// p only
 	}

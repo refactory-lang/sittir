@@ -20,10 +20,8 @@ export namespace Declaration {
 		// r only
 	}
 	export namespace Type {
-		export namespace Interface {
-			export interface Trait<G extends GrammarMap, K extends Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'> {
-				readonly unsafe?: Modifier;
-			}
+		export interface Interface<G extends GrammarMap, K extends Under<'declaration.type.interface'> = 'declaration.type.interface'> {
+			readonly unsafe?: Modifier;
 		}
 	}
 	export namespace Member {

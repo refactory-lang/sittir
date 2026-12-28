@@ -11,9 +11,7 @@ import type {
 	NumberBeside,
 	NumericInput,
 	RefuseUndeclared,
-	RefusingInput,
-	FoldGiven,
-	FoldBuilt
+	RefusingInput
 } from '@sittir/types';
 import {
 	configArguments,
@@ -367,21 +365,20 @@ function _resolve_identifier(v: unknown, where: string): any {
 
 function _resolve1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) return F.place1(v);
 	switch (typeof v) {
 		case 'string':
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToUsingDirectiveNamespace(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
 				const tagged = _tagged4(v, where);
-				if (tagged !== undefined) return tagged;
+				if (tagged !== undefined) return F.place1(tagged);
 			}
 			break;
 	}
-	return _refuse(v, where, 'using_directive_alias, alias_qualified_name, qualified_name, identifier, generic_name');
+	return _refuse(v, where, 'using_directive_alias, using_directive_namespace');
 }
 
 function _resolve2(v: unknown, where: string): any {
@@ -401,28 +398,25 @@ function _resolve2(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "assembly", "module"');
 }
 
-function _resolve_attributes(v: unknown, where: string): any {
+function _resolve_attribute(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) {
-		const placed = F.place1(v);
-		return placed === v && v.$type !== TSKindId.Attributes ? coerceToAttributes(v as never) : placed;
-	}
+	if (isNodeValue(v)) return F.place2(v);
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
 		case 'boolean':
 		case 'string':
-			return coerceToAttributes(v as never);
+			return coerceToAttribute({ name: v } as never);
 		case 'object':
-			if (Array.isArray(v)) return coerceToAttributes(_only(v) as never);
+			if (Array.isArray(v)) break;
 			if ('$type' in v) {
 				const tagged = _tagged5(v, where);
-				if (tagged !== undefined) return F.place1(tagged);
+				if (tagged !== undefined) return F.place2(tagged);
 				break;
 			}
-			return coerceToAttributes(v as never);
+			return coerceToAttribute(v as never);
 	}
-	return _refuse(v, where, 'attributes');
+	return _refuse(v, where, 'attribute');
 }
 
 function _resolve3(v: unknown, where: string): any {
@@ -446,36 +440,6 @@ function _resolve3(v: unknown, where: string): any {
 
 function _resolve_attribute_argument_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place2(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place2(v);
-			}
-			return coerceToAttributeArgumentList(v as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToAttributeArgumentList(v as never);
-		case 'object':
-			if (Array.isArray(v)) return coerceToAttributeArgumentList(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged7(v, where);
-				if (tagged !== undefined) return F.place2(tagged);
-				break;
-			}
-			return coerceToAttributeArgumentList(v as never);
-	}
-	return _refuse(v, where, 'attribute_argument_list');
-}
-
-function _resolve_attribute_argument(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place3(v);
 	switch (typeof v) {
 		case 'number':
@@ -487,46 +451,24 @@ function _resolve_attribute_argument(v: unknown, where: string): any {
 				case TSKindId.FalseKeyword:
 					return F.place3(v);
 			}
-			return coerceToAttributeArgument({ expression: v } as never);
+			return coerceToAttributeArgumentList(v as never);
 		case 'bigint':
 		case 'boolean':
 		case 'string':
-			return coerceToAttributeArgument({ expression: v } as never);
+			return coerceToAttributeArgumentList(v as never);
 		case 'object':
-			if (Array.isArray(v)) break;
+			if (Array.isArray(v)) return coerceToAttributeArgumentList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged8(v, where);
+				const tagged = _tagged7(v, where);
 				if (tagged !== undefined) return F.place3(tagged);
 				break;
 			}
-			return coerceToAttributeArgument(v as never);
+			return coerceToAttributeArgumentList(v as never);
 	}
-	return _refuse(v, where, 'attribute_argument');
+	return _refuse(v, where, 'attribute_argument_list');
 }
 
-function _resolve_attribute_argument_arm(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToAttributeArgumentArm(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged9(v);
-				if (tagged !== undefined) return tagged;
-				break;
-			}
-			return coerceToAttributeArgumentArm(v as never);
-	}
-	return _refuse(v, where, 'attribute_argument_arm');
-}
-
-function _resolve_expression(v: unknown, where: string): any {
+function _resolve_attribute_argument(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -569,29 +511,41 @@ function _resolve_expression(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged10(v, where);
+				const tagged = _tagged8(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
-	return _refuse(v, where, 'expression');
+	return _refuse(v, where, 'attribute_argument');
 }
 
-function _resolve_attribute_target_specifier(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
+function _resolve4(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
+		case 'number':
+			return v;
 		case 'string':
-			return F.buildAttributeTargetSpecifier(v as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged11(v, where);
-				if (tagged !== undefined) return tagged;
+			switch (v) {
+				case 'field':
+					return TSKindId.FieldKeyword;
+				case 'event':
+					return TSKindId.EventKeyword;
+				case 'method':
+					return TSKindId.MethodKeyword;
+				case 'param':
+					return TSKindId.ParamKeyword;
+				case 'property':
+					return TSKindId.PropertyKeyword;
+				case 'return':
+					return TSKindId.ReturnKeyword;
+				case 'type':
+					return TSKindId.TypeKeyword;
+				case 'typevar':
+					return TSKindId.TypevarKeyword;
 			}
 			break;
 	}
-	return _refuse(v, where, 'attribute_target_specifier');
+	return _refuse(v, where, 'one of "field", "event", "method", "param", "property", "return", "type", "typevar"');
 }
 
 function _resolve_declaration_list(v: unknown, where: string): any {
@@ -609,7 +563,7 @@ function _resolve_declaration_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToDeclarationList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged12(v);
+				const tagged = _tagged9(v);
 				if (tagged !== undefined) return F.place4(tagged);
 				break;
 			}
@@ -618,14 +572,14 @@ function _resolve_declaration_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'declaration_list');
 }
 
-function _resolve4(v: unknown, where: string): any {
+function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged13(v);
+				const tagged = _tagged10(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -633,17 +587,26 @@ function _resolve4(v: unknown, where: string): any {
 	return _refuse(v, where, 'attribute_list, preproc_if_in_attribute_list');
 }
 
-function _resolve_modifier(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
+function _resolve_modifiers(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
-			return v;
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToModifiers(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged11(v);
+				if (tagged !== undefined) return tagged;
+				break;
+			}
+			return coerceToModifiers(v as never);
 	}
-	return _refuse(
-		v,
-		where,
-		'one of kinds.AbstractKeyword, kinds.AsyncKeyword, kinds.ConstKeyword, kinds.ExternKeyword, kinds.FileKeyword, kinds.FixedKeyword, kinds.InternalKeyword, kinds.NewKeyword, kinds.OverrideKeyword, kinds.PartialKeyword, kinds.PrivateKeyword, kinds.ProtectedKeyword, kinds.PublicKeyword, kinds.ReadonlyKeyword, kinds.RequiredKeyword, kinds.SealedKeyword, kinds.StaticKeyword, kinds.UnsafeKeyword, kinds.VirtualKeyword, kinds.VolatileKeyword'
-	);
+	return _refuse(v, where, 'modifiers');
 }
 
 function _resolve_type_parameter_list(v: unknown, where: string): any {
@@ -662,7 +625,7 @@ function _resolve_type_parameter_list(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToTypeParameterList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged14(v, where);
+				const tagged = _tagged12(v, where);
 				if (tagged !== undefined) return F.place5(tagged);
 				break;
 			}
@@ -683,7 +646,7 @@ function _resolve_parameter_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToParameterList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged15(v, where);
+				const tagged = _tagged13(v, where);
 				if (tagged !== undefined) return F.place6(tagged);
 				break;
 			}
@@ -731,7 +694,7 @@ function _resolve_base_list(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToBaseList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged16(v, where);
+				const tagged = _tagged14(v, where);
 				if (tagged !== undefined) return F.place7(tagged);
 				break;
 			}
@@ -752,7 +715,7 @@ function _resolve_type_parameter_constraints_clause(v: unknown, where: string): 
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged17(v);
+				const tagged = _tagged15(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -780,7 +743,7 @@ function _resolve_declaration_list_body(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToDeclarationListBodyWithBody(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged18(v, where);
+				const tagged = _tagged16(v, where);
 				if (tagged !== undefined) return F.placeDeclarationListBody(tagged);
 				break;
 			}
@@ -802,13 +765,64 @@ function _resolve_enum_member_declaration_list_elements(v: unknown, where: strin
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToEnumMemberDeclarationListElements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged19(v, where);
+				const tagged = _tagged17(v, where);
 				if (tagged !== undefined) return F.place8(tagged);
 				break;
 			}
 			return coerceToEnumMemberDeclarationListElements(v as never);
 	}
 	return _refuse(v, where, 'enum_member_declaration_list_elements');
+}
+
+function _resolve_expression(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return v;
+			}
+			return _number(v, where);
+		case 'bigint':
+			return _number(v, where);
+		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
+		case 'string':
+			switch (v) {
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
+			}
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged18(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'expression');
 }
 
 function _resolve_type(v: unknown, where: string): any {
@@ -888,7 +902,7 @@ function _resolve_type(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged20(v, where);
+				const tagged = _tagged19(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -911,7 +925,7 @@ function _resolve_parameter_list1(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToParameterList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged15(v, where);
+				const tagged = _tagged13(v, where);
 				if (tagged !== undefined) return F.place6(tagged);
 				break;
 			}
@@ -920,7 +934,7 @@ function _resolve_parameter_list1(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameter_list');
 }
 
-function _resolve5(v: unknown, where: string): any {
+function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -944,7 +958,7 @@ function _resolve_record_base(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged21(v);
+				const tagged = _tagged20(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -976,7 +990,7 @@ function _resolve_argument_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToArgumentList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged22(v, where);
+				const tagged = _tagged21(v, where);
 				if (tagged !== undefined) return F.place9(tagged);
 				break;
 			}
@@ -997,7 +1011,7 @@ function _resolve_type_parameter(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged23(v, where);
+				const tagged = _tagged22(v, where);
 				if (tagged !== undefined) return F.place10(tagged);
 				break;
 			}
@@ -1006,7 +1020,7 @@ function _resolve_type_parameter(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameter');
 }
 
-function _resolve6(v: unknown, where: string): any {
+function _resolve7(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -1023,7 +1037,7 @@ function _resolve6(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "in", "out"');
 }
 
-function _resolve7(v: unknown, where: string): any {
+function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -1100,7 +1114,7 @@ function _resolve7(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged24(v, where);
+				const tagged = _tagged23(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1152,18 +1166,18 @@ function _resolve_type_parameter_constraint(v: unknown, where: string): any {
 					return coerceToTypeParameterConstraintDefault(v as never);
 				case 'var':
 					return coerceToTypeParameterConstraintDefault(v as never);
+				case 'class':
+					return F.buildTypeParameterConstraintClass();
 			}
-			if (F._leafRe_buildTypeParameterConstraintClass.test(v)) return F.buildTypeParameterConstraintClass(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToTypeParameterConstraintDefault(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) return coerceToTypeParameterConstraintDefault(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged25(v, where);
+				const tagged = _tagged24(v, where);
 				if (tagged !== undefined) return F.placeTypeParameterConstraint(tagged);
-				break;
 			}
-			return coerceToTypeParameterConstraintDefault(v as never);
+			break;
 	}
 	return _refuse(v, where, 'type_parameter_constraint');
 }
@@ -1181,7 +1195,7 @@ function _resolve_explicit_interface_specifier(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToExplicitInterfaceSpecifier(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged26(v, where);
+				const tagged = _tagged25(v, where);
 				if (tagged !== undefined) return F.place11(tagged);
 				break;
 			}
@@ -1190,7 +1204,7 @@ function _resolve_explicit_interface_specifier(v: unknown, where: string): any {
 	return _refuse(v, where, 'explicit_interface_specifier');
 }
 
-function _resolve8(v: unknown, where: string): any {
+function _resolve9(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -1255,7 +1269,7 @@ function _resolve8(v: unknown, where: string): any {
 	);
 }
 
-function _resolve9(v: unknown, where: string): any {
+function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place12(v);
 	switch (typeof v) {
@@ -1298,7 +1312,7 @@ function _resolve9(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToArrowExpressionClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged27(v, where);
+				const tagged = _tagged26(v, where);
 				if (tagged !== undefined) return F.place12(tagged);
 			}
 			break;
@@ -1306,7 +1320,7 @@ function _resolve9(v: unknown, where: string): any {
 	return _refuse(v, where, 'block, arrow_expression_clause');
 }
 
-function _resolve10(v: unknown, where: string): any {
+function _resolve11(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -1330,7 +1344,7 @@ function _resolve_declaration(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged28(v);
+				const tagged = _tagged27(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1350,7 +1364,7 @@ function _resolve_variable_declaration(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged29(v);
+				const tagged = _tagged28(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -1372,7 +1386,7 @@ function _resolve_constructor_initializer(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged30(v);
+				const tagged = _tagged29(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -1396,7 +1410,7 @@ function _resolve_accessor_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToAccessorList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged31(v);
+				const tagged = _tagged30(v);
 				if (tagged !== undefined) return F.place13(tagged);
 				break;
 			}
@@ -1417,7 +1431,7 @@ function _resolve_accessor_declaration(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged32(v);
+				const tagged = _tagged31(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -1426,7 +1440,7 @@ function _resolve_accessor_declaration(v: unknown, where: string): any {
 	return _refuse(v, where, 'accessor_declaration');
 }
 
-function _resolve11(v: unknown, where: string): any {
+function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -1466,7 +1480,7 @@ function _resolve_bracketed_parameter_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToBracketedParameterList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged33(v, where);
+				const tagged = _tagged32(v, where);
 				if (tagged !== undefined) return F.place14(tagged);
 				break;
 			}
@@ -1487,7 +1501,7 @@ function _resolve_accessor_list1(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToAccessorList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged31(v);
+				const tagged = _tagged30(v);
 				if (tagged !== undefined) return F.place13(tagged);
 				break;
 			}
@@ -1518,7 +1532,7 @@ function _resolve_arrow_expression_clause(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToArrowExpressionClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged34(v, where);
+				const tagged = _tagged33(v, where);
 				if (tagged !== undefined) return F.place15(tagged);
 				break;
 			}
@@ -1527,7 +1541,7 @@ function _resolve_arrow_expression_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'arrow_expression_clause');
 }
 
-function _resolve12(v: unknown, where: string): any {
+function _resolve13(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place16(v);
 	switch (typeof v) {
@@ -1537,7 +1551,7 @@ function _resolve12(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged35(v, where);
+				const tagged = _tagged34(v, where);
 				if (tagged !== undefined) return F.place16(tagged);
 			}
 			break;
@@ -1545,7 +1559,7 @@ function _resolve12(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameter, parameter_array');
 }
 
-function _resolve13(v: unknown, where: string): any {
+function _resolve14(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place17(v);
 	switch (typeof v) {
@@ -1588,7 +1602,7 @@ function _resolve13(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToArrowExpressionClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged36(v, where);
+				const tagged = _tagged35(v, where);
 				if (tagged !== undefined) return F.place17(tagged);
 			}
 			break;
@@ -1596,7 +1610,7 @@ function _resolve13(v: unknown, where: string): any {
 	return _refuse(v, where, 'property_declaration_arm, arrow_expression_clause');
 }
 
-function _resolve14(v: unknown, where: string): any {
+function _resolve15(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -1616,7 +1630,7 @@ function _resolve14(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged37(v, where);
+				const tagged = _tagged36(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -1624,7 +1638,7 @@ function _resolve14(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "ref", "ref readonly", "out", "in"');
 }
 
-function _resolve15(v: unknown, where: string): any {
+function _resolve16(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -1642,85 +1656,6 @@ function _resolve15(v: unknown, where: string): any {
 }
 
 function _resolve_argument(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place18(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place18(v);
-			}
-			return coerceToArgument({ content: v } as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToArgument({ content: v } as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged38(v, where);
-				if (tagged !== undefined) return F.place18(tagged);
-				break;
-			}
-			return coerceToArgument(v as never);
-	}
-	return _refuse(v, where, 'argument');
-}
-
-function _resolve_tuple_pattern_element(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.Discard:
-					return v;
-			}
-			break;
-		case 'string':
-			switch (v) {
-				case '_':
-					return TSKindId.Discard;
-			}
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) return coerceToTuplePattern(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged39(v, where);
-				if (tagged !== undefined) return tagged;
-				break;
-			}
-			return coerceToTuplePattern(v as never);
-	}
-	return _refuse(v, where, '_tuple_pattern_element');
-}
-
-function _resolve16(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	switch (typeof v) {
-		case 'number':
-			return v;
-		case 'string':
-			switch (v) {
-				case 'ref':
-					return TSKindId.RefKeyword;
-				case 'out':
-					return TSKindId.OutKeyword;
-				case 'in':
-					return TSKindId.InKeyword;
-			}
-			break;
-	}
-	return _refuse(v, where, 'one of "ref", "out", "in"');
-}
-
-function _resolve17(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -1763,22 +1698,52 @@ function _resolve17(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged40(v, where);
+				const tagged = _tagged37(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
-	return _refuse(v, where, 'expression, declaration_expression');
+	return _refuse(v, where, 'argument');
 }
 
-function _resolve_variable_declarator(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place19(v);
+function _resolve_tuple_pattern_element(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
 				case TSKindId.Discard:
-					return F.place19(v);
+					return v;
+			}
+			break;
+		case 'string':
+			switch (v) {
+				case '_':
+					return TSKindId.Discard;
+			}
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) return coerceToTuplePattern(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged38(v, where);
+				if (tagged !== undefined) return tagged;
+				break;
+			}
+			return coerceToTuplePattern(v as never);
+	}
+	return _refuse(v, where, '_tuple_pattern_element');
+}
+
+function _resolve_variable_declarator(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place18(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.Discard:
+					return F.place18(v);
 			}
 			return coerceToVariableDeclarator({ content: v } as never);
 		case 'bigint':
@@ -1788,8 +1753,8 @@ function _resolve_variable_declarator(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged41(v, where);
-				if (tagged !== undefined) return F.place19(tagged);
+				const tagged = _tagged39(v, where);
+				if (tagged !== undefined) return F.place18(tagged);
 				break;
 			}
 			return coerceToVariableDeclarator(v as never);
@@ -1799,7 +1764,7 @@ function _resolve_variable_declarator(v: unknown, where: string): any {
 
 function _resolve_using_variable_declarator(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place20(v);
+	if (isNodeValue(v)) return F.place19(v);
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -1809,8 +1774,8 @@ function _resolve_using_variable_declarator(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged42(v, where);
-				if (tagged !== undefined) return F.place20(tagged);
+				const tagged = _tagged40(v, where);
+				if (tagged !== undefined) return F.place19(tagged);
 				break;
 			}
 			return coerceToUsingVariableDeclarator(v as never);
@@ -1818,14 +1783,14 @@ function _resolve_using_variable_declarator(v: unknown, where: string): any {
 	return _refuse(v, where, 'using_variable_declarator');
 }
 
-function _resolve18(v: unknown, where: string): any {
+function _resolve17(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place21(v);
+	if (isNodeValue(v)) return F.place20(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
 				case TSKindId.Discard:
-					return F.place21(v);
+					return F.place20(v);
 			}
 			break;
 		case 'string':
@@ -1835,8 +1800,8 @@ function _resolve18(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToTuplePattern(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged39(v, where);
-				if (tagged !== undefined) return F.place21(tagged);
+				const tagged = _tagged38(v, where);
+				if (tagged !== undefined) return F.place20(tagged);
 				break;
 			}
 			return coerceToTuplePattern(v as never);
@@ -1847,7 +1812,7 @@ function _resolve18(v: unknown, where: string): any {
 function _resolve_bracketed_argument_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
-		const placed = F.place22(v);
+		const placed = F.place21(v);
 		return placed === v && v.$type !== TSKindId.BracketedArgumentList
 			? coerceToBracketedArgumentList(v as never)
 			: placed;
@@ -1860,7 +1825,7 @@ function _resolve_bracketed_argument_list(v: unknown, where: string): any {
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-					return F.place22(v);
+					return F.place21(v);
 			}
 			return coerceToBracketedArgumentList(v as never);
 		case 'bigint':
@@ -1871,8 +1836,8 @@ function _resolve_bracketed_argument_list(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToBracketedArgumentList(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged43(v, where);
-				if (tagged !== undefined) return F.place22(tagged);
+				const tagged = _tagged41(v, where);
+				if (tagged !== undefined) return F.place21(tagged);
 				break;
 			}
 			return coerceToBracketedArgumentList(v as never);
@@ -1882,7 +1847,7 @@ function _resolve_bracketed_argument_list(v: unknown, where: string): any {
 
 function _resolve_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place23(v);
+	if (isNodeValue(v)) return F.place22(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -1891,7 +1856,7 @@ function _resolve_arguments(v: unknown, where: string): any {
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-					return F.place23(v);
+					return F.place22(v);
 			}
 			return coerceToArguments(v as never);
 		case 'bigint':
@@ -1901,8 +1866,8 @@ function _resolve_arguments(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToArguments(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged44(v, where);
-				if (tagged !== undefined) return F.place23(tagged);
+				const tagged = _tagged42(v, where);
+				if (tagged !== undefined) return F.place22(tagged);
 				break;
 			}
 			return coerceToArguments(v as never);
@@ -1910,7 +1875,7 @@ function _resolve_arguments(v: unknown, where: string): any {
 	return _refuse(v, where, 'arguments');
 }
 
-function _resolve19(v: unknown, where: string): any {
+function _resolve18(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -1921,7 +1886,7 @@ function _resolve19(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged45(v, where);
+				const tagged = _tagged43(v, where);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -1932,17 +1897,302 @@ function _resolve19(v: unknown, where: string): any {
 
 function _resolve_type_argument_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		const placed = F.place23(v);
+		return placed === v && v.$type !== TSKindId.TypeArgumentList ? coerceToTypeArgumentList(v as never) : placed;
+	}
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.BoolKeyword:
+				case TSKindId.ByteKeyword:
+				case TSKindId.CharKeyword:
+				case TSKindId.DecimalKeyword:
+				case TSKindId.DoubleKeyword:
+				case TSKindId.FloatKeyword:
+				case TSKindId.IntKeyword:
+				case TSKindId.LongKeyword:
+				case TSKindId.ObjectKeyword:
+				case TSKindId.SbyteKeyword:
+				case TSKindId.ShortKeyword:
+				case TSKindId.StringKeyword:
+				case TSKindId.UintKeyword:
+				case TSKindId.UlongKeyword:
+				case TSKindId.UshortKeyword:
+				case TSKindId.NintKeyword:
+				case TSKindId.NuintKeyword:
+				case TSKindId.VoidKeyword:
+				case TSKindId.ImplicitType:
+					return F.place23(v);
+			}
+			return coerceToTypeArgumentList(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToTypeArgumentList(v as never);
+		case 'object':
+			if (Array.isArray(v)) return coerceToTypeArgumentList(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged44(v, where);
+				if (tagged !== undefined) return F.place23(tagged);
+				break;
+			}
+			return coerceToTypeArgumentList(v as never);
+	}
+	return _refuse(v, where, 'type_argument_list');
+}
+
+function _resolve_type1(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.BoolKeyword:
+				case TSKindId.ByteKeyword:
+				case TSKindId.CharKeyword:
+				case TSKindId.DecimalKeyword:
+				case TSKindId.DoubleKeyword:
+				case TSKindId.FloatKeyword:
+				case TSKindId.IntKeyword:
+				case TSKindId.LongKeyword:
+				case TSKindId.ObjectKeyword:
+				case TSKindId.SbyteKeyword:
+				case TSKindId.ShortKeyword:
+				case TSKindId.StringKeyword:
+				case TSKindId.UintKeyword:
+				case TSKindId.UlongKeyword:
+				case TSKindId.UshortKeyword:
+				case TSKindId.NintKeyword:
+				case TSKindId.NuintKeyword:
+				case TSKindId.VoidKeyword:
+				case TSKindId.ImplicitType:
+					return v;
+			}
+			break;
+		case 'string':
+			switch (v) {
+				case 'var':
+					return TSKindId.ImplicitType;
+				case 'bool':
+					return _member(where, 'bool', 'BoolKeyword');
+				case 'byte':
+					return _member(where, 'byte', 'ByteKeyword');
+				case 'char':
+					return _member(where, 'char', 'CharKeyword');
+				case 'decimal':
+					return _member(where, 'decimal', 'DecimalKeyword');
+				case 'double':
+					return _member(where, 'double', 'DoubleKeyword');
+				case 'float':
+					return _member(where, 'float', 'FloatKeyword');
+				case 'int':
+					return _member(where, 'int', 'IntKeyword');
+				case 'long':
+					return _member(where, 'long', 'LongKeyword');
+				case 'object':
+					return _member(where, 'object', 'ObjectKeyword');
+				case 'sbyte':
+					return _member(where, 'sbyte', 'SbyteKeyword');
+				case 'short':
+					return _member(where, 'short', 'ShortKeyword');
+				case 'string':
+					return _member(where, 'string', 'StringKeyword');
+				case 'uint':
+					return _member(where, 'uint', 'UintKeyword');
+				case 'ulong':
+					return _member(where, 'ulong', 'UlongKeyword');
+				case 'ushort':
+					return _member(where, 'ushort', 'UshortKeyword');
+				case 'nint':
+					_memberVerified(where, 'nint', 'NintKeyword');
+					break;
+				case 'nuint':
+					_memberVerified(where, 'nuint', 'NuintKeyword');
+					break;
+				case 'void':
+					return _member(where, 'void', 'VoidKeyword');
+			}
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged46(v);
+				const tagged = _tagged19(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
-	return _refuse(v, where, 'type_argument_list');
+	return _refuse(v, where, 'type');
+}
+
+function _resolve19(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.BoolKeyword:
+				case TSKindId.ByteKeyword:
+				case TSKindId.CharKeyword:
+				case TSKindId.DecimalKeyword:
+				case TSKindId.DoubleKeyword:
+				case TSKindId.FloatKeyword:
+				case TSKindId.IntKeyword:
+				case TSKindId.LongKeyword:
+				case TSKindId.ObjectKeyword:
+				case TSKindId.SbyteKeyword:
+				case TSKindId.ShortKeyword:
+				case TSKindId.StringKeyword:
+				case TSKindId.UintKeyword:
+				case TSKindId.UlongKeyword:
+				case TSKindId.UshortKeyword:
+				case TSKindId.NintKeyword:
+				case TSKindId.NuintKeyword:
+				case TSKindId.VoidKeyword:
+					return v;
+			}
+			break;
+		case 'string':
+			switch (v) {
+				case 'bool':
+					return TSKindId.BoolKeyword;
+				case 'byte':
+					return TSKindId.ByteKeyword;
+				case 'char':
+					return TSKindId.CharKeyword;
+				case 'decimal':
+					return TSKindId.DecimalKeyword;
+				case 'double':
+					return TSKindId.DoubleKeyword;
+				case 'float':
+					return TSKindId.FloatKeyword;
+				case 'int':
+					return TSKindId.IntKeyword;
+				case 'long':
+					return TSKindId.LongKeyword;
+				case 'object':
+					return TSKindId.ObjectKeyword;
+				case 'sbyte':
+					return TSKindId.SbyteKeyword;
+				case 'short':
+					return TSKindId.ShortKeyword;
+				case 'string':
+					return TSKindId.StringKeyword;
+				case 'uint':
+					return TSKindId.UintKeyword;
+				case 'ulong':
+					return TSKindId.UlongKeyword;
+				case 'ushort':
+					return TSKindId.UshortKeyword;
+				case 'nint':
+					return TSKindId.NintKeyword;
+				case 'nuint':
+					return TSKindId.NuintKeyword;
+				case 'void':
+					return TSKindId.VoidKeyword;
+			}
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords1, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged45(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(
+		v,
+		where,
+		'array_type, alias_qualified_name, qualified_name, identifier, generic_name, nullable_type, pointer_type, function_pointer_type, predefined_type, tuple_type'
+	);
+}
+
+function _resolve_array_rank_specifier(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		const placed = F.place24(v);
+		return placed === v && v.$type !== TSKindId.ArrayRankSpecifier ? coerceToArrayRankSpecifier(v as never) : placed;
+	}
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place24(v);
+			}
+			return coerceToArrayRankSpecifier(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToArrayRankSpecifier(v as never);
+		case 'object':
+			if (Array.isArray(v)) return coerceToArrayRankSpecifier(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged46(v, where);
+				if (tagged !== undefined) return F.place24(tagged);
+				break;
+			}
+			return coerceToArrayRankSpecifier(v as never);
+	}
+	return _refuse(v, where, 'array_rank_specifier');
+}
+
+function _resolve_expression1(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return v;
+			}
+			return _number(v, where);
+		case 'bigint':
+			return _number(v, where);
+		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
+		case 'string':
+			switch (v) {
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
+			}
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged18(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'expression');
 }
 
 function _resolve20(v: unknown, where: string): any {
@@ -2025,92 +2275,8 @@ function _resolve20(v: unknown, where: string): any {
 	return _refuse(
 		v,
 		where,
-		'array_type, alias_qualified_name, qualified_name, identifier, generic_name, nullable_type, pointer_type, function_pointer_type, predefined_type, tuple_type'
+		'array_type, alias_qualified_name, qualified_name, identifier, generic_name, predefined_type, tuple_type'
 	);
-}
-
-function _resolve_array_rank_specifier(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) {
-		const placed = F.place24(v);
-		return placed === v && v.$type !== TSKindId.ArrayRankSpecifier ? coerceToArrayRankSpecifier(v as never) : placed;
-	}
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place24(v);
-			}
-			return coerceToArrayRankSpecifier(v as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToArrayRankSpecifier(v as never);
-		case 'object':
-			if (Array.isArray(v)) return coerceToArrayRankSpecifier(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged48(v, where);
-				if (tagged !== undefined) return F.place24(tagged);
-				break;
-			}
-			return coerceToArrayRankSpecifier(v as never);
-	}
-	return _refuse(v, where, 'array_rank_specifier');
-}
-
-function _resolve_expression1(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return v;
-			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
-		case 'boolean':
-			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
-		case 'string':
-			switch (v) {
-				case 'null':
-					return TSKindId.NullLiteral;
-				case 'true':
-					return _member(where, 'true', 'TrueKeyword');
-				case 'false':
-					return _member(where, 'false', 'FalseKeyword');
-			}
-			const lexed0 =
-				_lexed_integer_literal_decimal(v) ??
-				_lexed_integer_literal_hex(v) ??
-				_lexed_integer_literal_binary(v) ??
-				_lexed_real_literal_point(v) ??
-				_lexed_real_literal_leading_point(v) ??
-				_lexed_real_literal_scientific(v) ??
-				_lexed_real_literal_suffixed(v) ??
-				_lexed_verbatim_string_literal(v);
-			if (lexed0 !== undefined) return lexed0;
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged10(v, where);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(v, where, 'expression');
 }
 
 function _resolve21(v: unknown, where: string): any {
@@ -2185,91 +2351,7 @@ function _resolve21(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged49(v, where);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(
-		v,
-		where,
-		'array_type, alias_qualified_name, qualified_name, identifier, generic_name, predefined_type, tuple_type'
-	);
-}
-
-function _resolve22(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.BoolKeyword:
-				case TSKindId.ByteKeyword:
-				case TSKindId.CharKeyword:
-				case TSKindId.DecimalKeyword:
-				case TSKindId.DoubleKeyword:
-				case TSKindId.FloatKeyword:
-				case TSKindId.IntKeyword:
-				case TSKindId.LongKeyword:
-				case TSKindId.ObjectKeyword:
-				case TSKindId.SbyteKeyword:
-				case TSKindId.ShortKeyword:
-				case TSKindId.StringKeyword:
-				case TSKindId.UintKeyword:
-				case TSKindId.UlongKeyword:
-				case TSKindId.UshortKeyword:
-				case TSKindId.NintKeyword:
-				case TSKindId.NuintKeyword:
-				case TSKindId.VoidKeyword:
-					return v;
-			}
-			break;
-		case 'string':
-			switch (v) {
-				case 'bool':
-					return TSKindId.BoolKeyword;
-				case 'byte':
-					return TSKindId.ByteKeyword;
-				case 'char':
-					return TSKindId.CharKeyword;
-				case 'decimal':
-					return TSKindId.DecimalKeyword;
-				case 'double':
-					return TSKindId.DoubleKeyword;
-				case 'float':
-					return TSKindId.FloatKeyword;
-				case 'int':
-					return TSKindId.IntKeyword;
-				case 'long':
-					return TSKindId.LongKeyword;
-				case 'object':
-					return TSKindId.ObjectKeyword;
-				case 'sbyte':
-					return TSKindId.SbyteKeyword;
-				case 'short':
-					return TSKindId.ShortKeyword;
-				case 'string':
-					return TSKindId.StringKeyword;
-				case 'uint':
-					return TSKindId.UintKeyword;
-				case 'ulong':
-					return TSKindId.UlongKeyword;
-				case 'ushort':
-					return TSKindId.UshortKeyword;
-				case 'nint':
-					return TSKindId.NintKeyword;
-				case 'nuint':
-					return TSKindId.NuintKeyword;
-				case 'void':
-					return TSKindId.VoidKeyword;
-			}
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords1, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged50(v, where);
+				const tagged = _tagged48(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2303,7 +2385,7 @@ function _resolve_calling_convention(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToCallingConvention(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged51(v, where);
+				const tagged = _tagged49(v, where);
 				if (tagged !== undefined) return F.place25(tagged);
 				break;
 			}
@@ -2347,7 +2429,7 @@ function _resolve_function_pointer_parameter(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged52(v, where);
+				const tagged = _tagged50(v, where);
 				if (tagged !== undefined) return F.place26(tagged);
 				break;
 			}
@@ -2356,7 +2438,7 @@ function _resolve_function_pointer_parameter(v: unknown, where: string): any {
 	return _refuse(v, where, 'function_pointer_parameter');
 }
 
-function _resolve23(v: unknown, where: string): any {
+function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place27(v);
 	switch (typeof v) {
@@ -2382,13 +2464,32 @@ function _resolve23(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToCallingConventionArm(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged53(v, where);
+				const tagged = _tagged51(v, where);
 				if (tagged !== undefined) return F.place27(tagged);
 				break;
 			}
 			return coerceToCallingConventionArm(v as never);
 	}
 	return _refuse(v, where, 'calling_convention_arm');
+}
+
+function _resolve23(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case 'ref':
+					return TSKindId.RefKeyword;
+				case 'out':
+					return TSKindId.OutKeyword;
+				case 'in':
+					return TSKindId.InKeyword;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of "ref", "out", "in"');
 }
 
 function _resolve24(v: unknown, where: string): any {
@@ -2466,7 +2567,7 @@ function _resolve24(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged54(v, where);
+				const tagged = _tagged52(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2489,7 +2590,7 @@ function _resolve25(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged55(v, where);
+				const tagged = _tagged53(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2532,7 +2633,7 @@ function _resolve_tuple_element(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged56(v, where);
+				const tagged = _tagged54(v, where);
 				if (tagged !== undefined) return F.place28(tagged);
 				break;
 			}
@@ -2598,7 +2699,7 @@ function _resolve27(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged57(v);
+				const tagged = _tagged55(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2610,14 +2711,9 @@ function _resolve27(v: unknown, where: string): any {
 	);
 }
 
-function _resolve_for_statement_conditions_initializer(v: unknown, where: string): any {
+function _resolve28(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) {
-		const placed = F.place30(v);
-		return placed === v && v.$type !== TSKindId.ForStatementConditionsInitializer
-			? coerceToForStatementConditionsInitializer(v as never)
-			: placed;
-	}
+	if (isNodeValue(v)) return F.place30(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -2628,22 +2724,35 @@ function _resolve_for_statement_conditions_initializer(v: unknown, where: string
 				case TSKindId.FalseKeyword:
 					return F.place30(v);
 			}
-			return coerceToForStatementConditionsInitializer(v as never);
+			return F.place30(_number(v, where));
 		case 'bigint':
+			return F.place30(_number(v, where));
 		case 'boolean':
+			return F.place30(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
 		case 'string':
-			return coerceToForStatementConditionsInitializer(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) return coerceToForStatementConditionsInitializer(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged58(v, where);
-				if (tagged !== undefined) return F.place30(tagged);
-				break;
+			switch (v) {
+				case 'null':
+					return coerceToExpressions(v as never);
 			}
-			return coerceToForStatementConditionsInitializer(v as never);
+			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_real_literal_point(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_real_literal_leading_point(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_real_literal_scientific(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_real_literal_suffixed(v) !== undefined) return coerceToExpressions(v as never);
+			if (_lexed_verbatim_string_literal(v) !== undefined) return coerceToExpressions(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToExpressions(v as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged56(v, where);
+				if (tagged !== undefined) return F.place30(tagged);
+			}
+			break;
 	}
-	return _refuse(v, where, 'for_statement_conditions_initializer');
+	return _refuse(v, where, 'variable_declaration, expressions');
 }
 
 function _resolve_switch_section(v: unknown, where: string): any {
@@ -2658,7 +2767,7 @@ function _resolve_switch_section(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged59(v);
+				const tagged = _tagged57(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -2667,7 +2776,7 @@ function _resolve_switch_section(v: unknown, where: string): any {
 	return _refuse(v, where, 'switch_section');
 }
 
-function _resolve28(v: unknown, where: string): any {
+function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -2689,7 +2798,7 @@ function _resolve28(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged60(v);
+				const tagged = _tagged58(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -2710,7 +2819,7 @@ function _resolve_catch_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged61(v);
+				const tagged = _tagged59(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -2740,7 +2849,7 @@ function _resolve_finally_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToFinallyClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged62(v, where);
+				const tagged = _tagged60(v, where);
 				if (tagged !== undefined) return F.place31(tagged);
 				break;
 			}
@@ -2762,7 +2871,7 @@ function _resolve_catch_declaration(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged63(v);
+				const tagged = _tagged61(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -2793,7 +2902,7 @@ function _resolve_catch_filter_clause(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToCatchFilterClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged64(v, where);
+				const tagged = _tagged62(v, where);
 				if (tagged !== undefined) return F.place32(tagged);
 				break;
 			}
@@ -2830,57 +2939,6 @@ function _resolve_block1(v: unknown, where: string): any {
 			return coerceToBlock(v as never);
 	}
 	return _refuse(v, where, 'block');
-}
-
-function _resolve29(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return v;
-			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
-		case 'boolean':
-			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
-		case 'string':
-			switch (v) {
-				case 'null':
-					return TSKindId.NullLiteral;
-				case 'true':
-					return _member(where, 'true', 'TrueKeyword');
-				case 'false':
-					return _member(where, 'false', 'FalseKeyword');
-			}
-			const lexed0 =
-				_lexed_integer_literal_decimal(v) ??
-				_lexed_integer_literal_hex(v) ??
-				_lexed_integer_literal_binary(v) ??
-				_lexed_real_literal_point(v) ??
-				_lexed_real_literal_leading_point(v) ??
-				_lexed_real_literal_scientific(v) ??
-				_lexed_real_literal_suffixed(v) ??
-				_lexed_verbatim_string_literal(v);
-			if (lexed0 !== undefined) return lexed0;
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged65(v, where);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(v, where, 'using_variable_declaration, expression');
 }
 
 function _resolve30(v: unknown, where: string): any {
@@ -2926,7 +2984,58 @@ function _resolve30(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged66(v, where);
+				const tagged = _tagged63(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'using_variable_declaration, expression');
+}
+
+function _resolve31(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return v;
+			}
+			return _number(v, where);
+		case 'bigint':
+			return _number(v, where);
+		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
+		case 'string':
+			switch (v) {
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
+			}
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged64(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -2999,7 +3108,7 @@ function _resolve_pattern(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToConstantPattern(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged67(v, where);
+				const tagged = _tagged65(v, where);
 				if (tagged !== undefined) return F.placePattern(tagged);
 			}
 			break;
@@ -3007,7 +3116,7 @@ function _resolve_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, 'pattern');
 }
 
-function _resolve31(v: unknown, where: string): any {
+function _resolve32(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -3028,7 +3137,7 @@ function _resolve31(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToParenthesizedVariableDesignation(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged68(v, where);
+				const tagged = _tagged66(v, where);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -3080,7 +3189,7 @@ function _resolve_list_pattern_elements(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToListPatternElements(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged69(v, where);
+				const tagged = _tagged67(v, where);
 				if (tagged !== undefined) return F.place33(tagged);
 				break;
 			}
@@ -3110,7 +3219,7 @@ function _resolve_variable_designation(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToVariableDesignation(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged70(v, where);
+				const tagged = _tagged68(v, where);
 				if (tagged !== undefined) return F.place34(tagged);
 				break;
 			}
@@ -3119,7 +3228,7 @@ function _resolve_variable_designation(v: unknown, where: string): any {
 	return _refuse(v, where, '_variable_designation');
 }
 
-function _resolve32(v: unknown, where: string): any {
+function _resolve33(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -3194,7 +3303,7 @@ function _resolve32(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged71(v, where);
+				const tagged = _tagged69(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -3247,7 +3356,7 @@ function _resolve_positional_pattern_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToPositionalPatternClause(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged72(v, where);
+				const tagged = _tagged70(v, where);
 				if (tagged !== undefined) return F.place35(tagged);
 				break;
 			}
@@ -3297,7 +3406,7 @@ function _resolve_property_pattern_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToPropertyPatternClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged73(v, where);
+				const tagged = _tagged71(v, where);
 				if (tagged !== undefined) return F.place36(tagged);
 				break;
 			}
@@ -3347,7 +3456,7 @@ function _resolve_subpattern(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged74(v, where);
+				const tagged = _tagged72(v, where);
 				if (tagged !== undefined) return F.place37(tagged);
 				break;
 			}
@@ -3398,7 +3507,7 @@ function _resolve_subpatterns(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToSubpatterns(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged75(v, where);
+				const tagged = _tagged73(v, where);
 				if (tagged !== undefined) return F.place38(tagged);
 				break;
 			}
@@ -3409,19 +3518,28 @@ function _resolve_subpatterns(v: unknown, where: string): any {
 
 function _resolve_subpattern_arm(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
+	if (isNodeValue(v)) return F.place39(v);
 	switch (typeof v) {
 		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place39(v);
+			}
+			return coerceToSubpatternArm(v as never);
 		case 'bigint':
 		case 'boolean':
 		case 'string':
 			return coerceToSubpatternArm(v as never);
 		case 'object':
 			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) break;
+			if (Array.isArray(v)) return coerceToSubpatternArm(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged76(v);
-				if (tagged !== undefined) return tagged;
+				const tagged = _tagged74(v, where);
+				if (tagged !== undefined) return F.place39(tagged);
 				break;
 			}
 			return coerceToSubpatternArm(v as never);
@@ -3429,7 +3547,7 @@ function _resolve_subpattern_arm(v: unknown, where: string): any {
 	return _refuse(v, where, 'subpattern_arm');
 }
 
-function _resolve33(v: unknown, where: string): any {
+function _resolve34(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -3450,7 +3568,7 @@ function _resolve33(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "<", "<=", ">", ">="');
 }
 
-function _resolve34(v: unknown, where: string): any {
+function _resolve35(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -3525,7 +3643,7 @@ function _resolve34(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged71(v, where);
+				const tagged = _tagged69(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -3537,9 +3655,9 @@ function _resolve34(v: unknown, where: string): any {
 	);
 }
 
-function _resolve35(v: unknown, where: string): any {
+function _resolve36(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return F.place39(v);
+	if (isNodeValue(v)) return F.place40(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -3550,11 +3668,11 @@ function _resolve35(v: unknown, where: string): any {
 				case TSKindId.FalseKeyword:
 					return v;
 			}
-			return F.place39(_number(v, where));
+			return F.place40(_number(v, where));
 		case 'bigint':
-			return F.place39(_number(v, where));
+			return F.place40(_number(v, where));
 		case 'boolean':
-			return F.place39(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
+			return F.place40(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
 		case 'string':
 			switch (v) {
 				case 'null':
@@ -3580,15 +3698,15 @@ function _resolve35(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged77(v, where);
-				if (tagged !== undefined) return F.place39(tagged);
+				const tagged = _tagged75(v, where);
+				if (tagged !== undefined) return F.place40(tagged);
 			}
 			break;
 	}
 	return _refuse(v, where, 'expression, binary_expression, element_binding_expression');
 }
 
-function _resolve36(v: unknown, where: string): any {
+function _resolve37(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -3627,7 +3745,7 @@ function _resolve36(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "=", "+=", "-=", "*=", "/=", "%=", "&=", "^=", "|=", "<<=", ">>=", ">>>=", "??="');
 }
 
-function _resolve37(v: unknown, where: string): any {
+function _resolve38(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -3684,115 +3802,8 @@ function _resolve37(v: unknown, where: string): any {
 	);
 }
 
-function _resolve38(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return v;
-			}
-			return _number(v, where);
-		case 'bigint':
-			return _number(v, where);
-		case 'boolean':
-			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
-		case 'string':
-			switch (v) {
-				case 'base':
-					return TSKindId.BaseKeyword;
-				case 'this':
-					return TSKindId.ThisKeyword;
-				case 'null':
-					return TSKindId.NullLiteral;
-				case 'true':
-					return _member(where, 'true', 'TrueKeyword');
-				case 'false':
-					return _member(where, 'false', 'FalseKeyword');
-			}
-			const lexed0 =
-				_lexed_integer_literal_decimal(v) ??
-				_lexed_integer_literal_hex(v) ??
-				_lexed_integer_literal_binary(v) ??
-				_lexed_real_literal_point(v) ??
-				_lexed_real_literal_leading_point(v) ??
-				_lexed_real_literal_scientific(v) ??
-				_lexed_real_literal_suffixed(v) ??
-				_lexed_verbatim_string_literal(v);
-			if (lexed0 !== undefined) return lexed0;
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords4, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged78(v, where);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(
-		v,
-		where,
-		'identifier, generic_name, literal, interpolated_string_expression, parenthesized_expression, parenthesized_lvalue_expression, tuple_expression, member_access_expression, conditional_access_expression, invocation_expression, element_access_expression, postfix_unary_expression, object_creation_expression, implicit_object_creation_expression, anonymous_object_creation_expression, array_creation_expression, implicit_array_creation_expression, stackalloc_expression, implicit_stackalloc_expression, collection_expression, anonymous_method_expression, checked_expression, default_expression, sizeof_expression, typeof_expression, makeref_expression, reftype_expression, refvalue_expression'
-	);
-}
-
 function _resolve39(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
-	switch (typeof v) {
-		case 'number':
-			return v;
-		case 'string':
-			switch (v) {
-				case '++':
-					return TSKindId.PlusPlus;
-				case '--':
-					return TSKindId.DashDash;
-				case '!':
-					return TSKindId.Bang;
-			}
-			break;
-	}
-	return _refuse(v, where, 'one of "++", "--", "!"');
-}
-
-function _resolve40(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	switch (typeof v) {
-		case 'number':
-			return v;
-		case 'string':
-			switch (v) {
-				case '++':
-					return TSKindId.PlusPlus;
-				case '--':
-					return TSKindId.DashDash;
-				case '+':
-					return TSKindId.Plus;
-				case '-':
-					return TSKindId.Dash;
-				case '!':
-					return TSKindId.Bang;
-				case '~':
-					return TSKindId.Tilde;
-				case '&':
-					return TSKindId.Amp;
-				case '^':
-					return TSKindId.Caret;
-			}
-			break;
-	}
-	return _refuse(v, where, 'one of "++", "--", "+", "-", "!", "~", "&", "^"');
-}
-
-function _resolve41(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
@@ -3838,7 +3849,7 @@ function _resolve41(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged79(v, where);
+				const tagged = _tagged76(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -3850,35 +3861,14 @@ function _resolve41(v: unknown, where: string): any {
 	);
 }
 
-function _resolve_from_clause(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToFromClause(v as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged80(v);
-				if (tagged !== undefined) return tagged;
-				break;
-			}
-			return coerceToFromClause(v as never);
-	}
-	return _refuse(v, where, 'from_clause');
-}
-
-function _resolve42(v: unknown, where: string): any {
+function _resolve40(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged81(v);
+				const tagged = _tagged77(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -3886,9 +3876,9 @@ function _resolve42(v: unknown, where: string): any {
 	return _refuse(v, where, 'from_clause, join_clause, let_clause, order_by_clause, where_clause');
 }
 
-function _resolve43(v: unknown, where: string): any {
+function _resolve41(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place40(v);
+	if (isNodeValue(v)) return F.place41(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -3897,13 +3887,13 @@ function _resolve43(v: unknown, where: string): any {
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-					return F.place40(v);
+					return F.place41(v);
 			}
-			return F.place40(_number(v, where));
+			return F.place41(_number(v, where));
 		case 'bigint':
-			return F.place40(_number(v, where));
+			return F.place41(_number(v, where));
 		case 'boolean':
-			return F.place40(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
+			return F.place41(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
 		case 'string':
 			switch (v) {
 				case 'null':
@@ -3929,15 +3919,15 @@ function _resolve43(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToSelectClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged82(v, where);
-				if (tagged !== undefined) return F.place40(tagged);
+				const tagged = _tagged78(v, where);
+				if (tagged !== undefined) return F.place41(tagged);
 			}
 			break;
 	}
 	return _refuse(v, where, 'group_clause, select_clause');
 }
 
-function _resolve_query_body_group(v: unknown, where: string): any {
+function _resolve_query_continuation(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -3945,22 +3935,22 @@ function _resolve_query_body_group(v: unknown, where: string): any {
 		case 'bigint':
 		case 'boolean':
 		case 'string':
-			return coerceToQueryBodyGroup(v as never);
+			return coerceToQueryContinuation(v as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged83(v);
+				const tagged = _tagged79(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
-			return coerceToQueryBodyGroup(v as never);
+			return coerceToQueryContinuation(v as never);
 	}
-	return _refuse(v, where, 'query_body_group');
+	return _refuse(v, where, 'query_continuation');
 }
 
 function _resolve_join_into_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place41(v);
+	if (isNodeValue(v)) return F.place42(v);
 	switch (typeof v) {
 		case 'number':
 		case 'bigint':
@@ -3971,8 +3961,8 @@ function _resolve_join_into_clause(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToJoinIntoClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged84(v, where);
-				if (tagged !== undefined) return F.place41(tagged);
+				const tagged = _tagged80(v, where);
+				if (tagged !== undefined) return F.place42(tagged);
 				break;
 			}
 			return coerceToJoinIntoClause(v as never);
@@ -3981,36 +3971,6 @@ function _resolve_join_into_clause(v: unknown, where: string): any {
 }
 
 function _resolve_ordering(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place42(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place42(v);
-			}
-			return coerceToOrdering({ expression: v } as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToOrdering({ expression: v } as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged85(v, where);
-				if (tagged !== undefined) return F.place42(tagged);
-				break;
-			}
-			return coerceToOrdering(v as never);
-	}
-	return _refuse(v, where, 'ordering');
-}
-
-function _resolve44(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place43(v);
 	switch (typeof v) {
@@ -4023,23 +3983,24 @@ function _resolve44(v: unknown, where: string): any {
 				case TSKindId.FalseKeyword:
 					return F.place43(v);
 			}
-			return F.place43(_number(v, where));
+			return coerceToOrdering({ expression: v } as never);
 		case 'bigint':
-			return F.place43(_number(v, where));
 		case 'boolean':
-			return F.place43(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
+		case 'string':
+			return coerceToOrdering({ expression: v } as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged86(v, where);
+				const tagged = _tagged81(v, where);
 				if (tagged !== undefined) return F.place43(tagged);
+				break;
 			}
-			break;
+			return coerceToOrdering(v as never);
 	}
-	return _refuse(v, where, 'member_binding_expression, element_binding_expression');
+	return _refuse(v, where, 'ordering');
 }
 
-function _resolve45(v: unknown, where: string): any {
+function _resolve42(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4082,12 +4043,71 @@ function _resolve45(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged10(v, where);
+				const tagged = _tagged18(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
 	return _refuse(v, where, 'expression, prefix_unary_expression, pointer_indirection_expression, range_expression');
+}
+
+function _resolve43(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return v;
+			}
+			return _number(v, where);
+		case 'bigint':
+			return _number(v, where);
+		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
+		case 'string':
+			switch (v) {
+				case 'base':
+					return TSKindId.BaseKeyword;
+				case 'this':
+					return TSKindId.ThisKeyword;
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
+			}
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords4, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged82(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(
+		v,
+		where,
+		'identifier, generic_name, literal, interpolated_string_expression, parenthesized_expression, parenthesized_lvalue_expression, tuple_expression, member_access_expression, conditional_access_expression, invocation_expression, element_access_expression, postfix_unary_expression, object_creation_expression, implicit_object_creation_expression, anonymous_object_creation_expression, array_creation_expression, implicit_array_creation_expression, stackalloc_expression, implicit_stackalloc_expression, collection_expression, anonymous_method_expression, checked_expression, default_expression, sizeof_expression, typeof_expression, makeref_expression, reftype_expression, refvalue_expression'
+	);
 }
 
 function _resolve_switch_expression_arms(v: unknown, where: string): any {
@@ -4108,7 +4128,7 @@ function _resolve_switch_expression_arms(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToSwitchExpressionArms(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged87(v);
+				const tagged = _tagged83(v);
 				if (tagged !== undefined) return F.place44(tagged);
 				break;
 			}
@@ -4139,7 +4159,7 @@ function _resolve_when_clause(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToWhenClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged88(v, where);
+				const tagged = _tagged84(v, where);
 				if (tagged !== undefined) return F.place45(tagged);
 				break;
 			}
@@ -4151,7 +4171,7 @@ function _resolve_when_clause(v: unknown, where: string): any {
 function _resolve_bracketed_argument_list1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
-		const placed = F.place22(v);
+		const placed = F.place21(v);
 		return placed === v && v.$type !== TSKindId.BracketedArgumentList
 			? coerceToBracketedArgumentList(v as never)
 			: placed;
@@ -4164,7 +4184,7 @@ function _resolve_bracketed_argument_list1(v: unknown, where: string): any {
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-					return F.place22(v);
+					return F.place21(v);
 			}
 			return coerceToBracketedArgumentList(v as never);
 		case 'bigint':
@@ -4174,8 +4194,8 @@ function _resolve_bracketed_argument_list1(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToBracketedArgumentList(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged43(v, where);
-				if (tagged !== undefined) return F.place22(tagged);
+				const tagged = _tagged41(v, where);
+				if (tagged !== undefined) return F.place21(tagged);
 				break;
 			}
 			return coerceToBracketedArgumentList(v as never);
@@ -4192,7 +4212,7 @@ function _resolve_interpolation_open_brace(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged89(v, where);
+				const tagged = _tagged85(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4222,7 +4242,7 @@ function _resolve_interpolation_alignment_clause(v: unknown, where: string): any
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) return coerceToInterpolationAlignmentClause(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged90(v, where);
+				const tagged = _tagged86(v, where);
 				if (tagged !== undefined) return F.place46(tagged);
 				break;
 			}
@@ -4240,7 +4260,7 @@ function _resolve_interpolation_format_clause(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged91(v, where);
+				const tagged = _tagged87(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4257,7 +4277,7 @@ function _resolve_interpolation_close_brace(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged92(v, where);
+				const tagged = _tagged88(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4265,7 +4285,7 @@ function _resolve_interpolation_close_brace(v: unknown, where: string): any {
 	return _refuse(v, where, 'interpolation_close_brace');
 }
 
-function _resolve46(v: unknown, where: string): any {
+function _resolve44(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4366,7 +4386,7 @@ function _resolve46(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged93(v, where);
+				const tagged = _tagged89(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4378,7 +4398,7 @@ function _resolve46(v: unknown, where: string): any {
 	);
 }
 
-function _resolve47(v: unknown, where: string): any {
+function _resolve45(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -4416,7 +4436,7 @@ function _resolve_argument_list1(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToArgumentList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged22(v, where);
+				const tagged = _tagged21(v, where);
 				if (tagged !== undefined) return F.place9(tagged);
 				break;
 			}
@@ -4446,7 +4466,7 @@ function _resolve_initializer_expression(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToInitializerExpression(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged94(v, where);
+				const tagged = _tagged90(v, where);
 				if (tagged !== undefined) return F.place47(tagged);
 				break;
 			}
@@ -4499,7 +4519,7 @@ function _resolve_non_lvalue_expression(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged95(v, where);
+				const tagged = _tagged91(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4524,7 +4544,7 @@ function _resolve_lvalue_expression(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged96(v, where);
+				const tagged = _tagged92(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4532,7 +4552,7 @@ function _resolve_lvalue_expression(v: unknown, where: string): any {
 	return _refuse(v, where, 'lvalue_expression');
 }
 
-function _resolve48(v: unknown, where: string): any {
+function _resolve46(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place48(v);
 	switch (typeof v) {
@@ -4543,13 +4563,282 @@ function _resolve48(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToParameterList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged97(v, where);
+				const tagged = _tagged93(v, where);
 				if (tagged !== undefined) return F.place48(tagged);
 				break;
 			}
 			return coerceToParameterList(v as never);
 	}
 	return _refuse(v, where, 'parameter_list, identifier');
+}
+
+function _resolve47(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return v;
+			}
+			return _number(v, where);
+		case 'bigint':
+			return _number(v, where);
+		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
+		case 'string':
+			switch (v) {
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
+			}
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged94(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'block, expression');
+}
+
+function _resolve_array_type(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToArrayType(v as never);
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged95(v);
+				if (tagged !== undefined) return tagged;
+				break;
+			}
+			return coerceToArrayType(v as never);
+	}
+	return _refuse(v, where, 'array_type');
+}
+
+function _resolve_anonymous_object_member_declarators(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place49(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place49(v);
+			}
+			return coerceToAnonymousObjectMemberDeclarators(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToAnonymousObjectMemberDeclarators(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) return coerceToAnonymousObjectMemberDeclarators(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged96(v, where);
+				if (tagged !== undefined) return F.place49(tagged);
+				break;
+			}
+			return coerceToAnonymousObjectMemberDeclarators(v as never);
+	}
+	return _refuse(v, where, 'anonymous_object_member_declarators');
+}
+
+function _resolve_initializer_expression1(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		const placed = F.place47(v);
+		return placed === v && v.$type !== TSKindId.InitializerExpression
+			? coerceToInitializerExpression(v as never)
+			: placed;
+	}
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place47(v);
+			}
+			return coerceToInitializerExpression(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToInitializerExpression(v as never);
+		case 'object':
+			if (Array.isArray(v)) return coerceToInitializerExpression(v as never);
+			if ('$type' in v) {
+				const tagged = _tagged90(v, where);
+				if (tagged !== undefined) return F.place47(tagged);
+				break;
+			}
+			return coerceToInitializerExpression(v as never);
+	}
+	return _refuse(v, where, 'initializer_expression');
+}
+
+function _resolve_collection_elements(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place50(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place50(v);
+			}
+			return coerceToCollectionElements(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToCollectionElements(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) return coerceToCollectionElements(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged97(v, where);
+				if (tagged !== undefined) return F.place50(tagged);
+				break;
+			}
+			return coerceToCollectionElements(v as never);
+	}
+	return _refuse(v, where, 'collection_elements');
+}
+
+function _resolve48(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place51(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place51(v);
+			}
+			return F.place51(_number(v, where));
+		case 'bigint':
+			return F.place51(_number(v, where));
+		case 'boolean':
+			return F.place51(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
+		case 'string':
+			switch (v) {
+				case 'null':
+					return coerceToExpressionElement(v as never);
+			}
+			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_real_literal_point(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_real_literal_leading_point(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_real_literal_scientific(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_real_literal_suffixed(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (_lexed_verbatim_string_literal(v) !== undefined) return coerceToExpressionElement(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToExpressionElement(v as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged98(v, where);
+				if (tagged !== undefined) return F.place51(tagged);
+			}
+			break;
+	}
+	return _refuse(v, where, 'expression_element, spread_element');
+}
+
+function _resolve_expressions(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place52(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place52(v);
+			}
+			return coerceToExpressions(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToExpressions(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) return coerceToExpressions(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged90(v, where);
+				if (tagged !== undefined) return F.place52(tagged);
+				break;
+			}
+			return coerceToExpressions(v as never);
+	}
+	return _refuse(v, where, 'expressions');
+}
+
+function _resolve_with_initializers(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		const placed = F.place53(v);
+		return placed === v && v.$type !== TSKindId.WithInitializers ? coerceToWithInitializers(v as never) : placed;
+	}
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToWithInitializers(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) return coerceToWithInitializers(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged99(v);
+				if (tagged !== undefined) return F.place53(tagged);
+				break;
+			}
+			return coerceToWithInitializers(v as never);
+	}
+	return _refuse(v, where, 'with_initializers');
 }
 
 function _resolve49(v: unknown, where: string): any {
@@ -4595,233 +4884,15 @@ function _resolve49(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged98(v, where);
+				const tagged = _tagged37(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
-	return _refuse(v, where, 'block, expression');
-}
-
-function _resolve_array_type(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToArrayType(v as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged99(v);
-				if (tagged !== undefined) return tagged;
-				break;
-			}
-			return coerceToArrayType(v as never);
-	}
-	return _refuse(v, where, 'array_type');
-}
-
-function _resolve_anonymous_object_member_declarators(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place49(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place49(v);
-			}
-			return coerceToAnonymousObjectMemberDeclarators(v as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToAnonymousObjectMemberDeclarators(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) return coerceToAnonymousObjectMemberDeclarators(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged100(v, where);
-				if (tagged !== undefined) return F.place49(tagged);
-				break;
-			}
-			return coerceToAnonymousObjectMemberDeclarators(v as never);
-	}
-	return _refuse(v, where, 'anonymous_object_member_declarators');
-}
-
-function _resolve_initializer_expression1(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) {
-		const placed = F.place47(v);
-		return placed === v && v.$type !== TSKindId.InitializerExpression
-			? coerceToInitializerExpression(v as never)
-			: placed;
-	}
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place47(v);
-			}
-			return coerceToInitializerExpression(v as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToInitializerExpression(v as never);
-		case 'object':
-			if (Array.isArray(v)) return coerceToInitializerExpression(v as never);
-			if ('$type' in v) {
-				const tagged = _tagged94(v, where);
-				if (tagged !== undefined) return F.place47(tagged);
-				break;
-			}
-			return coerceToInitializerExpression(v as never);
-	}
-	return _refuse(v, where, 'initializer_expression');
-}
-
-function _resolve_collection_elements(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place50(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place50(v);
-			}
-			return coerceToCollectionElements(v as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToCollectionElements(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) return coerceToCollectionElements(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged101(v, where);
-				if (tagged !== undefined) return F.place50(tagged);
-				break;
-			}
-			return coerceToCollectionElements(v as never);
-	}
-	return _refuse(v, where, 'collection_elements');
+	return _refuse(v, where, 'argument, declaration_expression');
 }
 
 function _resolve50(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place51(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place51(v);
-			}
-			return F.place51(_number(v, where));
-		case 'bigint':
-			return F.place51(_number(v, where));
-		case 'boolean':
-			return F.place51(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
-		case 'string':
-			switch (v) {
-				case 'null':
-					return coerceToExpressionElement(v as never);
-			}
-			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_real_literal_point(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_real_literal_leading_point(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_real_literal_scientific(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_real_literal_suffixed(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (_lexed_verbatim_string_literal(v) !== undefined) return coerceToExpressionElement(v as never);
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToExpressionElement(v as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged102(v, where);
-				if (tagged !== undefined) return F.place51(tagged);
-			}
-			break;
-	}
-	return _refuse(v, where, 'expression_element, spread_element');
-}
-
-function _resolve_expressions(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place52(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.ThisKeyword:
-				case TSKindId.BaseKeyword:
-				case TSKindId.NullLiteral:
-				case TSKindId.TrueKeyword:
-				case TSKindId.FalseKeyword:
-					return F.place52(v);
-			}
-			return coerceToExpressions(v as never);
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToExpressions(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) return coerceToExpressions(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged94(v, where);
-				if (tagged !== undefined) return F.place52(tagged);
-				break;
-			}
-			return coerceToExpressions(v as never);
-	}
-	return _refuse(v, where, 'expressions');
-}
-
-function _resolve_with_initializers(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) {
-		const placed = F.place53(v);
-		return placed === v && v.$type !== TSKindId.WithInitializers ? coerceToWithInitializers(v as never) : placed;
-	}
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToWithInitializers(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) return coerceToWithInitializers(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged103(v);
-				if (tagged !== undefined) return F.place53(tagged);
-				break;
-			}
-			return coerceToWithInitializers(v as never);
-	}
-	return _refuse(v, where, 'with_initializers');
-}
-
-function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4835,7 +4906,7 @@ function _resolve51(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged104(v, where);
+				const tagged = _tagged100(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4843,7 +4914,7 @@ function _resolve51(v: unknown, where: string): any {
 	return _refuse(v, where, 'character_literal_content, escape_sequence');
 }
 
-function _resolve52(v: unknown, where: string): any {
+function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4857,7 +4928,7 @@ function _resolve52(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged105(v, where);
+				const tagged = _tagged101(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4874,7 +4945,7 @@ function _resolve_string_literal_encoding(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged106(v, where);
+				const tagged = _tagged102(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4882,7 +4953,7 @@ function _resolve_string_literal_encoding(v: unknown, where: string): any {
 	return _refuse(v, where, 'string_literal_encoding');
 }
 
-function _resolve53(v: unknown, where: string): any {
+function _resolve52(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4901,7 +4972,7 @@ function _resolve_raw_string_start(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged107(v, where);
+				const tagged = _tagged103(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4918,7 +4989,7 @@ function _resolve_raw_string_content(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged108(v, where);
+				const tagged = _tagged104(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4935,7 +5006,7 @@ function _resolve_raw_string_end(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged109(v, where);
+				const tagged = _tagged105(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4952,7 +5023,7 @@ function _resolve_raw_string_literal_text(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged110(v, where);
+				const tagged = _tagged106(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -4960,7 +5031,7 @@ function _resolve_raw_string_literal_text(v: unknown, where: string): any {
 	return _refuse(v, where, 'raw_string_literal_text');
 }
 
-function _resolve54(v: unknown, where: string): any {
+function _resolve53(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -4991,7 +5062,7 @@ function _resolve54(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged111(v, where);
+				const tagged = _tagged107(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5012,7 +5083,7 @@ function _resolve_preproc_if_text2(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged112(v, where);
+				const tagged = _tagged108(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5020,14 +5091,14 @@ function _resolve_preproc_if_text2(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_if_text2');
 }
 
-function _resolve55(v: unknown, where: string): any {
+function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged113(v);
+				const tagged = _tagged109(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5035,7 +5106,7 @@ function _resolve55(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_else, preproc_elif');
 }
 
-function _resolve56(v: unknown, where: string): any {
+function _resolve55(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place54(v);
 	switch (typeof v) {
@@ -5088,7 +5159,7 @@ function _resolve56(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToExpressionStatement(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged114(v, where);
+				const tagged = _tagged110(v, where);
 				if (tagged !== undefined) return F.place54(tagged);
 			}
 			break;
@@ -5100,14 +5171,14 @@ function _resolve56(v: unknown, where: string): any {
 	);
 }
 
-function _resolve57(v: unknown, where: string): any {
+function _resolve56(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged115(v);
+				const tagged = _tagged111(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5115,14 +5186,14 @@ function _resolve57(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_else_in_top_level, preproc_elif_in_top_level');
 }
 
-function _resolve58(v: unknown, where: string): any {
+function _resolve57(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged116(v);
+				const tagged = _tagged112(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5143,7 +5214,7 @@ function _resolve_enum_member_declaration(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged117(v, where);
+				const tagged = _tagged113(v, where);
 				if (tagged !== undefined) return F.place55(tagged);
 				break;
 			}
@@ -5152,14 +5223,14 @@ function _resolve_enum_member_declaration(v: unknown, where: string): any {
 	return _refuse(v, where, 'enum_member_declaration');
 }
 
-function _resolve59(v: unknown, where: string): any {
+function _resolve58(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged118(v);
+				const tagged = _tagged114(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5180,7 +5251,7 @@ function _resolve_attribute_list(v: unknown, where: string): any {
 			if (Array.isArray(v) && v.length === 0) return undefined;
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged119(v);
+				const tagged = _tagged115(v);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -5189,14 +5260,14 @@ function _resolve_attribute_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'attribute_list');
 }
 
-function _resolve60(v: unknown, where: string): any {
+function _resolve59(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged120(v);
+				const tagged = _tagged116(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5204,7 +5275,7 @@ function _resolve60(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_else_in_attribute_list, preproc_elif_in_attribute_list');
 }
 
-function _resolve61(v: unknown, where: string): any {
+function _resolve60(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -5234,7 +5305,7 @@ function _resolve_preproc_arg(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged121(v, where);
+				const tagged = _tagged117(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5242,7 +5313,7 @@ function _resolve_preproc_arg(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_arg');
 }
 
-function _resolve62(v: unknown, where: string): any {
+function _resolve61(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place56(v);
 	switch (typeof v) {
@@ -5271,7 +5342,7 @@ function _resolve62(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged122(v, where);
+				const tagged = _tagged118(v, where);
 				if (tagged !== undefined) return F.place56(tagged);
 			}
 			break;
@@ -5279,14 +5350,14 @@ function _resolve62(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_line_arm1, preproc_line_arm2');
 }
 
-function _resolve63(v: unknown, where: string): any {
+function _resolve62(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged123(v);
+				const tagged = _tagged119(v);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5294,7 +5365,7 @@ function _resolve63(v: unknown, where: string): any {
 	return _refuse(v, where, 'preproc_pragma_arm1, preproc_pragma_arm2');
 }
 
-function _resolve64(v: unknown, where: string): any {
+function _resolve63(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -5313,7 +5384,7 @@ function _resolve64(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "enable", "disable", "restore"');
 }
 
-function _resolve65(v: unknown, where: string): any {
+function _resolve64(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
 		case 'number':
@@ -5330,9 +5401,9 @@ function _resolve65(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "annotations", "warnings"');
 }
 
-function _resolve66(v: unknown, where: string): any {
+function _resolve65(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place58(v);
+	if (isNodeValue(v)) return F.place57(v);
 	switch (typeof v) {
 		case 'string':
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToEnumMemberDeclaration({ name: v } as never);
@@ -5340,12 +5411,107 @@ function _resolve66(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged124(v, where);
-				if (tagged !== undefined) return F.place58(tagged);
+				const tagged = _tagged120(v, where);
+				if (tagged !== undefined) return F.place57(tagged);
 			}
 			break;
 	}
 	return _refuse(v, where, 'enum_member_declaration, preproc_if_in_enum_member_declaration');
+}
+
+function _resolve66(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return F.place58(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.BoolKeyword:
+				case TSKindId.ByteKeyword:
+				case TSKindId.CharKeyword:
+				case TSKindId.DecimalKeyword:
+				case TSKindId.DoubleKeyword:
+				case TSKindId.FloatKeyword:
+				case TSKindId.IntKeyword:
+				case TSKindId.LongKeyword:
+				case TSKindId.ObjectKeyword:
+				case TSKindId.SbyteKeyword:
+				case TSKindId.ShortKeyword:
+				case TSKindId.StringKeyword:
+				case TSKindId.UintKeyword:
+				case TSKindId.UlongKeyword:
+				case TSKindId.UshortKeyword:
+				case TSKindId.NintKeyword:
+				case TSKindId.NuintKeyword:
+				case TSKindId.VoidKeyword:
+				case TSKindId.Discard:
+				case TSKindId.DotDot:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+				case TSKindId.ImplicitType:
+					return F.place58(v);
+			}
+			return F.place58(_number(v, where));
+		case 'bigint':
+			return F.place58(_number(v, where));
+		case 'boolean':
+			return F.place58(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
+		case 'string':
+			switch (v) {
+				case '_':
+					return TSKindId.Discard;
+				case 'null':
+					return coerceToConstantPattern(v as never);
+				case 'var':
+					return coerceToTypePattern(v as never);
+			}
+			if (F._leafRe_buildCharacterLiteralContent.test(v)) return coerceToConstantPattern(v as never);
+			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (_lexed_real_literal_point(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (_lexed_real_literal_leading_point(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (_lexed_real_literal_scientific(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (_lexed_real_literal_suffixed(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (F._leafRe_buildEscapeSequenceArm1.test(v)) return coerceToConstantPattern(v as never);
+			if (F._leafRe_buildEscapeSequenceArm2.test(v)) return coerceToConstantPattern(v as never);
+			if (F._leafRe_buildEscapeSequenceArm3.test(v)) return coerceToConstantPattern(v as never);
+			if (F._leafRe_buildEscapeSequenceArm4.test(v)) return coerceToConstantPattern(v as never);
+			if (_lexed_verbatim_string_literal(v) !== undefined) return coerceToConstantPattern(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToConstantPattern(v as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) return coerceToConstantPattern(v as never);
+			if ('$type' in v) {
+				const tagged = _tagged121(v, where);
+				if (tagged !== undefined) return F.place58(tagged);
+			}
+			break;
+	}
+	return _refuse(v, where, 'pattern, slice_pattern');
+}
+
+function _resolve_switch_expression_arm(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToSwitchExpressionArm(v as never);
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged122(v);
+				if (tagged !== undefined) return tagged;
+				break;
+			}
+			return coerceToSwitchExpressionArm(v as never);
+	}
+	return _refuse(v, where, 'switch_expression_arm');
 }
 
 function _resolve67(v: unknown, where: string): any {
@@ -5391,89 +5557,45 @@ function _resolve67(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged125(v, where);
+				const tagged = _tagged123(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
-	return _refuse(v, where, 'variable_declaration, expression');
+	return _refuse(v, where, 'anonymous_object_member_declarator_arm, expression');
 }
 
-function _resolve68(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
+function _resolve_collection_element(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place59(v);
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
 				case TSKindId.ThisKeyword:
 				case TSKindId.BaseKeyword:
-				case TSKindId.BoolKeyword:
-				case TSKindId.ByteKeyword:
-				case TSKindId.CharKeyword:
-				case TSKindId.DecimalKeyword:
-				case TSKindId.DoubleKeyword:
-				case TSKindId.FloatKeyword:
-				case TSKindId.IntKeyword:
-				case TSKindId.LongKeyword:
-				case TSKindId.ObjectKeyword:
-				case TSKindId.SbyteKeyword:
-				case TSKindId.ShortKeyword:
-				case TSKindId.StringKeyword:
-				case TSKindId.UintKeyword:
-				case TSKindId.UlongKeyword:
-				case TSKindId.UshortKeyword:
-				case TSKindId.NintKeyword:
-				case TSKindId.NuintKeyword:
-				case TSKindId.VoidKeyword:
-				case TSKindId.Discard:
-				case TSKindId.DotDot:
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-				case TSKindId.ImplicitType:
 					return F.place59(v);
 			}
-			return F.place59(_number(v, where));
+			return coerceToCollectionElement(v as never);
 		case 'bigint':
-			return F.place59(_number(v, where));
 		case 'boolean':
-			return F.place59(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
 		case 'string':
-			switch (v) {
-				case '_':
-					return TSKindId.Discard;
-				case 'null':
-					return coerceToConstantPattern(v as never);
-				case 'var':
-					return coerceToTypePattern(v as never);
-			}
-			if (F._leafRe_buildCharacterLiteralContent.test(v)) return coerceToConstantPattern(v as never);
-			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (_lexed_real_literal_point(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (_lexed_real_literal_leading_point(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (_lexed_real_literal_scientific(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (_lexed_real_literal_suffixed(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (F._leafRe_buildEscapeSequenceArm1.test(v)) return coerceToConstantPattern(v as never);
-			if (F._leafRe_buildEscapeSequenceArm2.test(v)) return coerceToConstantPattern(v as never);
-			if (F._leafRe_buildEscapeSequenceArm3.test(v)) return coerceToConstantPattern(v as never);
-			if (F._leafRe_buildEscapeSequenceArm4.test(v)) return coerceToConstantPattern(v as never);
-			if (_lexed_verbatim_string_literal(v) !== undefined) return coerceToConstantPattern(v as never);
-			if (F._leafRe_buildIdentifier.test(v)) return coerceToConstantPattern(v as never);
-			break;
+			return coerceToCollectionElement(v as never);
 		case 'object':
-			if (Array.isArray(v)) return coerceToConstantPattern(v as never);
+			if (Array.isArray(v)) return coerceToCollectionElement(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged126(v, where);
+				const tagged = _tagged124(v, where);
 				if (tagged !== undefined) return F.place59(tagged);
+				break;
 			}
-			break;
+			return coerceToCollectionElement(v as never);
 	}
-	return _refuse(v, where, 'pattern, slice_pattern');
+	return _refuse(v, where, 'collection_element');
 }
 
-function _resolve_switch_expression_arm(v: unknown, where: string): any {
+function _resolve_with_initializer(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5481,7 +5603,73 @@ function _resolve_switch_expression_arm(v: unknown, where: string): any {
 		case 'bigint':
 		case 'boolean':
 		case 'string':
-			return coerceToSwitchExpressionArm(v as never);
+			return coerceToWithInitializer(v as never);
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged125(v);
+				if (tagged !== undefined) return tagged;
+				break;
+			}
+			return coerceToWithInitializer(v as never);
+	}
+	return _refuse(v, where, 'with_initializer');
+}
+
+function _resolve_integer_literal(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+			return _number(v, where);
+		case 'string':
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ?? _lexed_integer_literal_hex(v) ?? _lexed_integer_literal_binary(v);
+			if (lexed0 !== undefined) return lexed0;
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged126(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'integer_literal');
+}
+
+function _resolve_string_literal(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToStringLiteral(v as never);
+		case 'object':
+			if (Array.isArray(v) && v.length === 0) return undefined;
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged127(v);
+				if (tagged !== undefined) return tagged;
+				break;
+			}
+			return coerceToStringLiteral(v as never);
+	}
+	return _refuse(v, where, 'string_literal');
+}
+
+function _resolve_string_literal1(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToStringLiteral(v as never);
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -5489,12 +5677,116 @@ function _resolve_switch_expression_arm(v: unknown, where: string): any {
 				if (tagged !== undefined) return tagged;
 				break;
 			}
-			return coerceToSwitchExpressionArm(v as never);
+			return coerceToStringLiteral(v as never);
 	}
-	return _refuse(v, where, 'switch_expression_arm');
+	return _refuse(v, where, 'string_literal');
+}
+
+function _resolve68(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case 'disable':
+					return TSKindId.DisableKeyword;
+				case 'restore':
+					return TSKindId.RestoreKeyword;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of "disable", "restore"');
 }
 
 function _resolve69(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+			return _number(v, where);
+		case 'string':
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ?? _lexed_integer_literal_hex(v) ?? _lexed_integer_literal_binary(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged128(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'identifier, integer_literal');
+}
+
+function _resolve70(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.CdeclKeyword:
+				case TSKindId.StdcallKeyword:
+				case TSKindId.ThiscallKeyword:
+				case TSKindId.FastcallKeyword:
+					return v;
+			}
+			break;
+		case 'string':
+			switch (v) {
+				case 'Cdecl':
+					return TSKindId.CdeclKeyword;
+				case 'Stdcall':
+					return TSKindId.StdcallKeyword;
+				case 'Thiscall':
+					return TSKindId.ThiscallKeyword;
+				case 'Fastcall':
+					return TSKindId.FastcallKeyword;
+			}
+			return F.buildIdentifier_unguarded(_word(v, refusedWords7, where) as never);
+		case 'object':
+			if (Array.isArray(v)) break;
+			if ('$type' in v) {
+				const tagged = _tagged129(v, where);
+				if (tagged !== undefined) return tagged;
+			}
+			break;
+	}
+	return _refuse(v, where, 'identifier');
+}
+
+function _resolve71(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place20(v);
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.Discard:
+					return F.place20(v);
+			}
+			break;
+		case 'string':
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
+		case 'object':
+			if (Array.isArray(v)) return coerceToTuplePattern(_only(v) as never);
+			if ('$type' in v) {
+				const tagged = _tagged38(v, where);
+				if (tagged !== undefined) return F.place20(tagged);
+				break;
+			}
+			return coerceToTuplePattern(v as never);
+	}
+	return _refuse(v, where, 'identifier, tuple_pattern');
+}
+
+function _resolve72(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
@@ -5537,17 +5829,17 @@ function _resolve69(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged128(v, where);
+				const tagged = _tagged18(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
 	}
-	return _refuse(v, where, 'anonymous_object_member_declarator_arm, expression');
+	return _refuse(v, where, 'expression, identifier');
 }
 
-function _resolve_collection_element(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place60(v);
+function _resolve73(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
 			switch (v) {
@@ -5556,57 +5848,85 @@ function _resolve_collection_element(v: unknown, where: string): any {
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-					return F.place60(v);
+					return v;
 			}
-			return coerceToCollectionElement(v as never);
+			return _number(v, where);
 		case 'bigint':
+			return _number(v, where);
 		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
 		case 'string':
-			return coerceToCollectionElement(v as never);
-		case 'object':
-			if (Array.isArray(v)) return coerceToCollectionElement(v as never);
-			if ('$type' in v) {
-				const tagged = _tagged129(v, where);
-				if (tagged !== undefined) return F.place60(tagged);
-				break;
+			switch (v) {
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
 			}
-			return coerceToCollectionElement(v as never);
-	}
-	return _refuse(v, where, 'collection_element');
-}
-
-function _resolve_with_initializer(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToWithInitializer(v as never);
+			const lexed0 =
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
+			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
+			break;
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged130(v);
+				const tagged = _tagged130(v, where);
 				if (tagged !== undefined) return tagged;
-				break;
 			}
-			return coerceToWithInitializer(v as never);
+			break;
 	}
-	return _refuse(v, where, 'with_initializer');
+	return _refuse(v, where, 'reference_argument, expression, declaration_expression');
 }
 
-function _resolve_integer_literal(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
+function _resolve74(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
 	switch (typeof v) {
 		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return v;
+			}
+			return _number(v, where);
 		case 'bigint':
 			return _number(v, where);
+		case 'boolean':
+			return v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword;
 		case 'string':
+			switch (v) {
+				case 'null':
+					return TSKindId.NullLiteral;
+				case 'true':
+					return _member(where, 'true', 'TrueKeyword');
+				case 'false':
+					return _member(where, 'false', 'FalseKeyword');
+			}
 			const lexed0 =
-				_lexed_integer_literal_decimal(v) ?? _lexed_integer_literal_hex(v) ?? _lexed_integer_literal_binary(v);
+				_lexed_integer_literal_decimal(v) ??
+				_lexed_integer_literal_hex(v) ??
+				_lexed_integer_literal_binary(v) ??
+				_lexed_real_literal_point(v) ??
+				_lexed_real_literal_leading_point(v) ??
+				_lexed_real_literal_scientific(v) ??
+				_lexed_real_literal_suffixed(v) ??
+				_lexed_verbatim_string_literal(v);
 			if (lexed0 !== undefined) return lexed0;
+			if (F._leafRe_buildIdentifier.test(v))
+				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -5616,171 +5936,7 @@ function _resolve_integer_literal(v: unknown, where: string): any {
 			}
 			break;
 	}
-	return _refuse(v, where, 'integer_literal');
-}
-
-function _resolve_string_literal(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToStringLiteral(v as never);
-		case 'object':
-			if (Array.isArray(v) && v.length === 0) return undefined;
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged132(v);
-				if (tagged !== undefined) return tagged;
-				break;
-			}
-			return coerceToStringLiteral(v as never);
-	}
-	return _refuse(v, where, 'string_literal');
-}
-
-function _resolve_string_literal1(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-		case 'boolean':
-		case 'string':
-			return coerceToStringLiteral(v as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged132(v);
-				if (tagged !== undefined) return tagged;
-				break;
-			}
-			return coerceToStringLiteral(v as never);
-	}
-	return _refuse(v, where, 'string_literal');
-}
-
-function _resolve70(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	switch (typeof v) {
-		case 'number':
-			return v;
-		case 'string':
-			switch (v) {
-				case 'disable':
-					return TSKindId.DisableKeyword;
-				case 'restore':
-					return TSKindId.RestoreKeyword;
-			}
-			break;
-	}
-	return _refuse(v, where, 'one of "disable", "restore"');
-}
-
-function _resolve71(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-		case 'bigint':
-			return _number(v, where);
-		case 'string':
-			const lexed0 =
-				_lexed_integer_literal_decimal(v) ?? _lexed_integer_literal_hex(v) ?? _lexed_integer_literal_binary(v);
-			if (lexed0 !== undefined) return lexed0;
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged133(v, where);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(v, where, 'identifier, integer_literal');
-}
-
-function _resolve72(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	switch (typeof v) {
-		case 'number':
-			return v;
-		case 'string':
-			switch (v) {
-				case ':':
-					return TSKindId.Colon;
-				case '=':
-					return TSKindId.Eq;
-			}
-			break;
-	}
-	return _refuse(v, where, 'one of ":", "="');
-}
-
-function _resolve73(v: unknown, where: string): any {
-	if (v === undefined || v === null) return undefined;
-	if (isNodeValue(v)) return v;
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.CdeclKeyword:
-				case TSKindId.StdcallKeyword:
-				case TSKindId.ThiscallKeyword:
-				case TSKindId.FastcallKeyword:
-					return v;
-			}
-			break;
-		case 'string':
-			switch (v) {
-				case 'Cdecl':
-					return TSKindId.CdeclKeyword;
-				case 'Stdcall':
-					return TSKindId.StdcallKeyword;
-				case 'Thiscall':
-					return TSKindId.ThiscallKeyword;
-				case 'Fastcall':
-					return TSKindId.FastcallKeyword;
-			}
-			return F.buildIdentifier_unguarded(_word(v, refusedWords7, where) as never);
-		case 'object':
-			if (Array.isArray(v)) break;
-			if ('$type' in v) {
-				const tagged = _tagged134(v, where);
-				if (tagged !== undefined) return tagged;
-			}
-			break;
-	}
-	return _refuse(v, where, 'identifier');
-}
-
-function _resolve74(v: unknown, where: string): any {
-	if (v === undefined || v === null) return v;
-	if (isNodeValue(v)) return F.place21(v);
-	switch (typeof v) {
-		case 'number':
-			switch (v) {
-				case TSKindId.Discard:
-					return F.place21(v);
-			}
-			break;
-		case 'string':
-			if (F._leafRe_buildIdentifier.test(v))
-				return F.buildIdentifier_unguarded(_word(v, refusedWords0, where) as never);
-			break;
-		case 'object':
-			if (Array.isArray(v)) return coerceToTuplePattern(_only(v) as never);
-			if ('$type' in v) {
-				const tagged = _tagged39(v, where);
-				if (tagged !== undefined) return F.place21(tagged);
-				break;
-			}
-			return coerceToTuplePattern(v as never);
-	}
-	return _refuse(v, where, 'identifier, tuple_pattern');
+	return _refuse(v, where, 'expression, declaration_expression');
 }
 
 function _resolve75(v: unknown, where: string): any {
@@ -5803,7 +5959,7 @@ function _resolve75(v: unknown, where: string): any {
 function _resolve_switch_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
-		const placed = F.place61(v);
+		const placed = F.place60(v);
 		return placed === v && v.$type !== TSKindId.SwitchBody ? coerceToSwitchBody(v as never) : placed;
 	}
 	switch (typeof v) {
@@ -5815,8 +5971,8 @@ function _resolve_switch_body(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToSwitchBody(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged135(v);
-				if (tagged !== undefined) return F.place61(tagged);
+				const tagged = _tagged132(v);
+				if (tagged !== undefined) return F.place60(tagged);
 				break;
 			}
 			return coerceToSwitchBody(v as never);
@@ -5827,7 +5983,7 @@ function _resolve_switch_body(v: unknown, where: string): any {
 function _resolve_tuple_expression(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
-		const placed = F.place62(v);
+		const placed = F.place61(v);
 		return placed === v && v.$type !== TSKindId.TupleExpression ? coerceToTupleExpression(v as never) : placed;
 	}
 	switch (typeof v) {
@@ -5838,7 +5994,7 @@ function _resolve_tuple_expression(v: unknown, where: string): any {
 				case TSKindId.NullLiteral:
 				case TSKindId.TrueKeyword:
 				case TSKindId.FalseKeyword:
-					return F.place62(v);
+					return F.place61(v);
 			}
 			return coerceToTupleExpression(v as never);
 		case 'bigint':
@@ -5848,8 +6004,8 @@ function _resolve_tuple_expression(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToTupleExpression(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged38(v, where);
-				if (tagged !== undefined) return F.place62(tagged);
+				const tagged = _tagged133(v, where);
+				if (tagged !== undefined) return F.place61(tagged);
 				break;
 			}
 			return coerceToTupleExpression(v as never);
@@ -5937,7 +6093,7 @@ function _resolve76(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged136(v, where);
+				const tagged = _tagged134(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5954,7 +6110,7 @@ function _resolve_interpolation_regular_start(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged137(v, where);
+				const tagged = _tagged135(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -5976,7 +6132,7 @@ function _resolve77(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged138(v, where);
+				const tagged = _tagged136(v, where);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -5994,7 +6150,7 @@ function _resolve_interpolation_verbatim_start(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged139(v, where);
+				const tagged = _tagged137(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -6012,7 +6168,7 @@ function _resolve78(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged140(v, where);
+				const tagged = _tagged138(v, where);
 				if (tagged !== undefined) return tagged;
 				break;
 			}
@@ -6030,7 +6186,7 @@ function _resolve_interpolation_raw_start(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
-				const tagged = _tagged141(v, where);
+				const tagged = _tagged139(v, where);
 				if (tagged !== undefined) return tagged;
 			}
 			break;
@@ -6058,10 +6214,50 @@ function _resolve_interpolation_end_quote(v: unknown, where: string): any {
 	return _refuse(v, where, 'interpolation_end_quote');
 }
 
+function _resolve79(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case '++':
+					return TSKindId.PlusPlus;
+				case '--':
+					return TSKindId.DashDash;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of "++", "--"');
+}
+
+function _resolve80(v: unknown, where: string): any {
+	if (v === undefined || v === null) return undefined;
+	switch (typeof v) {
+		case 'number':
+			return v;
+		case 'string':
+			switch (v) {
+				case '+':
+					return TSKindId.Plus;
+				case '-':
+					return TSKindId.Dash;
+				case '!':
+					return TSKindId.Bang;
+				case '~':
+					return TSKindId.Tilde;
+				case '^':
+					return TSKindId.Caret;
+			}
+			break;
+	}
+	return _refuse(v, where, 'one of "+", "-", "!", "~", "^"');
+}
+
 function _resolve_enum_member_declaration_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
-		const placed = F.place63(v);
+		const placed = F.place62(v);
 		return placed === v && v.$type !== TSKindId.EnumMemberDeclarationList
 			? coerceToEnumMemberDeclarationList(v as never)
 			: placed;
@@ -6075,8 +6271,8 @@ function _resolve_enum_member_declaration_list(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToEnumMemberDeclarationList(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged142(v, where);
-				if (tagged !== undefined) return F.place63(tagged);
+				const tagged = _tagged140(v, where);
+				if (tagged !== undefined) return F.place62(tagged);
 				break;
 			}
 			return coerceToEnumMemberDeclarationList(v as never);
@@ -6096,13 +6292,69 @@ function _resolve_declaration_list1(v: unknown, where: string): any {
 		case 'object':
 			if (Array.isArray(v)) return coerceToDeclarationList(_only(v) as never);
 			if ('$type' in v) {
-				const tagged = _tagged12(v);
+				const tagged = _tagged9(v);
 				if (tagged !== undefined) return F.place4(tagged);
 				break;
 			}
 			return coerceToDeclarationList(v as never);
 	}
 	return _refuse(v, where, 'declaration_list');
+}
+
+function _resolve_member_binding_expression(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) return F.place63(v);
+	switch (typeof v) {
+		case 'number':
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToMemberBindingExpression(v as never);
+		case 'object':
+			if (Array.isArray(v)) return coerceToMemberBindingExpression(v as never);
+			if ('$type' in v) {
+				const tagged = _tagged141(v, where);
+				if (tagged !== undefined) return F.place63(tagged);
+				break;
+			}
+			return coerceToMemberBindingExpression(v as never);
+	}
+	return _refuse(v, where, 'member_binding_expression');
+}
+
+function _resolve_element_binding_expression(v: unknown, where: string): any {
+	if (v === undefined || v === null) return v;
+	if (isNodeValue(v)) {
+		const placed = F.place64(v);
+		return placed === v && v.$type !== TSKindId.ElementBindingExpression
+			? coerceToElementBindingExpression(v as never)
+			: placed;
+	}
+	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.ThisKeyword:
+				case TSKindId.BaseKeyword:
+				case TSKindId.NullLiteral:
+				case TSKindId.TrueKeyword:
+				case TSKindId.FalseKeyword:
+					return F.place64(v);
+			}
+			return coerceToElementBindingExpression(v as never);
+		case 'bigint':
+		case 'boolean':
+		case 'string':
+			return coerceToElementBindingExpression(v as never);
+		case 'object':
+			if (Array.isArray(v)) return coerceToElementBindingExpression(v as never);
+			if ('$type' in v) {
+				const tagged = _tagged142(v, where);
+				if (tagged !== undefined) return F.place64(tagged);
+				break;
+			}
+			return coerceToElementBindingExpression(v as never);
+	}
+	return _refuse(v, where, 'element_binding_expression');
 }
 
 function _resolve_primary_constructor_base_type(v: unknown, where: string): any {
@@ -6150,7 +6402,7 @@ function _tagged1(
 		case TSKindId.GlobalStatement:
 			return coerceToGlobalStatement(v as never);
 		default:
-			return _tagged114(v, where);
+			return _tagged110(v, where);
 	}
 }
 
@@ -6221,7 +6473,7 @@ function _tagged2(
 		case TSKindId.GotoStatementDefault:
 			return _constant(v, 'goto default;', TSKindId.GotoStatementDefault, where);
 		default:
-			return _tagged57(v);
+			return _tagged55(v);
 	}
 }
 
@@ -6246,10 +6498,18 @@ function _tagged4(
 	where: string
 ): any {
 	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.AliasQualifiedName:
+			return coerceToAliasQualifiedName(v as never);
+		case TSKindId.QualifiedName:
+			return coerceToQualifiedName(v as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.UsingDirectiveNamespace:
+			return coerceToUsingDirectiveNamespace(v as never);
 		case TSKindId.UsingDirectiveAlias:
 			return coerceToUsingDirectiveAlias(v as never);
-		default:
-			return _tagged6(v, where);
 	}
 }
 
@@ -6271,8 +6531,6 @@ function _tagged5(
 			return coerceToQualifiedName(v as never);
 		case TSKindId.GenericName:
 			return coerceToGenericName(v as never);
-		case TSKindId.Attributes:
-			return coerceToAttributes(v as never);
 	}
 }
 
@@ -6289,7 +6547,7 @@ function _tagged6(
 		case TSKindId.QualifiedName:
 			return coerceToQualifiedName(v as never);
 		default:
-			return _tagged45(v, where);
+			return _tagged43(v, where);
 	}
 }
 
@@ -6301,10 +6559,28 @@ function _tagged7(
 	where: string
 ): any {
 	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
 		case TSKindId.AttributeArgumentList:
 			return coerceToAttributeArgumentList(v as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.ElementAccessExpression:
+			return coerceToElementAccessExpression(v as never);
+		case TSKindId.MemberAccessExpression:
+			return coerceToMemberAccessExpression(v as never);
+		case TSKindId.ParenthesizedLvalueExpression:
+			return coerceToParenthesizedLvalueExpression(v as never);
+		case TSKindId.TupleExpression:
+			return coerceToTupleExpression(v as never);
+		case TSKindId.NamedAttributeArgument:
+			return coerceToNamedAttributeArgument(v as never);
+		case TSKindId.PositionalAttributeArgument:
+			return coerceToPositionalAttributeArgument(v as never);
 		default:
-			return _tagged8(v, where);
+			return _tagged91(v, where);
 	}
 }
 
@@ -6316,84 +6592,25 @@ function _tagged8(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.AttributeArgument:
-			return coerceToAttributeArgument(v as never);
-		case TSKindId.GenericName:
-			return coerceToGenericName(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
+		case TSKindId.NamedAttributeArgument:
+			return coerceToNamedAttributeArgument(v as never);
+		case TSKindId.PositionalAttributeArgument:
+			return coerceToPositionalAttributeArgument(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged18(v, where);
 	}
 }
 
 function _tagged9(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
-		case TSKindId.AttributeArgumentArm:
-			return coerceToAttributeArgumentArm(v as never);
-	}
-}
-
-function _tagged10(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier_unguarded(_word(_text(v, where), refusedWords0, where) as never);
-		case TSKindId.GenericName:
-			return coerceToGenericName(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
-		default:
-			return _tagged95(v, where);
-	}
-}
-
-function _tagged11(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.AttributeTargetSpecifier:
-			return F.buildAttributeTargetSpecifier(_text(v, where) as never);
-	}
-}
-
-function _tagged12(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
 		case TSKindId.DeclarationList:
 			return coerceToDeclarationList(v as never);
 		default:
-			return _tagged28(v);
+			return _tagged27(v);
 	}
 }
 
-function _tagged13(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged10(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AttributeList:
 			return coerceToAttributeList(v as never);
@@ -6402,7 +6619,14 @@ function _tagged13(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged14(
+function _tagged11(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+	switch (v.$type) {
+		case TSKindId.Modifiers:
+			return coerceToModifiers(v as never);
+	}
+}
+
+function _tagged12(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6413,11 +6637,11 @@ function _tagged14(
 		case TSKindId.TypeParameterList:
 			return coerceToTypeParameterList(v as never);
 		default:
-			return _tagged23(v, where);
+			return _tagged22(v, where);
 	}
 }
 
-function _tagged15(
+function _tagged13(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6428,11 +6652,11 @@ function _tagged15(
 		case TSKindId.ParameterList:
 			return coerceToParameterList(v as never);
 		default:
-			return _tagged35(v, where);
+			return _tagged34(v, where);
 	}
 }
 
-function _tagged16(
+function _tagged14(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6471,14 +6695,14 @@ function _tagged16(
 	}
 }
 
-function _tagged17(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged15(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.TypeParameterConstraintsClause:
 			return coerceToTypeParameterConstraintsClause(v as never);
 	}
 }
 
-function _tagged18(
+function _tagged16(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6491,11 +6715,11 @@ function _tagged18(
 		case TSKindId.DeclarationListBodyWithoutBody:
 			return _constant(v, ';', TSKindId.DeclarationListBodyWithoutBody, where);
 		default:
-			return _tagged12(v);
+			return _tagged9(v);
 	}
 }
 
-function _tagged19(
+function _tagged17(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6506,11 +6730,38 @@ function _tagged19(
 		case TSKindId.EnumMemberDeclarationListElements:
 			return coerceToEnumMemberDeclarationListElements(v as never);
 		default:
-			return _tagged124(v, where);
+			return _tagged120(v, where);
 	}
 }
 
-function _tagged20(
+function _tagged18(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier_unguarded(_word(_text(v, where), refusedWords0, where) as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.ElementAccessExpression:
+			return coerceToElementAccessExpression(v as never);
+		case TSKindId.MemberAccessExpression:
+			return coerceToMemberAccessExpression(v as never);
+		case TSKindId.ParenthesizedLvalueExpression:
+			return coerceToParenthesizedLvalueExpression(v as never);
+		case TSKindId.TupleExpression:
+			return coerceToTupleExpression(v as never);
+		default:
+			return _tagged91(v, where);
+	}
+}
+
+function _tagged19(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6533,11 +6784,11 @@ function _tagged20(
 		case TSKindId.TupleType:
 			return coerceToTupleType(v as never);
 		default:
-			return _tagged55(v, where);
+			return _tagged53(v, where);
 	}
 }
 
-function _tagged21(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged20(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.RecordBaseNames:
 			return coerceToRecordBaseNames(v as never);
@@ -6546,7 +6797,7 @@ function _tagged21(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged22(
+function _tagged21(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6557,11 +6808,11 @@ function _tagged22(
 		case TSKindId.ArgumentList:
 			return coerceToArgumentList(v as never);
 		default:
-			return _tagged38(v, where);
+			return _tagged133(v, where);
 	}
 }
 
-function _tagged23(
+function _tagged22(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6576,7 +6827,7 @@ function _tagged23(
 	}
 }
 
-function _tagged24(
+function _tagged23(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6587,11 +6838,11 @@ function _tagged24(
 		case TSKindId.PrimaryConstructorBaseType:
 			return coerceToPrimaryConstructorBaseType(v as never);
 		default:
-			return _tagged20(v, where);
+			return _tagged19(v, where);
 	}
 }
 
-function _tagged25(
+function _tagged24(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6626,7 +6877,7 @@ function _tagged25(
 		case TSKindId.TupleType:
 			return coerceToTupleType(v as never);
 		case TSKindId.TypeParameterConstraintClass:
-			return F.buildTypeParameterConstraintClass(_text(v, where) as never);
+			return coerceToTypeParameterConstraintClass(v as never);
 		case TSKindId.TypeParameterConstraintStruct:
 			return _constant(v, 'struct', TSKindId.TypeParameterConstraintStruct, where);
 		case TSKindId.TypeParameterConstraintNotnull:
@@ -6638,7 +6889,7 @@ function _tagged25(
 	}
 }
 
-function _tagged26(
+function _tagged25(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6659,7 +6910,7 @@ function _tagged26(
 	}
 }
 
-function _tagged27(
+function _tagged26(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6670,11 +6921,11 @@ function _tagged27(
 		case TSKindId.Block:
 			return coerceToBlock(v as never);
 		default:
-			return _tagged34(v, where);
+			return _tagged33(v, where);
 	}
 }
 
-function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged27(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.UsingDirective:
 			return coerceToUsingDirective(v as never);
@@ -6719,21 +6970,21 @@ function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged29(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.VariableDeclaration:
 			return coerceToVariableDeclaration(v as never);
 	}
 }
 
-function _tagged30(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged29(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ConstructorInitializer:
 			return coerceToConstructorInitializer(v as never);
 	}
 }
 
-function _tagged31(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged30(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AccessorList:
 			return coerceToAccessorList(v as never);
@@ -6742,14 +6993,14 @@ function _tagged31(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged32(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged31(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AccessorDeclaration:
 			return coerceToAccessorDeclaration(v as never);
 	}
 }
 
-function _tagged33(
+function _tagged32(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6760,11 +7011,11 @@ function _tagged33(
 		case TSKindId.BracketedParameterList:
 			return coerceToBracketedParameterList(v as never);
 		default:
-			return _tagged35(v, where);
+			return _tagged34(v, where);
 	}
 }
 
-function _tagged34(
+function _tagged33(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6789,11 +7040,11 @@ function _tagged34(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged35(
+function _tagged34(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6810,7 +7061,7 @@ function _tagged35(
 	}
 }
 
-function _tagged36(
+function _tagged35(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6823,11 +7074,11 @@ function _tagged36(
 		case TSKindId.PropertyDeclarationArm:
 			return coerceToPropertyDeclarationArm(v as never);
 		default:
-			return _tagged34(v, where);
+			return _tagged33(v, where);
 	}
 }
 
-function _tagged37(
+function _tagged36(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6840,7 +7091,7 @@ function _tagged37(
 	}
 }
 
-function _tagged38(
+function _tagged37(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6848,30 +7099,14 @@ function _tagged38(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.Argument:
-			return coerceToArgument(v as never);
-		case TSKindId.GenericName:
-			return coerceToGenericName(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.DeclarationExpression:
-			return coerceToDeclarationExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
+		case TSKindId.NamedArgument:
+			return coerceToNamedArgument(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged130(v, where);
 	}
 }
 
-function _tagged39(
+function _tagged38(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6888,22 +7123,7 @@ function _tagged39(
 	}
 }
 
-function _tagged40(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.DeclarationExpression:
-			return coerceToDeclarationExpression(v as never);
-		default:
-			return _tagged10(v, where);
-	}
-}
-
-function _tagged41(
+function _tagged39(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6922,7 +7142,7 @@ function _tagged41(
 	}
 }
 
-function _tagged42(
+function _tagged40(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6937,7 +7157,7 @@ function _tagged42(
 	}
 }
 
-function _tagged43(
+function _tagged41(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6948,11 +7168,11 @@ function _tagged43(
 		case TSKindId.BracketedArgumentList:
 			return coerceToBracketedArgumentList(v as never);
 		default:
-			return _tagged44(v, where);
+			return _tagged42(v, where);
 	}
 }
 
-function _tagged44(
+function _tagged42(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6963,11 +7183,11 @@ function _tagged44(
 		case TSKindId.Arguments:
 			return coerceToArguments(v as never);
 		default:
-			return _tagged38(v, where);
+			return _tagged133(v, where);
 	}
 }
 
-function _tagged45(
+function _tagged43(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -6982,16 +7202,44 @@ function _tagged45(
 	}
 }
 
-function _tagged46(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged44(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
 	switch (v.$type) {
-		case TSKindId.TypeArgumentListUnbound:
-			return coerceToTypeArgumentListUnbound(v as never);
-		case TSKindId.TypeArgumentListBound:
-			return coerceToTypeArgumentListBound(v as never);
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.AliasQualifiedName:
+			return coerceToAliasQualifiedName(v as never);
+		case TSKindId.QualifiedName:
+			return coerceToQualifiedName(v as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.TypeArgumentList:
+			return coerceToTypeArgumentList(v as never);
+		case TSKindId.ImplicitType:
+			return _constant(v, 'var', TSKindId.ImplicitType, where);
+		case TSKindId.ArrayType:
+			return coerceToArrayType(v as never);
+		case TSKindId.NullableType:
+			return coerceToNullableType(v as never);
+		case TSKindId.PointerType:
+			return coerceToPointerType(v as never);
+		case TSKindId.FunctionPointerType:
+			return coerceToFunctionPointerType(v as never);
+		case TSKindId.RefType:
+			return coerceToRefType(v as never);
+		case TSKindId.ScopedType:
+			return coerceToScopedType(v as never);
+		case TSKindId.TupleType:
+			return coerceToTupleType(v as never);
 	}
 }
 
-function _tagged47(
+function _tagged45(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7002,11 +7250,11 @@ function _tagged47(
 		case TSKindId.ArrayType:
 			return coerceToArrayType(v as never);
 		default:
-			return _tagged50(v, where);
+			return _tagged48(v, where);
 	}
 }
 
-function _tagged48(
+function _tagged46(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7031,11 +7279,11 @@ function _tagged48(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged49(
+function _tagged47(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7058,7 +7306,7 @@ function _tagged49(
 	}
 }
 
-function _tagged50(
+function _tagged48(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7085,7 +7333,7 @@ function _tagged50(
 	}
 }
 
-function _tagged51(
+function _tagged49(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7096,11 +7344,11 @@ function _tagged51(
 		case TSKindId.CallingConvention:
 			return coerceToCallingConvention(v as never);
 		default:
-			return _tagged53(v, where);
+			return _tagged51(v, where);
 	}
 }
 
-function _tagged52(
+function _tagged50(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7133,7 +7381,7 @@ function _tagged52(
 	}
 }
 
-function _tagged53(
+function _tagged51(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7148,7 +7396,7 @@ function _tagged53(
 	}
 }
 
-function _tagged54(
+function _tagged52(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7161,11 +7409,11 @@ function _tagged54(
 		case TSKindId.FunctionPointerType:
 			return coerceToFunctionPointerType(v as never);
 		default:
-			return _tagged71(v, where);
+			return _tagged69(v, where);
 	}
 }
 
-function _tagged55(
+function _tagged53(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7180,7 +7428,7 @@ function _tagged55(
 	}
 }
 
-function _tagged56(
+function _tagged54(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7217,14 +7465,10 @@ function _tagged56(
 	}
 }
 
-function _tagged57(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged55(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AssignmentExpression:
 			return coerceToAssignmentExpression(v as never);
-		case TSKindId.PostfixUnaryExpression:
-			return coerceToPostfixUnaryExpression(v as never);
-		case TSKindId.PrefixUnaryExpression:
-			return coerceToPrefixUnaryExpression(v as never);
 		case TSKindId.InvocationExpression:
 			return coerceToInvocationExpression(v as never);
 		case TSKindId.AwaitExpression:
@@ -7233,10 +7477,20 @@ function _tagged57(v: { readonly $type?: unknown; readonly text?: unknown }): an
 			return coerceToObjectCreationExpression(v as never);
 		case TSKindId.ParenthesizedExpression:
 			return coerceToParenthesizedExpression(v as never);
+		case TSKindId.PostfixUnaryExpressionUpdate:
+			return coerceToPostfixUnaryExpressionUpdate(v as never);
+		case TSKindId.PostfixUnaryExpressionNonNull:
+			return coerceToPostfixUnaryExpressionNonNull(v as never);
+		case TSKindId.PrefixUnaryExpressionOperator:
+			return coerceToPrefixUnaryExpressionOperator(v as never);
+		case TSKindId.PrefixUnaryExpressionUpdate:
+			return coerceToPrefixUnaryExpressionUpdate(v as never);
+		case TSKindId.PrefixUnaryExpressionReference:
+			return coerceToPrefixUnaryExpressionReference(v as never);
 	}
 }
 
-function _tagged58(
+function _tagged56(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7244,51 +7498,35 @@ function _tagged58(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
 		case TSKindId.VariableDeclaration:
 			return coerceToVariableDeclaration(v as never);
-		case TSKindId.GenericName:
-			return coerceToGenericName(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
-		case TSKindId.ForStatementConditionsInitializer:
-			return coerceToForStatementConditionsInitializer(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged90(v, where);
 	}
 }
 
-function _tagged59(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged57(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.SwitchSection:
 			return coerceToSwitchSection(v as never);
 	}
 }
 
-function _tagged60(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged58(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.SwitchSectionCase:
 			return coerceToSwitchSectionCase(v as never);
 	}
 }
 
-function _tagged61(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged59(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.CatchClause:
 			return coerceToCatchClause(v as never);
 	}
 }
 
-function _tagged62(
+function _tagged60(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7303,14 +7541,14 @@ function _tagged62(
 	}
 }
 
-function _tagged63(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged61(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.CatchDeclaration:
 			return coerceToCatchDeclaration(v as never);
 	}
 }
 
-function _tagged64(
+function _tagged62(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7335,11 +7573,11 @@ function _tagged64(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged65(
+function _tagged63(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7350,11 +7588,11 @@ function _tagged65(
 		case TSKindId.UsingVariableDeclaration:
 			return coerceToUsingVariableDeclaration(v as never);
 		default:
-			return _tagged10(v, where);
+			return _tagged18(v, where);
 	}
 }
 
-function _tagged66(
+function _tagged64(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7365,11 +7603,11 @@ function _tagged66(
 		case TSKindId.ForeachStatementInitializerArm:
 			return coerceToForeachStatementInitializerArm(v as never);
 		default:
-			return _tagged10(v, where);
+			return _tagged18(v, where);
 	}
 }
 
-function _tagged67(
+function _tagged65(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7438,11 +7676,11 @@ function _tagged67(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged68(
+function _tagged66(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7459,7 +7697,7 @@ function _tagged68(
 	}
 }
 
-function _tagged69(
+function _tagged67(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7470,11 +7708,11 @@ function _tagged69(
 		case TSKindId.ListPatternElements:
 			return coerceToListPatternElements(v as never);
 		default:
-			return _tagged126(v, where);
+			return _tagged121(v, where);
 	}
 }
 
-function _tagged70(
+function _tagged68(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7488,14 +7726,14 @@ function _tagged70(
 			return _constant(v, '_', TSKindId.Discard, where);
 		case TSKindId.VariableDesignation:
 			return coerceToVariableDesignation(v as never);
-		case 622:
+		case 625:
 			return coerceToVariableDesignation(v as never);
 		case TSKindId.ParenthesizedVariableDesignation:
 			return coerceToParenthesizedVariableDesignation(v as never);
 	}
 }
 
-function _tagged71(
+function _tagged69(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7522,7 +7760,7 @@ function _tagged71(
 	}
 }
 
-function _tagged72(
+function _tagged70(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7533,7 +7771,37 @@ function _tagged72(
 		case TSKindId.PositionalPatternClause:
 			return coerceToPositionalPatternClause(v as never);
 		default:
-			return _tagged74(v, where);
+			return _tagged72(v, where);
+	}
+}
+
+function _tagged71(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.PropertyPatternClause:
+			return coerceToPropertyPatternClause(v as never);
+		default:
+			return _tagged73(v, where);
+	}
+}
+
+function _tagged72(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Subpattern:
+			return coerceToSubpattern(v as never);
+		default:
+			return _tagged65(v, where);
 	}
 }
 
@@ -7545,10 +7813,10 @@ function _tagged73(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.PropertyPatternClause:
-			return coerceToPropertyPatternClause(v as never);
+		case TSKindId.Subpatterns:
+			return coerceToSubpatterns(v as never);
 		default:
-			return _tagged75(v, where);
+			return _tagged72(v, where);
 	}
 }
 
@@ -7560,10 +7828,24 @@ function _tagged74(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Subpattern:
-			return coerceToSubpattern(v as never);
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.ElementAccessExpression:
+			return coerceToElementAccessExpression(v as never);
+		case TSKindId.MemberAccessExpression:
+			return coerceToMemberAccessExpression(v as never);
+		case TSKindId.ParenthesizedLvalueExpression:
+			return coerceToParenthesizedLvalueExpression(v as never);
+		case TSKindId.TupleExpression:
+			return coerceToTupleExpression(v as never);
+		case TSKindId.SubpatternArm:
+			return coerceToSubpatternArm(v as never);
 		default:
-			return _tagged67(v, where);
+			return _tagged91(v, where);
 	}
 }
 
@@ -7575,21 +7857,16 @@ function _tagged75(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Subpatterns:
-			return coerceToSubpatterns(v as never);
+		case TSKindId.Arguments:
+			return coerceToArguments(v as never);
+		case TSKindId.ElementBindingExpression:
+			return coerceToElementBindingExpression(v as never);
 		default:
-			return _tagged74(v, where);
+			return _tagged37(v, where);
 	}
 }
 
-function _tagged76(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
-		case TSKindId.SubpatternArm:
-			return coerceToSubpatternArm(v as never);
-	}
-}
-
-function _tagged77(
+function _tagged76(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7597,18 +7874,121 @@ function _tagged77(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.Argument:
-			return coerceToArgument(v as never);
-		case TSKindId.Arguments:
-			return coerceToArguments(v as never);
-		case TSKindId.ElementBindingExpression:
-			return coerceToElementBindingExpression(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.CastExpression:
+			return coerceToCastExpression(v as never);
+		case TSKindId.AwaitExpression:
+			return coerceToAwaitExpression(v as never);
+		case TSKindId.PrefixUnaryExpressionOperator:
+			return coerceToPrefixUnaryExpressionOperator(v as never);
+		case TSKindId.PrefixUnaryExpressionUpdate:
+			return coerceToPrefixUnaryExpressionUpdate(v as never);
+		case TSKindId.PrefixUnaryExpressionReference:
+			return coerceToPrefixUnaryExpressionReference(v as never);
 		default:
-			return _tagged40(v, where);
+			return _tagged82(v, where);
+	}
+}
+
+function _tagged77(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+	switch (v.$type) {
+		case TSKindId.FromClause:
+			return coerceToFromClause(v as never);
+		case TSKindId.JoinClause:
+			return coerceToJoinClause(v as never);
+		case TSKindId.LetClause:
+			return coerceToLetClause(v as never);
+		case TSKindId.OrderByClause:
+			return coerceToOrderByClause(v as never);
+		case TSKindId.WhereClause:
+			return coerceToWhereClause(v as never);
 	}
 }
 
 function _tagged78(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.GroupClause:
+			return coerceToGroupClause(v as never);
+		case TSKindId.SelectClause:
+			return coerceToSelectClause(v as never);
+		case TSKindId.ElementAccessExpression:
+			return coerceToElementAccessExpression(v as never);
+		case TSKindId.MemberAccessExpression:
+			return coerceToMemberAccessExpression(v as never);
+		case TSKindId.ParenthesizedLvalueExpression:
+			return coerceToParenthesizedLvalueExpression(v as never);
+		case TSKindId.TupleExpression:
+			return coerceToTupleExpression(v as never);
+		default:
+			return _tagged91(v, where);
+	}
+}
+
+function _tagged79(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+	switch (v.$type) {
+		case TSKindId.QueryContinuation:
+			return coerceToQueryContinuation(v as never);
+	}
+}
+
+function _tagged80(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.JoinIntoClause:
+			return coerceToJoinIntoClause(v as never);
+	}
+}
+
+function _tagged81(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.ElementAccessExpression:
+			return coerceToElementAccessExpression(v as never);
+		case TSKindId.MemberAccessExpression:
+			return coerceToMemberAccessExpression(v as never);
+		case TSKindId.ParenthesizedLvalueExpression:
+			return coerceToParenthesizedLvalueExpression(v as never);
+		case TSKindId.TupleExpression:
+			return coerceToTupleExpression(v as never);
+		case TSKindId.Ordering:
+			return coerceToOrdering(v as never);
+		default:
+			return _tagged91(v, where);
+	}
+}
+
+function _tagged82(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7642,10 +8022,6 @@ function _tagged78(
 				: coerceToRealLiteralSuffixed(v as never);
 		case TSKindId.GenericName:
 			return coerceToGenericName(v as never);
-		case TSKindId.PostfixUnaryExpression:
-			return coerceToPostfixUnaryExpression(v as never);
-		case TSKindId.ConditionalAccessExpression:
-			return coerceToConditionalAccessExpression(v as never);
 		case TSKindId.CheckedExpression:
 			return coerceToCheckedExpression(v as never);
 		case TSKindId.InvocationExpression:
@@ -7702,170 +8078,20 @@ function _tagged78(
 			return coerceToInterpolatedStringExpressionVerbatim(v as never);
 		case TSKindId.InterpolatedStringExpressionRaw:
 			return coerceToInterpolatedStringExpressionRaw(v as never);
+		case TSKindId.PostfixUnaryExpressionUpdate:
+			return coerceToPostfixUnaryExpressionUpdate(v as never);
+		case TSKindId.PostfixUnaryExpressionNonNull:
+			return coerceToPostfixUnaryExpressionNonNull(v as never);
+		case TSKindId.ConditionalAccessExpressionMember:
+			return coerceToConditionalAccessExpressionMember(v as never);
+		case TSKindId.ConditionalAccessExpressionSubscript:
+			return coerceToConditionalAccessExpressionSubscript(v as never);
 		default:
-			return _tagged131(v, where);
-	}
-}
-
-function _tagged79(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.PrefixUnaryExpression:
-			return coerceToPrefixUnaryExpression(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.CastExpression:
-			return coerceToCastExpression(v as never);
-		case TSKindId.AwaitExpression:
-			return coerceToAwaitExpression(v as never);
-		default:
-			return _tagged78(v, where);
-	}
-}
-
-function _tagged80(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
-		case TSKindId.FromClause:
-			return coerceToFromClause(v as never);
-	}
-}
-
-function _tagged81(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
-		case TSKindId.FromClause:
-			return coerceToFromClause(v as never);
-		case TSKindId.JoinClause:
-			return coerceToJoinClause(v as never);
-		case TSKindId.LetClause:
-			return coerceToLetClause(v as never);
-		case TSKindId.OrderByClause:
-			return coerceToOrderByClause(v as never);
-		case TSKindId.WhereClause:
-			return coerceToWhereClause(v as never);
-	}
-}
-
-function _tagged82(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.GenericName:
-			return coerceToGenericName(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.GroupClause:
-			return coerceToGroupClause(v as never);
-		case TSKindId.SelectClause:
-			return coerceToSelectClause(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
-		default:
-			return _tagged95(v, where);
+			return _tagged126(v, where);
 	}
 }
 
 function _tagged83(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
-		case TSKindId.QueryBodyGroup:
-			return coerceToQueryBodyGroup(v as never);
-	}
-}
-
-function _tagged84(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.JoinIntoClause:
-			return coerceToJoinIntoClause(v as never);
-	}
-}
-
-function _tagged85(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.Identifier:
-			return F.buildIdentifier(_text(v, where) as never);
-		case TSKindId.GenericName:
-			return coerceToGenericName(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
-		case TSKindId.Ordering:
-			return coerceToOrdering(v as never);
-		default:
-			return _tagged95(v, where);
-	}
-}
-
-function _tagged86(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.Argument:
-			return coerceToArgument(v as never);
-		case TSKindId.PointerIndirectionExpression:
-			return coerceToPointerIndirectionExpression(v as never);
-		case TSKindId.ElementAccessExpression:
-			return coerceToElementAccessExpression(v as never);
-		case TSKindId.MemberAccessExpression:
-			return coerceToMemberAccessExpression(v as never);
-		case TSKindId.MemberBindingExpression:
-			return coerceToMemberBindingExpression(v as never);
-		case TSKindId.ParenthesizedLvalueExpression:
-			return coerceToParenthesizedLvalueExpression(v as never);
-		case TSKindId.DeclarationExpression:
-			return coerceToDeclarationExpression(v as never);
-		case TSKindId.TupleExpression:
-			return coerceToTupleExpression(v as never);
-		case TSKindId.Arguments:
-			return coerceToArguments(v as never);
-		case TSKindId.ElementBindingExpression:
-			return coerceToElementBindingExpression(v as never);
-		default:
-			return _tagged95(v, where);
-	}
-}
-
-function _tagged87(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.SwitchExpressionArm:
 			return coerceToSwitchExpressionArm(v as never);
@@ -7874,7 +8100,7 @@ function _tagged87(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged88(
+function _tagged84(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7899,11 +8125,11 @@ function _tagged88(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged89(
+function _tagged85(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7916,7 +8142,7 @@ function _tagged89(
 	}
 }
 
-function _tagged90(
+function _tagged86(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7941,11 +8167,11 @@ function _tagged90(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged91(
+function _tagged87(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7958,7 +8184,7 @@ function _tagged91(
 	}
 }
 
-function _tagged92(
+function _tagged88(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -7971,7 +8197,7 @@ function _tagged92(
 	}
 }
 
-function _tagged93(
+function _tagged89(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8007,10 +8233,6 @@ function _tagged93(
 			return coerceToAliasQualifiedName(v as never);
 		case TSKindId.GenericName:
 			return coerceToGenericName(v as never);
-		case TSKindId.PostfixUnaryExpression:
-			return coerceToPostfixUnaryExpression(v as never);
-		case TSKindId.ConditionalAccessExpression:
-			return coerceToConditionalAccessExpression(v as never);
 		case TSKindId.CheckedExpression:
 			return coerceToCheckedExpression(v as never);
 		case TSKindId.InvocationExpression:
@@ -8067,12 +8289,20 @@ function _tagged93(
 			return coerceToInterpolatedStringExpressionVerbatim(v as never);
 		case TSKindId.InterpolatedStringExpressionRaw:
 			return coerceToInterpolatedStringExpressionRaw(v as never);
+		case TSKindId.PostfixUnaryExpressionUpdate:
+			return coerceToPostfixUnaryExpressionUpdate(v as never);
+		case TSKindId.PostfixUnaryExpressionNonNull:
+			return coerceToPostfixUnaryExpressionNonNull(v as never);
+		case TSKindId.ConditionalAccessExpressionMember:
+			return coerceToConditionalAccessExpressionMember(v as never);
+		case TSKindId.ConditionalAccessExpressionSubscript:
+			return coerceToConditionalAccessExpressionSubscript(v as never);
 		default:
-			return _tagged131(v, where);
+			return _tagged126(v, where);
 	}
 }
 
-function _tagged94(
+function _tagged90(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8097,11 +8327,11 @@ function _tagged94(
 		case TSKindId.Expressions:
 			return coerceToExpressions(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged95(
+function _tagged91(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8149,8 +8379,6 @@ function _tagged95(
 			return coerceToQueryExpression(v as never);
 		case TSKindId.ConditionalExpression:
 			return coerceToConditionalExpression(v as never);
-		case TSKindId.ConditionalAccessExpression:
-			return coerceToConditionalAccessExpression(v as never);
 		case TSKindId.AsExpression:
 			return coerceToAsExpression(v as never);
 		case TSKindId.IsExpression:
@@ -8217,12 +8445,16 @@ function _tagged95(
 			return coerceToInterpolatedStringExpressionVerbatim(v as never);
 		case TSKindId.InterpolatedStringExpressionRaw:
 			return coerceToInterpolatedStringExpressionRaw(v as never);
+		case TSKindId.ConditionalAccessExpressionMember:
+			return coerceToConditionalAccessExpressionMember(v as never);
+		case TSKindId.ConditionalAccessExpressionSubscript:
+			return coerceToConditionalAccessExpressionSubscript(v as never);
 		default:
-			return _tagged57(v);
+			return _tagged55(v);
 	}
 }
 
-function _tagged96(
+function _tagged92(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8241,11 +8473,11 @@ function _tagged96(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged45(v, where);
+			return _tagged43(v, where);
 	}
 }
 
-function _tagged97(
+function _tagged93(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8264,7 +8496,7 @@ function _tagged97(
 	}
 }
 
-function _tagged98(
+function _tagged94(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8275,18 +8507,18 @@ function _tagged98(
 		case TSKindId.Block:
 			return coerceToBlock(v as never);
 		default:
-			return _tagged10(v, where);
+			return _tagged18(v, where);
 	}
 }
 
-function _tagged99(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged95(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ArrayType:
 			return coerceToArrayType(v as never);
 	}
 }
 
-function _tagged100(
+function _tagged96(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8313,11 +8545,11 @@ function _tagged100(
 		case TSKindId.AnonymousObjectMemberDeclaratorArm:
 			return coerceToAnonymousObjectMemberDeclaratorArm(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged101(
+function _tagged97(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8328,11 +8560,11 @@ function _tagged101(
 		case TSKindId.CollectionElements:
 			return coerceToCollectionElements(v as never);
 		default:
-			return _tagged129(v, where);
+			return _tagged124(v, where);
 	}
 }
 
-function _tagged102(
+function _tagged98(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8359,11 +8591,11 @@ function _tagged102(
 		case TSKindId.TupleExpression:
 			return coerceToTupleExpression(v as never);
 		default:
-			return _tagged95(v, where);
+			return _tagged91(v, where);
 	}
 }
 
-function _tagged103(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged99(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.WithInitializer:
 			return coerceToWithInitializer(v as never);
@@ -8372,7 +8604,7 @@ function _tagged103(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged104(
+function _tagged100(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8393,7 +8625,7 @@ function _tagged104(
 	}
 }
 
-function _tagged105(
+function _tagged101(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8414,7 +8646,7 @@ function _tagged105(
 	}
 }
 
-function _tagged106(
+function _tagged102(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8427,7 +8659,7 @@ function _tagged106(
 	}
 }
 
-function _tagged107(
+function _tagged103(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8440,7 +8672,7 @@ function _tagged107(
 	}
 }
 
-function _tagged108(
+function _tagged104(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8453,7 +8685,7 @@ function _tagged108(
 	}
 }
 
-function _tagged109(
+function _tagged105(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8466,7 +8698,7 @@ function _tagged109(
 	}
 }
 
-function _tagged110(
+function _tagged106(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8479,7 +8711,7 @@ function _tagged110(
 	}
 }
 
-function _tagged111(
+function _tagged107(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8498,11 +8730,11 @@ function _tagged111(
 		case TSKindId.PreprocBinaryExpression:
 			return coerceToPreprocBinaryExpression(v as never);
 		default:
-			return _tagged131(v, where);
+			return _tagged126(v, where);
 	}
 }
 
-function _tagged112(
+function _tagged108(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8515,7 +8747,7 @@ function _tagged112(
 	}
 }
 
-function _tagged113(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged109(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.PreprocElse:
 			return coerceToPreprocElse(v as never);
@@ -8524,7 +8756,7 @@ function _tagged113(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged114(
+function _tagged110(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8561,7 +8793,7 @@ function _tagged114(
 	}
 }
 
-function _tagged115(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged111(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.PreprocElseInTopLevel:
 			return coerceToPreprocElseInTopLevel(v as never);
@@ -8570,7 +8802,7 @@ function _tagged115(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged116(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged112(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.PreprocElseInExpression:
 			return coerceToPreprocElseInExpression(v as never);
@@ -8579,7 +8811,7 @@ function _tagged116(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged117(
+function _tagged113(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8594,7 +8826,7 @@ function _tagged117(
 	}
 }
 
-function _tagged118(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged114(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.PreprocElseInEnumMemberDeclaration:
 			return coerceToPreprocElseInEnumMemberDeclaration(v as never);
@@ -8603,14 +8835,14 @@ function _tagged118(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged119(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged115(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AttributeList:
 			return coerceToAttributeList(v as never);
 	}
 }
 
-function _tagged120(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged116(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.PreprocElseInAttributeList:
 			return coerceToPreprocElseInAttributeList(v as never);
@@ -8619,7 +8851,7 @@ function _tagged120(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged121(
+function _tagged117(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8632,7 +8864,7 @@ function _tagged121(
 	}
 }
 
-function _tagged122(
+function _tagged118(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8645,16 +8877,68 @@ function _tagged122(
 		case TSKindId.PreprocLineArm2:
 			return coerceToPreprocLineArm2(v as never);
 		default:
-			return _tagged131(v, where);
+			return _tagged126(v, where);
 	}
 }
 
-function _tagged123(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged119(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.PreprocPragmaArm1:
 			return coerceToPreprocPragmaArm1(v as never);
 		case TSKindId.PreprocPragmaArm2:
 			return coerceToPreprocPragmaArm2(v as never);
+	}
+}
+
+function _tagged120(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.PreprocIfInEnumMemberDeclaration:
+			return coerceToPreprocIfInEnumMemberDeclaration(v as never);
+		default:
+			return _tagged113(v, where);
+	}
+}
+
+function _tagged121(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.SlicePattern:
+			return coerceToSlicePattern(v as never);
+		default:
+			return _tagged65(v, where);
+	}
+}
+
+function _tagged122(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+	switch (v.$type) {
+		case TSKindId.SwitchExpressionArm:
+			return coerceToSwitchExpressionArm(v as never);
+	}
+}
+
+function _tagged123(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.AnonymousObjectMemberDeclaratorArm:
+			return coerceToAnonymousObjectMemberDeclaratorArm(v as never);
+		default:
+			return _tagged18(v, where);
 	}
 }
 
@@ -8666,88 +8950,21 @@ function _tagged124(
 	where: string
 ): any {
 	switch (v.$type) {
-		case TSKindId.PreprocIfInEnumMemberDeclaration:
-			return coerceToPreprocIfInEnumMemberDeclaration(v as never);
-		default:
-			return _tagged117(v, where);
-	}
-}
-
-function _tagged125(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.VariableDeclaration:
-			return coerceToVariableDeclaration(v as never);
-		default:
-			return _tagged10(v, where);
-	}
-}
-
-function _tagged126(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.SlicePattern:
-			return coerceToSlicePattern(v as never);
-		default:
-			return _tagged67(v, where);
-	}
-}
-
-function _tagged127(v: { readonly $type?: unknown; readonly text?: unknown }): any {
-	switch (v.$type) {
-		case TSKindId.SwitchExpressionArm:
-			return coerceToSwitchExpressionArm(v as never);
-	}
-}
-
-function _tagged128(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
-		case TSKindId.AnonymousObjectMemberDeclaratorArm:
-			return coerceToAnonymousObjectMemberDeclaratorArm(v as never);
-		default:
-			return _tagged10(v, where);
-	}
-}
-
-function _tagged129(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
-): any {
-	switch (v.$type) {
 		case TSKindId.CollectionElement:
 			return coerceToCollectionElement(v as never);
 		default:
-			return _tagged102(v, where);
+			return _tagged98(v, where);
 	}
 }
 
-function _tagged130(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged125(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.WithInitializer:
 			return coerceToWithInitializer(v as never);
 	}
 }
 
-function _tagged131(
+function _tagged126(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8770,14 +8987,14 @@ function _tagged131(
 	}
 }
 
-function _tagged132(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged127(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.StringLiteral:
 			return coerceToStringLiteral(v as never);
 	}
 }
 
-function _tagged133(
+function _tagged128(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8788,11 +9005,11 @@ function _tagged133(
 		case TSKindId.Identifier:
 			return F.buildIdentifier_unguarded(_word(_text(v, where), refusedWords0, where) as never);
 		default:
-			return _tagged131(v, where);
+			return _tagged126(v, where);
 	}
 }
 
-function _tagged134(
+function _tagged129(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8805,7 +9022,37 @@ function _tagged134(
 	}
 }
 
-function _tagged135(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged130(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.ReferenceArgument:
+			return coerceToReferenceArgument(v as never);
+		default:
+			return _tagged131(v, where);
+	}
+}
+
+function _tagged131(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.DeclarationExpression:
+			return coerceToDeclarationExpression(v as never);
+		default:
+			return _tagged18(v, where);
+	}
+}
+
+function _tagged132(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.SwitchBody:
 			return coerceToSwitchBody(v as never);
@@ -8814,7 +9061,40 @@ function _tagged135(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
-function _tagged136(
+function _tagged133(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.PointerIndirectionExpression:
+			return coerceToPointerIndirectionExpression(v as never);
+		case TSKindId.ElementAccessExpression:
+			return coerceToElementAccessExpression(v as never);
+		case TSKindId.MemberAccessExpression:
+			return coerceToMemberAccessExpression(v as never);
+		case TSKindId.ParenthesizedLvalueExpression:
+			return coerceToParenthesizedLvalueExpression(v as never);
+		case TSKindId.DeclarationExpression:
+			return coerceToDeclarationExpression(v as never);
+		case TSKindId.TupleExpression:
+			return coerceToTupleExpression(v as never);
+		case TSKindId.NamedArgument:
+			return coerceToNamedArgument(v as never);
+		case TSKindId.ReferenceArgument:
+			return coerceToReferenceArgument(v as never);
+		default:
+			return _tagged91(v, where);
+	}
+}
+
+function _tagged134(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8825,11 +9105,11 @@ function _tagged136(
 		case TSKindId.ConstructorConstraint:
 			return _constant(v, 'new()', TSKindId.ConstructorConstraint, where);
 		default:
-			return _tagged20(v, where);
+			return _tagged19(v, where);
 	}
 }
 
-function _tagged137(
+function _tagged135(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8842,7 +9122,7 @@ function _tagged137(
 	}
 }
 
-function _tagged138(
+function _tagged136(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8859,11 +9139,11 @@ function _tagged138(
 		case TSKindId.EscapeSequenceArm4:
 			return F.buildEscapeSequenceArm4(_text(v, where) as never);
 		default:
-			return _tagged140(v, where);
+			return _tagged138(v, where);
 	}
 }
 
-function _tagged139(
+function _tagged137(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8876,7 +9156,7 @@ function _tagged139(
 	}
 }
 
-function _tagged140(
+function _tagged138(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8891,7 +9171,7 @@ function _tagged140(
 	}
 }
 
-function _tagged141(
+function _tagged139(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8904,7 +9184,7 @@ function _tagged141(
 	}
 }
 
-function _tagged142(
+function _tagged140(
 	v: {
 		readonly $type?: unknown;
 		readonly text?: unknown;
@@ -8915,7 +9195,39 @@ function _tagged142(
 		case TSKindId.EnumMemberDeclarationList:
 			return coerceToEnumMemberDeclarationList(v as never);
 		default:
-			return _tagged19(v, where);
+			return _tagged17(v, where);
+	}
+}
+
+function _tagged141(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.Identifier:
+			return F.buildIdentifier(_text(v, where) as never);
+		case TSKindId.GenericName:
+			return coerceToGenericName(v as never);
+		case TSKindId.MemberBindingExpression:
+			return coerceToMemberBindingExpression(v as never);
+	}
+}
+
+function _tagged142(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
+	switch (v.$type) {
+		case TSKindId.ElementBindingExpression:
+			return coerceToElementBindingExpression(v as never);
+		default:
+			return _tagged42(v, where);
 	}
 }
 
@@ -8924,24 +9236,6 @@ function _tagged143(v: { readonly $type?: unknown; readonly text?: unknown }): a
 		case TSKindId.PrimaryConstructorBaseType:
 			return coerceToPrimaryConstructorBaseType(v as never);
 	}
-}
-
-function _item_attributes(v: unknown, where: string): any {
-	if (isNodeOfKind(v, TSKindId.Attribute)) return v;
-	if (_isConfig(v)) {
-		if ('$type' in v ? v.$type === TSKindId.Attribute : 'name' in v) return coerceToAttribute(v as never);
-		if (!('$type' in v)) return _refuse(v, where, 'a $type tag, or a config with the key name');
-	}
-	return _resolve3(v, where);
-}
-
-function _item_arguments(v: unknown, where: string): any {
-	if (isNodeOfKind(v, TSKindId.Argument)) return v;
-	if (_isConfig(v)) {
-		if ('$type' in v ? v.$type === TSKindId.Argument : 'content' in v) return coerceToArgument(v as never);
-		if (!('$type' in v)) return _refuse(v, where, 'a $type tag, or a config with the key content');
-	}
-	return _resolve17(v, where);
 }
 
 function _item_subpatterns(v: unknown, where: string): any {
@@ -9025,34 +9319,46 @@ export function coerceToUsingDirective(input: T.UsingDirective.Loose): ReturnTyp
 	if (!_isConfig(input)) {
 		if (isNodeOfKind(input, TSKindId.UsingDirective))
 			return input as unknown as ReturnType<typeof F.buildUsingDirective>;
-		_cfg = { content: input } as T.UsingDirective.LooseConfig;
+		_cfg = { argument: input } as T.UsingDirective.LooseConfig;
 	}
 	currentHandle()?.admit?.(TSKindId.UsingDirective, [_cfg], undefined, true);
 	return F.buildUsingDirective({
 		global: typeof _cfg.global === 'string' ? true : _cfg.global,
 		static: typeof _cfg.static === 'string' ? true : _cfg.static,
 		unsafe: typeof _cfg.unsafe === 'string' ? true : _cfg.unsafe,
-		content: _resolve1(_cfg.content, 'UsingDirective.content')
+		argument: _resolve1(_cfg.argument, 'UsingDirective.argument')
 	});
 }
 
 export function coerceToGlobalAttribute<const I extends T.GlobalAttribute.Loose>(
-	input: RefusingInput<I, T.GlobalAttribute.Loose>
+	input: I & RefuseUndeclared<I, T.GlobalAttribute.Loose>,
+	options?: T.GlobalAttribute.Options
 ): ReturnType<typeof F.buildGlobalAttribute>;
 
-export function coerceToGlobalAttribute(input: T.GlobalAttribute.Loose): ReturnType<typeof F.buildGlobalAttribute> {
+export function coerceToGlobalAttribute(
+	input: T.GlobalAttribute.Loose,
+	options?: T.GlobalAttribute.Options
+): ReturnType<typeof F.buildGlobalAttribute> {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { trailingComma: _own0 } = _config;
+		if (_own0 !== undefined && options?.trailingComma !== undefined)
+			throw new TypeError('global_attribute: trailingComma given twice, in the options and in the config');
+		if (_own0 !== undefined)
+			options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
+	}
 	if (!_isLooseConfig<T.GlobalAttribute.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.GlobalAttribute, input);
 		return input as unknown as ReturnType<typeof F.buildGlobalAttribute>;
 	}
 	currentHandle()?.admit?.(TSKindId.GlobalAttribute, [input], undefined, true);
-	return F.buildGlobalAttribute({
-		operator: _resolve2(input.operator, 'GlobalAttribute.operator'),
-		attributes:
-			Array.isArray(input.attributes) && input.attributes.length > 0
-				? coerceToAttributes(...(input.attributes as unknown as Parameters<typeof coerceToAttributes>))
-				: _resolve_attributes(input.attributes, 'GlobalAttribute.attributes')
-	});
+	return F.buildGlobalAttribute(
+		{
+			target: _resolve2(input.target, 'GlobalAttribute.target'),
+			attributes: _each(input.attributes, _resolve_attribute, 'GlobalAttribute.attributes')
+		},
+		options
+	);
 }
 
 export function coerceToAttribute<const I extends T.Attribute.Loose>(
@@ -9096,68 +9402,40 @@ export function coerceToAttributeArgumentList(
 		)(...configArguments(input[0], 'attributeArguments'));
 	const _elems = restItems(input);
 	return F.buildAttributeArgumentList(
-		..._each(_elems, _resolve_attribute_argument, 'AttributeArgumentList.attributeArguments')
+		...listStorage<any>(_each(_elems, _resolve_attribute_argument, 'AttributeArgumentList.attributeArguments'))
 	);
 }
 
-export function coerceToAttributeArgument<const I extends T.AttributeArgument.Loose>(
-	input: RefusingInput<I, T.AttributeArgument.Loose>
-): ReturnType<typeof F.buildAttributeArgument>;
-
-export function coerceToAttributeArgument(
-	input: T.AttributeArgument.Loose
-): ReturnType<typeof F.buildAttributeArgument> {
-	let _cfg = input as T.AttributeArgument.LooseConfig;
-	if (!_isConfig(input)) {
-		if (isNodeOfKind(input, TSKindId.AttributeArgument))
-			return input as unknown as ReturnType<typeof F.buildAttributeArgument>;
-		_cfg = { expression: input } as T.AttributeArgument.LooseConfig;
-	}
-	currentHandle()?.admit?.(TSKindId.AttributeArgument, [_cfg], undefined, true);
-	return F.buildAttributeArgument({
-		attributeArgumentArm: _resolve_attribute_argument_arm(
-			_cfg.attributeArgumentArm,
-			'AttributeArgument.attributeArgumentArm'
-		),
-		expression: _resolve_expression(_cfg.expression, 'AttributeArgument.expression')
-	});
-}
-
 export function coerceToAttributeList<const I extends T.AttributeList.Loose>(
-	input: RefusingInput<I, T.AttributeList.Loose>
+	input: I & RefuseUndeclared<I, T.AttributeList.Loose>,
+	options?: T.AttributeList.Options
 ): ReturnType<typeof F.buildAttributeList>;
 
-export function coerceToAttributeList(input: T.AttributeList.Loose): ReturnType<typeof F.buildAttributeList> {
+export function coerceToAttributeList(
+	input: T.AttributeList.Loose,
+	options?: T.AttributeList.Options
+): ReturnType<typeof F.buildAttributeList> {
+	const _config: unknown = input;
+	if (_isConfig(_config)) {
+		const { trailingComma: _own0 } = _config;
+		if (_own0 !== undefined && options?.trailingComma !== undefined)
+			throw new TypeError('attribute_list: trailingComma given twice, in the options and in the config');
+		if (_own0 !== undefined)
+			options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
+	}
 	let _cfg = input as T.AttributeList.LooseConfig;
 	if (!_isConfig(input)) {
 		if (isNodeOfKind(input, TSKindId.AttributeList)) return input as unknown as ReturnType<typeof F.buildAttributeList>;
 		_cfg = { attributes: input } as T.AttributeList.LooseConfig;
 	}
 	currentHandle()?.admit?.(TSKindId.AttributeList, [_cfg], undefined, true);
-	return F.buildAttributeList({
-		attributeTargetSpecifier: _resolve_attribute_target_specifier(
-			_cfg.attributeTargetSpecifier,
-			'AttributeList.attributeTargetSpecifier'
-		),
-		attributes:
-			Array.isArray(_cfg.attributes) && _cfg.attributes.length > 0
-				? coerceToAttributes(...(_cfg.attributes as unknown as Parameters<typeof coerceToAttributes>))
-				: _resolve_attributes(_cfg.attributes, 'AttributeList.attributes')
-	});
-}
-
-export function coerceToAttributeTargetSpecifier<const I extends T.AttributeTargetSpecifier.Loose>(
-	input: RefusingInput<I, T.AttributeTargetSpecifier.Loose>
-): ReturnType<typeof F.buildAttributeTargetSpecifier>;
-
-export function coerceToAttributeTargetSpecifier(
-	input: T.AttributeTargetSpecifier.Loose
-): ReturnType<typeof F.buildAttributeTargetSpecifier> {
-	if (typeof input !== 'string') {
-		currentHandle()?.admitOwn?.(TSKindId.AttributeTargetSpecifier, input);
-		return input as unknown as ReturnType<typeof F.buildAttributeTargetSpecifier>;
-	}
-	return F.buildAttributeTargetSpecifier(input as Parameters<typeof F.buildAttributeTargetSpecifier>[0]);
+	return F.buildAttributeList(
+		{
+			target: _resolve4(_cfg.target, 'AttributeList.target'),
+			attributes: _each(_cfg.attributes, _resolve_attribute, 'AttributeList.attributes')
+		},
+		options
+	);
 }
 
 export function coerceToNamespaceDeclaration<const I extends T.NamespaceDeclaration.Loose>(
@@ -9224,8 +9502,8 @@ export function coerceToClassDeclaration(input: T.ClassDeclaration.Loose): Retur
 	}
 	currentHandle()?.admit?.(TSKindId.ClassDeclaration, [input], undefined, true);
 	return F.buildClassDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'ClassDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'ClassDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'ClassDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'ClassDeclaration.modifiers'),
 		name: _resolve_identifier(input.name, 'ClassDeclaration.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
@@ -9263,8 +9541,8 @@ export function coerceToStructDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.StructDeclaration, [input], undefined, true);
 	return F.buildStructDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'StructDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'StructDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'StructDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'StructDeclaration.modifiers'),
 		ref: typeof input.ref === 'string' ? true : input.ref,
 		name: _resolve_identifier(input.name, 'StructDeclaration.name'),
 		typeParameters:
@@ -9341,7 +9619,7 @@ export function coerceToEnumMemberDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.EnumMemberDeclaration, [_cfg], undefined, true);
 	return F.buildEnumMemberDeclaration({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'EnumMemberDeclaration.attributeLists'),
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'EnumMemberDeclaration.attributeLists'),
 		name: _resolve_identifier(_cfg.name, 'EnumMemberDeclaration.name'),
 		value: _resolve_expression(_cfg.value, 'EnumMemberDeclaration.value')
 	});
@@ -9360,8 +9638,8 @@ export function coerceToInterfaceDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.InterfaceDeclaration, [input], undefined, true);
 	return F.buildInterfaceDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'InterfaceDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'InterfaceDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'InterfaceDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'InterfaceDeclaration.modifiers'),
 		name: _resolve_identifier(input.name, 'InterfaceDeclaration.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
@@ -9398,8 +9676,8 @@ export function coerceToDelegateDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.DelegateDeclaration, [input], undefined, true);
 	return F.buildDelegateDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'DelegateDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'DelegateDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'DelegateDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'DelegateDeclaration.modifiers'),
 		type: _resolve_type(input.type, 'DelegateDeclaration.type'),
 		name: _resolve_identifier(input.name, 'DelegateDeclaration.name'),
 		typeParameters:
@@ -9433,9 +9711,9 @@ export function coerceToRecordDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.RecordDeclaration, [input], undefined, true);
 	return F.buildRecordDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'RecordDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'RecordDeclaration.modifiers')),
-		operator: _resolve5(input.operator, 'RecordDeclaration.operator'),
+		attributeLists: _each(input.attributeLists, _resolve5, 'RecordDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'RecordDeclaration.modifiers'),
+		operator: _resolve6(input.operator, 'RecordDeclaration.operator'),
 		name: _resolve_identifier(input.name, 'RecordDeclaration.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
@@ -9508,8 +9786,8 @@ export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<
 	}
 	currentHandle()?.admit?.(TSKindId.TypeParameter, [_cfg], undefined, true);
 	return F.buildTypeParameter({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'TypeParameter.attributeLists'),
-		operator: _resolve6(_cfg.operator, 'TypeParameter.operator'),
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'TypeParameter.attributeLists'),
+		operator: _resolve7(_cfg.operator, 'TypeParameter.operator'),
 		name: _resolve_identifier(_cfg.name, 'TypeParameter.name')
 	});
 }
@@ -9527,7 +9805,7 @@ export function coerceToBaseList(...input: T.BaseList.LooseArgs): ReturnType<typ
 			...configArguments(input[0], 'types')
 		);
 	const _elems = restItems(input);
-	return F.buildBaseList(...listStorage<any>(_each(_elems, _resolve7, 'BaseList.types')));
+	return F.buildBaseList(...listStorage<any>(_each(_elems, _resolve8, 'BaseList.types')));
 }
 
 export function coerceToTypeParameterConstraintsClause<const I extends T.TypeParameterConstraintsClause.Loose>(
@@ -9573,20 +9851,20 @@ export function coerceToOperatorDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.OperatorDeclaration, [input], undefined, true);
 	return F.buildOperatorDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'OperatorDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'OperatorDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'OperatorDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'OperatorDeclaration.modifiers'),
 		type: _resolve_type(input.type, 'OperatorDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
 			input.explicitInterfaceSpecifier,
 			'OperatorDeclaration.explicitInterfaceSpecifier'
 		),
 		checked: typeof input.checked === 'string' ? true : input.checked,
-		operator: _resolve8(input.operator, 'OperatorDeclaration.operator'),
+		operator: _resolve9(input.operator, 'OperatorDeclaration.operator'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
 				? coerceToParameterList(...(input.parameters as unknown as Parameters<typeof coerceToParameterList>))
 				: _resolve_parameter_list1(input.parameters, 'OperatorDeclaration.parameters'),
-		body: _resolve9(input.body, 'OperatorDeclaration.body')
+		body: _resolve10(input.body, 'OperatorDeclaration.body')
 	});
 }
 
@@ -9603,9 +9881,9 @@ export function coerceToConversionOperatorDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.ConversionOperatorDeclaration, [input], undefined, true);
 	return F.buildConversionOperatorDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'ConversionOperatorDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'ConversionOperatorDeclaration.modifiers')),
-		operator: _resolve10(input.operator, 'ConversionOperatorDeclaration.operator'),
+		attributeLists: _each(input.attributeLists, _resolve5, 'ConversionOperatorDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'ConversionOperatorDeclaration.modifiers'),
+		operator: _resolve11(input.operator, 'ConversionOperatorDeclaration.operator'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
 			input.explicitInterfaceSpecifier,
 			'ConversionOperatorDeclaration.explicitInterfaceSpecifier'
@@ -9616,7 +9894,7 @@ export function coerceToConversionOperatorDeclaration(
 			Array.isArray(input.parameters) && input.parameters.length > 0
 				? coerceToParameterList(...(input.parameters as unknown as Parameters<typeof coerceToParameterList>))
 				: _resolve_parameter_list1(input.parameters, 'ConversionOperatorDeclaration.parameters'),
-		body: _resolve9(input.body, 'ConversionOperatorDeclaration.body')
+		body: _resolve10(input.body, 'ConversionOperatorDeclaration.body')
 	});
 }
 
@@ -9653,8 +9931,8 @@ export function coerceToFieldDeclaration(input: T.FieldDeclaration.Loose): Retur
 	}
 	currentHandle()?.admit?.(TSKindId.FieldDeclaration, [_cfg], undefined, true);
 	return F.buildFieldDeclaration({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'FieldDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(_cfg.modifiers, _resolve_modifier, 'FieldDeclaration.modifiers')),
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'FieldDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(_cfg.modifiers, 'FieldDeclaration.modifiers'),
 		variableDeclaration: _resolve_variable_declaration(_cfg.variableDeclaration, 'FieldDeclaration.variableDeclaration')
 	});
 }
@@ -9672,8 +9950,8 @@ export function coerceToConstructorDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.ConstructorDeclaration, [input], undefined, true);
 	return F.buildConstructorDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'ConstructorDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'ConstructorDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'ConstructorDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'ConstructorDeclaration.modifiers'),
 		name: _resolve_identifier(input.name, 'ConstructorDeclaration.name'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
@@ -9683,7 +9961,7 @@ export function coerceToConstructorDeclaration(
 			input.constructorInitializer,
 			'ConstructorDeclaration.constructorInitializer'
 		),
-		body: _resolve9(input.body, 'ConstructorDeclaration.body')
+		body: _resolve10(input.body, 'ConstructorDeclaration.body')
 	});
 }
 
@@ -9700,14 +9978,14 @@ export function coerceToDestructorDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.DestructorDeclaration, [input], undefined, true);
 	return F.buildDestructorDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'DestructorDeclaration.attributeLists'),
+		attributeLists: _each(input.attributeLists, _resolve5, 'DestructorDeclaration.attributeLists'),
 		extern: typeof input.extern === 'string' ? true : input.extern,
 		name: _resolve_identifier(input.name, 'DestructorDeclaration.name'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
 				? coerceToParameterList(...(input.parameters as unknown as Parameters<typeof coerceToParameterList>))
 				: _resolve_parameter_list1(input.parameters, 'DestructorDeclaration.parameters'),
-		body: _resolve9(input.body, 'DestructorDeclaration.body')
+		body: _resolve10(input.body, 'DestructorDeclaration.body')
 	});
 }
 
@@ -9724,8 +10002,8 @@ export function coerceToMethodDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.MethodDeclaration, [input], undefined, true);
 	return F.buildMethodDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'MethodDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'MethodDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'MethodDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'MethodDeclaration.modifiers'),
 		returns: _resolve_type(input.returns, 'MethodDeclaration.returns'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
 			input.explicitInterfaceSpecifier,
@@ -9747,7 +10025,7 @@ export function coerceToMethodDeclaration(
 			_resolve_type_parameter_constraints_clause,
 			'MethodDeclaration.typeParameterConstraintsClauses'
 		),
-		body: _resolve9(input.body, 'MethodDeclaration.body')
+		body: _resolve10(input.body, 'MethodDeclaration.body')
 	});
 }
 
@@ -9762,8 +10040,8 @@ export function coerceToEventDeclaration(input: T.EventDeclaration.Loose): Retur
 	}
 	currentHandle()?.admit?.(TSKindId.EventDeclaration, [input], undefined, true);
 	return F.buildEventDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'EventDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'EventDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'EventDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'EventDeclaration.modifiers'),
 		type: _resolve_type(input.type, 'EventDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
 			input.explicitInterfaceSpecifier,
@@ -9792,8 +10070,8 @@ export function coerceToEventFieldDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.EventFieldDeclaration, [_cfg], undefined, true);
 	return F.buildEventFieldDeclaration({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'EventFieldDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(_cfg.modifiers, _resolve_modifier, 'EventFieldDeclaration.modifiers')),
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'EventFieldDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(_cfg.modifiers, 'EventFieldDeclaration.modifiers'),
 		variableDeclaration: _resolve_variable_declaration(
 			_cfg.variableDeclaration,
 			'EventFieldDeclaration.variableDeclaration'
@@ -9834,10 +10112,10 @@ export function coerceToAccessorDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.AccessorDeclaration, [_cfg], undefined, true);
 	return F.buildAccessorDeclaration({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'AccessorDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(_cfg.modifiers, _resolve_modifier, 'AccessorDeclaration.modifiers')),
-		name: _resolve11(_cfg.name, 'AccessorDeclaration.name'),
-		body: _resolve9(_cfg.body, 'AccessorDeclaration.body')
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'AccessorDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(_cfg.modifiers, 'AccessorDeclaration.modifiers'),
+		name: _resolve12(_cfg.name, 'AccessorDeclaration.name'),
+		body: _resolve10(_cfg.body, 'AccessorDeclaration.body')
 	});
 }
 
@@ -9854,8 +10132,8 @@ export function coerceToIndexerDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.IndexerDeclaration, [input], undefined, true);
 	return F.buildIndexerDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'IndexerDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'IndexerDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'IndexerDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'IndexerDeclaration.modifiers'),
 		type: _resolve_type(input.type, 'IndexerDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
 			input.explicitInterfaceSpecifier,
@@ -9891,7 +10169,7 @@ export function coerceToBracketedParameterList(
 			) => ReturnType<typeof F.buildBracketedParameterList>
 		)(...configArguments(input[0], 'elements'));
 	const _elems = restItems(input);
-	return F.buildBracketedParameterList(..._each(_elems, _resolve12, 'BracketedParameterList.elements'));
+	return F.buildBracketedParameterList(..._each(_elems, _resolve13, 'BracketedParameterList.elements'));
 }
 
 export function coerceToPropertyDeclaration<const I extends T.PropertyDeclaration.Loose>(
@@ -9907,15 +10185,15 @@ export function coerceToPropertyDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.PropertyDeclaration, [input], undefined, true);
 	return F.buildPropertyDeclaration({
-		attributeLists: _each(input.attributeLists, _resolve4, 'PropertyDeclaration.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'PropertyDeclaration.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'PropertyDeclaration.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'PropertyDeclaration.modifiers'),
 		type: _resolve_type(input.type, 'PropertyDeclaration.type'),
 		explicitInterfaceSpecifier: _resolve_explicit_interface_specifier(
 			input.explicitInterfaceSpecifier,
 			'PropertyDeclaration.explicitInterfaceSpecifier'
 		),
 		name: _resolve_identifier(input.name, 'PropertyDeclaration.name'),
-		content: _resolve13(input.content, 'PropertyDeclaration.content')
+		content: _resolve14(input.content, 'PropertyDeclaration.content')
 	});
 }
 
@@ -9953,7 +10231,7 @@ export function coerceToParameterList(...input: T.ParameterList.LooseArgs): Retu
 			...configArguments(input[0], 'elements')
 		);
 	const _elems = restItems(input);
-	return F.buildParameterList(..._each(_elems, _resolve12, 'ParameterList.elements'));
+	return F.buildParameterList(..._each(_elems, _resolve13, 'ParameterList.elements'));
 }
 
 export function coerceToParameter<const I extends T.Parameter.Loose>(
@@ -9968,10 +10246,10 @@ export function coerceToParameter(input: T.Parameter.Loose): ReturnType<typeof F
 	}
 	currentHandle()?.admit?.(TSKindId.Parameter, [_cfg], undefined, true);
 	return F.buildParameter({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'Parameter.attributeLists'),
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'Parameter.attributeLists'),
 		this: typeof _cfg.this === 'string' ? true : _cfg.this,
 		scoped: typeof _cfg.scoped === 'string' ? true : _cfg.scoped,
-		mode: _resolve14(_cfg.mode, 'Parameter.mode'),
+		mode: _resolve15(_cfg.mode, 'Parameter.mode'),
 		type: _resolve_type(_cfg.type, 'Parameter.type'),
 		name: _resolve_identifier(_cfg.name, 'Parameter.name'),
 		expression: _resolve_expression(_cfg.expression, 'Parameter.expression')
@@ -9989,7 +10267,7 @@ export function coerceToParameterArray(input: T.ParameterArray.Loose): ReturnTyp
 	}
 	currentHandle()?.admit?.(TSKindId.ParameterArray, [input], undefined, true);
 	return F.buildParameterArray({
-		attributeLists: _each(input.attributeLists, _resolve4, 'ParameterArray.attributeLists'),
+		attributeLists: _each(input.attributeLists, _resolve5, 'ParameterArray.attributeLists'),
 		type: _resolve_type(input.type, 'ParameterArray.type'),
 		name: _resolve_identifier(input.name, 'ParameterArray.name')
 	});
@@ -10008,7 +10286,7 @@ export function coerceToConstructorInitializer(
 	}
 	currentHandle()?.admit?.(TSKindId.ConstructorInitializer, [input], undefined, true);
 	return F.buildConstructorInitializer({
-		operator: _resolve15(input.operator, 'ConstructorInitializer.operator'),
+		operator: _resolve16(input.operator, 'ConstructorInitializer.operator'),
 		argumentList:
 			Array.isArray(input.argumentList) && input.argumentList.length > 0
 				? coerceToArgumentList(...(input.argumentList as unknown as Parameters<typeof coerceToArgumentList>))
@@ -10031,7 +10309,7 @@ export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): Return
 			...configArguments(input[0], 'arguments')
 		);
 	const _elems = restItems(input);
-	return F.buildArgumentList(..._each(_elems, _resolve_argument, 'ArgumentList.arguments'));
+	return F.buildArgumentList(...listStorage<any>(_each(_elems, _resolve_argument, 'ArgumentList.arguments')));
 }
 
 export function coerceToTuplePattern<const A extends T.TuplePattern.LooseArgs>(
@@ -10048,24 +10326,6 @@ export function coerceToTuplePattern(...input: T.TuplePattern.LooseArgs): Return
 	return F.buildTuplePattern(
 		...listStorage<any>(_each(_elems, _resolve_tuple_pattern_element, 'TuplePattern.elements'))
 	);
-}
-
-export function coerceToArgument<const I extends T.Argument.Loose>(
-	input: I & RefuseUndeclared<I, T.Argument.Loose>
-): FoldBuilt<FoldGiven<I, TSKindId.Argument, 'content'>, TSKindId.Argument, T.FoldFacts>;
-
-export function coerceToArgument(input: T.Argument.Loose): T.Argument.Bound {
-	let _cfg = input as T.Argument.LooseConfig;
-	if (!_isConfig(input)) {
-		if (isNodeOfKind(input, TSKindId.Argument)) return input as unknown as ReturnType<typeof F.buildArgument>;
-		_cfg = { content: input } as T.Argument.LooseConfig;
-	}
-	currentHandle()?.admit?.(TSKindId.Argument, [_cfg], undefined, true);
-	return F.buildArgument({
-		name: _resolve_identifier(_cfg.name, 'Argument.name'),
-		modifier: _resolve16(_cfg.modifier, 'Argument.modifier'),
-		content: _resolve17(_cfg.content, 'Argument.content')
-	});
 }
 
 export function coerceToBlock(): T.EmptyBlock;
@@ -10167,7 +10427,7 @@ export function coerceToVariableDeclarator(
 	}
 	currentHandle()?.admit?.(TSKindId.VariableDeclarator, [_cfg], undefined, true);
 	return F.buildVariableDeclarator({
-		content: _resolve18(_cfg.content, 'VariableDeclarator.content'),
+		content: _resolve17(_cfg.content, 'VariableDeclarator.content'),
 		bracketedArgumentList:
 			Array.isArray(_cfg.bracketedArgumentList) && _cfg.bracketedArgumentList.length > 0
 				? F.buildBracketedArgumentList(
@@ -10241,7 +10501,7 @@ export function coerceToAliasQualifiedName(
 	currentHandle()?.admit?.(TSKindId.AliasQualifiedName, [input], undefined, true);
 	return F.buildAliasQualifiedName({
 		alias: _resolve_identifier(input.alias, 'AliasQualifiedName.alias'),
-		name: _resolve19(input.name, 'AliasQualifiedName.name')
+		name: _resolve18(input.name, 'AliasQualifiedName.name')
 	});
 }
 
@@ -10257,7 +10517,7 @@ export function coerceToQualifiedName(input: T.QualifiedName.Loose): ReturnType<
 	currentHandle()?.admit?.(TSKindId.QualifiedName, [input], undefined, true);
 	return F.buildQualifiedName({
 		qualifier: _resolve3(input.qualifier, 'QualifiedName.qualifier'),
-		name: _resolve19(input.name, 'QualifiedName.name')
+		name: _resolve18(input.name, 'QualifiedName.name')
 	});
 }
 
@@ -10273,8 +10533,33 @@ export function coerceToGenericName(input: T.GenericName.Loose): ReturnType<type
 	currentHandle()?.admit?.(TSKindId.GenericName, [input], undefined, true);
 	return F.buildGenericName({
 		identifier: _resolve_identifier(input.identifier, 'GenericName.identifier'),
-		typeArgumentList: _resolve_type_argument_list(input.typeArgumentList, 'GenericName.typeArgumentList')
+		typeArgumentList:
+			Array.isArray(input.typeArgumentList) && input.typeArgumentList.length > 0
+				? coerceToTypeArgumentList(
+						...(input.typeArgumentList as unknown as Parameters<typeof coerceToTypeArgumentList>)
+					)
+				: _resolve_type_argument_list(input.typeArgumentList, 'GenericName.typeArgumentList')
 	});
+}
+
+export function coerceToTypeArgumentList(): T.EmptyTypeArgumentList;
+
+export function coerceToTypeArgumentList<const A extends T.TypeArgumentList.LooseArgs>(
+	...args: RefusingInput<A, T.TypeArgumentList.LooseArgs | ShadowedTextsAt<T.TypeArgumentList, 'types'>>
+): ReturnType<typeof F.buildTypeArgumentList>;
+
+export function coerceToTypeArgumentList(
+	...input: T.TypeArgumentList.LooseArgs
+): ReturnType<typeof F.buildTypeArgumentList> {
+	currentHandle()?.admit?.(TSKindId.TypeArgumentList, input, undefined, true);
+	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeArgumentList))
+		return input[0] as unknown as ReturnType<typeof F.buildTypeArgumentList>;
+	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.TypeArgumentList))
+		return (coerceToTypeArgumentList as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeArgumentList>)(
+			...configArguments(input[0], 'types')
+		);
+	const _elems = restItems(input);
+	return F.buildTypeArgumentList(..._each(_elems, _resolve_type1, 'TypeArgumentList.types'));
 }
 
 export function coerceToImplicitType(_input?: T.ImplicitType.Loose): typeof F.buildImplicitType {
@@ -10292,7 +10577,7 @@ export function coerceToArrayType(input: T.ArrayType.Loose): ReturnType<typeof F
 	}
 	currentHandle()?.admit?.(TSKindId.ArrayType, [input], undefined, true);
 	return F.buildArrayType({
-		type: _resolve20(input.type, 'ArrayType.type'),
+		type: _resolve19(input.type, 'ArrayType.type'),
 		rank:
 			Array.isArray(input.rank) && input.rank.length > 0
 				? coerceToArrayRankSpecifier(...(input.rank as unknown as Parameters<typeof coerceToArrayRankSpecifier>))
@@ -10329,7 +10614,7 @@ export function coerceToNullableType(input: T.NullableType.Loose): ReturnType<ty
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.NullableType))
 		currentHandle()?.admit?.(TSKindId.NullableType, [input], undefined, true);
 	return F.buildNullableType(
-		_resolve21(
+		_resolve20(
 			configFieldOr(input, 'type', () => input, TSKindId.NullableType),
 			'NullableType.type'
 		)
@@ -10344,7 +10629,7 @@ export function coerceToPointerType(input: T.PointerType.Loose): ReturnType<type
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'type', TSKindId.PointerType))
 		currentHandle()?.admit?.(TSKindId.PointerType, [input], undefined, true);
 	return F.buildPointerType(
-		_resolve22(
+		_resolve21(
 			configFieldOr(input, 'type', () => input, TSKindId.PointerType),
 			'PointerType.type'
 		)
@@ -10391,7 +10676,7 @@ export function coerceToCallingConvention(
 	)
 		currentHandle()?.admit?.(TSKindId.CallingConvention, [input], undefined, true);
 	return F.buildCallingConvention(
-		_resolve23(
+		_resolve22(
 			configFieldOr(input, 'callingConventionArm', () => input, TSKindId.CallingConvention),
 			'CallingConvention.callingConventionArm'
 		)
@@ -10413,7 +10698,7 @@ export function coerceToFunctionPointerParameter(
 	}
 	currentHandle()?.admit?.(TSKindId.FunctionPointerParameter, [_cfg], undefined, true);
 	return F.buildFunctionPointerParameter({
-		operator: _resolve16(_cfg.operator, 'FunctionPointerParameter.operator'),
+		operator: _resolve23(_cfg.operator, 'FunctionPointerParameter.operator'),
 		type: _resolve24(_cfg.type, 'FunctionPointerParameter.type')
 	});
 }
@@ -10581,12 +10866,7 @@ export function coerceToForStatement(input: T.ForStatement.Loose): ReturnType<ty
 	}
 	currentHandle()?.admit?.(TSKindId.ForStatement, [_cfg], undefined, true);
 	return F.buildForStatement({
-		initializer:
-			Array.isArray(_cfg.initializer) && _cfg.initializer.length > 0
-				? coerceToForStatementConditionsInitializer(
-						...(_cfg.initializer as unknown as Parameters<typeof coerceToForStatementConditionsInitializer>)
-					)
-				: _resolve_for_statement_conditions_initializer(_cfg.initializer, 'ForStatement.initializer'),
+		initializers: _resolve28(_cfg.initializers, 'ForStatement.initializers'),
 		condition: _resolve_expression(_cfg.condition, 'ForStatement.condition'),
 		updates: listStorage<any>(_each(_cfg.updates, _resolve_expression, 'ForStatement.updates')),
 		body: _resolve_statement(_cfg.body, 'ForStatement.body')
@@ -10665,7 +10945,7 @@ export function coerceToSwitchSection(input: T.SwitchSection.Loose): ReturnType<
 	}
 	currentHandle()?.admit?.(TSKindId.SwitchSection, [_cfg], undefined, true);
 	return F.buildSwitchSection({
-		switchSectionCase: _resolve28(_cfg.switchSectionCase, 'SwitchSection.switchSectionCase'),
+		switchSectionCase: _resolve29(_cfg.switchSectionCase, 'SwitchSection.switchSectionCase'),
 		statements: listStorage<any>(_each(_cfg.statements, _resolve_statement, 'SwitchSection.statements'))
 	});
 }
@@ -10846,7 +11126,7 @@ export function coerceToUsingStatement(input: T.UsingStatement.Loose): ReturnTyp
 	currentHandle()?.admit?.(TSKindId.UsingStatement, [input], undefined, true);
 	return F.buildUsingStatement({
 		await: typeof input.await === 'string' ? true : input.await,
-		content: _resolve29(input.content, 'UsingStatement.content'),
+		resources: _resolve30(input.resources, 'UsingStatement.resources'),
 		body: _resolve_statement(input.body, 'UsingStatement.body')
 	});
 }
@@ -10863,7 +11143,7 @@ export function coerceToForeachStatement(input: T.ForeachStatement.Loose): Retur
 	currentHandle()?.admit?.(TSKindId.ForeachStatement, [input], undefined, true);
 	return F.buildForeachStatement({
 		await: typeof input.await === 'string' ? true : input.await,
-		content: _resolve30(input.content, 'ForeachStatement.content'),
+		target: _resolve31(input.target, 'ForeachStatement.target'),
 		right: _resolve_expression(input.right, 'ForeachStatement.right'),
 		body: _resolve_statement(input.body, 'ForeachStatement.body')
 	});
@@ -10935,7 +11215,7 @@ export function coerceToLocalDeclarationStatement(
 	return F.buildLocalDeclarationStatement({
 		await: typeof _cfg.await === 'string' ? true : _cfg.await,
 		using: typeof _cfg.using === 'string' ? true : _cfg.using,
-		modifiers: listStorage<any>(_each(_cfg.modifiers, _resolve_modifier, 'LocalDeclarationStatement.modifiers')),
+		const: typeof _cfg.const === 'string' ? true : _cfg.const,
 		variableDeclaration: _resolve_variable_declaration(
 			_cfg.variableDeclaration,
 			'LocalDeclarationStatement.variableDeclaration'
@@ -10956,8 +11236,8 @@ export function coerceToLocalFunctionStatement(
 	}
 	currentHandle()?.admit?.(TSKindId.LocalFunctionStatement, [input], undefined, true);
 	return F.buildLocalFunctionStatement({
-		attributeLists: _each(input.attributeLists, _resolve4, 'LocalFunctionStatement.attributeLists'),
-		modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'LocalFunctionStatement.modifiers')),
+		attributeLists: _each(input.attributeLists, _resolve5, 'LocalFunctionStatement.attributeLists'),
+		modifiers: _resolve_modifiers(input.modifiers, 'LocalFunctionStatement.modifiers'),
 		type: _resolve_type(input.type, 'LocalFunctionStatement.type'),
 		name: _resolve_identifier(input.name, 'LocalFunctionStatement.name'),
 		typeParameters:
@@ -10975,7 +11255,7 @@ export function coerceToLocalFunctionStatement(
 			_resolve_type_parameter_constraints_clause,
 			'LocalFunctionStatement.typeParameterConstraintsClauses'
 		),
-		body: _resolve9(input.body, 'LocalFunctionStatement.body')
+		body: _resolve10(input.body, 'LocalFunctionStatement.body')
 	});
 }
 
@@ -10995,7 +11275,7 @@ export function coerceToParenthesizedPatternWithDesignation(
 	currentHandle()?.admit?.(TSKindId.ParenthesizedPatternWithDesignation, [input], undefined, true);
 	return F.buildParenthesizedPatternWithDesignation({
 		pattern: _resolve_pattern(input.pattern, 'ParenthesizedPatternWithDesignation.pattern'),
-		variableDesignation: _resolve31(
+		variableDesignation: _resolve32(
 			input.variableDesignation,
 			'ParenthesizedPatternWithDesignation.variableDesignation'
 		)
@@ -11059,7 +11339,7 @@ export function coerceToVarPattern(input: T.VarPattern.Loose): ReturnType<typeof
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'variableDesignation', TSKindId.VarPattern))
 		currentHandle()?.admit?.(TSKindId.VarPattern, [input], undefined, true);
 	return F.buildVarPattern(
-		_resolve31(
+		_resolve32(
 			configFieldOr(input, 'variableDesignation', () => input, TSKindId.VarPattern),
 			'VarPattern.variableDesignation'
 		)
@@ -11125,7 +11405,7 @@ export function coerceToRecursivePattern(input?: T.RecursivePattern.Loose): Retu
 	}
 	currentHandle()?.admit?.(TSKindId.RecursivePattern, [input], undefined, true);
 	return F.buildRecursivePattern({
-		type: _resolve32(input?.type, 'RecursivePattern.type'),
+		type: _resolve33(input?.type, 'RecursivePattern.type'),
 		positionalPatternClause: _resolve_positional_pattern_clause(
 			input?.positionalPatternClause,
 			'RecursivePattern.positionalPatternClause'
@@ -11134,7 +11414,7 @@ export function coerceToRecursivePattern(input?: T.RecursivePattern.Loose): Retu
 			input?.propertyPatternClause,
 			'RecursivePattern.propertyPatternClause'
 		),
-		variableDesignation: _resolve31(input?.variableDesignation, 'RecursivePattern.variableDesignation')
+		variableDesignation: _resolve32(input?.variableDesignation, 'RecursivePattern.variableDesignation')
 	});
 }
 
@@ -11226,7 +11506,7 @@ export function coerceToRelationalPattern(
 	}
 	currentHandle()?.admit?.(TSKindId.RelationalPattern, [input], undefined, true);
 	return F.buildRelationalPattern({
-		operator: _resolve33(input.operator, 'RelationalPattern.operator'),
+		operator: _resolve34(input.operator, 'RelationalPattern.operator'),
 		expression: _resolve_expression(input.expression, 'RelationalPattern.expression')
 	});
 }
@@ -11294,8 +11574,8 @@ export function coerceToDeclarationPattern(
 	}
 	currentHandle()?.admit?.(TSKindId.DeclarationPattern, [input], undefined, true);
 	return F.buildDeclarationPattern({
-		type: _resolve34(input.type, 'DeclarationPattern.type'),
-		variableDesignation: _resolve31(input.variableDesignation, 'DeclarationPattern.variableDesignation')
+		type: _resolve35(input.type, 'DeclarationPattern.type'),
+		variableDesignation: _resolve32(input.variableDesignation, 'DeclarationPattern.variableDesignation')
 	});
 }
 
@@ -11311,7 +11591,7 @@ export function coerceToVariableDesignation(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.VariableDesignation))
 		currentHandle()?.admit?.(TSKindId.VariableDesignation, [input], undefined, true);
 	return F.buildVariableDesignation(
-		_resolve31(
+		_resolve32(
 			configFieldOr(input, 'content', () => input, TSKindId.VariableDesignation),
 			'VariableDesignation.content'
 		)
@@ -11339,7 +11619,7 @@ export function coerceToParenthesizedVariableDesignation(
 		)(...configArguments(input[0], 'variableDesignations'));
 	const _elems = restItems(input);
 	return F.buildParenthesizedVariableDesignation(
-		...listStorage<any>(_each(_elems, _resolve31, 'ParenthesizedVariableDesignation.variableDesignations'))
+		...listStorage<any>(_each(_elems, _resolve32, 'ParenthesizedVariableDesignation.variableDesignations'))
 	);
 }
 
@@ -11356,8 +11636,8 @@ export function coerceToAssignmentExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.AssignmentExpression, [input], undefined, true);
 	return F.buildAssignmentExpression({
-		left: _resolve35(input.left, 'AssignmentExpression.left'),
-		operator: _resolve36(input.operator, 'AssignmentExpression.operator'),
+		left: _resolve36(input.left, 'AssignmentExpression.left'),
+		operator: _resolve37(input.operator, 'AssignmentExpression.operator'),
 		right: _resolve_expression(input.right, 'AssignmentExpression.right')
 	});
 }
@@ -11374,44 +11654,8 @@ export function coerceToBinaryExpression(input: T.BinaryExpression.Loose): Retur
 	currentHandle()?.admit?.(TSKindId.BinaryExpression, [input], undefined, true);
 	return F.buildBinaryExpression({
 		left: _resolve_expression(input.left, 'BinaryExpression.left'),
-		operator: _resolve37(input.operator, 'BinaryExpression.operator'),
+		operator: _resolve38(input.operator, 'BinaryExpression.operator'),
 		right: _resolve_expression(input.right, 'BinaryExpression.right')
-	});
-}
-
-export function coerceToPostfixUnaryExpression<const I extends T.PostfixUnaryExpression.Loose>(
-	input: RefusingInput<I, T.PostfixUnaryExpression.Loose>
-): ReturnType<typeof F.buildPostfixUnaryExpression>;
-
-export function coerceToPostfixUnaryExpression(
-	input: T.PostfixUnaryExpression.Loose
-): ReturnType<typeof F.buildPostfixUnaryExpression> {
-	if (!_isLooseConfig<T.PostfixUnaryExpression.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.PostfixUnaryExpression, input);
-		return input as unknown as ReturnType<typeof F.buildPostfixUnaryExpression>;
-	}
-	currentHandle()?.admit?.(TSKindId.PostfixUnaryExpression, [input], undefined, true);
-	return F.buildPostfixUnaryExpression({
-		expression: _resolve38(input.expression, 'PostfixUnaryExpression.expression'),
-		operator: _resolve39(input.operator, 'PostfixUnaryExpression.operator')
-	});
-}
-
-export function coerceToPrefixUnaryExpression<const I extends T.PrefixUnaryExpression.Loose>(
-	input: RefusingInput<I, T.PrefixUnaryExpression.Loose>
-): ReturnType<typeof F.buildPrefixUnaryExpression>;
-
-export function coerceToPrefixUnaryExpression(
-	input: T.PrefixUnaryExpression.Loose
-): ReturnType<typeof F.buildPrefixUnaryExpression> {
-	if (!_isLooseConfig<T.PrefixUnaryExpression.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.PrefixUnaryExpression, input);
-		return input as unknown as ReturnType<typeof F.buildPrefixUnaryExpression>;
-	}
-	currentHandle()?.admit?.(TSKindId.PrefixUnaryExpression, [input], undefined, true);
-	return F.buildPrefixUnaryExpression({
-		operator: _resolve40(input.operator, 'PrefixUnaryExpression.operator'),
-		expression: _resolve_expression(input.expression, 'PrefixUnaryExpression.expression')
 	});
 }
 
@@ -11433,7 +11677,7 @@ export function coerceToPointerIndirectionExpression(
 	)
 		currentHandle()?.admit?.(TSKindId.PointerIndirectionExpression, [input], undefined, true);
 	return F.buildPointerIndirectionExpression(
-		_resolve41(
+		_resolve39(
 			configFieldOr(input, 'expression', () => input, TSKindId.PointerIndirectionExpression),
 			'PointerIndirectionExpression.expression'
 		)
@@ -11451,10 +11695,9 @@ export function coerceToQueryExpression(input: T.QueryExpression.Loose): ReturnT
 	}
 	currentHandle()?.admit?.(TSKindId.QueryExpression, [input], undefined, true);
 	return F.buildQueryExpression({
-		fromClause: _resolve_from_clause(input.fromClause, 'QueryExpression.fromClause'),
-		queryClauses: _each(input.queryClauses, _resolve42, 'QueryExpression.queryClauses'),
-		selectOrGroupClause: _resolve43(input.selectOrGroupClause, 'QueryExpression.selectOrGroupClause'),
-		queryBodyGroups: _each(input.queryBodyGroups, _resolve_query_body_group, 'QueryExpression.queryBodyGroups')
+		clauses: _each(input.clauses, _resolve40, 'QueryExpression.clauses'),
+		body: _resolve41(input.body, 'QueryExpression.body'),
+		continuations: _each(input.continuations, _resolve_query_continuation, 'QueryExpression.continuations')
 	});
 }
 
@@ -11616,24 +11859,6 @@ export function coerceToConditionalExpression(
 	});
 }
 
-export function coerceToConditionalAccessExpression<const I extends T.ConditionalAccessExpression.Loose>(
-	input: RefusingInput<I, T.ConditionalAccessExpression.Loose>
-): ReturnType<typeof F.buildConditionalAccessExpression>;
-
-export function coerceToConditionalAccessExpression(
-	input: T.ConditionalAccessExpression.Loose
-): ReturnType<typeof F.buildConditionalAccessExpression> {
-	if (!_isLooseConfig<T.ConditionalAccessExpression.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.ConditionalAccessExpression, input);
-		return input as unknown as ReturnType<typeof F.buildConditionalAccessExpression>;
-	}
-	currentHandle()?.admit?.(TSKindId.ConditionalAccessExpression, [input], undefined, true);
-	return F.buildConditionalAccessExpression({
-		condition: _resolve38(input.condition, 'ConditionalAccessExpression.condition'),
-		content: _resolve44(input.content, 'ConditionalAccessExpression.content')
-	});
-}
-
 export function coerceToAsExpression<const I extends T.AsExpression.Loose>(
 	input: RefusingInput<I, T.AsExpression.Loose>
 ): ReturnType<typeof F.buildAsExpression>;
@@ -11696,7 +11921,7 @@ export function coerceToCastExpression(input: T.CastExpression.Loose): ReturnTyp
 	currentHandle()?.admit?.(TSKindId.CastExpression, [input], undefined, true);
 	return F.buildCastExpression({
 		type: _resolve_type(input.type, 'CastExpression.type'),
-		value: _resolve45(input.value, 'CastExpression.value')
+		value: _resolve42(input.value, 'CastExpression.value')
 	});
 }
 
@@ -11731,7 +11956,7 @@ export function coerceToInvocationExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.InvocationExpression, [input], undefined, true);
 	return F.buildInvocationExpression({
-		function: _resolve38(input.function, 'InvocationExpression.function'),
+		function: _resolve43(input.function, 'InvocationExpression.function'),
 		arguments:
 			Array.isArray(input.arguments) && input.arguments.length > 0
 				? coerceToArgumentList(...(input.arguments as unknown as Parameters<typeof coerceToArgumentList>))
@@ -11853,7 +12078,7 @@ export function coerceToElementAccessExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.ElementAccessExpression, [input], undefined, true);
 	return F.buildElementAccessExpression({
-		expression: _resolve38(input.expression, 'ElementAccessExpression.expression'),
+		expression: _resolve43(input.expression, 'ElementAccessExpression.expression'),
 		subscript:
 			Array.isArray(input.subscript) && input.subscript.length > 0
 				? F.buildBracketedArgumentList(
@@ -11948,9 +12173,9 @@ export function coerceToMemberAccessExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.MemberAccessExpression, [input], undefined, true);
 	return F.buildMemberAccessExpression({
-		expression: _resolve46(input.expression, 'MemberAccessExpression.expression'),
-		operator: _resolve47(input.operator, 'MemberAccessExpression.operator'),
-		name: _resolve19(input.name, 'MemberAccessExpression.name')
+		expression: _resolve44(input.expression, 'MemberAccessExpression.expression'),
+		operator: _resolve45(input.operator, 'MemberAccessExpression.operator'),
+		name: _resolve18(input.name, 'MemberAccessExpression.name')
 	});
 }
 
@@ -11966,7 +12191,7 @@ export function coerceToMemberBindingExpression(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.MemberBindingExpression))
 		currentHandle()?.admit?.(TSKindId.MemberBindingExpression, [input], undefined, true);
 	return F.buildMemberBindingExpression(
-		_resolve19(
+		_resolve18(
 			configFieldOr(input, 'name', () => input, TSKindId.MemberBindingExpression),
 			'MemberBindingExpression.name'
 		)
@@ -12050,12 +12275,12 @@ export function coerceToLambdaExpression(input: T.LambdaExpression.Loose): Retur
 	}
 	currentHandle()?.admit?.(TSKindId.LambdaExpression, [input], undefined, true);
 	return F.buildLambdaExpression({
-		attributeLists: _each(input.attributeLists, _resolve4, 'LambdaExpression.attributeLists'),
+		attributeLists: _each(input.attributeLists, _resolve5, 'LambdaExpression.attributeLists'),
 		static: typeof input.static === 'string' ? true : input.static,
 		async: typeof input.async === 'string' ? true : input.async,
 		type: _resolve_type(input.type, 'LambdaExpression.type'),
-		parameters: _resolve48(input.parameters, 'LambdaExpression.parameters'),
-		body: _resolve49(input.body, 'LambdaExpression.body')
+		parameters: _resolve46(input.parameters, 'LambdaExpression.parameters'),
+		body: _resolve47(input.body, 'LambdaExpression.body')
 	});
 }
 
@@ -12169,22 +12394,23 @@ export function coerceToImplicitArrayCreationExpression(
 export function coerceToImplicitArrayCreationExpression(
 	input?: T.ImplicitArrayCreationExpression.Loose
 ): ReturnType<typeof F.buildImplicitArrayCreationExpression> {
-	let _cfg = input as T.ImplicitArrayCreationExpression.LooseConfig | undefined;
-	if (input !== undefined && !_isConfig(input)) {
-		if (isNodeOfKind(input, TSKindId.ImplicitArrayCreationExpression))
-			return input as unknown as ReturnType<typeof F.buildImplicitArrayCreationExpression>;
-		_cfg = { initializerExpression: input } as T.ImplicitArrayCreationExpression.LooseConfig | undefined;
+	if (!_isLooseConfig<T.ImplicitArrayCreationExpression.LooseConfig | undefined>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ImplicitArrayCreationExpression, input);
+		return input as unknown as ReturnType<typeof F.buildImplicitArrayCreationExpression>;
 	}
-	currentHandle()?.admit?.(TSKindId.ImplicitArrayCreationExpression, [_cfg], undefined, true);
+	currentHandle()?.admit?.(TSKindId.ImplicitArrayCreationExpression, [input], undefined, true);
 	return F.buildImplicitArrayCreationExpression({
-		commas: _cfg?.commas,
+		rank:
+			Array.isArray(input?.rank) && input?.rank.length > 0
+				? coerceToArrayRankSpecifier(...(input?.rank as unknown as Parameters<typeof coerceToArrayRankSpecifier>))
+				: _resolve_array_rank_specifier(input?.rank, 'ImplicitArrayCreationExpression.rank'),
 		initializerExpression:
-			Array.isArray(_cfg?.initializerExpression) && _cfg?.initializerExpression.length > 0
+			Array.isArray(input?.initializerExpression) && input?.initializerExpression.length > 0
 				? F.buildInitializerExpression(
-						coerceToExpressions(...(_cfg?.initializerExpression as unknown as Parameters<typeof coerceToExpressions>))
+						coerceToExpressions(...(input?.initializerExpression as unknown as Parameters<typeof coerceToExpressions>))
 					)
 				: _resolve_initializer_expression1(
-						_cfg?.initializerExpression,
+						input?.initializerExpression,
 						'ImplicitArrayCreationExpression.initializerExpression'
 					)
 	});
@@ -12317,7 +12543,7 @@ export function coerceToCollectionElement(
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CollectionElement))
 		currentHandle()?.admit?.(TSKindId.CollectionElement, [input], undefined, true);
 	return F.buildCollectionElement(
-		_resolve50(
+		_resolve48(
 			configFieldOr(input, 'content', () => input, TSKindId.CollectionElement),
 			'CollectionElement.content'
 		)
@@ -12640,26 +12866,24 @@ export function coerceToRangeExpression(input?: T.RangeExpression.Loose): Return
 	currentHandle()?.admit?.(TSKindId.RangeExpression, [input], undefined, true);
 	return F.buildRangeExpression({
 		expression1: _resolve_expression(input?.expression1, 'RangeExpression.expression1'),
-		expression2: _resolve41(input?.expression2, 'RangeExpression.expression2')
+		expression2: _resolve39(input?.expression2, 'RangeExpression.expression2')
 	});
 }
 
 export function coerceToTupleExpression<const A extends T.TupleExpression.LooseArgs>(
-	...args: RefusingInput<A, T.TupleExpression.LooseArgs | ShadowedTextsAt<T.TupleExpression, 'arguments'>>
+	...args: RefusingInput<A, T.TupleExpression.LooseArgs | ShadowedTextsAt<T.TupleExpression, 'elements'>>
 ): ReturnType<typeof F.buildTupleExpression>;
 
 export function coerceToTupleExpression(
 	...input: T.TupleExpression.LooseArgs
 ): ReturnType<typeof F.buildTupleExpression> {
 	currentHandle()?.admit?.(TSKindId.TupleExpression, input, undefined, true);
-	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TupleExpression))
-		return input[0] as unknown as ReturnType<typeof F.buildTupleExpression>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'arguments', TSKindId.TupleExpression))
+	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.TupleExpression))
 		return (coerceToTupleExpression as (...args: readonly unknown[]) => ReturnType<typeof F.buildTupleExpression>)(
-			...configArguments(input[0], 'arguments')
+			...configArguments(input[0], 'elements')
 		);
 	const _elems = restItems(input);
-	return F.buildTupleExpression(..._each(_elems, _resolve_argument, 'TupleExpression.arguments'));
+	return F.buildTupleExpression(...listStorage<any>(_each(_elems, _resolve49, 'TupleExpression.elements')));
 }
 
 export function coerceToNullLiteral(_input?: T.NullLiteral.Loose): typeof F.buildNullLiteral {
@@ -12676,7 +12900,7 @@ export function coerceToCharacterLiteral(input: T.CharacterLiteral.Loose): Retur
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CharacterLiteral))
 		currentHandle()?.admit?.(TSKindId.CharacterLiteral, [input], undefined, true);
 	return F.buildCharacterLiteral(
-		_resolve51(
+		_resolve50(
 			configFieldOr(input, 'content', () => input, TSKindId.CharacterLiteral),
 			'CharacterLiteral.content'
 		)
@@ -12710,7 +12934,7 @@ export function coerceToStringLiteral(input?: T.StringLiteral.Loose): ReturnType
 	}
 	currentHandle()?.admit?.(TSKindId.StringLiteral, [input], undefined, true);
 	return F.buildStringLiteral({
-		elements: _each(input?.elements, _resolve52, 'StringLiteral.elements'),
+		elements: _each(input?.elements, _resolve51, 'StringLiteral.elements'),
 		stringLiteralEncoding: _resolve_string_literal_encoding(
 			input?.stringLiteralEncoding,
 			'StringLiteral.stringLiteralEncoding'
@@ -12762,8 +12986,8 @@ export function coerceToVerbatimStringLiteral(
 		return _lexed_verbatim_string_literal(input) ?? _refuse(input, 'VerbatimStringLiteral', 'the text of its kind');
 	const _cfg = input as T.VerbatimStringLiteral.LooseConfig;
 	return F.buildVerbatimStringLiteral({
-		content: _resolve53(_cfg.content, 'VerbatimStringLiteral.content'),
-		content3: _resolve53(_cfg.content3, 'VerbatimStringLiteral.content3')
+		content: _resolve52(_cfg.content, 'VerbatimStringLiteral.content'),
+		content3: _resolve52(_cfg.content3, 'VerbatimStringLiteral.content3')
 	});
 }
 
@@ -12825,10 +13049,10 @@ export function coerceToPreprocIf(input: T.PreprocIf.Loose): ReturnType<typeof F
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocIf, [input], undefined, true);
 	return F.buildPreprocIf({
-		condition: _resolve54(input.condition, 'PreprocIf.condition'),
+		condition: _resolve53(input.condition, 'PreprocIf.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocIf.preprocIfText2'),
 		declarations: _each(input.declarations, _resolve_declaration, 'PreprocIf.declarations'),
-		alternative: _resolve55(input.alternative, 'PreprocIf.alternative')
+		alternative: _resolve54(input.alternative, 'PreprocIf.alternative')
 	});
 }
 
@@ -12871,10 +13095,10 @@ export function coerceToPreprocElif(input: T.PreprocElif.Loose): ReturnType<type
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocElif, [input], undefined, true);
 	return F.buildPreprocElif({
-		condition: _resolve54(input.condition, 'PreprocElif.condition'),
+		condition: _resolve53(input.condition, 'PreprocElif.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocElif.preprocIfText2'),
 		declarations: _each(input.declarations, _resolve_declaration, 'PreprocElif.declarations'),
-		alternative: _resolve55(input.alternative, 'PreprocElif.alternative')
+		alternative: _resolve54(input.alternative, 'PreprocElif.alternative')
 	});
 }
 
@@ -12891,10 +13115,10 @@ export function coerceToPreprocIfInTopLevel(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocIfInTopLevel, [input], undefined, true);
 	return F.buildPreprocIfInTopLevel({
-		condition: _resolve54(input.condition, 'PreprocIfInTopLevel.condition'),
+		condition: _resolve53(input.condition, 'PreprocIfInTopLevel.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocIfInTopLevel.preprocIfText2'),
-		elements: listStorage<any>(_each(input.elements, _resolve56, 'PreprocIfInTopLevel.elements')),
-		alternative: _resolve57(input.alternative, 'PreprocIfInTopLevel.alternative')
+		elements: listStorage<any>(_each(input.elements, _resolve55, 'PreprocIfInTopLevel.elements')),
+		alternative: _resolve56(input.alternative, 'PreprocIfInTopLevel.alternative')
 	});
 }
 
@@ -12913,7 +13137,7 @@ export function coerceToPreprocElseInTopLevel(
 			coerceToPreprocElseInTopLevel as (...args: readonly unknown[]) => ReturnType<typeof F.buildPreprocElseInTopLevel>
 		)(...configArguments(input[0], 'elements'));
 	const _elems = restItems(input);
-	return F.buildPreprocElseInTopLevel(...listStorage<any>(_each(_elems, _resolve56, 'PreprocElseInTopLevel.elements')));
+	return F.buildPreprocElseInTopLevel(...listStorage<any>(_each(_elems, _resolve55, 'PreprocElseInTopLevel.elements')));
 }
 
 export function coerceToPreprocElifInTopLevel<const I extends T.PreprocElifInTopLevel.Loose>(
@@ -12929,10 +13153,10 @@ export function coerceToPreprocElifInTopLevel(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocElifInTopLevel, [input], undefined, true);
 	return F.buildPreprocElifInTopLevel({
-		condition: _resolve54(input.condition, 'PreprocElifInTopLevel.condition'),
+		condition: _resolve53(input.condition, 'PreprocElifInTopLevel.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocElifInTopLevel.preprocIfText2'),
-		elements: listStorage<any>(_each(input.elements, _resolve56, 'PreprocElifInTopLevel.elements')),
-		alternative: _resolve57(input.alternative, 'PreprocElifInTopLevel.alternative')
+		elements: listStorage<any>(_each(input.elements, _resolve55, 'PreprocElifInTopLevel.elements')),
+		alternative: _resolve56(input.alternative, 'PreprocElifInTopLevel.alternative')
 	});
 }
 
@@ -12949,10 +13173,10 @@ export function coerceToPreprocIfInExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocIfInExpression, [input], undefined, true);
 	return F.buildPreprocIfInExpression({
-		condition: _resolve54(input.condition, 'PreprocIfInExpression.condition'),
+		condition: _resolve53(input.condition, 'PreprocIfInExpression.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocIfInExpression.preprocIfText2'),
 		expression: _resolve_expression(input.expression, 'PreprocIfInExpression.expression'),
-		alternative: _resolve58(input.alternative, 'PreprocIfInExpression.alternative')
+		alternative: _resolve57(input.alternative, 'PreprocIfInExpression.alternative')
 	});
 }
 
@@ -12995,10 +13219,10 @@ export function coerceToPreprocElifInExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocElifInExpression, [input], undefined, true);
 	return F.buildPreprocElifInExpression({
-		condition: _resolve54(input.condition, 'PreprocElifInExpression.condition'),
+		condition: _resolve53(input.condition, 'PreprocElifInExpression.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocElifInExpression.preprocIfText2'),
 		expression: _resolve_expression(input.expression, 'PreprocElifInExpression.expression'),
-		alternative: _resolve58(input.alternative, 'PreprocElifInExpression.alternative')
+		alternative: _resolve57(input.alternative, 'PreprocElifInExpression.alternative')
 	});
 }
 
@@ -13015,13 +13239,13 @@ export function coerceToPreprocIfInEnumMemberDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocIfInEnumMemberDeclaration, [input], undefined, true);
 	return F.buildPreprocIfInEnumMemberDeclaration({
-		condition: _resolve54(input.condition, 'PreprocIfInEnumMemberDeclaration.condition'),
+		condition: _resolve53(input.condition, 'PreprocIfInEnumMemberDeclaration.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocIfInEnumMemberDeclaration.preprocIfText2'),
 		enumMemberDeclaration: _resolve_enum_member_declaration(
 			input.enumMemberDeclaration,
 			'PreprocIfInEnumMemberDeclaration.enumMemberDeclaration'
 		),
-		alternative: _resolve59(input.alternative, 'PreprocIfInEnumMemberDeclaration.alternative')
+		alternative: _resolve58(input.alternative, 'PreprocIfInEnumMemberDeclaration.alternative')
 	});
 }
 
@@ -13066,7 +13290,7 @@ export function coerceToPreprocElifInEnumMemberDeclaration(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocElifInEnumMemberDeclaration, [input], undefined, true);
 	return F.buildPreprocElifInEnumMemberDeclaration({
-		condition: _resolve54(input.condition, 'PreprocElifInEnumMemberDeclaration.condition'),
+		condition: _resolve53(input.condition, 'PreprocElifInEnumMemberDeclaration.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(
 			input.preprocIfText2,
 			'PreprocElifInEnumMemberDeclaration.preprocIfText2'
@@ -13075,7 +13299,7 @@ export function coerceToPreprocElifInEnumMemberDeclaration(
 			input.enumMemberDeclaration,
 			'PreprocElifInEnumMemberDeclaration.enumMemberDeclaration'
 		),
-		alternative: _resolve59(input.alternative, 'PreprocElifInEnumMemberDeclaration.alternative')
+		alternative: _resolve58(input.alternative, 'PreprocElifInEnumMemberDeclaration.alternative')
 	});
 }
 
@@ -13092,24 +13316,26 @@ export function coerceToPreprocIfInAttributeList(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocIfInAttributeList, [input], undefined, true);
 	return F.buildPreprocIfInAttributeList({
-		condition: _resolve54(input.condition, 'PreprocIfInAttributeList.condition'),
+		condition: _resolve53(input.condition, 'PreprocIfInAttributeList.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocIfInAttributeList.preprocIfText2'),
 		attributeList: _resolve_attribute_list(input.attributeList, 'PreprocIfInAttributeList.attributeList'),
-		alternative: _resolve60(input.alternative, 'PreprocIfInAttributeList.alternative')
+		alternative: _resolve59(input.alternative, 'PreprocIfInAttributeList.alternative')
 	});
 }
 
-export function coerceToPreprocElseInAttributeList<const I extends T.PreprocElseInAttributeList.Loose | undefined>(
-	input: RefusingInput<I, T.PreprocElseInAttributeList.Loose>
+export function coerceToPreprocElseInAttributeList<const I extends T.PreprocElseInAttributeList.Loose>(
+	...input: [input?: I, ...options: [options?: T.AttributeList.Options]] &
+		RefuseUndeclared<I, T.PreprocElseInAttributeList.Loose>
 ): ReturnType<typeof F.buildPreprocElseInAttributeList>;
 
 export function coerceToPreprocElseInAttributeList(
-	input?: undefined
-): ReturnType<typeof F.buildPreprocElseInAttributeList>;
-
-export function coerceToPreprocElseInAttributeList(
-	input?: T.PreprocElseInAttributeList.Loose
+	input?: T.PreprocElseInAttributeList.Loose,
+	...options: [options?: T.AttributeList.Options]
 ): ReturnType<typeof F.buildPreprocElseInAttributeList> {
+	if (input !== undefined && isNodeOfKind(input, TSKindId.PreprocElseInAttributeList) && options[0] !== undefined)
+		throw new TypeError(
+			'PreprocElseInAttributeList: a built node carries its own options; pass them when the node is built'
+		);
 	if (input !== undefined && isNodeOfKind(input, TSKindId.PreprocElseInAttributeList))
 		return input as unknown as ReturnType<typeof F.buildPreprocElseInAttributeList>;
 	if (
@@ -13117,11 +13343,22 @@ export function coerceToPreprocElseInAttributeList(
 		isWrapperConfig(input, 'attributeList', TSKindId.PreprocElseInAttributeList)
 	)
 		currentHandle()?.admit?.(TSKindId.PreprocElseInAttributeList, [input], undefined, true);
+	const _rawChild = configFieldOr(input, 'attributeList', () => input, TSKindId.PreprocElseInAttributeList);
+	const _child = Array.isArray(_rawChild) && _rawChild.length === 0 ? undefined : _rawChild;
+	if (_child === undefined && options[0] !== undefined)
+		throw new TypeError(
+			'PreprocElseInAttributeList: options were given with no attributeList; they belong to the node that attributeList builds'
+		);
+	if (_child !== undefined && isNodeOfKind(_child, TSKindId.AttributeList) && options[0] !== undefined)
+		throw new TypeError(
+			'PreprocElseInAttributeList: a built node carries its own options; pass them when the node is built'
+		);
 	return F.buildPreprocElseInAttributeList(
-		_resolve_attribute_list(
-			configFieldOr(input, 'attributeList', () => input, TSKindId.PreprocElseInAttributeList),
-			'PreprocElseInAttributeList.attributeList'
-		)
+		_child === undefined
+			? undefined
+			: options[0] === undefined
+				? _resolve_attribute_list(_child, 'PreprocElseInAttributeList.attributeList')
+				: coerceToAttributeList(_child as never, options[0])
 	);
 }
 
@@ -13138,10 +13375,10 @@ export function coerceToPreprocElifInAttributeList(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocElifInAttributeList, [input], undefined, true);
 	return F.buildPreprocElifInAttributeList({
-		condition: _resolve54(input.condition, 'PreprocElifInAttributeList.condition'),
+		condition: _resolve53(input.condition, 'PreprocElifInAttributeList.condition'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocElifInAttributeList.preprocIfText2'),
 		attributeList: _resolve_attribute_list(input.attributeList, 'PreprocElifInAttributeList.attributeList'),
-		alternative: _resolve60(input.alternative, 'PreprocElifInAttributeList.alternative')
+		alternative: _resolve59(input.alternative, 'PreprocElifInAttributeList.alternative')
 	});
 }
 
@@ -13170,7 +13407,7 @@ export function coerceToPreprocParenthesizedExpression(
 	)
 		currentHandle()?.admit?.(TSKindId.PreprocParenthesizedExpression, [input], undefined, true);
 	return F.buildPreprocParenthesizedExpression(
-		_resolve54(
+		_resolve53(
 			configFieldOr(input, 'preprocExpression', () => input, TSKindId.PreprocParenthesizedExpression),
 			'PreprocParenthesizedExpression.preprocExpression'
 		)
@@ -13185,7 +13422,7 @@ export function coerceToUnaryExpression(input: T.UnaryExpression.Loose): ReturnT
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'argument', TSKindId.UnaryExpression))
 		currentHandle()?.admit?.(TSKindId.UnaryExpression, [input], undefined, true);
 	return F.buildUnaryExpression(
-		_resolve54(
+		_resolve53(
 			configFieldOr(input, 'argument', () => input, TSKindId.UnaryExpression),
 			'UnaryExpression.argument'
 		)
@@ -13205,9 +13442,9 @@ export function coerceToPreprocBinaryExpression(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocBinaryExpression, [input], undefined, true);
 	return F.buildPreprocBinaryExpression({
-		left: _resolve54(input.left, 'PreprocBinaryExpression.left'),
-		operator: _resolve61(input.operator, 'PreprocBinaryExpression.operator'),
-		right: _resolve54(input.right, 'PreprocBinaryExpression.right')
+		left: _resolve53(input.left, 'PreprocBinaryExpression.left'),
+		operator: _resolve60(input.operator, 'PreprocBinaryExpression.operator'),
+		right: _resolve53(input.right, 'PreprocBinaryExpression.right')
 	});
 }
 
@@ -13254,7 +13491,7 @@ export function coerceToPreprocLine(input: T.PreprocLine.Loose): ReturnType<type
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocLine, [input], undefined, true);
 	return F.buildPreprocLine({
-		content: _resolve62(input.content, 'PreprocLine.content'),
+		content: _resolve61(input.content, 'PreprocLine.content'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocLine.preprocIfText2')
 	});
 }
@@ -13270,7 +13507,7 @@ export function coerceToPreprocPragma(input: T.PreprocPragma.Loose): ReturnType<
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocPragma, [input], undefined, true);
 	return F.buildPreprocPragma({
-		content: _resolve63(input.content, 'PreprocPragma.content'),
+		content: _resolve62(input.content, 'PreprocPragma.content'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocPragma.preprocIfText2')
 	});
 }
@@ -13286,8 +13523,8 @@ export function coerceToPreprocNullable(input: T.PreprocNullable.Loose): ReturnT
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocNullable, [input], undefined, true);
 	return F.buildPreprocNullable({
-		setting: _resolve64(input.setting, 'PreprocNullable.setting'),
-		target: _resolve65(input.target, 'PreprocNullable.target'),
+		setting: _resolve63(input.setting, 'PreprocNullable.setting'),
+		target: _resolve64(input.target, 'PreprocNullable.target'),
 		preprocIfText2: _resolve_preproc_if_text2(input.preprocIfText2, 'PreprocNullable.preprocIfText2')
 	});
 }
@@ -13368,7 +13605,7 @@ export function coerceToShebangDirective(input: T.ShebangDirective.Loose): Retur
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.ShebangDirective))
 		currentHandle()?.admit?.(TSKindId.ShebangDirective, [input], undefined, true);
 	return F.buildShebangDirective(
-		_resolve53(
+		_resolve52(
 			configFieldOr(
 				input,
 				'content',
@@ -13449,7 +13686,7 @@ export function coerceToCommentArm1(input: T.CommentArm1.Loose): ReturnType<type
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm1))
 		currentHandle()?.admit?.(TSKindId.CommentArm1, [input], undefined, true);
 	return F.buildCommentArm1(
-		_resolve53(
+		_resolve52(
 			configFieldOr(
 				input,
 				'content',
@@ -13474,7 +13711,7 @@ export function coerceToCommentArm2(input: T.CommentArm2.Loose): ReturnType<type
 	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'content', TSKindId.CommentArm2))
 		currentHandle()?.admit?.(TSKindId.CommentArm2, [input], undefined, true);
 	return F.buildCommentArm2(
-		_resolve53(
+		_resolve52(
 			configFieldOr(
 				input,
 				'content',
@@ -13485,41 +13722,6 @@ export function coerceToCommentArm2(input: T.CommentArm2.Loose): ReturnType<type
 			'CommentArm2.content'
 		)
 	);
-}
-
-export function coerceToAttributes<const A extends T.Attributes.LooseArgs>(
-	...args: RefusingInput<A, T.Attributes.LooseArgs>
-): ReturnType<typeof F.buildAttributes>;
-
-export function coerceToAttributes(...input: T.Attributes.LooseArgs): ReturnType<typeof F.buildAttributes> {
-	currentHandle()?.admit?.(TSKindId.Attributes, input, undefined, true);
-	let options = {} as { delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken };
-	let _rest: readonly unknown[] = input;
-	if (_isConfig(_rest[0]) && !('$type' in _rest[0])) {
-		const { delimiter: _0, ..._strays } = _rest[0];
-		if (Object.keys(_strays).length === 0) {
-			options = _rest[0] as typeof options;
-			_rest = _rest.slice(1);
-		}
-	}
-	if (_rest.length === 1 && isNodeOfKind(_rest[0], TSKindId.Attributes)) {
-		let _node = _rest[0] as { readonly $with: { delimiter(value: unknown): typeof _node } };
-		if (options.delimiter !== undefined) _node = _node.$with.delimiter(options.delimiter);
-		return _node as unknown as ReturnType<typeof F.buildAttributes>;
-	}
-	if (_rest.length === 1 && _isConfig(_rest[0])) {
-		const { $type: _tag = TSKindId.Attributes, items: _items, delimiter: _own0, ..._strays } = _rest[0];
-		if (_tag === TSKindId.Attributes && ('items' in _rest[0] || Object.keys(_strays).length === 0)) {
-			if (_own0 !== undefined && options.delimiter !== undefined)
-				throw new TypeError('attributes: delimiter given twice, in the options and in the config');
-			return (coerceToAttributes as (...args: readonly unknown[]) => ReturnType<typeof F.buildAttributes>)(
-				{ delimiter: _own0 === undefined ? options.delimiter : _own0 },
-				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
-			);
-		}
-	}
-	const _elems = restItems(_rest);
-	return F.buildAttributes(options, ..._each(_elems, _item_attributes, 'Attributes.items'));
 }
 
 export function coerceToEnumMemberDeclarationListElements<
@@ -13574,7 +13776,7 @@ export function coerceToEnumMemberDeclarationListElements(
 	const _elems = restItems(_rest);
 	return F.buildEnumMemberDeclarationListElements(
 		options,
-		..._each(_elems, _resolve66, 'EnumMemberDeclarationListElements.items')
+		..._each(_elems, _resolve65, 'EnumMemberDeclarationListElements.items')
 	);
 }
 
@@ -13610,34 +13812,7 @@ export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<t
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildArguments(options, ..._each(_elems, _item_arguments, 'Arguments.items'));
-}
-
-export function coerceToForStatementConditionsInitializer<
-	const A extends T.ForStatementConditionsInitializer.LooseArgs
->(
-	...args: RefusingInput<
-		A,
-		T.ForStatementConditionsInitializer.LooseArgs | ShadowedTextsAt<T.ForStatementConditionsInitializer, 'contents'>
-	>
-): ReturnType<typeof F.buildForStatementConditionsInitializer>;
-
-export function coerceToForStatementConditionsInitializer(
-	...input: T.ForStatementConditionsInitializer.LooseArgs
-): ReturnType<typeof F.buildForStatementConditionsInitializer> {
-	currentHandle()?.admit?.(TSKindId.ForStatementConditionsInitializer, input, undefined, true);
-	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ForStatementConditionsInitializer))
-		return input[0] as unknown as ReturnType<typeof F.buildForStatementConditionsInitializer>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.ForStatementConditionsInitializer))
-		return (
-			coerceToForStatementConditionsInitializer as (
-				...args: readonly unknown[]
-			) => ReturnType<typeof F.buildForStatementConditionsInitializer>
-		)(...configArguments(input[0], 'contents'));
-	const _elems = restItems(input);
-	return F.buildForStatementConditionsInitializer(
-		...listStorage<any>(_each(_elems, _resolve67, 'ForStatementConditionsInitializer.contents'))
-	);
+	return F.buildArguments(options, ..._each(_elems, _resolve_argument, 'Arguments.items'));
 }
 
 export function coerceToListPatternElements<const A extends T.ListPatternElements.LooseArgs>(
@@ -13676,7 +13851,7 @@ export function coerceToListPatternElements(
 		}
 	}
 	const _elems = restItems(_rest);
-	return F.buildListPatternElements(options, ..._each(_elems, _resolve68, 'ListPatternElements.items'));
+	return F.buildListPatternElements(options, ..._each(_elems, _resolve66, 'ListPatternElements.items'));
 }
 
 export function coerceToSubpatterns<const A extends T.Subpatterns.LooseArgs>(
@@ -13809,7 +13984,7 @@ export function coerceToAnonymousObjectMemberDeclarators(
 	const _elems = restItems(_rest);
 	return F.buildAnonymousObjectMemberDeclarators(
 		options,
-		..._each(_elems, _resolve69, 'AnonymousObjectMemberDeclarators.items')
+		..._each(_elems, _resolve67, 'AnonymousObjectMemberDeclarators.items')
 	);
 }
 
@@ -13978,8 +14153,8 @@ export function coerceToPreprocPragmaArm1(
 	}
 	currentHandle()?.admit?.(TSKindId.PreprocPragmaArm1, [_cfg], undefined, true);
 	return F.buildPreprocPragmaArm1({
-		operator: _resolve70(_cfg.operator, 'PreprocPragmaArm1.operator'),
-		elements: _each(_cfg.elements, _resolve71, 'PreprocPragmaArm1.elements')
+		operator: _resolve68(_cfg.operator, 'PreprocPragmaArm1.operator'),
+		elements: _each(_cfg.elements, _resolve69, 'PreprocPragmaArm1.elements')
 	});
 }
 
@@ -14001,24 +14176,6 @@ export function coerceToPreprocPragmaArm2(
 		fileName: _resolve_string_literal1(input?.fileName, 'PreprocPragmaArm2.fileName') ?? F.buildStringLiteral(),
 		guid: _resolve_string_literal1(input?.guid, 'PreprocPragmaArm2.guid') ?? F.buildStringLiteral(),
 		checksum: _resolve_string_literal1(input?.checksum, 'PreprocPragmaArm2.checksum') ?? F.buildStringLiteral()
-	});
-}
-
-export function coerceToAttributeArgumentArm<const I extends T.AttributeArgumentArm.Loose>(
-	input: RefusingInput<I, T.AttributeArgumentArm.Loose>
-): ReturnType<typeof F.buildAttributeArgumentArm>;
-
-export function coerceToAttributeArgumentArm(
-	input: T.AttributeArgumentArm.Loose
-): ReturnType<typeof F.buildAttributeArgumentArm> {
-	if (!_isLooseConfig<T.AttributeArgumentArm.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.AttributeArgumentArm, input);
-		return input as unknown as ReturnType<typeof F.buildAttributeArgumentArm>;
-	}
-	currentHandle()?.admit?.(TSKindId.AttributeArgumentArm, [input], undefined, true);
-	return F.buildAttributeArgumentArm({
-		name: _resolve_identifier(input.name, 'AttributeArgumentArm.name'),
-		operator: _resolve72(input.operator, 'AttributeArgumentArm.operator')
 	});
 }
 
@@ -14062,7 +14219,7 @@ export function coerceToCallingConventionArm(
 			coerceToCallingConventionArm as (...args: readonly unknown[]) => ReturnType<typeof F.buildCallingConventionArm>
 		)(...configArguments(input[0], 'elements'));
 	const _elems = restItems(input);
-	return F.buildCallingConventionArm(...listStorage<any>(_each(_elems, _resolve73, 'CallingConventionArm.elements')));
+	return F.buildCallingConventionArm(...listStorage<any>(_each(_elems, _resolve70, 'CallingConventionArm.elements')));
 }
 
 export function coerceToForeachStatementInitializerArm<const I extends T.ForeachStatementInitializerArm.Loose>(
@@ -14079,43 +14236,27 @@ export function coerceToForeachStatementInitializerArm(
 	currentHandle()?.admit?.(TSKindId.ForeachStatementInitializerArm, [input], undefined, true);
 	return F.buildForeachStatementInitializerArm({
 		type: _resolve_type(input.type, 'ForeachStatementInitializerArm.type'),
-		left: _resolve74(input.left, 'ForeachStatementInitializerArm.left')
+		left: _resolve71(input.left, 'ForeachStatementInitializerArm.left')
 	});
 }
 
-export function coerceToSubpatternArm<const I extends T.SubpatternArm.Loose | undefined>(
-	input: RefusingInput<I, T.SubpatternArm.Loose>
+export function coerceToSubpatternArm<const I extends T.SubpatternArm.Loose>(
+	input: RefusingInput<
+		I,
+		T.SubpatternArm.Loose | RefusedWordsAt<T.SubpatternArm, 'member'> | ShadowedTextsAt<T.SubpatternArm, 'member'>
+	>
 ): ReturnType<typeof F.buildSubpatternArm>;
 
-export function coerceToSubpatternArm(input?: undefined): ReturnType<typeof F.buildSubpatternArm>;
-
-export function coerceToSubpatternArm(input?: T.SubpatternArm.Loose): ReturnType<typeof F.buildSubpatternArm> {
-	if (!_isLooseConfig<T.SubpatternArm.LooseConfig | undefined>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.SubpatternArm, input);
-		return input as unknown as ReturnType<typeof F.buildSubpatternArm>;
-	}
-	currentHandle()?.admit?.(TSKindId.SubpatternArm, [input], undefined, true);
-	return F.buildSubpatternArm({
-		expression: _resolve_expression(input?.expression, 'SubpatternArm.expression'),
-		identifier: _resolve_identifier(input?.identifier, 'SubpatternArm.identifier')
-	});
-}
-
-export function coerceToQueryBodyGroup<const I extends T.QueryBodyGroup.Loose>(
-	input: RefusingInput<I, T.QueryBodyGroup.Loose>
-): ReturnType<typeof F.buildQueryBodyGroup>;
-
-export function coerceToQueryBodyGroup(input: T.QueryBodyGroup.Loose): ReturnType<typeof F.buildQueryBodyGroup> {
-	if (!_isLooseConfig<T.QueryBodyGroup.LooseConfig>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.QueryBodyGroup, input);
-		return input as unknown as ReturnType<typeof F.buildQueryBodyGroup>;
-	}
-	currentHandle()?.admit?.(TSKindId.QueryBodyGroup, [input], undefined, true);
-	return F.buildQueryBodyGroup({
-		identifier: _resolve_identifier(input.identifier, 'QueryBodyGroup.identifier'),
-		queryClauses: _each(input.queryClauses, _resolve42, 'QueryBodyGroup.queryClauses'),
-		selectOrGroupClause: _resolve43(input.selectOrGroupClause, 'QueryBodyGroup.selectOrGroupClause')
-	});
+export function coerceToSubpatternArm(input: T.SubpatternArm.Loose): ReturnType<typeof F.buildSubpatternArm> {
+	if (isNodeOfKind(input, TSKindId.SubpatternArm)) return input as unknown as ReturnType<typeof F.buildSubpatternArm>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'member', TSKindId.SubpatternArm))
+		currentHandle()?.admit?.(TSKindId.SubpatternArm, [input], undefined, true);
+	return F.buildSubpatternArm(
+		_resolve72(
+			configFieldOr(input, 'member', () => input, TSKindId.SubpatternArm),
+			'SubpatternArm.member'
+		)
+	);
 }
 
 export function coerceToAnonymousObjectMemberDeclaratorArm<const I extends T.AnonymousObjectMemberDeclaratorArm.Loose>(
@@ -14151,6 +14292,129 @@ export function coerceToSlicePattern(input: T.SlicePattern.Loose): ReturnType<ty
 		_resolve_pattern(
 			configFieldOr(input, 'pattern', () => input, TSKindId.SlicePattern),
 			'SlicePattern.pattern'
+		)
+	);
+}
+
+export function coerceToNamedArgument<const I extends T.NamedArgument.Loose>(
+	input: RefusingInput<I, T.NamedArgument.Loose>
+): ReturnType<typeof F.buildNamedArgument>;
+
+export function coerceToNamedArgument(input: T.NamedArgument.Loose): ReturnType<typeof F.buildNamedArgument> {
+	if (!_isLooseConfig<T.NamedArgument.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.NamedArgument, input);
+		return input as unknown as ReturnType<typeof F.buildNamedArgument>;
+	}
+	currentHandle()?.admit?.(TSKindId.NamedArgument, [input], undefined, true);
+	return F.buildNamedArgument({
+		name: _resolve_identifier(input.name, 'NamedArgument.name'),
+		value: _resolve73(input.value, 'NamedArgument.value')
+	});
+}
+
+export function coerceToReferenceArgument<const I extends T.ReferenceArgument.Loose>(
+	input: RefusingInput<I, T.ReferenceArgument.Loose>
+): ReturnType<typeof F.buildReferenceArgument>;
+
+export function coerceToReferenceArgument(
+	input: T.ReferenceArgument.Loose
+): ReturnType<typeof F.buildReferenceArgument> {
+	if (!_isLooseConfig<T.ReferenceArgument.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ReferenceArgument, input);
+		return input as unknown as ReturnType<typeof F.buildReferenceArgument>;
+	}
+	currentHandle()?.admit?.(TSKindId.ReferenceArgument, [input], undefined, true);
+	return F.buildReferenceArgument({
+		mode: _resolve23(input.mode, 'ReferenceArgument.mode'),
+		value: _resolve74(input.value, 'ReferenceArgument.value')
+	});
+}
+
+export function coerceToNamedAttributeArgument<const I extends T.NamedAttributeArgument.Loose>(
+	input: RefusingInput<I, T.NamedAttributeArgument.Loose>
+): ReturnType<typeof F.buildNamedAttributeArgument>;
+
+export function coerceToNamedAttributeArgument(
+	input: T.NamedAttributeArgument.Loose
+): ReturnType<typeof F.buildNamedAttributeArgument> {
+	if (!_isLooseConfig<T.NamedAttributeArgument.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.NamedAttributeArgument, input);
+		return input as unknown as ReturnType<typeof F.buildNamedAttributeArgument>;
+	}
+	currentHandle()?.admit?.(TSKindId.NamedAttributeArgument, [input], undefined, true);
+	return F.buildNamedAttributeArgument({
+		name: _resolve_identifier(input.name, 'NamedAttributeArgument.name'),
+		value: _resolve_expression(input.value, 'NamedAttributeArgument.value')
+	});
+}
+
+export function coerceToPositionalAttributeArgument<const I extends T.PositionalAttributeArgument.Loose>(
+	input: RefusingInput<I, T.PositionalAttributeArgument.Loose>
+): ReturnType<typeof F.buildPositionalAttributeArgument>;
+
+export function coerceToPositionalAttributeArgument(
+	input: T.PositionalAttributeArgument.Loose
+): ReturnType<typeof F.buildPositionalAttributeArgument> {
+	if (!_isLooseConfig<T.PositionalAttributeArgument.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.PositionalAttributeArgument, input);
+		return input as unknown as ReturnType<typeof F.buildPositionalAttributeArgument>;
+	}
+	currentHandle()?.admit?.(TSKindId.PositionalAttributeArgument, [input], undefined, true);
+	return F.buildPositionalAttributeArgument({
+		name: _resolve_identifier(input.name, 'PositionalAttributeArgument.name'),
+		value: _resolve_expression(input.value, 'PositionalAttributeArgument.value')
+	});
+}
+
+export function coerceToModifiers<const I extends T.Modifiers.Loose>(
+	input: RefusingInput<I, T.Modifiers.Loose>
+): ReturnType<typeof F.buildModifiers>;
+
+export function coerceToModifiers(input: T.Modifiers.Loose): ReturnType<typeof F.buildModifiers> {
+	if (!_isLooseConfig<T.Modifiers.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.Modifiers, input);
+		return input as unknown as ReturnType<typeof F.buildModifiers>;
+	}
+	currentHandle()?.admit?.(TSKindId.Modifiers, [input], undefined, true);
+	return F.buildModifiers({
+		elements: input.elements
+	});
+}
+
+export function coerceToQueryContinuation<const I extends T.QueryContinuation.Loose>(
+	input: RefusingInput<I, T.QueryContinuation.Loose>
+): ReturnType<typeof F.buildQueryContinuation>;
+
+export function coerceToQueryContinuation(
+	input: T.QueryContinuation.Loose
+): ReturnType<typeof F.buildQueryContinuation> {
+	if (!_isLooseConfig<T.QueryContinuation.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.QueryContinuation, input);
+		return input as unknown as ReturnType<typeof F.buildQueryContinuation>;
+	}
+	currentHandle()?.admit?.(TSKindId.QueryContinuation, [input], undefined, true);
+	return F.buildQueryContinuation({
+		name: _resolve_identifier(input.name, 'QueryContinuation.name'),
+		clauses: _each(input.clauses, _resolve40, 'QueryContinuation.clauses'),
+		body: _resolve41(input.body, 'QueryContinuation.body')
+	});
+}
+
+export function coerceToUsingDirectiveNamespace<const I extends T.UsingDirectiveNamespace.Loose>(
+	input: RefusingInput<I, T.UsingDirectiveNamespace.Loose>
+): ReturnType<typeof F.buildUsingDirectiveNamespace>;
+
+export function coerceToUsingDirectiveNamespace(
+	input: T.UsingDirectiveNamespace.Loose
+): ReturnType<typeof F.buildUsingDirectiveNamespace> {
+	if (isNodeOfKind(input, TSKindId.UsingDirectiveNamespace))
+		return input as unknown as ReturnType<typeof F.buildUsingDirectiveNamespace>;
+	if (currentHandle()?.admit !== undefined && isWrapperConfig(input, 'name', TSKindId.UsingDirectiveNamespace))
+		currentHandle()?.admit?.(TSKindId.UsingDirectiveNamespace, [input], undefined, true);
+	return F.buildUsingDirectiveNamespace(
+		_resolve3(
+			configFieldOr(input, 'name', () => input, TSKindId.UsingDirectiveNamespace),
+			'UsingDirectiveNamespace.name'
 		)
 	);
 }
@@ -14221,18 +14485,25 @@ export function coerceToSwitchStatementTuple(
 	});
 }
 
-export function coerceToTypeParameterConstraintClass<const I extends T.TypeParameterConstraintClass.Loose>(
+export function coerceToTypeParameterConstraintClass<const I extends T.TypeParameterConstraintClass.Loose | undefined>(
 	input: RefusingInput<I, T.TypeParameterConstraintClass.Loose>
 ): ReturnType<typeof F.buildTypeParameterConstraintClass>;
 
 export function coerceToTypeParameterConstraintClass(
-	input: T.TypeParameterConstraintClass.Loose
+	input?: undefined
+): ReturnType<typeof F.buildTypeParameterConstraintClass>;
+
+export function coerceToTypeParameterConstraintClass(
+	input?: T.TypeParameterConstraintClass.Loose
 ): ReturnType<typeof F.buildTypeParameterConstraintClass> {
-	if (typeof input !== 'string') {
+	if (!_isLooseConfig<T.TypeParameterConstraintClass.LooseConfig | undefined>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.TypeParameterConstraintClass, input);
 		return input as unknown as ReturnType<typeof F.buildTypeParameterConstraintClass>;
 	}
-	return F.buildTypeParameterConstraintClass(input as Parameters<typeof F.buildTypeParameterConstraintClass>[0]);
+	currentHandle()?.admit?.(TSKindId.TypeParameterConstraintClass, [input], undefined, true);
+	return F.buildTypeParameterConstraintClass({
+		nullable: typeof input?.nullable === 'string' ? true : input?.nullable
+	});
 }
 
 export function coerceToTypeParameterConstraintStruct(
@@ -14307,8 +14578,8 @@ export function coerceToIntegerLiteralDecimal(
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
 				? numberText(10, '', _cfg.content)
-				: _resolve53(_cfg.content, 'IntegerLiteralDecimal.content'),
-		suffix: _resolve53(_cfg.suffix, 'IntegerLiteralDecimal.suffix')
+				: _resolve52(_cfg.content, 'IntegerLiteralDecimal.content'),
+		suffix: _resolve52(_cfg.suffix, 'IntegerLiteralDecimal.suffix')
 	});
 }
 
@@ -14336,12 +14607,12 @@ export function coerceToIntegerLiteralHex(
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralHex.LooseConfig;
 	return F.buildIntegerLiteralHex({
-		radixPrefix: _resolve53(_cfg.radixPrefix, 'IntegerLiteralHex.radixPrefix'),
+		radixPrefix: _resolve52(_cfg.radixPrefix, 'IntegerLiteralHex.radixPrefix'),
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
 				? numberText(16, '', _cfg.content)
-				: _resolve53(_cfg.content, 'IntegerLiteralHex.content'),
-		suffix: _resolve53(_cfg.suffix, 'IntegerLiteralHex.suffix')
+				: _resolve52(_cfg.content, 'IntegerLiteralHex.content'),
+		suffix: _resolve52(_cfg.suffix, 'IntegerLiteralHex.suffix')
 	});
 }
 
@@ -14369,12 +14640,12 @@ export function coerceToIntegerLiteralBinary(
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralBinary.LooseConfig;
 	return F.buildIntegerLiteralBinary({
-		radixPrefix: _resolve53(_cfg.radixPrefix, 'IntegerLiteralBinary.radixPrefix'),
+		radixPrefix: _resolve52(_cfg.radixPrefix, 'IntegerLiteralBinary.radixPrefix'),
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
 				? numberText(2, '', _cfg.content)
-				: _resolve53(_cfg.content, 'IntegerLiteralBinary.content'),
-		suffix: _resolve53(_cfg.suffix, 'IntegerLiteralBinary.suffix')
+				: _resolve52(_cfg.content, 'IntegerLiteralBinary.content'),
+		suffix: _resolve52(_cfg.suffix, 'IntegerLiteralBinary.suffix')
 	});
 }
 
@@ -14408,18 +14679,18 @@ export function coerceToRealLiteralPoint(input: T.RealLiteralPoint.Loose): Retur
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
 				? numberText(10, '', _cfg.integer)
-				: _resolve53(_cfg.integer, 'RealLiteralPoint.integer'),
+				: _resolve52(_cfg.integer, 'RealLiteralPoint.integer'),
 		fraction:
 			typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
 				? numberText(10, '', _cfg.fraction)
-				: _resolve53(_cfg.fraction, 'RealLiteralPoint.fraction'),
-		marker: _resolve53(_cfg.marker, 'RealLiteralPoint.marker'),
-		exponentSign: _resolve53(_cfg.exponentSign, 'RealLiteralPoint.exponentSign'),
+				: _resolve52(_cfg.fraction, 'RealLiteralPoint.fraction'),
+		marker: _resolve52(_cfg.marker, 'RealLiteralPoint.marker'),
+		exponentSign: _resolve52(_cfg.exponentSign, 'RealLiteralPoint.exponentSign'),
 		exponent:
 			typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 				? numberText(10, '', _cfg.exponent)
-				: _resolve53(_cfg.exponent, 'RealLiteralPoint.exponent'),
-		suffix: _resolve53(_cfg.suffix, 'RealLiteralPoint.suffix')
+				: _resolve52(_cfg.exponent, 'RealLiteralPoint.exponent'),
+		suffix: _resolve52(_cfg.suffix, 'RealLiteralPoint.suffix')
 	});
 }
 
@@ -14454,14 +14725,14 @@ export function coerceToRealLiteralLeadingPoint(
 		fraction:
 			typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
 				? numberText(10, '', _cfg.fraction)
-				: _resolve53(_cfg.fraction, 'RealLiteralLeadingPoint.fraction'),
-		marker: _resolve53(_cfg.marker, 'RealLiteralLeadingPoint.marker'),
-		exponentSign: _resolve53(_cfg.exponentSign, 'RealLiteralLeadingPoint.exponentSign'),
+				: _resolve52(_cfg.fraction, 'RealLiteralLeadingPoint.fraction'),
+		marker: _resolve52(_cfg.marker, 'RealLiteralLeadingPoint.marker'),
+		exponentSign: _resolve52(_cfg.exponentSign, 'RealLiteralLeadingPoint.exponentSign'),
 		exponent:
 			typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 				? numberText(10, '', _cfg.exponent)
-				: _resolve53(_cfg.exponent, 'RealLiteralLeadingPoint.exponent'),
-		suffix: _resolve53(_cfg.suffix, 'RealLiteralLeadingPoint.suffix')
+				: _resolve52(_cfg.exponent, 'RealLiteralLeadingPoint.exponent'),
+		suffix: _resolve52(_cfg.suffix, 'RealLiteralLeadingPoint.suffix')
 	});
 }
 
@@ -14496,14 +14767,14 @@ export function coerceToRealLiteralScientific(
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
 				? numberText(10, '', _cfg.integer)
-				: _resolve53(_cfg.integer, 'RealLiteralScientific.integer'),
-		marker: _resolve53(_cfg.marker, 'RealLiteralScientific.marker'),
-		exponentSign: _resolve53(_cfg.exponentSign, 'RealLiteralScientific.exponentSign'),
+				: _resolve52(_cfg.integer, 'RealLiteralScientific.integer'),
+		marker: _resolve52(_cfg.marker, 'RealLiteralScientific.marker'),
+		exponentSign: _resolve52(_cfg.exponentSign, 'RealLiteralScientific.exponentSign'),
 		exponent:
 			typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 				? numberText(10, '', _cfg.exponent)
-				: _resolve53(_cfg.exponent, 'RealLiteralScientific.exponent'),
-		suffix: _resolve53(_cfg.suffix, 'RealLiteralScientific.suffix')
+				: _resolve52(_cfg.exponent, 'RealLiteralScientific.exponent'),
+		suffix: _resolve52(_cfg.suffix, 'RealLiteralScientific.suffix')
 	});
 }
 
@@ -14534,8 +14805,8 @@ export function coerceToRealLiteralSuffixed(
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
 				? numberText(10, '', _cfg.content)
-				: _resolve53(_cfg.content, 'RealLiteralSuffixed.content'),
-		suffix: _resolve53(_cfg.suffix, 'RealLiteralSuffixed.suffix')
+				: _resolve52(_cfg.content, 'RealLiteralSuffixed.content'),
+		suffix: _resolve52(_cfg.suffix, 'RealLiteralSuffixed.suffix')
 	});
 }
 
@@ -14626,6 +14897,110 @@ export function coerceToInterpolatedStringExpressionRaw(
 	});
 }
 
+export function coerceToPostfixUnaryExpressionUpdate<const I extends T.PostfixUnaryExpressionUpdate.Loose>(
+	input: RefusingInput<I, T.PostfixUnaryExpressionUpdate.Loose>
+): ReturnType<typeof F.buildPostfixUnaryExpressionUpdate>;
+
+export function coerceToPostfixUnaryExpressionUpdate(
+	input: T.PostfixUnaryExpressionUpdate.Loose
+): ReturnType<typeof F.buildPostfixUnaryExpressionUpdate> {
+	if (!_isLooseConfig<T.PostfixUnaryExpressionUpdate.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.PostfixUnaryExpressionUpdate, input);
+		return input as unknown as ReturnType<typeof F.buildPostfixUnaryExpressionUpdate>;
+	}
+	currentHandle()?.admit?.(TSKindId.PostfixUnaryExpressionUpdate, [input], undefined, true);
+	return F.buildPostfixUnaryExpressionUpdate({
+		expression: _resolve43(input.expression, 'PostfixUnaryExpressionUpdate.expression'),
+		operator: _resolve79(input.operator, 'PostfixUnaryExpressionUpdate.operator')
+	});
+}
+
+export function coerceToPostfixUnaryExpressionNonNull<const I extends T.PostfixUnaryExpressionNonNull.Loose>(
+	input: RefusingInput<
+		I,
+		| T.PostfixUnaryExpressionNonNull.Loose
+		| RefusedWordsAt<T.PostfixUnaryExpressionNonNull, 'expression'>
+		| ShadowedTextsAt<T.PostfixUnaryExpressionNonNull, 'expression'>
+	>
+): ReturnType<typeof F.buildPostfixUnaryExpressionNonNull>;
+
+export function coerceToPostfixUnaryExpressionNonNull(
+	input: T.PostfixUnaryExpressionNonNull.Loose
+): ReturnType<typeof F.buildPostfixUnaryExpressionNonNull> {
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'expression', TSKindId.PostfixUnaryExpressionNonNull)
+	)
+		currentHandle()?.admit?.(TSKindId.PostfixUnaryExpressionNonNull, [input], undefined, true);
+	return F.buildPostfixUnaryExpressionNonNull(
+		_resolve43(
+			configFieldOr(input, 'expression', () => input, TSKindId.PostfixUnaryExpressionNonNull),
+			'PostfixUnaryExpressionNonNull.expression'
+		)
+	);
+}
+
+export function coerceToPrefixUnaryExpressionOperator<const I extends T.PrefixUnaryExpressionOperator.Loose>(
+	input: RefusingInput<I, T.PrefixUnaryExpressionOperator.Loose>
+): ReturnType<typeof F.buildPrefixUnaryExpressionOperator>;
+
+export function coerceToPrefixUnaryExpressionOperator(
+	input: T.PrefixUnaryExpressionOperator.Loose
+): ReturnType<typeof F.buildPrefixUnaryExpressionOperator> {
+	if (!_isLooseConfig<T.PrefixUnaryExpressionOperator.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.PrefixUnaryExpressionOperator, input);
+		return input as unknown as ReturnType<typeof F.buildPrefixUnaryExpressionOperator>;
+	}
+	currentHandle()?.admit?.(TSKindId.PrefixUnaryExpressionOperator, [input], undefined, true);
+	return F.buildPrefixUnaryExpressionOperator({
+		operator: _resolve80(input.operator, 'PrefixUnaryExpressionOperator.operator'),
+		expression: _resolve_expression(input.expression, 'PrefixUnaryExpressionOperator.expression')
+	});
+}
+
+export function coerceToPrefixUnaryExpressionUpdate<const I extends T.PrefixUnaryExpressionUpdate.Loose>(
+	input: RefusingInput<I, T.PrefixUnaryExpressionUpdate.Loose>
+): ReturnType<typeof F.buildPrefixUnaryExpressionUpdate>;
+
+export function coerceToPrefixUnaryExpressionUpdate(
+	input: T.PrefixUnaryExpressionUpdate.Loose
+): ReturnType<typeof F.buildPrefixUnaryExpressionUpdate> {
+	if (!_isLooseConfig<T.PrefixUnaryExpressionUpdate.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.PrefixUnaryExpressionUpdate, input);
+		return input as unknown as ReturnType<typeof F.buildPrefixUnaryExpressionUpdate>;
+	}
+	currentHandle()?.admit?.(TSKindId.PrefixUnaryExpressionUpdate, [input], undefined, true);
+	return F.buildPrefixUnaryExpressionUpdate({
+		operator: _resolve79(input.operator, 'PrefixUnaryExpressionUpdate.operator'),
+		expression: _resolve_expression(input.expression, 'PrefixUnaryExpressionUpdate.expression')
+	});
+}
+
+export function coerceToPrefixUnaryExpressionReference<const I extends T.PrefixUnaryExpressionReference.Loose>(
+	input: RefusingInput<
+		I,
+		| T.PrefixUnaryExpressionReference.Loose
+		| RefusedWordsAt<T.PrefixUnaryExpressionReference, 'expression'>
+		| ShadowedTextsAt<T.PrefixUnaryExpressionReference, 'expression'>
+	>
+): ReturnType<typeof F.buildPrefixUnaryExpressionReference>;
+
+export function coerceToPrefixUnaryExpressionReference(
+	input: T.PrefixUnaryExpressionReference.Loose
+): ReturnType<typeof F.buildPrefixUnaryExpressionReference> {
+	if (
+		currentHandle()?.admit !== undefined &&
+		isWrapperConfig(input, 'expression', TSKindId.PrefixUnaryExpressionReference)
+	)
+		currentHandle()?.admit?.(TSKindId.PrefixUnaryExpressionReference, [input], undefined, true);
+	return F.buildPrefixUnaryExpressionReference(
+		_resolve_expression(
+			configFieldOr(input, 'expression', () => input, TSKindId.PrefixUnaryExpressionReference),
+			'PrefixUnaryExpressionReference.expression'
+		)
+	);
+}
+
 export function coerceToYieldStatementReturn<const I extends T.YieldStatementReturn.Loose>(
 	input: RefusingInput<
 		I,
@@ -14678,8 +15053,8 @@ export function coerceToEnumDeclarationWithBody(
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithBody, [input], undefined, true);
 	return F.buildEnumDeclarationWithBody(
 		{
-			attributeLists: _each(input.attributeLists, _resolve4, 'EnumDeclarationWithBody.attributeLists'),
-			modifiers: listStorage<any>(_each(input.modifiers, _resolve_modifier, 'EnumDeclarationWithBody.modifiers')),
+			attributeLists: _each(input.attributeLists, _resolve5, 'EnumDeclarationWithBody.attributeLists'),
+			modifiers: _resolve_modifiers(input.modifiers, 'EnumDeclarationWithBody.modifiers'),
 			name: _resolve_identifier(input.name, 'EnumDeclarationWithBody.name'),
 			baseList:
 				Array.isArray(input.baseList) && input.baseList.length > 0
@@ -14713,8 +15088,8 @@ export function coerceToEnumDeclarationWithoutBody(
 	}
 	currentHandle()?.admit?.(TSKindId.EnumDeclarationWithoutBody, [_cfg], undefined, true);
 	return F.buildEnumDeclarationWithoutBody({
-		attributeLists: _each(_cfg.attributeLists, _resolve4, 'EnumDeclarationWithoutBody.attributeLists'),
-		modifiers: listStorage<any>(_each(_cfg.modifiers, _resolve_modifier, 'EnumDeclarationWithoutBody.modifiers')),
+		attributeLists: _each(_cfg.attributeLists, _resolve5, 'EnumDeclarationWithoutBody.attributeLists'),
+		modifiers: _resolve_modifiers(_cfg.modifiers, 'EnumDeclarationWithoutBody.modifiers'),
 		name: _resolve_identifier(_cfg.name, 'EnumDeclarationWithoutBody.name'),
 		baseList:
 			Array.isArray(_cfg.baseList) && _cfg.baseList.length > 0
@@ -14768,43 +15143,53 @@ export function coerceToDeclarationListBodyWithoutBody(
 	return F.buildDeclarationListBodyWithoutBody;
 }
 
-export function coerceToTypeArgumentListUnbound(): T.EmptyTypeArgumentListUnbound;
+export function coerceToConditionalAccessExpressionMember<const I extends T.ConditionalAccessExpressionMember.Loose>(
+	input: RefusingInput<I, T.ConditionalAccessExpressionMember.Loose>
+): ReturnType<typeof F.buildConditionalAccessExpressionMember>;
 
-export function coerceToTypeArgumentListUnbound<const I extends T.TypeArgumentListUnbound.Loose | undefined>(
-	input: RefusingInput<I, T.TypeArgumentListUnbound.Loose>
-): ReturnType<typeof F.buildTypeArgumentListUnbound>;
-
-export function coerceToTypeArgumentListUnbound(input?: undefined): ReturnType<typeof F.buildTypeArgumentListUnbound>;
-
-export function coerceToTypeArgumentListUnbound(
-	input?: T.TypeArgumentListUnbound.Loose
-): ReturnType<typeof F.buildTypeArgumentListUnbound> {
-	if (!_isLooseConfig<T.TypeArgumentListUnbound.LooseConfig | undefined>(input)) {
-		currentHandle()?.admitOwn?.(TSKindId.TypeArgumentListUnbound, input);
-		return input as unknown as ReturnType<typeof F.buildTypeArgumentListUnbound>;
+export function coerceToConditionalAccessExpressionMember(
+	input: T.ConditionalAccessExpressionMember.Loose
+): ReturnType<typeof F.buildConditionalAccessExpressionMember> {
+	if (!_isLooseConfig<T.ConditionalAccessExpressionMember.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConditionalAccessExpressionMember, input);
+		return input as unknown as ReturnType<typeof F.buildConditionalAccessExpressionMember>;
 	}
-	currentHandle()?.admit?.(TSKindId.TypeArgumentListUnbound, [input], undefined, true);
-	return F.buildTypeArgumentListUnbound({
-		commas: input?.commas
+	currentHandle()?.admit?.(TSKindId.ConditionalAccessExpressionMember, [input], undefined, true);
+	return F.buildConditionalAccessExpressionMember({
+		condition: _resolve43(input.condition, 'ConditionalAccessExpressionMember.condition'),
+		memberBindingExpression: _resolve_member_binding_expression(
+			input.memberBindingExpression,
+			'ConditionalAccessExpressionMember.memberBindingExpression'
+		)
 	});
 }
 
-export function coerceToTypeArgumentListBound<const A extends T.TypeArgumentListBound.LooseArgs>(
-	...args: RefusingInput<A, T.TypeArgumentListBound.LooseArgs | ShadowedTextsAt<T.TypeArgumentListBound, 'types'>>
-): ReturnType<typeof F.buildTypeArgumentListBound>;
+export function coerceToConditionalAccessExpressionSubscript<
+	const I extends T.ConditionalAccessExpressionSubscript.Loose
+>(
+	input: RefusingInput<I, T.ConditionalAccessExpressionSubscript.Loose>
+): ReturnType<typeof F.buildConditionalAccessExpressionSubscript>;
 
-export function coerceToTypeArgumentListBound(
-	...input: T.TypeArgumentListBound.LooseArgs
-): ReturnType<typeof F.buildTypeArgumentListBound> {
-	currentHandle()?.admit?.(TSKindId.TypeArgumentListBound, input, undefined, true);
-	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeArgumentListBound))
-		return input[0] as unknown as ReturnType<typeof F.buildTypeArgumentListBound>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.TypeArgumentListBound))
-		return (
-			coerceToTypeArgumentListBound as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeArgumentListBound>
-		)(...configArguments(input[0], 'types'));
-	const _elems = restItems(input);
-	return F.buildTypeArgumentListBound(...listStorage<any>(_each(_elems, _resolve_type, 'TypeArgumentListBound.types')));
+export function coerceToConditionalAccessExpressionSubscript(
+	input: T.ConditionalAccessExpressionSubscript.Loose
+): ReturnType<typeof F.buildConditionalAccessExpressionSubscript> {
+	if (!_isLooseConfig<T.ConditionalAccessExpressionSubscript.LooseConfig>(input)) {
+		currentHandle()?.admitOwn?.(TSKindId.ConditionalAccessExpressionSubscript, input);
+		return input as unknown as ReturnType<typeof F.buildConditionalAccessExpressionSubscript>;
+	}
+	currentHandle()?.admit?.(TSKindId.ConditionalAccessExpressionSubscript, [input], undefined, true);
+	return F.buildConditionalAccessExpressionSubscript({
+		condition: _resolve43(input.condition, 'ConditionalAccessExpressionSubscript.condition'),
+		elementBindingExpression:
+			Array.isArray(input.elementBindingExpression) && input.elementBindingExpression.length > 0
+				? F.buildElementBindingExpression(
+						coerceToArguments(...(input.elementBindingExpression as unknown as Parameters<typeof coerceToArguments>))
+					)
+				: _resolve_element_binding_expression(
+						input.elementBindingExpression,
+						'ConditionalAccessExpressionSubscript.elementBindingExpression'
+					)
+	});
 }
 
 export function coerceToRecordBaseNames<const A extends T.RecordBaseNames.LooseArgs>(

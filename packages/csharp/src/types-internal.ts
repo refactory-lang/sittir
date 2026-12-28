@@ -18,8 +18,6 @@ import type {
 	RefType,
 	TupleType,
 	AssignmentExpression,
-	PostfixUnaryExpression,
-	PrefixUnaryExpression,
 	PointerIndirectionExpression,
 	FromClause,
 	JoinClause,
@@ -28,7 +26,6 @@ import type {
 	WhereClause,
 	GroupClause,
 	SelectClause,
-	ConditionalAccessExpression,
 	CastExpression,
 	CheckedExpression,
 	InvocationExpression,
@@ -55,20 +52,12 @@ import type {
 	StackallocExpression,
 	TupleExpression,
 	CharacterLiteral,
-	VerbatimStringLiteral,
 	PreprocIfInTopLevel,
 	PreprocIfInAttributeList,
 	PreprocParenthesizedExpression,
 	UnaryExpression,
 	PreprocBinaryExpression,
 	AnonymousObjectMemberDeclaratorArm,
-	IntegerLiteralDecimal,
-	IntegerLiteralHex,
-	IntegerLiteralBinary,
-	RealLiteralPoint,
-	RealLiteralLeadingPoint,
-	RealLiteralScientific,
-	RealLiteralSuffixed,
 	ImplicitType,
 	PredefinedType,
 	BooleanLiteral,
@@ -78,12 +67,13 @@ import type {
 	BaseKeyword,
 	TypeDeclaration,
 	Expression,
+	PostfixUnaryExpression,
+	PrefixUnaryExpression,
+	ConditionalAccessExpression,
 	InterpolatedStringExpression,
 	Literal,
 	IntegerLiteral,
 	EscapeSequence,
-	BoundByKindId,
-	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
@@ -338,40 +328,12 @@ export namespace PatternType {
 	export type Kind = '_pattern_type';
 }
 
-export interface FoldFacts {
-	readonly nodes: BoundByKindId;
-	readonly scalars: LeafScalarMap;
-	readonly slots: {
-		readonly [TSKindId.Argument]: {
-			readonly name: {
-				readonly texts: {};
-				readonly leaf: Identifier;
-			};
-			readonly content: {
-				readonly texts: {
-					readonly null: TSKindId.NullLiteral;
-					readonly true: TSKindId.TrueKeyword;
-					readonly false: TSKindId.FalseKeyword;
-				};
-				readonly leaf:
-					| Identifier
-					| IntegerLiteralDecimal
-					| IntegerLiteralHex
-					| IntegerLiteralBinary
-					| RealLiteralPoint
-					| RealLiteralLeadingPoint
-					| RealLiteralScientific
-					| RealLiteralSuffixed
-					| VerbatimStringLiteral;
-			};
-		};
-	};
-}
-
 export interface SubBuilderRowKind {
 	comment: TSKindId.CommentArm1;
 	'comment.arm1': TSKindId.CommentArm1;
 	'comment.arm2': TSKindId.CommentArm2;
+	'conditionalAccessExpression.member': TSKindId.ConditionalAccessExpressionMember;
+	'conditionalAccessExpression.subscript': TSKindId.ConditionalAccessExpressionSubscript;
 	'declaration.class': TSKindId.ClassDeclaration;
 	'declaration.constructor': TSKindId.ConstructorDeclaration;
 	'declaration.conversionOperator': TSKindId.ConversionOperatorDeclaration;
@@ -427,6 +389,12 @@ export interface SubBuilderRowKind {
 	'pattern.relational': TSKindId.RelationalPattern;
 	'pattern.type': TSKindId.TypePattern;
 	'pattern.var': TSKindId.VarPattern;
+	'postfixUnaryExpression.nonNull': TSKindId.PostfixUnaryExpressionNonNull;
+	'postfixUnaryExpression.update': TSKindId.PostfixUnaryExpressionUpdate;
+	prefixUnaryExpression: TSKindId.PrefixUnaryExpressionOperator;
+	'prefixUnaryExpression.operator': TSKindId.PrefixUnaryExpressionOperator;
+	'prefixUnaryExpression.reference': TSKindId.PrefixUnaryExpressionReference;
+	'prefixUnaryExpression.update': TSKindId.PrefixUnaryExpressionUpdate;
 	realLiteral: TSKindId.RealLiteralPoint;
 	'realLiteral.leadingPoint': TSKindId.RealLiteralLeadingPoint;
 	'realLiteral.point': TSKindId.RealLiteralPoint;
@@ -470,8 +438,6 @@ export interface SubBuilderRowKind {
 	'tuplePatternElement.discard': TSKindId.Discard;
 	'tuplePatternElement.identifier': TSKindId.Identifier;
 	'tuplePatternElement.tuplePattern': TSKindId.TuplePattern;
-	'typeArgumentList.bound': TSKindId.TypeArgumentListBound;
-	'typeArgumentList.unbound': TSKindId.TypeArgumentListUnbound;
 	'typeDeclaration.class': TSKindId.ClassDeclaration;
 	'typeDeclaration.delegate': TSKindId.DelegateDeclaration;
 	'typeDeclaration.enum.withBody': TSKindId.EnumDeclarationWithBody;

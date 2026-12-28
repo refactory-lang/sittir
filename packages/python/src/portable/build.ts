@@ -90367,7 +90367,10 @@ const declaration_member_accessor_getter$380 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDeclaration({
-		name: declaration_member_accessor_getter$380_name(input.name),
+		name:
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.name')
+				: declaration_member_accessor_getter$380_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.member.accessor.getter.typeParameters',
 			typeParameters$first,
@@ -90423,7 +90426,10 @@ const declaration_member_accessor_setter$380 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDeclaration({
-		name: declaration_member_accessor_setter$380_name(input.name),
+		name:
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.name')
+				: declaration_member_accessor_setter$380_name(input.name),
 		typeParameters: holdsNone(
 			'declaration.member.accessor.setter.typeParameters',
 			typeParameters$first,

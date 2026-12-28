@@ -187415,11 +187415,13 @@ const declaration_member_accessor_getter$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter$485_name(input.name)
-				: declaration_member_accessor_getter$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter$485_name(input.name)
+					: declaration_member_accessor_getter$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187447,11 +187449,13 @@ const declaration_member_accessor_getter_private$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_private$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_private$485_name(input.name)
-				: declaration_member_accessor_getter_private$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_private$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_private$485_name(input.name)
+					: declaration_member_accessor_getter_private$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_private$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.private.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187479,7 +187483,11 @@ const declaration_member_accessor_getter_private_name$485 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_getter_private_name$485_name(input.name)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.private_name.name')
+				: declaration_member_accessor_getter_private_name$485_name(input.name)
+		),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_private_name$485_type(input.type),
 		body: holdsNone(
 			'declaration.member.accessor.getter.private_name.statements',
@@ -187511,11 +187519,13 @@ const declaration_member_accessor_getter_protected$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_protected$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_protected$485_name(input.name)
-				: declaration_member_accessor_getter_protected$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_protected$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_protected$485_name(input.name)
+					: declaration_member_accessor_getter_protected$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_protected$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.protected.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187544,11 +187554,13 @@ const declaration_member_accessor_getter_public$485 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_public$485_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_public$485_name(input.name)
-				: declaration_member_accessor_getter_public$485_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_public$485_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_public$485_name(input.name)
+					: declaration_member_accessor_getter_public$485_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_public$485_type(input.type),
 		body: holdsNone('declaration.member.accessor.getter.public.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
@@ -187575,11 +187587,13 @@ const declaration_member_accessor_getter_signature$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature$488_name(input.name)
-				: declaration_member_accessor_getter_signature$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature$488_name(input.name)
+					: declaration_member_accessor_getter_signature$488_name(input.name),
 		type: input.type === undefined ? undefined : declaration_member_accessor_getter_signature$488_type(input.type),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -187599,11 +187613,13 @@ const declaration_member_accessor_getter_signature_abstract$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract$494_name(input.name),
 		type:
 			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_abstract$494_type(input.type),
 		override: (input.$modifiers ?? []).includes('override')
@@ -187627,11 +187643,13 @@ const declaration_member_accessor_getter_signature_abstract_private$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract_private$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract_private$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract_private$494_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187658,11 +187676,13 @@ const declaration_member_accessor_getter_signature_abstract_protected$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract_protected$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract_protected$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract_protected$494_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187689,11 +187709,13 @@ const declaration_member_accessor_getter_signature_abstract_public$494 = (
 	);
 	return b.abstractMethodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_abstract_public$494_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name)
-				: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.abstract.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_abstract_public$494_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name)
+					: declaration_member_accessor_getter_signature_abstract_public$494_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187716,11 +187738,13 @@ const declaration_member_accessor_getter_signature_private$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_private$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_private$488_name(input.name)
-				: declaration_member_accessor_getter_signature_private$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_private$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_private$488_name(input.name)
+					: declaration_member_accessor_getter_signature_private$488_name(input.name),
 		type:
 			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_private$488_type(input.type),
 		accessibilityModifier: 53,
@@ -187745,7 +187769,11 @@ const declaration_member_accessor_getter_signature_private_name$488 = (
 		['override', 'static']
 	);
 	return b.methodSignatureGetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_getter_signature_private_name$488_name(input.name)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.private_name.name')
+				: declaration_member_accessor_getter_signature_private_name$488_name(input.name)
+		),
 		type:
 			input.type === undefined
 				? undefined
@@ -187768,11 +187796,13 @@ const declaration_member_accessor_getter_signature_protected$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_protected$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_protected$488_name(input.name)
-				: declaration_member_accessor_getter_signature_protected$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_protected$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_protected$488_name(input.name)
+					: declaration_member_accessor_getter_signature_protected$488_name(input.name),
 		type:
 			input.type === undefined
 				? undefined
@@ -187796,11 +187826,13 @@ const declaration_member_accessor_getter_signature_public$488 = (
 	);
 	return b.methodSignatureGetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_getter_signature_public$488_name$computedPropertyName(input.name)
-					: declaration_member_accessor_getter_signature_public$488_name(input.name)
-				: declaration_member_accessor_getter_signature_public$488_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.getter.signature.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_getter_signature_public$488_name$computedPropertyName(input.name)
+						: declaration_member_accessor_getter_signature_public$488_name(input.name)
+					: declaration_member_accessor_getter_signature_public$488_name(input.name),
 		type:
 			input.type === undefined ? undefined : declaration_member_accessor_getter_signature_public$488_type(input.type),
 		accessibilityModifier: 52,
@@ -187824,12 +187856,18 @@ const declaration_member_accessor_setter$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter$486_name(input.name)
-				: declaration_member_accessor_setter$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter$486_name(input.name)
+					: declaration_member_accessor_setter$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.parameter')
+				: declaration_member_accessor_setter$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187856,12 +187894,18 @@ const declaration_member_accessor_setter_private$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_private$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_private$486_name(input.name)
-				: declaration_member_accessor_setter_private$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_private$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_private$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_private$486_name(input.name)
+					: declaration_member_accessor_setter_private$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.private.parameter')
+				: declaration_member_accessor_setter_private$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.private.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187888,8 +187932,16 @@ const declaration_member_accessor_setter_private_name$486 = (
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_setter_private_name$486_name(input.name)),
-		parameter: b.setterParameters(declaration_member_accessor_setter_private_name$486_parameter(input.parameter)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.private_name.name')
+				: declaration_member_accessor_setter_private_name$486_name(input.name)
+		),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.private_name.parameter')
+				: declaration_member_accessor_setter_private_name$486_parameter(input.parameter)
+		),
 		body: holdsNone(
 			'declaration.member.accessor.setter.private_name.statements',
 			statements$first,
@@ -187920,12 +187972,18 @@ const declaration_member_accessor_setter_protected$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_protected$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_protected$486_name(input.name)
-				: declaration_member_accessor_setter_protected$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_protected$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_protected$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_protected$486_name(input.name)
+					: declaration_member_accessor_setter_protected$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.protected.parameter')
+				: declaration_member_accessor_setter_protected$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.protected.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187953,12 +188011,18 @@ const declaration_member_accessor_setter_public$486 = (
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.methodDefinitionSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_public$486_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_public$486_name(input.name)
-				: declaration_member_accessor_setter_public$486_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_public$486_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_public$486_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_public$486_name(input.name)
+					: declaration_member_accessor_setter_public$486_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.public.parameter')
+				: declaration_member_accessor_setter_public$486_parameter(input.parameter)
+		),
 		body: holdsNone('declaration.member.accessor.setter.public.statements', statements$first, input.statements ?? [])
 			? b.statementBlock()
 			: b.statementBlock(
@@ -187984,12 +188048,18 @@ const declaration_member_accessor_setter_signature$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature$489_name(input.name)
-				: declaration_member_accessor_setter_signature$489_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature$489_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature$489_name(input.name)
+					: declaration_member_accessor_setter_signature$489_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.parameter')
+				: declaration_member_accessor_setter_signature$489_parameter(input.parameter)
+		),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
 	});
@@ -188008,12 +188078,18 @@ const declaration_member_accessor_setter_signature_abstract$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract$495_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature_abstract$495_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract$495_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.parameter')
+				: declaration_member_accessor_setter_signature_abstract$495_parameter(input.parameter)
+		),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
@@ -188035,13 +188111,17 @@ const declaration_member_accessor_setter_signature_abstract_private$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract_private$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract_private$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_abstract_private$495_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.private.parameter')
+				: declaration_member_accessor_setter_signature_abstract_private$495_parameter(input.parameter)
 		),
 		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override')
@@ -188065,13 +188145,17 @@ const declaration_member_accessor_setter_signature_abstract_protected$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract_protected$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract_protected$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_abstract_protected$495_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.protected.parameter')
+				: declaration_member_accessor_setter_signature_abstract_protected$495_parameter(input.parameter)
 		),
 		accessibilityModifier: 54,
 		override: (input.$modifiers ?? []).includes('override')
@@ -188095,13 +188179,17 @@ const declaration_member_accessor_setter_signature_abstract_public$495 = (
 	);
 	return b.abstractMethodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_abstract_public$495_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name)
-				: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_abstract_public$495_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name)
+					: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_abstract_public$495_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.abstract.public.parameter')
+				: declaration_member_accessor_setter_signature_abstract_public$495_parameter(input.parameter)
 		),
 		accessibilityModifier: 52,
 		override: (input.$modifiers ?? []).includes('override')
@@ -188121,12 +188209,18 @@ const declaration_member_accessor_setter_signature_private$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_private$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_private$489_name(input.name)
-				: declaration_member_accessor_setter_signature_private$489_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature_private$489_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.private.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_private$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_private$489_name(input.name)
+					: declaration_member_accessor_setter_signature_private$489_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.private.parameter')
+				: declaration_member_accessor_setter_signature_private$489_parameter(input.parameter)
+		),
 		accessibilityModifier: 53,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -188149,9 +188243,15 @@ const declaration_member_accessor_setter_signature_private_name$489 = (
 		['override', 'static']
 	);
 	return b.methodSignatureSetter({
-		name: b.privatePropertyIdentifier(declaration_member_accessor_setter_signature_private_name$489_name(input.name)),
+		name: b.privatePropertyIdentifier(
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.private_name.name')
+				: declaration_member_accessor_setter_signature_private_name$489_name(input.name)
+		),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_private_name$489_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.private_name.parameter')
+				: declaration_member_accessor_setter_signature_private_name$489_parameter(input.parameter)
 		),
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')
@@ -188171,13 +188271,17 @@ const declaration_member_accessor_setter_signature_protected$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_protected$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_protected$489_name(input.name)
-				: declaration_member_accessor_setter_signature_protected$489_name(input.name),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.protected.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_protected$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_protected$489_name(input.name)
+					: declaration_member_accessor_setter_signature_protected$489_name(input.name),
 		parameter: b.setterParameters(
-			declaration_member_accessor_setter_signature_protected$489_parameter(input.parameter)
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.protected.parameter')
+				: declaration_member_accessor_setter_signature_protected$489_parameter(input.parameter)
 		),
 		accessibilityModifier: 54,
 		static: (input.$modifiers ?? []).includes('static'),
@@ -188198,12 +188302,18 @@ const declaration_member_accessor_setter_signature_public$489 = (
 	);
 	return b.methodSignatureSetter({
 		name:
-			typeof input.name === 'string'
-				? (input.$modifiers ?? []).includes('computed')
-					? declaration_member_accessor_setter_signature_public$489_name$computedPropertyName(input.name)
-					: declaration_member_accessor_setter_signature_public$489_name(input.name)
-				: declaration_member_accessor_setter_signature_public$489_name(input.name),
-		parameter: b.setterParameters(declaration_member_accessor_setter_signature_public$489_parameter(input.parameter)),
+			input.name === undefined
+				? missing('declaration.member.accessor.setter.signature.public.name')
+				: typeof input.name === 'string'
+					? (input.$modifiers ?? []).includes('computed')
+						? declaration_member_accessor_setter_signature_public$489_name$computedPropertyName(input.name)
+						: declaration_member_accessor_setter_signature_public$489_name(input.name)
+					: declaration_member_accessor_setter_signature_public$489_name(input.name),
+		parameter: b.setterParameters(
+			input.parameter === undefined
+				? missing('declaration.member.accessor.setter.signature.public.parameter')
+				: declaration_member_accessor_setter_signature_public$489_parameter(input.parameter)
+		),
 		accessibilityModifier: 52,
 		static: (input.$modifiers ?? []).includes('static'),
 		override: (input.$modifiers ?? []).includes('override')

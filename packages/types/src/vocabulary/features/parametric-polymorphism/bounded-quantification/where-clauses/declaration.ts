@@ -22,10 +22,8 @@ export namespace Declaration {
 		}
 	}
 	export namespace Type {
-		export namespace Interface {
-			export interface Trait<G extends GrammarMap, K extends Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'> {
-				readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
-			}
+		export interface Interface<G extends GrammarMap, K extends Under<'declaration.type.interface'> = 'declaration.type.interface'> {
+			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
 		}
 	}
 	export namespace Member {

@@ -4,6 +4,15 @@ import type { AnyBuilders, Routes } from './routes.js';
 import type * as Overlay from './routes.js';
 export type { Routes };
 export interface Groups<Builders extends AnyBuilders> {
+	readonly attributeArgument: {
+		readonly named: Builders['buildNamedAttributeArgument'];
+		readonly positional: Builders['buildPositionalAttributeArgument'];
+	};
+	readonly argument: {
+		readonly named: Builders['buildNamedArgument'];
+		readonly reference: Builders['buildReferenceArgument'];
+		readonly declaration: Builders['buildDeclarationExpression'];
+	};
 	readonly type: {
 		readonly implicit: typeof F.buildImplicitType;
 		readonly array: Builders['buildArrayType'];
@@ -56,7 +65,7 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly implicitObjectCreation: Builders['buildImplicitObjectCreationExpression'];
 		readonly implicitStackalloc: Builders['buildImplicitStackallocExpression'];
 		readonly initializer: Builders['buildInitializerExpression'];
-		readonly query: Overlay.Routes<Builders>['queryExpression'];
+		readonly query: Builders['buildQueryExpression'];
 		readonly preprocIfIn: Builders['buildPreprocIfInExpression'];
 	};
 	readonly lvalueExpression: {

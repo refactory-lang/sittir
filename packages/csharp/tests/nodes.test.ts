@@ -158,7 +158,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('using builds the parent', () => {
 			const node = ir.globalStatement.using({
-				content: TSKindId.BaseKeyword as never,
+				resources: TSKindId.BaseKeyword as never,
 				body: TSKindId.BreakStatement as never
 			});
 			expect(node.$type).toBe(TSKindId.GlobalStatement);
@@ -167,7 +167,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('foreach builds the parent', () => {
 			const node = ir.globalStatement.foreach({
-				content: TSKindId.BaseKeyword as never,
+				target: TSKindId.BaseKeyword as never,
 				right: TSKindId.BaseKeyword as never,
 				body: TSKindId.BreakStatement as never
 			});
@@ -256,32 +256,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect((node as any).statement()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('using.usingVariableDeclaration builds the parent', () => {
-			const node = ir.globalStatement.using.usingVariableDeclaration({
-				body: TSKindId.BreakStatement as never,
-				type: TSKindId.ImplicitType as never,
-				usingVariableDeclarators: [
-					{
-						$type: TSKindId.UsingVariableDeclarator,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.GlobalStatement);
-			expect((node as any).statement()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('foreach.initializerArm builds the parent', () => {
-			const node = ir.globalStatement.foreach.initializerArm({
-				right: TSKindId.BaseKeyword as never,
-				body: TSKindId.BreakStatement as never,
-				type: TSKindId.ImplicitType as never,
-				left: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.GlobalStatement);
-			expect((node as any).statement()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 	});
 
 	describe('extern_alias_directive', () => {
@@ -300,12 +274,24 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('using_directive', () => {
 		it('factory produces correct type', () => {
-			const node = ir.usingDirective({ content: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.usingDirective({
+				argument: {
+					$type: TSKindId.UsingDirectiveAlias,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					type: TSKindId.ImplicitType as never
+				} as never
+			});
 			expect(node.$type).toBe(TSKindId.UsingDirective);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.usingDirective({ content: { $type: TSKindId.Identifier, text: 'test' } as never });
+			const node = ir.usingDirective({
+				argument: {
+					$type: TSKindId.UsingDirectiveAlias,
+					name: { $type: TSKindId.Identifier, text: 'test' } as never,
+					type: TSKindId.ImplicitType as never
+				} as never
+			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -318,7 +304,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				type: TSKindId.ImplicitType as never
 			});
 			expect(node.$type).toBe(TSKindId.UsingDirective);
-			expect((node as any).content()?.$type).toBe(TSKindId.UsingDirectiveAlias);
+			expect((node as any).argument()?.$type).toBe(TSKindId.UsingDirectiveAlias);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -326,7 +312,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('global_attribute', () => {
 		it('factory produces correct type', () => {
 			const node = ir.globalAttribute({
-				operator: 'assembly',
+				target: 'assembly',
 				attributes: [
 					{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				]
@@ -336,34 +322,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.globalAttribute({
-				operator: 'assembly',
+				target: 'assembly',
 				attributes: [
 					{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
 				]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('global_attribute sub-factories', () => {
-		it('assembly builds the parent', () => {
-			const node = ir.globalAttribute.assembly([
-				{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-			]);
-			expect(node.$type).toBe(TSKindId.GlobalAttribute);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.AssemblyKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('module builds the parent', () => {
-			const node = ir.globalAttribute.module([
-				{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never
-			]);
-			expect(node.$type).toBe(TSKindId.GlobalAttribute);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ModuleKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -392,50 +357,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('attribute_argument', () => {
-		it('factory produces correct type', () => {
-			const node = ir.attributeArgument({ expression: TSKindId.BaseKeyword as never });
-			expect(node.$type).toBe(TSKindId.AttributeArgument);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.attributeArgument({ expression: TSKindId.BaseKeyword as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('attribute_argument sub-factories', () => {
-		it('arm builds the parent', () => {
-			const node = ir.attributeArgument.arm({
-				expression: TSKindId.BaseKeyword as never,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: ':'
-			});
-			expect(node.$type).toBe(TSKindId.AttributeArgument);
-			expect((node as any).attributeArgumentArm()?.$type).toBe(TSKindId.AttributeArgumentArm);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm.colon builds the parent', () => {
-			const node = ir.attributeArgument.arm.colon({
-				expression: TSKindId.BaseKeyword as never,
-				attributeArgumentArm: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			});
-			expect(node.$type).toBe(TSKindId.AttributeArgument);
-			expect((node as any).attributeArgumentArm()?.$type).toBe(TSKindId.AttributeArgumentArm);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm.eq builds the parent', () => {
-			const node = ir.attributeArgument.arm.eq({
-				expression: TSKindId.BaseKeyword as never,
-				attributeArgumentArm: [{ $type: TSKindId.Identifier, text: 'test' } as never]
-			});
-			expect(node.$type).toBe(TSKindId.AttributeArgument);
-			expect((node as any).attributeArgumentArm()?.$type).toBe(TSKindId.AttributeArgumentArm);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('attribute_list', () => {
 		it('factory produces correct type', () => {
 			const node = ir.attributeList({
@@ -457,15 +378,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('attribute_target_specifier', () => {
-		it('factory produces correct type', () => {
-			const node = ir.attributeTargetSpecifier('field:');
-			expect(node.$type).toBe(TSKindId.AttributeTargetSpecifier);
-			expectBuiltNode(node);
-			expect(node.$text()).toBe('field:');
-		});
-	});
-
 	describe('namespace_declaration', () => {
 		it('factory produces correct type', () => {
 			const node = ir.namespaceDeclaration({
@@ -474,7 +386,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.ClassDeclaration,
 						attributeLists: [],
-						modifiers: [],
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						typeParameterConstraintsClauses: [],
 						declarationListBody: TSKindId.DeclarationListBodyWithoutBody as never
@@ -491,7 +402,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					{
 						$type: TSKindId.ClassDeclaration,
 						attributeLists: [],
-						modifiers: [],
 						name: { $type: TSKindId.Identifier, text: 'test' } as never,
 						typeParameterConstraintsClauses: [],
 						declarationListBody: TSKindId.DeclarationListBodyWithoutBody as never
@@ -689,7 +599,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				primaryConstructorBaseType: {
 					$type: TSKindId.PrimaryConstructorBaseType,
 					type: { $type: TSKindId.Identifier, text: 'test' } as never,
-					argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+					argumentList: [TSKindId.BaseKeyword as never]
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.RecordDeclaration);
@@ -702,7 +612,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.primaryConstructorBaseType({
 				type: { $type: TSKindId.Identifier, text: 'test' } as never,
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+				argumentList: [TSKindId.BaseKeyword as never]
 			});
 			expect(node.$type).toBe(TSKindId.PrimaryConstructorBaseType);
 			expectBuiltNode(node);
@@ -710,7 +620,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.primaryConstructorBaseType({
 				type: { $type: TSKindId.Identifier, text: 'test' } as never,
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+				argumentList: [TSKindId.BaseKeyword as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -789,7 +699,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.typeParameterConstraintsClause({
 				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				typeParameterConstraints: [{ $type: TSKindId.TypeParameterConstraintClass, text: 'class' } as never]
+				typeParameterConstraints: [TSKindId.TypeParameterConstraintStruct as never]
 			});
 			expect(node.$type).toBe(TSKindId.TypeParameterConstraintsClause);
 			expectBuiltNode(node);
@@ -797,7 +707,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.typeParameterConstraintsClause({
 				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				typeParameterConstraints: [{ $type: TSKindId.TypeParameterConstraintClass, text: 'class' } as never]
+				typeParameterConstraints: [TSKindId.TypeParameterConstraintStruct as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -1058,9 +968,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.eventDeclaration({
 				type: TSKindId.ImplicitType as never,
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				accessors: [
-					{ $type: TSKindId.AccessorDeclaration, attributeLists: [], modifiers: [], name: TSKindId.GetKeyword } as never
-				]
+				accessors: [{ $type: TSKindId.AccessorDeclaration, attributeLists: [], name: TSKindId.GetKeyword } as never]
 			});
 			expect(node.$type).toBe(TSKindId.EventDeclaration);
 			expectBuiltNode(node);
@@ -1069,9 +977,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.eventDeclaration({
 				type: TSKindId.ImplicitType as never,
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				accessors: [
-					{ $type: TSKindId.AccessorDeclaration, attributeLists: [], modifiers: [], name: TSKindId.GetKeyword } as never
-				]
+				accessors: [{ $type: TSKindId.AccessorDeclaration, attributeLists: [], name: TSKindId.GetKeyword } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -1190,14 +1096,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: {
 					$type: TSKindId.PropertyDeclarationArm,
-					accessors: [
-						{
-							$type: TSKindId.AccessorDeclaration,
-							attributeLists: [],
-							modifiers: [],
-							name: TSKindId.GetKeyword
-						} as never
-					]
+					accessors: [{ $type: TSKindId.AccessorDeclaration, attributeLists: [], name: TSKindId.GetKeyword } as never]
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.PropertyDeclaration);
@@ -1209,14 +1108,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				content: {
 					$type: TSKindId.PropertyDeclarationArm,
-					accessors: [
-						{
-							$type: TSKindId.AccessorDeclaration,
-							attributeLists: [],
-							modifiers: [],
-							name: TSKindId.GetKeyword
-						} as never
-					]
+					accessors: [{ $type: TSKindId.AccessorDeclaration, attributeLists: [], name: TSKindId.GetKeyword } as never]
 				} as never
 			});
 			const rendered = node.$render!();
@@ -1229,9 +1121,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.propertyDeclaration.arm({
 				type: TSKindId.ImplicitType as never,
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				accessors: [
-					{ $type: TSKindId.AccessorDeclaration, attributeLists: [], modifiers: [], name: TSKindId.GetKeyword } as never
-				]
+				accessors: [{ $type: TSKindId.AccessorDeclaration, attributeLists: [], name: TSKindId.GetKeyword } as never]
 			});
 			expect(node.$type).toBe(TSKindId.PropertyDeclaration);
 			expect((node as any).content()?.$type).toBe(TSKindId.PropertyDeclarationArm);
@@ -1299,18 +1189,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('constructor_initializer', () => {
 		it('factory produces correct type', () => {
-			const node = ir.constructorInitializer({
-				operator: 'base',
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
-			});
+			const node = ir.constructorInitializer({ operator: 'base', argumentList: [TSKindId.BaseKeyword as never] });
 			expect(node.$type).toBe(TSKindId.ConstructorInitializer);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.constructorInitializer({
-				operator: 'base',
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
-			});
+			const node = ir.constructorInitializer({ operator: 'base', argumentList: [TSKindId.BaseKeyword as never] });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -1318,18 +1202,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('constructor_initializer sub-factories', () => {
 		it('base builds the parent', () => {
-			const node = ir.constructorInitializer.base([
-				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-			]);
+			const node = ir.constructorInitializer.base([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.ConstructorInitializer);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
-			const node = ir.constructorInitializer.this([
-				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-			]);
+			const node = ir.constructorInitializer.this([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.ConstructorInitializer);
 			const seated = (node as any).operator();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
@@ -1360,30 +1240,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('test');
-		});
-	});
-
-	describe('argument', () => {
-		it('factory produces correct type', () => {
-			const node = ir.argument({ content: TSKindId.BaseKeyword as never });
-			expect(node.$type).toBe(TSKindId.Argument);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.argument({ content: TSKindId.BaseKeyword as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('argument sub-factories', () => {
-		it('declarationExpression builds the parent', () => {
-			const node = ir.argument.declarationExpression({
-				content: { type: TSKindId.ImplicitType as never, name: { $type: TSKindId.Identifier, text: 'test' } as never }
-			});
-			expect(node.$type).toBe(TSKindId.Argument);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -1510,16 +1366,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('bracketed_argument_list', () => {
 		it('factory produces correct type', () => {
-			const node = ir.bracketedArgumentList(
-				ir.arguments({ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never) as never
-			);
+			const node = ir.bracketedArgumentList(ir.arguments(TSKindId.BaseKeyword as never) as never);
 			expect(node.$type).toBe(TSKindId.BracketedArgumentList);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.bracketedArgumentList(
-				ir.arguments({ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never) as never
-			);
+			const node = ir.bracketedArgumentList(ir.arguments(TSKindId.BaseKeyword as never) as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('base');
@@ -1568,7 +1420,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.genericName({
 				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound } as never
+				typeArgumentList: [TSKindId.ImplicitType as never]
 			});
 			expect(node.$type).toBe(TSKindId.GenericName);
 			expectBuiltNode(node);
@@ -1576,10 +1428,24 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.genericName({
 				identifier: { $type: TSKindId.Identifier, text: 'test' } as never,
-				typeArgumentList: { $type: TSKindId.TypeArgumentListUnbound } as never
+				typeArgumentList: [TSKindId.ImplicitType as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('type_argument_list', () => {
+		it('factory produces correct type', () => {
+			const node = ir.typeArgumentList(TSKindId.ImplicitType as never);
+			expect(node.$type).toBe(TSKindId.TypeArgumentList);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.typeArgumentList(TSKindId.ImplicitType as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('var');
 		});
 	});
 
@@ -2317,7 +2183,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('using_statement', () => {
 		it('factory produces correct type', () => {
 			const node = ir.usingStatement({
-				content: TSKindId.BaseKeyword as never,
+				resources: TSKindId.BaseKeyword as never,
 				body: TSKindId.BreakStatement as never
 			});
 			expect(node.$type).toBe(TSKindId.UsingStatement);
@@ -2325,7 +2191,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.usingStatement({
-				content: TSKindId.BaseKeyword as never,
+				resources: TSKindId.BaseKeyword as never,
 				body: TSKindId.BreakStatement as never
 			});
 			const rendered = node.$render!();
@@ -2333,28 +2199,10 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('using_statement sub-factories', () => {
-		it('usingVariableDeclaration builds the parent', () => {
-			const node = ir.usingStatement.usingVariableDeclaration({
-				body: TSKindId.BreakStatement as never,
-				type: TSKindId.ImplicitType as never,
-				usingVariableDeclarators: [
-					{
-						$type: TSKindId.UsingVariableDeclarator,
-						name: { $type: TSKindId.Identifier, text: 'test' } as never
-					} as never
-				]
-			});
-			expect(node.$type).toBe(TSKindId.UsingStatement);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('foreach_statement', () => {
 		it('factory produces correct type', () => {
 			const node = ir.foreachStatement({
-				content: TSKindId.BaseKeyword as never,
+				target: TSKindId.BaseKeyword as never,
 				right: TSKindId.BaseKeyword as never,
 				body: TSKindId.BreakStatement as never
 			});
@@ -2363,26 +2211,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.foreachStatement({
-				content: TSKindId.BaseKeyword as never,
+				target: TSKindId.BaseKeyword as never,
 				right: TSKindId.BaseKeyword as never,
 				body: TSKindId.BreakStatement as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('foreach_statement sub-factories', () => {
-		it('initializerArm builds the parent', () => {
-			const node = ir.foreachStatement.initializerArm({
-				right: TSKindId.BaseKeyword as never,
-				body: TSKindId.BreakStatement as never,
-				type: TSKindId.ImplicitType as never,
-				left: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ForeachStatement);
-			expect((node as any).content()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -2747,9 +2581,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('subpattern sub-factories', () => {
 		it('arm builds the parent', () => {
-			const node = ir.subpattern.arm({ pattern: TSKindId.Discard as never, expression: TSKindId.BaseKeyword as never });
+			const node = ir.subpattern.arm({
+				pattern: TSKindId.Discard as never,
+				subpatternArm: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
 			expect(node.$type).toBe(TSKindId.Subpattern);
-			expect((node as any).subpatternArm()?.$type).toBe(TSKindId.SubpatternArm);
+			expect((node as any).subpatternArm()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -2908,135 +2745,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('postfix_unary_expression', () => {
-		it('factory produces correct type', () => {
-			const node = ir.postfixUnaryExpression({
-				expression: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: '++'
-			});
-			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.postfixUnaryExpression({
-				expression: { $type: TSKindId.Identifier, text: 'test' } as never,
-				operator: '++'
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('postfix_unary_expression sub-factories', () => {
-		it('base builds the parent', () => {
-			const node = ir.postfixUnaryExpression.base('++');
-			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
-			const seated = (node as any).expression();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('this builds the parent', () => {
-			const node = ir.postfixUnaryExpression.this('++');
-			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
-			const seated = (node as any).expression();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('plusPlus builds the parent', () => {
-			const node = ir.postfixUnaryExpression.plusPlus({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.PlusPlus);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('dashDash builds the parent', () => {
-			const node = ir.postfixUnaryExpression.dashDash({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DashDash);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('bang builds the parent', () => {
-			const node = ir.postfixUnaryExpression.bang({ $type: TSKindId.Identifier, text: 'test' } as never);
-			expect(node.$type).toBe(TSKindId.PostfixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Bang);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('prefix_unary_expression', () => {
-		it('factory produces correct type', () => {
-			const node = ir.prefixUnaryExpression({ operator: '++', expression: TSKindId.BaseKeyword as never });
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.prefixUnaryExpression({ operator: '++', expression: TSKindId.BaseKeyword as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('prefix_unary_expression sub-factories', () => {
-		it('plusPlus builds the parent', () => {
-			const node = ir.prefixUnaryExpression.plusPlus(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.PlusPlus);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('dashDash builds the parent', () => {
-			const node = ir.prefixUnaryExpression.dashDash(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.DashDash);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('plus builds the parent', () => {
-			const node = ir.prefixUnaryExpression.plus(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Plus);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('dash builds the parent', () => {
-			const node = ir.prefixUnaryExpression.dash(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Dash);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('bang builds the parent', () => {
-			const node = ir.prefixUnaryExpression.bang(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Bang);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('tilde builds the parent', () => {
-			const node = ir.prefixUnaryExpression.tilde(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Tilde);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('amp builds the parent', () => {
-			const node = ir.prefixUnaryExpression.amp(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Amp);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('caret builds the parent', () => {
-			const node = ir.prefixUnaryExpression.caret(TSKindId.BaseKeyword as never);
-			expect(node.$type).toBe(TSKindId.PrefixUnaryExpression);
-			const seated = (node as any).operator();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Caret);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('pointer_indirection_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.pointerIndirectionExpression(TSKindId.BaseKeyword as never);
@@ -3071,12 +2779,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('query_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.queryExpression({
-				fromClause: {
-					$type: TSKindId.FromClause,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					expression: TSKindId.BaseKeyword as never
-				} as never,
-				selectOrGroupClause: {
+				clauses: [
+					{
+						$type: TSKindId.FromClause,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never,
+						expression: TSKindId.BaseKeyword as never
+					} as never
+				],
+				body: {
 					$type: TSKindId.GroupClause,
 					expression1: TSKindId.BaseKeyword as never,
 					expression2: TSKindId.BaseKeyword as never
@@ -3087,12 +2797,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.queryExpression({
-				fromClause: {
-					$type: TSKindId.FromClause,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never,
-					expression: TSKindId.BaseKeyword as never
-				} as never,
-				selectOrGroupClause: {
+				clauses: [
+					{
+						$type: TSKindId.FromClause,
+						name: { $type: TSKindId.Identifier, text: 'test' } as never,
+						expression: TSKindId.BaseKeyword as never
+					} as never
+				],
+				body: {
 					$type: TSKindId.GroupClause,
 					expression1: TSKindId.BaseKeyword as never,
 					expression2: TSKindId.BaseKeyword as never
@@ -3268,72 +2980,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('conditional_access_expression', () => {
-		it('factory produces correct type', () => {
-			const node = ir.conditionalAccessExpression({
-				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
-				content: {
-					$type: TSKindId.MemberBindingExpression,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never
-				} as never
-			});
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpression);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.conditionalAccessExpression({
-				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
-				content: {
-					$type: TSKindId.MemberBindingExpression,
-					name: { $type: TSKindId.Identifier, text: 'test' } as never
-				} as never
-			});
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('conditional_access_expression sub-factories', () => {
-		it('base builds the parent', () => {
-			const node = ir.conditionalAccessExpression.base({
-				$type: TSKindId.MemberBindingExpression,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			} as never);
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpression);
-			const seated = (node as any).condition();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('this builds the parent', () => {
-			const node = ir.conditionalAccessExpression.this({
-				$type: TSKindId.MemberBindingExpression,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never
-			} as never);
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpression);
-			const seated = (node as any).condition();
-			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('memberBindingExpression builds the parent', () => {
-			const node = ir.conditionalAccessExpression.memberBindingExpression({
-				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
-				content: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpression);
-			expect((node as any).content()?.$type).toBe(TSKindId.MemberBindingExpression);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('elementBindingExpression builds the parent', () => {
-			const node = ir.conditionalAccessExpression.elementBindingExpression({
-				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
-				content: ir.arguments({ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never) as never
-			});
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpression);
-			expect((node as any).content()?.$type).toBe(TSKindId.ElementBindingExpression);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('as_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.asExpression({ left: TSKindId.BaseKeyword as never, right: TSKindId.ImplicitType as never });
@@ -3426,7 +3072,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.invocationExpression({
 				function: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+				arguments: [TSKindId.BaseKeyword as never]
 			});
 			expect(node.$type).toBe(TSKindId.InvocationExpression);
 			expectBuiltNode(node);
@@ -3434,7 +3080,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.invocationExpression({
 				function: { $type: TSKindId.Identifier, text: 'test' } as never,
-				arguments: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+				arguments: [TSKindId.BaseKeyword as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -3443,18 +3089,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('invocation_expression sub-factories', () => {
 		it('base builds the parent', () => {
-			const node = ir.invocationExpression.base([
-				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-			]);
+			const node = ir.invocationExpression.base([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.InvocationExpression);
 			const seated = (node as any).function();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
-			const node = ir.invocationExpression.this([
-				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-			]);
+			const node = ir.invocationExpression.this([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.InvocationExpression);
 			const seated = (node as any).function();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
@@ -3540,7 +3182,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.elementAccessExpression({
 				expression: { $type: TSKindId.Identifier, text: 'test' } as never,
-				subscript: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+				subscript: [TSKindId.BaseKeyword as never]
 			});
 			expect(node.$type).toBe(TSKindId.ElementAccessExpression);
 			expectBuiltNode(node);
@@ -3548,7 +3190,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.elementAccessExpression({
 				expression: { $type: TSKindId.Identifier, text: 'test' } as never,
-				subscript: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+				subscript: [TSKindId.BaseKeyword as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -3557,18 +3199,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('element_access_expression sub-factories', () => {
 		it('base builds the parent', () => {
-			const node = ir.elementAccessExpression.base([
-				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-			]);
+			const node = ir.elementAccessExpression.base([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.ElementAccessExpression);
 			const seated = (node as any).expression();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
-			const node = ir.elementAccessExpression.this([
-				{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-			]);
+			const node = ir.elementAccessExpression.this([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.ElementAccessExpression);
 			const seated = (node as any).expression();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
@@ -3810,12 +3448,18 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('implicit_array_creation_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.implicitArrayCreationExpression({ initializerExpression: [TSKindId.BaseKeyword as never] });
+			const node = ir.implicitArrayCreationExpression({
+				rank: [TSKindId.BaseKeyword as never],
+				initializerExpression: [TSKindId.BaseKeyword as never]
+			});
 			expect(node.$type).toBe(TSKindId.ImplicitArrayCreationExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.implicitArrayCreationExpression({ initializerExpression: [TSKindId.BaseKeyword as never] });
+			const node = ir.implicitArrayCreationExpression({
+				rank: [TSKindId.BaseKeyword as never],
+				initializerExpression: [TSKindId.BaseKeyword as never]
+			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -3823,16 +3467,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('implicit_object_creation_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.implicitObjectCreationExpression({
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
-			});
+			const node = ir.implicitObjectCreationExpression({ argumentList: [TSKindId.BaseKeyword as never] });
 			expect(node.$type).toBe(TSKindId.ImplicitObjectCreationExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.implicitObjectCreationExpression({
-				argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
-			});
+			const node = ir.implicitObjectCreationExpression({ argumentList: [TSKindId.BaseKeyword as never] });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -4153,25 +3793,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('tuple_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.tupleExpression({
-				$type: TSKindId.Argument,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				modifier: TSKindId.RefKeyword,
-				content: TSKindId.BaseKeyword as never
-			} as never);
+			const node = ir.tupleExpression(TSKindId.BaseKeyword as never);
 			expect(node.$type).toBe(TSKindId.TupleExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.tupleExpression({
-				$type: TSKindId.Argument,
-				name: { $type: TSKindId.Identifier, text: 'test' } as never,
-				modifier: TSKindId.RefKeyword,
-				content: TSKindId.BaseKeyword as never
-			} as never);
+			const node = ir.tupleExpression(TSKindId.BaseKeyword as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('test');
 			expect(rendered).toContain('base');
 		});
 	});
@@ -4948,22 +4577,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('attributes', () => {
-		it('factory produces correct type', () => {
-			const node = ir.attributes(
-				...[{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
-			);
-			expect(node.$type).toBe(TSKindId.Attributes);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.attributes(
-				...[{ $type: TSKindId.Attribute, name: { $type: TSKindId.Identifier, text: 'test' } as never } as never]
-			);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('enum_member_declaration_list_elements', () => {
 		it('factory produces correct type', () => {
 			const node = ir.enumMemberDeclarationListElements(
@@ -4994,12 +4607,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('arguments', () => {
 		it('factory produces correct type', () => {
-			const node = ir.arguments(...[{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]);
+			const node = ir.arguments(...[TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.Arguments);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.arguments(...[{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]);
+			const node = ir.arguments(...[TSKindId.BaseKeyword as never]);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
@@ -5167,6 +4780,130 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('named_argument', () => {
+		it('factory produces correct type', () => {
+			const node = ir.namedArgument({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				value: TSKindId.BaseKeyword as never
+			});
+			expect(node.$type).toBe(TSKindId.NamedArgument);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.namedArgument({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				value: TSKindId.BaseKeyword as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('reference_argument', () => {
+		it('factory produces correct type', () => {
+			const node = ir.referenceArgument({ mode: 'ref', value: TSKindId.BaseKeyword as never });
+			expect(node.$type).toBe(TSKindId.ReferenceArgument);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.referenceArgument({ mode: 'ref', value: TSKindId.BaseKeyword as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('named_attribute_argument', () => {
+		it('factory produces correct type', () => {
+			const node = ir.namedAttributeArgument({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				value: TSKindId.BaseKeyword as never
+			});
+			expect(node.$type).toBe(TSKindId.NamedAttributeArgument);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.namedAttributeArgument({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				value: TSKindId.BaseKeyword as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('positional_attribute_argument', () => {
+		it('factory produces correct type', () => {
+			const node = ir.positionalAttributeArgument({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				value: TSKindId.BaseKeyword as never
+			});
+			expect(node.$type).toBe(TSKindId.PositionalAttributeArgument);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.positionalAttributeArgument({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				value: TSKindId.BaseKeyword as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('modifiers', () => {
+		it('factory produces correct type', () => {
+			const node = ir.modifiers({ elements: 0 as never });
+			expect(node.$type).toBe(TSKindId.Modifiers);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.modifiers({ elements: 0 as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('query_continuation', () => {
+		it('factory produces correct type', () => {
+			const node = ir.queryContinuation({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				body: {
+					$type: TSKindId.GroupClause,
+					expression1: TSKindId.BaseKeyword as never,
+					expression2: TSKindId.BaseKeyword as never
+				} as never
+			});
+			expect(node.$type).toBe(TSKindId.QueryContinuation);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.queryContinuation({
+				name: { $type: TSKindId.Identifier, text: 'test' } as never,
+				body: {
+					$type: TSKindId.GroupClause,
+					expression1: TSKindId.BaseKeyword as never,
+					expression2: TSKindId.BaseKeyword as never
+				} as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('using_directive_namespace', () => {
+		it('factory produces correct type', () => {
+			const node = ir.usingDirectiveNamespace({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.UsingDirectiveNamespace);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.usingDirectiveNamespace({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('ref_readonly', () => {
 		it('is the kind id', () => {
 			expect(ir.refReadonly).toBe(TSKindId.RefReadonly);
@@ -5237,10 +4974,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('switch_statement_tuple', () => {
 		it('factory produces correct type', () => {
 			const node = ir.switchStatementTuple({
-				value: [
-					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never,
-					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-				],
+				value: [TSKindId.BaseKeyword as never, TSKindId.BaseKeyword as never],
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
@@ -5254,10 +4988,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.switchStatementTuple({
-				value: [
-					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never,
-					{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never
-				],
+				value: [TSKindId.BaseKeyword as never, TSKindId.BaseKeyword as never],
 				body: [
 					{
 						$type: TSKindId.SwitchSection,
@@ -5273,10 +5004,13 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('type_parameter_constraint_class', () => {
 		it('factory produces correct type', () => {
-			const node = ir.typeParameterConstraintClass('class');
+			const node = ir.typeParameterConstraintClass({});
 			expect(node.$type).toBe(TSKindId.TypeParameterConstraintClass);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe('class');
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.typeParameterConstraintClass({});
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 
@@ -5468,6 +5202,113 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('postfix_unary_expression_update', () => {
+		it('factory produces correct type', () => {
+			const node = ir.postfixUnaryExpressionUpdate({
+				expression: { $type: TSKindId.Identifier, text: 'test' } as never,
+				operator: '++'
+			});
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionUpdate);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.postfixUnaryExpressionUpdate({
+				expression: { $type: TSKindId.Identifier, text: 'test' } as never,
+				operator: '++'
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('postfix_unary_expression_update sub-factories', () => {
+		it('base builds the parent', () => {
+			const node = ir.postfixUnaryExpressionUpdate.base('++');
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionUpdate);
+			const seated = (node as any).expression();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('this builds the parent', () => {
+			const node = ir.postfixUnaryExpressionUpdate.this('++');
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionUpdate);
+			const seated = (node as any).expression();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('postfix_unary_expression_non_null', () => {
+		it('factory produces correct type', () => {
+			const node = ir.postfixUnaryExpressionNonNull(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionNonNull);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.postfixUnaryExpressionNonNull(TSKindId.BaseKeyword as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('base');
+		});
+	});
+
+	describe('postfix_unary_expression_non_null sub-factories', () => {
+		it('base builds the parent', () => {
+			const node = ir.postfixUnaryExpressionNonNull.base();
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionNonNull);
+			const seated = (node as any).expression();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('this builds the parent', () => {
+			const node = ir.postfixUnaryExpressionNonNull.this();
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionNonNull);
+			const seated = (node as any).expression();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('prefix_unary_expression_operator', () => {
+		it('factory produces correct type', () => {
+			const node = ir.prefixUnaryExpressionOperator({ operator: '+', expression: TSKindId.BaseKeyword as never });
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionOperator);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.prefixUnaryExpressionOperator({ operator: '+', expression: TSKindId.BaseKeyword as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('prefix_unary_expression_update', () => {
+		it('factory produces correct type', () => {
+			const node = ir.prefixUnaryExpressionUpdate({ operator: '++', expression: TSKindId.BaseKeyword as never });
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionUpdate);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.prefixUnaryExpressionUpdate({ operator: '++', expression: TSKindId.BaseKeyword as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('prefix_unary_expression_reference', () => {
+		it('factory produces correct type', () => {
+			const node = ir.prefixUnaryExpressionReference(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionReference);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.prefixUnaryExpressionReference(TSKindId.BaseKeyword as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('base');
+		});
+	});
+
 	describe('yield_statement_return', () => {
 		it('factory produces correct type', () => {
 			const node = ir.yieldStatementReturn(TSKindId.BaseKeyword as never);
@@ -5551,29 +5392,93 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('type_argument_list_unbound', () => {
+	describe('conditional_access_expression_member', () => {
 		it('factory produces correct type', () => {
-			const node = ir.typeArgumentListUnbound({});
-			expect(node.$type).toBe(TSKindId.TypeArgumentListUnbound);
-			expectBuiltNode(node);
-		});
-		it('render does not throw on minimal config', () => {
-			const node = ir.typeArgumentListUnbound({});
-			expect(() => node.$render!()).not.toThrow();
-		});
-	});
-
-	describe('type_argument_list_bound', () => {
-		it('factory produces correct type', () => {
-			const node = ir.typeArgumentListBound(TSKindId.ImplicitType as never);
-			expect(node.$type).toBe(TSKindId.TypeArgumentListBound);
+			const node = ir.conditionalAccessExpressionMember({
+				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
+				memberBindingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionMember);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.typeArgumentListBound(TSKindId.ImplicitType as never);
+			const node = ir.conditionalAccessExpressionMember({
+				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
+				memberBindingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('var');
+		});
+	});
+
+	describe('conditional_access_expression_member sub-factories', () => {
+		it('base builds the parent', () => {
+			const node = ir.conditionalAccessExpressionMember.base({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionMember);
+			const seated = (node as any).condition();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('this builds the parent', () => {
+			const node = ir.conditionalAccessExpressionMember.this({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionMember);
+			const seated = (node as any).condition();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('memberBindingExpression builds the parent', () => {
+			const node = ir.conditionalAccessExpressionMember.memberBindingExpression({
+				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
+				memberBindingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionMember);
+			expect((node as any).memberBindingExpression()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('conditional_access_expression_subscript', () => {
+		it('factory produces correct type', () => {
+			const node = ir.conditionalAccessExpressionSubscript({
+				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
+				elementBindingExpression: [TSKindId.BaseKeyword as never]
+			});
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionSubscript);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.conditionalAccessExpressionSubscript({
+				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
+				elementBindingExpression: [TSKindId.BaseKeyword as never]
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('conditional_access_expression_subscript sub-factories', () => {
+		it('base builds the parent', () => {
+			const node = ir.conditionalAccessExpressionSubscript.base([TSKindId.BaseKeyword as never]);
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionSubscript);
+			const seated = (node as any).condition();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('this builds the parent', () => {
+			const node = ir.conditionalAccessExpressionSubscript.this([TSKindId.BaseKeyword as never]);
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionSubscript);
+			const seated = (node as any).condition();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('elementBindingExpression builds the parent', () => {
+			const node = ir.conditionalAccessExpressionSubscript.elementBindingExpression({
+				condition: { $type: TSKindId.Identifier, text: 'test' } as never,
+				elementBindingExpression: ir.arguments(TSKindId.BaseKeyword as never) as never
+			});
+			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionSubscript);
+			expect((node as any).elementBindingExpression()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -5597,7 +5502,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				primaryConstructorBaseType: {
 					$type: TSKindId.PrimaryConstructorBaseType,
 					type: { $type: TSKindId.Identifier, text: 'test' } as never,
-					argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+					argumentList: [TSKindId.BaseKeyword as never]
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.RecordBasePrimaryConstructor);
@@ -5608,7 +5513,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				primaryConstructorBaseType: {
 					$type: TSKindId.PrimaryConstructorBaseType,
 					type: { $type: TSKindId.Identifier, text: 'test' } as never,
-					argumentList: [{ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never]
+					argumentList: [TSKindId.BaseKeyword as never]
 				} as never
 			});
 			const rendered = node.$render!();
@@ -5733,16 +5638,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('element_binding_expression', () => {
 		it('factory produces correct type', () => {
-			const node = ir.elementBindingExpression(
-				ir.arguments({ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never) as never
-			);
+			const node = ir.elementBindingExpression(ir.arguments(TSKindId.BaseKeyword as never) as never);
 			expect(node.$type).toBe(TSKindId.ElementBindingExpression);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.elementBindingExpression(
-				ir.arguments({ $type: TSKindId.Argument, content: TSKindId.BaseKeyword as never } as never) as never
-			);
+			const node = ir.elementBindingExpression(ir.arguments(TSKindId.BaseKeyword as never) as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 			expect(rendered).toContain('base');

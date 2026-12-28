@@ -27880,10 +27880,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.private": {
@@ -28440,10 +28440,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.protected": {
@@ -29000,10 +29000,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.public": {
@@ -29560,10 +29560,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.record": {
@@ -29896,10 +29896,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.record.private": {
@@ -30250,10 +30250,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.record.protected": {
@@ -30604,10 +30604,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.class.record.public": {
@@ -30958,10 +30958,10 @@
 			"modifiers": [
 				"nonSealed",
 				"sealed",
-				"static",
 				"strictfp",
 				"abstract",
-				"final"
+				"final",
+				"static"
 			]
 		},
 		"declaration.type.enum": {
@@ -57774,6 +57774,7 @@
 		"Classes",
 		"CompositeLiterals",
 		"ConditionalExpressions",
+		"ConstantAttributes",
 		"ConstantBindings",
 		"ConstantDeclaratorLists",
 		"ConstantParameters",
@@ -57835,6 +57836,7 @@
 		"ParametricPolymorphism",
 		"PatternVariables",
 		"PostTestLoops",
+		"PrimaryConstructors",
 		"PrimitiveCharacterTypes",
 		"PrimitiveIntegerTypes",
 		"PrimitiveSizedNumberTypes",
@@ -57848,6 +57850,7 @@
 		"ResourceStatements",
 		"SingleInheritance",
 		"Specialization",
+		"StaticClasses",
 		"StaticImports",
 		"StaticInitializers",
 		"StaticMembers",

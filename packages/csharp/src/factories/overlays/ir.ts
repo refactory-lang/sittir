@@ -10,11 +10,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly globalStatement: Overlay.Routes<Builders>['globalStatement'];
 	readonly externAliasDirective: Builders['buildExternAliasDirective'];
 	readonly usingDirective: Overlay.Routes<Builders>['usingDirective'];
-	readonly globalAttribute: Overlay.Routes<Builders>['globalAttribute'];
+	readonly globalAttribute: Builders['buildGlobalAttribute'];
 	readonly attribute: Builders['buildAttribute'];
 	readonly attributeArgumentList: Builders['buildAttributeArgumentList'];
-	readonly attributeArgument: Overlay.Routes<Builders>['attributeArgument'];
-	readonly attributeList: Overlay.Routes<Builders>['attributeList'];
+	readonly attributeList: Builders['buildAttributeList'];
 	readonly namespaceDeclaration: Builders['buildNamespaceDeclaration'];
 	readonly fileScopedNamespaceDeclaration: Builders['buildFileScopedNamespaceDeclaration'];
 	readonly classDeclaration: Builders['buildClassDeclaration'];
@@ -50,7 +49,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly constructorInitializer: Overlay.Routes<Builders>['constructorInitializer'];
 	readonly argumentList: Builders['buildArgumentList'];
 	readonly tuplePattern: Builders['buildTuplePattern'];
-	readonly argument: Overlay.Routes<Builders>['argument'];
 	readonly block: Builders['buildBlock'];
 	readonly arrowExpressionClause: Builders['buildArrowExpressionClause'];
 	readonly variableDeclaration: Builders['buildVariableDeclaration'];
@@ -61,6 +59,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly aliasQualifiedName: Builders['buildAliasQualifiedName'];
 	readonly qualifiedName: Builders['buildQualifiedName'];
 	readonly genericName: Builders['buildGenericName'];
+	readonly typeArgumentList: Builders['buildTypeArgumentList'];
 	readonly arrayType: Builders['buildArrayType'];
 	readonly arrayRankSpecifier: Builders['buildArrayRankSpecifier'];
 	readonly nullableType: Builders['buildNullableType'];
@@ -76,7 +75,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly doStatement: Builders['buildDoStatement'];
 	readonly expressionStatement: Builders['buildExpressionStatement'];
 	readonly fixedStatement: Builders['buildFixedStatement'];
-	readonly forStatement: Overlay.Routes<Builders>['forStatement'];
+	readonly forStatement: Builders['buildForStatement'];
 	readonly returnStatement: Builders['buildReturnStatement'];
 	readonly lockStatement: Builders['buildLockStatement'];
 	readonly switchBody: Builders['buildSwitchBody'];
@@ -88,8 +87,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly catchFilterClause: Builders['buildCatchFilterClause'];
 	readonly finallyClause: Builders['buildFinallyClause'];
 	readonly unsafeStatement: Builders['buildUnsafeStatement'];
-	readonly usingStatement: Overlay.Routes<Builders>['usingStatement'];
-	readonly foreachStatement: Overlay.Routes<Builders>['foreachStatement'];
+	readonly usingStatement: Builders['buildUsingStatement'];
+	readonly foreachStatement: Builders['buildForeachStatement'];
 	readonly labeledStatement: Builders['buildLabeledStatement'];
 	readonly ifStatement: Builders['buildIfStatement'];
 	readonly whileStatement: Builders['buildWhileStatement'];
@@ -114,10 +113,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly parenthesizedVariableDesignation: Builders['buildParenthesizedVariableDesignation'];
 	readonly assignmentExpression: Builders['buildAssignmentExpression'];
 	readonly binaryExpression: Builders['buildBinaryExpression'];
-	readonly postfixUnaryExpression: Overlay.Routes<Builders>['postfixUnaryExpression'];
-	readonly prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpression'];
 	readonly pointerIndirectionExpression: Overlay.Routes<Builders>['pointerIndirectionExpression'];
-	readonly queryExpression: Overlay.Routes<Builders>['queryExpression'];
+	readonly queryExpression: Builders['buildQueryExpression'];
 	readonly fromClause: Builders['buildFromClause'];
 	readonly joinClause: Builders['buildJoinClause'];
 	readonly joinIntoClause: Builders['buildJoinIntoClause'];
@@ -127,7 +124,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly groupClause: Builders['buildGroupClause'];
 	readonly selectClause: Builders['buildSelectClause'];
 	readonly conditionalExpression: Builders['buildConditionalExpression'];
-	readonly conditionalAccessExpression: Overlay.Routes<Builders>['conditionalAccessExpression'];
 	readonly asExpression: Builders['buildAsExpression'];
 	readonly isExpression: Builders['buildIsExpression'];
 	readonly isPatternExpression: Builders['buildIsPatternExpression'];
@@ -203,7 +199,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly preprocWarning: Builders['buildPreprocWarning'];
 	readonly preprocDefine: Builders['buildPreprocDefine'];
 	readonly preprocUndef: Builders['buildPreprocUndef'];
-	readonly attributes: Builders['buildAttributes'];
 	readonly enumMemberDeclarationListElements: Builders['buildEnumMemberDeclarationListElements'];
 	readonly arguments: Builders['buildArguments'];
 	readonly listPatternElements: Builders['buildListPatternElements'];
@@ -215,9 +210,17 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly withInitializers: Builders['buildWithInitializers'];
 	readonly anonymousObjectMemberDeclaratorArm: Builders['buildAnonymousObjectMemberDeclaratorArm'];
 	readonly slicePattern: Builders['buildSlicePattern'];
+	readonly namedArgument: Builders['buildNamedArgument'];
+	readonly referenceArgument: Builders['buildReferenceArgument'];
+	readonly namedAttributeArgument: Builders['buildNamedAttributeArgument'];
+	readonly positionalAttributeArgument: Builders['buildPositionalAttributeArgument'];
+	readonly modifiers: Builders['buildModifiers'];
+	readonly queryContinuation: Builders['buildQueryContinuation'];
+	readonly usingDirectiveNamespace: Builders['buildUsingDirectiveNamespace'];
 	readonly ordering: Overlay.Routes<Builders>['ordering'];
 	readonly switchStatementParenthesized: Builders['buildSwitchStatementParenthesized'];
 	readonly switchStatementTuple: Builders['buildSwitchStatementTuple'];
+	readonly typeParameterConstraintClass: Builders['buildTypeParameterConstraintClass'];
 	readonly typeParameterConstraintDefault: Overlay.Routes<Builders>['typeParameterConstraintDefault'];
 	readonly integerLiteralDecimal: Builders['buildIntegerLiteralDecimal'];
 	readonly integerLiteralHex: Builders['buildIntegerLiteralHex'];
@@ -229,12 +232,17 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly interpolatedStringExpressionRegular: Builders['buildInterpolatedStringExpressionRegular'];
 	readonly interpolatedStringExpressionVerbatim: Builders['buildInterpolatedStringExpressionVerbatim'];
 	readonly interpolatedStringExpressionRaw: Builders['buildInterpolatedStringExpressionRaw'];
+	readonly postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'];
+	readonly postfixUnaryExpressionNonNull: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull'];
+	readonly prefixUnaryExpressionOperator: Builders['buildPrefixUnaryExpressionOperator'];
+	readonly prefixUnaryExpressionUpdate: Builders['buildPrefixUnaryExpressionUpdate'];
+	readonly prefixUnaryExpressionReference: Builders['buildPrefixUnaryExpressionReference'];
 	readonly yieldStatementReturn: Builders['buildYieldStatementReturn'];
 	readonly enumDeclarationWithBody: Builders['buildEnumDeclarationWithBody'];
 	readonly enumDeclarationWithoutBody: Builders['buildEnumDeclarationWithoutBody'];
 	readonly declarationListBodyWithBody: Builders['buildDeclarationListBodyWithBody'];
-	readonly typeArgumentListUnbound: Builders['buildTypeArgumentListUnbound'];
-	readonly typeArgumentListBound: Builders['buildTypeArgumentListBound'];
+	readonly conditionalAccessExpressionMember: Overlay.Routes<Builders>['conditionalAccessExpressionMember'];
+	readonly conditionalAccessExpressionSubscript: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript'];
 	readonly recordBaseNames: Builders['buildRecordBaseNames'];
 	readonly recordBasePrimaryConstructor: Builders['buildRecordBasePrimaryConstructor'];
 	readonly gotoStatementLabel: Builders['buildGotoStatementLabel'];
@@ -245,11 +253,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly declarationListBody: Overlay.Routes<Builders>['declarationListBody'];
 	readonly typeParameterConstraint: Overlay.Routes<Builders>['typeParameterConstraint'];
 	readonly declaration: Overlay.Routes<Builders>['declaration'];
-	readonly typeArgumentList: Overlay.Routes<Builders>['typeArgumentList'];
 	readonly yieldStatement: Overlay.Routes<Builders>['yieldStatement'];
 	readonly switchStatement: Overlay.Routes<Builders>['switchStatement'];
 	readonly gotoStatement: Overlay.Routes<Builders>['gotoStatement'];
 	readonly pattern: Overlay.Routes<Builders>['pattern'];
+	readonly postfixUnaryExpression: Overlay.Routes<Builders>['postfixUnaryExpression'];
+	readonly prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpression'];
+	readonly conditionalAccessExpression: Overlay.Routes<Builders>['conditionalAccessExpression'];
 	readonly interpolatedStringExpression: Overlay.Routes<Builders>['interpolatedStringExpression'];
 	readonly integerLiteral: Overlay.Routes<Builders>['integerLiteral'];
 	readonly realLiteral: Overlay.Routes<Builders>['realLiteral'];
@@ -275,7 +285,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly shebangDirective: typeof F.buildShebangDirective;
 	readonly commentArm1: typeof F.buildCommentArm1;
 	readonly commentArm2: typeof F.buildCommentArm2;
-	readonly attributeTargetSpecifier: typeof F.buildAttributeTargetSpecifier;
 	readonly interpolationFormatClause: typeof F.buildInterpolationFormatClause;
 	readonly characterLiteralContent: typeof F.buildCharacterLiteralContent;
 	readonly stringLiteralContent: typeof F.buildStringLiteralContent;
@@ -284,7 +293,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly identifier: typeof F.buildIdentifier;
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
 	readonly preprocArg: typeof F.buildPreprocArg;
-	readonly typeParameterConstraintClass: typeof F.buildTypeParameterConstraintClass;
 	readonly interpolationRegularStart: typeof F.buildInterpolationRegularStart;
 	readonly interpolationVerbatimStart: typeof F.buildInterpolationVerbatimStart;
 	readonly interpolationRawStart: typeof F.buildInterpolationRawStart;
@@ -294,6 +302,8 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly rawStringStart: typeof F.buildRawStringStart;
 	readonly rawStringEnd: typeof F.buildRawStringEnd;
 	readonly rawStringContent: typeof F.buildRawStringContent;
+	readonly attributeArgument: Overlay.Group<Builders, 'attributeArgument'>;
+	readonly argument: Overlay.Group<Builders, 'argument'>;
 	readonly type: Overlay.Group<Builders, 'type'>;
 	readonly nonLvalueExpression: Overlay.Group<Builders, 'nonLvalueExpression'>;
 	readonly lvalueExpression: Overlay.Group<Builders, 'lvalueExpression'>;
@@ -326,19 +336,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			unchecked: checkedStatement$unchecked
 		} as const)
 	);
-	const forStatement: Overlay.Routes<Builders>['forStatement'] = $at('forStatement$seated');
-	const usingStatement$usingVariableDeclaration: Overlay.Routes<Builders>['usingStatement$usingVariableDeclaration'] =
-		K.usingStatement$usingVariableDeclaration($at('buildUsingStatement'), $at('buildUsingVariableDeclaration'));
-	const usingStatement: Overlay.Routes<Builders>['usingStatement'] = Object.freeze(
-		Object.assign(delegate($at('buildUsingStatement')), {
-			usingVariableDeclaration: usingStatement$usingVariableDeclaration
-		} as const)
-	);
-	const foreachStatement$initializerArm: Overlay.Routes<Builders>['foreachStatement$initializerArm'] =
-		K.foreachStatement$initializerArm($at('buildForeachStatement'), $at('buildForeachStatementInitializerArm'));
-	const foreachStatement: Overlay.Routes<Builders>['foreachStatement'] = Object.freeze(
-		Object.assign(delegate($at('buildForeachStatement')), { initializerArm: foreachStatement$initializerArm } as const)
-	);
 	const localFunctionStatement: Overlay.Routes<Builders>['localFunctionStatement'] = $at(
 		'localFunctionStatement$seated'
 	);
@@ -349,66 +346,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const usingDirective: Overlay.Routes<Builders>['usingDirective'] = Object.freeze(
 		Object.assign(delegate($at('buildUsingDirective')), { alias: usingDirective$alias } as const)
 	);
-	const globalAttribute$assembly: Overlay.Routes<Builders>['globalAttribute$assembly'] = K.globalAttribute$assembly(
-		$at('globalAttribute$seated'),
-		$at('buildAttributes'),
-		TSKindId.Attributes,
-		TSKindId.GlobalAttribute,
-		{ operator: TSKindId.AssemblyKeyword },
-		$loose
-	);
-	const globalAttribute$module: Overlay.Routes<Builders>['globalAttribute$module'] = K.globalAttribute$module(
-		$at('globalAttribute$seated'),
-		$at('buildAttributes'),
-		TSKindId.Attributes,
-		TSKindId.GlobalAttribute,
-		{ operator: TSKindId.ModuleKeyword },
-		$loose
-	);
-	const globalAttribute: Overlay.Routes<Builders>['globalAttribute'] = Object.freeze(
-		Object.assign(delegate($at('globalAttribute$seated')), {
-			assembly: globalAttribute$assembly,
-			module: globalAttribute$module
-		} as const)
-	);
-	const attributeArgumentArm$colon: Overlay.Routes<Builders>['attributeArgumentArm$colon'] =
-		K.attributeArgumentArm$colon(
-			$at('buildAttributeArgumentArm'),
-			TSKindId.AttributeArgumentArm,
-			{ operator: TSKindId.Colon },
-			$loose
-		);
-	const attributeArgumentArm$eq: Overlay.Routes<Builders>['attributeArgumentArm$eq'] = K.attributeArgumentArm$eq(
-		$at('buildAttributeArgumentArm'),
-		TSKindId.AttributeArgumentArm,
-		{ operator: TSKindId.Eq },
-		$loose
-	);
-	const attributeArgumentArm: Overlay.Routes<Builders>['attributeArgumentArm'] = Object.freeze({
-		colon: attributeArgumentArm$colon,
-		eq: attributeArgumentArm$eq
-	} as const);
-	const attributeArgument$arm: Overlay.Routes<Builders>['attributeArgument$arm'] = K.attributeArgument$arm(
-		$at('buildAttributeArgument'),
-		$at('buildAttributeArgumentArm')
-	);
-	const attributeArgument$arm$colon: Overlay.Routes<Builders>['attributeArgument$arm$colon'] =
-		K.attributeArgument$arm$colon($at('buildAttributeArgument'), attributeArgumentArm.colon);
-	const attributeArgument$arm$eq: Overlay.Routes<Builders>['attributeArgument$arm$eq'] = K.attributeArgument$arm$eq(
-		$at('buildAttributeArgument'),
-		attributeArgumentArm.eq
-	);
-	const attributeArgument: Overlay.Routes<Builders>['attributeArgument'] = Object.freeze(
-		Object.assign(delegate($at('buildAttributeArgument')), {
-			arm: Object.freeze(
-				Object.assign(attributeArgument$arm, {
-					colon: attributeArgument$arm$colon,
-					eq: attributeArgument$arm$eq
-				} as const)
-			)
-		} as const)
-	);
-	const attributeList: Overlay.Routes<Builders>['attributeList'] = $at('attributeList$seated');
 	const recordDeclaration$class: Overlay.Routes<Builders>['recordDeclaration$class'] = K.recordDeclaration$class(
 		$at('buildRecordDeclaration'),
 		TSKindId.RecordDeclaration,
@@ -534,11 +471,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			base: constructorInitializer$base,
 			this: constructorInitializer$this
 		} as const)
-	);
-	const argument$declarationExpression: Overlay.Routes<Builders>['argument$declarationExpression'] =
-		K.argument$declarationExpression($at('buildArgument'), $at('buildDeclarationExpression'));
-	const argument: Overlay.Routes<Builders>['argument'] = Object.freeze(
-		Object.assign(delegate($at('buildArgument')), { declarationExpression: argument$declarationExpression } as const)
 	);
 	const variableDeclarator$tuplePattern: Overlay.Routes<Builders>['variableDeclarator$tuplePattern'] =
 		K.variableDeclarator$tuplePattern($at('buildVariableDeclarator'), $at('buildTuplePattern'));
@@ -937,10 +869,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			default: switchSection$default
 		} as const)
 	);
-	const subpatternArm: Overlay.Routes<Builders>['subpatternArm'] = $at('subpatternArm$seated');
 	const subpattern$arm: Overlay.Routes<Builders>['subpattern$arm'] = K.subpattern$arm(
 		$at('buildSubpattern'),
-		subpatternArm
+		$at('buildSubpatternArm')
 	);
 	const subpattern: Overlay.Routes<Builders>['subpattern'] = Object.freeze(
 		Object.assign(delegate($at('buildSubpattern')), { arm: subpattern$arm } as const)
@@ -961,185 +892,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			identifier: variableDesignation$identifier
 		} as const)
 	);
-	const postfixUnaryExpression$base: Overlay.Routes<Builders>['postfixUnaryExpression$base'] =
-		K.postfixUnaryExpression$base(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ expression: TSKindId.BaseKeyword },
-			$loose
-		);
-	const postfixUnaryExpression$this: Overlay.Routes<Builders>['postfixUnaryExpression$this'] =
-		K.postfixUnaryExpression$this(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ expression: TSKindId.ThisKeyword },
-			$loose
-		);
-	const postfixUnaryExpression$plusPlus: Overlay.Routes<Builders>['postfixUnaryExpression$plusPlus'] =
-		K.postfixUnaryExpression$plusPlus(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.PlusPlus },
-			$loose
-		);
-	const postfixUnaryExpression$dashDash: Overlay.Routes<Builders>['postfixUnaryExpression$dashDash'] =
-		K.postfixUnaryExpression$dashDash(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.DashDash },
-			$loose
-		);
-	const postfixUnaryExpression$bang: Overlay.Routes<Builders>['postfixUnaryExpression$bang'] =
-		K.postfixUnaryExpression$bang(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.Bang },
-			$loose
-		);
-	const postfixUnaryExpression$base$applied: Overlay.Routes<Builders>['postfixUnaryExpression$base$applied'] =
-		K.postfixUnaryExpression$base(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ expression: TSKindId.BaseKeyword },
-			$loose
-		);
-	const postfixUnaryExpression$baseplusPlus: Overlay.Routes<Builders>['postfixUnaryExpression$baseplusPlus'] =
-		K.postfixUnaryExpression$baseplusPlus(
-			postfixUnaryExpression$base$applied,
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.PlusPlus },
-			$loose
-		);
-	const postfixUnaryExpression$basedashDash: Overlay.Routes<Builders>['postfixUnaryExpression$basedashDash'] =
-		K.postfixUnaryExpression$basedashDash(
-			postfixUnaryExpression$base$applied,
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.DashDash },
-			$loose
-		);
-	const postfixUnaryExpression$basebang: Overlay.Routes<Builders>['postfixUnaryExpression$basebang'] =
-		K.postfixUnaryExpression$basebang(
-			postfixUnaryExpression$base$applied,
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.Bang },
-			$loose
-		);
-	const postfixUnaryExpression$this$applied: Overlay.Routes<Builders>['postfixUnaryExpression$this$applied'] =
-		K.postfixUnaryExpression$this(
-			$at('buildPostfixUnaryExpression'),
-			TSKindId.PostfixUnaryExpression,
-			{ expression: TSKindId.ThisKeyword },
-			$loose
-		);
-	const postfixUnaryExpression$thisplusPlus: Overlay.Routes<Builders>['postfixUnaryExpression$thisplusPlus'] =
-		K.postfixUnaryExpression$thisplusPlus(
-			postfixUnaryExpression$this$applied,
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.PlusPlus },
-			$loose
-		);
-	const postfixUnaryExpression$thisdashDash: Overlay.Routes<Builders>['postfixUnaryExpression$thisdashDash'] =
-		K.postfixUnaryExpression$thisdashDash(
-			postfixUnaryExpression$this$applied,
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.DashDash },
-			$loose
-		);
-	const postfixUnaryExpression$thisbang: Overlay.Routes<Builders>['postfixUnaryExpression$thisbang'] =
-		K.postfixUnaryExpression$thisbang(
-			postfixUnaryExpression$this$applied,
-			TSKindId.PostfixUnaryExpression,
-			{ operator: TSKindId.Bang },
-			$loose
-		);
-	const postfixUnaryExpression: Overlay.Routes<Builders>['postfixUnaryExpression'] = Object.freeze(
-		Object.assign(delegate($at('buildPostfixUnaryExpression')), {
-			base: Object.freeze(
-				Object.assign(postfixUnaryExpression$base, {
-					plusPlus: postfixUnaryExpression$baseplusPlus,
-					dashDash: postfixUnaryExpression$basedashDash,
-					bang: postfixUnaryExpression$basebang
-				} as const)
-			),
-			this: Object.freeze(
-				Object.assign(postfixUnaryExpression$this, {
-					plusPlus: postfixUnaryExpression$thisplusPlus,
-					dashDash: postfixUnaryExpression$thisdashDash,
-					bang: postfixUnaryExpression$thisbang
-				} as const)
-			),
-			plusPlus: postfixUnaryExpression$plusPlus,
-			dashDash: postfixUnaryExpression$dashDash,
-			bang: postfixUnaryExpression$bang
-		} as const)
-	);
-	const prefixUnaryExpression$plusPlus: Overlay.Routes<Builders>['prefixUnaryExpression$plusPlus'] =
-		K.prefixUnaryExpression$plusPlus(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.PlusPlus },
-			$loose
-		);
-	const prefixUnaryExpression$dashDash: Overlay.Routes<Builders>['prefixUnaryExpression$dashDash'] =
-		K.prefixUnaryExpression$dashDash(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.DashDash },
-			$loose
-		);
-	const prefixUnaryExpression$plus: Overlay.Routes<Builders>['prefixUnaryExpression$plus'] =
-		K.prefixUnaryExpression$plus(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.Plus },
-			$loose
-		);
-	const prefixUnaryExpression$dash: Overlay.Routes<Builders>['prefixUnaryExpression$dash'] =
-		K.prefixUnaryExpression$dash(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.Dash },
-			$loose
-		);
-	const prefixUnaryExpression$bang: Overlay.Routes<Builders>['prefixUnaryExpression$bang'] =
-		K.prefixUnaryExpression$bang(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.Bang },
-			$loose
-		);
-	const prefixUnaryExpression$tilde: Overlay.Routes<Builders>['prefixUnaryExpression$tilde'] =
-		K.prefixUnaryExpression$tilde(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.Tilde },
-			$loose
-		);
-	const prefixUnaryExpression$amp: Overlay.Routes<Builders>['prefixUnaryExpression$amp'] = K.prefixUnaryExpression$amp(
-		$at('buildPrefixUnaryExpression'),
-		TSKindId.PrefixUnaryExpression,
-		{ operator: TSKindId.Amp },
-		$loose
-	);
-	const prefixUnaryExpression$caret: Overlay.Routes<Builders>['prefixUnaryExpression$caret'] =
-		K.prefixUnaryExpression$caret(
-			$at('buildPrefixUnaryExpression'),
-			TSKindId.PrefixUnaryExpression,
-			{ operator: TSKindId.Caret },
-			$loose
-		);
-	const prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpression'] = Object.freeze(
-		Object.assign(delegate($at('buildPrefixUnaryExpression')), {
-			plusPlus: prefixUnaryExpression$plusPlus,
-			dashDash: prefixUnaryExpression$dashDash,
-			plus: prefixUnaryExpression$plus,
-			dash: prefixUnaryExpression$dash,
-			bang: prefixUnaryExpression$bang,
-			tilde: prefixUnaryExpression$tilde,
-			amp: prefixUnaryExpression$amp,
-			caret: prefixUnaryExpression$caret
-		} as const)
-	);
 	const pointerIndirectionExpression$base: Overlay.Routes<Builders>['pointerIndirectionExpression$base'] =
 		K.pointerIndirectionExpression$base($at('buildPointerIndirectionExpression'), TSKindId.BaseKeyword);
 	const pointerIndirectionExpression$this: Overlay.Routes<Builders>['pointerIndirectionExpression$this'] =
@@ -1148,83 +900,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate($at('buildPointerIndirectionExpression')), {
 			base: pointerIndirectionExpression$base,
 			this: pointerIndirectionExpression$this
-		} as const)
-	);
-	const queryExpression: Overlay.Routes<Builders>['queryExpression'] = $at('queryExpression$seated');
-	const conditionalAccessExpression$base: Overlay.Routes<Builders>['conditionalAccessExpression$base'] =
-		K.conditionalAccessExpression$base(
-			$at('buildConditionalAccessExpression'),
-			TSKindId.ConditionalAccessExpression,
-			{ condition: TSKindId.BaseKeyword },
-			$loose
-		);
-	const conditionalAccessExpression$this: Overlay.Routes<Builders>['conditionalAccessExpression$this'] =
-		K.conditionalAccessExpression$this(
-			$at('buildConditionalAccessExpression'),
-			TSKindId.ConditionalAccessExpression,
-			{ condition: TSKindId.ThisKeyword },
-			$loose
-		);
-	const conditionalAccessExpression$memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$memberBindingExpression'] =
-		K.conditionalAccessExpression$memberBindingExpression(
-			$at('buildConditionalAccessExpression'),
-			$at('buildMemberBindingExpression')
-		);
-	const conditionalAccessExpression$elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$elementBindingExpression'] =
-		K.conditionalAccessExpression$elementBindingExpression(
-			$at('buildConditionalAccessExpression'),
-			$at('buildElementBindingExpression')
-		);
-	const conditionalAccessExpression$base$applied: Overlay.Routes<Builders>['conditionalAccessExpression$base$applied'] =
-		K.conditionalAccessExpression$base(
-			$at('buildConditionalAccessExpression'),
-			TSKindId.ConditionalAccessExpression,
-			{ condition: TSKindId.BaseKeyword },
-			$loose
-		);
-	const conditionalAccessExpression$basememberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$basememberBindingExpression'] =
-		K.conditionalAccessExpression$basememberBindingExpression(
-			conditionalAccessExpression$base$applied,
-			$at('buildMemberBindingExpression')
-		);
-	const conditionalAccessExpression$baseelementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$baseelementBindingExpression'] =
-		K.conditionalAccessExpression$baseelementBindingExpression(
-			conditionalAccessExpression$base$applied,
-			$at('buildElementBindingExpression')
-		);
-	const conditionalAccessExpression$this$applied: Overlay.Routes<Builders>['conditionalAccessExpression$this$applied'] =
-		K.conditionalAccessExpression$this(
-			$at('buildConditionalAccessExpression'),
-			TSKindId.ConditionalAccessExpression,
-			{ condition: TSKindId.ThisKeyword },
-			$loose
-		);
-	const conditionalAccessExpression$thismemberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$thismemberBindingExpression'] =
-		K.conditionalAccessExpression$thismemberBindingExpression(
-			conditionalAccessExpression$this$applied,
-			$at('buildMemberBindingExpression')
-		);
-	const conditionalAccessExpression$thiselementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpression$thiselementBindingExpression'] =
-		K.conditionalAccessExpression$thiselementBindingExpression(
-			conditionalAccessExpression$this$applied,
-			$at('buildElementBindingExpression')
-		);
-	const conditionalAccessExpression: Overlay.Routes<Builders>['conditionalAccessExpression'] = Object.freeze(
-		Object.assign(delegate($at('buildConditionalAccessExpression')), {
-			base: Object.freeze(
-				Object.assign(conditionalAccessExpression$base, {
-					memberBindingExpression: conditionalAccessExpression$basememberBindingExpression,
-					elementBindingExpression: conditionalAccessExpression$baseelementBindingExpression
-				} as const)
-			),
-			this: Object.freeze(
-				Object.assign(conditionalAccessExpression$this, {
-					memberBindingExpression: conditionalAccessExpression$thismemberBindingExpression,
-					elementBindingExpression: conditionalAccessExpression$thiselementBindingExpression
-				} as const)
-			),
-			memberBindingExpression: conditionalAccessExpression$memberBindingExpression,
-			elementBindingExpression: conditionalAccessExpression$elementBindingExpression
 		} as const)
 	);
 	const checkedExpression$checked: Overlay.Routes<Builders>['checkedExpression$checked'] = K.checkedExpression$checked(
@@ -1545,6 +1220,170 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const realLiteralLeadingPoint: Overlay.Routes<Builders>['realLiteralLeadingPoint'] = $at(
 		'realLiteralLeadingPoint$seated'
 	);
+	const postfixUnaryExpressionUpdate$base: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$base'] =
+		K.postfixUnaryExpressionUpdate$base(
+			$at('buildPostfixUnaryExpressionUpdate'),
+			TSKindId.PostfixUnaryExpressionUpdate,
+			{ expression: TSKindId.BaseKeyword },
+			$loose
+		);
+	const postfixUnaryExpressionUpdate$this: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$this'] =
+		K.postfixUnaryExpressionUpdate$this(
+			$at('buildPostfixUnaryExpressionUpdate'),
+			TSKindId.PostfixUnaryExpressionUpdate,
+			{ expression: TSKindId.ThisKeyword },
+			$loose
+		);
+	const postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'] = Object.freeze(
+		Object.assign(delegate($at('buildPostfixUnaryExpressionUpdate')), {
+			base: postfixUnaryExpressionUpdate$base,
+			this: postfixUnaryExpressionUpdate$this
+		} as const)
+	);
+	const postfixUnaryExpressionNonNull$base: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull$base'] =
+		K.postfixUnaryExpressionNonNull$base($at('buildPostfixUnaryExpressionNonNull'), TSKindId.BaseKeyword);
+	const postfixUnaryExpressionNonNull$this: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull$this'] =
+		K.postfixUnaryExpressionNonNull$this($at('buildPostfixUnaryExpressionNonNull'), TSKindId.ThisKeyword);
+	const postfixUnaryExpressionNonNull: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull'] = Object.freeze(
+		Object.assign(delegate($at('buildPostfixUnaryExpressionNonNull')), {
+			base: postfixUnaryExpressionNonNull$base,
+			this: postfixUnaryExpressionNonNull$this
+		} as const)
+	);
+	const conditionalAccessExpressionMember$base: Overlay.Routes<Builders>['conditionalAccessExpressionMember$base'] =
+		K.conditionalAccessExpressionMember$base(
+			$at('buildConditionalAccessExpressionMember'),
+			$at('buildMemberBindingExpression'),
+			TSKindId.MemberBindingExpression,
+			TSKindId.ConditionalAccessExpressionMember,
+			{ condition: TSKindId.BaseKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionMember$this: Overlay.Routes<Builders>['conditionalAccessExpressionMember$this'] =
+		K.conditionalAccessExpressionMember$this(
+			$at('buildConditionalAccessExpressionMember'),
+			$at('buildMemberBindingExpression'),
+			TSKindId.MemberBindingExpression,
+			TSKindId.ConditionalAccessExpressionMember,
+			{ condition: TSKindId.ThisKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionMember$memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$memberBindingExpression'] =
+		K.conditionalAccessExpressionMember$memberBindingExpression(
+			$at('buildConditionalAccessExpressionMember'),
+			$at('buildMemberBindingExpression')
+		);
+	const conditionalAccessExpressionMember$base$applied: Overlay.Routes<Builders>['conditionalAccessExpressionMember$base$applied'] =
+		K.conditionalAccessExpressionMember$base(
+			$at('buildConditionalAccessExpressionMember'),
+			$at('buildMemberBindingExpression'),
+			TSKindId.MemberBindingExpression,
+			TSKindId.ConditionalAccessExpressionMember,
+			{ condition: TSKindId.BaseKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionMember$basememberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$basememberBindingExpression'] =
+		K.conditionalAccessExpressionMember$basememberBindingExpression(
+			conditionalAccessExpressionMember$base$applied,
+			$at('buildMemberBindingExpression')
+		);
+	const conditionalAccessExpressionMember$this$applied: Overlay.Routes<Builders>['conditionalAccessExpressionMember$this$applied'] =
+		K.conditionalAccessExpressionMember$this(
+			$at('buildConditionalAccessExpressionMember'),
+			$at('buildMemberBindingExpression'),
+			TSKindId.MemberBindingExpression,
+			TSKindId.ConditionalAccessExpressionMember,
+			{ condition: TSKindId.ThisKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionMember$thismemberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$thismemberBindingExpression'] =
+		K.conditionalAccessExpressionMember$thismemberBindingExpression(
+			conditionalAccessExpressionMember$this$applied,
+			$at('buildMemberBindingExpression')
+		);
+	const conditionalAccessExpressionMember: Overlay.Routes<Builders>['conditionalAccessExpressionMember'] =
+		Object.freeze(
+			Object.assign(delegate($at('buildConditionalAccessExpressionMember')), {
+				base: Object.freeze(
+					Object.assign(conditionalAccessExpressionMember$base, {
+						memberBindingExpression: conditionalAccessExpressionMember$basememberBindingExpression
+					} as const)
+				),
+				this: Object.freeze(
+					Object.assign(conditionalAccessExpressionMember$this, {
+						memberBindingExpression: conditionalAccessExpressionMember$thismemberBindingExpression
+					} as const)
+				),
+				memberBindingExpression: conditionalAccessExpressionMember$memberBindingExpression
+			} as const)
+		);
+	const conditionalAccessExpressionSubscript$base: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$base'] =
+		K.conditionalAccessExpressionSubscript$base(
+			$at('buildConditionalAccessExpressionSubscript'),
+			$at('buildElementBindingExpression'),
+			TSKindId.ElementBindingExpression,
+			TSKindId.ConditionalAccessExpressionSubscript,
+			{ condition: TSKindId.BaseKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionSubscript$this: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$this'] =
+		K.conditionalAccessExpressionSubscript$this(
+			$at('buildConditionalAccessExpressionSubscript'),
+			$at('buildElementBindingExpression'),
+			TSKindId.ElementBindingExpression,
+			TSKindId.ConditionalAccessExpressionSubscript,
+			{ condition: TSKindId.ThisKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionSubscript$elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$elementBindingExpression'] =
+		K.conditionalAccessExpressionSubscript$elementBindingExpression(
+			$at('buildConditionalAccessExpressionSubscript'),
+			$at('buildElementBindingExpression')
+		);
+	const conditionalAccessExpressionSubscript$base$applied: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$base$applied'] =
+		K.conditionalAccessExpressionSubscript$base(
+			$at('buildConditionalAccessExpressionSubscript'),
+			$at('buildElementBindingExpression'),
+			TSKindId.ElementBindingExpression,
+			TSKindId.ConditionalAccessExpressionSubscript,
+			{ condition: TSKindId.BaseKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionSubscript$baseelementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$baseelementBindingExpression'] =
+		K.conditionalAccessExpressionSubscript$baseelementBindingExpression(
+			conditionalAccessExpressionSubscript$base$applied,
+			$at('buildElementBindingExpression')
+		);
+	const conditionalAccessExpressionSubscript$this$applied: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$this$applied'] =
+		K.conditionalAccessExpressionSubscript$this(
+			$at('buildConditionalAccessExpressionSubscript'),
+			$at('buildElementBindingExpression'),
+			TSKindId.ElementBindingExpression,
+			TSKindId.ConditionalAccessExpressionSubscript,
+			{ condition: TSKindId.ThisKeyword },
+			$loose
+		);
+	const conditionalAccessExpressionSubscript$thiselementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$thiselementBindingExpression'] =
+		K.conditionalAccessExpressionSubscript$thiselementBindingExpression(
+			conditionalAccessExpressionSubscript$this$applied,
+			$at('buildElementBindingExpression')
+		);
+	const conditionalAccessExpressionSubscript: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript'] =
+		Object.freeze(
+			Object.assign(delegate($at('buildConditionalAccessExpressionSubscript')), {
+				base: Object.freeze(
+					Object.assign(conditionalAccessExpressionSubscript$base, {
+						elementBindingExpression: conditionalAccessExpressionSubscript$baseelementBindingExpression
+					} as const)
+				),
+				this: Object.freeze(
+					Object.assign(conditionalAccessExpressionSubscript$this, {
+						elementBindingExpression: conditionalAccessExpressionSubscript$thiselementBindingExpression
+					} as const)
+				),
+				elementBindingExpression: conditionalAccessExpressionSubscript$elementBindingExpression
+			} as const)
+		);
 	const enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'] = Object.freeze({
 		withBody: $at('buildEnumDeclarationWithBody'),
 		withoutBody: $at('buildEnumDeclarationWithoutBody')
@@ -1568,7 +1407,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				}
 			}),
 			{
-				class: F.buildTypeParameterConstraintClass,
+				class: $at('buildTypeParameterConstraintClass'),
 				struct: F.buildTypeParameterConstraintStruct,
 				notnull: F.buildTypeParameterConstraintNotnull,
 				unmanaged: F.buildTypeParameterConstraintUnmanaged
@@ -1595,10 +1434,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		property: propertyDeclaration,
 		usingDirective: usingDirective,
 		preprocIf: $at('buildPreprocIf')
-	} as const);
-	const typeArgumentList: Overlay.Routes<Builders>['typeArgumentList'] = Object.freeze({
-		unbound: $at('buildTypeArgumentListUnbound'),
-		bound: $at('buildTypeArgumentListBound')
 	} as const);
 	const yieldStatement: Overlay.Routes<Builders>['yieldStatement'] = Object.freeze({
 		return: $at('buildYieldStatementReturn'),
@@ -1657,7 +1492,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const globalStatement$for: Overlay.Routes<Builders>['globalStatement$for'] = K.globalStatement$for(
 		F.buildGlobalStatement,
-		forStatement
+		$at('buildForStatement')
 	);
 	const globalStatement$return: Overlay.Routes<Builders>['globalStatement$return'] = K.globalStatement$return(
 		F.buildGlobalStatement,
@@ -1719,10 +1554,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		K.globalStatement$switch$parenthesized(F.buildGlobalStatement, switchStatement.parenthesized);
 	const globalStatement$switch$tuple: Overlay.Routes<Builders>['globalStatement$switch$tuple'] =
 		K.globalStatement$switch$tuple(F.buildGlobalStatement, switchStatement.tuple);
-	const globalStatement$using$usingVariableDeclaration: Overlay.Routes<Builders>['globalStatement$using$usingVariableDeclaration'] =
-		K.globalStatement$using$usingVariableDeclaration(F.buildGlobalStatement, usingStatement.usingVariableDeclaration);
-	const globalStatement$foreach$initializerArm: Overlay.Routes<Builders>['globalStatement$foreach$initializerArm'] =
-		K.globalStatement$foreach$initializerArm(F.buildGlobalStatement, foreachStatement.initializerArm);
 	const globalStatement$goto$label: Overlay.Routes<Builders>['globalStatement$goto$label'] =
 		K.globalStatement$goto$label(F.buildGlobalStatement, gotoStatement.label);
 	const globalStatement$goto$case: Overlay.Routes<Builders>['globalStatement$goto$case'] = K.globalStatement$goto$case(
@@ -1755,14 +1586,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			throw: globalStatement$throw,
 			try: globalStatement$try,
 			unsafe: globalStatement$unsafe,
-			using: Object.freeze(
-				Object.assign(globalStatement$using, {
-					usingVariableDeclaration: globalStatement$using$usingVariableDeclaration
-				} as const)
-			),
-			foreach: Object.freeze(
-				Object.assign(globalStatement$foreach, { initializerArm: globalStatement$foreach$initializerArm } as const)
-			),
+			using: globalStatement$using,
+			foreach: globalStatement$foreach,
 			goto: Object.freeze(
 				Object.assign(globalStatement$goto, {
 					label: globalStatement$goto$label,
@@ -1814,6 +1639,32 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			} as const
 		)
 	);
+	const postfixUnaryExpression: Overlay.Routes<Builders>['postfixUnaryExpression'] = Object.freeze({
+		update: postfixUnaryExpressionUpdate,
+		nonNull: postfixUnaryExpressionNonNull
+	} as const);
+	const prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpression'] = Object.freeze(
+		Object.assign(
+			choiceBuilder($at('buildPrefixUnaryExpressionOperator'), $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.PrefixUnaryExpressionUpdate:
+					case TSKindId.PrefixUnaryExpressionReference:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{
+				operator: $at('buildPrefixUnaryExpressionOperator'),
+				update: $at('buildPrefixUnaryExpressionUpdate'),
+				reference: $at('buildPrefixUnaryExpressionReference')
+			} as const
+		)
+	);
+	const conditionalAccessExpression: Overlay.Routes<Builders>['conditionalAccessExpression'] = Object.freeze({
+		member: conditionalAccessExpressionMember,
+		subscript: conditionalAccessExpressionSubscript
+	} as const);
 	const interpolatedStringExpression: Overlay.Routes<Builders>['interpolatedStringExpression'] = Object.freeze(
 		Object.assign(
 			choiceBuilder($at('buildInterpolatedStringExpressionRegular'), $loose, (kind: number) => {
@@ -1957,7 +1808,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				empty: F.buildEmptyStatement,
 				expression: $at('buildExpressionStatement'),
 				fixed: $at('buildFixedStatement'),
-				for: forStatement,
+				for: $at('buildForStatement'),
 				return: $at('buildReturnStatement'),
 				lock: $at('buildLockStatement'),
 				yield: yieldStatement,
@@ -1965,8 +1816,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				throw: $at('buildThrowStatement'),
 				try: $at('buildTryStatement'),
 				unsafe: $at('buildUnsafeStatement'),
-				using: usingStatement,
-				foreach: foreachStatement,
+				using: $at('buildUsingStatement'),
+				foreach: $at('buildForeachStatement'),
 				goto: gotoStatement,
 				labeled: $at('buildLabeledStatement'),
 				if: $at('buildIfStatement'),
@@ -1982,11 +1833,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		globalStatement: globalStatement,
 		externAliasDirective: $at('buildExternAliasDirective'),
 		usingDirective: usingDirective,
-		globalAttribute: globalAttribute,
+		globalAttribute: $at('buildGlobalAttribute'),
 		attribute: $at('buildAttribute'),
 		attributeArgumentList: $at('buildAttributeArgumentList'),
-		attributeArgument: attributeArgument,
-		attributeList: attributeList,
+		attributeList: $at('buildAttributeList'),
 		namespaceDeclaration: $at('buildNamespaceDeclaration'),
 		fileScopedNamespaceDeclaration: $at('buildFileScopedNamespaceDeclaration'),
 		classDeclaration: $at('buildClassDeclaration'),
@@ -2022,7 +1872,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		constructorInitializer: constructorInitializer,
 		argumentList: $at('buildArgumentList'),
 		tuplePattern: $at('buildTuplePattern'),
-		argument: argument,
 		block: $at('buildBlock'),
 		arrowExpressionClause: $at('buildArrowExpressionClause'),
 		variableDeclaration: $at('buildVariableDeclaration'),
@@ -2033,6 +1882,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		aliasQualifiedName: $at('buildAliasQualifiedName'),
 		qualifiedName: $at('buildQualifiedName'),
 		genericName: $at('buildGenericName'),
+		typeArgumentList: $at('buildTypeArgumentList'),
 		arrayType: $at('buildArrayType'),
 		arrayRankSpecifier: $at('buildArrayRankSpecifier'),
 		nullableType: $at('buildNullableType'),
@@ -2048,7 +1898,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		doStatement: $at('buildDoStatement'),
 		expressionStatement: $at('buildExpressionStatement'),
 		fixedStatement: $at('buildFixedStatement'),
-		forStatement: forStatement,
+		forStatement: $at('buildForStatement'),
 		returnStatement: $at('buildReturnStatement'),
 		lockStatement: $at('buildLockStatement'),
 		switchBody: $at('buildSwitchBody'),
@@ -2060,8 +1910,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		catchFilterClause: $at('buildCatchFilterClause'),
 		finallyClause: $at('buildFinallyClause'),
 		unsafeStatement: $at('buildUnsafeStatement'),
-		usingStatement: usingStatement,
-		foreachStatement: foreachStatement,
+		usingStatement: $at('buildUsingStatement'),
+		foreachStatement: $at('buildForeachStatement'),
 		labeledStatement: $at('buildLabeledStatement'),
 		ifStatement: $at('buildIfStatement'),
 		whileStatement: $at('buildWhileStatement'),
@@ -2086,10 +1936,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		parenthesizedVariableDesignation: $at('buildParenthesizedVariableDesignation'),
 		assignmentExpression: $at('buildAssignmentExpression'),
 		binaryExpression: $at('buildBinaryExpression'),
-		postfixUnaryExpression: postfixUnaryExpression,
-		prefixUnaryExpression: prefixUnaryExpression,
 		pointerIndirectionExpression: pointerIndirectionExpression,
-		queryExpression: queryExpression,
+		queryExpression: $at('buildQueryExpression'),
 		fromClause: $at('buildFromClause'),
 		joinClause: $at('buildJoinClause'),
 		joinIntoClause: $at('buildJoinIntoClause'),
@@ -2099,7 +1947,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		groupClause: $at('buildGroupClause'),
 		selectClause: $at('buildSelectClause'),
 		conditionalExpression: $at('buildConditionalExpression'),
-		conditionalAccessExpression: conditionalAccessExpression,
 		asExpression: $at('buildAsExpression'),
 		isExpression: $at('buildIsExpression'),
 		isPatternExpression: $at('buildIsPatternExpression'),
@@ -2175,7 +2022,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		preprocWarning: $at('buildPreprocWarning'),
 		preprocDefine: $at('buildPreprocDefine'),
 		preprocUndef: $at('buildPreprocUndef'),
-		attributes: $at('buildAttributes'),
 		enumMemberDeclarationListElements: $at('buildEnumMemberDeclarationListElements'),
 		arguments: $at('buildArguments'),
 		listPatternElements: $at('buildListPatternElements'),
@@ -2187,9 +2033,17 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		withInitializers: $at('buildWithInitializers'),
 		anonymousObjectMemberDeclaratorArm: $at('buildAnonymousObjectMemberDeclaratorArm'),
 		slicePattern: $at('buildSlicePattern'),
+		namedArgument: $at('buildNamedArgument'),
+		referenceArgument: $at('buildReferenceArgument'),
+		namedAttributeArgument: $at('buildNamedAttributeArgument'),
+		positionalAttributeArgument: $at('buildPositionalAttributeArgument'),
+		modifiers: $at('buildModifiers'),
+		queryContinuation: $at('buildQueryContinuation'),
+		usingDirectiveNamespace: $at('buildUsingDirectiveNamespace'),
 		ordering: ordering,
 		switchStatementParenthesized: $at('buildSwitchStatementParenthesized'),
 		switchStatementTuple: $at('buildSwitchStatementTuple'),
+		typeParameterConstraintClass: $at('buildTypeParameterConstraintClass'),
 		typeParameterConstraintDefault: typeParameterConstraintDefault,
 		integerLiteralDecimal: $at('buildIntegerLiteralDecimal'),
 		integerLiteralHex: $at('buildIntegerLiteralHex'),
@@ -2201,12 +2055,17 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		interpolatedStringExpressionRegular: $at('buildInterpolatedStringExpressionRegular'),
 		interpolatedStringExpressionVerbatim: $at('buildInterpolatedStringExpressionVerbatim'),
 		interpolatedStringExpressionRaw: $at('buildInterpolatedStringExpressionRaw'),
+		postfixUnaryExpressionUpdate: postfixUnaryExpressionUpdate,
+		postfixUnaryExpressionNonNull: postfixUnaryExpressionNonNull,
+		prefixUnaryExpressionOperator: $at('buildPrefixUnaryExpressionOperator'),
+		prefixUnaryExpressionUpdate: $at('buildPrefixUnaryExpressionUpdate'),
+		prefixUnaryExpressionReference: $at('buildPrefixUnaryExpressionReference'),
 		yieldStatementReturn: $at('buildYieldStatementReturn'),
 		enumDeclarationWithBody: $at('buildEnumDeclarationWithBody'),
 		enumDeclarationWithoutBody: $at('buildEnumDeclarationWithoutBody'),
 		declarationListBodyWithBody: $at('buildDeclarationListBodyWithBody'),
-		typeArgumentListUnbound: $at('buildTypeArgumentListUnbound'),
-		typeArgumentListBound: $at('buildTypeArgumentListBound'),
+		conditionalAccessExpressionMember: conditionalAccessExpressionMember,
+		conditionalAccessExpressionSubscript: conditionalAccessExpressionSubscript,
 		recordBaseNames: $at('buildRecordBaseNames'),
 		recordBasePrimaryConstructor: $at('buildRecordBasePrimaryConstructor'),
 		gotoStatementLabel: $at('buildGotoStatementLabel'),
@@ -2217,11 +2076,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		declarationListBody: declarationListBody,
 		typeParameterConstraint: typeParameterConstraint,
 		declaration: declaration,
-		typeArgumentList: typeArgumentList,
 		yieldStatement: yieldStatement,
 		switchStatement: switchStatement,
 		gotoStatement: gotoStatement,
 		pattern: pattern,
+		postfixUnaryExpression: postfixUnaryExpression,
+		prefixUnaryExpression: prefixUnaryExpression,
+		conditionalAccessExpression: conditionalAccessExpression,
 		interpolatedStringExpression: interpolatedStringExpression,
 		integerLiteral: integerLiteral,
 		realLiteral: realLiteral,
@@ -2247,7 +2108,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		shebangDirective: F.buildShebangDirective,
 		commentArm1: F.buildCommentArm1,
 		commentArm2: F.buildCommentArm2,
-		attributeTargetSpecifier: F.buildAttributeTargetSpecifier,
 		interpolationFormatClause: F.buildInterpolationFormatClause,
 		characterLiteralContent: F.buildCharacterLiteralContent,
 		stringLiteralContent: F.buildStringLiteralContent,
@@ -2256,7 +2116,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		identifier: F.buildIdentifier,
 		preprocIfText2: F.buildPreprocIfText2,
 		preprocArg: F.buildPreprocArg,
-		typeParameterConstraintClass: F.buildTypeParameterConstraintClass,
 		interpolationRegularStart: F.buildInterpolationRegularStart,
 		interpolationVerbatimStart: F.buildInterpolationVerbatimStart,
 		interpolationRawStart: F.buildInterpolationRawStart,
@@ -2266,6 +2125,15 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		rawStringStart: F.buildRawStringStart,
 		rawStringEnd: F.buildRawStringEnd,
 		rawStringContent: F.buildRawStringContent,
+		attributeArgument: Object.freeze({
+			named: $at('buildNamedAttributeArgument'),
+			positional: $at('buildPositionalAttributeArgument')
+		} as const),
+		argument: Object.freeze({
+			named: $at('buildNamedArgument'),
+			reference: $at('buildReferenceArgument'),
+			declaration: $at('buildDeclarationExpression')
+		} as const),
 		type: Object.freeze({
 			implicit: F.buildImplicitType,
 			array: $at('buildArrayType'),
@@ -2318,7 +2186,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			implicitObjectCreation: $at('buildImplicitObjectCreationExpression'),
 			implicitStackalloc: $at('buildImplicitStackallocExpression'),
 			initializer: $at('buildInitializerExpression'),
-			query: queryExpression,
+			query: $at('buildQueryExpression'),
 			preprocIfIn: $at('buildPreprocIfInExpression')
 		} as const),
 		lvalueExpression: Object.freeze({

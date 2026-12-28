@@ -12,9 +12,7 @@ export {
 	buildGlobalAttribute,
 	buildAttribute,
 	buildAttributeArgumentList,
-	buildAttributeArgument,
 	buildAttributeList,
-	buildAttributeTargetSpecifier,
 	buildNamespaceDeclaration,
 	buildFileScopedNamespaceDeclaration,
 	buildClassDeclaration,
@@ -51,7 +49,6 @@ export {
 	buildConstructorInitializer,
 	buildArgumentList,
 	buildTuplePattern,
-	buildArgument,
 	buildBlock,
 	buildArrowExpressionClause,
 	buildVariableDeclaration,
@@ -62,6 +59,7 @@ export {
 	buildAliasQualifiedName,
 	buildQualifiedName,
 	buildGenericName,
+	buildTypeArgumentList,
 	buildImplicitType,
 	buildArrayType,
 	buildArrayRankSpecifier,
@@ -120,8 +118,6 @@ export {
 	buildParenthesizedVariableDesignation,
 	buildAssignmentExpression,
 	buildBinaryExpression,
-	buildPostfixUnaryExpression,
-	buildPrefixUnaryExpression,
 	buildPointerIndirectionExpression,
 	buildQueryExpression,
 	buildFromClause,
@@ -133,7 +129,6 @@ export {
 	buildGroupClause,
 	buildSelectClause,
 	buildConditionalExpression,
-	buildConditionalAccessExpression,
 	buildAsExpression,
 	buildIsExpression,
 	buildIsPatternExpression,
@@ -225,10 +220,8 @@ export {
 	buildEscapeSequenceArm4,
 	buildCommentArm1,
 	buildCommentArm2,
-	buildAttributes,
 	buildEnumMemberDeclarationListElements,
 	buildArguments,
-	buildForStatementConditionsInitializer,
 	buildListPatternElements,
 	buildSubpatterns,
 	buildSwitchExpressionArms,
@@ -240,14 +233,19 @@ export {
 	buildPreprocLineArm2,
 	buildPreprocPragmaArm1,
 	buildPreprocPragmaArm2,
-	buildAttributeArgumentArm,
 	buildPropertyDeclarationArm,
 	buildCallingConventionArm,
 	buildForeachStatementInitializerArm,
 	buildSubpatternArm,
-	buildQueryBodyGroup,
 	buildAnonymousObjectMemberDeclaratorArm,
 	buildSlicePattern,
+	buildNamedArgument,
+	buildReferenceArgument,
+	buildNamedAttributeArgument,
+	buildPositionalAttributeArgument,
+	buildModifiers,
+	buildQueryContinuation,
+	buildUsingDirectiveNamespace,
 	buildRefReadonly,
 	buildOrdering,
 	buildSwitchStatementParenthesized,
@@ -267,14 +265,19 @@ export {
 	buildInterpolatedStringExpressionRegular,
 	buildInterpolatedStringExpressionVerbatim,
 	buildInterpolatedStringExpressionRaw,
+	buildPostfixUnaryExpressionUpdate,
+	buildPostfixUnaryExpressionNonNull,
+	buildPrefixUnaryExpressionOperator,
+	buildPrefixUnaryExpressionUpdate,
+	buildPrefixUnaryExpressionReference,
 	buildYieldStatementReturn,
 	buildYieldStatementBreak,
 	buildEnumDeclarationWithBody,
 	buildEnumDeclarationWithoutBody,
 	buildDeclarationListBodyWithBody,
 	buildDeclarationListBodyWithoutBody,
-	buildTypeArgumentListUnbound,
-	buildTypeArgumentListBound,
+	buildConditionalAccessExpressionMember,
+	buildConditionalAccessExpressionSubscript,
 	buildRecordBaseNames,
 	buildRecordBasePrimaryConstructor,
 	buildUsingDirectiveAlias,
@@ -301,25 +304,10 @@ export {
 	buildDedent,
 	buildElementBindingExpression
 } from './raw.js';
-export const forStatement$seated: Seat<
-	T.ForStatement.BuildArgs,
-	ReturnType<typeof F.buildForStatement>
-> = K.forStatement$initializer(F.buildForStatement, F.buildForStatementConditionsInitializer);
-
 export const localFunctionStatement$seated: Seat<
 	T.LocalFunctionStatement.BuildArgs,
 	ReturnType<typeof F.buildLocalFunctionStatement>
 > = K.localFunctionStatement$branch(F.buildLocalFunctionStatement);
-
-export const globalAttribute$seated: Seat<
-	T.GlobalAttribute.BuildArgs,
-	ReturnType<typeof F.buildGlobalAttribute>
-> = K.globalAttribute$attributes(F.buildGlobalAttribute, F.buildAttributes);
-
-export const attributeList$seated: Seat<
-	T.AttributeList.BuildArgs,
-	ReturnType<typeof F.buildAttributeList>
-> = K.attributeList$attributes(F.buildAttributeList, F.buildAttributes);
 
 export const operatorDeclaration$seated: Seat<
 	T.OperatorDeclaration.BuildArgs,
@@ -365,16 +353,6 @@ export const listPattern$seated: EmptyForm<
 	T.EmptyListPattern,
 	Seat<T.ListPattern.BuildArgs, ReturnType<typeof F.buildListPattern>>
 > = withEmptyForm(K.listPattern$elements(F.buildListPattern, F.buildListPatternElements));
-
-export const subpatternArm$seated: Seat<
-	T.SubpatternArm.BuildArgs,
-	ReturnType<typeof F.buildSubpatternArm>
-> = K.subpatternArm$branch(F.buildSubpatternArm);
-
-export const queryExpression$seated: Seat<
-	T.QueryExpression.BuildArgs,
-	ReturnType<typeof F.buildQueryExpression>
-> = K.queryExpression$queryBodyGroups(F.buildQueryExpression, F.buildQueryBodyGroup);
 
 export const switchExpression$seated: Seat<
 	T.SwitchExpression.BuildArgs,

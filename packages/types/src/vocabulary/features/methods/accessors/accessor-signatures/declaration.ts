@@ -20,7 +20,7 @@ export namespace Declaration {
 				export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter.signature'> = 'declaration.member.accessor.setter.signature'> extends SubKindOf<V.Declaration.Member.Accessor.Setter<G, K>, 'parameter'> {
 					// claimed by t
 					readonly $path: K;
-					readonly parameter: Slot<
+					readonly parameter?: Slot<
 						G,
 						K,
 						'parameter',
@@ -35,7 +35,7 @@ export namespace Declaration {
 					export interface Abstract<G extends GrammarMap, K extends Under<'declaration.member.accessor.setter.signature.abstract'> = 'declaration.member.accessor.setter.signature.abstract'> extends SubKindOf<V.Declaration.Member.Accessor.Setter.Signature<G, K>, 'parameter'> {
 						// claimed by t
 						readonly $path: K;
-						readonly parameter: Slot<
+						readonly parameter?: Slot<
 							G,
 							K,
 							'parameter',
