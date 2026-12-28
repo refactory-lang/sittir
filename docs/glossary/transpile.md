@@ -538,7 +538,7 @@ The conflict loop for one grammar package: read the saved resolutions (seeding t
 
 ### `packages/codegen/src/transpile/conflict-driver.ts::generateInPlace`
 
-Runs `tree-sitter generate --json-summary` in a package's `.sittir/`. tree-sitter writes `grammar.json` before it builds the tables, so a generate that stops on a conflict leaves a new `grammar.json` beside the old `parser.c`. The old one is put back then, or the new one removed where there was none: `grammar.json` is always the grammar `parser.c` was generated from, which `compile-parser.ts::generatedFromCurrentGrammar` relies on.
+Runs `tree-sitter generate --json-summary` in a package's `.sittir/`. tree-sitter writes `grammar.json` before it builds the tables, so a generate that stops on a conflict leaves a new `grammar.json` beside the old `parser.c`. The old one is put back then, or the new one removed where there was none: A generate that is killed can't put it back; the record of the last one that finished tells the two apart then (`compile-parser.ts::recordGeneratedParser`).
 
 ### `packages/codegen/src/transpile/tree-sitter-cli.ts::runTreeSitterCliCapturing`
 
@@ -546,7 +546,7 @@ Runs the tree-sitter CLI like `runTreeSitterCli`, with stdout passed through and
 
 ### `packages/codegen/src/transpile/compile-parser.ts::buildParserWasm`
 
-Builds `.sittir/parser.wasm` from the sources the last `tree-sitter generate` left in `.sittir/src/`, after putting the external scanner in place (`syncExternalScanner`). It never runs `generate` itself: a regen calls it right after its own generate, so every regen rebuilds the wasm.
+Builds `.sittir/parser.wasm` from the sources the last `tree-sitter generate` left in `.sittir/src/`, after putting the external scanner in place (`syncExternalScanner`). It never runs `generate` itself: a regen calls it right after its own generate, so every regen rebuilds the wasm. It compiles only a `parser.c` that was generated from the `grammar.json` beside it (`recordGeneratedParser`) and stops with `stale-parser` otherwise, since it would record an older grammar's parser as current. The sources are hashed before that check and before the build, so a source that changes meanwhile leaves a parser that reads as stale, never one that reads as current.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ensureParserWasm`
 
@@ -562,7 +562,7 @@ What a generation built the committed `upstream.wasm` and parser with: the upstr
 
 ### `packages/codegen/src/transpile/compile-parser.ts::readUpstreamRecord`
 
-The `UpstreamRecord` in a `.sittir` directory, or `undefined` where none is. Its fields are optional, since a record written before the toolchain list was added has only the key.
+The `UpstreamRecord` in a `.sittir` directory, or `undefined` where none is or the file is no JSON. A record with a merge conflict in it counts as none, for `parser.json` too, so a full regen writes it anew. Its fields are optional, since a record written before the toolchain list was added has only the key.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::writeUpstreamRecord`
 
@@ -596,9 +596,13 @@ The grammar's own `.sittir/parser.wasm` checked against `parser.json` (`BuiltWas
 
 The grammar's own `.sittir/parser.wasm`, fresh when `parser.json` records the parser sources it reads now (`parserSourceKey`) and the digest of its bytes. A stale one carries the reason, which `compiler/generated-metadata.ts` reports as `stale-parser` and `ensureParserWasm` answers by rebuilding.
 
+### `packages/codegen/src/transpile/compile-parser.ts::recordGeneratedParser`
+
+Writes into `parser.json` which `grammar.json` and `parser.c` belong together, as one digest of both. Whoever runs a full `tree-sitter generate` in a `.sittir/` calls it once that has succeeded and `grammar.json` is pruned. tree-sitter writes `grammar.json` before it builds the tables, and `generate --no-parser` writes nothing else, so a killed generate or a hand-run one leaves files that don't match the record. What the last build recorded of its sources and its wasm stays, except where the file is no JSON, as after a merge conflict: a full generate writes it anew. The file is left alone when it already says so.
+
 ### `packages/codegen/src/transpile/compile-parser.ts::generatedFromCurrentGrammar`
 
-Whether the committed parser comes from the grammar as it is now. `transpileOverrides` writes into a scratch folder, and each file it writes (the entry, which names the top layer, the two configurations and the scanner) has to equal the committed one byte for byte. Then `tree-sitter generate --no-parser` writes the grammar's `grammar.json` there, and after the same pruning it has to equal the committed one too. A capture that renames a field changes it, as any edit of `grammar.sittir.ts` or of a rule function does. `gen --all` asks this wherever it leaves the parser as it is, with `--skip-ts-chain` or after `--transpile` alone, and stops with `stale-parser`: a native reader generated for one field beside a parser that writes another reads the slot as missing, and no type check sees it.
+Whether the committed parser comes from the grammar as it is now. `parser.c` has to be the one generated from the `grammar.json` beside it (`recordGeneratedParser`), because the rest compares `grammar.json` alone. `transpileOverrides` writes into a scratch folder, and each file it writes (the entry, which names the top layer, the two configurations and the scanner) has to equal the committed one byte for byte. Then `tree-sitter generate --no-parser` writes the grammar's `grammar.json` there, and after the same pruning it has to equal the committed one too. A capture that renames a field changes it, as any edit of `grammar.sittir.ts` or of a rule function does. `gen --all` asks this wherever it leaves the parser as it is, with `--skip-ts-chain` or after `--transpile` alone, and stops with `stale-parser`: a native reader generated for one field beside a parser that writes another reads the slot as missing, and no type check sees it.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::builtUpstreamWasm`
 
