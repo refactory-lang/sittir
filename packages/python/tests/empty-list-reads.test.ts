@@ -45,4 +45,12 @@ describe.each(engines)('an empty list in $nodeStorage storage', ({ loose, strict
 		}
 		for (const parameters of [loose.build.parameters([]), strict.build.parameters([])]) expect(parameters.$render()).toBe('()');
 	});
+
+	it('is what a condition counts as no items, in a list and where the brackets are left out', () => {
+		const file = loose.parse('a = []\nb = [1]\ndef f(): pass\ndef g[T](): pass\n');
+		const lists = file.$query().$descendants.ofType(loose.kinds.List);
+		const functions = file.$query().$descendants.ofType(loose.kinds.FunctionDefinition);
+		expect([0, 1, 2].map((count) => [...lists.where((c) => c.elements.count().eq(count))].map((list) => list.elements().length))).toEqual([[0], [1], []]);
+		expect([0, 1, 2].map((count) => [...functions.where((c) => c.typeParameters.count().eq(count))].map((fn) => fn.typeParameters().length))).toEqual([[0], [1], []]);
+	});
 });

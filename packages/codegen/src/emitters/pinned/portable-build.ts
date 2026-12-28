@@ -877,16 +877,17 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
 	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]));
+	const holdsIn = (arm: PortableBuildArm, name: string, value: Primary, none: '===' | '!=='): Operand =>
+		ownedBy(arm.kind, name).some(isListed) ? binary(dot(listOf(dot(value, name)), 'length'), none, num(0)) : binary(dot(value, name), none, id('undefined'));
 	const unstatedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | false | undefined => {
 		const facts = factsIn(arm, name);
 		if (facts.some((fact) => fact.modifier === undefined)) return false;
-		const empty = ownedBy(arm.kind, name).some(isListed) ? binary(dot(listOf(dot(value, name)), 'length'), '===', num(0)) : binary(dot(value, name), '===', id('undefined'));
-		return and([...(input.slots[path]?.[name] === undefined ? [] : [empty]), ...flagsOf(facts).map((flag) => not(flagged(value, flag)))]);
+		return and([...(input.slots[path]?.[name] === undefined ? [] : [holdsIn(arm, name, value, '===')]), ...flagsOf(facts).map((flag) => not(flagged(value, flag)))]);
 	};
 	const statedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | true | undefined => {
 		const facts = factsIn(arm, name);
 		if (facts.some((fact) => fact.modifier === undefined)) return true;
-		return or([...(input.slots[path]?.[name] === undefined ? [] : [binary(dot(value, name), '!==', id('undefined'))]), ...flagsOf(facts).map((flag) => flagged(value, flag))]);
+		return or([...(input.slots[path]?.[name] === undefined ? [] : [holdsIn(arm, name, value, '!==')]), ...flagsOf(facts).map((flag) => flagged(value, flag))]);
 	};
 	const setFlagsOf = (within: readonly PortableContainer[], kind: number): readonly string[] =>
 		[...new Set(within.flatMap((container) => setsOn(container, kind)))].sort();

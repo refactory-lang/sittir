@@ -750,7 +750,7 @@ const route23 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat24, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat24, true, true, false);
 	return typeParameters_seated;
 };
 const route24 = (node: any): any => {
@@ -837,7 +837,7 @@ const route29 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat29, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat29, true, true, false);
 	return typeParameters_seated;
 };
 const route30 = (node: any): any => {
@@ -868,7 +868,7 @@ const route33 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat33, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat33, true, true, false);
 	return typeParameters_seated;
 };
 const route34 = (node: any): any => {
@@ -1033,7 +1033,7 @@ const route54 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat49, true, true, false);
 	return typeParameters_seated;
 };
 const route55 = (node: any): any => {
@@ -1589,7 +1589,7 @@ const route118 = (node: any): any => {
 	const parameters0_0 = node_parameters;
 	const parameters_value = presentValue(parameters0_0);
 	const parameters_seated =
-		parameters_value === undefined ? undefined : slotValue(parameters_value, seat110, false, true, false);
+		parameters_value === undefined ? undefined : slotValue(parameters_value, seat110, true, true, false);
 	return parameters_seated;
 };
 const route119 = (node: any): any => {
@@ -4544,7 +4544,7 @@ const declaration_function$335 = (
 	const structure0 = {
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
@@ -4590,7 +4590,7 @@ const declaration_function$171 = (
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
@@ -4636,7 +4636,7 @@ const declaration_function$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
@@ -4834,7 +4834,7 @@ const declaration_member_constructor$335 = (
 	const structure0 = {
 		$path: 'declaration.member.constructor',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
 			statements_seated === undefined
@@ -4890,7 +4890,7 @@ const declaration_member_method$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
 			statements_seated === undefined
@@ -4946,7 +4946,7 @@ const declaration_member_method_class$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
 			statements_seated === undefined
@@ -5003,7 +5003,7 @@ const declaration_member_method_class_private_name$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
 			statements_seated === undefined
@@ -5066,7 +5066,7 @@ const declaration_member_method_private_name$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
 			statements_seated === undefined
@@ -5122,7 +5122,7 @@ const declaration_member_method_special$380$picked0 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
@@ -5178,7 +5178,7 @@ const declaration_member_method_special$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
 			statements_seated === undefined
@@ -5227,7 +5227,7 @@ const declaration_member_method_static$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
@@ -5277,7 +5277,7 @@ const declaration_member_method_static_private_name$380 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(placed === undefined ? {} : { $at: placed.at }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1) }),
 		statements:
@@ -5382,7 +5382,7 @@ const declaration_type_class$180 = (
 	const structure0 = {
 		$path: 'declaration.type.class',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		bases: bases_seated === undefined ? [] : read(bases_seated, carried, 1),
 		members:
 			members_seated === undefined
@@ -7207,7 +7207,7 @@ const expression_lambda$218 = (
 	const body_seated = route119(node);
 	const structure0 = {
 		$path: 'expression.lambda',
-		...(parameters_seated === undefined ? {} : { parameters: read(parameters_seated, carried, 1) }),
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(body_seated === undefined ? {} : { body: read(body_seated, carried, 1) })
 	};
 	return structure0;
@@ -13697,7 +13697,7 @@ const readContainer184 = (node: any, carried: ((node: any, carry: any) => unknow
 			[
 				'attributes',
 				presentValue(held_attributes_0) === undefined
-					? undefined
+					? []
 					: slotValue(presentValue(held_attributes_0), seat206, true, true, false),
 				'decorators'
 			]
@@ -13757,7 +13757,7 @@ const readContainer339 = (node: any, carried: ((node: any, carry: any) => unknow
 			[
 				'attributes',
 				presentValue(held_attributes_0) === undefined
-					? undefined
+					? []
 					: slotValue(presentValue(held_attributes_0), seat207, true, true, false),
 				'decorators'
 			]

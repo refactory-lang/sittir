@@ -81,6 +81,8 @@ export const kept = <T extends { readonly $type: number }>(node: T, carry: Porta
 	return handed(node);
 };
 
+const holdsNothing = (value: unknown): boolean => value === undefined || (Array.isArray(value) && value.length === 0);
+
 export const keptWhole = <T extends { readonly $type: number }, H extends readonly (readonly [name: string, value: unknown, accessor: string])[]>(
 	container: T,
 	element: unknown,
@@ -88,14 +90,14 @@ export const keptWhole = <T extends { readonly $type: number }, H extends readon
 	carried: PortableCarried | undefined,
 	read: (carried: PortableCarried | undefined, held: H) => unknown
 ): unknown => {
-	if (held.every(([, value]) => value === undefined)) return read(carried, held);
+	if (held.every(([, value]) => holdsNothing(value))) return read(carried, held);
 	let why: PortableCarry | undefined;
 	const result = read((node, carry) => {
 		if (node === element) why = carry;
 		else carried?.(node, carry);
 	}, held);
 	if (result === element && why !== undefined) return kept(container, why, carried);
-	const lost = held.find(([name, value]) => value !== undefined && !(typeof result === 'object' && result !== null && name in result));
+	const lost = held.find(([name, value]) => !holdsNothing(value) && !(typeof result === 'object' && result !== null && name in result));
 	return lost === undefined ? result : kept(container, { reason: 'unread', slot: lost[2] }, carried);
 };
 

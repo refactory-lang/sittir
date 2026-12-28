@@ -13,7 +13,7 @@ describe('the portable build through the strict table', () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const inline = firstOf('def f(): x\n');
 		expect(inline).toEqual(firstOf('def f():\n    x\n'));
-		expect(inline).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['x'] });
+		expect(inline).toEqual({ $path: 'declaration.function', name: 'f', typeParameters: [], parameters: [], statements: ['x'] });
 		expect(render(runtime.build(inline as never))).toBe('def f():\n    x\n');
 		const source = ['class C:', '    def __init__(self):', '        a', '    def m(self):', '        b', '    @property', '    def p(self):', '        c', '    @p.setter', '    def p(self, v):', '        d', ''].join('\n');
 		const members = firstOf(source).members as readonly Readonly<Record<string, unknown>>[];

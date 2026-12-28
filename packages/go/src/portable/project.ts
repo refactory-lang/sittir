@@ -412,7 +412,7 @@ const route15 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat16, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat16, true, true, false);
 	return typeParameters_seated;
 };
 const route16 = (node: any): any => {
@@ -534,7 +534,7 @@ const route27 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat28, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat28, true, true, false);
 	return typeParameters_seated;
 };
 const route28 = (node: any): any => {
@@ -5080,7 +5080,7 @@ const declaration_function$157 = (
 	const structure0 = {
 		$path: 'declaration.function',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
@@ -5108,7 +5108,7 @@ const declaration_function_private$157 = (
 	const structure0 = {
 		$path: 'declaration.function.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
@@ -5136,7 +5136,7 @@ const declaration_function_public$157 = (
 	const structure0 = {
 		$path: 'declaration.function.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
@@ -5344,7 +5344,7 @@ const declaration_member_method$158 = (
 	const structure0 = {
 		$path: 'declaration.member.method',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
@@ -5375,7 +5375,7 @@ const declaration_member_method_private$158 = (
 	const structure0 = {
 		$path: 'declaration.member.method.private',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
@@ -5406,7 +5406,7 @@ const declaration_member_method_public$158 = (
 	const structure0 = {
 		$path: 'declaration.member.method.public',
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		results: results_seated === undefined ? [] : read(results_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),

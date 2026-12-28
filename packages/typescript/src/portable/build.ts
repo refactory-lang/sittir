@@ -149800,105 +149800,115 @@ const expression_collection_object$240_properties = (value: expression_collectio
 	switch (value.$path) {
 		case 'getter':
 		case 'declaration.member.accessor.getter': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.getter', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.accessor.getter', 'attributes');
 			return declaration_member_accessor_getter$485(value);
 		}
 		case 'getter.private':
 		case 'declaration.member.accessor.getter.private': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.getter.private', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.accessor.getter.private', 'attributes');
 			return declaration_member_accessor_getter_private$485(value);
 		}
 		case 'getter.private_name':
 		case 'declaration.member.accessor.getter.private_name': {
-			if (value.attributes !== undefined)
+			if ((value.attributes ?? []).length !== 0)
 				return unrouted('declaration.member.accessor.getter.private_name', 'attributes');
 			return declaration_member_accessor_getter_private_name$485(value);
 		}
 		case 'getter.protected':
 		case 'declaration.member.accessor.getter.protected': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.getter.protected', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.accessor.getter.protected', 'attributes');
 			return declaration_member_accessor_getter_protected$485(value);
 		}
 		case 'getter.public':
 		case 'declaration.member.accessor.getter.public': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.getter.public', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.accessor.getter.public', 'attributes');
 			return declaration_member_accessor_getter_public$485(value);
 		}
 		case 'setter':
 		case 'declaration.member.accessor.setter': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.setter', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.accessor.setter', 'attributes');
 			return declaration_member_accessor_setter$486(value);
 		}
 		case 'setter.private':
 		case 'declaration.member.accessor.setter.private': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.setter.private', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.accessor.setter.private', 'attributes');
 			return declaration_member_accessor_setter_private$486(value);
 		}
 		case 'setter.private_name':
 		case 'declaration.member.accessor.setter.private_name': {
-			if (value.attributes !== undefined)
+			if ((value.attributes ?? []).length !== 0)
 				return unrouted('declaration.member.accessor.setter.private_name', 'attributes');
 			return declaration_member_accessor_setter_private_name$486(value);
 		}
 		case 'setter.protected':
 		case 'declaration.member.accessor.setter.protected': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.setter.protected', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.accessor.setter.protected', 'attributes');
 			return declaration_member_accessor_setter_protected$486(value);
 		}
 		case 'setter.public':
 		case 'declaration.member.accessor.setter.public': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.accessor.setter.public', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.accessor.setter.public', 'attributes');
 			return declaration_member_accessor_setter_public$486(value);
 		}
 		case 'method':
 		case 'declaration.member.method': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.method', 'attributes');
 			return declaration_member_method$484(value);
 		}
 		case 'method.private':
 		case 'declaration.member.method.private': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.private', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.method.private', 'attributes');
 			return declaration_member_method_private$484(value);
 		}
 		case 'method.private_name':
 		case 'declaration.member.method.private_name': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.private_name', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.method.private_name', 'attributes');
 			return declaration_member_method_private_name$484(value);
 		}
 		case 'method.protected':
 		case 'declaration.member.method.protected': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.protected', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.method.protected', 'attributes');
 			return declaration_member_method_protected$484(value);
 		}
 		case 'method.public':
 		case 'declaration.member.method.public': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.public', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.method.public', 'attributes');
 			return declaration_member_method_public$484(value);
 		}
 		case 'static':
 		case 'declaration.member.method.static': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.static', 'attributes');
+			if ((value.attributes ?? []).length !== 0) return unrouted('declaration.member.method.static', 'attributes');
 			return declaration_member_method_static$484(value);
 		}
 		case 'static.private':
 		case 'declaration.member.method.static.private': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.static.private', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.method.static.private', 'attributes');
 			return declaration_member_method_static_private$484(value);
 		}
 		case 'static.private_name':
 		case 'declaration.member.method.static.private_name': {
-			if (value.attributes !== undefined)
+			if ((value.attributes ?? []).length !== 0)
 				return unrouted('declaration.member.method.static.private_name', 'attributes');
 			return declaration_member_method_static_private_name$484(value);
 		}
 		case 'static.protected':
 		case 'declaration.member.method.static.protected': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.static.protected', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.method.static.protected', 'attributes');
 			return declaration_member_method_static_protected$484(value);
 		}
 		case 'static.public':
 		case 'declaration.member.method.static.public': {
-			if (value.attributes !== undefined) return unrouted('declaration.member.method.static.public', 'attributes');
+			if ((value.attributes ?? []).length !== 0)
+				return unrouted('declaration.member.method.static.public', 'attributes');
 			return declaration_member_method_static_public$484(value);
 		}
 		case 'pair':

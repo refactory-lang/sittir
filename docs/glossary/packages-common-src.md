@@ -2277,7 +2277,7 @@ A node a read leaves as the node, with the reason it did, told to the carried ca
 
 ### `packages/common/src/portable/project-values.ts::keptWhole`
 
-Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it. The container is also kept, as unread at the slot that holds it, when something it holds does not reach the structure: the element reads as plain text, or as a path that states no such slot.
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it. The container is also kept, as unread at the slot that holds it, when something it holds does not reach the structure: the element reads as plain text, or as a path that states no such slot. A list with no items is nothing held.
 
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
