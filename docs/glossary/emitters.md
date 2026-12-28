@@ -6432,6 +6432,10 @@ After the namespaces, one `Empty<TypeName>` interface per empty form. It extends
 // ---------------------------------------------------------------------------
 ```
 
+### `packages/codegen/src/emitters/types.ts::storedElementType`
+
+The type of what a slot stores: of one element for a slot stored as a list, of the whole value otherwise. The interface emitter writes it, and the loose builders compare it (`SlotFunctions.states`).
+
 ### `packages/codegen/src/emitters/types.ts::emitInterface`
 
 A storage key is optional exactly when its slot is a single optional value: a list's key never is, a possibly-empty list storing `readonly (X)[]` (`[]` when empty) and a `repeat1` list `NonEmptyArray<X>`. A builder input still omits a possibly-empty list: `ConfigOf` and `LooseConfigOf` take input optionality from `RequiredKeys`, which leaves such a list out, and the factory stores `[]`.
@@ -8798,6 +8802,18 @@ A pattern that splits a text into its opening delimiter, its content and its clo
 
 The function that refuses a text starting like one of the kind's siblings, and names the builder that takes it.
 
+### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::states`
+
+Whether the type a shared function's signature states is the one a slot stores. Slots that take the same input share a function, but one may take fewer kinds at a position, or leave an element empty, so their stored types can differ. Where they do, the call asserts the slot's own type.
+
+### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::storedText`
+
+A slot's stored type as text, for comparing two slots, or a slot with the kind a builder returns.
+
+### `packages/codegen/src/emitters/slot-functions.ts::storedSlotOf`
+
+The `StoredSlot` of a slot in its owner.
+
 ### `packages/codegen/src/emitters/slot-functions.ts::Words`
 
 One list of refused words: each word with the reason it is refused.
@@ -8806,7 +8822,7 @@ One list of refused words: each word with the reason it is refused.
 
 Writes a loose-builder module through the pinned TypeScript builders. Each `CoerceItem` becomes a declaration. A slot's function is one `switch` over `typeof v`; types with the same statements share a case, and a type nothing takes falls through to the refusal at the end.
 
-A function whose result fills a slot is declared twice: a signature that returns `never`, which callers see, over a body that returns `any`. Both fit every slot, but a strict builder refuses an `any` inside its config, and an `any` in one branch of an expression hides the other branch from the check. The signature adds nothing at run time.
+A function whose result fills a slot is declared twice: a signature that states what the slot stores (`StoredSlot`, written `Admit<NonNullable<T.<Kind>['_<slot>']>>`), which callers see, over a body that returns `any`. A strict builder refuses an `any` inside its config, and an `any` in one branch of an expression hides the other branch from the check. The signature adds nothing at run time. It claims a present value: a required slot's missing value is what the run-time structure check refuses. The functions only these call (a tagged config, a lexed text, a number) return `any` as their bodies do.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceEmitInput`
 
@@ -8901,6 +8917,10 @@ The function that refuses a text that starts like a sibling kind, with each sibl
 ### `packages/codegen/src/emitters/inputs/coerce.ts::ItemFunctionInput`
 
 The function for a list's item: `wrapper` is the kind the list wraps each item in, `coercer` its loose builder, `key` the slot that tells an untagged config as that kind's, and `slot` the function any other value goes through.
+
+### `packages/codegen/src/emitters/inputs/coerce.ts::StoredSlot`
+
+The slot a function's signature states the type of: the owner's type name, the slot's storage key, and whether the function answers one element of a list. A function several slots share states the first one's.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceHelper`
 

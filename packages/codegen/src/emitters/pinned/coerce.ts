@@ -1,5 +1,5 @@
 import { NUMBER_FUNCTION } from '../inputs/coerce.ts';
-import type { CoerceEmitInput, CoerceHelper, CoercerCall, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, LexedSlot, NumberFunctionInput, PatternConstant, PatternText, ScalarResult, SlotFunctionInput, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from '../inputs/coerce.ts';
+import type { CoerceEmitInput, CoerceHelper, CoercerCall, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, LexedSlot, NumberFunctionInput, PatternConstant, PatternText, ScalarResult, SlotFunctionInput, StoredSlot, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from '../inputs/coerce.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import type { TypesItem } from '../inputs/types.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Consequence, type Expression, type Statement, type TypeNode } from './code.ts';
@@ -33,10 +33,14 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 	};
 	const declared = (name: string, parameters: readonly Parameter[], returns: TypeNode | Built<B['typePredicateAnnotation']>, ...statements: Statement[]) =>
 		t.functionDeclaration({ name, parameters: parametersOf(parameters), returnType: typeof returns === 'object' && returns.$type === kinds.TypePredicateAnnotation ? returns : t.typeAnnotation(returns as TypeNode), body: block(...statements) });
-	const filling = (name: string, parameters: readonly Parameter[], ...statements: Statement[]) => [
-		t.functionSignature({ name, parameters: parametersOf(parameters), returnType: t.typeAnnotation(kinds.NeverKeyword as never), terminator: ';' }),
+	const filled = ({ owner, key, many }: StoredSlot): TypeNode => {
+		const stored = typeRef('NonNullable', t.lookupType({ objectType: t.qualifiedIdentifier({ qualifier: 'T', name: owner }), indexType: t.literalType(str(key)) }) as never);
+		return typeRef('Admit', (many ? t.lookupType({ objectType: stored as never, indexType: kinds.NumberKeyword as never }) : stored) as never) as TypeNode;
+	};
+	const filling = (name: string, fills: StoredSlot | undefined, parameters: readonly Parameter[], ...statements: Statement[]) => [
+		...(fills === undefined ? [] : [t.functionSignature({ name, parameters: parametersOf(parameters), returnType: t.typeAnnotation(filled(fills)), terminator: ';' })]),
 		declared(name, parameters, anyType, ...statements)
-	] as const;
+	];
 	const holds = (key: string): Expression => t.binaryExpression.in({ left: str(key), right: v });
 	const refOf = (ref: KindRefInput): Expression => ('id' in ref ? num(ref.id) : dot(id('TSKindId'), ref.member));
 	const builder = (name: string) => dot(id(BUILDERS), name);
@@ -155,6 +159,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const cases = [...Map.groupBy(taken, ({ label, same }) => (label === 'object' ? label : JSON.stringify(same))).values()].map((group) => [group.map(({ label }) => str(label)), group[0]!.statements()] as const);
 		return filling(
 			item.name,
+			item.fills,
 			[['v', unknownType], ['where', stringType]],
 			when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(item.absent === 'given' ? v : id('undefined'))),
 			...(item.nodes
@@ -175,7 +180,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 
 	const tagType = t.objectType({ opening: '{', members: [t.propertySignature({ readonly: true, name: '$type', optional: true, type: t.typeAnnotation(unknownType) }), t.propertySignature({ readonly: true, name: 'text', optional: true, type: t.typeAnnotation(unknownType) })], closing: '}' } as never) as TypeNode;
 	const taggedFunction = (item: TaggedFunctionInput) => {
-		return filling(item.name, [['v', tagType], ...(item.namesSlot ? [['where', stringType] as const] : [])], chosen(dot(v, '$type'), item.cases.map(({ member, becomes }) => [[refOf(member)], [ret(taggedResult(becomes, v))]] as const), item.rest === undefined ? undefined : [ret(taggedCall(item.rest))]));
+		return declared(item.name, [['v', tagType], ...(item.namesSlot ? [['where', stringType] as const] : [])], anyType, chosen(dot(v, '$type'), item.cases.map(({ member, becomes }) => [[refOf(member)], [ret(taggedResult(becomes, v))]] as const), item.rest === undefined ? undefined : [ret(taggedCall(item.rest))]));
 	};
 
 	const patternConstant = (pattern: PatternConstant) => constant(pattern.name, regexOf(t, pattern) as Expression);
@@ -196,9 +201,10 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const args = [never(given), ...(optioned ? [never(options() as Expression)] : [])];
 		return [
 			patternConstant(pattern),
-			...filling(
+			declared(
 				item.name,
 				[['text', stringType], ...(optioned ? [['options', kinds.ObjectKeyword as never, true] as const] : [])],
+				anyType,
 				constant('groups', t.memberExpression({ object: call(dot(id(pattern.name), 'exec'), id('text')), operator: '?.', property: 'groups' }) as Expression),
 				ret(ternary(binary(groups, '===', id('undefined')), id('undefined'), call(builder(item.builder), ...(args as never[]))))
 			)
@@ -227,7 +233,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		});
 		const { zero } = item;
 		const ofZero = zero === undefined ? [] : [when(binary(spelled, '===', str('0')), block(...refusal(true, false), ret('member' in zero ? refOf(zero.member) : call(builder(zero.builder), never(spelled) as never))) as Consequence)];
-		return filling(NUMBER_FUNCTION, [['v', numberType], ['where', stringType]], constant('text', call(id('String'), v)), ...ofZero, ...literals.flat(), ...refusal(false, false), ret(call(id('_refuse' satisfies CoerceHelper), v, where, str('a number the language can write'))));
+		return declared(NUMBER_FUNCTION, [['v', numberType], ['where', stringType]], anyType, constant('text', call(id('String'), v)), ...ofZero, ...literals.flat(), ...refusal(false, false), ret(call(id('_refuse' satisfies CoerceHelper), v, where, str('a number the language can write'))));
 	};
 
 	const itemFunction = (item: ItemFunctionInput) => {
@@ -237,6 +243,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const refuse = ret(call(id('_refuse' satisfies CoerceHelper), v, where, str(`a $type tag, or a config with the key ${item.key}`)));
 		return filling(
 			item.name,
+			item.fills,
 			[['v', unknownType], ['where', stringType]],
 			when(call(id('isNodeOfKind'), v, refOf(item.wrapper) as never), ret(v)),
 			when(
@@ -267,9 +274,13 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		_constant: () => declared('_constant', [['v', tagType], ['text', stringType], ['id', kinds.NumberKeyword as never], ['where', stringType]], kinds.NumberKeyword as never, when(binary(dot(v, 'text'), '===', id('text')), ret(id('id'))), raise(text(where, ': ', call(id('describeValue'), v), ' takes its text, ', id('text')))),
 		_only: () => declared('_only', [['items', t.readonlyType(t.arrayType(unknownType as never)) as TypeNode]], unknownType, ret(ternary(binary(binary(dot(id('items'), 'length'), '===', num(1)), '&&', call(id('isNodeValue'), t.subscriptExpression({ object: id('items'), index: num(0) }))), t.subscriptExpression({ object: id('items'), index: num(0) }), id('items')))),
 		_each: () => {
-			const itemType = t.functionType({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'item', type: t.typeAnnotation(unknownType) }), t.requiredParameter({ name: 'where', type: t.typeAnnotation(stringType) }))), returnType: anyType } as never) as TypeNode;
+			const itemType = (returnType: TypeNode) => t.functionType({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'item', type: t.typeAnnotation(unknownType) }), t.requiredParameter({ name: 'where', type: t.typeAnnotation(stringType) }))), returnType } as never) as TypeNode;
+			const parameters = (returnType: TypeNode): readonly Parameter[] => [['v', unknownType], ['one', itemType(returnType)], ['where', stringType]];
 			const mapped = call(dot(id('items'), 'map'), t.arrowFunction.callSignature({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'item' }))), body: call(id('one'), id('item'), where) }));
-			return filling('_each', [['v', unknownType], ['one', itemType], ['where', stringType]], when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(t.array())), constant('items', ternary(call(dot(id('Array'), 'isArray'), v), v, t.array(v))), ret(mapped));
+			return [
+				t.functionSignature({ name: '_each', typeParameters: t.typeParameters(t.typeParameter({ name: 'Item' })), parameters: parametersOf(parameters('Item')), returnType: t.typeAnnotation(t.readonlyType(t.arrayType('Item'))), terminator: ';' }),
+				declared('_each', parameters(anyType), anyType, when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(t.array())), constant('items', ternary(call(dot(id('Array'), 'isArray'), v), v, t.array(v))), ret(mapped))
+			];
 		},
 		_isConfig: () => declared('_isConfig', [['v', unknownType]], t.typePredicateAnnotation(t.typePredicate({ parameter: 'v', type: recordType })), ret(and([typeIs(v, 'object'), binary(v, '!==', t.null), t.unaryExpression({ operator: '!', argument: call(dot(id('Array'), 'isArray'), v) }), t.unaryExpression({ operator: '!', argument: call(id('isNodeValue'), v) })])!)),
 		_refuseUndeclaredKey: () => declared('_refuseUndeclaredKey', [['config', recordType], ['key', stringType], ['own', unknownType]], kinds.NeverKeyword as never, t.throwStatement(call(id('configFieldOr'), objectOf([t.spreadElement(id('config')), t.pair({ key: '$type', value: own as never })]) as never, id('key'), lambda([], id('undefined')) as never, own) as never)),
@@ -280,9 +291,9 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 	const statementsOf = (item: SlotItem): readonly unknown[] => {
 		switch (item.kind) {
 			case 'slotFunction':
-				return item.exported ? [t.exportStatementDefaultDeclaration({ content: slotFunction(item)[1] })] : slotFunction(item);
+				return item.exported ? [t.exportStatementDefaultDeclaration({ content: slotFunction(item).at(-1) as never })] : slotFunction(item);
 			case 'taggedFunction':
-				return taggedFunction(item);
+				return [taggedFunction(item)];
 			case 'lexedFunction':
 				return lexedFunction(item);
 			case 'spellingPattern':
@@ -290,7 +301,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			case 'leadFunction':
 				return leadFunction(item);
 			case 'numberFunction':
-				return numberFunction(item);
+				return [numberFunction(item)];
 			case 'itemFunction':
 				return itemFunction(item);
 			case 'coerceHelper':

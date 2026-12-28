@@ -9,7 +9,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
-import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
+import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
 import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -26,7 +26,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf } from './factories.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -38,7 +38,7 @@ import { keywordPresenceKind } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
-import { SlotFunctions, type Words } from './slot-functions.ts';
+import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import type { CoerceEmitInput } from './inputs/coerce.ts';
 
@@ -878,10 +878,11 @@ function emitSeparatedListFrom(
 	const elementSlot =
 		(wrapperKind === undefined ? undefined : transparentWrapperContentSlot(wrapperKind, nodeMap)) ?? contentSlot;
 	const resolvable = resolvesLooseInput(elementSlot, nodeMap);
-	const element = functions.element(node.kind, wrapperKind, elementSlot, resolvable);
+	const element = functions.element(node.kind, wrapperKind, elementSlot, resolvable, storedSlotOf(contentSlot, node.typeName));
 	const elementsType = nodeStorage.nonEmpty ? `NonEmptyArray<Admit<${elemType}>>` : `Admit<${elemType}>[]`;
+	const each = (varExpr: string): string => `_each(${varExpr}, ${element}, ${asciiJson(`${node.typeName}.${contentSlot.propertyName}`)})`;
 	const elements = (varExpr: string): string =>
-		element === undefined ? `...(${varExpr} as unknown as ${elementsType})` : `..._each(${varExpr}, ${element}, ${asciiJson(`${node.typeName}.${contentSlot.propertyName}`)})`;
+		element === undefined ? `...(${varExpr} as unknown as ${elementsType})` : nodeStorage.nonEmpty ? `...(${each(varExpr)} as Admit<${storedSlotType(contentSlot, node.typeName)}>)` : `...${each(varExpr)}`;
 
 	const leadingOptions: LeadingOptions | undefined =
 		surface.optionsType === undefined ? undefined : { type: surface.optionsType, keys: listOptionKeys(surface) };
@@ -955,11 +956,14 @@ interface ResolvedAs {
 function slotValue(value: string, slot: AssembledNonterminal, owner: string, functions: SlotFunctions, { many = isMultiple(slot), presence = true, wrapsLone = false }: ResolvedAs = {}): string {
 	const held = presence ? keywordPresenceKind(slot, functions.nodeMap) : null;
 	if (held !== null) return held === 'boolean' ? `(typeof ${value} === 'string' ? true : ${value})` : value;
-	const { name, absent } = functions.slot(slot, wrapsLone);
+	const { name, absent } = functions.slot(slot, owner, wrapsLone);
 	const where = asciiJson(`${owner}.${slot.propertyName}`);
-	if (!many) return `${name}(${value}, ${where})`;
+	const stored = `Admit<${storedSlotType(slot, owner)}>`;
+	const stated = functions.states(name, slot);
+	const asStored = (call: string, holds: boolean): string => (holds ? call : `(${call} as ${stored})`);
+	if (!many) return asStored(`${name}(${value}, ${where})`, stated);
 	const each = `_each(${value}, ${name}, ${where})`;
-	return absent === 'undefined' ? `listStorage<never>(${each})` : each;
+	return absent === 'undefined' ? `listStorage<${stored}>(${each})` : asStored(each, stated && !isNonEmpty(slot));
 }
 
 export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): string {
@@ -974,7 +978,8 @@ export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChild
 		const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
 		const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
 		const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
-		return orDefault(`(Array.isArray(${value}) && ${value}.length > 0 ? (${items} as never) : ${body})`);
+		const stored = functions.storedText(slot) === (listed.wrappers[0] ?? listed.kind).typeName ? items : `(${items} as Admit<${storedSlotType(slot, owner.typeName)}>)`;
+		return orDefault(`(Array.isArray(${value}) && ${value}.length > 0 ? ${stored} : ${body})`);
 	}
 	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
 	return orDefault(shape === undefined ? body : `(${numberInputTest(value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);

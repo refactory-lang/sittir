@@ -63,13 +63,6 @@ function _tagged0(
 		readonly text?: unknown;
 	},
 	where: string
-): never;
-function _tagged0(
-	v: {
-		readonly $type?: unknown;
-		readonly text?: unknown;
-	},
-	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.LineBreak:
