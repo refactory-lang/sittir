@@ -3,8 +3,9 @@ import type { QuerySlotInput, UtilsEmitInput } from './inputs/utils.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/model/trivia.ts';
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
-import { AssembledSupertype, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
+import { AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
+import { chainStepsOf } from '../compiler/model/wrapper-chain.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { grammarTypeMapName } from './engine.ts';
 import type { TypeExpression } from './inputs/type-expression.ts';
@@ -46,6 +47,18 @@ export function queryRoutesOf(slot: AssembledNonterminal, nodeMap: NodeMap): Wir
 	return { fields: valueParseLabelsOf(slot), kinds: expandToConcreteParseKinds(valueParseKindsOf({ values: unlabelled }), nodeMap) };
 }
 
+function throughOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap): Pick<QuerySlotInput, 'through'> {
+	const chain = chainStepsOf(holder, slot, nodeMap);
+	if (chain.length === 0) return {};
+	const steps = chain.map(({ node, slot }): readonly [number, number] => {
+		const number = nodeSlotNumbers(node, nodeMap).get(slot.storageName);
+		if (node.kindId === undefined || number === undefined) throw new Error(`client-utils: ${node.kind}'s slot ${slot.name} has no number, so a query cannot read through it`);
+		return [node.kindId, number];
+	});
+	const list = [slot, ...chain.map((step) => step.slot)].findIndex(isMultiple);
+	return { through: { steps, items: list < 0 ? steps.length : list } };
+}
+
 export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly QuerySlotInput[]> {
 	const rows = new Map<number, readonly QuerySlotInput[]>();
 	const collector = new EmitCollector('');
@@ -84,7 +97,8 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 					storageKey,
 					...(keywordKind === undefined ? {} : { keywordKind }),
 					...(hasBlankArm(slot) ? { blank: true as const } : {}),
-					...(spellings === undefined ? {} : { spellings })
+					...(spellings === undefined ? {} : { spellings }),
+					...throughOf(node, slot, nodeMap)
 				};
 			});
 			const claimed = rows.get(kindId);

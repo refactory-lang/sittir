@@ -125,6 +125,15 @@ describe('holds', () => {
 		expect(holds({ op: 'not', of: least(0) }, counting(undefined))).toBe(true);
 	});
 
+	it('holds a count leaf with an upper bound below it alone', () => {
+		const counting = (held: number | undefined): PlanSubjects => ({ texts, count: () => held });
+		const between = (min: number, below: number): QueryPlan => ({ op: 'count', min, below, ...NAME });
+		expect([1, 2, 3].map((held) => holds(between(2, 3), counting(held)))).toEqual([false, true, false]);
+		expect([0, 1].map((held) => holds(between(0, 1), counting(held)))).toEqual([true, false]);
+		expect(holds(between(0, 0), counting(0))).toBe(false);
+		expect(holds(between(0, 9), counting(undefined))).toBe(false);
+	});
+
 	it('refuses a count or delimiter leaf when the caller reads no counts or stamps', () => {
 		expect(() => holds({ op: 'count', min: 1, ...NAME }, subjects)).toThrow(/count/);
 		expect(() => holds({ op: 'delimiter', delimiter: 2 }, subjects)).toThrow(/delimiter/);

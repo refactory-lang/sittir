@@ -12,7 +12,7 @@ import type { JavaMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, JavaNode, JavaTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, structure, triviaFacts } from './utils.js';
+import { querySlots, querySlotPaths, structure, triviaFacts } from './utils.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type ProgramRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type ProgramTree } from './wrap.js';
@@ -55,6 +55,7 @@ export const hooks: LanguageHooks<JavaAPI> = Object.freeze<LanguageHooks<JavaAPI
 	trivia: triviaFacts,
 	rootKinds: Object.freeze([156]),
 	querySlots,
+	querySlotPaths,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),
