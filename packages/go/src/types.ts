@@ -1864,6 +1864,11 @@ export enum SliceExpressionKind {
 	SliceExpressionFull = 'slice_expression_full'
 }
 
+export enum StringLiteralKind {
+	RawStringLiteral = 'raw_string_literal',
+	InterpretedStringLiteral = 'interpreted_string_literal'
+}
+
 export enum EscapeSequenceKind {
 	EscapeSequenceSimple = 'escape_sequence_simple',
 	EscapeSequenceOctal = 'escape_sequence_octal',
@@ -2038,13 +2043,16 @@ export interface ImportDeclaration {
 export interface ImportSpec {
 	readonly $type: TSKindId.ImportSpec;
 	readonly _name?: TSKindId.Dot | TSKindId.BlankIdentifier | Identifier;
-	readonly _module: RawStringLiteral | InterpretedStringLiteral;
+	readonly _module: InterpretedStringLiteral | RawStringLiteral;
 	readonly __slotNames__?: {
 		readonly _name: 'name';
 		readonly _module: 'module';
 	};
 	readonly __inputHints__?: {
 		readonly name?: KindEnum<'.' | '_', TSKindId.Dot | TSKindId.BlankIdentifier> | Identifier;
+	};
+	readonly __looseHints__?: {
+		readonly module: BareArray<InterpretedStringLiteral, 'elements'>;
 	};
 	readonly __bareNodes__?: {
 		readonly name: never;
@@ -2055,13 +2063,16 @@ export interface ImportSpec {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.ImportSpec.Config>['name'], true>;
-		readonly module: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral>;
+		readonly module: SlotHint<T.InterpretedStringLiteral | T.RawStringLiteral>;
 		readonly $placed: {
 			readonly module: PlacedHint<T.ImportSpec.LooseConfig['module'], never, never>;
 		};
+		readonly $listSlots: {
+			readonly module: ListSlotHint<ArrayArgs<T.InterpretedStringLiteral.BuildArgs> | [readonly []]>;
+		};
 	};
 	readonly name: () => TSKindId.Dot | TSKindId.BlankIdentifier | Identifier | undefined;
-	readonly module: () => RawStringLiteral | InterpretedStringLiteral;
+	readonly module: () => InterpretedStringLiteral | RawStringLiteral;
 }
 
 export interface ImportSpecList {
@@ -2091,7 +2102,7 @@ export interface ImportSpecList {
 			readonly importSpecs: PlacedHint<T.ImportSpecList.LooseConfig['importSpecs'], never, never>;
 		};
 		readonly $listView: ListViewHint<
-			T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+			T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral,
 			{
 				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
@@ -6044,14 +6055,14 @@ export interface ImportSpecs {
 		readonly _item: 'items';
 	};
 	readonly __inputHints__?: {
-		readonly item: NonEmptyArray<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>;
+		readonly item: NonEmptyArray<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>;
 	};
 	readonly __bareNodes__?: {
 		readonly item: _N26;
 	};
 	readonly __slotHints__?: {
 		readonly items: SlotHint<
-			NonEmptyArray<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>,
+			NonEmptyArray<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>,
 			false,
 			true
 		>;
@@ -6061,7 +6072,7 @@ export interface ImportSpecs {
 			readonly items: PlacedHint<T.ImportSpecs.LooseConfig['items'], never, never>;
 		};
 		readonly $listView: ListViewHint<
-			T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+			T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral,
 			{
 				separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 				delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
@@ -7205,7 +7216,7 @@ export interface FieldDeclarationNamed {
 	readonly $type: TSKindId.FieldDeclarationNamed;
 	readonly _name: NonEmptyArray<Identifier>;
 	readonly _type: Type;
-	readonly _tag?: RawStringLiteral | InterpretedStringLiteral;
+	readonly _tag?: InterpretedStringLiteral | RawStringLiteral;
 	readonly __slotNames__?: {
 		readonly _name: 'names';
 		readonly _type: 'type';
@@ -7251,7 +7262,7 @@ export interface FieldDeclarationNamed {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
-		readonly tag: _N3;
+		readonly tag: _N32;
 	};
 	readonly __refusedWords__?: {
 		readonly names: _W0;
@@ -7263,14 +7274,14 @@ export interface FieldDeclarationNamed {
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
 		readonly type: SlotHint<NonNullable<T.FieldDeclarationNamed.Config>['type']>;
-		readonly tag: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral, true>;
+		readonly tag: SlotHint<T.InterpretedStringLiteral | T.RawStringLiteral, true>;
 		readonly $placed: {
 			readonly tag: PlacedHint<T.FieldDeclarationNamed.LooseConfig['tag'], never, never>;
 		};
 	};
 	readonly names: () => NonEmptyArray<Identifier>;
 	readonly type: () => Type;
-	readonly tag: () => RawStringLiteral | InterpretedStringLiteral | undefined;
+	readonly tag: () => InterpretedStringLiteral | RawStringLiteral | undefined;
 }
 
 export interface FieldDeclarationEmbedded {
@@ -7318,7 +7329,7 @@ export interface FieldDeclarationEmbedded {
 		| TSKindId.Float32Keyword
 		| TSKindId.Float64Keyword
 		| TSKindId.RuneKeyword;
-	readonly _tag?: RawStringLiteral | InterpretedStringLiteral;
+	readonly _tag?: InterpretedStringLiteral | RawStringLiteral;
 	readonly __slotNames__?: {
 		readonly _type: 'type';
 		readonly _tag: 'tag';
@@ -7388,14 +7399,14 @@ export interface FieldDeclarationEmbedded {
 	};
 	readonly __bareNodes__?: {
 		readonly type: never;
-		readonly tag: _N3;
+		readonly tag: _N32;
 	};
 	readonly __refusedWords__?: {
 		readonly type: _W3;
 	};
 	readonly __slotHints__?: {
 		readonly type: SlotHint<NonNullable<T.FieldDeclarationEmbedded.Config>['type']>;
-		readonly tag: SlotHint<T.RawStringLiteral | T.InterpretedStringLiteral, true>;
+		readonly tag: SlotHint<T.InterpretedStringLiteral | T.RawStringLiteral, true>;
 		readonly $placed: {
 			readonly tag: PlacedHint<T.FieldDeclarationEmbedded.LooseConfig['tag'], never, never>;
 		};
@@ -7443,7 +7454,7 @@ export interface FieldDeclarationEmbedded {
 		| TSKindId.Float32Keyword
 		| TSKindId.Float64Keyword
 		| TSKindId.RuneKeyword;
-	readonly tag: () => RawStringLiteral | InterpretedStringLiteral | undefined;
+	readonly tag: () => InterpretedStringLiteral | RawStringLiteral | undefined;
 }
 
 export interface FloatLiteralPoint {
@@ -8899,12 +8910,31 @@ type _N1 =
 	| TSKindId.Iota;
 type _N2 =
 	| TSKindId.RawStringLiteralContent
+	| TSKindId.InterpretedStringLiteralContent
+	| TSKindId.EscapeSequenceSimple
+	| TSKindId.EscapeSequenceOctal
+	| TSKindId.EscapeSequenceHex
+	| TSKindId.EscapeSequenceUnicodeFixed
+	| TSKindId.EscapeSequenceUnicodeWide
 	| TSKindId.RawStringLiteral
 	| TSKindId.InterpretedStringLiteral
 	| TSKindId.ImportSpecs;
-type _N3 = TSKindId.RawStringLiteralContent;
+type _N3 =
+	| TSKindId.RawStringLiteralContent
+	| TSKindId.InterpretedStringLiteralContent
+	| TSKindId.EscapeSequenceSimple
+	| TSKindId.EscapeSequenceOctal
+	| TSKindId.EscapeSequenceHex
+	| TSKindId.EscapeSequenceUnicodeFixed
+	| TSKindId.EscapeSequenceUnicodeWide;
 type _N4 =
 	| TSKindId.RawStringLiteralContent
+	| TSKindId.InterpretedStringLiteralContent
+	| TSKindId.EscapeSequenceSimple
+	| TSKindId.EscapeSequenceOctal
+	| TSKindId.EscapeSequenceHex
+	| TSKindId.EscapeSequenceUnicodeFixed
+	| TSKindId.EscapeSequenceUnicodeWide
 	| TSKindId.ImportSpec
 	| TSKindId.RawStringLiteral
 	| TSKindId.InterpretedStringLiteral;
@@ -9534,7 +9564,16 @@ type _N24 =
 	| TSKindId.SliceExpressionFull
 	| TSKindId.ElidedLiteralValue;
 type _N25 = TSKindId.LiteralElement | TSKindId.KeyedElement | TSKindId.LiteralValueElements;
-type _N26 = TSKindId.RawStringLiteralContent | TSKindId.RawStringLiteral | TSKindId.InterpretedStringLiteral;
+type _N26 =
+	| TSKindId.RawStringLiteralContent
+	| TSKindId.InterpretedStringLiteralContent
+	| TSKindId.EscapeSequenceSimple
+	| TSKindId.EscapeSequenceOctal
+	| TSKindId.EscapeSequenceHex
+	| TSKindId.EscapeSequenceUnicodeFixed
+	| TSKindId.EscapeSequenceUnicodeWide
+	| TSKindId.RawStringLiteral
+	| TSKindId.InterpretedStringLiteral;
 type _N27 =
 	| TSKindId.Identifier
 	| TSKindId.BoolKeyword
@@ -9638,6 +9677,7 @@ type _N31 =
 	| TSKindId.ChannelTypeBidirectional
 	| TSKindId.ChannelTypeSendOnly
 	| TSKindId.ChannelTypeReceiveOnly;
+type _N32 = TSKindId.RawStringLiteralContent;
 // Leaf node types
 export type SourceFileText = Terminal<TSKindId.SourceFileText, string>;
 
@@ -17661,27 +17701,27 @@ export namespace ImportSpecs {
 	export type Loose = LooseFor<TSKindId.ImportSpecs>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportSpecs>;
 	export type BuildArgs =
-		| [...elements: NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>]
+		| [...elements: NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>]
 		| [
 				options: ListOptions<{
 					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				}>,
-				...elements: NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+				...elements: NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 		  ]
-		| [elements: ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>]
+		| [elements: ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>]
 		| [
 				options: ListOptions<{
 					separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 					delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
 				}>,
-				elements: ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+				elements: ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 		  ];
 	export type LooseArgs =
 		| [
 				...elements: NonEmptyArgs<
 					| LooseValue<
-							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+							T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -17697,7 +17737,7 @@ export namespace ImportSpecs {
 				}>,
 				...elements: NonEmptyArgs<
 					| LooseValue<
-							T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+							T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral,
 							T.LeafScalarMap,
 							T.LeafStringMap,
 							T.NamespaceMap,
@@ -17710,7 +17750,7 @@ export namespace ImportSpecs {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<
-								T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+								T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,
@@ -17728,7 +17768,7 @@ export namespace ImportSpecs {
 				elements: ListItems<
 					NonEmptyArgs<
 						| LooseValue<
-								T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral,
+								T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral,
 								T.LeafScalarMap,
 								T.LeafStringMap,
 								T.NamespaceMap,

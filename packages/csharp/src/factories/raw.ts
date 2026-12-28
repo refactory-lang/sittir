@@ -192,9 +192,6 @@ export const buildLockStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildLockStatement ?? O.buildLockStatement
 );
 export const buildSwitchBody = /* @__PURE__ */ dispatched(() => records()?.buildSwitchBody ?? O.buildSwitchBody);
-export const buildSwitchSection = /* @__PURE__ */ dispatched(
-	() => records()?.buildSwitchSection ?? O.buildSwitchSection
-);
 export const buildThrowStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildThrowStatement ?? O.buildThrowStatement
 );
@@ -428,12 +425,6 @@ export const buildTupleExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildTupleExpression ?? O.buildTupleExpression
 );
 export const buildNullLiteral = O.buildNullLiteral;
-export const buildCharacterLiteral = /* @__PURE__ */ dispatched(
-	() => records()?.buildCharacterLiteral ?? O.buildCharacterLiteral
-);
-export const buildCharacterLiteralContent = /* @__PURE__ */ dispatched(
-	() => records()?.buildCharacterLiteralContent ?? O.buildCharacterLiteralContent
-);
 export const buildStringLiteral = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringLiteral ?? O.buildStringLiteral
 );
@@ -442,9 +433,6 @@ export const buildStringLiteralContent = /* @__PURE__ */ dispatched(
 );
 export const buildStringLiteralEncoding = /* @__PURE__ */ dispatched(
 	() => records()?.buildStringLiteralEncoding ?? O.buildStringLiteralEncoding
-);
-export const buildVerbatimStringLiteral = /* @__PURE__ */ dispatched(
-	() => records()?.buildVerbatimStringLiteral ?? O.buildVerbatimStringLiteral
 );
 export const buildRawStringLiteral = /* @__PURE__ */ dispatched(
 	() => records()?.buildRawStringLiteral ?? O.buildRawStringLiteral
@@ -585,9 +573,6 @@ export const buildPropertyDeclarationArm = /* @__PURE__ */ dispatched(
 export const buildCallingConventionArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildCallingConventionArm ?? O.buildCallingConventionArm
 );
-export const buildForeachStatementInitializerArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildForeachStatementInitializerArm ?? O.buildForeachStatementInitializerArm
-);
 export const buildSubpatternArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildSubpatternArm ?? O.buildSubpatternArm
 );
@@ -611,6 +596,9 @@ export const buildPositionalAttributeArgument = /* @__PURE__ */ dispatched(
 export const buildModifiers = /* @__PURE__ */ dispatched(() => records()?.buildModifiers ?? O.buildModifiers);
 export const buildQueryContinuation = /* @__PURE__ */ dispatched(
 	() => records()?.buildQueryContinuation ?? O.buildQueryContinuation
+);
+export const buildForeachVariableDeclaration = /* @__PURE__ */ dispatched(
+	() => records()?.buildForeachVariableDeclaration ?? O.buildForeachVariableDeclaration
 );
 export const buildUsingDirectiveNamespace = /* @__PURE__ */ dispatched(
 	() => records()?.buildUsingDirectiveNamespace ?? O.buildUsingDirectiveNamespace
@@ -681,6 +669,27 @@ export const buildYieldStatementReturn = /* @__PURE__ */ dispatched(
 	() => records()?.buildYieldStatementReturn ?? O.buildYieldStatementReturn
 );
 export const buildYieldStatementBreak = O.buildYieldStatementBreak;
+export const buildCharacterLiteralPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralPlain ?? O.buildCharacterLiteralPlain
+);
+export const buildCharacterLiteralEscapedSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedSimple ?? O.buildCharacterLiteralEscapedSimple
+);
+export const buildCharacterLiteralEscapedHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedHex ?? O.buildCharacterLiteralEscapedHex
+);
+export const buildCharacterLiteralEscapedUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedUnicodeFixed ?? O.buildCharacterLiteralEscapedUnicodeFixed
+);
+export const buildCharacterLiteralEscapedUnicodeWide = /* @__PURE__ */ dispatched(
+	() => records()?.buildCharacterLiteralEscapedUnicodeWide ?? O.buildCharacterLiteralEscapedUnicodeWide
+);
+export const buildVerbatimStringLiteralText = /* @__PURE__ */ dispatched(
+	() => records()?.buildVerbatimStringLiteralText ?? O.buildVerbatimStringLiteralText
+);
+export const buildVerbatimStringLiteralBytes = /* @__PURE__ */ dispatched(
+	() => records()?.buildVerbatimStringLiteralBytes ?? O.buildVerbatimStringLiteralBytes
+);
 export const buildEnumDeclarationWithBody = /* @__PURE__ */ dispatched(
 	() => records()?.buildEnumDeclarationWithBody ?? O.buildEnumDeclarationWithBody
 );
@@ -708,6 +717,9 @@ export const buildUsingDirectiveAlias = /* @__PURE__ */ dispatched(
 );
 export const buildSwitchSectionCase = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchSectionCase ?? O.buildSwitchSectionCase
+);
+export const buildSwitchSectionDefault = /* @__PURE__ */ dispatched(
+	() => records()?.buildSwitchSectionDefault ?? O.buildSwitchSectionDefault
 );
 export const buildGotoStatementLabel = /* @__PURE__ */ dispatched(
 	() => records()?.buildGotoStatementLabel ?? O.buildGotoStatementLabel

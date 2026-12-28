@@ -7,7 +7,6 @@ describe('a written slot whose storage collapses its repeat is one value to ever
 	const cases = [
 		['count', false],
 		['boolean', false],
-		['bitflag', false],
 		['verbatim', true]
 	] as const;
 

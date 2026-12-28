@@ -168,7 +168,7 @@ function* delimitedPairs({ nodes, rules }: ModelTrees): Generator<readonly [Abst
 		const rule = rules[nodeStorage.kind]!;
 		if (rule.type !== SEQ) continue;
 		const members = rule.members;
-		const close = delimiterTokenOf(members.at(-1), nodes);
+		const close = delimiterTokenOf(members.findLast((member) => member.multiplicity !== 'optional'), nodes);
 		const open = close === undefined ? undefined : openerOf(members, close, nodes);
 		if (open !== undefined && close !== undefined && open !== close) yield [nodeStorage, open, close];
 	}

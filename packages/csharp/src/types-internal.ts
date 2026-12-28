@@ -51,7 +51,6 @@ import type {
 	RefvalueExpression,
 	StackallocExpression,
 	TupleExpression,
-	CharacterLiteral,
 	PreprocIfInTopLevel,
 	PreprocIfInAttributeList,
 	PreprocParenthesizedExpression,
@@ -72,6 +71,7 @@ import type {
 	ConditionalAccessExpression,
 	InterpolatedStringExpression,
 	Literal,
+	CharacterLiteral,
 	IntegerLiteral,
 	EscapeSequence,
 	TSKindId
@@ -329,6 +329,18 @@ export namespace PatternType {
 }
 
 export interface SubBuilderRowKind {
+	characterLiteral: TSKindId.CharacterLiteralPlain;
+	'characterLiteral.escaped': TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteral.escaped.hex': TSKindId.CharacterLiteralEscapedHex;
+	'characterLiteral.escaped.simple': TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteral.escaped.unicodeFixed': TSKindId.CharacterLiteralEscapedUnicodeFixed;
+	'characterLiteral.escaped.unicodeWide': TSKindId.CharacterLiteralEscapedUnicodeWide;
+	'characterLiteral.plain': TSKindId.CharacterLiteralPlain;
+	characterLiteralEscaped: TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteralEscaped.hex': TSKindId.CharacterLiteralEscapedHex;
+	'characterLiteralEscaped.simple': TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteralEscaped.unicodeFixed': TSKindId.CharacterLiteralEscapedUnicodeFixed;
+	'characterLiteralEscaped.unicodeWide': TSKindId.CharacterLiteralEscapedUnicodeWide;
 	comment: TSKindId.CommentArm1;
 	'comment.arm1': TSKindId.CommentArm1;
 	'comment.arm2': TSKindId.CommentArm2;
@@ -436,6 +448,8 @@ export interface SubBuilderRowKind {
 	'statement.while': TSKindId.WhileStatement;
 	'statement.yield.break': TSKindId.YieldStatementBreak;
 	'statement.yield.return': TSKindId.YieldStatementReturn;
+	'switchSection.case': TSKindId.SwitchSectionCase;
+	'switchSection.default': TSKindId.SwitchSectionDefault;
 	'switchStatement.parenthesized': TSKindId.SwitchStatementParenthesized;
 	'switchStatement.tuple': TSKindId.SwitchStatementTuple;
 	'tuplePatternElement.discard': TSKindId.Discard;
@@ -455,6 +469,9 @@ export interface SubBuilderRowKind {
 	'typeParameterConstraint.notnull': TSKindId.TypeParameterConstraintNotnull;
 	'typeParameterConstraint.struct': TSKindId.TypeParameterConstraintStruct;
 	'typeParameterConstraint.unmanaged': TSKindId.TypeParameterConstraintUnmanaged;
+	verbatimStringLiteral: TSKindId.VerbatimStringLiteralText;
+	'verbatimStringLiteral.bytes': TSKindId.VerbatimStringLiteralBytes;
+	'verbatimStringLiteral.text': TSKindId.VerbatimStringLiteralText;
 	'yieldStatement.break': TSKindId.YieldStatementBreak;
 	'yieldStatement.return': TSKindId.YieldStatementReturn;
 }

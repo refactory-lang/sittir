@@ -187667,11 +187667,7 @@ const declaration_member_accessor_setter_signature_abstract$495 = (
 						? declaration_member_accessor_setter_signature_abstract$495_name$computedPropertyName(input.name)
 						: declaration_member_accessor_setter_signature_abstract$495_name(input.name)
 					: declaration_member_accessor_setter_signature_abstract$495_name(input.name),
-		parameter: b.setterParameters(
-			input.parameter === undefined
-				? missing('declaration.member.accessor.setter.signature.abstract.parameter')
-				: declaration_member_accessor_setter_signature_abstract$495_parameter(input.parameter)
-		),
+		parameter: b.setterParameters(declaration_member_accessor_setter_signature_abstract$495_parameter(input.parameter)),
 		override: (input.$modifiers ?? []).includes('override')
 	});
 };
@@ -187701,9 +187697,7 @@ const declaration_member_accessor_setter_signature_abstract_private$495 = (
 						: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name)
 					: declaration_member_accessor_setter_signature_abstract_private$495_name(input.name),
 		parameter: b.setterParameters(
-			input.parameter === undefined
-				? missing('declaration.member.accessor.setter.signature.abstract.private.parameter')
-				: declaration_member_accessor_setter_signature_abstract_private$495_parameter(input.parameter)
+			declaration_member_accessor_setter_signature_abstract_private$495_parameter(input.parameter)
 		),
 		accessibilityModifier: 53,
 		override: (input.$modifiers ?? []).includes('override')
@@ -187735,9 +187729,7 @@ const declaration_member_accessor_setter_signature_abstract_protected$495 = (
 						: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name)
 					: declaration_member_accessor_setter_signature_abstract_protected$495_name(input.name),
 		parameter: b.setterParameters(
-			input.parameter === undefined
-				? missing('declaration.member.accessor.setter.signature.abstract.protected.parameter')
-				: declaration_member_accessor_setter_signature_abstract_protected$495_parameter(input.parameter)
+			declaration_member_accessor_setter_signature_abstract_protected$495_parameter(input.parameter)
 		),
 		accessibilityModifier: 54,
 		override: (input.$modifiers ?? []).includes('override')
@@ -187769,9 +187761,7 @@ const declaration_member_accessor_setter_signature_abstract_public$495 = (
 						: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name)
 					: declaration_member_accessor_setter_signature_abstract_public$495_name(input.name),
 		parameter: b.setterParameters(
-			input.parameter === undefined
-				? missing('declaration.member.accessor.setter.signature.abstract.public.parameter')
-				: declaration_member_accessor_setter_signature_abstract_public$495_parameter(input.parameter)
+			declaration_member_accessor_setter_signature_abstract_public$495_parameter(input.parameter)
 		),
 		accessibilityModifier: 52,
 		override: (input.$modifiers ?? []).includes('override')

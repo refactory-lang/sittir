@@ -105,7 +105,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly expressions: Overlay.Routes<Builders>['forStatement$expressions'];
 	};
 	readonly enumBody: Builders['enumBody$seated'];
-	readonly methodDeclaration: Builders['methodDeclaration$seated'];
 	readonly wildcardBound: Builders['wildcardBound$seated'];
 	readonly decimalFloatingPointLiteralPoint: Builders['decimalFloatingPointLiteralPoint$seated'];
 	readonly decimalFloatingPointLiteralLeadingPoint: Builders['decimalFloatingPointLiteralLeadingPoint$seated'];
@@ -736,11 +735,6 @@ export const enumBody$enumConstants = <PF extends (config: never) => unknown, CF
 		return _fwd<ReturnType<PF>>(parent, { ..._o(config), enumConstants: _c(child)(...seat) }, options);
 	};
 };
-
-export const methodDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
 
 export const wildcardBound$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>

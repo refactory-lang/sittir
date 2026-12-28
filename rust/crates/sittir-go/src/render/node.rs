@@ -4189,35 +4189,35 @@ impl ::sittir_core::render::Render for ImportSpecNameNodeSlotRecord<'_> {
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ImportSpecModuleNodeSlotRecord)]
 pub enum ImportSpecModuleNodeSlot {
-    #[kind(kind::RAW_STRING_LITERAL)]
-    RawStringLiteral(RawStringLiteralNode),
     #[kind(kind::INTERPRETED_STRING_LITERAL)]
     InterpretedStringLiteral(InterpretedStringLiteralNode),
+    #[kind(kind::RAW_STRING_LITERAL)]
+    RawStringLiteral(RawStringLiteralNode),
 }
 
 impl ::sittir_core::prepare::Prepare for ImportSpecModuleNodeSlot {
     fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.prepare(ctx),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
         }
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.gap_edges(),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.gap_edges(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.gap_edges(),
         }
     }
     fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.source_coordinate(),
+            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
         }
     }
     fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
@@ -4231,8 +4231,8 @@ impl ::sittir_core::prepare::Prepare for ImportSpecModuleNodeSlot {
 impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlot {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
             Self::InterpretedStringLiteral(inner) => inner.kind_in(kinds),
+            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -4240,8 +4240,8 @@ impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlot {
 impl ::sittir_core::render::Render for ImportSpecModuleNodeSlot {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecModuleNodeSlot::RawStringLiteral(inner) => inner.render(w),
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlot::RawStringLiteral(inner) => inner.render(w),
         }
     }
 }
@@ -4250,8 +4250,8 @@ impl ::sittir_core::render::Render for ImportSpecModuleNodeSlot {
 impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlotRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
         match self {
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
             Self::InterpretedStringLiteral(inner) => inner.kind_in(kinds),
+            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
         }
     }
 }
@@ -4259,8 +4259,8 @@ impl ::sittir_core::view::KindOf for ImportSpecModuleNodeSlotRecord<'_> {
 impl ::sittir_core::render::Render for ImportSpecModuleNodeSlotRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
         match self {
-            ImportSpecModuleNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
             ImportSpecModuleNodeSlotRecord::InterpretedStringLiteral(inner) => inner.render(w),
+            ImportSpecModuleNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
         }
     }
 }
@@ -27117,8 +27117,8 @@ impl ::sittir_core::prepare::SeatTarget for ImportDeclarationNamesNodeSlot {
 impl ::sittir_core::prepare::SeatTarget for ImportSpecModuleNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
-            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
             Self::InterpretedStringLiteral(t) => t.seat_target(table, ctx),
+            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
         }
     }
 }

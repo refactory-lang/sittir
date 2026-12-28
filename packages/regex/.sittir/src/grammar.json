@@ -1481,11 +1481,7 @@
                 "fieldSource": "override"
               }
             }
-          ],
-          "annotations": {
-            "variantOf": "inline_flags_group",
-            "definedBy": "enrich"
-          }
+          ]
         },
         {
           "type": "CHOICE",
@@ -1536,11 +1532,7 @@
                 "fieldSource": "override"
               }
             }
-          ],
-          "annotations": {
-            "variantOf": "inline_flags_group",
-            "definedBy": "enrich"
-          }
+          ]
         },
         {
           "type": "CHOICE",

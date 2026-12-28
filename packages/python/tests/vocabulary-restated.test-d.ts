@@ -12,25 +12,6 @@ export declare namespace Argument.Named {
 	}
 }
 
-export declare namespace Declaration.Member.Accessor.Setter.Signature {
-	type Child = V.Declaration.Member.Accessor.Setter.Signature<PythonMap>;
-	type Parent = V.Declaration.Member.Accessor.Setter<PythonMap, 'declaration.member.accessor.setter.signature'>;
-	interface Restated {
-		readonly parameter: Fit<Child['parameter'], Parent['parameter']>;
-	}
-}
-
-export declare namespace Declaration.Member.Accessor.Setter.Signature.Abstract {
-	type Child = V.Declaration.Member.Accessor.Setter.Signature.Abstract<PythonMap>;
-	type Parent = V.Declaration.Member.Accessor.Setter.Signature<
-		PythonMap,
-		'declaration.member.accessor.setter.signature.abstract'
-	>;
-	interface Restated {
-		readonly parameter: Fit<Child['parameter'], Parent['parameter']>;
-	}
-}
-
 export declare namespace Declaration.Member.Method.Class {
 	type Child = V.Declaration.Member.Method.Class<PythonMap>;
 	type Parent = V.Declaration.Member.Method<PythonMap, 'declaration.member.method.class'>;

@@ -2,13 +2,13 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = 'e05c5a6b532d1e6c1649a421ed15604e9b3c4c57e5003426dc717705bc6d3a7c';
+export const hash = '8da0f2f0dc1e19f399241ef590210938988289650241c4997c1bfdb51cea1d06';
 
 export const renames = {
 	compilation_unit: 'file',
 	record_declaration_class: 'record_class_declaration',
 	record_declaration_struct: 'record_struct_declaration',
-	indexer_declaration: 'index_declaration',
+	constructor_initializer: 'call_expression',
 	parameter: 'parameter_declaration',
 	type_parameter: 'type_parameter_declaration',
 	type_parameter_constraints_clause: 'predicate_element',
@@ -21,7 +21,7 @@ export const renames = {
 	namespace_declaration: 'module_declaration',
 	file_scoped_namespace_declaration: 'file_scoped_module_declaration',
 	extern_alias_directive: 'package_import_declaration',
-	switch_section: 'switch_case_clause',
+	switch_section_case: 'switch_case_clause',
 	default_switch_label: 'default_case_clause',
 	switch_expression_arm: 'match_case_clause',
 	from_clause: 'for_comprehension_clause',
@@ -65,6 +65,7 @@ export const renames = {
 	prefix_unary_expression_operator: 'unary_expression',
 	postfix_unary_expression_non_null: 'non_null_cast_expression',
 	declaration_pattern: 'variable_pattern',
+	type_pattern: 'instanceof_pattern',
 	negated_pattern: 'not_pattern',
 	recursive_pattern: 'construct_pattern',
 	subpattern: 'field_struct_pattern',
@@ -85,6 +86,7 @@ export const renames = {
 	integer_literal_binary: 'binary_integer_number_literal',
 	real_literal_leading_point: 'leading_point_float_number_literal',
 	real_literal_scientific: 'scientific_float_number_literal',
+	verbatim_string_literal_bytes: 'verbatim_bytes_string_literal',
 	interpolated_string_expression_regular: 'interpolated_string_literal',
 	interpolated_string_expression_verbatim: 'verbatim_interpolated_string_literal',
 	interpolated_string_expression_raw: 'raw_interpolated_string_literal',
@@ -108,7 +110,7 @@ export default grammar(
 			_delegate_declaration_initializer: { '0': field('attributes'), '3': field('return_type') },
 			_enum_declaration_initializer: { '0': field('attributes') },
 			_for_statement_conditions: { '5': field('increments') },
-			_foreach_statement_initializer: { '0/0': field('async'), '3/0/0/1': field('name'), '5': field('iterable') },
+			_foreach_statement_initializer: { '0/0': field('async'), '5': field('iterable') },
 			_interface_declaration_initializer: { '0': field('attributes'), '6': field('bounds') },
 			_join_header: { '1': field('target'), '3': field('iterable') },
 			_lambda_expression_init: { '0': field('attributes'), '2/0': field('return_type') },
@@ -147,7 +149,6 @@ export default grammar(
 			interpolated_string_expression_regular: { '2': field('elements') },
 			interpolated_string_expression_verbatim: { '2': field('elements') },
 			interpolation: { '3/0': field('format_spec') },
-			invocation_expression: { '0': field('callee') },
 			is_pattern_expression: { '0': field('left'), '2': field('right') },
 			labeled_statement: { '0': field('label'), '2': field('body') },
 			let_clause: { '1': field('name'), '3': field('value') },
@@ -188,6 +189,7 @@ export default grammar(
 			struct_declaration: { '1': field('members') },
 			switch_expression: { '0': field('value') },
 			switch_expression_arm: { '3': field('value') },
+			switch_section_default: { '0': field('labels') },
 			try_statement: { '2': field('handlers') },
 			tuple_type: { '1/0': field('elements'), '1/1/0/1': field('elements') },
 			type_parameter: { '0': field('attributes'), '1/0/0': field('contravariant'), '1/0/1': field('covariant') },

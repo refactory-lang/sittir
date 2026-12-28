@@ -35,24 +35,24 @@ export function pointerTypeAdmitted(): unknown {
 
 export function arrayTypeAdmitted(): unknown {
 	return [
-		cs.build.arrayType({ type: 'bool', rank: [] }),
-		cs.build.arrayType({ type: 'byte', rank: [] }),
-		cs.build.arrayType({ type: 'char', rank: [] }),
-		cs.build.arrayType({ type: 'decimal', rank: [] }),
-		cs.build.arrayType({ type: 'double', rank: [] }),
-		cs.build.arrayType({ type: 'float', rank: [] }),
-		cs.build.arrayType({ type: 'int', rank: [] }),
-		cs.build.arrayType({ type: 'long', rank: [] }),
-		cs.build.arrayType({ type: 'nint', rank: [] }),
-		cs.build.arrayType({ type: 'nuint', rank: [] }),
-		cs.build.arrayType({ type: 'object', rank: [] }),
-		cs.build.arrayType({ type: 'sbyte', rank: [] }),
-		cs.build.arrayType({ type: 'short', rank: [] }),
-		cs.build.arrayType({ type: 'string', rank: [] }),
-		cs.build.arrayType({ type: 'uint', rank: [] }),
-		cs.build.arrayType({ type: 'ulong', rank: [] }),
-		cs.build.arrayType({ type: 'ushort', rank: [] }),
-		cs.build.arrayType({ type: 'void', rank: [] })
+		cs.build.arrayType({ element: 'bool', rank: [] }),
+		cs.build.arrayType({ element: 'byte', rank: [] }),
+		cs.build.arrayType({ element: 'char', rank: [] }),
+		cs.build.arrayType({ element: 'decimal', rank: [] }),
+		cs.build.arrayType({ element: 'double', rank: [] }),
+		cs.build.arrayType({ element: 'float', rank: [] }),
+		cs.build.arrayType({ element: 'int', rank: [] }),
+		cs.build.arrayType({ element: 'long', rank: [] }),
+		cs.build.arrayType({ element: 'nint', rank: [] }),
+		cs.build.arrayType({ element: 'nuint', rank: [] }),
+		cs.build.arrayType({ element: 'object', rank: [] }),
+		cs.build.arrayType({ element: 'sbyte', rank: [] }),
+		cs.build.arrayType({ element: 'short', rank: [] }),
+		cs.build.arrayType({ element: 'string', rank: [] }),
+		cs.build.arrayType({ element: 'uint', rank: [] }),
+		cs.build.arrayType({ element: 'ulong', rank: [] }),
+		cs.build.arrayType({ element: 'ushort', rank: [] }),
+		cs.build.arrayType({ element: 'void', rank: [] })
 	];
 }
 

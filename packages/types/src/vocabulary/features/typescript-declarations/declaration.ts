@@ -13,4 +13,16 @@ export namespace Declaration {
 		readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		readonly readonly?: Modifier;
 	}
+	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
+		readonly override?: Modifier;
+	}
+	export namespace Member {
+		export namespace Field {
+			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> {
+				readonly override?: Modifier;
+				readonly readonly?: Modifier;
+				readonly static?: Modifier;
+			}
+		}
+	}
 }

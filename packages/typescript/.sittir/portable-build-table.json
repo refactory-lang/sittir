@@ -26487,10 +26487,10 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
 				"abstract",
 				"ambient"
@@ -26886,10 +26886,10 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
 				"abstract",
 				"ambient"
@@ -27158,10 +27158,10 @@
 				}
 			],
 			"modifiers": [
+				"optional",
 				"override",
-				"static",
 				"readonly",
-				"optional"
+				"static"
 			]
 		},
 		"declaration.member.field.signature.protected": {
@@ -27554,10 +27554,10 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
 				"abstract",
 				"ambient"
@@ -27953,10 +27953,10 @@
 				}
 			],
 			"modifiers": [
-				"override",
-				"static",
-				"readonly",
 				"optional",
+				"override",
+				"readonly",
+				"static",
 				"computed",
 				"abstract",
 				"ambient"
@@ -55257,9 +55257,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.private": {
@@ -57071,9 +57071,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.protected": {
@@ -58885,9 +58885,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.public": {
@@ -60699,9 +60699,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.parameter.receiver": {
@@ -61021,9 +61021,9 @@
 				}
 			],
 			"modifiers": [
-				"override",
 				"optional",
-				"readonly"
+				"readonly",
+				"override"
 			]
 		},
 		"declaration.type.class": {
@@ -101866,13 +101866,16 @@
 		}
 	},
 	"features": [
+		"AbstractAccessors",
 		"AbstractClasses",
 		"AbstractFields",
 		"AccessorAnnotations",
+		"AccessorOverrides",
 		"AccessorSignatures",
 		"Accessors",
 		"AmbientDeclarations",
 		"Annotated",
+		"AnnotatedFunctionExpressions",
 		"AnnotatedLambdas",
 		"ArbitraryPrecisionIntegers",
 		"AsyncAwait",
@@ -101906,6 +101909,7 @@
 		"DeclaratorLists",
 		"Decorators",
 		"DefaultArguments",
+		"DefiniteAssignments",
 		"Destructuring",
 		"DisposableDeclarations",
 		"DocComments",
@@ -101931,12 +101935,14 @@
 		"GeneratorFunctions",
 		"Generators",
 		"Generic",
+		"GenericCalls",
 		"GenericClasses",
 		"GenericExpressions",
 		"GenericFunctionTypes",
 		"GenericFunctions",
 		"GenericLambdas",
 		"GenericSignatures",
+		"GenericTypeAliases",
 		"HtmlComments",
 		"IfAlternative",
 		"ImportAliases",
@@ -101979,6 +101985,7 @@
 		"ObjectOriented",
 		"ObjectPatterns",
 		"ObjectTypes",
+		"OptionalCalls",
 		"OptionalChaining",
 		"OptionalMembers",
 		"Overloading",
@@ -101986,9 +101993,11 @@
 		"ParenthesizedTypes",
 		"PatternDeclarations",
 		"PostTestLoops",
+		"PrimitiveObjectTypes",
 		"PrimitiveStringTypes",
 		"PrimitiveTypes",
 		"PrimitiveVoidTypes",
+		"PropertyAnnotations",
 		"ReadonlyMembers",
 		"ReadonlyMethods",
 		"ReassignableBindings",
@@ -102001,6 +102010,7 @@
 		"SingleInheritance",
 		"SpreadTypes",
 		"Spreads",
+		"StaticAccessors",
 		"StaticInitializers",
 		"StaticMembers",
 		"StaticMethods",

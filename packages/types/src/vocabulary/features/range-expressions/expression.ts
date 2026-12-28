@@ -13,15 +13,5 @@ export namespace Expression {
 			// claimed by r
 			readonly $path: K;
 		}
-		export interface Inclusive<G extends GrammarMap, K extends Under<'expression.range.inclusive'> = 'expression.range.inclusive'> extends SubKindOf<V.Expression.Range<G, K>> {
-			// claimed by r
-			readonly $path: K;
-		}
-		export namespace Inclusive {
-			export interface Legacy<G extends GrammarMap, K extends Under<'expression.range.inclusive.legacy'> = 'expression.range.inclusive.legacy'> extends SubKindOf<V.Expression.Range.Inclusive<G, K>> {
-				// claimed by r
-				readonly $path: K;
-			}
-		}
 	}
 }

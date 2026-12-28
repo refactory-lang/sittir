@@ -343,6 +343,12 @@ export function place2<T>(value: T): T {
 				recordBuilders<{ readonly buildImportSpec: typeof buildImportSpec }>()?.buildImportSpec ?? buildImportSpec
 			)({ module: value } as never) as T;
 		case TSKindId.RawStringLiteralContent:
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.ImportSpecs:
 			return (
 				recordBuilders<{ readonly buildImportSpecList: typeof buildImportSpecList }>()?.buildImportSpecList ??
@@ -355,10 +361,23 @@ export function place2<T>(value: T): T {
 
 export function place3<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
+			return value;
 		case TSKindId.RawStringLiteralContent:
 			return (
 				recordBuilders<{ readonly buildRawStringLiteral: typeof buildRawStringLiteral }>()?.buildRawStringLiteral ??
 				buildRawStringLiteral
+			)(value as never) as T;
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
+			return (
+				recordBuilders<{ readonly buildInterpretedStringLiteral: typeof buildInterpretedStringLiteral }>()
+					?.buildInterpretedStringLiteral ?? buildInterpretedStringLiteral
 			)(value as never) as T;
 		default:
 			return value;
@@ -370,6 +389,12 @@ export function place4<T>(value: T): T {
 		case TSKindId.ImportSpecs:
 			return value;
 		case TSKindId.RawStringLiteralContent:
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.ImportSpec:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.InterpretedStringLiteral:
@@ -490,7 +515,7 @@ export function place10<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterList: typeof buildParameterList }>()?.buildParameterList ??
 				buildParameterList
-			)(place45(value) as never) as T;
+			)(place46(value) as never) as T;
 		case TSKindId.Identifier:
 		case TSKindId.BoolKeyword:
 		case TSKindId.StringKeyword:
@@ -655,7 +680,7 @@ export function place12<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterList: typeof buildParameterList }>()?.buildParameterList ??
 				buildParameterList
-			)(place45(value) as never) as T;
+			)(place46(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1867,6 +1892,12 @@ export function place35<T>(value: T): T {
 		case TSKindId.ImportSpec:
 			return value;
 		case TSKindId.RawStringLiteralContent:
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.InterpretedStringLiteral:
 			return (
@@ -2324,6 +2355,18 @@ export function place44<T>(value: T): T {
 	}
 }
 
+export function place45<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RawStringLiteralContent:
+			return (
+				recordBuilders<{ readonly buildRawStringLiteral: typeof buildRawStringLiteral }>()?.buildRawStringLiteral ??
+				buildRawStringLiteral
+			)(value as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function placeRangeClause<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.RangeClauseBare:
@@ -2383,7 +2426,7 @@ export function placeRangeClause<T>(value: T): T {
 	}
 }
 
-export function place45<T>(value: T): T {
+export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterListElements:
 			return value;
@@ -2422,13 +2465,13 @@ export function place45<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildParameterListElements: typeof buildParameterListElements }>()
 					?.buildParameterListElements ?? buildParameterListElements
-			)(place46(value) as never) as T;
+			)(place47(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place46<T>(value: T): T {
+export function place47<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterDeclaration:
 			return value;
@@ -2811,8 +2854,24 @@ function buildImportSpec$with(node: Held, setter: string, args: readonly unknown
 				rebuilt(node, handle, () => buildImportSpec({ ...config, name: value }))
 			);
 		case 'module':
-			return applySetter(args, (value: Admit<T.RawStringLiteral | T.InterpretedStringLiteral>) =>
-				rebuilt(node, handle, () => buildImportSpec({ ...config, module: place3(value) }))
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'module',
+							kind: TSKindId.InterpretedStringLiteral as const,
+							items: 'elements',
+							optional: false,
+							make: buildInterpretedStringLiteral,
+							arrays: true,
+							alone: (kind) => kind === TSKindId.InterpretedStringLiteral
+						},
+						(value: Admit<T.InterpretedStringLiteral | T.RawStringLiteral>) =>
+							buildImportSpec({ ...config, module: place3(value) })
+					)
+				)
 			);
 	}
 	throw new Error(`import_spec has no $with.${setter}`);
@@ -2839,7 +2898,7 @@ export function buildImportSpecList<V extends Admit<T.ImportSpecs>>(
 	...value: [value?: V] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -2848,10 +2907,10 @@ export function buildImportSpecList<
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -2860,7 +2919,7 @@ export function buildImportSpecList<
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportSpecList>;
 export function buildImportSpecList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
@@ -3785,7 +3844,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(placeEach(v, place46) as never[])
+												...(placeEach(v, place47) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -11057,13 +11116,13 @@ const buildImportSpecs$wrapper = {
 	decorated: (node: object) => holdsDecoration(node, 'name', '_name', false)
 };
 export function buildImportSpecs<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	A extends NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>
+	A extends NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -11072,7 +11131,7 @@ export function buildImportSpecs<
 	...elements: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImportSpecs>;
 export function buildImportSpecs<
-	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>>
+	V extends ListItems<NonEmptyArgs<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>>
 >(
 	options: ListOptions<{
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
@@ -11093,12 +11152,12 @@ export function buildImportSpecs(...args: unknown[]) {
 	};
 	const given = (_optsFirst ? args.slice(1) : args) as unknown as readonly unknown[];
 	const elements = restItems(given) as unknown as NonEmptyArray<
-		Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>
+		Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>
 	>;
 	return _buildImportSpecs(elements, options);
 }
 function _buildImportSpecs(
-	elements: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>,
+	elements: NonEmptyArray<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>,
 	options: {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
@@ -11182,7 +11241,7 @@ function _buildImportSpecs(
 
 function buildImportSpecs$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
-	const elements = node[INPUT] as NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>;
+	const elements = node[INPUT] as NonEmptyArray<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>;
 	const options = node[OPTIONS] as {
 		separator?: TSKindId.SourceFileText | TSKindId.Semi | TSKindId.Null;
 		delimiter?: Delimiter.None | Delimiter.Trailing | Delimiter.TrailingIfBroken;
@@ -11199,7 +11258,7 @@ function buildImportSpecs$with(node: Held, setter: string, args: readonly unknow
 							make: buildImportSpec,
 							wrapper: { kind: TSKindId.ImportSpec, content: 'module', place: place3 }
 						},
-						(...vs: NonEmptyArray<Admit<T.ImportSpec | T.RawStringLiteral | T.InterpretedStringLiteral>>) =>
+						(...vs: NonEmptyArray<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>>) =>
 							typeof vs[0] === 'object' &&
 							vs[0] !== null &&
 							!Array.isArray(vs[0]) &&
@@ -14971,8 +15030,8 @@ function buildFieldDeclarationNamed$with(node: Held, setter: string, args: reado
 				rebuilt(node, handle, () => buildFieldDeclarationNamed({ ...config, type: value }))
 			);
 		case 'tag':
-			return applySetter(args, (value?: Admit<T.RawStringLiteral | T.InterpretedStringLiteral>) =>
-				rebuilt(node, handle, () => buildFieldDeclarationNamed({ ...config, tag: place3(value) }))
+			return applySetter(args, (value?: Admit<T.InterpretedStringLiteral | T.RawStringLiteral>) =>
+				rebuilt(node, handle, () => buildFieldDeclarationNamed({ ...config, tag: place45(value) }))
 			);
 	}
 	throw new Error(`field_declaration_named has no $with.${setter}`);
@@ -15052,8 +15111,8 @@ function buildFieldDeclarationEmbedded$with(node: Held, setter: string, args: re
 				rebuilt(node, handle, () => buildFieldDeclarationEmbedded({ ...config, type: value }))
 			);
 		case 'tag':
-			return applySetter(args, (value?: Admit<T.RawStringLiteral | T.InterpretedStringLiteral>) =>
-				rebuilt(node, handle, () => buildFieldDeclarationEmbedded({ ...config, tag: place3(value) }))
+			return applySetter(args, (value?: Admit<T.InterpretedStringLiteral | T.RawStringLiteral>) =>
+				rebuilt(node, handle, () => buildFieldDeclarationEmbedded({ ...config, tag: place45(value) }))
 			);
 	}
 	throw new Error(`field_declaration_embedded has no $with.${setter}`);

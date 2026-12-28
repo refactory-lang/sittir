@@ -16076,9 +16076,6 @@
 					"valueless": true
 				}
 			],
-			"modifiers": [
-				"abstract"
-			],
 			"heldSlots": [
 				"attributes"
 			]
@@ -47071,9 +47068,8 @@
 		}
 	},
 	"features": [
-		"AbstractClasses",
 		"AccessorAnnotations",
-		"AccessorSignatures",
+		"AccessorOverrides",
 		"Accessors",
 		"Annotated",
 		"AnnotatedConstants",
@@ -47083,10 +47079,10 @@
 		"AsyncAwait",
 		"AsyncContexts",
 		"AsyncIteration",
+		"AsyncResources",
 		"Asynchronous",
 		"AttributeArguments",
 		"Attributes",
-		"AutoAccessors",
 		"BareTuples",
 		"BaseLists",
 		"BigIntegerRadixes",
@@ -47096,6 +47092,7 @@
 		"ClassAttributes",
 		"Classes",
 		"ComplexNumbers",
+		"ComprehensionClauses",
 		"Comprehensions",
 		"ConditionalExpressions",
 		"Constants",
@@ -47113,6 +47110,7 @@
 		"ExplicitOverrides",
 		"ExponentiationAndMembership",
 		"ForEachTargets",
+		"FormatSpecifiers",
 		"FormatStrings",
 		"FromImports",
 		"FunctionAttributes",
@@ -47122,13 +47120,13 @@
 		"GenericClasses",
 		"GenericConstructors",
 		"GenericFunctions",
+		"GenericTypeAliases",
 		"IdentityComparison",
 		"IfAlternative",
 		"ImplicitConcatenation",
 		"ImportAliases",
 		"ImportBindings",
 		"ImportLists",
-		"Interfaces",
 		"InterpolatedStrings",
 		"KeyValuePairs",
 		"KeyValuePatterns",
@@ -47150,9 +47148,9 @@
 		"NestedTypes",
 		"NullableTypes",
 		"ObjectOriented",
-		"OperatorOverloading",
 		"ParamSpecs",
 		"ParametricPolymorphism",
+		"PatternCases",
 		"PatternMatching",
 		"PatternVariables",
 		"PrimitiveIntegerTypes",
@@ -47164,6 +47162,7 @@
 		"PythonOperators",
 		"PythonStatements",
 		"PythonTypeForms",
+		"RawInterpolatedStrings",
 		"RawStringForms",
 		"RawStrings",
 		"ResourceManagement",

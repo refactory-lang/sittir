@@ -83,8 +83,8 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly integer: Overlay.Routes<Builders>['integerLiteral'];
 		readonly real: Overlay.Routes<Builders>['realLiteral'];
 		readonly string: Builders['buildStringLiteral'];
-		readonly verbatimString: Builders['buildVerbatimStringLiteral'];
-		readonly rawString: Builders['buildRawStringLiteral'];
+		readonly verbatimString: Overlay.Routes<Builders>['verbatimStringLiteral'];
+		readonly rawString: Overlay.Routes<Builders>['rawStringLiteral'];
 	};
 	readonly layout: {
 		readonly tight: typeof F.buildTight;

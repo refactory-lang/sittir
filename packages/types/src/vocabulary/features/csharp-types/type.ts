@@ -10,7 +10,7 @@ export namespace Type {
 		}
 		export namespace Function {
 			export interface Pointer<G extends GrammarMap, K extends Under<'type.expression.function.pointer'> = 'type.expression.function.pointer'> {
-				readonly callingConvention?: Slot<G, K, 'callingConvention', string>;
+				readonly callingConvention?: Slot<G, K, 'callingConvention', V.Identifier.Any<G> | string>;
 			}
 		}
 		export interface Reference<G extends GrammarMap, K extends Under<'type.expression.reference'> = 'type.expression.reference'> {

@@ -94629,9 +94629,9 @@
 			"modifiers": [
 				"mutable",
 				"byReference",
-				"static",
 				"safe",
-				"unsafe"
+				"unsafe",
+				"static"
 			]
 		},
 		"declaration.variable.private": {
@@ -94989,9 +94989,9 @@
 			"modifiers": [
 				"mutable",
 				"byReference",
-				"static",
 				"safe",
-				"unsafe"
+				"unsafe",
+				"static"
 			]
 		},
 		"declaration.variable.public": {
@@ -95329,9 +95329,9 @@
 			"modifiers": [
 				"mutable",
 				"byReference",
-				"static",
 				"safe",
-				"unsafe"
+				"unsafe",
+				"static"
 			]
 		},
 		"declaration.variable.public.internal": {
@@ -95689,9 +95689,9 @@
 			"modifiers": [
 				"mutable",
 				"byReference",
-				"static",
 				"safe",
-				"unsafe"
+				"unsafe",
+				"static"
 			]
 		},
 		"declaration.variable.public.restricted": {
@@ -96240,9 +96240,9 @@
 			"modifiers": [
 				"mutable",
 				"byReference",
-				"static",
 				"safe",
-				"unsafe"
+				"unsafe",
+				"static"
 			]
 		},
 		"element.attributed": {
@@ -108648,8 +108648,8 @@
 			],
 			"modifiers": [
 				"async",
-				"static",
-				"move"
+				"move",
+				"static"
 			]
 		},
 		"expression.member": {
@@ -134931,26 +134931,31 @@
 		"ForEachTargets",
 		"ForeignFunctionInterface",
 		"ForeignFunctions",
+		"ForeignModules",
 		"FunctionReceivers",
 		"FunctionReturnTypes",
 		"FunctionSignatures",
 		"FunctionTypes",
 		"GeneratorBlocks",
 		"Generic",
+		"GenericCalls",
 		"GenericFunctionTypes",
 		"GenericFunctions",
 		"GenericItems",
 		"GenericSignatures",
+		"GenericTypeAliases",
 		"HigherRankPolymorphism",
 		"IfAlternative",
 		"ImportAliases",
 		"ImportBindings",
 		"ImportPaths",
 		"ImportTrees",
+		"InclusiveRanges",
 		"InnerDocComments",
 		"InstantiationExpressions",
 		"Interfaces",
 		"InternalVisibility",
+		"ItemWhereClauses",
 		"LabeledControlFlow",
 		"LetPatterns",
 		"Lifetimes",
@@ -134965,10 +134970,12 @@
 		"ModuleDeclarations",
 		"ModuleVisibility",
 		"Modules",
+		"OctalSuffixes",
 		"OpenTypeExtension",
-		"OperatorOverloading",
 		"ParametricPolymorphism",
 		"ParenthesizedTypes",
+		"PathAliases",
+		"PatternCases",
 		"PatternMatching",
 		"PatternVariables",
 		"PrimitiveCharacterTypes",
@@ -134979,6 +134986,7 @@
 		"PrimitiveTypes",
 		"PrimitiveWideIntegerTypes",
 		"RangeExpressions",
+		"RawPointerTypes",
 		"RawStrings",
 		"ReceiverParameters",
 		"ReceiverReferences",
@@ -134989,12 +134997,15 @@
 		"ScopedVisibility",
 		"SizedArrayTypes",
 		"Specialization",
+		"StandaloneAttributes",
+		"StaticLambdas",
 		"StaticMethods",
 		"StaticStorage",
 		"StaticTypes",
 		"StructFieldInitializers",
 		"StructLiterals",
 		"StructPatterns",
+		"StructVisibility",
 		"Structs",
 		"SyntacticMetaprogramming",
 		"SystemsTypes",

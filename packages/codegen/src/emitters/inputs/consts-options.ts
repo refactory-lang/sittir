@@ -1,19 +1,5 @@
-export interface BitflagMemberInput {
-	readonly name: string;
-	readonly shift: number;
-}
-
-export interface BitflagEnumInput {
-	readonly name: string;
-	readonly kind: string;
-	readonly field: string;
-	readonly none: boolean;
-	readonly members: readonly BitflagMemberInput[];
-}
-
 export interface ConstsEmitInput {
 	readonly innerKinds: readonly string[];
-	readonly bitflags: readonly BitflagEnumInput[];
 }
 
 export type OptionArm =

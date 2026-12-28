@@ -35,7 +35,7 @@ import { DECIDED_STAMP, type NodeSlotShape } from './render-module.ts';
 import { slotKindNames } from '../compiler/model/slot-kinds.ts';
 import { rustFieldIdent } from '../util/rust-identifier.ts';
 
-const SCALAR_STORAGE: ReadonlySet<string> = new Set(['boolean', 'bitflag', 'kindEnum', 'mixedEnum']);
+const SCALAR_STORAGE: ReadonlySet<string> = new Set(['boolean', 'kindEnum', 'mixedEnum']);
 
 function isKindIdStorage(slot: AssembledNonterminal): boolean {
 	return slot.storageInfo?.kind === 'kindEnum' || slot.storageInfo?.kind === 'mixedEnum';

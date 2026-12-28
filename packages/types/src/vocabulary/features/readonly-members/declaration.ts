@@ -6,10 +6,5 @@ export namespace Declaration {
 			readonly readonly?: Modifier;
 			// t only
 		}
-		export namespace Field {
-			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> {
-				readonly readonly?: Modifier;
-			}
-		}
 	}
 }

@@ -2759,11 +2759,7 @@ export const structure: StructureTable = Object.freeze({
 			'thrown',
 			'body'
 		],
-		lists: [['attributes', false, 'key']],
-		arms: [
-			[[['_body', 'body']], ['_body']],
-			[[], []]
-		]
+		lists: [['attributes', false, 'key']]
 	},
 	297: {
 		kind: 'compact_constructor_declaration',

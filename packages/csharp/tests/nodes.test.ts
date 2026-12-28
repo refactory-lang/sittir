@@ -19,7 +19,6 @@ function expectBuiltNode(node: object): void {
 }
 
 // Untested: no builder call builds the child each needs
-//   interpolation (interpolation_close_brace)
 //   interpolated_string_expression_verbatim (interpolation_verbatim_start)
 //   interpolated_string_expression_raw (interpolation_raw_start)
 
@@ -1759,249 +1758,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('switch_section', () => {
-		it('factory produces correct type', () => {
-			const node = ir.switchSection({ switchLabel: TSKindId.DefaultSwitchLabel as never });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.switchSection({ switchLabel: TSKindId.DefaultSwitchLabel as never });
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('switch_section sub-factories', () => {
-		it('case builds the parent', () => {
-			const node = ir.switchSection.case({ pattern: TSKindId.Discard as never });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.constant builds the parent', () => {
-			const node = ir.switchSection.case.constant({ switchLabel: [{ pattern: TSKindId.BaseKeyword as never }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.declaration builds the parent', () => {
-			const node = ir.switchSection.case.declaration({
-				switchLabel: [{ type: TSKindId.ImplicitType as never, variableDesignation: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.discard builds the parent', () => {
-			const node = ir.switchSection.case.discard({ switchLabel: [] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.recursive builds the parent', () => {
-			const node = ir.switchSection.case.recursive({
-				switchLabel: [
-					{
-						type: { $type: TSKindId.Identifier, text: 'test' } as never,
-						positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
-						variableDesignation: TSKindId.Discard as never
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.var builds the parent', () => {
-			const node = ir.switchSection.case.var({ switchLabel: [{ pattern: TSKindId.Discard as never }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.negated builds the parent', () => {
-			const node = ir.switchSection.case.negated({ switchLabel: [{ pattern: TSKindId.Discard as never }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.parenthesizedWithDesignation builds the parent', () => {
-			const node = ir.switchSection.case.parenthesizedWithDesignation({
-				switchLabel: [{ pattern: TSKindId.Discard as never, variableDesignation: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.parenthesized builds the parent', () => {
-			const node = ir.switchSection.case.parenthesized({ switchLabel: [{ pattern: TSKindId.Discard as never }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.relational builds the parent', () => {
-			const node = ir.switchSection.case.relational({
-				switchLabel: [{ operator: '<', right: TSKindId.BaseKeyword as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.or builds the parent', () => {
-			const node = ir.switchSection.case.or({
-				switchLabel: [{ left: TSKindId.Discard as never, right: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.and builds the parent', () => {
-			const node = ir.switchSection.case.and({
-				switchLabel: [{ left: TSKindId.Discard as never, right: TSKindId.Discard as never }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.list builds the parent', () => {
-			const node = ir.switchSection.case.list({ switchLabel: [{}] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.type builds the parent', () => {
-			const node = ir.switchSection.case.type({ switchLabel: [{ pattern: TSKindId.ImplicitType as never }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.declaration.discard builds the parent', () => {
-			const node = ir.switchSection.case.declaration.discard({
-				switchLabel: [{ pattern: [TSKindId.ImplicitType as never] }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.declaration.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.case.declaration.parenthesizedVariableDesignation({
-				switchLabel: [
-					{ pattern: [{ type: TSKindId.ImplicitType as never, variableDesignation: [TSKindId.Discard as never] }] }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.declaration.identifier builds the parent', () => {
-			const node = ir.switchSection.case.declaration.identifier({
-				switchLabel: [{ pattern: [{ type: TSKindId.ImplicitType as never, variableDesignation: ['test'] }] }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.recursive.discard builds the parent', () => {
-			const node = ir.switchSection.case.recursive.discard({
-				switchLabel: [
-					{
-						pattern: [
-							{
-								type: { $type: TSKindId.Identifier, text: 'test' } as never,
-								positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
-							}
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.recursive.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.case.recursive.parenthesizedVariableDesignation({
-				switchLabel: [
-					{
-						pattern: [
-							{
-								type: { $type: TSKindId.Identifier, text: 'test' } as never,
-								positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
-								variableDesignation: [TSKindId.Discard as never]
-							}
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.recursive.identifier builds the parent', () => {
-			const node = ir.switchSection.case.recursive.identifier({
-				switchLabel: [
-					{
-						pattern: [
-							{
-								type: { $type: TSKindId.Identifier, text: 'test' } as never,
-								positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
-								variableDesignation: ['test']
-							}
-						]
-					}
-				]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.var.discard builds the parent', () => {
-			const node = ir.switchSection.case.var.discard({ switchLabel: [{ pattern: [] }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.var.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.case.var.parenthesizedVariableDesignation({
-				switchLabel: [{ pattern: [TSKindId.Discard as never] }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.var.identifier builds the parent', () => {
-			const node = ir.switchSection.case.var.identifier({ switchLabel: [{ pattern: ['test'] }] });
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.parenthesizedWithDesignation.discard builds the parent', () => {
-			const node = ir.switchSection.case.parenthesizedWithDesignation.discard({
-				switchLabel: [{ pattern: [TSKindId.Discard as never] }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.parenthesizedWithDesignation.parenthesizedVariableDesignation builds the parent', () => {
-			const node = ir.switchSection.case.parenthesizedWithDesignation.parenthesizedVariableDesignation({
-				switchLabel: [
-					{ pattern: [{ pattern: TSKindId.Discard as never, variableDesignation: [TSKindId.Discard as never] }] }
-				]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('case.parenthesizedWithDesignation.identifier builds the parent', () => {
-			const node = ir.switchSection.case.parenthesizedWithDesignation.identifier({
-				switchLabel: [{ pattern: [{ pattern: TSKindId.Discard as never, variableDesignation: ['test'] }] }]
-			});
-			expect(node.$type).toBe(TSKindId.SwitchSection);
-			expect((node as any).switchLabel()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('throw_statement', () => {
 		it('factory produces correct type', () => {
 			const node = ir.throwStatement();
@@ -2404,18 +2160,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('recursive_pattern', () => {
 		it('factory produces correct type', () => {
 			const node = ir.recursivePattern({
-				type: { $type: TSKindId.Identifier, text: 'test' } as never,
-				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
-				variableDesignation: TSKindId.Discard as never
+				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.RecursivePattern);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.recursivePattern({
-				type: { $type: TSKindId.Identifier, text: 'test' } as never,
-				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
-				variableDesignation: TSKindId.Discard as never
+				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -2425,7 +2177,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('recursive_pattern sub-factories', () => {
 		it('discard builds the parent', () => {
 			const node = ir.recursivePattern.discard({
-				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
 			});
 			expect(node.$type).toBe(TSKindId.RecursivePattern);
@@ -2435,7 +2186,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('parenthesizedVariableDesignation builds the parent', () => {
 			const node = ir.recursivePattern.parenthesizedVariableDesignation({
-				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
 				variableDesignation: [TSKindId.Discard as never]
 			});
@@ -2445,7 +2195,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('identifier builds the parent', () => {
 			const node = ir.recursivePattern.identifier({
-				type: { $type: TSKindId.Identifier, text: 'test' } as never,
 				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
 				variableDesignation: ['test']
 			});
@@ -2978,7 +2727,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('invocation_expression', () => {
 		it('factory produces correct type', () => {
 			const node = ir.invocationExpression({
-				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
+				function: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.BaseKeyword as never]
 			});
 			expect(node.$type).toBe(TSKindId.InvocationExpression);
@@ -2986,7 +2735,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.invocationExpression({
-				callee: { $type: TSKindId.Identifier, text: 'test' } as never,
+				function: { $type: TSKindId.Identifier, text: 'test' } as never,
 				arguments: [TSKindId.BaseKeyword as never]
 			});
 			const rendered = node.$render!();
@@ -2998,14 +2747,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('base builds the parent', () => {
 			const node = ir.invocationExpression.base([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.InvocationExpression);
-			const seated = (node as any).callee();
+			const seated = (node as any).function();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.BaseKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 		it('this builds the parent', () => {
 			const node = ir.invocationExpression.this([TSKindId.BaseKeyword as never]);
 			expect(node.$type).toBe(TSKindId.InvocationExpression);
-			const seated = (node as any).callee();
+			const seated = (node as any).function();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
@@ -3112,6 +2861,19 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const seated = (node as any).object();
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('interpolation', () => {
+		it('factory produces correct type', () => {
+			const node = ir.interpolation({ expression: TSKindId.BaseKeyword as never });
+			expect(node.$type).toBe(TSKindId.Interpolation);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.interpolation({ expression: TSKindId.BaseKeyword as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
@@ -3691,62 +3453,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('character_literal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.characterLiteral({ $type: TSKindId.CharacterLiteralContent, text: 'a' } as never);
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.characterLiteral({ $type: TSKindId.CharacterLiteralContent, text: 'a' } as never);
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('a');
-		});
-	});
-
-	describe('character_literal sub-factories', () => {
-		it('content builds the parent', () => {
-			const node = ir.characterLiteral.content('a');
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.CharacterLiteralContent);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm1 builds the parent', () => {
-			const node = ir.characterLiteral.arm1('\\x0');
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.EscapeSequenceArm1);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm2 builds the parent', () => {
-			const node = ir.characterLiteral.arm2('\\u0000');
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.EscapeSequenceArm2);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm3 builds the parent', () => {
-			const node = ir.characterLiteral.arm3('\\U00000000');
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.EscapeSequenceArm3);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-		it('arm4 builds the parent', () => {
-			const node = ir.characterLiteral.arm4('\\n');
-			expect(node.$type).toBe(TSKindId.CharacterLiteral);
-			expect((node as any).content()?.$type).toBe(TSKindId.EscapeSequenceArm4);
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('character_literal_content', () => {
-		it('factory produces correct type', () => {
-			const node = ir.characterLiteralContent('a');
-			expect(node.$type).toBe(TSKindId.CharacterLiteralContent);
-			expectBuiltNode(node);
-			expect(node.$text()).toBe('a');
-		});
-	});
-
 	describe('string_literal', () => {
 		it('factory produces correct type', () => {
 			const node = ir.stringLiteral({});
@@ -3770,21 +3476,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('string_literal_encoding', () => {
 		it('factory produces correct type', () => {
-			const node = ir.stringLiteralEncoding('u8');
+			const node = ir.stringLiteralEncoding({}, { suffix: 'u8' });
 			expect(node.$type).toBe(TSKindId.StringLiteralEncoding);
-			expectBuiltNode(node);
-			expect(node.$text()).toBe('u8');
-		});
-	});
-
-	describe('verbatim_string_literal', () => {
-		it('factory produces correct type', () => {
-			const node = ir.verbatimStringLiteral({ content: 'test', content3: '' });
-			expect(node.$type).toBe(TSKindId.VerbatimStringLiteral);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.verbatimStringLiteral({ content: 'test', content3: '' });
+			const node = ir.stringLiteralEncoding({}, { suffix: 'u8' });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});
@@ -3793,18 +3490,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('raw_string_literal', () => {
 		it('factory produces correct type', () => {
 			const node = ir.rawStringLiteral({
-				rawStringStart: { $type: TSKindId.RawStringStart, quotes: '"' } as never,
-				rawStringContent: { $type: TSKindId.RawStringContent, text: 'test' } as never,
-				rawStringEnd: { $type: TSKindId.RawStringEnd, quotes: '"' } as never
+				rawStringContent: { $type: TSKindId.RawStringContent, text: 'test' } as never
 			});
 			expect(node.$type).toBe(TSKindId.RawStringLiteral);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.rawStringLiteral({
-				rawStringStart: { $type: TSKindId.RawStringStart, quotes: '"' } as never,
-				rawStringContent: { $type: TSKindId.RawStringContent, text: 'test' } as never,
-				rawStringEnd: { $type: TSKindId.RawStringEnd, quotes: '"' } as never
+				rawStringContent: { $type: TSKindId.RawStringContent, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -3813,10 +3506,14 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('raw_string_literal_text', () => {
 		it('factory produces correct type', () => {
-			const node = ir.rawStringLiteralText('u8');
+			const node = ir.rawStringLiteralText({}, { suffix: 'u8' });
 			expect(node.$type).toBe(TSKindId.RawStringLiteralText);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe('u8');
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.rawStringLiteralText({}, { suffix: 'u8' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
@@ -4738,14 +4435,15 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('modifiers', () => {
 		it('factory produces correct type', () => {
-			const node = ir.modifiers({ elements: 0 as never });
+			const node = ir.modifiers(TSKindId.PublicKeyword as never);
 			expect(node.$type).toBe(TSKindId.Modifiers);
 			expectBuiltNode(node);
 		});
 		it('render produces non-empty string', () => {
-			const node = ir.modifiers({ elements: 0 as never });
+			const node = ir.modifiers(TSKindId.PublicKeyword as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('public');
 		});
 	});
 
@@ -4770,6 +4468,25 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 					body: TSKindId.BaseKeyword as never,
 					key: TSKindId.BaseKeyword as never
 				} as never
+			});
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('foreach_variable_declaration', () => {
+		it('factory produces correct type', () => {
+			const node = ir.foreachVariableDeclaration({
+				type: TSKindId.ImplicitType as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
+			});
+			expect(node.$type).toBe(TSKindId.ForeachVariableDeclaration);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.foreachVariableDeclaration({
+				type: TSKindId.ImplicitType as never,
+				name: { $type: TSKindId.Identifier, text: 'test' } as never
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -4830,9 +4547,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.switchStatementParenthesized({
 				value: TSKindId.BaseKeyword as never,
-				body: [
-					{ $type: TSKindId.SwitchSection, switchLabel: TSKindId.DefaultSwitchLabel as never, statements: [] } as never
-				]
+				body: [{ $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never, statements: [] } as never]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchStatementParenthesized);
 			expectBuiltNode(node);
@@ -4840,9 +4555,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.switchStatementParenthesized({
 				value: TSKindId.BaseKeyword as never,
-				body: [
-					{ $type: TSKindId.SwitchSection, switchLabel: TSKindId.DefaultSwitchLabel as never, statements: [] } as never
-				]
+				body: [{ $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never, statements: [] } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -4853,9 +4566,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.switchStatementTuple({
 				value: [TSKindId.BaseKeyword as never, TSKindId.BaseKeyword as never],
-				body: [
-					{ $type: TSKindId.SwitchSection, switchLabel: TSKindId.DefaultSwitchLabel as never, statements: [] } as never
-				]
+				body: [{ $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never, statements: [] } as never]
 			});
 			expect(node.$type).toBe(TSKindId.SwitchStatementTuple);
 			expectBuiltNode(node);
@@ -4863,9 +4574,7 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.switchStatementTuple({
 				value: [TSKindId.BaseKeyword as never, TSKindId.BaseKeyword as never],
-				body: [
-					{ $type: TSKindId.SwitchSection, switchLabel: TSKindId.DefaultSwitchLabel as never, statements: [] } as never
-				]
+				body: [{ $type: TSKindId.SwitchSectionCase, pattern: TSKindId.Discard as never, statements: [] } as never]
 			});
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
@@ -5049,6 +4758,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	});
 
 	describe('postfix_unary_expression_update sub-factories', () => {
+		it('plusPlus builds the parent', () => {
+			const node = ir.postfixUnaryExpressionUpdate.plusPlus({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionUpdate);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.PlusPlus);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('dashDash builds the parent', () => {
+			const node = ir.postfixUnaryExpressionUpdate.dashDash({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionUpdate);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DashDash);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
 		it('base builds the parent', () => {
 			const node = ir.postfixUnaryExpressionUpdate.base('++');
 			expect(node.$type).toBe(TSKindId.PostfixUnaryExpressionUpdate);
@@ -5109,6 +4832,44 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('prefix_unary_expression_operator sub-factories', () => {
+		it('plus builds the parent', () => {
+			const node = ir.prefixUnaryExpressionOperator.plus(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionOperator);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Plus);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('dash builds the parent', () => {
+			const node = ir.prefixUnaryExpressionOperator.dash(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionOperator);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Dash);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('bang builds the parent', () => {
+			const node = ir.prefixUnaryExpressionOperator.bang(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionOperator);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Bang);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('tilde builds the parent', () => {
+			const node = ir.prefixUnaryExpressionOperator.tilde(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionOperator);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Tilde);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('caret builds the parent', () => {
+			const node = ir.prefixUnaryExpressionOperator.caret(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionOperator);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.Caret);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
 	describe('prefix_unary_expression_update', () => {
 		it('factory produces correct type', () => {
 			const node = ir.prefixUnaryExpressionUpdate({ operator: '++', argument: TSKindId.BaseKeyword as never });
@@ -5119,6 +4880,23 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.prefixUnaryExpressionUpdate({ operator: '++', argument: TSKindId.BaseKeyword as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('prefix_unary_expression_update sub-factories', () => {
+		it('plusPlus builds the parent', () => {
+			const node = ir.prefixUnaryExpressionUpdate.plusPlus(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionUpdate);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.PlusPlus);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('dashDash builds the parent', () => {
+			const node = ir.prefixUnaryExpressionUpdate.dashDash(TSKindId.BaseKeyword as never);
+			expect(node.$type).toBe(TSKindId.PrefixUnaryExpressionUpdate);
+			const operator = (node as any).operator();
+			expect(operator?.$text?.() ?? operator).toBe(TSKindId.DashDash);
+			expect(node.$render!().length).toBeGreaterThan(0);
 		});
 	});
 
@@ -5153,6 +4931,97 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 	describe('yield_statement_break', () => {
 		it('is the kind id', () => {
 			expect(ir.yieldStatementBreak).toBe(TSKindId.YieldStatementBreak);
+		});
+	});
+
+	describe('character_literal_plain', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralPlain('a');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralPlain);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralPlain('a');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_simple', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedSimple('a');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedSimple);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedSimple('a');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_hex', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedHex('x0');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedHex);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedHex('x0');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_unicode_fixed', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedUnicodeFixed('u0000');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedUnicodeFixed);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedUnicodeFixed('u0000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('character_literal_escaped_unicode_wide', () => {
+		it('factory produces correct type', () => {
+			const node = ir.characterLiteralEscapedUnicodeWide('U00000000');
+			expect(node.$type).toBe(TSKindId.CharacterLiteralEscapedUnicodeWide);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.characterLiteralEscapedUnicodeWide('U00000000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('verbatim_string_literal_text', () => {
+		it('factory produces correct type', () => {
+			const node = ir.verbatimStringLiteralText();
+			expect(node.$type).toBe(TSKindId.VerbatimStringLiteralText);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.verbatimStringLiteralText('test');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('verbatim_string_literal_bytes', () => {
+		it('factory produces correct type', () => {
+			const node = ir.verbatimStringLiteralBytes(undefined, { encoding: 'u8' });
+			expect(node.$type).toBe(TSKindId.VerbatimStringLiteralBytes);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.verbatimStringLiteralBytes('test', { encoding: 'u8' });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 
@@ -5291,15 +5160,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('memberBindingExpression builds the parent', () => {
-			const node = ir.conditionalAccessExpressionMember.memberBindingExpression({
-				object: { $type: TSKindId.Identifier, text: 'test' } as never,
-				memberBindingExpression: { $type: TSKindId.Identifier, text: 'test' } as never
-			});
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionMember);
-			expect((node as any).memberBindingExpression()).toBeDefined();
-			expect(node.$render!().length).toBeGreaterThan(0);
-		});
 	});
 
 	describe('conditional_access_expression_subscript', () => {
@@ -5336,14 +5196,216 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			expect(seated?.$text?.() ?? seated).toBe(TSKindId.ThisKeyword);
 			expect(node.$render!().length).toBeGreaterThan(0);
 		});
-		it('elementBindingExpression builds the parent', () => {
-			const node = ir.conditionalAccessExpressionSubscript.elementBindingExpression({
-				object: { $type: TSKindId.Identifier, text: 'test' } as never,
-				elementBindingExpression: ir.arguments(TSKindId.BaseKeyword as never) as never
-			});
-			expect(node.$type).toBe(TSKindId.ConditionalAccessExpressionSubscript);
-			expect((node as any).elementBindingExpression()).toBeDefined();
+	});
+
+	describe('switch_section_case', () => {
+		it('factory produces correct type', () => {
+			const node = ir.switchSectionCase({ pattern: TSKindId.Discard as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.switchSectionCase({ pattern: TSKindId.Discard as never });
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('switch_section_case sub-factories', () => {
+		it('constant builds the parent', () => {
+			const node = ir.switchSectionCase.constant({ pattern: TSKindId.BaseKeyword as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
 			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('declaration builds the parent', () => {
+			const node = ir.switchSectionCase.declaration({
+				type: TSKindId.ImplicitType as never,
+				variableDesignation: TSKindId.Discard as never
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('discard builds the parent', () => {
+			const node = ir.switchSectionCase.discard({});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			const seated = (node as any).pattern();
+			expect(seated?.$text?.() ?? seated).toBe(TSKindId.Discard);
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('recursive builds the parent', () => {
+			const node = ir.switchSectionCase.recursive({
+				positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('var builds the parent', () => {
+			const node = ir.switchSectionCase.var({ pattern: TSKindId.Discard as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('negated builds the parent', () => {
+			const node = ir.switchSectionCase.negated({ pattern: TSKindId.Discard as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('parenthesizedWithDesignation builds the parent', () => {
+			const node = ir.switchSectionCase.parenthesizedWithDesignation({
+				pattern: TSKindId.Discard as never,
+				variableDesignation: TSKindId.Discard as never
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('parenthesized builds the parent', () => {
+			const node = ir.switchSectionCase.parenthesized({ pattern: TSKindId.Discard as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('relational builds the parent', () => {
+			const node = ir.switchSectionCase.relational({ operator: '<', right: TSKindId.BaseKeyword as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('or builds the parent', () => {
+			const node = ir.switchSectionCase.or({ left: TSKindId.Discard as never, right: TSKindId.Discard as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('and builds the parent', () => {
+			const node = ir.switchSectionCase.and({ left: TSKindId.Discard as never, right: TSKindId.Discard as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('list builds the parent', () => {
+			const node = ir.switchSectionCase.list({});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('type builds the parent', () => {
+			const node = ir.switchSectionCase.type({ pattern: TSKindId.ImplicitType as never });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('declaration.discard builds the parent', () => {
+			const node = ir.switchSectionCase.declaration.discard({ pattern: [TSKindId.ImplicitType as never] });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('declaration.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSectionCase.declaration.parenthesizedVariableDesignation({
+				pattern: [{ type: TSKindId.ImplicitType as never, variableDesignation: [TSKindId.Discard as never] }]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('declaration.identifier builds the parent', () => {
+			const node = ir.switchSectionCase.declaration.identifier({
+				pattern: [{ type: TSKindId.ImplicitType as never, variableDesignation: ['test'] }]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('recursive.discard builds the parent', () => {
+			const node = ir.switchSectionCase.recursive.discard({
+				pattern: [{ positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never }]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('recursive.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSectionCase.recursive.parenthesizedVariableDesignation({
+				pattern: [
+					{
+						positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
+						variableDesignation: [TSKindId.Discard as never]
+					}
+				]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('recursive.identifier builds the parent', () => {
+			const node = ir.switchSectionCase.recursive.identifier({
+				pattern: [
+					{
+						positionalPatternClause: { $type: TSKindId.PositionalPatternClause, subpatterns: [] } as never,
+						variableDesignation: ['test']
+					}
+				]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('var.discard builds the parent', () => {
+			const node = ir.switchSectionCase.var.discard({ pattern: [] });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('var.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSectionCase.var.parenthesizedVariableDesignation({ pattern: [TSKindId.Discard as never] });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('var.identifier builds the parent', () => {
+			const node = ir.switchSectionCase.var.identifier({ pattern: ['test'] });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('parenthesizedWithDesignation.discard builds the parent', () => {
+			const node = ir.switchSectionCase.parenthesizedWithDesignation.discard({ pattern: [TSKindId.Discard as never] });
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('parenthesizedWithDesignation.parenthesizedVariableDesignation builds the parent', () => {
+			const node = ir.switchSectionCase.parenthesizedWithDesignation.parenthesizedVariableDesignation({
+				pattern: [{ pattern: TSKindId.Discard as never, variableDesignation: [TSKindId.Discard as never] }]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+		it('parenthesizedWithDesignation.identifier builds the parent', () => {
+			const node = ir.switchSectionCase.parenthesizedWithDesignation.identifier({
+				pattern: [{ pattern: TSKindId.Discard as never, variableDesignation: ['test'] }]
+			});
+			expect(node.$type).toBe(TSKindId.SwitchSectionCase);
+			expect((node as any).pattern()).toBeDefined();
+			expect(node.$render!().length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('switch_section_default', () => {
+		it('factory produces correct type', () => {
+			const node = ir.switchSectionDefault();
+			expect(node.$type).toBe(TSKindId.SwitchSectionDefault);
+			expectBuiltNode(node);
+		});
+		it('render does not throw on minimal config', () => {
+			const node = ir.switchSectionDefault();
+			expect(() => node.$render!()).not.toThrow();
 		});
 	});
 
@@ -5413,64 +5475,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
-	describe('interpolation_open_brace', () => {
-		it('factory produces correct type', () => {
-			const node = ir.interpolationOpenBrace();
-			expect(node.$type).toBe(TSKindId.InterpolationOpenBrace);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.interpolationOpenBrace('{{');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('interpolation_close_brace', () => {
-		it('factory produces correct type', () => {
-			const node = ir.interpolationCloseBrace();
-			expect(node.$type).toBe(TSKindId.InterpolationCloseBrace);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.interpolationCloseBrace('}');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
 	describe('string_content', () => {
 		it('factory produces correct type', () => {
 			const node = ir.stringContent('test');
 			expect(node.$type).toBe(TSKindId.StringContent);
 			expectBuiltNode(node);
 			expect(node.$text()).toBe('test');
-		});
-	});
-
-	describe('raw_string_start', () => {
-		it('factory produces correct type', () => {
-			const node = ir.rawStringStart('"');
-			expect(node.$type).toBe(TSKindId.RawStringStart);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.rawStringStart('"');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('raw_string_end', () => {
-		it('factory produces correct type', () => {
-			const node = ir.rawStringEnd('"');
-			expect(node.$type).toBe(TSKindId.RawStringEnd);
-			expectBuiltNode(node);
-		});
-		it('render produces non-empty string', () => {
-			const node = ir.rawStringEnd('"');
-			const rendered = node.$render!();
-			expect(rendered.length).toBeGreaterThan(0);
 		});
 	});
 

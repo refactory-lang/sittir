@@ -12,7 +12,7 @@ import type { ForeignFunctionInterface } from '../foreign-function-interface/ind
 import type { Indexers } from '../methods/accessors/indexers/index.ts';
 import type { Events } from '../methods/accessors/events/index.ts';
 import type { Destructors } from '../methods/classes/destructors/index.ts';
-import type { WhereClauses } from '../parametric-polymorphism/bounded-quantification/where-clauses/index.ts';
+import type { WhereClauses } from '../parametric-polymorphism/where-clauses/index.ts';
 
 /** C#'s declarations: delegates, record structs, file-scoped modules, init-only setters, and the modifiers no other language states on them. */
 export interface CsharpDeclarations extends ClassVisibility, TypeVisibility, Records, Structs, OperatorOverloading, ModuleDeclarations, Accessors, AccessorSignatures, ForeignFunctionInterface, Indexers, Events, Destructors, WhereClauses {

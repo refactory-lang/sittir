@@ -27,7 +27,7 @@ import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
@@ -595,6 +595,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						...(mounted === undefined ? {} : { mounted }),
 						...(builder === undefined && flattens(owner, slot.name, kind) ? { flatten: true as const } : {}),
 						...(outer === undefined ? {} : { through: [...(outer.through ?? []), outer.key], ...(typeOf(owner) === undefined ? {} : { holder: typeOf(owner)! }) }),
+						...(mount === undefined && builder !== undefined && isMultiple(element) && shapeOf(kind) === 'config' ? { many: true as const } : {}),
 						...(slots.length === 0 ? {} : { slots }),
 						...(node.kindId === undefined || (unwrap?.modifiers ?? []).length === 0
 							? {}
@@ -1660,7 +1661,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						slots: anchoredSlots.map(splitting),
 						...(readOnly.length === 0 ? {} : { readOnly: readOnly.map(anchoring) }),
 						...(owners.length > 1 ? { owners } : {}),
-						presets: deepest,
+						presets: [...deepest, ...(config && mount === undefined ? omittedPresets(node, [...anchoredSlots, ...deepest, ...Object.values(flagSteps).flatMap((step) => step.presets ?? [])]) : [])],
 						modifiers: flagSteps,
 						...(entry.template === undefined || entry.claim.modifier !== undefined ? {} : { template: portableTemplate(entry.template) }),
 						...(readTexts === undefined ? {} : { readTexts }),
@@ -1676,6 +1677,16 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return mounts.flatMap(({ builder, mounted, site }) => arms.map((arm): Arm => ({ ...arm, site, arm: { ...arm.arm, builder, mounted } })));
 	};
 
+	const omittedPresets = (node: AssembledNode, filled: readonly { readonly steps: readonly PortableSlotStep[] }[]): readonly PortablePreset[] => {
+		const storage = storageNodeOf(node);
+		if (!(storage instanceof AbstractAssembledCompound) || storage.argumentOptional(nodeMap)) return [];
+		const keys = new Set(filled.map(({ steps }) => steps[0]?.key));
+		return storage.configSlots.flatMap((slot) => {
+			if (keys.has(slot.propertyName) || !isRequired(slot) || holdsFixedText(slot) || !slotFilledWhenOmitted(slot, nodeMap)) return [];
+			const builder = admitted(slot).map(builderOf)[0];
+			return builder === undefined ? [] : [{ steps: [{ key: slot.propertyName }], builder }];
+		});
+	};
 	const claimedTextOf = (kind: string, path: string, claimed: readonly { readonly preset: PortablePreset }[], presets: readonly PortablePreset[]): string => {
 		const node = nodeMap.nodes.get(kind);
 		const [only, ...others] = presets;

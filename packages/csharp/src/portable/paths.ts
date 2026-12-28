@@ -274,254 +274,261 @@ export const fixedText = (kind: number): any => {
 		case 135:
 			return 'null';
 		case 136:
-			return "'";
-		case 139:
 			return '"';
-		case 144:
+		case 140:
 			return 'true';
-		case 145:
+		case 141:
 			return 'false';
-		case 146:
+		case 142:
 			return '#if';
-		case 148:
+		case 144:
 			return '#endif';
-		case 149:
+		case 145:
 			return '#else';
-		case 150:
+		case 146:
 			return '#elif';
-		case 152:
+		case 148:
 			return '!';
-		case 153:
+		case 149:
 			return '#region';
-		case 154:
+		case 150:
 			return '#endregion';
-		case 155:
+		case 151:
 			return 'hidden';
-		case 156:
+		case 152:
 			return '#line';
-		case 157:
+		case 153:
 			return '#pragma';
-		case 158:
+		case 154:
 			return 'enable';
-		case 159:
+		case 155:
 			return 'disable';
-		case 160:
+		case 156:
 			return 'restore';
-		case 161:
+		case 157:
 			return 'annotations';
-		case 162:
+		case 158:
 			return 'warnings';
-		case 163:
+		case 159:
 			return '#nullable';
-		case 164:
+		case 160:
 			return '#error';
-		case 165:
+		case 161:
 			return '#warning';
-		case 166:
+		case 162:
 			return '#define';
-		case 167:
+		case 163:
 			return '#undef';
-		case 169:
+		case 165:
 			return 'global';
-		case 170:
+		case 166:
 			return 'readonly';
-		case 177:
+		case 173:
 			return 'Cdecl';
-		case 178:
+		case 174:
 			return 'Stdcall';
-		case 179:
+		case 175:
 			return 'Thiscall';
-		case 180:
+		case 176:
 			return 'Fastcall';
-		case 181:
+		case 177:
 			return 'else';
-		case 182:
+		case 178:
 			return 'warning';
-		case 183:
+		case 179:
 			return 'checksum';
-		case 184:
+		case 180:
 			return 'unmanaged';
-		case 185:
+		case 181:
 			return 'static';
-		case 186:
+		case 182:
 			return '++';
-		case 187:
+		case 183:
 			return '--';
-		case 188:
+		case 184:
 			return '+=';
-		case 189:
+		case 185:
 			return '-=';
-		case 190:
+		case 186:
 			return '*=';
-		case 191:
+		case 187:
 			return '/=';
-		case 192:
+		case 188:
 			return '%=';
-		case 193:
+		case 189:
 			return '&=';
-		case 194:
+		case 190:
 			return '^=';
-		case 195:
+		case 191:
 			return '|=';
-		case 196:
+		case 192:
 			return '<<=';
-		case 197:
+		case 193:
 			return '>>=';
-		case 198:
+		case 194:
 			return '>>>=';
-		case 199:
+		case 195:
 			return '??=';
-		case 200:
+		case 196:
 			return 'ascending';
-		case 201:
+		case 197:
 			return 'descending';
-		case 202:
+		case 198:
 			return 'file';
-		case 203:
+		case 199:
 			return 'notnull';
-		case 204:
+		case 200:
 			return 'yield';
-		case 205:
-			return 'abstract';
-		case 206:
-			return 'async';
-		case 207:
-			return 'const';
-		case 208:
+		case 201:
+			return 'public';
+		case 202:
+			return 'private';
+		case 203:
+			return 'protected';
+		case 204:
 			return 'internal';
+		case 205:
+			return 'const';
+		case 206:
+			return 'virtual';
+		case 207:
+			return 'abstract';
+		case 208:
+			return 'sealed';
 		case 209:
 			return 'override';
 		case 210:
-			return 'partial';
-		case 211:
-			return 'private';
-		case 212:
-			return 'protected';
-		case 213:
-			return 'public';
-		case 214:
 			return 'required';
-		case 215:
-			return 'sealed';
-		case 216:
-			return 'virtual';
-		case 217:
+		case 211:
 			return 'volatile';
-		case 218:
+		case 212:
+			return 'async';
+		case 213:
+			return 'partial';
+		case 214:
 			return 'field';
-		case 219:
+		case 215:
 			return 'method';
-		case 220:
+		case 216:
 			return 'param';
-		case 221:
+		case 217:
 			return 'property';
-		case 222:
+		case 218:
 			return 'type';
-		case 223:
+		case 219:
 			return 'typevar';
-		case 231:
-			return 'case';
-		case 232:
-			return 'goto';
 		case 234:
+			return 'case';
+		case 235:
+			return 'goto';
+		case 237:
 			return '$';
-		case 246:
-			return ' ';
-		case 247:
-			return '\t';
-		case 248:
-			return '\n';
 		case 249:
-			return '\n\n';
+			return ' ';
 		case 250:
+			return '\t';
+		case 251:
+			return '\n';
+		case 252:
+			return '\n\n';
+		case 253:
 			return '\n\n\n';
-		case 288:
+		case 291:
 			return 'new()';
-		case 328:
+		case 331:
 			return 'var';
-		case 346:
+		case 349:
 			return 'break;';
-		case 348:
+		case 351:
 			return 'continue;';
-		case 350:
+		case 353:
 			return ';';
-		case 530:
+		case 533:
 			return 'default';
-		case 545:
+		case 549:
 			return 'ref readonly';
-		case 550:
+		case 554:
 			return 'struct';
-		case 551:
+		case 555:
 			return 'notnull';
-		case 552:
+		case 556:
 			return 'unmanaged';
-		case 563:
-			return 'yield break;';
 		case 567:
+			return 'yield break;';
+		case 572:
 			return ';';
-		case 576:
+		case 582:
 			return 'goto default;';
 		default:
 			return undefined;
 	}
 };
 
+const kinds0 = (kind: number): any => {
+	switch (kind) {
+		case 316:
+		case 317:
+			return true;
+		default:
+			return false;
+	}
+};
 const holds0 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds1 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds2 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds3 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds4 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'public');
 const holds5 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
 const holds6 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds7 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'file');
 const holds8 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds9 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '!');
 const holds10 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '~');
@@ -544,260 +551,263 @@ const holds26 = (items: any) => items.some((item0: any) => valueText(item0, fixe
 const holds27 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '<');
 const holds28 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '>=');
 const holds29 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === '<=');
-const holds30 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+const holds30 = (items: any) => items.some((item0: any) => kinds0(valueKind(item0)));
+const holds31 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal');
-const holds31 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+const holds32 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds32 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds33 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'private');
-const holds34 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'public');
-const holds35 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal');
-const holds36 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds37 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'private');
-const holds38 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'extern');
-const holds39 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal');
-const holds40 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds41 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected');
+const holds34 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'private');
+const holds35 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'public');
+const holds36 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal');
+const holds37 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected');
+const holds38 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'private');
+const holds39 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'extern');
+const holds40 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal');
+const holds41 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds42 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'private');
-const holds43 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal');
-const holds44 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds45 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds46 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+const holds43 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'private');
+const holds44 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'public');
+const holds45 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal');
+const holds46 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected');
 const holds47 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'public');
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'private');
 const holds48 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal');
-const holds49 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds50 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'static') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'private');
-const holds51 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'public');
-const holds52 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'internal');
-const holds53 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'protected');
-const holds54 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
-		.some((item0: any) => valueText(item0, fixedText) === 'private');
-const holds55 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
-	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'static');
-const holds56 = (items: any) =>
-	items.some((item0: any) => valueKind(item0) === 541) &&
+const holds49 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
-		.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal');
+const holds50 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected');
+const holds51 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'private') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected');
+const holds52 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'private');
+const holds53 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'public');
+const holds54 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'internal');
+const holds55 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'protected');
+const holds56 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'abstract') &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
+		.some((item0: any) => valueText(item0, fixedText) === 'private');
+const holds57 = (items: any) =>
+	items.some((item0: any) => valueKind(item0) === 544) &&
+	items
+		.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 		.some((item0: any) => valueText(item0, fixedText) === 'abstract');
-const holds57 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'get');
-const holds58 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'set');
-const holds59 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'init');
-const holds60 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'add');
-const holds61 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'remove');
-const holds62 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'ref');
-const holds63 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'out');
-const holds64 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'in');
-const holds65 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'checked');
-const holds66 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'unchecked');
-export const pathOf175 = (node: any): any => {
+const holds58 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'get');
+const holds59 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'set');
+const holds60 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'init');
+const holds61 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'add');
+const holds62 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'remove');
+const holds63 = (items: any) => items.some((item0: any) => valueKind(item0) === 303);
+const holds64 = (items: any) => items.some((item0: any) => valueKind(item0) === 317);
+const holds65 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'ref');
+const holds66 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'out');
+const holds67 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'in');
+const holds68 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'checked');
+const holds69 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'unchecked');
+export const pathOf171 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && text0.startsWith('///');
@@ -806,7 +816,7 @@ export const pathOf175 = (node: any): any => {
 	return 'comment.line';
 };
 
-export const pathOf176 = (node: any): any => {
+export const pathOf172 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && text0.startsWith('/**');
@@ -815,7 +825,7 @@ export const pathOf176 = (node: any): any => {
 	return 'comment.block';
 };
 
-export const pathOf267 = (node: any): any => {
+export const pathOf270 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held1 = holds0(node_modifiers_items);
@@ -840,7 +850,7 @@ export const pathOf267 = (node: any): any => {
 	return 'declaration.type.class.private';
 };
 
-export const pathOf269 = (node: any): any => {
+export const pathOf272 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held1 = holds0(node_modifiers_items);
@@ -865,7 +875,7 @@ export const pathOf269 = (node: any): any => {
 	return 'declaration.type.struct.private';
 };
 
-export const pathOf275 = (node: any): any => {
+export const pathOf278 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held1 = holds0(node_modifiers_items);
@@ -890,7 +900,7 @@ export const pathOf275 = (node: any): any => {
 	return 'declaration.type.interface.private';
 };
 
-export const pathOf277 = (node: any): any => {
+export const pathOf280 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held1 = holds0(node_modifiers_items);
@@ -915,7 +925,7 @@ export const pathOf277 = (node: any): any => {
 	return 'declaration.type.delegate.private';
 };
 
-export const pathOf289 = (node: any): any => {
+export const pathOf292 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = holds9(node_operator_items);
@@ -992,7 +1002,7 @@ export const pathOf289 = (node: any): any => {
 	return 'declaration.member.operator.comparison.less_equal';
 };
 
-export const pathOf290 = (node: any): any => {
+export const pathOf293 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === 'implicit');
@@ -1002,97 +1012,97 @@ export const pathOf290 = (node: any): any => {
 	return 'declaration.member.operator.conversion.explicit';
 };
 
-export const pathOf293 = (node: any): any => {
+export const pathOf296 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held1 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal');
 	const held2 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected');
 	const held3 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected');
 	const held4 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private');
 	const held5 = holds0(node_modifiers_items);
 	const held6 = holds1(node_modifiers_items);
 	const held7 = holds2(node_modifiers_items);
 	const held8 = holds3(node_modifiers_items);
 	const held9 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'public');
 	const held10 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal');
 	const held11 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected');
 	const held12 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private');
 	const held13 = holds4(node_modifiers_items);
 	const held14 = holds5(node_modifiers_items);
 	const held15 = holds6(node_modifiers_items);
 	const held16 = holds8(node_modifiers_items);
 	const held17 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'const');
 	if (
 		!held1 &&
@@ -1133,37 +1143,40 @@ export const pathOf293 = (node: any): any => {
 	return 'declaration.constant';
 };
 
-export const pathOf294 = (node: any): any => {
+export const pathOf297 = (node: any): any => {
+	const node_body = node.body();
+	const node_body_items = presentItems(node_body);
+	const held0 = holds30(node_body_items);
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const node_body = node.body();
-	const held1 = holds30(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held2 = holds31(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held3 = holds32(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held4 = holds33(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held5 = holds0(node_modifiers_items);
-	const held6 = holds1(node_modifiers_items);
-	const held7 = holds2(node_modifiers_items);
-	const held8 = holds3(node_modifiers_items);
-	const held9 = holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held10 = holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held11 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held12 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held13 = holds34(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held14 = holds35(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held15 = holds36(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held16 = holds37(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held17 = holds4(node_modifiers_items);
-	const held18 = holds5(node_modifiers_items);
-	const held19 = holds6(node_modifiers_items);
-	const held20 = holds8(node_modifiers_items);
+	const held1 = holds0(node_modifiers_items) && holds30(node_body_items);
+	const held2 = holds1(node_modifiers_items) && holds30(node_body_items);
+	const held3 = holds2(node_modifiers_items) && holds30(node_body_items);
+	const held4 = holds3(node_modifiers_items) && holds30(node_body_items);
+	const held5 = holds4(node_modifiers_items) && holds30(node_body_items);
+	const held6 = holds5(node_modifiers_items) && holds30(node_body_items);
+	const held7 = holds6(node_modifiers_items) && holds30(node_body_items);
+	const held8 = holds8(node_modifiers_items) && holds30(node_body_items);
+	const held9 = holds31(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held10 = holds32(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held11 = holds33(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held12 = holds34(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held13 = holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held14 = holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held15 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held16 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held17 = holds35(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held18 = holds36(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held19 = holds37(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held20 = holds38(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held21 = holds4(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held22 = holds5(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held23 = holds6(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held24 = holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held25 = holds38(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held25 = holds39(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held26 = presentItems(node_body).length === 0;
 	if (
+		held0 &&
 		!held1 &&
 		!held2 &&
 		!held3 &&
@@ -1192,216 +1205,234 @@ export const pathOf294 = (node: any): any => {
 		!held26
 	)
 		return 'declaration.member.constructor';
-	if (held1) return 'declaration.member.constructor.signature.extern.protected.internal';
-	if (held2) return 'declaration.member.constructor.signature.extern.protected.internal';
-	if (held3) return 'declaration.member.constructor.signature.extern.private.protected';
-	if (held4) return 'declaration.member.constructor.signature.extern.private.protected';
-	if (held5 && !held9 && !held10) return 'declaration.member.constructor.protected.internal';
-	if (held6 && !held9 && !held10) return 'declaration.member.constructor.protected.internal';
-	if (held7 && !held11 && !held12) return 'declaration.member.constructor.private.protected';
-	if (held8 && !held11 && !held12) return 'declaration.member.constructor.private.protected';
-	if (held9) return 'declaration.member.constructor.signature.protected.internal';
-	if (held10) return 'declaration.member.constructor.signature.protected.internal';
-	if (held11) return 'declaration.member.constructor.signature.private.protected';
-	if (held12) return 'declaration.member.constructor.signature.private.protected';
-	if (held13 && !held14) return 'declaration.member.constructor.signature.extern.public';
-	if (held14) return 'declaration.member.constructor.signature.extern.public.internal';
-	if (held15) return 'declaration.member.constructor.signature.extern.protected';
-	if (held16) return 'declaration.member.constructor.signature.extern.private';
-	if (held17 && !held18 && !held21 && !held22) return 'declaration.member.constructor.public';
-	if (held18 && !held22) return 'declaration.member.constructor.public.internal';
-	if (held19 && !held23) return 'declaration.member.constructor.protected';
-	if (held20 && !held24) return 'declaration.member.constructor.private';
+	if (held1 && !held9 && !held10 && !held13 && !held14) return 'declaration.member.constructor.protected.internal';
+	if (held2 && !held9 && !held10 && !held13 && !held14) return 'declaration.member.constructor.protected.internal';
+	if (held3 && !held11 && !held12 && !held15 && !held16) return 'declaration.member.constructor.private.protected';
+	if (held4 && !held11 && !held12 && !held15 && !held16) return 'declaration.member.constructor.private.protected';
+	if (held5 && !held6 && !held17 && !held18 && !held21 && !held22) return 'declaration.member.constructor.public';
+	if (held6 && !held18 && !held22) return 'declaration.member.constructor.public.internal';
+	if (
+		held7 &&
+		!held9 &&
+		!held10 &&
+		!held11 &&
+		!held12 &&
+		!held13 &&
+		!held14 &&
+		!held15 &&
+		!held16 &&
+		!held19 &&
+		!held23
+	)
+		return 'declaration.member.constructor.protected';
+	if (held8 && !held11 && !held12 && !held15 && !held16 && !held20 && !held24)
+		return 'declaration.member.constructor.private';
+	if (held9) return 'declaration.member.constructor.signature.extern.protected.internal';
+	if (held10) return 'declaration.member.constructor.signature.extern.protected.internal';
+	if (held11) return 'declaration.member.constructor.signature.extern.private.protected';
+	if (held12) return 'declaration.member.constructor.signature.extern.private.protected';
+	if (held13) return 'declaration.member.constructor.signature.protected.internal';
+	if (held14) return 'declaration.member.constructor.signature.protected.internal';
+	if (held15) return 'declaration.member.constructor.signature.private.protected';
+	if (held16) return 'declaration.member.constructor.signature.private.protected';
+	if (held17 && !held18) return 'declaration.member.constructor.signature.extern.public';
+	if (held18) return 'declaration.member.constructor.signature.extern.public.internal';
+	if (held19) return 'declaration.member.constructor.signature.extern.protected';
+	if (held20) return 'declaration.member.constructor.signature.extern.private';
 	if (held21 && !held22) return 'declaration.member.constructor.signature.public';
 	if (held22) return 'declaration.member.constructor.signature.public.internal';
 	if (held23) return 'declaration.member.constructor.signature.protected';
 	if (held24) return 'declaration.member.constructor.signature.private';
 	if (held25) return 'declaration.member.constructor.signature.extern';
-	return 'declaration.member.constructor.signature';
+	if (held26) return 'declaration.member.constructor.signature';
+	return undefined;
 };
 
-export const pathOf296 = (node: any): any => {
+export const pathOf299 = (node: any): any => {
 	const node_extern = node.extern();
 	const held1 = keywordItems(node_extern, 'extern', 2).some((item0: any) => valueText(item0, fixedText) !== undefined);
 	if (!held1) return 'declaration.member.destructor';
 	return 'declaration.member.destructor.extern';
 };
 
-export const pathOf297 = (node: any): any => {
+export const pathOf300 = (node: any): any => {
+	const node_body = node.body();
+	const node_body_items = presentItems(node_body);
+	const held0 = holds30(node_body_items);
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const node_body = node.body();
-	const held1 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held1 = holds40(node_modifiers_items) && holds30(node_body_items);
+	const held2 = holds41(node_modifiers_items) && holds30(node_body_items);
+	const held3 = holds42(node_modifiers_items) && holds30(node_body_items);
+	const held4 = holds43(node_modifiers_items) && holds30(node_body_items);
+	const held5 = holds0(node_modifiers_items) && holds30(node_body_items);
+	const held6 = holds1(node_modifiers_items) && holds30(node_body_items);
+	const held7 = holds2(node_modifiers_items) && holds30(node_body_items);
+	const held8 = holds3(node_modifiers_items) && holds30(node_body_items);
+	const held9 = holds44(node_modifiers_items) && holds30(node_body_items);
+	const held10 = holds45(node_modifiers_items) && holds30(node_body_items);
+	const held11 = holds46(node_modifiers_items) && holds30(node_body_items);
+	const held12 = holds47(node_modifiers_items) && holds30(node_body_items);
+	const held13 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		presentItems(node_body).length === 0;
-	const held2 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held14 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
-	const held3 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held15 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
-	const held4 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held16 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		presentItems(node_body).length === 0;
-	const held5 = holds39(node_modifiers_items);
-	const held6 = holds40(node_modifiers_items);
-	const held7 = holds41(node_modifiers_items);
-	const held8 = holds42(node_modifiers_items);
-	const held9 = holds43(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held10 = holds44(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held11 = holds45(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held12 = holds46(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held13 = holds39(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held14 = holds40(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held15 = holds41(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held16 = holds42(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held17 = holds30(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held18 = holds31(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held19 = holds32(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held20 = holds33(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held21 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held17 = holds4(node_modifiers_items) && holds30(node_body_items);
+	const held18 = holds5(node_modifiers_items) && holds30(node_body_items);
+	const held19 = holds6(node_modifiers_items) && holds30(node_body_items);
+	const held20 = holds8(node_modifiers_items) && holds30(node_body_items);
+	const held21 = holds48(node_modifiers_items) && holds30(node_body_items);
+	const held22 = holds49(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held23 = holds50(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held24 = holds51(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held25 = holds52(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held26 = holds40(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held27 = holds41(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held28 = holds42(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held29 = holds43(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held30 = holds31(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held31 = holds32(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held32 = holds33(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held33 = holds34(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held34 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'public') &&
 		presentItems(node_body).length === 0;
-	const held22 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held35 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'internal') &&
 		presentItems(node_body).length === 0;
-	const held23 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held36 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'protected') &&
 		presentItems(node_body).length === 0;
-	const held24 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held37 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'private') &&
 		presentItems(node_body).length === 0;
-	const held25 = holds0(node_modifiers_items);
-	const held26 = holds1(node_modifiers_items);
-	const held27 = holds2(node_modifiers_items);
-	const held28 = holds3(node_modifiers_items);
-	const held29 = holds47(node_modifiers_items);
-	const held30 = holds48(node_modifiers_items);
-	const held31 = holds49(node_modifiers_items);
-	const held32 = holds50(node_modifiers_items);
-	const held33 = holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held34 = holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held35 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held36 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held37 = holds51(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held38 = holds52(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held39 = holds53(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held40 = holds54(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held41 = holds47(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held42 = holds48(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held43 = holds49(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held44 = holds50(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held45 = holds34(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held46 = holds35(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held47 = holds36(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held48 = holds37(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held49 =
-		node_modifiers_items.some((item0: any) => valueKind(item0) === 541) &&
+	const held38 = holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held39 = holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held40 = holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held41 = holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held42 = holds53(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held43 = holds54(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held44 = holds55(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held45 = holds56(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held46 = holds44(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held47 = holds45(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held48 = holds46(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held49 = holds47(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held50 = holds35(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held51 = holds36(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held52 = holds37(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held53 = holds38(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held54 =
+		node_modifiers_items.some((item0: any) => valueKind(item0) === 544) &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'static') &&
 		node_modifiers_items
-			.flatMap((item: any) => (isNode(item) ? (item.$type === 541 ? presentItems(item.elements()) : []) : []))
+			.flatMap((item: any) => (isNode(item) ? (item.$type === 544 ? presentItems(item.elements()) : []) : []))
 			.some((item0: any) => valueText(item0, fixedText) === 'extern') &&
 		presentItems(node_body).length === 0;
-	const held50 = holds4(node_modifiers_items);
-	const held51 = holds5(node_modifiers_items);
-	const held52 = holds6(node_modifiers_items);
-	const held53 = holds8(node_modifiers_items);
-	const held54 = holds55(node_modifiers_items);
 	const held55 = holds4(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held56 = holds5(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held57 = holds6(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held58 = holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held59 = holds56(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held60 = holds55(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held61 = holds38(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held59 = holds57(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held60 = holds48(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held61 = holds39(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held62 = presentItems(node_body).length === 0;
 	if (
+		held0 &&
 		!held1 &&
 		!held2 &&
 		!held3 &&
@@ -1466,60 +1497,197 @@ export const pathOf297 = (node: any): any => {
 		!held62
 	)
 		return 'declaration.member.method';
-	if (held1) return 'declaration.member.method.signature.static.extern.protected.internal';
-	if (held2) return 'declaration.member.method.signature.static.extern.protected.internal';
-	if (held3) return 'declaration.member.method.signature.static.extern.private.protected';
-	if (held4) return 'declaration.member.method.signature.static.extern.private.protected';
-	if (held5 && !held13 && !held14) return 'declaration.member.method.static.protected.internal';
-	if (held6 && !held13 && !held14) return 'declaration.member.method.static.protected.internal';
-	if (held7 && !held15 && !held16) return 'declaration.member.method.static.private.protected';
-	if (held8 && !held15 && !held16) return 'declaration.member.method.static.private.protected';
-	if (held9) return 'declaration.member.method.signature.abstract.protected.internal';
-	if (held10) return 'declaration.member.method.signature.abstract.protected.internal';
-	if (held11) return 'declaration.member.method.signature.abstract.private.protected';
-	if (held12) return 'declaration.member.method.signature.abstract.private.protected';
-	if (held13) return 'declaration.member.method.signature.static.protected.internal';
-	if (held14) return 'declaration.member.method.signature.static.protected.internal';
-	if (held15) return 'declaration.member.method.signature.static.private.protected';
-	if (held16) return 'declaration.member.method.signature.static.private.protected';
-	if (held17) return 'declaration.member.method.signature.extern.protected.internal';
-	if (held18) return 'declaration.member.method.signature.extern.protected.internal';
-	if (held19) return 'declaration.member.method.signature.extern.private.protected';
-	if (held20) return 'declaration.member.method.signature.extern.private.protected';
-	if (held21 && !held22) return 'declaration.member.method.signature.static.extern.public';
-	if (held22) return 'declaration.member.method.signature.static.extern.public.internal';
-	if (held23) return 'declaration.member.method.signature.static.extern.protected';
-	if (held24) return 'declaration.member.method.signature.static.extern.private';
-	if (held25 && !held33 && !held34) return 'declaration.member.method.protected.internal';
-	if (held26 && !held33 && !held34) return 'declaration.member.method.protected.internal';
-	if (held27 && !held35 && !held36) return 'declaration.member.method.private.protected';
-	if (held28 && !held35 && !held36) return 'declaration.member.method.private.protected';
-	if (held29 && !held30 && !held41 && !held42) return 'declaration.member.method.static.public';
-	if (held30 && !held42) return 'declaration.member.method.static.public.internal';
-	if (held31 && !held43) return 'declaration.member.method.static.protected';
-	if (held32 && !held44) return 'declaration.member.method.static.private';
-	if (held33) return 'declaration.member.method.signature.protected.internal';
-	if (held34) return 'declaration.member.method.signature.protected.internal';
-	if (held35) return 'declaration.member.method.signature.private.protected';
-	if (held36) return 'declaration.member.method.signature.private.protected';
-	if (held37 && !held38) return 'declaration.member.method.signature.abstract.public';
-	if (held38) return 'declaration.member.method.signature.abstract.public.internal';
-	if (held39) return 'declaration.member.method.signature.abstract.protected';
-	if (held40) return 'declaration.member.method.signature.abstract.private';
-	if (held41 && !held42) return 'declaration.member.method.signature.static.public';
-	if (held42) return 'declaration.member.method.signature.static.public.internal';
-	if (held43) return 'declaration.member.method.signature.static.protected';
-	if (held44) return 'declaration.member.method.signature.static.private';
-	if (held45 && !held46) return 'declaration.member.method.signature.extern.public';
-	if (held46) return 'declaration.member.method.signature.extern.public.internal';
-	if (held47) return 'declaration.member.method.signature.extern.protected';
-	if (held48) return 'declaration.member.method.signature.extern.private';
-	if (held49) return 'declaration.member.method.signature.static.extern';
-	if (held50 && !held51 && !held55 && !held56) return 'declaration.member.method.public';
-	if (held51 && !held56) return 'declaration.member.method.public.internal';
-	if (held52 && !held57) return 'declaration.member.method.protected';
-	if (held53 && !held58) return 'declaration.member.method.private';
-	if (held54 && !held60) return 'declaration.member.method.static';
+	if (held1 && !held13 && !held14 && !held26 && !held27) return 'declaration.member.method.static.protected.internal';
+	if (held2 && !held13 && !held14 && !held26 && !held27) return 'declaration.member.method.static.protected.internal';
+	if (held3 && !held15 && !held16 && !held28 && !held29) return 'declaration.member.method.static.private.protected';
+	if (held4 && !held15 && !held16 && !held28 && !held29) return 'declaration.member.method.static.private.protected';
+	if (
+		held5 &&
+		!held13 &&
+		!held14 &&
+		!held22 &&
+		!held23 &&
+		!held26 &&
+		!held27 &&
+		!held30 &&
+		!held31 &&
+		!held38 &&
+		!held39
+	)
+		return 'declaration.member.method.protected.internal';
+	if (
+		held6 &&
+		!held13 &&
+		!held14 &&
+		!held22 &&
+		!held23 &&
+		!held26 &&
+		!held27 &&
+		!held30 &&
+		!held31 &&
+		!held38 &&
+		!held39
+	)
+		return 'declaration.member.method.protected.internal';
+	if (
+		held7 &&
+		!held15 &&
+		!held16 &&
+		!held24 &&
+		!held25 &&
+		!held28 &&
+		!held29 &&
+		!held32 &&
+		!held33 &&
+		!held40 &&
+		!held41
+	)
+		return 'declaration.member.method.private.protected';
+	if (
+		held8 &&
+		!held15 &&
+		!held16 &&
+		!held24 &&
+		!held25 &&
+		!held28 &&
+		!held29 &&
+		!held32 &&
+		!held33 &&
+		!held40 &&
+		!held41
+	)
+		return 'declaration.member.method.private.protected';
+	if (held9 && !held10 && !held34 && !held35 && !held46 && !held47) return 'declaration.member.method.static.public';
+	if (held10 && !held35 && !held47) return 'declaration.member.method.static.public.internal';
+	if (
+		held11 &&
+		!held13 &&
+		!held14 &&
+		!held15 &&
+		!held16 &&
+		!held26 &&
+		!held27 &&
+		!held28 &&
+		!held29 &&
+		!held36 &&
+		!held48
+	)
+		return 'declaration.member.method.static.protected';
+	if (held12 && !held15 && !held16 && !held28 && !held29 && !held37 && !held49)
+		return 'declaration.member.method.static.private';
+	if (held13) return 'declaration.member.method.signature.static.extern.protected.internal';
+	if (held14) return 'declaration.member.method.signature.static.extern.protected.internal';
+	if (held15) return 'declaration.member.method.signature.static.extern.private.protected';
+	if (held16) return 'declaration.member.method.signature.static.extern.private.protected';
+	if (
+		held17 &&
+		!held18 &&
+		!held34 &&
+		!held35 &&
+		!held42 &&
+		!held43 &&
+		!held46 &&
+		!held47 &&
+		!held50 &&
+		!held51 &&
+		!held55 &&
+		!held56
+	)
+		return 'declaration.member.method.public';
+	if (held18 && !held35 && !held43 && !held47 && !held51 && !held56) return 'declaration.member.method.public.internal';
+	if (
+		held19 &&
+		!held22 &&
+		!held23 &&
+		!held24 &&
+		!held25 &&
+		!held26 &&
+		!held27 &&
+		!held28 &&
+		!held29 &&
+		!held30 &&
+		!held31 &&
+		!held32 &&
+		!held33 &&
+		!held36 &&
+		!held38 &&
+		!held39 &&
+		!held40 &&
+		!held41 &&
+		!held44 &&
+		!held48 &&
+		!held52 &&
+		!held57
+	)
+		return 'declaration.member.method.protected';
+	if (
+		held20 &&
+		!held24 &&
+		!held25 &&
+		!held28 &&
+		!held29 &&
+		!held32 &&
+		!held33 &&
+		!held37 &&
+		!held40 &&
+		!held41 &&
+		!held45 &&
+		!held49 &&
+		!held53 &&
+		!held58
+	)
+		return 'declaration.member.method.private';
+	if (
+		held21 &&
+		!held26 &&
+		!held27 &&
+		!held28 &&
+		!held29 &&
+		!held34 &&
+		!held35 &&
+		!held36 &&
+		!held37 &&
+		!held46 &&
+		!held47 &&
+		!held48 &&
+		!held49 &&
+		!held54 &&
+		!held60
+	)
+		return 'declaration.member.method.static';
+	if (held22) return 'declaration.member.method.signature.abstract.protected.internal';
+	if (held23) return 'declaration.member.method.signature.abstract.protected.internal';
+	if (held24) return 'declaration.member.method.signature.abstract.private.protected';
+	if (held25) return 'declaration.member.method.signature.abstract.private.protected';
+	if (held26) return 'declaration.member.method.signature.static.protected.internal';
+	if (held27) return 'declaration.member.method.signature.static.protected.internal';
+	if (held28) return 'declaration.member.method.signature.static.private.protected';
+	if (held29) return 'declaration.member.method.signature.static.private.protected';
+	if (held30) return 'declaration.member.method.signature.extern.protected.internal';
+	if (held31) return 'declaration.member.method.signature.extern.protected.internal';
+	if (held32) return 'declaration.member.method.signature.extern.private.protected';
+	if (held33) return 'declaration.member.method.signature.extern.private.protected';
+	if (held34 && !held35) return 'declaration.member.method.signature.static.extern.public';
+	if (held35) return 'declaration.member.method.signature.static.extern.public.internal';
+	if (held36) return 'declaration.member.method.signature.static.extern.protected';
+	if (held37) return 'declaration.member.method.signature.static.extern.private';
+	if (held38) return 'declaration.member.method.signature.protected.internal';
+	if (held39) return 'declaration.member.method.signature.protected.internal';
+	if (held40) return 'declaration.member.method.signature.private.protected';
+	if (held41) return 'declaration.member.method.signature.private.protected';
+	if (held42 && !held43) return 'declaration.member.method.signature.abstract.public';
+	if (held43) return 'declaration.member.method.signature.abstract.public.internal';
+	if (held44) return 'declaration.member.method.signature.abstract.protected';
+	if (held45) return 'declaration.member.method.signature.abstract.private';
+	if (held46 && !held47) return 'declaration.member.method.signature.static.public';
+	if (held47) return 'declaration.member.method.signature.static.public.internal';
+	if (held48) return 'declaration.member.method.signature.static.protected';
+	if (held49) return 'declaration.member.method.signature.static.private';
+	if (held50 && !held51) return 'declaration.member.method.signature.extern.public';
+	if (held51) return 'declaration.member.method.signature.extern.public.internal';
+	if (held52) return 'declaration.member.method.signature.extern.protected';
+	if (held53) return 'declaration.member.method.signature.extern.private';
+	if (held54) return 'declaration.member.method.signature.static.extern';
 	if (held55 && !held56) return 'declaration.member.method.signature.public';
 	if (held56) return 'declaration.member.method.signature.public.internal';
 	if (held57) return 'declaration.member.method.signature.protected';
@@ -1527,38 +1695,39 @@ export const pathOf297 = (node: any): any => {
 	if (held59) return 'declaration.member.method.signature.abstract';
 	if (held60) return 'declaration.member.method.signature.static';
 	if (held61) return 'declaration.member.method.signature.extern';
-	return 'declaration.member.method.signature';
+	if (held62) return 'declaration.member.method.signature';
+	return undefined;
 };
 
-export const pathOf298 = (node: any): any => {
+export const pathOf301 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const held1 = holds43(node_modifiers_items);
-	const held2 = holds44(node_modifiers_items);
-	const held3 = holds45(node_modifiers_items);
-	const held4 = holds46(node_modifiers_items);
-	const held5 = holds30(node_modifiers_items);
-	const held6 = holds31(node_modifiers_items);
-	const held7 = holds32(node_modifiers_items);
-	const held8 = holds33(node_modifiers_items);
+	const held1 = holds49(node_modifiers_items);
+	const held2 = holds50(node_modifiers_items);
+	const held3 = holds51(node_modifiers_items);
+	const held4 = holds52(node_modifiers_items);
+	const held5 = holds31(node_modifiers_items);
+	const held6 = holds32(node_modifiers_items);
+	const held7 = holds33(node_modifiers_items);
+	const held8 = holds34(node_modifiers_items);
 	const held9 = holds0(node_modifiers_items);
 	const held10 = holds1(node_modifiers_items);
 	const held11 = holds2(node_modifiers_items);
 	const held12 = holds3(node_modifiers_items);
-	const held13 = holds51(node_modifiers_items);
-	const held14 = holds52(node_modifiers_items);
-	const held15 = holds53(node_modifiers_items);
-	const held16 = holds54(node_modifiers_items);
-	const held17 = holds34(node_modifiers_items);
-	const held18 = holds35(node_modifiers_items);
-	const held19 = holds36(node_modifiers_items);
-	const held20 = holds37(node_modifiers_items);
+	const held13 = holds53(node_modifiers_items);
+	const held14 = holds54(node_modifiers_items);
+	const held15 = holds55(node_modifiers_items);
+	const held16 = holds56(node_modifiers_items);
+	const held17 = holds35(node_modifiers_items);
+	const held18 = holds36(node_modifiers_items);
+	const held19 = holds37(node_modifiers_items);
+	const held20 = holds38(node_modifiers_items);
 	const held21 = holds4(node_modifiers_items);
 	const held22 = holds5(node_modifiers_items);
 	const held23 = holds6(node_modifiers_items);
 	const held24 = holds8(node_modifiers_items);
-	const held25 = holds56(node_modifiers_items);
-	const held26 = holds38(node_modifiers_items);
+	const held25 = holds57(node_modifiers_items);
+	const held26 = holds39(node_modifiers_items);
 	if (
 		!held1 &&
 		!held2 &&
@@ -1616,26 +1785,26 @@ export const pathOf298 = (node: any): any => {
 	return 'declaration.member.event.extern';
 };
 
-export const pathOf299 = (node: any): any => {
+export const pathOf302 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const held1 = holds30(node_modifiers_items);
-	const held2 = holds31(node_modifiers_items);
-	const held3 = holds32(node_modifiers_items);
-	const held4 = holds33(node_modifiers_items);
+	const held1 = holds31(node_modifiers_items);
+	const held2 = holds32(node_modifiers_items);
+	const held3 = holds33(node_modifiers_items);
+	const held4 = holds34(node_modifiers_items);
 	const held5 = holds0(node_modifiers_items);
 	const held6 = holds1(node_modifiers_items);
 	const held7 = holds2(node_modifiers_items);
 	const held8 = holds3(node_modifiers_items);
-	const held9 = holds34(node_modifiers_items);
-	const held10 = holds35(node_modifiers_items);
-	const held11 = holds36(node_modifiers_items);
-	const held12 = holds37(node_modifiers_items);
+	const held9 = holds35(node_modifiers_items);
+	const held10 = holds36(node_modifiers_items);
+	const held11 = holds37(node_modifiers_items);
+	const held12 = holds38(node_modifiers_items);
 	const held13 = holds4(node_modifiers_items);
 	const held14 = holds5(node_modifiers_items);
 	const held15 = holds6(node_modifiers_items);
 	const held16 = holds8(node_modifiers_items);
-	const held17 = holds38(node_modifiers_items);
+	const held17 = holds39(node_modifiers_items);
 	if (
 		!held1 &&
 		!held2 &&
@@ -1675,266 +1844,372 @@ export const pathOf299 = (node: any): any => {
 	return 'declaration.member.field.event.extern';
 };
 
-export const pathOf301 = (node: any): any => {
+export const pathOf304 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const held0 = holds57(node_name_items) && holds0(node_modifiers_items);
 	const node_body = node.body();
-	const held4 = holds57(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held5 = holds57(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held0 && !held4 && !held5) return 'declaration.member.accessor.getter.protected.internal';
-	const held1 = holds57(node_name_items) && holds1(node_modifiers_items);
-	if (held1 && !held4 && !held5) return 'declaration.member.accessor.getter.protected.internal';
-	const held2 = holds57(node_name_items) && holds2(node_modifiers_items);
-	const held6 = holds57(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held7 = holds57(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held2 && !held6 && !held7) return 'declaration.member.accessor.getter.private.protected';
-	const held3 = holds57(node_name_items) && holds3(node_modifiers_items);
-	if (held3 && !held6 && !held7) return 'declaration.member.accessor.getter.private.protected';
-	if (held4) return 'declaration.member.accessor.getter.signature.protected.internal';
-	if (held5) return 'declaration.member.accessor.getter.signature.protected.internal';
-	if (held6) return 'declaration.member.accessor.getter.signature.private.protected';
-	if (held7) return 'declaration.member.accessor.getter.signature.private.protected';
-	const held8 = holds58(node_name_items) && holds0(node_modifiers_items);
-	const held12 = holds58(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held13 = holds58(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held16 = holds59(node_name_items) && holds0(node_modifiers_items);
-	const held17 = holds59(node_name_items) && holds1(node_modifiers_items);
-	const held20 = holds59(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held21 = holds59(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held8 && !held12 && !held13 && !held16 && !held17 && !held20 && !held21)
+	const node_body_items = presentItems(node_body);
+	const held0 = holds58(node_name_items) && holds0(node_modifiers_items) && holds30(node_body_items);
+	const held35 = holds58(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held36 = holds58(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held0 && !held35 && !held36) return 'declaration.member.accessor.getter.protected.internal';
+	const held1 = holds58(node_name_items) && holds1(node_modifiers_items) && holds30(node_body_items);
+	if (held1 && !held35 && !held36) return 'declaration.member.accessor.getter.protected.internal';
+	const held2 = holds58(node_name_items) && holds2(node_modifiers_items) && holds30(node_body_items);
+	const held37 = holds58(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held38 = holds58(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held2 && !held37 && !held38) return 'declaration.member.accessor.getter.private.protected';
+	const held3 = holds58(node_name_items) && holds3(node_modifiers_items) && holds30(node_body_items);
+	if (held3 && !held37 && !held38) return 'declaration.member.accessor.getter.private.protected';
+	const held4 = holds59(node_name_items) && holds0(node_modifiers_items) && holds30(node_body_items);
+	const held8 = holds60(node_name_items) && holds0(node_modifiers_items) && holds30(node_body_items);
+	const held9 = holds60(node_name_items) && holds1(node_modifiers_items) && holds30(node_body_items);
+	const held39 = holds59(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held40 = holds59(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held43 = holds60(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held44 = holds60(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held4 && !held8 && !held9 && !held39 && !held40 && !held43 && !held44)
 		return 'declaration.member.accessor.setter.protected.internal';
-	const held9 = holds58(node_name_items) && holds1(node_modifiers_items);
-	if (held9 && !held12 && !held13 && !held16 && !held17 && !held20 && !held21)
+	const held5 = holds59(node_name_items) && holds1(node_modifiers_items) && holds30(node_body_items);
+	if (held5 && !held8 && !held9 && !held39 && !held40 && !held43 && !held44)
 		return 'declaration.member.accessor.setter.protected.internal';
-	const held10 = holds58(node_name_items) && holds2(node_modifiers_items);
-	const held14 = holds58(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held15 = holds58(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held18 = holds59(node_name_items) && holds2(node_modifiers_items);
-	const held19 = holds59(node_name_items) && holds3(node_modifiers_items);
-	const held22 = holds59(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held23 = holds59(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held10 && !held14 && !held15 && !held18 && !held19 && !held22 && !held23)
+	const held6 = holds59(node_name_items) && holds2(node_modifiers_items) && holds30(node_body_items);
+	const held10 = holds60(node_name_items) && holds2(node_modifiers_items) && holds30(node_body_items);
+	const held11 = holds60(node_name_items) && holds3(node_modifiers_items) && holds30(node_body_items);
+	const held41 = holds59(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held42 = holds59(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held45 = holds60(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held46 = holds60(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held6 && !held10 && !held11 && !held41 && !held42 && !held45 && !held46)
 		return 'declaration.member.accessor.setter.private.protected';
-	const held11 = holds58(node_name_items) && holds3(node_modifiers_items);
-	if (held11 && !held14 && !held15 && !held18 && !held19 && !held22 && !held23)
+	const held7 = holds59(node_name_items) && holds3(node_modifiers_items) && holds30(node_body_items);
+	if (held7 && !held10 && !held11 && !held41 && !held42 && !held45 && !held46)
 		return 'declaration.member.accessor.setter.private.protected';
-	if (held12 && !held20 && !held21) return 'declaration.member.accessor.setter.signature.protected.internal';
-	if (held13 && !held20 && !held21) return 'declaration.member.accessor.setter.signature.protected.internal';
-	if (held14 && !held22 && !held23) return 'declaration.member.accessor.setter.signature.private.protected';
-	if (held15 && !held22 && !held23) return 'declaration.member.accessor.setter.signature.private.protected';
-	if (held16 && !held20 && !held21) return 'declaration.member.accessor.setter.init.protected.internal';
-	if (held17 && !held20 && !held21) return 'declaration.member.accessor.setter.init.protected.internal';
-	if (held18 && !held22 && !held23) return 'declaration.member.accessor.setter.init.private.protected';
-	if (held19 && !held22 && !held23) return 'declaration.member.accessor.setter.init.private.protected';
-	if (held20) return 'declaration.member.accessor.setter.init.signature.protected.internal';
-	if (held21) return 'declaration.member.accessor.setter.init.signature.protected.internal';
-	if (held22) return 'declaration.member.accessor.setter.init.signature.private.protected';
-	if (held23) return 'declaration.member.accessor.setter.init.signature.private.protected';
-	const held24 = holds60(node_name_items) && holds0(node_modifiers_items);
-	const held28 = holds60(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held29 = holds60(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held24 && !held28 && !held29) return 'declaration.member.accessor.adder.protected.internal';
-	const held25 = holds60(node_name_items) && holds1(node_modifiers_items);
-	if (held25 && !held28 && !held29) return 'declaration.member.accessor.adder.protected.internal';
-	const held26 = holds60(node_name_items) && holds2(node_modifiers_items);
-	const held30 = holds60(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held31 = holds60(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held26 && !held30 && !held31) return 'declaration.member.accessor.adder.private.protected';
-	const held27 = holds60(node_name_items) && holds3(node_modifiers_items);
-	if (held27 && !held30 && !held31) return 'declaration.member.accessor.adder.private.protected';
-	if (held28) return 'declaration.member.accessor.adder.signature.protected.internal';
-	if (held29) return 'declaration.member.accessor.adder.signature.protected.internal';
-	if (held30) return 'declaration.member.accessor.adder.signature.private.protected';
-	if (held31) return 'declaration.member.accessor.adder.signature.private.protected';
-	const held32 = holds61(node_name_items) && holds0(node_modifiers_items);
-	const held36 = holds61(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held37 = holds61(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held32 && !held36 && !held37) return 'declaration.member.accessor.remover.protected.internal';
-	const held33 = holds61(node_name_items) && holds1(node_modifiers_items);
-	if (held33 && !held36 && !held37) return 'declaration.member.accessor.remover.protected.internal';
-	const held34 = holds61(node_name_items) && holds2(node_modifiers_items);
-	const held38 = holds61(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held39 = holds61(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held34 && !held38 && !held39) return 'declaration.member.accessor.remover.private.protected';
-	const held35 = holds61(node_name_items) && holds3(node_modifiers_items);
-	if (held35 && !held38 && !held39) return 'declaration.member.accessor.remover.private.protected';
-	if (held36) return 'declaration.member.accessor.remover.signature.protected.internal';
-	if (held37) return 'declaration.member.accessor.remover.signature.protected.internal';
-	if (held38) return 'declaration.member.accessor.remover.signature.private.protected';
-	if (held39) return 'declaration.member.accessor.remover.signature.private.protected';
-	const held40 = holds57(node_name_items) && holds5(node_modifiers_items);
-	const held43 = holds57(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held40 && !held43) return 'declaration.member.accessor.getter.public.internal';
-	const held41 = holds57(node_name_items) && holds6(node_modifiers_items);
-	const held44 = holds57(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held41 && !held44) return 'declaration.member.accessor.getter.protected';
-	const held42 = holds57(node_name_items) && holds8(node_modifiers_items);
-	const held45 = holds57(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held42 && !held45) return 'declaration.member.accessor.getter.private';
-	if (held43) return 'declaration.member.accessor.getter.signature.public.internal';
-	if (held44) return 'declaration.member.accessor.getter.signature.protected';
-	if (held45) return 'declaration.member.accessor.getter.signature.private';
-	const held46 = holds58(node_name_items) && holds5(node_modifiers_items);
-	const held49 = holds58(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held52 = holds59(node_name_items) && holds5(node_modifiers_items);
-	const held55 = holds59(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held46 && !held49 && !held52 && !held55) return 'declaration.member.accessor.setter.public.internal';
-	const held47 = holds58(node_name_items) && holds6(node_modifiers_items);
-	const held50 = holds58(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held53 = holds59(node_name_items) && holds6(node_modifiers_items);
-	const held56 = holds59(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held47 && !held50 && !held53 && !held56) return 'declaration.member.accessor.setter.protected';
-	const held48 = holds58(node_name_items) && holds8(node_modifiers_items);
-	const held51 = holds58(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	const held54 = holds59(node_name_items) && holds8(node_modifiers_items);
-	const held57 = holds59(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held48 && !held51 && !held54 && !held57) return 'declaration.member.accessor.setter.private';
-	if (held49 && !held55) return 'declaration.member.accessor.setter.signature.public.internal';
-	if (held50 && !held56) return 'declaration.member.accessor.setter.signature.protected';
-	if (held51 && !held57) return 'declaration.member.accessor.setter.signature.private';
-	if (held52 && !held55) return 'declaration.member.accessor.setter.init.public.internal';
-	if (held53 && !held56) return 'declaration.member.accessor.setter.init.protected';
-	if (held54 && !held57) return 'declaration.member.accessor.setter.init.private';
-	if (held55) return 'declaration.member.accessor.setter.init.signature.public.internal';
-	if (held56) return 'declaration.member.accessor.setter.init.signature.protected';
-	if (held57) return 'declaration.member.accessor.setter.init.signature.private';
-	const held58 = holds60(node_name_items) && holds5(node_modifiers_items);
+	if (held8 && !held43 && !held44) return 'declaration.member.accessor.setter.init.protected.internal';
+	if (held9 && !held43 && !held44) return 'declaration.member.accessor.setter.init.protected.internal';
+	if (held10 && !held45 && !held46) return 'declaration.member.accessor.setter.init.private.protected';
+	if (held11 && !held45 && !held46) return 'declaration.member.accessor.setter.init.private.protected';
+	const held12 = holds61(node_name_items) && holds0(node_modifiers_items) && holds30(node_body_items);
+	const held47 = holds61(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held48 = holds61(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held12 && !held47 && !held48) return 'declaration.member.accessor.adder.protected.internal';
+	const held13 = holds61(node_name_items) && holds1(node_modifiers_items) && holds30(node_body_items);
+	if (held13 && !held47 && !held48) return 'declaration.member.accessor.adder.protected.internal';
+	const held14 = holds61(node_name_items) && holds2(node_modifiers_items) && holds30(node_body_items);
+	const held49 = holds61(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held50 = holds61(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held14 && !held49 && !held50) return 'declaration.member.accessor.adder.private.protected';
+	const held15 = holds61(node_name_items) && holds3(node_modifiers_items) && holds30(node_body_items);
+	if (held15 && !held49 && !held50) return 'declaration.member.accessor.adder.private.protected';
+	const held16 = holds62(node_name_items) && holds0(node_modifiers_items) && holds30(node_body_items);
+	const held51 = holds62(node_name_items) && holds0(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held52 = holds62(node_name_items) && holds1(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held16 && !held51 && !held52) return 'declaration.member.accessor.remover.protected.internal';
+	const held17 = holds62(node_name_items) && holds1(node_modifiers_items) && holds30(node_body_items);
+	if (held17 && !held51 && !held52) return 'declaration.member.accessor.remover.protected.internal';
+	const held18 = holds62(node_name_items) && holds2(node_modifiers_items) && holds30(node_body_items);
+	const held53 = holds62(node_name_items) && holds2(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held54 = holds62(node_name_items) && holds3(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held18 && !held53 && !held54) return 'declaration.member.accessor.remover.private.protected';
+	const held19 = holds62(node_name_items) && holds3(node_modifiers_items) && holds30(node_body_items);
+	if (held19 && !held53 && !held54) return 'declaration.member.accessor.remover.private.protected';
+	const held20 = holds58(node_name_items) && holds5(node_modifiers_items) && holds30(node_body_items);
+	const held55 = holds58(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held20 && !held55) return 'declaration.member.accessor.getter.public.internal';
+	const held21 = holds58(node_name_items) && holds6(node_modifiers_items) && holds30(node_body_items);
+	const held56 = holds58(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held21 && !held35 && !held36 && !held37 && !held38 && !held56)
+		return 'declaration.member.accessor.getter.protected';
+	const held22 = holds58(node_name_items) && holds8(node_modifiers_items) && holds30(node_body_items);
+	const held57 = holds58(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held22 && !held37 && !held38 && !held57) return 'declaration.member.accessor.getter.private';
+	const held23 = holds59(node_name_items) && holds5(node_modifiers_items) && holds30(node_body_items);
+	const held26 = holds60(node_name_items) && holds5(node_modifiers_items) && holds30(node_body_items);
+	const held58 = holds59(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held61 = holds60(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held58 && !held61) return 'declaration.member.accessor.adder.public.internal';
-	const held59 = holds60(node_name_items) && holds6(node_modifiers_items);
+	if (held23 && !held26 && !held58 && !held61) return 'declaration.member.accessor.setter.public.internal';
+	const held24 = holds59(node_name_items) && holds6(node_modifiers_items) && holds30(node_body_items);
+	const held27 = holds60(node_name_items) && holds6(node_modifiers_items) && holds30(node_body_items);
+	const held59 = holds59(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held62 = holds60(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held59 && !held62) return 'declaration.member.accessor.adder.protected';
-	const held60 = holds60(node_name_items) && holds8(node_modifiers_items);
+	if (
+		held24 &&
+		!held27 &&
+		!held39 &&
+		!held40 &&
+		!held41 &&
+		!held42 &&
+		!held43 &&
+		!held44 &&
+		!held45 &&
+		!held46 &&
+		!held59 &&
+		!held62
+	)
+		return 'declaration.member.accessor.setter.protected';
+	const held25 = holds59(node_name_items) && holds8(node_modifiers_items) && holds30(node_body_items);
+	const held28 = holds60(node_name_items) && holds8(node_modifiers_items) && holds30(node_body_items);
+	const held60 = holds59(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
 	const held63 = holds60(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held60 && !held63) return 'declaration.member.accessor.adder.private';
-	if (held61) return 'declaration.member.accessor.adder.signature.public.internal';
-	if (held62) return 'declaration.member.accessor.adder.signature.protected';
-	if (held63) return 'declaration.member.accessor.adder.signature.private';
-	const held64 = holds61(node_name_items) && holds5(node_modifiers_items);
-	const held67 = holds61(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held64 && !held67) return 'declaration.member.accessor.remover.public.internal';
-	const held65 = holds61(node_name_items) && holds6(node_modifiers_items);
-	const held68 = holds61(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held65 && !held68) return 'declaration.member.accessor.remover.protected';
-	const held66 = holds61(node_name_items) && holds8(node_modifiers_items);
-	const held69 = holds61(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
-	if (held66 && !held69) return 'declaration.member.accessor.remover.private';
+	if (held25 && !held28 && !held41 && !held42 && !held45 && !held46 && !held60 && !held63)
+		return 'declaration.member.accessor.setter.private';
+	if (held26 && !held61) return 'declaration.member.accessor.setter.init.public.internal';
+	if (held27 && !held43 && !held44 && !held45 && !held46 && !held62)
+		return 'declaration.member.accessor.setter.init.protected';
+	if (held28 && !held45 && !held46 && !held63) return 'declaration.member.accessor.setter.init.private';
+	const held29 = holds61(node_name_items) && holds5(node_modifiers_items) && holds30(node_body_items);
+	const held64 = holds61(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held29 && !held64) return 'declaration.member.accessor.adder.public.internal';
+	const held30 = holds61(node_name_items) && holds6(node_modifiers_items) && holds30(node_body_items);
+	const held65 = holds61(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held30 && !held47 && !held48 && !held49 && !held50 && !held65)
+		return 'declaration.member.accessor.adder.protected';
+	const held31 = holds61(node_name_items) && holds8(node_modifiers_items) && holds30(node_body_items);
+	const held66 = holds61(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held31 && !held49 && !held50 && !held66) return 'declaration.member.accessor.adder.private';
+	const held32 = holds62(node_name_items) && holds5(node_modifiers_items) && holds30(node_body_items);
+	const held67 = holds62(node_name_items) && holds5(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held32 && !held67) return 'declaration.member.accessor.remover.public.internal';
+	const held33 = holds62(node_name_items) && holds6(node_modifiers_items) && holds30(node_body_items);
+	const held68 = holds62(node_name_items) && holds6(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held33 && !held51 && !held52 && !held53 && !held54 && !held68)
+		return 'declaration.member.accessor.remover.protected';
+	const held34 = holds62(node_name_items) && holds8(node_modifiers_items) && holds30(node_body_items);
+	const held69 = holds62(node_name_items) && holds8(node_modifiers_items) && presentItems(node_body).length === 0;
+	if (held34 && !held53 && !held54 && !held69) return 'declaration.member.accessor.remover.private';
+	if (held35) return 'declaration.member.accessor.getter.signature.protected.internal';
+	if (held36) return 'declaration.member.accessor.getter.signature.protected.internal';
+	if (held37) return 'declaration.member.accessor.getter.signature.private.protected';
+	if (held38) return 'declaration.member.accessor.getter.signature.private.protected';
+	if (held39 && !held43 && !held44) return 'declaration.member.accessor.setter.signature.protected.internal';
+	if (held40 && !held43 && !held44) return 'declaration.member.accessor.setter.signature.protected.internal';
+	if (held41 && !held45 && !held46) return 'declaration.member.accessor.setter.signature.private.protected';
+	if (held42 && !held45 && !held46) return 'declaration.member.accessor.setter.signature.private.protected';
+	if (held43) return 'declaration.member.accessor.setter.init.signature.protected.internal';
+	if (held44) return 'declaration.member.accessor.setter.init.signature.protected.internal';
+	if (held45) return 'declaration.member.accessor.setter.init.signature.private.protected';
+	if (held46) return 'declaration.member.accessor.setter.init.signature.private.protected';
+	if (held47) return 'declaration.member.accessor.adder.signature.protected.internal';
+	if (held48) return 'declaration.member.accessor.adder.signature.protected.internal';
+	if (held49) return 'declaration.member.accessor.adder.signature.private.protected';
+	if (held50) return 'declaration.member.accessor.adder.signature.private.protected';
+	if (held51) return 'declaration.member.accessor.remover.signature.protected.internal';
+	if (held52) return 'declaration.member.accessor.remover.signature.protected.internal';
+	if (held53) return 'declaration.member.accessor.remover.signature.private.protected';
+	if (held54) return 'declaration.member.accessor.remover.signature.private.protected';
+	if (held55) return 'declaration.member.accessor.getter.signature.public.internal';
+	if (held56) return 'declaration.member.accessor.getter.signature.protected';
+	if (held57) return 'declaration.member.accessor.getter.signature.private';
+	if (held58 && !held61) return 'declaration.member.accessor.setter.signature.public.internal';
+	if (held59 && !held62) return 'declaration.member.accessor.setter.signature.protected';
+	if (held60 && !held63) return 'declaration.member.accessor.setter.signature.private';
+	if (held61) return 'declaration.member.accessor.setter.init.signature.public.internal';
+	if (held62) return 'declaration.member.accessor.setter.init.signature.protected';
+	if (held63) return 'declaration.member.accessor.setter.init.signature.private';
+	if (held64) return 'declaration.member.accessor.adder.signature.public.internal';
+	if (held65) return 'declaration.member.accessor.adder.signature.protected';
+	if (held66) return 'declaration.member.accessor.adder.signature.private';
 	if (held67) return 'declaration.member.accessor.remover.signature.public.internal';
 	if (held68) return 'declaration.member.accessor.remover.signature.protected';
 	if (held69) return 'declaration.member.accessor.remover.signature.private';
-	const held70 = holds57(node_name_items);
-	const held71 = holds57(node_name_items) && presentItems(node_body).length === 0;
-	if (held70 && !held71) return 'declaration.member.accessor.getter';
-	if (held71) return 'declaration.member.accessor.getter.signature';
-	const held72 = holds58(node_name_items);
-	const held73 = holds58(node_name_items) && presentItems(node_body).length === 0;
-	const held74 = holds59(node_name_items);
-	const held75 = holds59(node_name_items) && presentItems(node_body).length === 0;
-	if (held72 && !held73 && !held74 && !held75) return 'declaration.member.accessor.setter';
-	if (held73 && !held75) return 'declaration.member.accessor.setter.signature';
-	if (held74 && !held75) return 'declaration.member.accessor.setter.init';
-	if (held75) return 'declaration.member.accessor.setter.init.signature';
-	const held76 = holds60(node_name_items);
+	const held70 = holds58(node_name_items) && holds30(node_body_items);
+	const held75 = holds58(node_name_items) && presentItems(node_body).length === 0;
+	if (held70 && !held75) return 'declaration.member.accessor.getter';
+	const held71 = holds59(node_name_items) && holds30(node_body_items);
+	const held72 = holds60(node_name_items) && holds30(node_body_items);
+	const held76 = holds59(node_name_items) && presentItems(node_body).length === 0;
 	const held77 = holds60(node_name_items) && presentItems(node_body).length === 0;
-	if (held76 && !held77) return 'declaration.member.accessor.adder';
-	if (held77) return 'declaration.member.accessor.adder.signature';
-	const held78 = holds61(node_name_items);
-	const held79 = holds61(node_name_items) && presentItems(node_body).length === 0;
-	if (held78 && !held79) return 'declaration.member.accessor.remover';
+	if (held71 && !held72 && !held76 && !held77) return 'declaration.member.accessor.setter';
+	if (held72 && !held77) return 'declaration.member.accessor.setter.init';
+	const held73 = holds61(node_name_items) && holds30(node_body_items);
+	const held78 = holds61(node_name_items) && presentItems(node_body).length === 0;
+	if (held73 && !held78) return 'declaration.member.accessor.adder';
+	const held74 = holds62(node_name_items) && holds30(node_body_items);
+	const held79 = holds62(node_name_items) && presentItems(node_body).length === 0;
+	if (held74 && !held79) return 'declaration.member.accessor.remover';
+	if (held75) return 'declaration.member.accessor.getter.signature';
+	if (held76 && !held77) return 'declaration.member.accessor.setter.signature';
+	if (held77) return 'declaration.member.accessor.setter.init.signature';
+	if (held78) return 'declaration.member.accessor.adder.signature';
 	if (held79) return 'declaration.member.accessor.remover.signature';
 	return undefined;
 };
 
-export const pathOf302 = (node: any): any => {
+export const pathOf305 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const held0 = holds43(node_modifiers_items);
+	const node_accessors = node.accessors();
+	const node_accessors_items = presentItems(node_accessors);
+	const node_value = storedSlotRead(node, 'value', '_value');
+	const held0 = holds49(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
 	if (held0) return 'declaration.member.index.signature.abstract.protected.internal';
-	const held1 = holds44(node_modifiers_items);
+	const node_value_items = presentItems(node_value);
+	const held1 = holds49(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
 	if (held1) return 'declaration.member.index.signature.abstract.protected.internal';
-	const held2 = holds45(node_modifiers_items);
-	if (held2) return 'declaration.member.index.signature.abstract.private.protected';
-	const held3 = holds46(node_modifiers_items);
-	if (held3) return 'declaration.member.index.signature.abstract.private.protected';
-	const held4 = holds30(node_modifiers_items);
-	if (held4) return 'declaration.member.index.extern.protected.internal';
-	const held5 = holds31(node_modifiers_items);
-	if (held5) return 'declaration.member.index.extern.protected.internal';
-	const held6 = holds32(node_modifiers_items);
-	if (held6) return 'declaration.member.index.extern.private.protected';
-	const held7 = holds33(node_modifiers_items);
-	if (held7) return 'declaration.member.index.extern.private.protected';
-	const held8 = holds0(node_modifiers_items);
-	if (held8) return 'declaration.member.index.protected.internal';
-	const held9 = holds1(node_modifiers_items);
-	if (held9) return 'declaration.member.index.protected.internal';
-	const held10 = holds2(node_modifiers_items);
-	if (held10) return 'declaration.member.index.private.protected';
-	const held11 = holds3(node_modifiers_items);
-	if (held11) return 'declaration.member.index.private.protected';
-	const held12 = holds51(node_modifiers_items);
-	const held13 = holds52(node_modifiers_items);
-	if (held12 && !held13) return 'declaration.member.index.signature.abstract.public';
-	if (held13) return 'declaration.member.index.signature.abstract.public.internal';
-	const held14 = holds53(node_modifiers_items);
-	if (held14) return 'declaration.member.index.signature.abstract.protected';
-	const held15 = holds54(node_modifiers_items);
-	if (held15) return 'declaration.member.index.signature.abstract.private';
-	const held16 = holds34(node_modifiers_items);
-	const held17 = holds35(node_modifiers_items);
-	if (held16 && !held17) return 'declaration.member.index.extern.public';
-	if (held17) return 'declaration.member.index.extern.public.internal';
-	const held18 = holds36(node_modifiers_items);
-	if (held18) return 'declaration.member.index.extern.protected';
-	const held19 = holds37(node_modifiers_items);
-	if (held19) return 'declaration.member.index.extern.private';
-	const held20 = holds4(node_modifiers_items);
-	const held21 = holds5(node_modifiers_items);
-	if (held20 && !held21) return 'declaration.member.index.public';
-	if (held21) return 'declaration.member.index.public.internal';
-	const held22 = holds6(node_modifiers_items);
-	if (held22) return 'declaration.member.index.protected';
-	const held23 = holds8(node_modifiers_items);
-	if (held23) return 'declaration.member.index.private';
-	const held24 = holds56(node_modifiers_items);
-	if (held24) return 'declaration.member.index.signature.abstract';
-	const held25 = holds38(node_modifiers_items);
-	if (held25) return 'declaration.member.index.extern';
-	return 'declaration.member.index';
+	const held2 = holds50(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held2) return 'declaration.member.index.signature.abstract.protected.internal';
+	const held3 = holds50(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held3) return 'declaration.member.index.signature.abstract.protected.internal';
+	const held4 = holds51(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held4) return 'declaration.member.index.signature.abstract.private.protected';
+	const held5 = holds51(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held5) return 'declaration.member.index.signature.abstract.private.protected';
+	const held6 = holds52(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held6) return 'declaration.member.index.signature.abstract.private.protected';
+	const held7 = holds52(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held7) return 'declaration.member.index.signature.abstract.private.protected';
+	const held8 = holds31(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held8) return 'declaration.member.index.extern.protected.internal';
+	const held9 = holds31(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held9) return 'declaration.member.index.extern.protected.internal';
+	const held10 =
+		holds32(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held10) return 'declaration.member.index.extern.protected.internal';
+	const held11 =
+		holds32(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held11) return 'declaration.member.index.extern.protected.internal';
+	const held12 =
+		holds33(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held12) return 'declaration.member.index.extern.private.protected';
+	const held13 =
+		holds33(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held13) return 'declaration.member.index.extern.private.protected';
+	const held14 =
+		holds34(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held14) return 'declaration.member.index.extern.private.protected';
+	const held15 =
+		holds34(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held15) return 'declaration.member.index.extern.private.protected';
+	const held16 = holds0(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held16) return 'declaration.member.index.protected.internal';
+	const held17 = holds0(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held17) return 'declaration.member.index.protected.internal';
+	const held18 = holds1(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held18) return 'declaration.member.index.protected.internal';
+	const held19 = holds1(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held19) return 'declaration.member.index.protected.internal';
+	const held20 = holds2(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held20) return 'declaration.member.index.private.protected';
+	const held21 = holds2(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held21) return 'declaration.member.index.private.protected';
+	const held22 = holds3(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held22) return 'declaration.member.index.private.protected';
+	const held23 = holds3(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held23) return 'declaration.member.index.private.protected';
+	const held24 =
+		holds53(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	const held26 =
+		holds54(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	const held27 =
+		holds54(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held24 && !held26 && !held27) return 'declaration.member.index.signature.abstract.public';
+	const held25 =
+		holds53(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held25 && !held26 && !held27) return 'declaration.member.index.signature.abstract.public';
+	if (held26) return 'declaration.member.index.signature.abstract.public.internal';
+	if (held27) return 'declaration.member.index.signature.abstract.public.internal';
+	const held28 =
+		holds55(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held28) return 'declaration.member.index.signature.abstract.protected';
+	const held29 =
+		holds55(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held29) return 'declaration.member.index.signature.abstract.protected';
+	const held30 =
+		holds56(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held30) return 'declaration.member.index.signature.abstract.private';
+	const held31 =
+		holds56(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held31) return 'declaration.member.index.signature.abstract.private';
+	const held32 =
+		holds35(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	const held34 =
+		holds36(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	const held35 =
+		holds36(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held32 && !held34 && !held35) return 'declaration.member.index.extern.public';
+	const held33 =
+		holds35(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held33 && !held34 && !held35) return 'declaration.member.index.extern.public';
+	if (held34) return 'declaration.member.index.extern.public.internal';
+	if (held35) return 'declaration.member.index.extern.public.internal';
+	const held36 =
+		holds37(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held36) return 'declaration.member.index.extern.protected';
+	const held37 =
+		holds37(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held37) return 'declaration.member.index.extern.protected';
+	const held38 =
+		holds38(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held38) return 'declaration.member.index.extern.private';
+	const held39 =
+		holds38(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held39) return 'declaration.member.index.extern.private';
+	const held40 = holds4(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	const held42 = holds5(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	const held43 = holds5(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held40 && !held42 && !held43) return 'declaration.member.index.public';
+	const held41 = holds4(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held41 && !held42 && !held43) return 'declaration.member.index.public';
+	if (held42) return 'declaration.member.index.public.internal';
+	if (held43) return 'declaration.member.index.public.internal';
+	const held44 = holds6(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held44) return 'declaration.member.index.protected';
+	const held45 = holds6(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held45) return 'declaration.member.index.protected';
+	const held46 = holds8(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held46) return 'declaration.member.index.private';
+	const held47 = holds8(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held47) return 'declaration.member.index.private';
+	const held48 =
+		holds57(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held48) return 'declaration.member.index.signature.abstract';
+	const held49 =
+		holds57(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held49) return 'declaration.member.index.signature.abstract';
+	const held50 =
+		holds39(node_modifiers_items) && holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held50) return 'declaration.member.index.extern';
+	const held51 =
+		holds39(node_modifiers_items) && holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held51) return 'declaration.member.index.extern';
+	const held52 = holds63(node_accessors_items) && presentItems(node_value).length === 0;
+	if (held52) return 'declaration.member.index';
+	const held53 = holds64(node_value_items) && presentItems(node_accessors).length === 0;
+	if (held53) return 'declaration.member.index';
+	return undefined;
 };
 
-export const pathOf304 = (node: any): any => {
+export const pathOf307 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
-	const held1 = holds43(node_modifiers_items);
-	const held2 = holds44(node_modifiers_items);
-	const held3 = holds45(node_modifiers_items);
-	const held4 = holds46(node_modifiers_items);
-	const held5 = holds30(node_modifiers_items);
-	const held6 = holds31(node_modifiers_items);
-	const held7 = holds32(node_modifiers_items);
-	const held8 = holds33(node_modifiers_items);
+	const held1 = holds49(node_modifiers_items);
+	const held2 = holds50(node_modifiers_items);
+	const held3 = holds51(node_modifiers_items);
+	const held4 = holds52(node_modifiers_items);
+	const held5 = holds31(node_modifiers_items);
+	const held6 = holds32(node_modifiers_items);
+	const held7 = holds33(node_modifiers_items);
+	const held8 = holds34(node_modifiers_items);
 	const held9 = holds0(node_modifiers_items);
 	const held10 = holds1(node_modifiers_items);
 	const held11 = holds2(node_modifiers_items);
 	const held12 = holds3(node_modifiers_items);
-	const held13 = holds51(node_modifiers_items);
-	const held14 = holds52(node_modifiers_items);
-	const held15 = holds53(node_modifiers_items);
-	const held16 = holds54(node_modifiers_items);
-	const held17 = holds34(node_modifiers_items);
-	const held18 = holds35(node_modifiers_items);
-	const held19 = holds36(node_modifiers_items);
-	const held20 = holds37(node_modifiers_items);
+	const held13 = holds53(node_modifiers_items);
+	const held14 = holds54(node_modifiers_items);
+	const held15 = holds55(node_modifiers_items);
+	const held16 = holds56(node_modifiers_items);
+	const held17 = holds35(node_modifiers_items);
+	const held18 = holds36(node_modifiers_items);
+	const held19 = holds37(node_modifiers_items);
+	const held20 = holds38(node_modifiers_items);
 	const held21 = holds4(node_modifiers_items);
 	const held22 = holds5(node_modifiers_items);
 	const held23 = holds6(node_modifiers_items);
 	const held24 = holds8(node_modifiers_items);
-	const held25 = holds56(node_modifiers_items);
-	const held26 = holds38(node_modifiers_items);
+	const held25 = holds57(node_modifiers_items);
+	const held26 = holds39(node_modifiers_items);
 	if (
 		!held1 &&
 		!held2 &&
@@ -1992,33 +2267,33 @@ export const pathOf304 = (node: any): any => {
 	return 'declaration.member.property.extern';
 };
 
-export const pathOf307 = (node: any): any => {
+export const pathOf310 = (node: any): any => {
 	const node_mode = node.mode();
 	const node_mode_items = presentItems(node_mode);
-	const held0 = holds62(node_mode_items);
+	const held0 = holds65(node_mode_items);
 	if (held0) return 'declaration.parameter.input_output';
-	const held1 = node_mode_items.some((item0: any) => valueKind(item0) === 545);
+	const held1 = node_mode_items.some((item0: any) => valueKind(item0) === 549);
 	if (held1) return 'declaration.parameter.input.variable';
-	const held2 = holds63(node_mode_items);
+	const held2 = holds66(node_mode_items);
 	if (held2) return 'declaration.parameter.output';
-	const held3 = holds64(node_mode_items);
+	const held3 = holds67(node_mode_items);
 	if (held3) return 'declaration.parameter.input';
 	return 'declaration.parameter';
 };
 
-export const pathOf337 = (node: any): any => {
+export const pathOf340 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
-	const held0 = holds62(node_operator_items);
+	const held0 = holds65(node_operator_items);
 	if (held0) return 'declaration.parameter.input_output';
-	const held1 = holds63(node_operator_items);
+	const held1 = holds66(node_operator_items);
 	if (held1) return 'declaration.parameter.output';
-	const held2 = holds64(node_operator_items);
+	const held2 = holds67(node_operator_items);
 	if (held2) return 'declaration.parameter.input';
 	return 'declaration.parameter';
 };
 
-export const pathOf344 = (node: any): any => {
+export const pathOf347 = (node: any): any => {
 	const node_name = node.name();
 	const node_name_items = presentItems(node_name);
 	const held0 = node_name_items.some((item0: any) => valueKind(item0) === 1);
@@ -2026,43 +2301,60 @@ export const pathOf344 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf347 = (node: any): any => {
+export const pathOf350 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
-	const held0 = holds65(node_operator_items);
+	const held0 = holds68(node_operator_items);
 	if (held0) return 'statement.block.checked';
-	const held1 = holds66(node_operator_items);
+	const held1 = holds69(node_operator_items);
 	if (held1) return 'statement.block.unchecked';
 	return undefined;
 };
 
-export const pathOf375 = (node: any): any => {
+export const pathOf378 = (node: any): any => {
 	const node_const = node.const();
-	const held0 = keywordItems(node_const, 'const', 207).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held0 = keywordItems(node_const, 'const', 205).some((item0: any) => valueText(item0, fixedText) !== undefined);
 	if (held0) return 'declaration.variable.constant';
 	return 'declaration.variable';
 };
 
-export const pathOf376 = (node: any): any => {
+export const pathOf379 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const node_body = node.body();
-	const held0 = holds38(node_modifiers_items) && presentItems(node_body).length === 0;
+	const held0 = holds39(node_modifiers_items) && presentItems(node_body).length === 0;
 	if (held0) return 'declaration.function.signature.extern';
+	const node_body_items = presentItems(node_body);
+	const held1 = holds30(node_body_items);
 	const held2 = presentItems(node_body).length === 0;
-	if (!held2) return 'declaration.function';
-	return 'declaration.function.signature';
+	if (held1 && !held2) return 'declaration.function';
+	if (held2) return 'declaration.function.signature';
+	return undefined;
 };
 
 export const pathOf388 = (node: any): any => {
+	const node_positionalPatternClause = node.positionalPatternClause();
+	const node_positionalPatternClause_items = presentItems(node_positionalPatternClause);
+	const held0 = node_positionalPatternClause_items.some((item0: any) => valueKind(item0) === 389);
+	if (held0) return 'pattern.expression.call.construct';
+	const node_propertyPatternClause = node.propertyPatternClause();
+	const node_propertyPatternClause_items = presentItems(node_propertyPatternClause);
+	const held1 =
+		node_propertyPatternClause_items.some((item0: any) => valueKind(item0) === 390) &&
+		presentItems(node_positionalPatternClause).length === 0;
+	if (held1) return 'pattern.expression.call.construct';
+	return undefined;
+};
+
+export const pathOf391 = (node: any): any => {
 	const node_subpatternArm = storedSlotRead(node, 'subpatternArm', '_subpattern_arm');
 	const node_subpatternArm_items = presentItems(node_subpatternArm);
-	const held0 = node_subpatternArm_items.some((item0: any) => valueKind(item0) === 527);
+	const held0 = node_subpatternArm_items.some((item0: any) => valueKind(item0) === 530);
 	if (held0) return 'pattern.element.struct.field';
 	return undefined;
 };
 
-export const pathOf389 = (node: any): any => {
+export const pathOf392 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds27(node_operator_items);
@@ -2076,7 +2368,7 @@ export const pathOf389 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf400 = (node: any): any => {
+export const pathOf403 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '=');
@@ -2123,7 +2415,7 @@ export const pathOf400 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf401 = (node: any): any => {
+export const pathOf404 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held1 = holds21(node_operator_items);
@@ -2191,25 +2483,25 @@ export const pathOf401 = (node: any): any => {
 	return 'expression.binary.coalesce';
 };
 
-export const pathOf424 = (node: any): any => {
+export const pathOf427 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
-	const held0 = holds65(node_operator_items);
+	const held0 = holds68(node_operator_items);
 	if (held0) return 'expression.checked';
-	const held1 = holds66(node_operator_items);
+	const held1 = holds69(node_operator_items);
 	if (held1) return 'expression.unchecked';
 	return undefined;
 };
 
-export const pathOf425 = (node: any): any => {
-	const node_callee = node.callee();
-	const node_callee_items = presentItems(node_callee);
-	const held0 = node_callee_items.some((item0: any) => valueKind(item0) === 440);
+export const pathOf428 = (node: any): any => {
+	const node_function = node.function();
+	const node_function_items = presentItems(node_function);
+	const held0 = node_function_items.some((item0: any) => valueKind(item0) === 443);
 	if (held0) return 'expression.call.member';
 	return 'expression.call';
 };
 
-export const pathOf440 = (node: any): any => {
+export const pathOf443 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = node_operator_items.some((item0: any) => valueText(item0, fixedText) === '.');
@@ -2219,35 +2511,35 @@ export const pathOf440 = (node: any): any => {
 	return undefined;
 };
 
-export const pathOf478 = (node: any): any => {
+export const pathOf481 = (node: any): any => {
 	const node_stringLiteralEncoding = node.stringLiteralEncoding();
 	const node_stringLiteralEncoding_items = presentItems(node_stringLiteralEncoding);
-	const held1 = node_stringLiteralEncoding_items.some((item0: any) => valueKind(item0) === 141);
+	const held1 = node_stringLiteralEncoding_items.some((item0: any) => valueKind(item0) === 138);
 	if (!held1) return 'literal.string';
 	return 'literal.string.bytes';
 };
 
-export const pathOf480 = (node: any): any => {
+export const pathOf484 = (node: any): any => {
 	const node_rawStringLiteralText = node.rawStringLiteralText();
 	const node_rawStringLiteralText_items = presentItems(node_rawStringLiteralText);
-	const held1 = node_rawStringLiteralText_items.some((item0: any) => valueKind(item0) === 143);
+	const held1 = node_rawStringLiteralText_items.some((item0: any) => valueKind(item0) === 139);
 	if (!held1) return 'literal.string.raw';
 	return 'literal.string.bytes.raw';
 };
 
-export const pathOf537 = (node: any): any => {
+export const pathOf540 = (node: any): any => {
 	const node_mode = node.mode();
 	const node_mode_items = presentItems(node_mode);
-	const held0 = holds62(node_mode_items);
+	const held0 = holds65(node_mode_items);
 	if (held0) return 'argument.input_output';
-	const held1 = holds63(node_mode_items);
+	const held1 = holds66(node_mode_items);
 	if (held1) return 'argument.output';
-	const held2 = holds64(node_mode_items);
+	const held2 = holds67(node_mode_items);
 	if (held2) return 'argument.input';
 	return undefined;
 };
 
-export const pathOf546 = (node: any): any => {
+export const pathOf550 = (node: any): any => {
 	const node_direction = node.direction();
 	const node_direction_items = presentItems(node_direction);
 	const held0 = node_direction_items.some((item0: any) => valueText(item0, fixedText) === 'ascending');
@@ -2257,7 +2549,7 @@ export const pathOf546 = (node: any): any => {
 	return 'element.ordering';
 };
 
-export const pathOf557 = (node: any): any => {
+export const pathOf561 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds11(node_operator_items);
@@ -2267,7 +2559,7 @@ export const pathOf557 = (node: any): any => {
 	return 'expression.update';
 };
 
-export const pathOf559 = (node: any): any => {
+export const pathOf563 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds14(node_operator_items);
@@ -2283,7 +2575,7 @@ export const pathOf559 = (node: any): any => {
 	return 'expression.unary';
 };
 
-export const pathOf560 = (node: any): any => {
+export const pathOf564 = (node: any): any => {
 	const node_operator = node.operator();
 	const node_operator_items = presentItems(node_operator);
 	const held0 = holds11(node_operator_items);
@@ -2293,7 +2585,7 @@ export const pathOf560 = (node: any): any => {
 	return 'expression.update';
 };
 
-export const pathOf564 = (node: any): any => {
+export const pathOf569 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds0(node_modifiers_items);
@@ -2317,7 +2609,7 @@ export const pathOf564 = (node: any): any => {
 	return 'declaration.type.enum';
 };
 
-export const pathOf565 = (node: any): any => {
+export const pathOf570 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds0(node_modifiers_items);
@@ -2341,7 +2633,7 @@ export const pathOf565 = (node: any): any => {
 	return 'declaration.type.enum';
 };
 
-export const pathOf568 = (node: any): any => {
+export const pathOf573 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds0(node_modifiers_items);
@@ -2365,7 +2657,7 @@ export const pathOf568 = (node: any): any => {
 	return 'declaration.type.class.record';
 };
 
-export const pathOf569 = (node: any): any => {
+export const pathOf574 = (node: any): any => {
 	const node_modifiers = node.modifiers();
 	const node_modifiers_items = presentItems(node_modifiers);
 	const held0 = holds0(node_modifiers_items);

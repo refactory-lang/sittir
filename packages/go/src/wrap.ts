@@ -382,11 +382,25 @@ function wrapImportSpec$with(node: Held, setter: string, args: readonly unknown[
 				)
 			);
 		case 'module':
-			return applySetter(args, (v: NonNullable<T.ImportSpec['_module']>) =>
+			return applySetter(args, (...args: unknown[]) =>
 				rebuilt(node, handle, () =>
-					wrapImportSpec(
-						{ ...$edited(data), _module: admitSlot(handle, TSKindId.ImportSpec, 'module', RAW.place3(v)) },
-						tree
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'module',
+							kind: TSKindId.InterpretedStringLiteral as const,
+							items: 'elements',
+							optional: false,
+							make: RAW.buildInterpretedStringLiteral,
+							arrays: true,
+							alone: (kind) => kind === TSKindId.InterpretedStringLiteral
+						},
+						(v: NonNullable<T.ImportSpec['_module']>) =>
+							wrapImportSpec(
+								{ ...$edited(data), _module: admitSlot(handle, TSKindId.ImportSpec, 'module', RAW.place3(v)) },
+								tree
+							)
 					)
 				)
 			);
@@ -1101,7 +1115,7 @@ function wrapMethodDeclaration$with(node: Held, setter: string, args: readonly u
 									isNodeOfKind(v, TSKindId.ParameterListElements)
 										? (v as never)
 										: (RAW.buildParameterListElements as unknown as (...items: never[]) => never)(
-												...(RAW.placeEach(v, RAW.place46) as never[])
+												...(RAW.placeEach(v, RAW.place47) as never[])
 											)
 								))(wholeOr(args, (kind) => kind === TSKindId.ParameterListElements))
 				],
@@ -10109,7 +10123,7 @@ function wrapFieldDeclarationNamed$with(node: Held, setter: string, args: readon
 			return applySetter(args, (v: NonNullable<T.FieldDeclarationNamed['_tag']>) =>
 				rebuilt(node, handle, () =>
 					wrapFieldDeclarationNamed(
-						{ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclarationNamed, 'tag', RAW.place3(v)) },
+						{ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclarationNamed, 'tag', RAW.place45(v)) },
 						tree
 					)
 				)
@@ -10171,7 +10185,7 @@ function wrapFieldDeclarationEmbedded$with(node: Held, setter: string, args: rea
 			return applySetter(args, (v: NonNullable<T.FieldDeclarationEmbedded['_tag']>) =>
 				rebuilt(node, handle, () =>
 					wrapFieldDeclarationEmbedded(
-						{ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclarationEmbedded, 'tag', RAW.place3(v)) },
+						{ ...$edited(data), _tag: admitSlot(handle, TSKindId.FieldDeclarationEmbedded, 'tag', RAW.place45(v)) },
 						tree
 					)
 				)
@@ -13156,7 +13170,7 @@ function viewImportSpec$name(this: RecordHandle) {
 	return viewSlot<TSKindId.Dot | TSKindId.BlankIdentifier | T.Identifier | undefined>(this, 2);
 }
 function viewImportSpec$module(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral>(this, 3);
+	return viewSlot<T.InterpretedStringLiteral | T.RawStringLiteral>(this, 3);
 }
 function viewImportSpec(data: RecordPosition, tree: TreeHandle): T.ImportSpec.Parsed {
 	const node = {
@@ -18102,7 +18116,7 @@ function viewFieldDeclarationNamed$type(this: RecordHandle) {
 	return viewSlot<T.Type>(this, 3);
 }
 function viewFieldDeclarationNamed$tag(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 4);
+	return viewSlot<T.InterpretedStringLiteral | T.RawStringLiteral | undefined>(this, 4);
 }
 function viewFieldDeclarationNamed(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationNamed.Parsed {
 	const node = {
@@ -18178,7 +18192,7 @@ function viewFieldDeclarationEmbedded$type(this: RecordHandle) {
 	>(this, 2);
 }
 function viewFieldDeclarationEmbedded$tag(this: RecordHandle) {
-	return viewSlot<T.RawStringLiteral | T.InterpretedStringLiteral | undefined>(this, 3);
+	return viewSlot<T.InterpretedStringLiteral | T.RawStringLiteral | undefined>(this, 3);
 }
 function viewFieldDeclarationEmbedded(data: RecordPosition, tree: TreeHandle): T.FieldDeclarationEmbedded.Parsed {
 	const node = {

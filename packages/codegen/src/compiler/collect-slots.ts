@@ -14,6 +14,7 @@ import { guaranteesOne, isRepeatedMultiplicity } from '@sittir/model/multiplicit
 import { isLiteralChoiceContent } from '../dsl/rule-patterns.ts';
 import { ownRuleIds, sharedArmAttrs } from '../dsl/rule-attrs.ts';
 import { armsDiffer } from '@sittir/model/arms';
+import { widestArms } from './model/widest-arms.ts';
 import {
 	AssembledNonterminal,
 	type AssembleDiagnosticsCollector,
@@ -191,7 +192,7 @@ function stampArms(
 ): AssembledNonterminal[][] {
 	const choice = rule.id;
 	if (choice === undefined || armSlots.length < 2) return armSlots;
-	if (!armsDiffer(armSlots.map((arm) => [arm.map((slot) => slot.name), arm.filter(isRequired).map((slot) => slot.name)] as const))) return armSlots;
+	if (!armsDiffer(widestArms(armSlots.map((arm) => [arm.map((slot) => slot.name), arm.filter(isRequired).map((slot) => slot.name)] as const)))) return armSlots;
 	if (armSlots.some((arm) => arm.some((slot) => slot.arms !== undefined))) {
 		recordUnclassifiableShape(kindForName, rule, 'nested-arms', diagnostics);
 	}

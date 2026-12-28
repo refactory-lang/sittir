@@ -27,17 +27,17 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly typeParameter: Builders['buildTypeParameter'];
 	readonly baseList: Builders['buildBaseList'];
 	readonly typeParameterConstraintsClause: Builders['buildTypeParameterConstraintsClause'];
-	readonly operatorDeclaration: Overlay.Routes<Builders>['operatorDeclaration'];
+	readonly operatorDeclaration: Builders['buildOperatorDeclaration'];
 	readonly conversionOperatorDeclaration: Overlay.Routes<Builders>['conversionOperatorDeclaration'];
 	readonly declarationList: Builders['buildDeclarationList'];
 	readonly fieldDeclaration: Builders['buildFieldDeclaration'];
-	readonly constructorDeclaration: Overlay.Routes<Builders>['constructorDeclaration'];
-	readonly destructorDeclaration: Overlay.Routes<Builders>['destructorDeclaration'];
-	readonly methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'];
+	readonly constructorDeclaration: Builders['buildConstructorDeclaration'];
+	readonly destructorDeclaration: Builders['buildDestructorDeclaration'];
+	readonly methodDeclaration: Builders['buildMethodDeclaration'];
 	readonly eventDeclaration: Builders['buildEventDeclaration'];
 	readonly eventFieldDeclaration: Builders['buildEventFieldDeclaration'];
 	readonly accessorList: Builders['buildAccessorList'];
-	readonly accessorDeclaration: Overlay.Routes<Builders>['accessorDeclaration'];
+	readonly accessorDeclaration: Builders['buildAccessorDeclaration'];
 	readonly indexerDeclaration: Overlay.Routes<Builders>['indexerDeclaration'];
 	readonly bracketedParameterList: Builders['buildBracketedParameterList'];
 	readonly propertyDeclaration: Overlay.Routes<Builders>['propertyDeclaration'];
@@ -78,7 +78,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly returnStatement: Builders['buildReturnStatement'];
 	readonly lockStatement: Builders['buildLockStatement'];
 	readonly switchBody: Builders['buildSwitchBody'];
-	readonly switchSection: Overlay.Routes<Builders>['switchSection'];
 	readonly throwStatement: Builders['buildThrowStatement'];
 	readonly tryStatement: Builders['buildTryStatement'];
 	readonly catchClause: Builders['buildCatchClause'];
@@ -92,7 +91,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly ifStatement: Builders['buildIfStatement'];
 	readonly whileStatement: Builders['buildWhileStatement'];
 	readonly localDeclarationStatement: Builders['buildLocalDeclarationStatement'];
-	readonly localFunctionStatement: Overlay.Routes<Builders>['localFunctionStatement'];
+	readonly localFunctionStatement: Builders['buildLocalFunctionStatement'];
 	readonly parenthesizedPatternWithDesignation: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation'];
 	readonly constantPattern: Builders['buildConstantPattern'];
 	readonly parenthesizedPattern: Builders['buildParenthesizedPattern'];
@@ -135,7 +134,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly awaitExpression: Builders['buildAwaitExpression'];
 	readonly throwExpression: Builders['buildThrowExpression'];
 	readonly elementAccessExpression: Overlay.Routes<Builders>['elementAccessExpression'];
-	readonly interpolation: Builders['buildInterpolation'];
+	readonly interpolation: Overlay.Routes<Builders>['interpolation'];
 	readonly interpolationAlignmentClause: Builders['buildInterpolationAlignmentClause'];
 	readonly memberAccessExpression: Overlay.Routes<Builders>['memberAccessExpression'];
 	readonly memberBindingExpression: Builders['buildMemberBindingExpression'];
@@ -167,10 +166,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly stackallocExpression: Builders['buildStackallocExpression'];
 	readonly rangeExpression: Overlay.Routes<Builders>['rangeExpression'];
 	readonly tupleExpression: Builders['buildTupleExpression'];
-	readonly characterLiteral: Overlay.Routes<Builders>['characterLiteral'];
 	readonly stringLiteral: Builders['buildStringLiteral'];
-	readonly verbatimStringLiteral: Builders['buildVerbatimStringLiteral'];
-	readonly rawStringLiteral: Builders['buildRawStringLiteral'];
+	readonly stringLiteralEncoding: Builders['buildStringLiteralEncoding'];
+	readonly rawStringLiteral: Overlay.Routes<Builders>['rawStringLiteral'];
+	readonly rawStringLiteralText: Builders['buildRawStringLiteralText'];
 	readonly preprocIf: Builders['buildPreprocIf'];
 	readonly preprocElse: Builders['buildPreprocElse'];
 	readonly preprocElif: Builders['buildPreprocElif'];
@@ -215,6 +214,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly positionalAttributeArgument: Builders['buildPositionalAttributeArgument'];
 	readonly modifiers: Builders['buildModifiers'];
 	readonly queryContinuation: Builders['buildQueryContinuation'];
+	readonly foreachVariableDeclaration: Builders['buildForeachVariableDeclaration'];
 	readonly usingDirectiveNamespace: Builders['buildUsingDirectiveNamespace'];
 	readonly ordering: Overlay.Routes<Builders>['ordering'];
 	readonly switchStatementParenthesized: Builders['buildSwitchStatementParenthesized'];
@@ -233,10 +233,12 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly interpolatedStringExpressionRaw: Overlay.Routes<Builders>['interpolatedStringExpressionRaw'];
 	readonly postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'];
 	readonly postfixUnaryExpressionNonNull: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull'];
-	readonly prefixUnaryExpressionOperator: Builders['buildPrefixUnaryExpressionOperator'];
-	readonly prefixUnaryExpressionUpdate: Builders['buildPrefixUnaryExpressionUpdate'];
+	readonly prefixUnaryExpressionOperator: Overlay.Routes<Builders>['prefixUnaryExpressionOperator'];
+	readonly prefixUnaryExpressionUpdate: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate'];
 	readonly prefixUnaryExpressionReference: Builders['buildPrefixUnaryExpressionReference'];
 	readonly yieldStatementReturn: Builders['buildYieldStatementReturn'];
+	readonly verbatimStringLiteralText: Builders['buildVerbatimStringLiteralText'];
+	readonly verbatimStringLiteralBytes: Builders['buildVerbatimStringLiteralBytes'];
 	readonly enumDeclarationWithBody: Builders['buildEnumDeclarationWithBody'];
 	readonly enumDeclarationWithoutBody: Builders['buildEnumDeclarationWithoutBody'];
 	readonly declarationListBodyWithBody: Builders['buildDeclarationListBodyWithBody'];
@@ -244,12 +246,12 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly recordDeclarationStruct: Builders['buildRecordDeclarationStruct'];
 	readonly conditionalAccessExpressionMember: Overlay.Routes<Builders>['conditionalAccessExpressionMember'];
 	readonly conditionalAccessExpressionSubscript: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript'];
+	readonly switchSectionCase: Overlay.Routes<Builders>['switchSectionCase'];
+	readonly switchSectionDefault: Builders['buildSwitchSectionDefault'];
 	readonly gotoStatementLabel: Builders['buildGotoStatementLabel'];
 	readonly gotoStatementCase: Builders['buildGotoStatementCase'];
 	readonly interpolationVerbatimStart: Builders['buildInterpolationVerbatimStart'];
 	readonly interpolationRawStart: Builders['buildInterpolationRawStart'];
-	readonly interpolationOpenBrace: Builders['buildInterpolationOpenBrace'];
-	readonly interpolationCloseBrace: Builders['buildInterpolationCloseBrace'];
 	readonly elementBindingExpression: Builders['buildElementBindingExpression'];
 	readonly enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'];
 	readonly recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'];
@@ -258,6 +260,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly declaration: Overlay.Routes<Builders>['declaration'];
 	readonly yieldStatement: Overlay.Routes<Builders>['yieldStatement'];
 	readonly switchStatement: Overlay.Routes<Builders>['switchStatement'];
+	readonly switchSection: Overlay.Routes<Builders>['switchSection'];
 	readonly gotoStatement: Overlay.Routes<Builders>['gotoStatement'];
 	readonly pattern: Overlay.Routes<Builders>['pattern'];
 	readonly postfixUnaryExpression: Overlay.Routes<Builders>['postfixUnaryExpression'];
@@ -267,10 +270,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly integerLiteral: Overlay.Routes<Builders>['integerLiteral'];
 	readonly realLiteral: Overlay.Routes<Builders>['realLiteral'];
 	readonly escapeSequence: Overlay.Routes<Builders>['escapeSequence'];
+	readonly verbatimStringLiteral: Overlay.Routes<Builders>['verbatimStringLiteral'];
 	readonly comment: Overlay.Routes<Builders>['comment'];
 	readonly tuplePatternElement: Overlay.Routes<Builders>['tuplePatternElement'];
+	readonly characterLiteralEscaped: Overlay.Routes<Builders>['characterLiteralEscaped'];
 	readonly typeDeclaration: Overlay.Routes<Builders>['typeDeclaration'];
 	readonly statement: Overlay.Routes<Builders>['statement'];
+	readonly characterLiteral: Overlay.Routes<Builders>['characterLiteral'];
 	readonly constructorConstraint: typeof F.buildConstructorConstraint;
 	readonly implicitType: typeof F.buildImplicitType;
 	readonly breakStatement: typeof F.buildBreakStatement;
@@ -290,13 +296,13 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly shebangDirective: typeof F.buildShebangDirective;
 	readonly commentArm1: typeof F.buildCommentArm1;
 	readonly commentArm2: typeof F.buildCommentArm2;
-	readonly rawStringStart: typeof F.buildRawStringStart;
-	readonly rawStringEnd: typeof F.buildRawStringEnd;
+	readonly characterLiteralPlain: typeof F.buildCharacterLiteralPlain;
+	readonly characterLiteralEscapedSimple: typeof F.buildCharacterLiteralEscapedSimple;
+	readonly characterLiteralEscapedHex: typeof F.buildCharacterLiteralEscapedHex;
+	readonly characterLiteralEscapedUnicodeFixed: typeof F.buildCharacterLiteralEscapedUnicodeFixed;
+	readonly characterLiteralEscapedUnicodeWide: typeof F.buildCharacterLiteralEscapedUnicodeWide;
 	readonly interpolationFormatClause: typeof F.buildInterpolationFormatClause;
-	readonly characterLiteralContent: typeof F.buildCharacterLiteralContent;
 	readonly stringLiteralContent: typeof F.buildStringLiteralContent;
-	readonly stringLiteralEncoding: typeof F.buildStringLiteralEncoding;
-	readonly rawStringLiteralText: typeof F.buildRawStringLiteralText;
 	readonly identifier: typeof F.buildIdentifier;
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
 	readonly preprocArg: typeof F.buildPreprocArg;
@@ -336,9 +342,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			unchecked: checkedStatement$unchecked
 		} as const)
 	);
-	const localFunctionStatement: Overlay.Routes<Builders>['localFunctionStatement'] = $at(
-		'localFunctionStatement$seated'
-	);
 	const usingDirective$alias: Overlay.Routes<Builders>['usingDirective$alias'] = K.usingDirective$alias(
 		$at('buildUsingDirective'),
 		$at('buildUsingDirectiveAlias')
@@ -346,31 +349,24 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const usingDirective: Overlay.Routes<Builders>['usingDirective'] = Object.freeze(
 		Object.assign(delegate($at('buildUsingDirective')), { alias: usingDirective$alias } as const)
 	);
-	const operatorDeclaration: Overlay.Routes<Builders>['operatorDeclaration'] = $at('operatorDeclaration$seated');
 	const conversionOperatorDeclaration$implicit: Overlay.Routes<Builders>['conversionOperatorDeclaration$implicit'] =
 		K.conversionOperatorDeclaration$implicit(
-			$at('conversionOperatorDeclaration$seated'),
+			$at('buildConversionOperatorDeclaration'),
 			TSKindId.ConversionOperatorDeclaration,
 			{ operator: TSKindId.ImplicitKeyword }
 		);
 	const conversionOperatorDeclaration$explicit: Overlay.Routes<Builders>['conversionOperatorDeclaration$explicit'] =
 		K.conversionOperatorDeclaration$explicit(
-			$at('conversionOperatorDeclaration$seated'),
+			$at('buildConversionOperatorDeclaration'),
 			TSKindId.ConversionOperatorDeclaration,
 			{ operator: TSKindId.ExplicitKeyword }
 		);
 	const conversionOperatorDeclaration: Overlay.Routes<Builders>['conversionOperatorDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('conversionOperatorDeclaration$seated')), {
+		Object.assign(delegate($at('buildConversionOperatorDeclaration')), {
 			implicit: conversionOperatorDeclaration$implicit,
 			explicit: conversionOperatorDeclaration$explicit
 		} as const)
 	);
-	const constructorDeclaration: Overlay.Routes<Builders>['constructorDeclaration'] = $at(
-		'constructorDeclaration$seated'
-	);
-	const destructorDeclaration: Overlay.Routes<Builders>['destructorDeclaration'] = $at('destructorDeclaration$seated');
-	const methodDeclaration: Overlay.Routes<Builders>['methodDeclaration'] = $at('methodDeclaration$seated');
-	const accessorDeclaration: Overlay.Routes<Builders>['accessorDeclaration'] = $at('accessorDeclaration$seated');
 	const indexerDeclaration: Overlay.Routes<Builders>['indexerDeclaration'] = $at('indexerDeclaration$seated');
 	const propertyDeclaration$arm: Overlay.Routes<Builders>['propertyDeclaration$arm'] = K.propertyDeclaration$arm(
 		$at('buildPropertyDeclaration'),
@@ -450,63 +446,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			in: functionPointerParameter$in
 		} as const)
 	);
-	const declarationPattern$discard: Overlay.Routes<Builders>['declarationPattern$discard'] =
-		K.declarationPattern$discard(
-			$at('buildDeclarationPattern'),
-			TSKindId.DeclarationPattern,
-			{ variableDesignation: TSKindId.Discard },
-			$loose
-		);
-	const declarationPattern$parenthesizedVariableDesignation: Overlay.Routes<Builders>['declarationPattern$parenthesizedVariableDesignation'] =
-		K.declarationPattern$parenthesizedVariableDesignation(
-			$at('buildDeclarationPattern'),
-			$at('buildParenthesizedVariableDesignation')
-		);
-	const declarationPattern$identifier: Overlay.Routes<Builders>['declarationPattern$identifier'] =
-		K.declarationPattern$identifier($at('buildDeclarationPattern'), $at('buildIdentifier'));
-	const declarationPattern: Overlay.Routes<Builders>['declarationPattern'] = Object.freeze(
-		Object.assign(delegate($at('buildDeclarationPattern')), {
-			discard: declarationPattern$discard,
-			parenthesizedVariableDesignation: declarationPattern$parenthesizedVariableDesignation,
-			identifier: declarationPattern$identifier
-		} as const)
-	);
-	const recursivePattern$discard: Overlay.Routes<Builders>['recursivePattern$discard'] = K.recursivePattern$discard(
-		$at('recursivePattern$seated'),
-		TSKindId.RecursivePattern,
-		{ variableDesignation: TSKindId.Discard }
-	);
-	const recursivePattern$parenthesizedVariableDesignation: Overlay.Routes<Builders>['recursivePattern$parenthesizedVariableDesignation'] =
-		K.recursivePattern$parenthesizedVariableDesignation(
-			$at('recursivePattern$seated'),
-			$at('buildParenthesizedVariableDesignation')
-		);
-	const recursivePattern$identifier: Overlay.Routes<Builders>['recursivePattern$identifier'] =
-		K.recursivePattern$identifier($at('recursivePattern$seated'), $at('buildIdentifier'));
-	const recursivePattern: Overlay.Routes<Builders>['recursivePattern'] = Object.freeze(
-		Object.assign(delegate($at('recursivePattern$seated')), {
-			discard: recursivePattern$discard,
-			parenthesizedVariableDesignation: recursivePattern$parenthesizedVariableDesignation,
-			identifier: recursivePattern$identifier
-		} as const)
-	);
-	const varPattern$discard: Overlay.Routes<Builders>['varPattern$discard'] = K.varPattern$discard(
-		$at('buildVarPattern'),
-		TSKindId.Discard
-	);
-	const varPattern$parenthesizedVariableDesignation: Overlay.Routes<Builders>['varPattern$parenthesizedVariableDesignation'] =
-		K.varPattern$parenthesizedVariableDesignation(F.buildVarPattern, $at('buildParenthesizedVariableDesignation'));
-	const varPattern$identifier: Overlay.Routes<Builders>['varPattern$identifier'] = K.varPattern$identifier(
-		F.buildVarPattern,
-		$at('buildIdentifier')
-	);
-	const varPattern: Overlay.Routes<Builders>['varPattern'] = Object.freeze(
-		Object.assign(delegate($at('buildVarPattern')), {
-			discard: varPattern$discard,
-			parenthesizedVariableDesignation: varPattern$parenthesizedVariableDesignation,
-			identifier: varPattern$identifier
-		} as const)
-	);
 	const parenthesizedPatternWithDesignation$discard: Overlay.Routes<Builders>['parenthesizedPatternWithDesignation$discard'] =
 		K.parenthesizedPatternWithDesignation$discard(
 			$at('buildParenthesizedPatternWithDesignation'),
@@ -532,265 +471,41 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				identifier: parenthesizedPatternWithDesignation$identifier
 			} as const)
 		);
+	const varPattern$discard: Overlay.Routes<Builders>['varPattern$discard'] = K.varPattern$discard(
+		$at('buildVarPattern'),
+		TSKindId.Discard
+	);
+	const varPattern$parenthesizedVariableDesignation: Overlay.Routes<Builders>['varPattern$parenthesizedVariableDesignation'] =
+		K.varPattern$parenthesizedVariableDesignation(F.buildVarPattern, $at('buildParenthesizedVariableDesignation'));
+	const varPattern$identifier: Overlay.Routes<Builders>['varPattern$identifier'] = K.varPattern$identifier(
+		F.buildVarPattern,
+		$at('buildIdentifier')
+	);
+	const varPattern: Overlay.Routes<Builders>['varPattern'] = Object.freeze(
+		Object.assign(delegate($at('buildVarPattern')), {
+			discard: varPattern$discard,
+			parenthesizedVariableDesignation: varPattern$parenthesizedVariableDesignation,
+			identifier: varPattern$identifier
+		} as const)
+	);
 	const listPattern: Overlay.Routes<Builders>['listPattern'] = $at('listPattern$seated');
-	const switchSectionCase$constant: Overlay.Routes<Builders>['switchSectionCase$constant'] =
-		K.switchSectionCase$constant($at('buildSwitchSectionCase'), $at('buildConstantPattern'));
-	const switchSectionCase$declaration: Overlay.Routes<Builders>['switchSectionCase$declaration'] =
-		K.switchSectionCase$declaration($at('buildSwitchSectionCase'), $at('buildDeclarationPattern'));
-	const switchSectionCase$discard: Overlay.Routes<Builders>['switchSectionCase$discard'] = K.switchSectionCase$discard(
-		$at('buildSwitchSectionCase'),
-		$at('buildWhenClause'),
-		TSKindId.WhenClause,
-		TSKindId.SwitchSectionCase,
-		{ pattern: TSKindId.Discard },
-		$loose
+	const recursivePattern$discard: Overlay.Routes<Builders>['recursivePattern$discard'] = K.recursivePattern$discard(
+		$at('recursivePattern$seated'),
+		TSKindId.RecursivePattern,
+		{ variableDesignation: TSKindId.Discard }
 	);
-	const switchSectionCase$recursive: Overlay.Routes<Builders>['switchSectionCase$recursive'] =
-		K.switchSectionCase$recursive($at('buildSwitchSectionCase'), recursivePattern);
-	const switchSectionCase$var: Overlay.Routes<Builders>['switchSectionCase$var'] = K.switchSectionCase$var(
-		$at('buildSwitchSectionCase'),
-		$at('buildVarPattern')
-	);
-	const switchSectionCase$negated: Overlay.Routes<Builders>['switchSectionCase$negated'] = K.switchSectionCase$negated(
-		$at('buildSwitchSectionCase'),
-		$at('buildNegatedPattern')
-	);
-	const switchSectionCase$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] =
-		K.switchSectionCase$parenthesizedWithDesignation(
-			$at('buildSwitchSectionCase'),
-			$at('buildParenthesizedPatternWithDesignation')
+	const recursivePattern$parenthesizedVariableDesignation: Overlay.Routes<Builders>['recursivePattern$parenthesizedVariableDesignation'] =
+		K.recursivePattern$parenthesizedVariableDesignation(
+			$at('recursivePattern$seated'),
+			$at('buildParenthesizedVariableDesignation')
 		);
-	const switchSectionCase$parenthesized: Overlay.Routes<Builders>['switchSectionCase$parenthesized'] =
-		K.switchSectionCase$parenthesized($at('buildSwitchSectionCase'), $at('buildParenthesizedPattern'));
-	const switchSectionCase$relational: Overlay.Routes<Builders>['switchSectionCase$relational'] =
-		K.switchSectionCase$relational($at('buildSwitchSectionCase'), $at('buildRelationalPattern'));
-	const switchSectionCase$or: Overlay.Routes<Builders>['switchSectionCase$or'] = K.switchSectionCase$or(
-		$at('buildSwitchSectionCase'),
-		$at('buildOrPattern')
-	);
-	const switchSectionCase$and: Overlay.Routes<Builders>['switchSectionCase$and'] = K.switchSectionCase$and(
-		$at('buildSwitchSectionCase'),
-		$at('buildAndPattern')
-	);
-	const switchSectionCase$list: Overlay.Routes<Builders>['switchSectionCase$list'] = K.switchSectionCase$list(
-		$at('buildSwitchSectionCase'),
-		listPattern
-	);
-	const switchSectionCase$type: Overlay.Routes<Builders>['switchSectionCase$type'] = K.switchSectionCase$type(
-		$at('buildSwitchSectionCase'),
-		$at('buildTypePattern')
-	);
-	const switchSectionCase$declaration$discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'] =
-		K.switchSectionCase$declaration$discard($at('buildSwitchSectionCase'), declarationPattern.discard);
-	const switchSectionCase$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'] =
-		K.switchSectionCase$declaration$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionCase'),
-			declarationPattern.parenthesizedVariableDesignation
-		);
-	const switchSectionCase$declaration$identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'] =
-		K.switchSectionCase$declaration$identifier($at('buildSwitchSectionCase'), declarationPattern.identifier);
-	const switchSectionCase$recursive$discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'] =
-		K.switchSectionCase$recursive$discard($at('buildSwitchSectionCase'), recursivePattern.discard);
-	const switchSectionCase$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'] =
-		K.switchSectionCase$recursive$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionCase'),
-			recursivePattern.parenthesizedVariableDesignation
-		);
-	const switchSectionCase$recursive$identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'] =
-		K.switchSectionCase$recursive$identifier($at('buildSwitchSectionCase'), recursivePattern.identifier);
-	const switchSectionCase$var$discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'] =
-		K.switchSectionCase$var$discard($at('buildSwitchSectionCase'), varPattern.discard);
-	const switchSectionCase$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'] =
-		K.switchSectionCase$var$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionCase'),
-			varPattern.parenthesizedVariableDesignation
-		);
-	const switchSectionCase$var$identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'] =
-		K.switchSectionCase$var$identifier($at('buildSwitchSectionCase'), varPattern.identifier);
-	const switchSectionCase$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'] =
-		K.switchSectionCase$parenthesizedWithDesignation$discard(
-			$at('buildSwitchSectionCase'),
-			parenthesizedPatternWithDesignation.discard
-		);
-	const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
-		K.switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation(
-			$at('buildSwitchSectionCase'),
-			parenthesizedPatternWithDesignation.parenthesizedVariableDesignation
-		);
-	const switchSectionCase$parenthesizedWithDesignation$identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'] =
-		K.switchSectionCase$parenthesizedWithDesignation$identifier(
-			$at('buildSwitchSectionCase'),
-			parenthesizedPatternWithDesignation.identifier
-		);
-	const switchSectionCase: Overlay.Routes<Builders>['switchSectionCase'] = Object.freeze({
-		constant: switchSectionCase$constant,
-		declaration: Object.freeze(
-			Object.assign(switchSectionCase$declaration, {
-				discard: switchSectionCase$declaration$discard,
-				parenthesizedVariableDesignation: switchSectionCase$declaration$parenthesizedVariableDesignation,
-				identifier: switchSectionCase$declaration$identifier
-			} as const)
-		),
-		discard: switchSectionCase$discard,
-		recursive: Object.freeze(
-			Object.assign(switchSectionCase$recursive, {
-				discard: switchSectionCase$recursive$discard,
-				parenthesizedVariableDesignation: switchSectionCase$recursive$parenthesizedVariableDesignation,
-				identifier: switchSectionCase$recursive$identifier
-			} as const)
-		),
-		var: Object.freeze(
-			Object.assign(switchSectionCase$var, {
-				discard: switchSectionCase$var$discard,
-				parenthesizedVariableDesignation: switchSectionCase$var$parenthesizedVariableDesignation,
-				identifier: switchSectionCase$var$identifier
-			} as const)
-		),
-		negated: switchSectionCase$negated,
-		parenthesizedWithDesignation: Object.freeze(
-			Object.assign(switchSectionCase$parenthesizedWithDesignation, {
-				discard: switchSectionCase$parenthesizedWithDesignation$discard,
-				parenthesizedVariableDesignation:
-					switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation,
-				identifier: switchSectionCase$parenthesizedWithDesignation$identifier
-			} as const)
-		),
-		parenthesized: switchSectionCase$parenthesized,
-		relational: switchSectionCase$relational,
-		or: switchSectionCase$or,
-		and: switchSectionCase$and,
-		list: switchSectionCase$list,
-		type: switchSectionCase$type
-	} as const);
-	const switchSection$case: Overlay.Routes<Builders>['switchSection$case'] = K.switchSection$case(
-		$at('buildSwitchSection'),
-		$at('buildSwitchSectionCase')
-	);
-	const switchSection$case$constant: Overlay.Routes<Builders>['switchSection$case$constant'] =
-		K.switchSection$case$constant($at('buildSwitchSection'), switchSectionCase.constant);
-	const switchSection$case$declaration: Overlay.Routes<Builders>['switchSection$case$declaration'] =
-		K.switchSection$case$declaration($at('buildSwitchSection'), switchSectionCase.declaration);
-	const switchSection$case$discard: Overlay.Routes<Builders>['switchSection$case$discard'] =
-		K.switchSection$case$discard($at('buildSwitchSection'), switchSectionCase.discard);
-	const switchSection$case$recursive: Overlay.Routes<Builders>['switchSection$case$recursive'] =
-		K.switchSection$case$recursive($at('buildSwitchSection'), switchSectionCase.recursive);
-	const switchSection$case$var: Overlay.Routes<Builders>['switchSection$case$var'] = K.switchSection$case$var(
-		$at('buildSwitchSection'),
-		switchSectionCase.var
-	);
-	const switchSection$case$negated: Overlay.Routes<Builders>['switchSection$case$negated'] =
-		K.switchSection$case$negated($at('buildSwitchSection'), switchSectionCase.negated);
-	const switchSection$case$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation'] =
-		K.switchSection$case$parenthesizedWithDesignation(
-			$at('buildSwitchSection'),
-			switchSectionCase.parenthesizedWithDesignation
-		);
-	const switchSection$case$parenthesized: Overlay.Routes<Builders>['switchSection$case$parenthesized'] =
-		K.switchSection$case$parenthesized($at('buildSwitchSection'), switchSectionCase.parenthesized);
-	const switchSection$case$relational: Overlay.Routes<Builders>['switchSection$case$relational'] =
-		K.switchSection$case$relational($at('buildSwitchSection'), switchSectionCase.relational);
-	const switchSection$case$or: Overlay.Routes<Builders>['switchSection$case$or'] = K.switchSection$case$or(
-		$at('buildSwitchSection'),
-		switchSectionCase.or
-	);
-	const switchSection$case$and: Overlay.Routes<Builders>['switchSection$case$and'] = K.switchSection$case$and(
-		$at('buildSwitchSection'),
-		switchSectionCase.and
-	);
-	const switchSection$case$list: Overlay.Routes<Builders>['switchSection$case$list'] = K.switchSection$case$list(
-		$at('buildSwitchSection'),
-		switchSectionCase.list
-	);
-	const switchSection$case$type: Overlay.Routes<Builders>['switchSection$case$type'] = K.switchSection$case$type(
-		$at('buildSwitchSection'),
-		switchSectionCase.type
-	);
-	const switchSection$case$declaration$discard: Overlay.Routes<Builders>['switchSection$case$declaration$discard'] =
-		K.switchSection$case$declaration$discard($at('buildSwitchSection'), switchSectionCase.declaration.discard);
-	const switchSection$case$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$declaration$parenthesizedVariableDesignation'] =
-		K.switchSection$case$declaration$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionCase.declaration.parenthesizedVariableDesignation
-		);
-	const switchSection$case$declaration$identifier: Overlay.Routes<Builders>['switchSection$case$declaration$identifier'] =
-		K.switchSection$case$declaration$identifier($at('buildSwitchSection'), switchSectionCase.declaration.identifier);
-	const switchSection$case$recursive$discard: Overlay.Routes<Builders>['switchSection$case$recursive$discard'] =
-		K.switchSection$case$recursive$discard($at('buildSwitchSection'), switchSectionCase.recursive.discard);
-	const switchSection$case$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$recursive$parenthesizedVariableDesignation'] =
-		K.switchSection$case$recursive$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionCase.recursive.parenthesizedVariableDesignation
-		);
-	const switchSection$case$recursive$identifier: Overlay.Routes<Builders>['switchSection$case$recursive$identifier'] =
-		K.switchSection$case$recursive$identifier($at('buildSwitchSection'), switchSectionCase.recursive.identifier);
-	const switchSection$case$var$discard: Overlay.Routes<Builders>['switchSection$case$var$discard'] =
-		K.switchSection$case$var$discard($at('buildSwitchSection'), switchSectionCase.var.discard);
-	const switchSection$case$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$var$parenthesizedVariableDesignation'] =
-		K.switchSection$case$var$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionCase.var.parenthesizedVariableDesignation
-		);
-	const switchSection$case$var$identifier: Overlay.Routes<Builders>['switchSection$case$var$identifier'] =
-		K.switchSection$case$var$identifier($at('buildSwitchSection'), switchSectionCase.var.identifier);
-	const switchSection$case$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$discard'] =
-		K.switchSection$case$parenthesizedWithDesignation$discard(
-			$at('buildSwitchSection'),
-			switchSectionCase.parenthesizedWithDesignation.discard
-		);
-	const switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
-		K.switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation(
-			$at('buildSwitchSection'),
-			switchSectionCase.parenthesizedWithDesignation.parenthesizedVariableDesignation
-		);
-	const switchSection$case$parenthesizedWithDesignation$identifier: Overlay.Routes<Builders>['switchSection$case$parenthesizedWithDesignation$identifier'] =
-		K.switchSection$case$parenthesizedWithDesignation$identifier(
-			$at('buildSwitchSection'),
-			switchSectionCase.parenthesizedWithDesignation.identifier
-		);
-	const switchSection: Overlay.Routes<Builders>['switchSection'] = Object.freeze(
-		Object.assign(delegate($at('buildSwitchSection')), {
-			case: Object.freeze(
-				Object.assign(switchSection$case, {
-					constant: switchSection$case$constant,
-					declaration: Object.freeze(
-						Object.assign(switchSection$case$declaration, {
-							discard: switchSection$case$declaration$discard,
-							parenthesizedVariableDesignation: switchSection$case$declaration$parenthesizedVariableDesignation,
-							identifier: switchSection$case$declaration$identifier
-						} as const)
-					),
-					discard: switchSection$case$discard,
-					recursive: Object.freeze(
-						Object.assign(switchSection$case$recursive, {
-							discard: switchSection$case$recursive$discard,
-							parenthesizedVariableDesignation: switchSection$case$recursive$parenthesizedVariableDesignation,
-							identifier: switchSection$case$recursive$identifier
-						} as const)
-					),
-					var: Object.freeze(
-						Object.assign(switchSection$case$var, {
-							discard: switchSection$case$var$discard,
-							parenthesizedVariableDesignation: switchSection$case$var$parenthesizedVariableDesignation,
-							identifier: switchSection$case$var$identifier
-						} as const)
-					),
-					negated: switchSection$case$negated,
-					parenthesizedWithDesignation: Object.freeze(
-						Object.assign(switchSection$case$parenthesizedWithDesignation, {
-							discard: switchSection$case$parenthesizedWithDesignation$discard,
-							parenthesizedVariableDesignation:
-								switchSection$case$parenthesizedWithDesignation$parenthesizedVariableDesignation,
-							identifier: switchSection$case$parenthesizedWithDesignation$identifier
-						} as const)
-					),
-					parenthesized: switchSection$case$parenthesized,
-					relational: switchSection$case$relational,
-					or: switchSection$case$or,
-					and: switchSection$case$and,
-					list: switchSection$case$list,
-					type: switchSection$case$type
-				} as const)
-			)
+	const recursivePattern$identifier: Overlay.Routes<Builders>['recursivePattern$identifier'] =
+		K.recursivePattern$identifier($at('recursivePattern$seated'), $at('buildIdentifier'));
+	const recursivePattern: Overlay.Routes<Builders>['recursivePattern'] = Object.freeze(
+		Object.assign(delegate($at('recursivePattern$seated')), {
+			discard: recursivePattern$discard,
+			parenthesizedVariableDesignation: recursivePattern$parenthesizedVariableDesignation,
+			identifier: recursivePattern$identifier
 		} as const)
 	);
 	const subpattern$arm: Overlay.Routes<Builders>['subpattern$arm'] = K.subpattern$arm(
@@ -799,6 +514,27 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const subpattern: Overlay.Routes<Builders>['subpattern'] = Object.freeze(
 		Object.assign(delegate($at('buildSubpattern')), { arm: subpattern$arm } as const)
+	);
+	const declarationPattern$discard: Overlay.Routes<Builders>['declarationPattern$discard'] =
+		K.declarationPattern$discard(
+			$at('buildDeclarationPattern'),
+			TSKindId.DeclarationPattern,
+			{ variableDesignation: TSKindId.Discard },
+			$loose
+		);
+	const declarationPattern$parenthesizedVariableDesignation: Overlay.Routes<Builders>['declarationPattern$parenthesizedVariableDesignation'] =
+		K.declarationPattern$parenthesizedVariableDesignation(
+			$at('buildDeclarationPattern'),
+			$at('buildParenthesizedVariableDesignation')
+		);
+	const declarationPattern$identifier: Overlay.Routes<Builders>['declarationPattern$identifier'] =
+		K.declarationPattern$identifier($at('buildDeclarationPattern'), $at('buildIdentifier'));
+	const declarationPattern: Overlay.Routes<Builders>['declarationPattern'] = Object.freeze(
+		Object.assign(delegate($at('buildDeclarationPattern')), {
+			discard: declarationPattern$discard,
+			parenthesizedVariableDesignation: declarationPattern$parenthesizedVariableDesignation,
+			identifier: declarationPattern$identifier
+		} as const)
 	);
 	const variableDesignation$discard: Overlay.Routes<Builders>['variableDesignation$discard'] =
 		K.variableDesignation$discard($at('buildVariableDesignation'), TSKindId.Discard);
@@ -848,13 +584,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const invocationExpression$base: Overlay.Routes<Builders>['invocationExpression$base'] = K.invocationExpression$base(
 		$at('buildInvocationExpression'),
 		TSKindId.InvocationExpression,
-		{ callee: TSKindId.BaseKeyword },
+		{ function: TSKindId.BaseKeyword },
 		$loose
 	);
 	const invocationExpression$this: Overlay.Routes<Builders>['invocationExpression$this'] = K.invocationExpression$this(
 		$at('buildInvocationExpression'),
 		TSKindId.InvocationExpression,
-		{ callee: TSKindId.ThisKeyword },
+		{ function: TSKindId.ThisKeyword },
 		$loose
 	);
 	const invocationExpression: Overlay.Routes<Builders>['invocationExpression'] = Object.freeze(
@@ -888,6 +624,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			this: elementAccessExpression$this
 		} as const)
 	);
+	const interpolation: Overlay.Routes<Builders>['interpolation'] = $at('interpolation$seated');
 	const memberAccessExpression$base: Overlay.Routes<Builders>['memberAccessExpression$base'] =
 		K.memberAccessExpression$base($at('buildMemberAccessExpression'), TSKindId.MemberAccessExpression, {
 			object: TSKindId.BaseKeyword
@@ -981,35 +718,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			this: rangeExpression$this
 		} as const)
 	);
-	const characterLiteral$content: Overlay.Routes<Builders>['characterLiteral$content'] = K.characterLiteral$content(
-		F.buildCharacterLiteral,
-		$at('buildCharacterLiteralContent')
-	);
-	const characterLiteral$arm1: Overlay.Routes<Builders>['characterLiteral$arm1'] = K.characterLiteral$arm1(
-		F.buildCharacterLiteral,
-		$at('buildEscapeSequenceArm1')
-	);
-	const characterLiteral$arm2: Overlay.Routes<Builders>['characterLiteral$arm2'] = K.characterLiteral$arm2(
-		F.buildCharacterLiteral,
-		$at('buildEscapeSequenceArm2')
-	);
-	const characterLiteral$arm3: Overlay.Routes<Builders>['characterLiteral$arm3'] = K.characterLiteral$arm3(
-		F.buildCharacterLiteral,
-		$at('buildEscapeSequenceArm3')
-	);
-	const characterLiteral$arm4: Overlay.Routes<Builders>['characterLiteral$arm4'] = K.characterLiteral$arm4(
-		F.buildCharacterLiteral,
-		$at('buildEscapeSequenceArm4')
-	);
-	const characterLiteral: Overlay.Routes<Builders>['characterLiteral'] = Object.freeze(
-		Object.assign(delegate($at('buildCharacterLiteral')), {
-			content: characterLiteral$content,
-			arm1: characterLiteral$arm1,
-			arm2: characterLiteral$arm2,
-			arm3: characterLiteral$arm3,
-			arm4: characterLiteral$arm4
-		} as const)
-	);
+	const rawStringLiteral: Overlay.Routes<Builders>['rawStringLiteral'] = $at('rawStringLiteral$seated');
 	const preprocLineArm1$decimal: Overlay.Routes<Builders>['preprocLineArm1$decimal'] = K.preprocLineArm1$decimal(
 		$at('buildPreprocLineArm1'),
 		$at('buildIntegerLiteralDecimal')
@@ -1147,6 +856,20 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const interpolatedStringExpressionRaw: Overlay.Routes<Builders>['interpolatedStringExpressionRaw'] = $at(
 		'interpolatedStringExpressionRaw$seated'
 	);
+	const postfixUnaryExpressionUpdate$plusPlus: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$plusPlus'] =
+		K.postfixUnaryExpressionUpdate$plusPlus(
+			$at('buildPostfixUnaryExpressionUpdate'),
+			TSKindId.PostfixUnaryExpressionUpdate,
+			{ operator: TSKindId.PlusPlus },
+			$loose
+		);
+	const postfixUnaryExpressionUpdate$dashDash: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$dashDash'] =
+		K.postfixUnaryExpressionUpdate$dashDash(
+			$at('buildPostfixUnaryExpressionUpdate'),
+			TSKindId.PostfixUnaryExpressionUpdate,
+			{ operator: TSKindId.DashDash },
+			$loose
+		);
 	const postfixUnaryExpressionUpdate$base: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$base'] =
 		K.postfixUnaryExpressionUpdate$base(
 			$at('buildPostfixUnaryExpressionUpdate'),
@@ -1163,6 +886,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		);
 	const postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'] = Object.freeze(
 		Object.assign(delegate($at('buildPostfixUnaryExpressionUpdate')), {
+			plusPlus: postfixUnaryExpressionUpdate$plusPlus,
+			dashDash: postfixUnaryExpressionUpdate$dashDash,
 			base: postfixUnaryExpressionUpdate$base,
 			this: postfixUnaryExpressionUpdate$this
 		} as const)
@@ -1175,6 +900,70 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		Object.assign(delegate($at('buildPostfixUnaryExpressionNonNull')), {
 			base: postfixUnaryExpressionNonNull$base,
 			this: postfixUnaryExpressionNonNull$this
+		} as const)
+	);
+	const prefixUnaryExpressionOperator$plus: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$plus'] =
+		K.prefixUnaryExpressionOperator$plus(
+			$at('buildPrefixUnaryExpressionOperator'),
+			TSKindId.PrefixUnaryExpressionOperator,
+			{ operator: TSKindId.Plus },
+			$loose
+		);
+	const prefixUnaryExpressionOperator$dash: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$dash'] =
+		K.prefixUnaryExpressionOperator$dash(
+			$at('buildPrefixUnaryExpressionOperator'),
+			TSKindId.PrefixUnaryExpressionOperator,
+			{ operator: TSKindId.Dash },
+			$loose
+		);
+	const prefixUnaryExpressionOperator$bang: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$bang'] =
+		K.prefixUnaryExpressionOperator$bang(
+			$at('buildPrefixUnaryExpressionOperator'),
+			TSKindId.PrefixUnaryExpressionOperator,
+			{ operator: TSKindId.Bang },
+			$loose
+		);
+	const prefixUnaryExpressionOperator$tilde: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$tilde'] =
+		K.prefixUnaryExpressionOperator$tilde(
+			$at('buildPrefixUnaryExpressionOperator'),
+			TSKindId.PrefixUnaryExpressionOperator,
+			{ operator: TSKindId.Tilde },
+			$loose
+		);
+	const prefixUnaryExpressionOperator$caret: Overlay.Routes<Builders>['prefixUnaryExpressionOperator$caret'] =
+		K.prefixUnaryExpressionOperator$caret(
+			$at('buildPrefixUnaryExpressionOperator'),
+			TSKindId.PrefixUnaryExpressionOperator,
+			{ operator: TSKindId.Caret },
+			$loose
+		);
+	const prefixUnaryExpressionOperator: Overlay.Routes<Builders>['prefixUnaryExpressionOperator'] = Object.freeze(
+		Object.assign(delegate($at('buildPrefixUnaryExpressionOperator')), {
+			plus: prefixUnaryExpressionOperator$plus,
+			dash: prefixUnaryExpressionOperator$dash,
+			bang: prefixUnaryExpressionOperator$bang,
+			tilde: prefixUnaryExpressionOperator$tilde,
+			caret: prefixUnaryExpressionOperator$caret
+		} as const)
+	);
+	const prefixUnaryExpressionUpdate$plusPlus: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate$plusPlus'] =
+		K.prefixUnaryExpressionUpdate$plusPlus(
+			$at('buildPrefixUnaryExpressionUpdate'),
+			TSKindId.PrefixUnaryExpressionUpdate,
+			{ operator: TSKindId.PlusPlus },
+			$loose
+		);
+	const prefixUnaryExpressionUpdate$dashDash: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate$dashDash'] =
+		K.prefixUnaryExpressionUpdate$dashDash(
+			$at('buildPrefixUnaryExpressionUpdate'),
+			TSKindId.PrefixUnaryExpressionUpdate,
+			{ operator: TSKindId.DashDash },
+			$loose
+		);
+	const prefixUnaryExpressionUpdate: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate'] = Object.freeze(
+		Object.assign(delegate($at('buildPrefixUnaryExpressionUpdate')), {
+			plusPlus: prefixUnaryExpressionUpdate$plusPlus,
+			dashDash: prefixUnaryExpressionUpdate$dashDash
 		} as const)
 	);
 	const conditionalAccessExpressionMember$base: Overlay.Routes<Builders>['conditionalAccessExpressionMember$base'] =
@@ -1195,53 +984,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
-	const conditionalAccessExpressionMember$memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$memberBindingExpression'] =
-		K.conditionalAccessExpressionMember$memberBindingExpression(
-			$at('buildConditionalAccessExpressionMember'),
-			$at('buildMemberBindingExpression')
-		);
-	const conditionalAccessExpressionMember$base$applied: Overlay.Routes<Builders>['conditionalAccessExpressionMember$base$applied'] =
-		K.conditionalAccessExpressionMember$base(
-			$at('buildConditionalAccessExpressionMember'),
-			$at('buildMemberBindingExpression'),
-			TSKindId.MemberBindingExpression,
-			TSKindId.ConditionalAccessExpressionMember,
-			{ object: TSKindId.BaseKeyword },
-			$loose
-		);
-	const conditionalAccessExpressionMember$basememberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$basememberBindingExpression'] =
-		K.conditionalAccessExpressionMember$basememberBindingExpression(
-			conditionalAccessExpressionMember$base$applied,
-			$at('buildMemberBindingExpression')
-		);
-	const conditionalAccessExpressionMember$this$applied: Overlay.Routes<Builders>['conditionalAccessExpressionMember$this$applied'] =
-		K.conditionalAccessExpressionMember$this(
-			$at('buildConditionalAccessExpressionMember'),
-			$at('buildMemberBindingExpression'),
-			TSKindId.MemberBindingExpression,
-			TSKindId.ConditionalAccessExpressionMember,
-			{ object: TSKindId.ThisKeyword },
-			$loose
-		);
-	const conditionalAccessExpressionMember$thismemberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$thismemberBindingExpression'] =
-		K.conditionalAccessExpressionMember$thismemberBindingExpression(
-			conditionalAccessExpressionMember$this$applied,
-			$at('buildMemberBindingExpression')
-		);
 	const conditionalAccessExpressionMember: Overlay.Routes<Builders>['conditionalAccessExpressionMember'] =
 		Object.freeze(
 			Object.assign(delegate($at('buildConditionalAccessExpressionMember')), {
-				base: Object.freeze(
-					Object.assign(conditionalAccessExpressionMember$base, {
-						memberBindingExpression: conditionalAccessExpressionMember$basememberBindingExpression
-					} as const)
-				),
-				this: Object.freeze(
-					Object.assign(conditionalAccessExpressionMember$this, {
-						memberBindingExpression: conditionalAccessExpressionMember$thismemberBindingExpression
-					} as const)
-				),
-				memberBindingExpression: conditionalAccessExpressionMember$memberBindingExpression
+				base: conditionalAccessExpressionMember$base,
+				this: conditionalAccessExpressionMember$this
 			} as const)
 		);
 	const conditionalAccessExpressionSubscript$base: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$base'] =
@@ -1262,55 +1009,141 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
-	const conditionalAccessExpressionSubscript$elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$elementBindingExpression'] =
-		K.conditionalAccessExpressionSubscript$elementBindingExpression(
-			$at('buildConditionalAccessExpressionSubscript'),
-			$at('buildElementBindingExpression')
-		);
-	const conditionalAccessExpressionSubscript$base$applied: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$base$applied'] =
-		K.conditionalAccessExpressionSubscript$base(
-			$at('buildConditionalAccessExpressionSubscript'),
-			$at('buildElementBindingExpression'),
-			TSKindId.ElementBindingExpression,
-			TSKindId.ConditionalAccessExpressionSubscript,
-			{ object: TSKindId.BaseKeyword },
-			$loose
-		);
-	const conditionalAccessExpressionSubscript$baseelementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$baseelementBindingExpression'] =
-		K.conditionalAccessExpressionSubscript$baseelementBindingExpression(
-			conditionalAccessExpressionSubscript$base$applied,
-			$at('buildElementBindingExpression')
-		);
-	const conditionalAccessExpressionSubscript$this$applied: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$this$applied'] =
-		K.conditionalAccessExpressionSubscript$this(
-			$at('buildConditionalAccessExpressionSubscript'),
-			$at('buildElementBindingExpression'),
-			TSKindId.ElementBindingExpression,
-			TSKindId.ConditionalAccessExpressionSubscript,
-			{ object: TSKindId.ThisKeyword },
-			$loose
-		);
-	const conditionalAccessExpressionSubscript$thiselementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$thiselementBindingExpression'] =
-		K.conditionalAccessExpressionSubscript$thiselementBindingExpression(
-			conditionalAccessExpressionSubscript$this$applied,
-			$at('buildElementBindingExpression')
-		);
 	const conditionalAccessExpressionSubscript: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript'] =
 		Object.freeze(
 			Object.assign(delegate($at('buildConditionalAccessExpressionSubscript')), {
-				base: Object.freeze(
-					Object.assign(conditionalAccessExpressionSubscript$base, {
-						elementBindingExpression: conditionalAccessExpressionSubscript$baseelementBindingExpression
-					} as const)
-				),
-				this: Object.freeze(
-					Object.assign(conditionalAccessExpressionSubscript$this, {
-						elementBindingExpression: conditionalAccessExpressionSubscript$thiselementBindingExpression
-					} as const)
-				),
-				elementBindingExpression: conditionalAccessExpressionSubscript$elementBindingExpression
+				base: conditionalAccessExpressionSubscript$base,
+				this: conditionalAccessExpressionSubscript$this
 			} as const)
 		);
+	const switchSectionCase$constant: Overlay.Routes<Builders>['switchSectionCase$constant'] =
+		K.switchSectionCase$constant($at('buildSwitchSectionCase'), $at('buildConstantPattern'));
+	const switchSectionCase$declaration: Overlay.Routes<Builders>['switchSectionCase$declaration'] =
+		K.switchSectionCase$declaration($at('buildSwitchSectionCase'), $at('buildDeclarationPattern'));
+	const switchSectionCase$discard: Overlay.Routes<Builders>['switchSectionCase$discard'] = K.switchSectionCase$discard(
+		$at('buildSwitchSectionCase'),
+		TSKindId.SwitchSectionCase,
+		{ pattern: TSKindId.Discard }
+	);
+	const switchSectionCase$recursive: Overlay.Routes<Builders>['switchSectionCase$recursive'] =
+		K.switchSectionCase$recursive($at('buildSwitchSectionCase'), recursivePattern);
+	const switchSectionCase$var: Overlay.Routes<Builders>['switchSectionCase$var'] = K.switchSectionCase$var(
+		$at('buildSwitchSectionCase'),
+		$at('buildVarPattern')
+	);
+	const switchSectionCase$negated: Overlay.Routes<Builders>['switchSectionCase$negated'] = K.switchSectionCase$negated(
+		$at('buildSwitchSectionCase'),
+		$at('buildNegatedPattern')
+	);
+	const switchSectionCase$parenthesizedWithDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation'] =
+		K.switchSectionCase$parenthesizedWithDesignation(
+			$at('buildSwitchSectionCase'),
+			$at('buildParenthesizedPatternWithDesignation')
+		);
+	const switchSectionCase$parenthesized: Overlay.Routes<Builders>['switchSectionCase$parenthesized'] =
+		K.switchSectionCase$parenthesized($at('buildSwitchSectionCase'), $at('buildParenthesizedPattern'));
+	const switchSectionCase$relational: Overlay.Routes<Builders>['switchSectionCase$relational'] =
+		K.switchSectionCase$relational($at('buildSwitchSectionCase'), $at('buildRelationalPattern'));
+	const switchSectionCase$or: Overlay.Routes<Builders>['switchSectionCase$or'] = K.switchSectionCase$or(
+		$at('buildSwitchSectionCase'),
+		$at('buildOrPattern')
+	);
+	const switchSectionCase$and: Overlay.Routes<Builders>['switchSectionCase$and'] = K.switchSectionCase$and(
+		$at('buildSwitchSectionCase'),
+		$at('buildAndPattern')
+	);
+	const switchSectionCase$list: Overlay.Routes<Builders>['switchSectionCase$list'] = K.switchSectionCase$list(
+		$at('buildSwitchSectionCase'),
+		listPattern
+	);
+	const switchSectionCase$type: Overlay.Routes<Builders>['switchSectionCase$type'] = K.switchSectionCase$type(
+		$at('buildSwitchSectionCase'),
+		$at('buildTypePattern')
+	);
+	const switchSectionCase$declaration$discard: Overlay.Routes<Builders>['switchSectionCase$declaration$discard'] =
+		K.switchSectionCase$declaration$discard($at('buildSwitchSectionCase'), declarationPattern.discard);
+	const switchSectionCase$declaration$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$declaration$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$declaration$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
+			declarationPattern.parenthesizedVariableDesignation
+		);
+	const switchSectionCase$declaration$identifier: Overlay.Routes<Builders>['switchSectionCase$declaration$identifier'] =
+		K.switchSectionCase$declaration$identifier($at('buildSwitchSectionCase'), declarationPattern.identifier);
+	const switchSectionCase$recursive$discard: Overlay.Routes<Builders>['switchSectionCase$recursive$discard'] =
+		K.switchSectionCase$recursive$discard($at('buildSwitchSectionCase'), recursivePattern.discard);
+	const switchSectionCase$recursive$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$recursive$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$recursive$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
+			recursivePattern.parenthesizedVariableDesignation
+		);
+	const switchSectionCase$recursive$identifier: Overlay.Routes<Builders>['switchSectionCase$recursive$identifier'] =
+		K.switchSectionCase$recursive$identifier($at('buildSwitchSectionCase'), recursivePattern.identifier);
+	const switchSectionCase$var$discard: Overlay.Routes<Builders>['switchSectionCase$var$discard'] =
+		K.switchSectionCase$var$discard($at('buildSwitchSectionCase'), varPattern.discard);
+	const switchSectionCase$var$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$var$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$var$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
+			varPattern.parenthesizedVariableDesignation
+		);
+	const switchSectionCase$var$identifier: Overlay.Routes<Builders>['switchSectionCase$var$identifier'] =
+		K.switchSectionCase$var$identifier($at('buildSwitchSectionCase'), varPattern.identifier);
+	const switchSectionCase$parenthesizedWithDesignation$discard: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$discard'] =
+		K.switchSectionCase$parenthesizedWithDesignation$discard(
+			$at('buildSwitchSectionCase'),
+			parenthesizedPatternWithDesignation.discard
+		);
+	const switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation'] =
+		K.switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation(
+			$at('buildSwitchSectionCase'),
+			parenthesizedPatternWithDesignation.parenthesizedVariableDesignation
+		);
+	const switchSectionCase$parenthesizedWithDesignation$identifier: Overlay.Routes<Builders>['switchSectionCase$parenthesizedWithDesignation$identifier'] =
+		K.switchSectionCase$parenthesizedWithDesignation$identifier(
+			$at('buildSwitchSectionCase'),
+			parenthesizedPatternWithDesignation.identifier
+		);
+	const switchSectionCase: Overlay.Routes<Builders>['switchSectionCase'] = Object.freeze(
+		Object.assign(delegate($at('buildSwitchSectionCase')), {
+			constant: switchSectionCase$constant,
+			declaration: Object.freeze(
+				Object.assign(switchSectionCase$declaration, {
+					discard: switchSectionCase$declaration$discard,
+					parenthesizedVariableDesignation: switchSectionCase$declaration$parenthesizedVariableDesignation,
+					identifier: switchSectionCase$declaration$identifier
+				} as const)
+			),
+			discard: switchSectionCase$discard,
+			recursive: Object.freeze(
+				Object.assign(switchSectionCase$recursive, {
+					discard: switchSectionCase$recursive$discard,
+					parenthesizedVariableDesignation: switchSectionCase$recursive$parenthesizedVariableDesignation,
+					identifier: switchSectionCase$recursive$identifier
+				} as const)
+			),
+			var: Object.freeze(
+				Object.assign(switchSectionCase$var, {
+					discard: switchSectionCase$var$discard,
+					parenthesizedVariableDesignation: switchSectionCase$var$parenthesizedVariableDesignation,
+					identifier: switchSectionCase$var$identifier
+				} as const)
+			),
+			negated: switchSectionCase$negated,
+			parenthesizedWithDesignation: Object.freeze(
+				Object.assign(switchSectionCase$parenthesizedWithDesignation, {
+					discard: switchSectionCase$parenthesizedWithDesignation$discard,
+					parenthesizedVariableDesignation:
+						switchSectionCase$parenthesizedWithDesignation$parenthesizedVariableDesignation,
+					identifier: switchSectionCase$parenthesizedWithDesignation$identifier
+				} as const)
+			),
+			parenthesized: switchSectionCase$parenthesized,
+			relational: switchSectionCase$relational,
+			or: switchSectionCase$or,
+			and: switchSectionCase$and,
+			list: switchSectionCase$list,
+			type: switchSectionCase$type
+		} as const)
+	);
 	const enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'] = Object.freeze({
 		withBody: $at('buildEnumDeclarationWithBody'),
 		withoutBody: $at('buildEnumDeclarationWithoutBody')
@@ -1356,16 +1189,16 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		enum: enumDeclaration,
 		delegate: $at('buildDelegateDeclaration'),
 		field: $at('buildFieldDeclaration'),
-		method: methodDeclaration,
+		method: $at('buildMethodDeclaration'),
 		event: $at('buildEventDeclaration'),
 		eventField: $at('buildEventFieldDeclaration'),
 		record: recordDeclaration,
-		constructor: constructorDeclaration,
-		destructor: destructorDeclaration,
+		constructor: $at('buildConstructorDeclaration'),
+		destructor: $at('buildDestructorDeclaration'),
 		indexer: indexerDeclaration,
 		interface: $at('buildInterfaceDeclaration'),
 		namespace: $at('buildNamespaceDeclaration'),
-		operator: operatorDeclaration,
+		operator: $at('buildOperatorDeclaration'),
 		conversionOperator: conversionOperatorDeclaration,
 		property: propertyDeclaration,
 		usingDirective: usingDirective,
@@ -1378,6 +1211,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const switchStatement: Overlay.Routes<Builders>['switchStatement'] = Object.freeze({
 		parenthesized: $at('buildSwitchStatementParenthesized'),
 		tuple: $at('buildSwitchStatementTuple')
+	} as const);
+	const switchSection: Overlay.Routes<Builders>['switchSection'] = Object.freeze({
+		case: switchSectionCase,
+		default: $at('buildSwitchSectionDefault')
 	} as const);
 	const gotoStatement: Overlay.Routes<Builders>['gotoStatement'] = Object.freeze(
 		Object.assign(
@@ -1477,7 +1314,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const globalStatement$localDeclaration: Overlay.Routes<Builders>['globalStatement$localDeclaration'] =
 		K.globalStatement$localDeclaration(F.buildGlobalStatement, $at('buildLocalDeclarationStatement'));
 	const globalStatement$localFunction: Overlay.Routes<Builders>['globalStatement$localFunction'] =
-		K.globalStatement$localFunction(F.buildGlobalStatement, localFunctionStatement);
+		K.globalStatement$localFunction(F.buildGlobalStatement, $at('buildLocalFunctionStatement'));
 	const globalStatement$preprocIfInTopLevel: Overlay.Routes<Builders>['globalStatement$preprocIfInTopLevel'] =
 		K.globalStatement$preprocIfInTopLevel(F.buildGlobalStatement, $at('buildPreprocIfInTopLevel'));
 	const globalStatement$checked$checked: Overlay.Routes<Builders>['globalStatement$checked$checked'] =
@@ -1581,7 +1418,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	} as const);
 	const prefixUnaryExpression: Overlay.Routes<Builders>['prefixUnaryExpression'] = Object.freeze(
 		Object.assign(
-			choiceBuilder($at('buildPrefixUnaryExpressionOperator'), $loose, (kind: number) => {
+			choiceBuilder(prefixUnaryExpressionOperator, $loose, (kind: number) => {
 				switch (kind) {
 					case TSKindId.PrefixUnaryExpressionUpdate:
 					case TSKindId.PrefixUnaryExpressionReference:
@@ -1591,8 +1428,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				}
 			}),
 			{
-				operator: $at('buildPrefixUnaryExpressionOperator'),
-				update: $at('buildPrefixUnaryExpressionUpdate'),
+				operator: prefixUnaryExpressionOperator,
+				update: prefixUnaryExpressionUpdate,
 				reference: $at('buildPrefixUnaryExpressionReference')
 			} as const
 		)
@@ -1677,6 +1514,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			} as const
 		)
 	);
+	const verbatimStringLiteral: Overlay.Routes<Builders>['verbatimStringLiteral'] = Object.freeze(
+		Object.assign(
+			choiceBuilder($at('buildVerbatimStringLiteralText'), $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.VerbatimStringLiteralBytes:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{ text: $at('buildVerbatimStringLiteralText'), bytes: $at('buildVerbatimStringLiteralBytes') } as const
+		)
+	);
 	const comment: Overlay.Routes<Builders>['comment'] = Object.freeze(
 		Object.assign(
 			choiceBuilder(F.buildCommentArm1, $loose, (kind: number) => {
@@ -1695,6 +1545,26 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		discard: F.buildDiscard,
 		tuplePattern: $at('buildTuplePattern')
 	} as const);
+	const characterLiteralEscaped: Overlay.Routes<Builders>['characterLiteralEscaped'] = Object.freeze(
+		Object.assign(
+			choiceBuilder(F.buildCharacterLiteralEscapedSimple, $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.CharacterLiteralEscapedHex:
+					case TSKindId.CharacterLiteralEscapedUnicodeFixed:
+					case TSKindId.CharacterLiteralEscapedUnicodeWide:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{
+				simple: F.buildCharacterLiteralEscapedSimple,
+				hex: F.buildCharacterLiteralEscapedHex,
+				unicodeFixed: F.buildCharacterLiteralEscapedUnicodeFixed,
+				unicodeWide: F.buildCharacterLiteralEscapedUnicodeWide
+			} as const
+		)
+	);
 	const typeDeclaration: Overlay.Routes<Builders>['typeDeclaration'] = Object.freeze({
 		class: $at('buildClassDeclaration'),
 		struct: $at('buildStructDeclaration'),
@@ -1759,9 +1629,25 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 				if: $at('buildIfStatement'),
 				while: $at('buildWhileStatement'),
 				localDeclaration: $at('buildLocalDeclarationStatement'),
-				localFunction: localFunctionStatement,
+				localFunction: $at('buildLocalFunctionStatement'),
 				preprocIfInTopLevel: $at('buildPreprocIfInTopLevel')
 			} as const
+		)
+	);
+	const characterLiteral: Overlay.Routes<Builders>['characterLiteral'] = Object.freeze(
+		Object.assign(
+			choiceBuilder(F.buildCharacterLiteralPlain, $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.CharacterLiteralEscapedSimple:
+					case TSKindId.CharacterLiteralEscapedHex:
+					case TSKindId.CharacterLiteralEscapedUnicodeFixed:
+					case TSKindId.CharacterLiteralEscapedUnicodeWide:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{ plain: F.buildCharacterLiteralPlain, escaped: characterLiteralEscaped } as const
 		)
 	);
 	return Object.freeze({
@@ -1786,17 +1672,17 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		typeParameter: $at('buildTypeParameter'),
 		baseList: $at('buildBaseList'),
 		typeParameterConstraintsClause: $at('buildTypeParameterConstraintsClause'),
-		operatorDeclaration: operatorDeclaration,
+		operatorDeclaration: $at('buildOperatorDeclaration'),
 		conversionOperatorDeclaration: conversionOperatorDeclaration,
 		declarationList: $at('buildDeclarationList'),
 		fieldDeclaration: $at('buildFieldDeclaration'),
-		constructorDeclaration: constructorDeclaration,
-		destructorDeclaration: destructorDeclaration,
-		methodDeclaration: methodDeclaration,
+		constructorDeclaration: $at('buildConstructorDeclaration'),
+		destructorDeclaration: $at('buildDestructorDeclaration'),
+		methodDeclaration: $at('buildMethodDeclaration'),
 		eventDeclaration: $at('buildEventDeclaration'),
 		eventFieldDeclaration: $at('buildEventFieldDeclaration'),
 		accessorList: $at('buildAccessorList'),
-		accessorDeclaration: accessorDeclaration,
+		accessorDeclaration: $at('buildAccessorDeclaration'),
 		indexerDeclaration: indexerDeclaration,
 		bracketedParameterList: $at('buildBracketedParameterList'),
 		propertyDeclaration: propertyDeclaration,
@@ -1837,7 +1723,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		returnStatement: $at('buildReturnStatement'),
 		lockStatement: $at('buildLockStatement'),
 		switchBody: $at('buildSwitchBody'),
-		switchSection: switchSection,
 		throwStatement: $at('buildThrowStatement'),
 		tryStatement: $at('buildTryStatement'),
 		catchClause: $at('buildCatchClause'),
@@ -1851,7 +1736,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		ifStatement: $at('buildIfStatement'),
 		whileStatement: $at('buildWhileStatement'),
 		localDeclarationStatement: $at('buildLocalDeclarationStatement'),
-		localFunctionStatement: localFunctionStatement,
+		localFunctionStatement: $at('buildLocalFunctionStatement'),
 		parenthesizedPatternWithDesignation: parenthesizedPatternWithDesignation,
 		constantPattern: $at('buildConstantPattern'),
 		parenthesizedPattern: $at('buildParenthesizedPattern'),
@@ -1894,7 +1779,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		awaitExpression: $at('buildAwaitExpression'),
 		throwExpression: $at('buildThrowExpression'),
 		elementAccessExpression: elementAccessExpression,
-		interpolation: $at('buildInterpolation'),
+		interpolation: interpolation,
 		interpolationAlignmentClause: $at('buildInterpolationAlignmentClause'),
 		memberAccessExpression: memberAccessExpression,
 		memberBindingExpression: $at('buildMemberBindingExpression'),
@@ -1926,10 +1811,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		stackallocExpression: $at('buildStackallocExpression'),
 		rangeExpression: rangeExpression,
 		tupleExpression: $at('buildTupleExpression'),
-		characterLiteral: characterLiteral,
 		stringLiteral: $at('buildStringLiteral'),
-		verbatimStringLiteral: $at('buildVerbatimStringLiteral'),
-		rawStringLiteral: $at('buildRawStringLiteral'),
+		stringLiteralEncoding: $at('buildStringLiteralEncoding'),
+		rawStringLiteral: rawStringLiteral,
+		rawStringLiteralText: $at('buildRawStringLiteralText'),
 		preprocIf: $at('buildPreprocIf'),
 		preprocElse: $at('buildPreprocElse'),
 		preprocElif: $at('buildPreprocElif'),
@@ -1974,6 +1859,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		positionalAttributeArgument: $at('buildPositionalAttributeArgument'),
 		modifiers: $at('buildModifiers'),
 		queryContinuation: $at('buildQueryContinuation'),
+		foreachVariableDeclaration: $at('buildForeachVariableDeclaration'),
 		usingDirectiveNamespace: $at('buildUsingDirectiveNamespace'),
 		ordering: ordering,
 		switchStatementParenthesized: $at('buildSwitchStatementParenthesized'),
@@ -1992,10 +1878,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		interpolatedStringExpressionRaw: interpolatedStringExpressionRaw,
 		postfixUnaryExpressionUpdate: postfixUnaryExpressionUpdate,
 		postfixUnaryExpressionNonNull: postfixUnaryExpressionNonNull,
-		prefixUnaryExpressionOperator: $at('buildPrefixUnaryExpressionOperator'),
-		prefixUnaryExpressionUpdate: $at('buildPrefixUnaryExpressionUpdate'),
+		prefixUnaryExpressionOperator: prefixUnaryExpressionOperator,
+		prefixUnaryExpressionUpdate: prefixUnaryExpressionUpdate,
 		prefixUnaryExpressionReference: $at('buildPrefixUnaryExpressionReference'),
 		yieldStatementReturn: $at('buildYieldStatementReturn'),
+		verbatimStringLiteralText: $at('buildVerbatimStringLiteralText'),
+		verbatimStringLiteralBytes: $at('buildVerbatimStringLiteralBytes'),
 		enumDeclarationWithBody: $at('buildEnumDeclarationWithBody'),
 		enumDeclarationWithoutBody: $at('buildEnumDeclarationWithoutBody'),
 		declarationListBodyWithBody: $at('buildDeclarationListBodyWithBody'),
@@ -2003,12 +1891,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		recordDeclarationStruct: $at('buildRecordDeclarationStruct'),
 		conditionalAccessExpressionMember: conditionalAccessExpressionMember,
 		conditionalAccessExpressionSubscript: conditionalAccessExpressionSubscript,
+		switchSectionCase: switchSectionCase,
+		switchSectionDefault: $at('buildSwitchSectionDefault'),
 		gotoStatementLabel: $at('buildGotoStatementLabel'),
 		gotoStatementCase: $at('buildGotoStatementCase'),
 		interpolationVerbatimStart: $at('buildInterpolationVerbatimStart'),
 		interpolationRawStart: $at('buildInterpolationRawStart'),
-		interpolationOpenBrace: $at('buildInterpolationOpenBrace'),
-		interpolationCloseBrace: $at('buildInterpolationCloseBrace'),
 		elementBindingExpression: $at('buildElementBindingExpression'),
 		enumDeclaration: enumDeclaration,
 		recordDeclaration: recordDeclaration,
@@ -2017,6 +1905,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		declaration: declaration,
 		yieldStatement: yieldStatement,
 		switchStatement: switchStatement,
+		switchSection: switchSection,
 		gotoStatement: gotoStatement,
 		pattern: pattern,
 		postfixUnaryExpression: postfixUnaryExpression,
@@ -2026,10 +1915,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		integerLiteral: integerLiteral,
 		realLiteral: realLiteral,
 		escapeSequence: escapeSequence,
+		verbatimStringLiteral: verbatimStringLiteral,
 		comment: comment,
 		tuplePatternElement: tuplePatternElement,
+		characterLiteralEscaped: characterLiteralEscaped,
 		typeDeclaration: typeDeclaration,
 		statement: statement,
+		characterLiteral: characterLiteral,
 		constructorConstraint: F.buildConstructorConstraint,
 		implicitType: F.buildImplicitType,
 		breakStatement: F.buildBreakStatement,
@@ -2049,13 +1941,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		shebangDirective: F.buildShebangDirective,
 		commentArm1: F.buildCommentArm1,
 		commentArm2: F.buildCommentArm2,
-		rawStringStart: F.buildRawStringStart,
-		rawStringEnd: F.buildRawStringEnd,
+		characterLiteralPlain: F.buildCharacterLiteralPlain,
+		characterLiteralEscapedSimple: F.buildCharacterLiteralEscapedSimple,
+		characterLiteralEscapedHex: F.buildCharacterLiteralEscapedHex,
+		characterLiteralEscapedUnicodeFixed: F.buildCharacterLiteralEscapedUnicodeFixed,
+		characterLiteralEscapedUnicodeWide: F.buildCharacterLiteralEscapedUnicodeWide,
 		interpolationFormatClause: F.buildInterpolationFormatClause,
-		characterLiteralContent: F.buildCharacterLiteralContent,
 		stringLiteralContent: F.buildStringLiteralContent,
-		stringLiteralEncoding: F.buildStringLiteralEncoding,
-		rawStringLiteralText: F.buildRawStringLiteralText,
 		identifier: F.buildIdentifier,
 		preprocIfText2: F.buildPreprocIfText2,
 		preprocArg: F.buildPreprocArg,
@@ -2140,8 +2032,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			integer: integerLiteral,
 			real: realLiteral,
 			string: $at('buildStringLiteral'),
-			verbatimString: $at('buildVerbatimStringLiteral'),
-			rawString: $at('buildRawStringLiteral')
+			verbatimString: verbatimStringLiteral,
+			rawString: rawStringLiteral
 		} as const),
 		layout: Object.freeze({
 			tight: F.buildTight,

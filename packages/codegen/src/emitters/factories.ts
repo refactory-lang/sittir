@@ -301,7 +301,7 @@ export function textLeaves(f: AssembledNonterminal, nodeMap: NodeMap): (Assemble
 
 function bareTextExpectation(f: AssembledNonterminal, nodeMap: NodeMap): string | undefined {
 	const kind = resolveFieldStorageInfo(f, nodeMap).kind;
-	if (kind === 'boolean' || kind === 'count' || kind === 'bitflag' || kind === 'kindEnum') return undefined;
+	if (kind === 'boolean' || kind === 'count' || kind === 'kindEnum') return undefined;
 	return strictNodeExpectation(f, nodeMap) ?? (kind === 'mixedEnum' ? 'a kind id' : undefined);
 }
 
@@ -607,10 +607,6 @@ export function childElementType(
 	return parts.size > 1 ? `(${union})` : union;
 }
 
-function bitflagTextsExpr(texts: readonly string[]): string {
-	return `[${texts.map((text) => asciiJson(text)).join(', ')}]`;
-}
-
 export function takenKeywordEntries(
 	f: AssembledNonterminal,
 	nodeMap: NodeMap,
@@ -800,8 +796,6 @@ export function slotStorageCoercion(
 			return { helper: optionOf ? 'coerceBooleanKeywordStorage' : 'strictBooleanStorage', args: '', typed: false };
 		case 'count':
 			return { helper: 'countStorage', args: `, ${countLeastOf(f)}, ${asciiJson(f.propertyName)}`, typed: false };
-		case 'bitflag':
-			return { helper: 'coerceBitflagStorage', args: `, ${bitflagTextsExpr(storageInfo.texts)}`, typed: false };
 		case 'kindEnum':
 		case 'mixedEnum':
 			return optionOf && storageInfo.spelled
@@ -3429,7 +3423,7 @@ export function seatedSetterImports(ctx: InnerSideCtx, kindEntries: readonly Kin
 		if (plan.slots.length > 0) names.add('listSlotWith');
 		for (const name of ['hoistedWith', 'hoistRead', 'hoistThrough', 'hoistElements', 'ownerElements', 'wrapHoisted', 'wrapHoistedEach', 'isNodeOfKind', 'wholeOr']) names.add(name);
 		if (plan.elements.length > 0) names.add('elementsWith');
-		if (plan.groups.length > 0) for (const name of ['seatWith', 'groupField']) names.add(name);
+		if (plan.groups.some(({ hint }) => hint.keys.length > 0)) for (const name of ['seatWith', 'groupField']) names.add(name);
 		if (plan.viewPlan !== undefined) {
 			const names_ =
 				plan.viewPlan.owner === undefined

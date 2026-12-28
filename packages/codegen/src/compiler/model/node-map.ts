@@ -159,7 +159,7 @@ export interface FieldStorageInfo {
 }
 
 export function storageCollapsesMultiplicity(kind: string): boolean {
-	return kind === 'boolean' || kind === 'count' || kind === 'bitflag';
+	return kind === 'boolean' || kind === 'count';
 }
 
 export function storesNodes(info: FieldStorageInfo): boolean {

@@ -104,6 +104,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -224,6 +225,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -348,6 +350,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -469,6 +472,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -595,6 +599,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -722,6 +727,7 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -844,6 +850,7 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -966,6 +973,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1086,6 +1094,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1207,6 +1216,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1357,6 +1367,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1473,6 +1484,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1489,7 +1501,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -1603,6 +1615,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1722,6 +1735,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1839,6 +1853,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -1855,7 +1870,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -1941,7 +1956,9 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, never, {}, 'labels', never, 'labels'>;
+			readonly $forms:
+				| V.Form<never, 'guard', { readonly labels: ['default'] }>
+				| V.Form<never, never, {}, 'labels', never, 'labels'>;
 		};
 		readonly 'clause.catch': {
 			readonly guard:
@@ -2038,6 +2055,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -2271,6 +2289,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -2437,6 +2456,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -2553,6 +2573,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -2672,6 +2693,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -2792,6 +2814,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -2919,6 +2942,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -3035,6 +3059,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -3151,6 +3176,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -3318,6 +3344,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -3850,6 +3877,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -4093,6 +4121,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -4334,6 +4363,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -4629,6 +4659,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -4814,6 +4845,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -4901,7 +4933,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.adder.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -4999,6 +5031,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -5086,7 +5119,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.adder.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -5184,6 +5217,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -5271,7 +5305,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.adder.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -5369,6 +5403,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -5456,7 +5491,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.adder.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -5554,6 +5589,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -5641,7 +5677,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.adder.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -5739,6 +5775,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -5923,6 +5960,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -6107,6 +6145,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -6291,6 +6330,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -6475,6 +6515,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -6659,6 +6700,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -6843,6 +6885,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -7028,6 +7071,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -7115,7 +7159,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.getter.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -7213,6 +7257,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -7300,7 +7345,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.getter.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -7398,6 +7443,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -7485,7 +7531,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.getter.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -7583,6 +7629,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -7670,7 +7717,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.getter.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -7768,6 +7815,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -7855,7 +7903,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.getter.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -7953,6 +8001,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -8137,6 +8186,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -8321,6 +8371,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -8505,6 +8556,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -8689,6 +8741,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -8873,6 +8926,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -9057,6 +9111,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -9242,6 +9297,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -9329,7 +9385,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.remover.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -9427,6 +9483,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -9514,7 +9571,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.remover.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -9612,6 +9669,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -9699,7 +9757,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.remover.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -9797,6 +9855,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -9884,7 +9943,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.remover.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -9982,6 +10041,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -10069,7 +10129,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.remover.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -10167,6 +10227,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -10351,6 +10412,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -10535,6 +10597,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -10719,6 +10782,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -10903,6 +10967,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -11087,6 +11152,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -11271,6 +11337,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -11456,6 +11523,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -11641,6 +11709,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -11728,7 +11797,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.init.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -11826,6 +11895,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -11913,7 +11983,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.init.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -12011,6 +12081,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -12098,7 +12169,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.init.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -12196,6 +12267,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -12283,7 +12355,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.init.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -12381,6 +12453,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -12468,7 +12541,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.init.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -12566,6 +12639,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -12750,6 +12824,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -12934,6 +13009,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -13118,6 +13194,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -13302,6 +13379,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -13486,6 +13564,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -13670,6 +13749,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -13757,7 +13837,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -13855,6 +13935,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -13942,7 +14023,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -14040,6 +14121,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -14127,7 +14209,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -14225,6 +14307,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -14312,7 +14395,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -14410,6 +14493,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -14497,7 +14581,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'yield break;'
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
-			readonly $forms: V.Form<never, 'body'> | V.Form<never, never, { readonly statements?: readonly [] }>;
+			readonly $forms: V.Form<'statements', 'body'> | V.Form<'body', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.accessor.setter.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -14595,6 +14679,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -14779,6 +14864,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -14963,6 +15049,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -15147,6 +15234,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -15331,6 +15419,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -15515,6 +15604,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -15699,6 +15789,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -15895,6 +15986,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -15992,8 +16084,8 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'parameters', 'body'>
-				| V.Form<'name' | 'parameters', never, { readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'parameters' | 'statements', 'body'>
+				| V.Form<'body' | 'name' | 'parameters', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.constructor.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -16091,6 +16183,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -16188,8 +16281,8 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'parameters', 'body'>
-				| V.Form<'name' | 'parameters', never, { readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'parameters' | 'statements', 'body'>
+				| V.Form<'body' | 'name' | 'parameters', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.constructor.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -16287,6 +16380,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -16384,8 +16478,8 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'parameters', 'body'>
-				| V.Form<'name' | 'parameters', never, { readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'parameters' | 'statements', 'body'>
+				| V.Form<'body' | 'name' | 'parameters', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.constructor.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -16483,6 +16577,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -16580,8 +16675,8 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'parameters', 'body'>
-				| V.Form<'name' | 'parameters', never, { readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'parameters' | 'statements', 'body'>
+				| V.Form<'body' | 'name' | 'parameters', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.constructor.public': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -16679,6 +16774,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -16776,8 +16872,8 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'parameters', 'body'>
-				| V.Form<'name' | 'parameters', never, { readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'parameters' | 'statements', 'body'>
+				| V.Form<'body' | 'name' | 'parameters', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.constructor.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -16875,6 +16971,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -16972,8 +17069,8 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly $forms:
-				| V.Form<'name' | 'parameters', 'body'>
-				| V.Form<'name' | 'parameters', never, { readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'parameters' | 'statements', 'body'>
+				| V.Form<'body' | 'name' | 'parameters', never, { readonly statements?: readonly [] }>;
 		};
 		readonly 'declaration.member.constructor.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -17071,6 +17168,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -17265,6 +17363,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -17459,6 +17558,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -17653,6 +17753,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -17847,6 +17948,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -17947,122 +18049,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.signature.extern.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly initializer: V.Read<CsharpMap, 'expression.call', 'constructor_initializer'>;
 			readonly name: V.Read<CsharpMap, 'identifier'>;
 			readonly parameters:
@@ -18072,71 +18059,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'declaration.parameter.input_output', 'parameter'>
 				| V.Read<CsharpMap, 'declaration.parameter.output', 'parameter'>
 				| V.Read<CsharpMap, 'declaration.parameter.variadic'>;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.signature.extern.public': {
@@ -18235,6 +18158,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -18429,6 +18353,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -18623,6 +18548,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -18817,6 +18743,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -19011,6 +18938,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -19111,122 +19039,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.constructor.signature.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly initializer: V.Read<CsharpMap, 'expression.call', 'constructor_initializer'>;
 			readonly name: V.Read<CsharpMap, 'identifier'>;
 			readonly parameters:
@@ -19236,71 +19049,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'declaration.parameter.input_output', 'parameter'>
 				| V.Read<CsharpMap, 'declaration.parameter.output', 'parameter'>
 				| V.Read<CsharpMap, 'declaration.parameter.variadic'>;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly $forms: V.Form<'name' | 'parameters'>;
 		};
 		readonly 'declaration.member.constructor.signature.public': {
@@ -19399,6 +19148,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -19593,6 +19343,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -19787,6 +19538,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -19973,6 +19725,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -20160,6 +19913,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -23975,6 +23729,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -24055,9 +23810,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern': {
 			readonly accessors:
@@ -24217,6 +23970,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -24297,9 +24051,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern.private': {
 			readonly accessors:
@@ -24459,6 +24211,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -24539,9 +24292,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern.private.protected': {
 			readonly accessors:
@@ -24701,6 +24452,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -24781,9 +24533,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern.protected': {
 			readonly accessors:
@@ -24943,6 +24693,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -25023,9 +24774,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern.protected.internal': {
 			readonly accessors:
@@ -25185,6 +24934,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -25265,9 +25015,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern.public': {
 			readonly accessors:
@@ -25427,6 +25175,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -25507,9 +25256,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.extern.public.internal': {
 			readonly accessors:
@@ -25669,6 +25416,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -25749,9 +25497,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.private': {
 			readonly accessors:
@@ -25911,6 +25657,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -25991,9 +25738,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.private.protected': {
 			readonly accessors:
@@ -26153,6 +25898,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -26233,9 +25979,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.protected': {
 			readonly accessors:
@@ -26395,6 +26139,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -26475,9 +26220,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.protected.internal': {
 			readonly accessors:
@@ -26637,6 +26380,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -26717,9 +26461,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.public': {
 			readonly accessors:
@@ -26879,6 +26621,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -26959,9 +26702,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.public.internal': {
 			readonly accessors:
@@ -27121,6 +26862,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -27201,9 +26943,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract': {
 			readonly accessors:
@@ -27363,6 +27103,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -27443,9 +27184,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract.private': {
 			readonly accessors:
@@ -27605,6 +27344,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -27685,9 +27425,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract.private.protected': {
 			readonly accessors:
@@ -27847,6 +27585,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -27927,9 +27666,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract.protected': {
 			readonly accessors:
@@ -28089,6 +27826,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -28169,9 +27907,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract.protected.internal': {
 			readonly accessors:
@@ -28331,6 +28067,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -28411,9 +28148,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract.public': {
 			readonly accessors:
@@ -28573,6 +28308,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -28653,9 +28389,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.index.signature.abstract.public.internal': {
 			readonly accessors:
@@ -28815,6 +28549,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -28895,9 +28630,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms:
-				| V.Form<'parameters' | 'type', 'body'>
-				| V.Form<'parameters' | 'type', never, { readonly accessors?: readonly [] }>;
+			readonly $forms: V.Form<'parameters' | 'type', 'body'> | V.Form<'body' | 'parameters' | 'type', 'accessors'>;
 		};
 		readonly 'declaration.member.method': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -28995,6 +28728,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -29255,6 +28989,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -29410,10 +29145,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -29511,6 +29250,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -29666,10 +29406,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -29767,6 +29511,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -29922,10 +29667,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -30023,6 +29772,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -30178,10 +29928,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.public': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -30279,6 +30033,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -30434,10 +30189,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -30535,6 +30294,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -30690,10 +30450,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.signature': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -30791,6 +30555,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -31045,6 +30810,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -31299,6 +31065,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -31553,6 +31320,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -31807,6 +31575,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -31967,122 +31736,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.abstract.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly bounds: V.Read<CsharpMap, 'element.predicate'>;
 			readonly interface:
 				| V.Read<CsharpMap, 'identifier'>
@@ -32149,71 +31803,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
 				| V.Form<'name' | 'returnType', 'receiver'>
@@ -32315,6 +31905,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -32569,6 +32160,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -32823,6 +32415,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -33077,6 +32670,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -33331,6 +32925,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -33585,6 +33180,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -33745,122 +33341,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.extern.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly bounds: V.Read<CsharpMap, 'element.predicate'>;
 			readonly interface:
 				| V.Read<CsharpMap, 'identifier'>
@@ -33927,71 +33408,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
 				| V.Form<'name' | 'returnType', 'receiver'>
@@ -34093,6 +33510,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -34347,6 +33765,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -34601,6 +34020,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -34855,6 +34275,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -35109,6 +34530,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -35269,122 +34691,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly bounds: V.Read<CsharpMap, 'element.predicate'>;
 			readonly interface:
 				| V.Read<CsharpMap, 'identifier'>
@@ -35451,71 +34758,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
 				| V.Form<'name' | 'returnType', 'receiver'>
@@ -35617,6 +34860,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -35871,6 +35115,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -36125,6 +35370,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -36379,6 +35625,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -36633,6 +35880,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -36887,6 +36135,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -37141,6 +36390,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -37301,122 +36551,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static.extern.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly bounds: V.Read<CsharpMap, 'element.predicate'>;
 			readonly interface:
 				| V.Read<CsharpMap, 'identifier'>
@@ -37483,71 +36618,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
 				| V.Form<'name' | 'returnType', 'receiver'>
@@ -37649,6 +36720,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -37903,6 +36975,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -38157,6 +37230,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -38411,6 +37485,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -38665,6 +37740,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -38825,122 +37901,7 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'declaration.member.method.signature.static.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
-			readonly body:
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
-				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
-				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
-				| V.Read<CsharpMap, 'expression.binary.coalesce'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
-				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
-				| V.Read<CsharpMap, 'expression.binary.logical.and'>
-				| V.Read<CsharpMap, 'expression.binary.logical.or'>
-				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
-				| V.Read<CsharpMap, 'expression.binary.shift.left'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right'>
-				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast'>
-				| V.Read<CsharpMap, 'expression.cast.conditional'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.checked'>
-				| V.Read<CsharpMap, 'expression.collection.list'>
-				| V.Read<CsharpMap, 'expression.collection.list.bare'>
-				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
-				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
-				| V.Read<CsharpMap, 'expression.collection.object'>
-				| V.Read<CsharpMap, 'expression.collection.tuple'>
-				| V.Read<CsharpMap, 'expression.comprehension.query'>
-				| V.Read<CsharpMap, 'expression.conditional'>
-				| V.Read<CsharpMap, 'expression.function'>
-				| V.Read<CsharpMap, 'expression.lambda'>
-				| V.Read<CsharpMap, 'expression.makeref'>
-				| V.Read<CsharpMap, 'expression.member'>
-				| V.Read<CsharpMap, 'expression.member.pointer'>
-				| V.Read<CsharpMap, 'expression.parenthesized'>
-				| V.Read<CsharpMap, 'expression.range.exclusive'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.reftype'>
-				| V.Read<CsharpMap, 'expression.refvalue'>
-				| V.Read<CsharpMap, 'expression.subscript'>
-				| V.Read<CsharpMap, 'expression.switch'>
-				| V.Read<CsharpMap, 'expression.throw'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.deref'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.unary.sizeof'>
-				| V.Read<CsharpMap, 'expression.unchecked'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.with'>
-				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
-				| V.Read<CsharpMap, 'literal.boolean.false'>
-				| V.Read<CsharpMap, 'literal.boolean.true'>
-				| V.Read<CsharpMap, 'literal.character'>
-				| V.Read<CsharpMap, 'literal.class'>
-				| V.Read<CsharpMap, 'literal.default'>
-				| V.Read<CsharpMap, 'literal.null'>
-				| V.Read<CsharpMap, 'literal.number.float'>
-				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
-				| V.Read<CsharpMap, 'literal.number.float.scientific'>
-				| V.Read<CsharpMap, 'literal.number.integer'>
-				| V.Read<CsharpMap, 'literal.number.integer.binary'>
-				| V.Read<CsharpMap, 'literal.number.integer.hex'>
-				| V.Read<CsharpMap, 'literal.string'>
-				| V.Read<CsharpMap, 'literal.string.bytes'>
-				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
-				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
-				| V.Read<CsharpMap, 'literal.string.raw'>
-				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
-				| 'false'
-				| 'this'
-				| 'true'
-				| V.Unmapped<'csharp:preproc_if_in_expression'>
-				| T.ConditionalAccessExpressionSubscript.Parsed
-				| T.ElementAccessExpression.Parsed
-				| T.IntegerLiteralBinary.Parsed
-				| T.IntegerLiteralHex.Parsed
-				| T.InterpolatedStringExpressionRaw.Parsed
-				| T.InterpolatedStringExpressionVerbatim.Parsed
-				| T.RawStringLiteral.Parsed
-				| T.RealLiteralLeadingPoint.Parsed
-				| T.RealLiteralPoint.Parsed
-				| T.RealLiteralScientific.Parsed
-				| T.StringLiteral.Parsed;
+			readonly body: never;
 			readonly bounds: V.Read<CsharpMap, 'element.predicate'>;
 			readonly interface:
 				| V.Read<CsharpMap, 'identifier'>
@@ -39007,71 +37968,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'var'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly statements:
-				| V.Read<CsharpMap, 'declaration.function'>
-				| V.Read<CsharpMap, 'declaration.function.signature'>
-				| V.Read<CsharpMap, 'declaration.function.signature.extern'>
-				| V.Read<CsharpMap, 'declaration.variable', 'local_declaration_statement'>
-				| V.Read<CsharpMap, 'declaration.variable.constant'>
-				| V.Read<CsharpMap, 'expression.assignment'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
-				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
-				| V.Read<CsharpMap, 'expression.await'>
-				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
-				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
-				| V.Read<CsharpMap, 'expression.call.member'>
-				| V.Read<CsharpMap, 'expression.cast.non_null'>
-				| V.Read<CsharpMap, 'expression.parenthesized', 'parenthesized_expression'>
-				| V.Read<CsharpMap, 'expression.reference'>
-				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
-				| V.Read<CsharpMap, 'expression.unary.from_end'>
-				| V.Read<CsharpMap, 'expression.unary.negation'>
-				| V.Read<CsharpMap, 'expression.unary.not'>
-				| V.Read<CsharpMap, 'expression.unary.plus'>
-				| V.Read<CsharpMap, 'expression.update.decrement'>
-				| V.Read<CsharpMap, 'expression.update.increment'>
-				| V.Read<CsharpMap, 'expression.yield'>
-				| V.Read<CsharpMap, 'statement.block'>
-				| V.Read<CsharpMap, 'statement.block.checked'>
-				| V.Read<CsharpMap, 'statement.block.unchecked'>
-				| V.Read<CsharpMap, 'statement.block.unsafe'>
-				| V.Text<CsharpMap, 'statement.break'>
-				| V.Text<CsharpMap, 'statement.continue'>
-				| V.Text<CsharpMap, 'statement.empty'>
-				| V.Read<CsharpMap, 'statement.fixed'>
-				| V.Read<CsharpMap, 'statement.goto'>
-				| V.Read<CsharpMap, 'statement.goto.case'>
-				| V.Text<CsharpMap, 'statement.goto.default'>
-				| V.Read<CsharpMap, 'statement.if'>
-				| V.Read<CsharpMap, 'statement.labeled'>
-				| V.Read<CsharpMap, 'statement.lock'>
-				| V.Read<CsharpMap, 'statement.loop.counted'>
-				| V.Read<CsharpMap, 'statement.loop.do_while'>
-				| V.Read<CsharpMap, 'statement.loop.for_each'>
-				| V.Read<CsharpMap, 'statement.loop.while'>
-				| V.Read<CsharpMap, 'statement.resource'>
-				| V.Read<CsharpMap, 'statement.return'>
-				| V.Text<CsharpMap, 'statement.return.generator'>
-				| V.Read<CsharpMap, 'statement.switch'>
-				| V.Read<CsharpMap, 'statement.throw'>
-				| V.Read<CsharpMap, 'statement.try'>
-				| ';'
-				| 'break;'
-				| 'continue;'
-				| 'goto default;'
-				| 'yield break;'
-				| V.Unmapped<'csharp:preproc_if_in_top_level'>
-				| T.LocalFunctionStatement.Parsed;
+			readonly statements: never;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
 				| V.Form<'name' | 'returnType', 'receiver'>
@@ -39173,6 +38070,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -39427,6 +38325,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -39681,6 +38580,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -39836,10 +38736,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.static.private': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -39937,6 +38841,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -40092,10 +38997,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.static.private.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -40193,6 +39102,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -40348,10 +39258,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.static.protected': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -40449,6 +39363,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -40604,10 +39519,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.static.protected.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -40705,6 +39624,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -40860,10 +39780,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.static.public': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -40961,6 +39885,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -41116,10 +40041,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.method.static.public.internal': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -41217,6 +40146,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -41372,10 +40302,14 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.LocalFunctionStatement.Parsed;
 			readonly typeParameters: V.Read<CsharpMap, 'declaration.type_parameter'>;
 			readonly $forms:
-				| V.Form<'name' | 'returnType', 'body' | 'receiver'>
-				| V.Form<'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
-				| V.Form<'name' | 'returnType', 'body', { readonly parameters: readonly [] }>
-				| V.Form<'name' | 'returnType', never, { readonly parameters: readonly []; readonly statements?: readonly [] }>;
+				| V.Form<'name' | 'returnType' | 'statements', 'body' | 'receiver'>
+				| V.Form<'body' | 'name' | 'returnType', 'receiver', { readonly statements?: readonly [] }>
+				| V.Form<'name' | 'returnType' | 'statements', 'body', { readonly parameters: readonly [] }>
+				| V.Form<
+						'body' | 'name' | 'returnType',
+						never,
+						{ readonly parameters: readonly []; readonly statements?: readonly [] }
+				  >;
 		};
 		readonly 'declaration.member.operator': {
 			readonly attributes: V.Read<CsharpMap, 'attribute'> | V.Unmapped<'csharp:preproc_if_in_attribute_list'>;
@@ -41473,6 +40407,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -41715,6 +40650,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -41960,6 +40896,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -42205,6 +41142,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -42450,6 +41388,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -42695,6 +41634,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -42940,6 +41880,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -43185,6 +42126,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -43430,6 +42372,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -43675,6 +42618,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -43920,6 +42864,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -44165,6 +43110,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -44410,6 +43356,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -44655,6 +43602,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -44900,6 +43848,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -45145,6 +44094,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -45390,6 +44340,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -45635,6 +44586,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -45877,6 +44829,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -46122,6 +45075,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -46367,6 +45321,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -46612,6 +45567,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -46857,6 +45813,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -47102,6 +46059,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -47347,6 +46305,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -47592,6 +46551,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -47837,6 +46797,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -48144,6 +47105,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -48312,6 +47274,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -48496,6 +47459,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -48664,6 +47628,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -48848,6 +47813,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -49016,6 +47982,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -49200,6 +48167,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -49368,6 +48336,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -49552,6 +48521,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -49720,6 +48690,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -49904,6 +48875,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -50072,6 +49044,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -50256,6 +49229,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -50424,6 +49398,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -50608,6 +49583,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -50776,6 +49752,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -50960,6 +49937,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -51128,6 +50106,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -51312,6 +50291,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -51480,6 +50460,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -51664,6 +50645,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -51832,6 +50814,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -52016,6 +50999,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -52184,6 +51168,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -52368,6 +51353,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -52536,6 +51522,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -52720,6 +51707,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -52888,6 +51876,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -53072,6 +52061,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -53240,6 +52230,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -53424,6 +52415,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -53592,6 +52584,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -53776,6 +52769,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -53944,6 +52938,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -54128,6 +53123,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -54296,6 +53292,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -54480,6 +53477,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -54648,6 +53646,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -54832,6 +53831,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -55000,6 +54000,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -55184,6 +54185,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -55352,6 +54354,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -55757,6 +54760,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -55977,6 +54981,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -56197,6 +55202,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -56364,6 +55370,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -56584,6 +55591,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -70812,6 +69820,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -70977,6 +69986,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71021,7 +70031,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Form<'name' | 'type', 'declarators' | 'length' | 'value'>
 				| V.Form<'name', 'declarators' | 'type'>;
 			readonly $arms: {
-				readonly foreach_statement_initializer_arm: V.Form<'name' | 'type', 'declarators' | 'length' | 'value'>;
+				readonly foreach_variable_declaration: V.Form<'name' | 'type', 'declarators' | 'length' | 'value'>;
 				readonly local_declaration_statement:
 					| V.Form<'type', 'length' | 'name' | 'value', { readonly declarators: readonly [] }>
 					| V.Form<
@@ -71212,6 +70222,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71331,6 +70342,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71450,6 +70462,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71570,6 +70583,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71748,6 +70762,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71868,6 +70883,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -71988,6 +71004,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72105,6 +71122,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72225,6 +71243,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72342,6 +71361,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72462,6 +71482,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72579,6 +71600,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72699,6 +71721,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72816,6 +71839,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -72936,6 +71960,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73053,6 +72078,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73173,6 +72199,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73290,6 +72317,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73410,6 +72438,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73527,6 +72556,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73647,6 +72677,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73764,6 +72795,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -73884,6 +72916,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74001,6 +73034,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74121,6 +73155,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74238,6 +73273,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74358,6 +73394,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74475,6 +73512,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74595,6 +73633,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74712,6 +73751,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74832,6 +73872,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -74949,6 +73990,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75068,6 +74110,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75187,6 +74230,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75303,6 +74347,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75421,6 +74466,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75537,6 +74583,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75656,6 +74703,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75772,6 +74820,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -75891,6 +74940,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76007,6 +75057,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76126,6 +75177,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76242,6 +75294,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76361,6 +75414,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76477,6 +75531,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76596,6 +75651,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76712,6 +75768,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76831,6 +75888,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -76947,6 +76005,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77066,6 +76125,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77182,6 +76242,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77301,6 +76362,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77417,6 +76479,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77536,6 +76599,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77652,6 +76716,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77771,6 +76836,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -77887,6 +76953,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78006,6 +77073,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78122,6 +77190,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78241,6 +77310,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78357,6 +77427,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78476,6 +77547,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78592,6 +77664,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78711,6 +77784,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78827,6 +77901,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -78946,6 +78021,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79062,6 +78138,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79181,6 +78258,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79297,6 +78375,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79416,6 +78495,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79534,6 +78614,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79550,7 +78631,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.collection.list'>
 				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
@@ -79708,6 +78789,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79824,6 +78906,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -79943,6 +79026,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80059,6 +79143,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80178,6 +79263,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80294,6 +79380,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80418,6 +79505,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80479,12 +79567,12 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.raw'>
 				| V.Read<CsharpMap, 'literal.string.verbatim'>
-				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| 'base'
 				| 'false'
 				| 'this'
@@ -80500,8 +79588,54 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralPoint.Parsed
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
+			readonly typeArguments:
+				| V.Read<CsharpMap, 'identifier'>
+				| V.Read<CsharpMap, 'identifier.qualified'>
+				| V.Read<CsharpMap, 'identifier.qualified.alias'>
+				| V.Read<CsharpMap, 'type.expression.collection.list'>
+				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
+				| V.Read<CsharpMap, 'type.expression.function.pointer'>
+				| V.Read<CsharpMap, 'type.expression.instantiation'>
+				| V.Read<CsharpMap, 'type.expression.instantiation.nullable'>
+				| V.Read<CsharpMap, 'type.expression.reference'>
+				| V.Read<CsharpMap, 'type.expression.reference.raw'>
+				| V.Text<CsharpMap, 'type.inferred'>
+				| V.Text<CsharpMap, 'type.primitive.boolean'>
+				| V.Text<CsharpMap, 'type.primitive.character'>
+				| V.Text<CsharpMap, 'type.primitive.decimal'>
+				| V.Text<CsharpMap, 'type.primitive.floating.float32'>
+				| V.Text<CsharpMap, 'type.primitive.floating.float64'>
+				| V.Text<CsharpMap, 'type.primitive.integral.int16'>
+				| V.Text<CsharpMap, 'type.primitive.integral.int32'>
+				| V.Text<CsharpMap, 'type.primitive.integral.int64'>
+				| V.Text<CsharpMap, 'type.primitive.integral.int8'>
+				| V.Text<CsharpMap, 'type.primitive.integral.size'>
+				| V.Text<CsharpMap, 'type.primitive.object'>
+				| V.Text<CsharpMap, 'type.primitive.string'>
+				| V.Text<CsharpMap, 'type.primitive.void'>
+				| V.Read<CsharpMap, 'type.scoped'>
+				| 'bool'
+				| 'byte'
+				| 'char'
+				| 'decimal'
+				| 'double'
+				| 'float'
+				| 'int'
+				| 'long'
+				| 'nint'
+				| 'nuint'
+				| 'object'
+				| 'sbyte'
+				| 'short'
+				| 'string'
+				| 'uint'
+				| 'ulong'
+				| 'ushort'
+				| 'var'
+				| 'void'
+				| T.FunctionPointerType.Parsed;
 			readonly $forms:
-				| V.Form<'arguments', never, { readonly callee: 'base' | 'this' }>
+				| V.Form<'arguments', 'typeArguments', { readonly callee: 'base' | 'this' }>
 				| V.Form<
 						'arguments',
 						never,
@@ -80545,12 +79679,12 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.raw'>
 								| V.Read<CsharpMap, 'literal.string.verbatim'>
-								| V.Read<CsharpMap, 'type.expression.instantiation'>
 								| 'base'
 								| 'false'
 								| 'this'
@@ -80569,7 +79703,7 @@ export interface CsharpMap extends V.GrammarMap {
 						}
 				  >;
 			readonly $arms: {
-				readonly constructor_initializer: V.Form<'arguments', never, { readonly callee: 'base' | 'this' }>;
+				readonly constructor_initializer: V.Form<'arguments', 'typeArguments', { readonly callee: 'base' | 'this' }>;
 				readonly invocation_expression: V.Form<
 					'arguments',
 					never,
@@ -80613,12 +79747,12 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.raw'>
 							| V.Read<CsharpMap, 'literal.string.verbatim'>
-							| V.Read<CsharpMap, 'type.expression.instantiation'>
 							| 'base'
 							| 'false'
 							| 'this'
@@ -80738,6 +79872,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80900,6 +80035,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -80922,6 +80058,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralPoint.Parsed
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
+			readonly typeArguments: never;
 			readonly $forms:
 				| V.Form<
 						'arguments',
@@ -80989,7 +80126,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly $arms: {
 				readonly object_creation_expression: V.Form<
 					never,
-					never,
+					'typeArguments',
 					{
 						readonly callee:
 							| V.Read<CsharpMap, 'identifier'>
@@ -81041,7 +80178,7 @@ export interface CsharpMap extends V.GrammarMap {
 				>;
 				readonly primary_constructor_base_type: V.Form<
 					'arguments',
-					'initializers',
+					'initializers' | 'typeArguments',
 					{
 						readonly callee:
 							| V.Read<CsharpMap, 'identifier'>
@@ -81152,6 +80289,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -81268,6 +80406,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -81290,6 +80429,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralPoint.Parsed
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
+			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments'>;
 		};
 		readonly 'expression.call.member': {
@@ -81392,6 +80532,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -81415,6 +80556,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
 			readonly callee: V.Read<CsharpMap, 'expression.member'> | V.Read<CsharpMap, 'expression.member.pointer'>;
+			readonly typeArguments: never;
 			readonly $forms: V.Form<'arguments' | 'callee'>;
 		};
 		readonly 'expression.cast': {
@@ -81512,6 +80654,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -81677,6 +80820,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -81788,6 +80932,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -81907,6 +81052,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82027,6 +81173,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82143,6 +81290,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82153,6 +81301,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'false'
 				| 'this'
 				| 'true'
+				| null
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
@@ -82304,6 +81453,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82424,6 +81574,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82540,6 +81691,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82550,6 +81702,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'false'
 				| 'this'
 				| 'true'
+				| null
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
@@ -82660,6 +81813,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82776,6 +81930,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -82786,6 +81941,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'false'
 				| 'this'
 				| 'true'
+				| null
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
@@ -82938,6 +82094,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83061,6 +82218,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83181,6 +82339,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83307,6 +82466,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83423,6 +82583,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83539,6 +82700,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83782,6 +82944,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -83898,6 +83061,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84025,6 +83189,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84265,6 +83430,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84331,6 +83497,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84430,6 +83597,7 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84497,6 +83665,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84647,6 +83816,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84781,6 +83951,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84896,6 +84067,7 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -84987,6 +84159,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85102,6 +84275,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85220,6 +84394,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85339,6 +84514,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85504,6 +84680,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85628,6 +84805,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85690,6 +84868,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85813,6 +84992,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -85933,6 +85113,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86052,6 +85233,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86171,6 +85353,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86289,6 +85472,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86363,6 +85547,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86481,6 +85666,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86600,6 +85786,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86719,6 +85906,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -86838,6 +86026,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87006,6 +86195,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87125,6 +86315,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87243,6 +86434,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87311,6 +86503,7 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87431,6 +86624,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87499,6 +86693,7 @@ export interface CsharpMap extends V.GrammarMap {
 							| V.Read<CsharpMap, 'literal.string'>
 							| V.Read<CsharpMap, 'literal.string.bytes'>
 							| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+							| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 							| V.Read<CsharpMap, 'literal.string.interpolated'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 							| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87620,6 +86815,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87739,6 +86935,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -87923,9 +87120,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly $text: PortableTexts['identifier.super'];
 		};
 		readonly 'literal.character': {
-			readonly content:
-				| V.Structure<CsharpMap, 'literal.string.escape'>
-				| V.Structure<CsharpMap, 'literal.string.text', 'character_literal_content'>;
+			readonly content: V.Read<CsharpMap, 'literal.string.escape'> | string;
 			readonly $forms: V.Form<'content'>;
 		};
 		readonly 'literal.class': {
@@ -88092,13 +87287,9 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly elements: never;
 			readonly $forms: V.Form<'$value'>;
 			readonly $arms: {
-				readonly character_literal_content: V.Form<'$value', 'elements'>;
 				readonly string_content: V.Form<'$value', 'elements'>;
 				readonly string_literal_content: V.Form<'$value', 'elements'>;
 			};
-		};
-		readonly 'literal.string.verbatim': {
-			readonly $forms: V.Form<'$value'>;
 		};
 		readonly 'pattern.declaration.variable': {
 			readonly name:
@@ -88244,6 +87435,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -88260,7 +87452,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -88377,6 +87569,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -88493,6 +87686,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -88509,7 +87703,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -88626,6 +87820,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -88745,6 +87940,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -88864,6 +88060,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -88983,6 +88180,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89102,6 +88300,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89118,7 +88317,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -89235,6 +88434,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89251,7 +88451,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -89368,6 +88568,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89385,7 +88586,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -89499,6 +88700,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89516,7 +88718,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -89681,6 +88883,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89697,7 +88900,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 								| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 								| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-								| V.Read<CsharpMap, 'pattern.type'>
+								| V.Read<CsharpMap, 'pattern.instanceof'>
 								| V.Text<CsharpMap, 'pattern.wildcard'>
 								| V.Read<CsharpMap, 'type.expression.instantiation'>
 								| '_'
@@ -89821,6 +89024,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89838,7 +89042,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 								| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 								| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-								| V.Read<CsharpMap, 'pattern.type'>
+								| V.Read<CsharpMap, 'pattern.instanceof'>
 								| V.Text<CsharpMap, 'pattern.wildcard'>
 								| V.Read<CsharpMap, 'type.expression.instantiation'>
 								| '_'
@@ -89860,7 +89064,8 @@ export interface CsharpMap extends V.GrammarMap {
 								| T.StringLiteral.Parsed
 							)[];
 						}
-				  >;
+				  >
+				| V.Form<'fields', 'arguments'>;
 		};
 		readonly 'pattern.expression.collection.list': {
 			readonly elements:
@@ -89957,6 +89162,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -89974,7 +89180,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -90117,6 +89323,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -90133,7 +89340,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -90250,6 +89457,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -90266,7 +89474,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'pattern.expression.collection.list'>
 				| V.Read<CsharpMap, 'pattern.expression.parenthesized'>
 				| V.Read<CsharpMap, 'pattern.expression.unary.not'>
-				| V.Read<CsharpMap, 'pattern.type'>
+				| V.Read<CsharpMap, 'pattern.instanceof'>
 				| V.Text<CsharpMap, 'pattern.wildcard'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
 				| '_'
@@ -90288,7 +89496,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.StringLiteral.Parsed;
 			readonly $forms: V.Form<'argument'>;
 		};
-		readonly 'pattern.type': {
+		readonly 'pattern.instanceof': {
 			readonly type:
 				| V.Read<CsharpMap, 'identifier'>
 				| V.Read<CsharpMap, 'identifier.qualified'>
@@ -90785,6 +89993,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -90972,6 +90181,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -91296,6 +90506,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -91415,6 +90626,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -91531,6 +90743,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -91648,6 +90861,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -91832,6 +91046,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92016,6 +91231,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92104,7 +91320,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 			readonly target:
-				| V.Read<CsharpMap, 'declaration.variable', 'foreach_statement_initializer_arm'>
+				| V.Read<CsharpMap, 'declaration.variable', 'foreach_variable_declaration'>
 				| V.Read<CsharpMap, 'expression.assignment'>
 				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
 				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
@@ -92198,6 +91414,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92317,6 +91534,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92502,6 +91720,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92686,6 +91905,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92808,6 +92028,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -92831,9 +92052,9 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
 			readonly $forms:
-				| V.Form<never, never, { readonly value: V.Read<CsharpMap, 'expression.collection.tuple'> }>
+				| V.Form<'cases', never, { readonly value: V.Read<CsharpMap, 'expression.collection.tuple'> }>
 				| V.Form<
-						never,
+						'cases',
 						never,
 						{
 							readonly value:
@@ -92930,6 +92151,7 @@ export interface CsharpMap extends V.GrammarMap {
 								| V.Read<CsharpMap, 'literal.string'>
 								| V.Read<CsharpMap, 'literal.string.bytes'>
 								| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+								| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 								| V.Read<CsharpMap, 'literal.string.interpolated'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 								| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -93050,6 +92272,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -93393,6 +92616,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string'>
 				| V.Read<CsharpMap, 'literal.string.bytes'>
 				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
 				| V.Read<CsharpMap, 'literal.string.interpolated'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
 				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
@@ -93796,7 +93020,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'clause.bounds.value_type': TSKindId.TypeParameterConstraintStruct;
 			readonly 'clause.case.label.default': TSKindId.DefaultSwitchLabel;
 			readonly 'clause.case.match': TSKindId.SwitchExpressionArm;
-			readonly 'clause.case.switch': TSKindId.SwitchSection;
+			readonly 'clause.case.switch': TSKindId.SwitchSectionCase | TSKindId.SwitchSectionDefault;
 			readonly 'clause.catch': TSKindId.CatchClause;
 			readonly 'clause.comprehension.for': TSKindId.FromClause;
 			readonly 'clause.comprehension.group': TSKindId.GroupClause;
@@ -94140,7 +93364,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'declaration.type.struct.record.public.internal': TSKindId.RecordDeclarationStruct;
 			readonly 'declaration.type_parameter': TSKindId.TypeParameter;
 			readonly 'declaration.variable':
-				| TSKindId.ForeachStatementInitializerArm
+				| TSKindId.ForeachVariableDeclaration
 				| TSKindId.LocalDeclarationStatement
 				| TSKindId.UsingVariableDeclaration
 				| TSKindId.UsingVariableDeclarator
@@ -94248,7 +93472,12 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'identifier.super': TSKindId.BaseKeyword;
 			readonly 'literal.boolean.false': TSKindId.FalseKeyword;
 			readonly 'literal.boolean.true': TSKindId.TrueKeyword;
-			readonly 'literal.character': TSKindId.CharacterLiteral;
+			readonly 'literal.character':
+				| TSKindId.CharacterLiteralEscapedHex
+				| TSKindId.CharacterLiteralEscapedSimple
+				| TSKindId.CharacterLiteralEscapedUnicodeFixed
+				| TSKindId.CharacterLiteralEscapedUnicodeWide
+				| TSKindId.CharacterLiteralPlain;
 			readonly 'literal.class': TSKindId.TypeofExpression;
 			readonly 'literal.default': TSKindId.DefaultExpression;
 			readonly 'literal.null': TSKindId.NullLiteral;
@@ -94261,6 +93490,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'literal.string': TSKindId.StringLiteral;
 			readonly 'literal.string.bytes': TSKindId.StringLiteral;
 			readonly 'literal.string.bytes.raw': TSKindId.RawStringLiteral;
+			readonly 'literal.string.bytes.verbatim': TSKindId.VerbatimStringLiteralBytes;
 			readonly 'literal.string.escape':
 				| TSKindId.EscapeSequenceArm1
 				| TSKindId.EscapeSequenceArm2
@@ -94271,11 +93501,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'literal.string.interpolated.verbatim': TSKindId.InterpolatedStringExpressionVerbatim;
 			readonly 'literal.string.raw': TSKindId.RawStringLiteral;
 			readonly 'literal.string.text':
-				| TSKindId.CharacterLiteralContent
 				| TSKindId.RawStringContent
 				| TSKindId.StringContent
 				| TSKindId.StringLiteralContent;
-			readonly 'literal.string.verbatim': TSKindId.VerbatimStringLiteral;
+			readonly 'literal.string.verbatim': TSKindId.VerbatimStringLiteralText;
 			readonly 'pattern.declaration.variable': TSKindId.DeclarationPattern | TSKindId.VarPattern;
 			readonly 'pattern.element.spread': TSKindId.SlicePattern;
 			readonly 'pattern.element.struct.field': TSKindId.Subpattern;
@@ -94292,7 +93521,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'pattern.expression.collection.tuple': TSKindId.ParenthesizedVariableDesignation | TSKindId.TuplePattern;
 			readonly 'pattern.expression.parenthesized': TSKindId.ParenthesizedPattern;
 			readonly 'pattern.expression.unary.not': TSKindId.NegatedPattern;
-			readonly 'pattern.type': TSKindId.TypePattern;
+			readonly 'pattern.instanceof': TSKindId.TypePattern;
 			readonly 'pattern.wildcard': TSKindId.Discard;
 			readonly 'statement.block': TSKindId.Block;
 			readonly 'statement.block.checked': TSKindId.CheckedStatement;
@@ -96089,6 +95318,7 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'literal.string': never;
 		readonly 'literal.string.bytes': never;
 		readonly 'literal.string.bytes.raw': never;
+		readonly 'literal.string.bytes.verbatim': never;
 		readonly 'literal.string.escape': never;
 		readonly 'literal.string.interpolated': never;
 		readonly 'literal.string.interpolated.raw': never;
@@ -96110,7 +95340,7 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'pattern.expression.collection.tuple': never;
 		readonly 'pattern.expression.parenthesized': never;
 		readonly 'pattern.expression.unary.not': never;
-		readonly 'pattern.type': never;
+		readonly 'pattern.instanceof': never;
 		readonly 'pattern.wildcard': never;
 		readonly 'statement.block': never;
 		readonly 'statement.block.checked': never;
@@ -97168,6 +96398,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97267,6 +96498,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97369,6 +96601,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97468,6 +96701,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97566,6 +96800,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97666,6 +96901,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97769,6 +97005,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -97802,7 +97039,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -97855,13 +97092,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly value: {
@@ -97953,6 +97190,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98051,6 +97289,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98084,7 +97323,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -98137,13 +97376,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly statements: {
@@ -98291,6 +97530,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98455,6 +97695,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98565,6 +97806,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98661,6 +97903,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98759,6 +98002,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98858,6 +98102,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -98963,6 +98208,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -99059,6 +98305,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -99155,6 +98402,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -99265,6 +98513,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -99475,6 +98724,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -99647,6 +98897,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -99819,6 +99070,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100005,6 +99257,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100157,6 +99410,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100309,6 +99563,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100461,6 +99716,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100613,6 +99869,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100765,6 +100022,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -100917,6 +100175,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101069,6 +100328,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101221,6 +100481,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101373,6 +100634,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101525,6 +100787,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101677,6 +100940,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101829,6 +101093,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -101981,6 +101246,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -102133,6 +101399,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -102285,6 +101552,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -102437,6 +101705,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -102589,6 +101858,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -102741,6 +102011,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -102893,6 +102164,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103045,6 +102317,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103197,6 +102470,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103349,6 +102623,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103501,6 +102776,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103653,6 +102929,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103805,6 +103082,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -103957,6 +103235,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -104109,6 +103388,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -104261,6 +103541,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -104413,6 +103694,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -104565,6 +103847,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -104717,6 +104000,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -104869,6 +104153,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105021,6 +104306,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105173,6 +104459,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105325,6 +104612,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105477,6 +104765,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105629,6 +104918,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105781,6 +105071,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -105933,6 +105224,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106085,6 +105377,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106237,6 +105530,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106389,6 +105683,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106541,6 +105836,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106693,6 +105989,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106845,6 +106142,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -106997,6 +106295,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -107149,6 +106448,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -107301,6 +106601,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -107453,6 +106754,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -107605,6 +106907,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -107757,6 +107060,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -107909,6 +107213,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108061,6 +107366,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108213,6 +107519,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108365,6 +107672,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108517,6 +107825,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108669,6 +107978,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108821,6 +108131,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -108973,6 +108284,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -109125,6 +108437,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -109285,6 +108598,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -109445,6 +108759,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -109605,6 +108920,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -109765,6 +109081,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -109925,6 +109242,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110085,6 +109403,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110245,6 +109564,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110405,6 +109725,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110565,6 +109886,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110725,6 +110047,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110885,6 +110208,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -110956,102 +110280,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.constructor.signature.extern.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -111059,60 +110287,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.parameter.input_output': 'input_output';
 				readonly 'declaration.parameter.output': 'output';
 				readonly 'declaration.parameter.variadic': 'variadic';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.constructor.signature.extern.public': {
@@ -111205,6 +110379,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -111365,6 +110540,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -111525,6 +110701,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -111685,6 +110862,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -111845,6 +111023,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -111916,102 +111095,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.constructor.signature.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly parameters: {
 				readonly 'declaration.parameter': 'parameter';
 				readonly 'declaration.parameter.input': 'input';
@@ -112019,60 +111102,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'declaration.parameter.input_output': 'input_output';
 				readonly 'declaration.parameter.output': 'output';
 				readonly 'declaration.parameter.variadic': 'variadic';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.constructor.signature.public': {
@@ -112165,6 +111194,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -112325,6 +111355,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -112485,6 +111516,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -112637,6 +111669,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -112789,6 +111822,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -114944,6 +113978,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -115129,6 +114164,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -115314,6 +114350,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -115499,6 +114536,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -115684,6 +114722,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -115869,6 +114908,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -116054,6 +115094,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -116239,6 +115280,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -116424,6 +115466,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -116609,6 +115652,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -116794,6 +115838,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -116979,6 +116024,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -117164,6 +116210,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -117349,6 +116396,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -117534,6 +116582,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -117719,6 +116768,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -117904,6 +116954,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -118089,6 +117140,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -118274,6 +117326,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -118459,6 +117512,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -118644,6 +117698,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -118767,6 +117822,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -118951,6 +118007,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -119135,6 +118192,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -119319,6 +118377,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -119503,6 +118562,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -119687,6 +118747,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -119871,6 +118932,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -120055,6 +119117,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -120239,6 +119302,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -120423,6 +119487,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -120607,6 +119672,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -120791,6 +119857,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -120886,102 +119953,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
@@ -121013,60 +119984,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.scoped': 'scoped';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.method.signature.abstract.public': {
@@ -121159,6 +120076,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -121343,6 +120261,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -121527,6 +120446,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -121711,6 +120631,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -121895,6 +120816,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -122079,6 +121001,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -122174,102 +121097,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.extern.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
@@ -122301,60 +121128,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.scoped': 'scoped';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.method.signature.extern.public': {
@@ -122447,6 +121220,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -122631,6 +121405,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -122815,6 +121590,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -122999,6 +121775,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -123183,6 +121960,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -123278,102 +122056,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
@@ -123405,60 +122087,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.scoped': 'scoped';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.method.signature.public': {
@@ -123551,6 +122179,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -123735,6 +122364,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -123919,6 +122549,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -124103,6 +122734,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -124287,6 +122919,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -124471,6 +123104,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -124655,6 +123289,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -124750,102 +123385,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.static.extern.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
@@ -124877,60 +123416,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.scoped': 'scoped';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.extern.public': {
@@ -125023,6 +123508,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -125207,6 +123693,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -125391,6 +123878,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -125575,6 +124063,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -125759,6 +124248,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -125854,102 +124344,6 @@ export interface CsharpMap extends V.GrammarMap {
 			};
 		};
 		readonly 'declaration.member.method.signature.static.protected.internal': {
-			readonly body: {
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'compound.add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
-				readonly 'expression.assignment.compound.divide': 'compound.divide';
-				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
-				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
-				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
-				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
-				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
-				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
-				readonly 'expression.binary.bitwise.and': 'bitwise.and';
-				readonly 'expression.binary.bitwise.or': 'bitwise.or';
-				readonly 'expression.binary.bitwise.xor': 'xor';
-				readonly 'expression.binary.coalesce': 'binary.coalesce';
-				readonly 'expression.binary.comparison.equal': 'equal';
-				readonly 'expression.binary.comparison.greater': 'greater';
-				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
-				readonly 'expression.binary.comparison.less': 'less';
-				readonly 'expression.binary.comparison.less_equal': 'less_equal';
-				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.logical.and': 'logical.and';
-				readonly 'expression.binary.logical.or': 'logical.or';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
-				readonly 'expression.binary.shift.left': 'left';
-				readonly 'expression.binary.shift.right': 'right';
-				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.construct.inferred': 'construct.inferred';
-				readonly 'expression.call.member': 'call.member';
-				readonly 'expression.cast': 'cast';
-				readonly 'expression.cast.conditional': 'cast.conditional';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.checked': 'checked';
-				readonly 'expression.collection.list': 'list';
-				readonly 'expression.collection.list.bare': 'bare';
-				readonly 'expression.collection.list.inferred': 'list.inferred';
-				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
-				readonly 'expression.collection.object': 'object';
-				readonly 'expression.collection.tuple': 'tuple';
-				readonly 'expression.comprehension.query': 'query';
-				readonly 'expression.function': 'function';
-				readonly 'expression.lambda': 'lambda';
-				readonly 'expression.makeref': 'makeref';
-				readonly 'expression.member.pointer': 'pointer';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.range.exclusive': 'exclusive';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.reftype': 'reftype';
-				readonly 'expression.refvalue': 'refvalue';
-				readonly 'expression.subscript': 'subscript';
-				readonly 'expression.switch': 'switch';
-				readonly 'expression.throw': 'throw';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.deref': 'deref';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.unary.sizeof': 'sizeof';
-				readonly 'expression.unchecked': 'unchecked';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.with': 'with';
-				readonly 'literal.boolean.false': 'false';
-				readonly 'literal.boolean.true': 'true';
-				readonly 'literal.character': 'character';
-				readonly 'literal.class': 'class';
-				readonly 'literal.default': 'default';
-				readonly 'literal.null': 'null';
-				readonly 'literal.number.float': 'float';
-				readonly 'literal.number.float.leading_point': 'leading_point';
-				readonly 'literal.number.float.scientific': 'scientific';
-				readonly 'literal.number.integer': 'integer';
-				readonly 'literal.number.integer.binary': 'binary';
-				readonly 'literal.number.integer.hex': 'hex';
-				readonly 'literal.string': 'string';
-				readonly 'literal.string.bytes': 'bytes';
-				readonly 'literal.string.bytes.raw': 'bytes.raw';
-				readonly 'literal.string.interpolated': 'interpolated';
-				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
-				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
-				readonly 'literal.string.raw': 'string.raw';
-				readonly 'literal.string.verbatim': 'string.verbatim';
-				readonly 'type.expression.instantiation': 'instantiation';
-			};
 			readonly interface: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
@@ -125981,60 +124375,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'type.expression.reference': 'reference';
 				readonly 'type.expression.reference.raw': 'raw';
 				readonly 'type.scoped': 'scoped';
-			};
-			readonly statements: {
-				readonly 'declaration.function': 'function';
-				readonly 'declaration.function.signature': 'signature';
-				readonly 'declaration.function.signature.extern': 'extern';
-				readonly 'declaration.variable': 'variable';
-				readonly 'declaration.variable.constant': 'constant';
-				readonly 'expression.assignment': 'assignment';
-				readonly 'expression.assignment.compound.add': 'add';
-				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
-				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
-				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
-				readonly 'expression.assignment.compound.coalesce': 'coalesce';
-				readonly 'expression.assignment.compound.divide': 'divide';
-				readonly 'expression.assignment.compound.modulo': 'modulo';
-				readonly 'expression.assignment.compound.multiply': 'multiply';
-				readonly 'expression.assignment.compound.shift_left': 'shift_left';
-				readonly 'expression.assignment.compound.shift_right': 'shift_right';
-				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
-				readonly 'expression.assignment.compound.subtract': 'subtract';
-				readonly 'expression.await': 'await';
-				readonly 'expression.call': 'call';
-				readonly 'expression.call.construct': 'construct';
-				readonly 'expression.call.member': 'member';
-				readonly 'expression.cast.non_null': 'non_null';
-				readonly 'expression.parenthesized': 'parenthesized';
-				readonly 'expression.reference': 'reference';
-				readonly 'expression.unary.bitwise_not': 'bitwise_not';
-				readonly 'expression.unary.from_end': 'from_end';
-				readonly 'expression.unary.negation': 'negation';
-				readonly 'expression.unary.not': 'not';
-				readonly 'expression.unary.plus': 'plus';
-				readonly 'expression.update.decrement': 'decrement';
-				readonly 'expression.update.increment': 'increment';
-				readonly 'expression.yield': 'yield';
-				readonly 'statement.block': 'block';
-				readonly 'statement.block.checked': 'checked';
-				readonly 'statement.block.unchecked': 'unchecked';
-				readonly 'statement.block.unsafe': 'unsafe';
-				readonly 'statement.fixed': 'fixed';
-				readonly 'statement.goto': 'goto';
-				readonly 'statement.goto.case': 'case';
-				readonly 'statement.if': 'if';
-				readonly 'statement.labeled': 'labeled';
-				readonly 'statement.lock': 'lock';
-				readonly 'statement.loop.counted': 'counted';
-				readonly 'statement.loop.do_while': 'do_while';
-				readonly 'statement.loop.for_each': 'for_each';
-				readonly 'statement.loop.while': 'while';
-				readonly 'statement.resource': 'resource';
-				readonly 'statement.return': 'return';
-				readonly 'statement.switch': 'switch';
-				readonly 'statement.throw': 'throw';
-				readonly 'statement.try': 'try';
 			};
 		};
 		readonly 'declaration.member.method.signature.static.public': {
@@ -126127,6 +124467,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -126311,6 +124652,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -126495,6 +124837,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -126679,6 +125022,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -126863,6 +125207,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -127047,6 +125392,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -127231,6 +125577,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -127415,6 +125762,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -127599,6 +125947,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -127783,6 +126132,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -127960,6 +126310,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -128137,6 +126488,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -128314,6 +126666,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -128491,6 +126844,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -128668,6 +127022,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -128845,6 +127200,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -129022,6 +127378,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -129199,6 +127556,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -129376,6 +127734,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -129553,6 +127912,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -129730,6 +128090,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -129907,6 +128268,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -130084,6 +128446,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -130261,6 +128624,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -130438,6 +128802,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -130615,6 +128980,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -130792,6 +129158,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -130969,6 +129336,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -131146,6 +129514,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -131323,6 +129692,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -131500,6 +129870,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -131677,6 +130048,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -131854,6 +130226,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -132031,6 +130404,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -132208,6 +130582,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -132385,6 +130760,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -132624,6 +131000,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -132737,6 +131114,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -132897,6 +131275,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133010,6 +131389,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133170,6 +131550,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133283,6 +131664,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133443,6 +131825,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133556,6 +131939,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133716,6 +132100,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133829,6 +132214,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -133989,6 +132375,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134102,6 +132489,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134262,6 +132650,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134375,6 +132764,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134535,6 +132925,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134648,6 +133039,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134808,6 +133200,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -134921,6 +133314,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135081,6 +133475,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135194,6 +133589,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135354,6 +133750,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135467,6 +133864,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135627,6 +134025,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135740,6 +134139,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -135900,6 +134300,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136013,6 +134414,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136173,6 +134575,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136286,6 +134689,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136446,6 +134850,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136559,6 +134964,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136719,6 +135125,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136832,6 +135239,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -136992,6 +135400,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137105,6 +135514,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137265,6 +135675,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137378,6 +135789,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137538,6 +135950,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137651,6 +136064,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137811,6 +136225,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -137924,6 +136339,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138084,6 +136500,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138197,6 +136614,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138557,6 +136975,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138667,6 +137086,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138777,6 +137197,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138887,6 +137308,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -138997,6 +137419,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150198,6 +148621,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150307,6 +148731,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150419,6 +148844,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150517,6 +148943,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150615,6 +149042,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150713,6 +149141,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150826,6 +149255,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -150924,6 +149354,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151023,6 +149454,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151119,6 +149551,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151218,6 +149651,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151314,6 +149748,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151413,6 +149848,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151509,6 +149945,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151608,6 +150045,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151704,6 +150142,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151803,6 +150242,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151899,6 +150339,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -151998,6 +150439,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152094,6 +150536,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152193,6 +150636,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152289,6 +150733,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152388,6 +150833,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152484,6 +150930,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152583,6 +151030,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152679,6 +151127,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152778,6 +151227,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152874,6 +151324,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -152973,6 +151424,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153069,6 +151521,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153168,6 +151621,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153264,6 +151718,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153363,6 +151818,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153459,6 +151915,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153557,6 +152014,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153655,6 +152113,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153751,6 +152210,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153849,6 +152309,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -153945,6 +152406,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154043,6 +152505,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154139,6 +152602,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154237,6 +152701,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154333,6 +152798,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154431,6 +152897,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154527,6 +152994,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154625,6 +153093,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154721,6 +153190,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154819,6 +153289,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -154915,6 +153386,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155013,6 +153485,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155109,6 +153582,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155207,6 +153681,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155303,6 +153778,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155401,6 +153877,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155497,6 +153974,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155595,6 +154073,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155691,6 +154170,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155789,6 +154269,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155885,6 +154366,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -155983,6 +154465,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156079,6 +154562,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156177,6 +154661,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156273,6 +154758,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156371,6 +154857,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156467,6 +154954,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156565,6 +155053,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156661,6 +155150,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156759,6 +155249,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156855,6 +155346,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -156953,6 +155445,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157049,6 +155542,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157147,6 +155641,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157180,7 +155675,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -157233,13 +155728,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.function.pointer': 'function.pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
 				readonly 'type.expression.instantiation.nullable': 'nullable';
@@ -157337,6 +155832,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157433,6 +155929,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157531,6 +156028,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157627,6 +156125,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157725,6 +156224,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157821,6 +156321,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157924,6 +156425,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -157968,12 +156470,24 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
+			};
+			readonly typeArguments: {
+				readonly 'identifier.qualified': 'qualified';
+				readonly 'identifier.qualified.alias': 'alias';
+				readonly 'type.expression.collection.list': 'list';
+				readonly 'type.expression.collection.tuple': 'tuple';
+				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
+				readonly 'type.expression.instantiation.nullable': 'nullable';
+				readonly 'type.expression.reference': 'reference';
+				readonly 'type.expression.reference.raw': 'raw';
+				readonly 'type.scoped': 'scoped';
 			};
 		};
 		readonly 'expression.call.construct': {
@@ -158071,6 +156585,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158179,6 +156694,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158282,6 +156798,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158378,6 +156895,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158481,6 +156999,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158580,6 +157099,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158690,6 +157210,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158749,6 +157270,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158847,6 +157369,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -158946,6 +157469,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159042,6 +157566,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159150,6 +157675,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159248,6 +157774,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159344,6 +157871,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159442,6 +157970,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159538,6 +158067,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159647,6 +158177,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159750,6 +158281,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159849,6 +158381,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -159954,6 +158487,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160050,6 +158584,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160146,6 +158681,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160322,6 +158858,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160418,6 +158955,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160516,6 +159054,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160688,6 +159227,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160736,6 +159276,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160785,6 +159326,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160884,6 +159426,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -160940,6 +159483,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161036,6 +159580,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161134,6 +159679,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161232,6 +159778,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161342,6 +159889,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161445,6 +159993,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161490,6 +160039,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161593,6 +160143,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161691,6 +160242,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161789,6 +160341,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161887,6 +160440,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -161985,6 +160539,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162041,6 +160596,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162139,6 +160695,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162237,6 +160794,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162335,6 +160893,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162433,6 +160992,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162545,6 +161105,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162643,6 +161204,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162741,6 +161303,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162839,6 +161402,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -162937,6 +161501,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163035,6 +161600,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163170,9 +161736,6 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'identifier.qualified.alias': {
 			readonly name: { readonly 'type.expression.instantiation': 'instantiation' };
 		};
-		readonly 'literal.character': {
-			readonly content: { readonly 'literal.string.escape': 'escape'; readonly 'literal.string.text': 'text' };
-		};
 		readonly 'literal.class': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -163264,7 +161827,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -163317,13 +161880,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -163417,6 +161980,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163450,7 +162014,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -163503,13 +162067,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -163603,6 +162167,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163701,6 +162266,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163799,6 +162365,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163897,6 +162464,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -163932,7 +162500,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -163985,13 +162553,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -164022,7 +162590,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -164075,13 +162643,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -164112,7 +162680,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -164165,6 +162733,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -164172,7 +162741,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly fields: {
@@ -164201,7 +162769,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -164254,6 +162822,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -164261,7 +162830,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.struct.field': 'field';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly name: { readonly 'pattern.expression.collection.tuple': 'tuple' };
@@ -164301,7 +162869,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -164354,6 +162922,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -164361,7 +162930,6 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
 				readonly 'pattern.element.spread': 'spread';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 			readonly name: { readonly 'pattern.expression.collection.tuple': 'tuple' };
@@ -164396,7 +162964,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -164449,13 +163017,13 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
@@ -164486,7 +163054,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'expression.binary.coalesce': 'binary.coalesce';
 				readonly 'expression.binary.comparison.equal': 'equal';
 				readonly 'expression.binary.comparison.not_equal': 'not_equal';
-				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.membership.instanceof': 'membership.instanceof';
 				readonly 'expression.binary.shift.left': 'left';
 				readonly 'expression.binary.shift.right': 'right';
 				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
@@ -164539,17 +163107,17 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
 				readonly 'literal.string.raw': 'string.raw';
 				readonly 'literal.string.verbatim': 'string.verbatim';
 				readonly 'pattern.declaration.variable': 'variable';
-				readonly 'pattern.type': 'type';
 				readonly 'type.expression.instantiation': 'instantiation';
 			};
 		};
-		readonly 'pattern.type': {
+		readonly 'pattern.instanceof': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
@@ -164933,6 +163501,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165085,6 +163654,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165353,6 +163923,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165451,6 +164022,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165547,6 +164119,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165644,6 +164217,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165796,6 +164370,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -165948,6 +164523,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166099,6 +164675,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166197,6 +164774,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166350,6 +164928,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166502,6 +165081,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166600,6 +165180,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166698,6 +165279,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
@@ -166930,6 +165512,7 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'literal.string': 'string';
 				readonly 'literal.string.bytes': 'bytes';
 				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
 				readonly 'literal.string.interpolated': 'interpolated';
 				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
 				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';

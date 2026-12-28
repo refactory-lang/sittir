@@ -87,8 +87,6 @@ export namespace Type {
 			export type Big<G extends GrammarMap> = Text<G, 'type.primitive.integral.big'>;
 		}
 		// claimed by t
-		export type Object<G extends GrammarMap> = Text<G, 'type.primitive.object'>;
-		// claimed by t
 		export type Symbol<G extends GrammarMap> = Text<G, 'type.primitive.symbol'>;
 		// claimed by t
 		export type Unchecked<G extends GrammarMap> = Text<G, 'type.primitive.unchecked'>;

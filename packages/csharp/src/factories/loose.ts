@@ -83,7 +83,6 @@ export {
 	coerceToReturnStatement as buildReturnStatement,
 	coerceToLockStatement as buildLockStatement,
 	coerceToSwitchBody as buildSwitchBody,
-	coerceToSwitchSection as buildSwitchSection,
 	coerceToThrowStatement as buildThrowStatement,
 	coerceToTryStatement as buildTryStatement,
 	coerceToCatchClause as buildCatchClause,
@@ -175,12 +174,9 @@ export {
 	coerceToRangeExpression as buildRangeExpression,
 	coerceToTupleExpression as buildTupleExpression,
 	coerceToNullLiteral as buildNullLiteral,
-	coerceToCharacterLiteral as buildCharacterLiteral,
-	coerceToCharacterLiteralContent as buildCharacterLiteralContent,
 	coerceToStringLiteral as buildStringLiteral,
 	coerceToStringLiteralContent as buildStringLiteralContent,
 	coerceToStringLiteralEncoding as buildStringLiteralEncoding,
-	coerceToVerbatimStringLiteral as buildVerbatimStringLiteral,
 	coerceToRawStringLiteral as buildRawStringLiteral,
 	coerceToRawStringLiteralText as buildRawStringLiteralText,
 	coerceToIdentifier as buildIdentifier,
@@ -235,7 +231,6 @@ export {
 	coerceToPreprocPragmaArm2 as buildPreprocPragmaArm2,
 	coerceToPropertyDeclarationArm as buildPropertyDeclarationArm,
 	coerceToCallingConventionArm as buildCallingConventionArm,
-	coerceToForeachStatementInitializerArm as buildForeachStatementInitializerArm,
 	coerceToSubpatternArm as buildSubpatternArm,
 	coerceToAnonymousObjectMemberDeclaratorArm as buildAnonymousObjectMemberDeclaratorArm,
 	coerceToDefaultSwitchLabel as buildDefaultSwitchLabel,
@@ -246,6 +241,7 @@ export {
 	coerceToPositionalAttributeArgument as buildPositionalAttributeArgument,
 	coerceToModifiers as buildModifiers,
 	coerceToQueryContinuation as buildQueryContinuation,
+	coerceToForeachVariableDeclaration as buildForeachVariableDeclaration,
 	coerceToUsingDirectiveNamespace as buildUsingDirectiveNamespace,
 	coerceToRefReadonly as buildRefReadonly,
 	coerceToOrdering as buildOrdering,
@@ -273,6 +269,13 @@ export {
 	coerceToPrefixUnaryExpressionReference as buildPrefixUnaryExpressionReference,
 	coerceToYieldStatementReturn as buildYieldStatementReturn,
 	coerceToYieldStatementBreak as buildYieldStatementBreak,
+	coerceToCharacterLiteralPlain as buildCharacterLiteralPlain,
+	coerceToCharacterLiteralEscapedSimple as buildCharacterLiteralEscapedSimple,
+	coerceToCharacterLiteralEscapedHex as buildCharacterLiteralEscapedHex,
+	coerceToCharacterLiteralEscapedUnicodeFixed as buildCharacterLiteralEscapedUnicodeFixed,
+	coerceToCharacterLiteralEscapedUnicodeWide as buildCharacterLiteralEscapedUnicodeWide,
+	coerceToVerbatimStringLiteralText as buildVerbatimStringLiteralText,
+	coerceToVerbatimStringLiteralBytes as buildVerbatimStringLiteralBytes,
 	coerceToEnumDeclarationWithBody as buildEnumDeclarationWithBody,
 	coerceToEnumDeclarationWithoutBody as buildEnumDeclarationWithoutBody,
 	coerceToDeclarationListBodyWithBody as buildDeclarationListBodyWithBody,
@@ -283,17 +286,14 @@ export {
 	coerceToConditionalAccessExpressionSubscript as buildConditionalAccessExpressionSubscript,
 	coerceToUsingDirectiveAlias as buildUsingDirectiveAlias,
 	coerceToSwitchSectionCase as buildSwitchSectionCase,
+	coerceToSwitchSectionDefault as buildSwitchSectionDefault,
 	coerceToGotoStatementLabel as buildGotoStatementLabel,
 	coerceToGotoStatementCase as buildGotoStatementCase,
 	coerceToGotoStatementDefault as buildGotoStatementDefault,
 	coerceToInterpolationRegularStart as buildInterpolationRegularStart,
 	coerceToInterpolationVerbatimStart as buildInterpolationVerbatimStart,
 	coerceToInterpolationRawStart as buildInterpolationRawStart,
-	coerceToInterpolationOpenBrace as buildInterpolationOpenBrace,
-	coerceToInterpolationCloseBrace as buildInterpolationCloseBrace,
 	coerceToStringContent as buildStringContent,
-	coerceToRawStringStart as buildRawStringStart,
-	coerceToRawStringEnd as buildRawStringEnd,
 	coerceToRawStringContent as buildRawStringContent,
 	coerceToTight as buildTight,
 	coerceToSpace as buildSpace,
@@ -305,60 +305,33 @@ export {
 	coerceToDedent as buildDedent,
 	coerceToElementBindingExpression as buildElementBindingExpression
 } from './coerce.js';
-export const localFunctionStatement$seated: Seat<
-	T.LocalFunctionStatement.LooseArgs,
-	ReturnType<typeof C.coerceToLocalFunctionStatement>
-> = K.localFunctionStatement$branch(C.coerceToLocalFunctionStatement);
-
-export const operatorDeclaration$seated: Seat<
-	T.OperatorDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToOperatorDeclaration>
-> = K.operatorDeclaration$branch(C.coerceToOperatorDeclaration);
-
-export const conversionOperatorDeclaration$seated: Seat<
-	T.ConversionOperatorDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToConversionOperatorDeclaration>
-> = K.conversionOperatorDeclaration$branch(C.coerceToConversionOperatorDeclaration);
-
-export const constructorDeclaration$seated: Seat<
-	T.ConstructorDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToConstructorDeclaration>
-> = K.constructorDeclaration$branch(C.coerceToConstructorDeclaration);
-
-export const destructorDeclaration$seated: Seat<
-	T.DestructorDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToDestructorDeclaration>
-> = K.destructorDeclaration$branch(C.coerceToDestructorDeclaration);
-
-export const methodDeclaration$seated: Seat<
-	T.MethodDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToMethodDeclaration>
-> = K.methodDeclaration$branch(C.coerceToMethodDeclaration);
-
-export const accessorDeclaration$seated: Seat<
-	T.AccessorDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToAccessorDeclaration>
-> = K.accessorDeclaration$branch(C.coerceToAccessorDeclaration);
-
 export const indexerDeclaration$seated: Seat<
 	T.IndexerDeclaration.LooseArgs,
 	ReturnType<typeof C.coerceToIndexerDeclaration>
 > = K.indexerDeclaration$branch(C.coerceToIndexerDeclaration);
-
-export const recursivePattern$seated: Seat<
-	T.RecursivePattern.LooseArgs,
-	ReturnType<typeof C.coerceToRecursivePattern>
-> = K.recursivePattern$branch(C.coerceToRecursivePattern);
 
 export const listPattern$seated: EmptyForm<
 	T.EmptyListPattern,
 	Seat<T.ListPattern.LooseArgs, ReturnType<typeof C.coerceToListPattern>>
 > = withEmptyForm(K.listPattern$elements(C.coerceToListPattern, C.coerceToListPatternElements));
 
+export const recursivePattern$seated: Seat<
+	T.RecursivePattern.LooseArgs,
+	ReturnType<typeof C.coerceToRecursivePattern>
+> = K.recursivePattern$branch(C.coerceToRecursivePattern);
+
 export const switchExpression$seated: Seat<
 	T.SwitchExpression.LooseArgs,
 	ReturnType<typeof C.coerceToSwitchExpression>
 > = K.switchExpression$switchExpressionArms(C.coerceToSwitchExpression, C.coerceToSwitchExpressionArms);
+
+export const interpolation$seated: Seat<
+	T.Interpolation.LooseArgs,
+	ReturnType<typeof C.coerceToInterpolation>
+> = K.interpolation$flatten$interpolationCloseBrace(
+	K.interpolation$flatten$interpolationOpenBrace(C.coerceToInterpolation, F.buildInterpolationOpenBrace),
+	F.buildInterpolationCloseBrace
+);
 
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.LooseArgs,
@@ -395,6 +368,14 @@ export const withExpression$seated: Seat<
 	T.WithExpression.LooseArgs,
 	ReturnType<typeof C.coerceToWithExpression>
 > = K.withExpression$withInitializers(C.coerceToWithExpression, C.coerceToWithInitializers);
+
+export const rawStringLiteral$seated: Seat<
+	T.RawStringLiteral.LooseArgs,
+	ReturnType<typeof C.coerceToRawStringLiteral>
+> = K.rawStringLiteral$flatten$rawStringEnd(
+	K.rawStringLiteral$flatten$rawStringStart(C.coerceToRawStringLiteral, F.buildRawStringStart),
+	F.buildRawStringEnd
+);
 
 export const realLiteralPoint$seated: Seat<
 	T.RealLiteralPoint.LooseArgs,

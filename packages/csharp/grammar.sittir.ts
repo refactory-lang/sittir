@@ -26,7 +26,8 @@ const reservedIdentifier = upstreamRules?._reserved_identifier;
 if (!isChoiceOfStrings(reservedIdentifier)) throw new Error("C#'s upstream _reserved_identifier is no longer a choice of keywords");
 const modifier = upstreamRules?.modifier;
 if (modifier?.type !== 'PREC_RIGHT' || !isChoiceOfStrings(modifier.content)) throw new Error("C#'s upstream modifier is no longer a choice of keywords");
-const MODIFIERS = modifier.content.members.map((member) => member.value);
+const WRITTEN_ORDER = ['public', 'private', 'protected', 'internal', 'file', 'static', 'extern', 'new', 'const', 'virtual', 'abstract', 'sealed', 'override', 'readonly', 'unsafe', 'fixed', 'required', 'volatile', 'async', 'partial'];
+const MODIFIERS = modifier.content.members.map((member) => member.value).sort((a, b) => WRITTEN_ORDER.indexOf(a) - WRITTEN_ORDER.indexOf(b));
 const CONTEXTUAL_KEYWORDS = reservedIdentifier.members.map((member) => member.value);
 const RESERVED_KEYWORDS = ['abstract', 'as', 'base', 'bool', 'break', 'byte', 'case', 'catch', 'char', 'checked', 'class', 'const', 'continue', 'decimal', 'default', 'delegate', 'do', 'double', 'else', 'enum', 'event', 'explicit', 'extern', 'false', 'finally', 'fixed', 'float', 'for', 'foreach', 'goto', 'if', 'implicit', 'in', 'int', 'interface', 'internal', 'is', 'lock', 'long', 'namespace', 'new', 'null', 'object', 'operator', 'out', 'override', 'params', 'private', 'protected', 'public', 'readonly', 'ref', 'return', 'sbyte', 'sealed', 'short', 'sizeof', 'stackalloc', 'static', 'string', 'struct', 'switch', 'this', 'throw', 'true', 'try', 'typeof', 'uint', 'ulong', 'unchecked', 'unsafe', 'ushort', 'using', 'virtual', 'void', 'volatile', 'while'];
 
@@ -46,6 +47,8 @@ const CONDITIONAL_ACCESS_MISREAD = [
 ] as const;
 const primaryOperand = (kind: string, rest: readonly WitnessFormItem[], text: string) =>
 	[{ text, form: [{ symbol: 'switch_expression' }, ...rest], kind, production: `C# ${kind}: its operand is a primary_expression, and a switch expression is none` }] as const;
+const CHARACTER_ESCAPES = [/[abefnrtv'"\\?0]/, /x[0-9a-fA-F]{1,4}/, /u[0-9a-fA-F]{4}/, /U[0-9a-fA-F]{8}/];
+
 const INVOCATION_OPERAND = primaryOperand('invocation_expression', [{ symbol: 'argument_list' }], 'x = a switch { 1 => 2 }();\n');
 const ELEMENT_ACCESS_OPERAND = primaryOperand('element_access_expression', [{ symbol: 'bracketed_argument_list' }], 'x = a switch { 1 => 2 }[0];\n');
 const MEMBER_ACCESS_OPERAND = primaryOperand('member_access_expression', ['.', { symbol: 'identifier' }], 'x = a switch { 1 => 2 }.b;\n');
@@ -125,6 +128,8 @@ const identifierOrContextualKeyword: ReplacingFn = (_$, member) => replaceSymbol
 const REAL_EXPONENT_DIGITS = /[0-9][0-9_]*/;
 const integerSuffix = () => field('suffix', optional(choice('u', 'U', 'l', 'L', 'ul', 'uL', 'Ul', 'UL', 'lu', 'lU', 'Lu', 'LU')));
 const REAL_SUFFIXES = ['f', 'F', 'd', 'D', 'm', 'M'] as const;
+const utf8Suffix = () => choice('u8', 'U8');
+const verbatimText = () => seq('@"', field('content', repeat(choice(/[^"]/, '""'))), '"');
 const realSuffix = () => field('suffix', choice(...REAL_SUFFIXES));
 const optionalRealSuffix = () => field('suffix', optional(choice(...REAL_SUFFIXES)));
 
@@ -135,7 +140,7 @@ const optionalModifiers = ($: Parameters<ReplacingFn>[0]) => optional(field('mod
 export default grammar(enrich(base), wire({
 	resolutions,
 	word: ($) => $.identifier,
-	supertypes: ($, previous) => [...(previous ?? []), $.argument, $.attribute_argument],
+	supertypes: ($, previous) => [...(previous ?? []), $.argument, $.attribute_argument, $.character_literal_escaped],
 	externals: ($, previous) => {
 		role($._optional_semi, 'sentinel');
 		return previous;
@@ -169,6 +174,9 @@ export default grammar(enrich(base), wire({
 		implicit_object_creation_expression: { '"new"/after': preference('tight') },
 		array_rank_specifier: { before: preference('tight') },
 		interpolation_verbatim_start: { 'mark:': preference('$@') },
+		string_literal_encoding: { 'suffix:': preference('u8') },
+		raw_string_literal_text: { 'suffix:': preference('u8') },
+		verbatim_string_literal_bytes: { 'encoding:': preference('u8') },
 		bracketed_argument_list: { before: preference('tight') },
 		nullable_type: { '"?"/before': preference('tight') },
 		named_argument: { '":"/before': preference('tight') },
@@ -228,7 +236,8 @@ export default grammar(enrich(base), wire({
 		finally_clause: { before: preference('newline') },
 		catch_filter_clause: { '"("/before': preference('space') },
 		switch_body: { before: preference('newline') },
-		switch_section: { '":"/before': preference('tight'), '":"/after': preference('newline') },
+		switch_section_case: { '":"/before': preference('tight'), '":"/after': preference('newline') },
+		switch_section_default: { '":"/before': preference('tight'), '":"/after': preference('newline') },
 		conditional_access_expression: { '"?"/before': preference('tight') },
 		range_expression: { '".."/before': preference('tight'), '".."/after': preference('tight') },
 		labeled_statement: { '":"/before': preference('tight'), '":"/after': preference('newline') },
@@ -241,8 +250,9 @@ export default grammar(enrich(base), wire({
 		global_attribute: { 'trailing_comma:': preference('blank') },
 		namespace_declaration: { 'terminator:': preference('blank') },
 		_labels: {
-			'switch_body/switch_section:/separator': 'gap/separator',
-			'switch_section/statements:/separator': 'gap/separator',
+			'switch_body/cases:/separator': 'gap/separator',
+			'switch_section_case/statements:/separator': 'gap/separator',
+			'switch_section_default/statements:/separator': 'gap/separator',
 			'enum_member_declaration_list/"{"/after': 'body/before',
 			'enum_member_declaration_list/"}"/before': 'body/after',
 			'block/"{"/after': 'body/before',
@@ -267,8 +277,8 @@ export default grammar(enrich(base), wire({
 		interpolation_raw_start: token(seq('$', field('dollars', optional(/\$+/)))),
 		interpolation_start_quote: token.immediate(seq('"""', field('quotes', /"*/))),
 		interpolation_end_quote: token.immediate(seq('"""', field('quotes', /"*/))),
-		interpolation_open_brace: token.immediate(seq('{', field('opening', optional(/\{+/)))),
-		interpolation_close_brace: token(seq('}', field('closing', optional(/\}+/)))),
+		interpolation_open_brace: token.immediate(seq('{', field('braces', /\{*/))),
+		interpolation_close_brace: token(seq('}', field('braces', /\}*/))),
 		interpolation_string_content: /[\s\S]+/,
 		raw_string_start: token(seq('"""', field('quotes', /"*/))),
 		raw_string_end: token.immediate(seq('"""', field('quotes', /"*/))),
@@ -327,6 +337,9 @@ export default grammar(enrich(base), wire({
 		interpolated_string_expression: { 0: variant('regular', { default: true }), 1: variant('verbatim'), 2: variant('raw') },
 		postfix_unary_expression: { 0: variant('update'), 1: variant('non_null') },
 		prefix_unary_expression: { 0: variant('operator', { default: true }), 1: variant('update'), 2: variant('reference') },
+		prefix_unary_expression_operator: { '.': refine({ plus: { 'operator:': '+' }, dash: { 'operator:': '-' }, bang: { 'operator:': '!' }, tilde: { 'operator:': '~' }, caret: { 'operator:': '^' } }) },
+		prefix_unary_expression_update: { '.': refine({ plusPlus: { 'operator:': '++' }, dashDash: { 'operator:': '--' } }) },
+		postfix_unary_expression_update: { '.': refine({ plusPlus: { 'operator:': '++' }, dashDash: { 'operator:': '--' } }) },
 		using_statement: { 3: field('resources') },
 		attribute_argument: { '.': ($) => choice($.named_attribute_argument, $.positional_attribute_argument, $.expression) },
 		attribute_list: { '.': ($) => seq('[', optional($._attribute_target), attributeItems($), optional(field('trailing_comma', ',')), ']') },
@@ -334,7 +347,16 @@ export default grammar(enrich(base), wire({
 		_for_statement_conditions: { 1: ($) => field('initializers', optional(choice($.variable_declaration, $.expressions))) },
 		yield_statement: { '1/0': variant('return'), '1/1': variant('break') },
 		object_creation_expression: { 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)) },
-		character_literal: { 2: token.immediate("'") },
+		character_literal: [
+			{ '.': () => choice(token(seq("'", /[^'\\]/, "'")), choice(...CHARACTER_ESCAPES.map((escape) => token(seq("'", '\\', field('content', escape), "'"))))) },
+			{ 0: variant('plain', { default: true }), 1: variant('escaped'), '1/0': variant('simple', { default: true }), '1/1': variant('hex'), '1/2': variant('unicode_fixed'), '1/3': variant('unicode_wide') }
+		],
+		string_literal_encoding: { '.': token.immediate(field('suffix', utf8Suffix())) },
+		raw_string_literal_text: { '.': token(field('suffix', utf8Suffix())) },
+		verbatim_string_literal: [
+			{ '.': choice(token(verbatimText()), token(seq(verbatimText(), field('encoding', utf8Suffix())))) },
+			{ 0: variant('text', { default: true }), 1: variant('bytes') }
+		],
 		preproc_nullable: { 1: field('setting'), 2: field('target') },
 		preproc_line: { '1/3/1': field('start_line'), '1/3/3': field('start_character'), '1/3/7': field('end_line'), '1/3/9': field('end_character'), '1/3/11/0': field('character_offset') },
 		preproc_pragma: { '1/0/2/0/0/0': identifierOrContextualKeyword, '1/0/2/0/1/0/1/0': identifierOrContextualKeyword, '1/1/1': field('file_name'), '1/1/2': field('guid'), '1/1/3': field('checksum') },
@@ -377,7 +399,8 @@ export default grammar(enrich(base), wire({
 				return seq(choice(seq(flag('this'), optional(field('scoped', prec.dynamic(1, 'scoped'))), mode()), seq(mode(), flag('this'))), optional(field('type', $.type)));
 			}
 		},
-		switch_section: [{ '0/0/1': ($) => seq($.pattern, optional($.when_clause)) }, { '0/0': variant('case') }, { '0/1': ($) => $.default_switch_label }, { 0: field('switch_label') }],
+		switch_body: { 1: field('cases') },
+		switch_section: [{ '0/0/1': ($) => seq($.pattern, optional($.when_clause)) }, { '0/1': ($) => field('label', $.default_switch_label) }, { '0/0': variant('case'), '0/1': variant('default') }],
 		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
 		_class_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword, 4: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
 		_struct_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
@@ -412,7 +435,7 @@ export default grammar(enrich(base), wire({
 		calling_convention: { '1/1/0/1/0': identifierOrContextualKeyword, '1/1/0/1/1/0/1': identifierOrContextualKeyword },
 		tuple_element: { '1/0/0': identifierOrContextualKeyword },
 		catch_declaration: { '2/0/0': identifierOrContextualKeyword },
-		_foreach_statement_initializer: [{ '3/0/1/0/0': identifierOrContextualKeyword, '3/1': ($) => prec.dynamic(-DECISIVE, $.expression) }, { 3: field('target') }],
+		_foreach_statement_initializer: [{ '3/0': ($) => $.foreach_variable_declaration, '3/1': ($) => prec.dynamic(-DECISIVE, $.expression) }, { 3: field('target') }],
 		labeled_statement: { 0: identifierOrContextualKeyword },
 		_local_function_declaration: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword },
 		subpattern: [{ '0/0/1/0': identifierOrContextualKeyword }, { '0/0/0/0': field('member'), '0/0/1/0': field('member') }],
@@ -615,6 +638,7 @@ export default grammar(enrich(base), wire({
 		modifiers: vocabulary(() => prec.right(field('elements', repeat1(choice(...MODIFIERS))))),
 		_attribute_target: vocabulary(() => seq(field('target', choice('field', 'event', 'method', 'param', 'property', 'return', 'type', 'typevar')), ':')),
 		query_continuation: vocabulary(($) => prec.right(seq('into', field('name', $._identifier), field('clauses', repeat($._query_clause)), field('body', $._select_or_group_clause)))),
+		foreach_variable_declaration: vocabulary(($) => seq(field('type', $.type), field('name', choice($._identifier, $.tuple_pattern)))),
 		using_directive_namespace: vocabulary(($) => field('name', $._name)),
 		ref_readonly: vocabulary(() => seq('ref', 'readonly')),
 		ordering: vocabulary(($) =>

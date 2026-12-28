@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import csharp from '../src/index.ts';
 
-const base = { name: { $type: csharp.kinds.Identifier, text: 'test' } as never, declarationListBody: csharp.kinds.DeclarationListBodyWithoutBody as never };
+const base = { name: { $type: csharp.kinds.Identifier, text: 'test' } as never, members: csharp.kinds.DeclarationListBodyWithoutBody as never };
 
 describe.each(['object', 'arena'] as const)('classDeclaration.modifiers, %s storage', (nodeStorage) => {
 	const render = async (config: object): Promise<string> => {
@@ -14,7 +14,8 @@ describe.each(['object', 'arena'] as const)('classDeclaration.modifiers, %s stor
 		await expect(render({ modifiers: [csharp.kinds.StaticKeyword] })).resolves.toBe('static class test;');
 	});
 
-	it('refuses the member given by its spelling, naming the slot', async () => {
-		await expect(render({ modifiers: ['static'] })).rejects.toThrow(/^ClassDeclaration\.modifiers: takes one of kinds\..*, not "static"$/);
+	it('builds the member given by its word, and refuses another word, naming the slot', async () => {
+		await expect(render({ modifiers: ['static'] })).resolves.toBe('static class test;');
+		await expect(render({ modifiers: ['class'] })).rejects.toThrow(/modifiers/);
 	});
 });

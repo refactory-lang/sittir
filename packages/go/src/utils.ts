@@ -1126,7 +1126,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_name', 'ImportSpec.name', 'buildIdentifier(\u2026)', [1, 7, 149]],
-			['_module', 'ImportSpec.module', 'a built RawStringLiteral / InterpretedStringLiteral', [239, 240]]
+			['_module', 'ImportSpec.module', 'a built InterpretedStringLiteral / RawStringLiteral', [239, 240]]
 		],
 		config: ['name', 'module']
 	},
@@ -1134,7 +1134,14 @@ export const structure: StructureTable = Object.freeze({
 		kind: 'import_spec_list',
 		single: [['_import_specs', 'ImportSpecList.importSpecs']],
 		nodeOnly: [['_import_specs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [250]]],
-		hoisted: [['importSpecs', 'ImportSpecList.importSpecs', 'a built ImportSpecs', [86, 148, 239, 240, 250]]],
+		hoisted: [
+			[
+				'importSpecs',
+				'ImportSpecList.importSpecs',
+				'a built ImportSpecs',
+				[86, 87, 105, 106, 107, 108, 109, 148, 239, 240, 250]
+			]
+		],
 		config: ['importSpecs']
 	},
 	152: {
@@ -2744,7 +2751,7 @@ export const structure: StructureTable = Object.freeze({
 					183, 185, 238, 274, 275, 276
 				]
 			],
-			['_tag', 'FieldDeclarationNamed.tag', 'a built RawStringLiteral / InterpretedStringLiteral', [239, 240]]
+			['_tag', 'FieldDeclarationNamed.tag', 'a built InterpretedStringLiteral / RawStringLiteral', [239, 240]]
 		],
 		config: ['names', 'type', 'tag'],
 		lists: [['names', false, 'key']]
@@ -2758,7 +2765,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		nodeOnly: [
 			['_type', 'FieldDeclarationEmbedded.type', 'buildIdentifier(\u2026)', [1, 170, 172, 238, 269]],
-			['_tag', 'FieldDeclarationEmbedded.tag', 'a built RawStringLiteral / InterpretedStringLiteral', [239, 240]]
+			['_tag', 'FieldDeclarationEmbedded.tag', 'a built InterpretedStringLiteral / RawStringLiteral', [239, 240]]
 		],
 		folds: [
 			[

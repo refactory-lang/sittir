@@ -14,8 +14,8 @@ describe.each(['object', 'arena'] as const)('an error inside a token of one piec
 
 	it('stays in the token when its holder is rebuilt', () => {
 		const list = engine.parse('[field $: A]\nclass A { }\n').$query().$descendants.ofType(engine.kinds.AttributeList).at(0);
-		const target = list?.attributeTargetSpecifier();
+		const target = list?.target();
 		if (list === undefined || target === undefined) throw new Error('expected an attribute list with a target');
-		expect(String(list.$with.attributeTargetSpecifier(target).$render())).toContain('field $:');
+		expect(String(list.$with.target(target).$render())).toContain('field $:');
 	});
 });

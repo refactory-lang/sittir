@@ -9,17 +9,17 @@ const engines = await Promise.all(
 		.map(async (options) => ({ ...options, engine: await sharedEngine(() => createEngine(csharp, { ...options })) }))
 );
 
+const setterOf = (string: { readonly $with: { readonly elements: unknown } }) => string.$with.elements as (...elements: readonly object[]) => object;
+
 describe.each(engines)('a C# setter given what its slot already holds ($nodeStorage storage, $verifyStructure)', ({ engine: cs, verifyStructure }) => {
 	it.each(['$"hello"', '$@"hello"', '$"""hello"""'])('leaves the string %s as it is', (text) => {
 		const string = cs.parse(`class A { string a = ${text}; }\n`).$query().$descendants.ofType(cs.kinds.InterpolatedStringExpression).at(0)!;
-		expect(String(string.$with.interpolatedStringContents(...string.interpolatedStringContents()))).toBe(text);
-		expect(String(string.$with.interpolatedVerbatimStringContents(...string.interpolatedVerbatimStringContents()))).toBe(text);
-		expect(String(string.$with.interpolatedRawStringContents(...string.interpolatedRawStringContents()))).toBe(text);
+		expect(String(setterOf(string)(...string.elements()))).toBe(text);
 	});
 
 	it('clears only the slot it names, and the string keeps its form', () => {
 		const string = cs.parse('class A { string a = $"hello"; }\n').$query().$descendants.ofType(cs.kinds.InterpolatedStringExpression).at(0)!;
-		expect(String(string.$with.interpolatedStringContents())).toBe('$""');
+		expect(String(setterOf(string)())).toBe('$""');
 	});
 
 	it.runIf(verifyStructure === 'compileTimeOnly')('takes an empty array as an empty accessor list, and no value as none', () => {

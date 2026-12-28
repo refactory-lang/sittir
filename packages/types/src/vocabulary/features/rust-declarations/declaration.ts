@@ -58,4 +58,36 @@ export namespace Declaration {
 		// r only
 		readonly byReference?: Modifier;
 	}
+	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
+		readonly safe?: Modifier;
+		readonly unsafe?: Modifier;
+	}
+	export namespace Module {
+		export interface Foreign<G extends GrammarMap, K extends Under<'declaration.module.foreign'> = 'declaration.module.foreign'> {
+			readonly unsafe?: Modifier;
+		}
+	}
+	export namespace Function {
+		export interface Signature<G extends GrammarMap, K extends Under<'declaration.function.signature'> = 'declaration.function.signature'> {
+			readonly safe?: Modifier;
+		}
+	}
+	export namespace Member {
+		export namespace Method {
+			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
+				readonly safe?: Modifier;
+			}
+		}
+	}
+	export interface Extension<G extends GrammarMap, K extends Under<'declaration.extension'> = 'declaration.extension'> {
+		readonly unsafe?: Modifier;
+	}
+	export namespace Type {
+		export interface TypeAlias<G extends GrammarMap, K extends Under<'declaration.type.type_alias'> = 'declaration.type.type_alias'> {
+			readonly split?: number;
+		}
+		export interface Union<G extends GrammarMap, K extends Under<'declaration.type.union'> = 'declaration.type.union'> {
+			readonly bounds?: Slot<G, K, 'bounds', V.Element.Predicate.Any<G>>[];
+		}
+	}
 }

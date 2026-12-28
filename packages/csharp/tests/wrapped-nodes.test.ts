@@ -19,11 +19,11 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 	});
 
 	it('takes one member alone as the list of members', () => {
-		const method = build.methodDeclaration({ returns: 'T', name: 'M', parameters: build.parameterList(), body: build.block() });
-		const listed = String(build.classDeclaration({ name: 'C', declarationListBody: build.declarationList(method) }));
+		const method = build.methodDeclaration({ returnType: 'T', name: 'M', parameters: build.parameterList(), body: build.block() });
+		const listed = String(build.classDeclaration({ name: 'C', members: build.declarationList(method) }));
 		expect(listed).toContain('T M');
-		expect(String(build.classDeclaration({ name: 'C', declarationListBody: method }))).toBe(listed);
-		expect(String(build.classDeclaration({ name: 'C', declarationListBody: [method] }))).toBe(listed);
+		expect(String(build.classDeclaration({ name: 'C', members: method }))).toBe(listed);
+		expect(String(build.classDeclaration({ name: 'C', members: [method] }))).toBe(listed);
 	});
 
 	it('puts an expression into a collection element, as a node and as a text', () => {
@@ -37,16 +37,16 @@ describe.each(engines)('a node given where its wrapper goes ($nodeStorage storag
 		const block = build.block(call);
 		expect(String(block).replace(/\s+/g, '')).toBe('{f();}');
 		expect(structure(block)).toEqual(structure(build.block(build.expressionStatement(call))));
-		expect(String(build.compilationUnit({ topLevelItems: [call] })).replace(/\s+/g, '')).toBe('f();');
+		expect(String(build.compilationUnit({ statements: [call] })).replace(/\s+/g, '')).toBe('f();');
 		// @ts-expect-error a name alone is no statement
 		void (() => build.block(build.identifier('a')));
 	});
 
 	it('reads a name in a pattern as a constant, as the parser does', () => {
-		const test = build.isPatternExpression({ expression: 'x', pattern: build.identifier('A') });
-		expect(structure(test)).toEqual(structure(build.isPatternExpression({ expression: 'x', pattern: build.constantPattern('A') })));
-		expect(structure(build.isPatternExpression({ expression: 'x', pattern: 1 }))).toEqual(structure(build.isPatternExpression({ expression: 'x', pattern: '1' })));
-		expect(String(build.isPatternExpression({ expression: 'x', pattern: true }))).toBe('x is true');
+		const test = build.isPatternExpression({ left: 'x', right: build.identifier('A') });
+		expect(structure(test)).toEqual(structure(build.isPatternExpression({ left: 'x', right: build.constantPattern('A') })));
+		expect(structure(build.isPatternExpression({ left: 'x', right: 1 }))).toEqual(structure(build.isPatternExpression({ left: 'x', right: '1' })));
+		expect(String(build.isPatternExpression({ left: 'x', right: true }))).toBe('x is true');
 	});
 
 	it('gives the only kind a slot holds whatever its own slot takes', () => {

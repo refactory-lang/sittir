@@ -151,6 +151,6 @@ export namespace Declaration {
 		readonly scoped?: Modifier;
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {
-		readonly length?: Slot<G, K, 'length', V.Expression.Any<G>>;
+		readonly length?: Slot<G, K, 'length', V.Expression.Any<G> | V.Argument.Any<G>>;
 	}
 }

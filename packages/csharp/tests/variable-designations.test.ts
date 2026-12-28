@@ -18,7 +18,7 @@ describe.each(Object.entries(engines))('the names a pattern declares, in %s stor
 		const root = engine.parse(source);
 		expect(root.$errors).toHaveLength(0);
 		const [designation] = [...engine.query(root).$descendants.ofType(engine.kinds.ParenthesizedVariableDesignation)];
-		expect(designation!.variableDesignations()).toHaveLength(names.length);
+		expect(designation!.elements()).toHaveLength(names.length);
 		expect(engine.diagnostics.renderTemplates(designation!)).toBe(`(${names.join(', ')})`);
 	});
 
