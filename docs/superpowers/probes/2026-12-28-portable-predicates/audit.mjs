@@ -10,6 +10,8 @@ const grammars = readdirSync(join(root, 'packages'))
 function inspect(base, name) {
   const dir = join(base, 'packages', name);
   const read = path => readFileSync(join(dir, path), 'utf8');
+  const exact = [...read('bindings.scm').matchAll(/^[^;\n]*?@identifier(?![\w.-])/gm)].length;
+  console.log(name, exact, 'direct @identifier lines to review for identifier.simple');
   const { paths } = JSON.parse(read('.sittir/portable-read-table.json'));
   const body = read('src/portable/query.ts').split('export const queryPaths:')[1]?.split('\n};')[0];
   assert(body, name + ': expected a generated queryPaths switch');
@@ -45,7 +47,7 @@ if (preview) {
 
 console.log('path', ...grammars);
 for (const path of [
-  'identifier', 'identifier.qualified', 'expression.member', 'expression.call', 'expression.call.member',
+  'identifier', 'identifier.simple', 'identifier.qualified', 'expression.member', 'expression.call', 'expression.call.member',
   'expression.call.qualified', 'declaration.function', 'declaration.member.method', 'declaration.parameter',
   'declaration.member.method.static', 'statement.import', 'declaration.import.specifier',
   'type.expression.instantiation', 'type.primitive.boolean', 'expression.subscript'
