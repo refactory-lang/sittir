@@ -1,3 +1,15 @@
+export type HoldsSlot<N extends object = object> = (node: N, accessor: string, storage: string, many: boolean) => boolean;
+
+export interface ListViewWrapper {
+	readonly kind: number;
+	readonly content: string;
+	readonly decorated?: <N extends object>(node: N, holds: HoldsSlot<N>) => boolean;
+}
+
+export function holdsDecoration(value: unknown): boolean {
+	return value !== undefined && value !== false && !(Array.isArray(value) && value.length === 0);
+}
+
 type ListRead = (this: object) => ArrayLike<unknown>;
 
 const pendingReads: (object | ListRead)[] = [];

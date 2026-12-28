@@ -5,7 +5,7 @@
 //! A fact of a node itself is keyed by the node's place: its own kind's
 //! edges, its print settings, its defaulted units and its prepared sides.
 //! Every other fact of its layout is read where
-//! it is kept: its side record, the store of written sides, or its tree. A fact a holder writes about the child it
+//! it is kept: its side record, the store of sides, or its tree. A fact a holder writes about the child it
 //! holds at one site (a gap fill, a seat) is keyed by that site, so a node
 //! placed at two sites gets each site's facts, as each native copy does.
 
@@ -21,8 +21,8 @@ use crate::trivia::NodeTrivia;
 use crate::trivia_store::{Place, Site};
 
 /// Where the overlay keeps a node's facts: the place the store keeps its
-/// sides at, or, for an envelope's content, which shares its envelope's row
-/// and has no place in the store, its cell's site in the envelope.
+/// sides at, or, for an envelope's content, which is its envelope's node and
+/// has no place in the store, its cell's site in the envelope.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum PrepPlace {
     Stored(Place),
@@ -31,21 +31,13 @@ pub enum PrepPlace {
 
 impl PrepPlace {
     /// The place the store keeps this node's sides at; none for an
-    /// envelope's content, whose row's sides are its envelope's.
+    /// envelope's content, whose sides are its envelope's.
     #[must_use]
     pub fn stored(self) -> Option<Place> {
         match self {
             Self::Stored(place) => Some(place),
             Self::Content(_) => None,
         }
-    }
-
-    /// The id of a node a read left, as `reads` holds it: its own, or for
-    /// an envelope's content its envelope's; none for a built node.
-    #[must_use]
-    pub fn read_node(self, reads: Option<&dyn super::ArenaRead>) -> Option<crate::types::NodeId> {
-        let (Self::Stored(Place::Node(id)) | Self::Content(Site { holder: Place::Node(id), .. })) = self else { return None };
-        reads?.read_record(super::Address(id.address())).then_some(id)
     }
 }
 
@@ -73,12 +65,21 @@ pub struct PreparedNode<T> {
     /// layout runs at the edges its site marks changed.
     pub trivia: Option<NodeTrivia<T>>,
     /// Its unit children's sides, each entry prepared.
-    pub units: Vec<UnitSides<T>>,
+    pub units: Box<[UnitSides<T>]>,
+    /// The base slice of a changed record (`SideRecord::table`),
+    /// which its render writes it over (`RenderSink::splice`).
+    pub base: Option<Box<crate::layout::NodeBase>>,
+}
+
+impl<T: crate::render::Render + crate::trivia::TriviaSeam + std::fmt::Debug> crate::view::UnitFrames for PreparedNode<T> {
+    fn frame_unit(&self, slot: &str, item: crate::types::ItemIndex, w: &mut dyn crate::render::RenderSink, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        crate::layout::render_value(&self.units, self.base.as_deref().map(crate::layout::NodeBase::slice), slot, item, w, body)
+    }
 }
 
 impl<T> Default for PreparedNode<T> {
     fn default() -> Self {
-        Self { edges: Edges::default(), delimiter: None, separator_kind: None, slots: Vec::new(), trivia: None, units: Vec::new() }
+        Self { edges: Edges::default(), delimiter: None, separator_kind: None, slots: Vec::new(), trivia: None, units: Box::default(), base: None }
     }
 }
 

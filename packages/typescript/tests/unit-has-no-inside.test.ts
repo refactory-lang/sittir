@@ -26,9 +26,8 @@ describe('a unique symbol has no inside', () => {
 		expect(String((engines[storage].parse(source) as unknown as Root).$render())).toBe(source);
 	});
 
-	it('loses that comment when its holder is rebuilt in arena storage, and keeps it in object storage', () => {
-		expect(rebuilt('arena', source)).toBe('A extends unique symbol ? B : C');
-		expect(rebuilt('object', source)).toBe('A extends unique /* c */ symbol ? B : C');
+	it.each(Object.keys(engines) as (keyof typeof engines)[])('keeps that comment when its holder is rebuilt (%s storage)', (storage) => {
+		expect(rebuilt(storage, source)).toBe('A extends unique /* c */ symbol ? B : C');
 	});
 
 	it.each(Object.keys(engines) as (keyof typeof engines)[])('renders one missing its second token as its source (%s storage)', (storage) => {

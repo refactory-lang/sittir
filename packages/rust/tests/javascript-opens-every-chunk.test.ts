@@ -1,7 +1,6 @@
 import { createRequire } from 'node:module';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
-import { writeUnitSides } from '../../common/src/utils.ts';
 import rust from '../src/index.ts';
 
 const addon = createRequire(import.meta.url)('../native/index.cjs') as Record<string, unknown>;
@@ -18,23 +17,28 @@ for (const [name, form] of [
 	};
 }
 
-const SOURCE = 'fn f() {\n    a;\n}\n/* c */ ;\n';
+const SOURCE = 'fn f() {\n    a;\n}\n\n/* c */ ;\n';
 
 /** One write of each kind of side, every entry's text `text` long, each read back as its render. */
 function writeEachSide(rs: any, root: any, n: number, text: number): void {
 	const body = (tag: string): string => `${tag}${n} ${'x'.repeat(text)}`;
-	const own = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.leading(`/* ${body('own')} */`);
+	const own = rs.build.expressionStatement(rs.build.identifier('a')).$trivia.with({ leading: [`/* ${body('own')} */`] });
 	expect(String(own.$render())).toBe(`/* ${body('own')} */ a;`);
 	const holder = rs.build.awaitExpression(rs.build.identifier('b'));
-	holder.expression().$trivia.leading(`/* ${body('site')} */`);
+	holder.expression().$update((draft: any) => {
+		draft.$trivia.with({ leading: [`/* ${body('site')} */`] });
+	});
 	expect(String(holder.$render())).toBe(`/* ${body('site')} */ b.await`);
-	const parsed = root.$query().$descendants.ofType(rust.kinds.ExpressionStatement).at(0);
-	parsed.$trivia.trailing(`/* ${body('parsed')} */`);
-	writeUnitSides(root, [{ slot: '_statements', item: 1, trailing: [rs.build.lineComment(` ${body('unit')}`)] }]);
-	expect(String(root.$render())).toBe(`fn f() {\n    a; /* ${body('parsed')} */\n}\n/* c */ ; // ${body('unit')}\n`);
-	const lone = rs.build.awaitExpression(rs.build.identifier('c')).expression();
-	lone.$trivia.leading(`/* ${body('text')} */`, rs.build.blockComment(rs.build.blockCommentRegular(` ${body('record')} `)));
-	expect(String(lone.$render())).toBe(`/* ${body('text')} */ /* ${body('record')} */ c`);
+	root.$update((draft: any) => {
+		draft.statements[0].body.statements[0].$trivia.with({ trailing: [`/* ${body('parsed')} */`] });
+		draft.statements[1].$trivia.with({ trailing: [rs.build.lineComment(` ${body('unit')}`)] });
+	});
+	expect(String(root.$render())).toBe(`fn f() {\n    a; /* ${body('parsed')} */\n}\n\n/* c */ ; // ${body('unit')}\n`);
+	const held = rs.build.awaitExpression(rs.build.identifier('c'));
+	held.expression().$update((draft: any) => {
+		draft.$trivia.with({ leading: [`/* ${body('text')} */`, rs.build.blockComment(rs.build.blockCommentRegular(` ${body('record')} `))] });
+	});
+	expect(String(held.expression().$render())).toBe(`/* ${body('text')} */ /* ${body('record')} */ c`);
 }
 
 describe('JavaScript opens every chunk of the built arena a side is written in', () => {

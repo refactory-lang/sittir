@@ -83,7 +83,7 @@ struct Built<T> {
     root: CellAt,
 }
 
-impl<T: Clone + sittir_core::heap::HeapBytes> Built<T> {
+impl<T: Clone> Built<T> {
     fn of<G: RecordGrammar<Trivia = T>, N: ReadNode + WriteCell<T>>(tree: &ParsedTree<G>) -> Option<Self> {
         let node: N = sittir_parity_tests::plain_read(tree).ok()?;
         let mut arena = ArenaChunks::new(G::shape);

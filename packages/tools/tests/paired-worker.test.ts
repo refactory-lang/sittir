@@ -180,9 +180,18 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 
 	// `tool paired-refs` needs Node. Bun applies this repository's tsconfig paths to built files too, so the worker
 	// would load the engine once from `dist` and once from `src`.
-	it.skipIf(process.versions.bun !== undefined)('times the built side in its own kind', () => {
-		const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
-		expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
-		expect(result.count).toBe(2);
+	describe.skipIf(process.versions.bun !== undefined)('on the built side', () => {
+		it('times it in its own kind', () => {
+			const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
+			expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
+			expect(result.count).toBe(2);
+		});
+
+		it('gives the same identity in both node storages', () => {
+			const object = run({ kind: 'built', grammar: 'typescript', storage: 'object', warmupMs: 0, count: 1 });
+			const arena = run({ kind: 'built', grammar: 'typescript', storage: 'arena', warmupMs: 0, count: 1 });
+			expect(arena.signature).toBe(object.signature);
+			expect(Number(object.facts['leaves'])).toBeGreaterThan(0);
+		});
 	});
 });

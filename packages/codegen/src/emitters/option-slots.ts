@@ -36,9 +36,8 @@ export function optionSlotFunction(slot: AssembledNonterminal, nodeMap: NodeMap,
 	return name;
 }
 
-export function optionSlotsImport(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string | undefined {
-	const slots = optionSlotsOf(nodeMap, kindEntries);
-	return slots === undefined ? undefined : `import { ${[...new Set(slots.names.values())].join(', ')} } from './option-slots.js';`;
+export function optionSlotNames(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	return [...new Set(optionSlotsOf(nodeMap, kindEntries)?.names.values())];
 }
 
 export function optionSlotsEmitInput(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): CoerceEmitInput | undefined {

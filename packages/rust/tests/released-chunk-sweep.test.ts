@@ -10,11 +10,12 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { chunkOf } from '@sittir/common/engine';
 import { recordOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import rust from '../src/index.ts';
 
 type SourceText = { readonly live: boolean; readonly text: unknown; readonly table: unknown };
 type ReadArena = {
-	sourceOf(at: number): number;
+	sourceOf(read: readonly [number, number]): number;
 	sourceText(source: number, node: number): SourceText;
 	readonly format: Parameters<typeof chunkOf>[1];
 };
@@ -46,7 +47,7 @@ describe.each(Object.entries(SOURCES))('a released read of a %s source', (_, sou
 			const root = rs.parse(sourceOf(n));
 			const arena = (root as { $tree: { arena: ReadArena } }).$tree.arena;
 			const at = recordOf(root)!;
-			const source = arena.sourceOf(at);
+			const source = arena.sourceOf(routeReadOf(root)!);
 			const record = arena.sourceText(source, at);
 			expect(root.statements()[0].name().$text()).toBe(sourceOf(n).slice(3, sourceOf(n).indexOf('(')));
 			root[Symbol.dispose]();
@@ -72,7 +73,7 @@ describe('a read whose sources chunk number comes back after every number was ha
 		const big = (name: string): string => `fn ${name}() {}\n` + Array.from({ length: 4000 }, (_, n) => `fn f${n}() { let s = "text"; }\n`).join('');
 		const sourcesChunk = (root: unknown): number => {
 			const arena = (root as { $tree: { arena: ReadArena } }).$tree.arena;
-			return chunkOf(arena.sourceOf(recordOf(root)!), arena.format);
+			return chunkOf(arena.sourceOf(routeReadOf(root as object)!), arena.format);
 		};
 		const first = rs.parse(big('a'));
 		expect(first.statements()[0].name().$text()).toBe('a');

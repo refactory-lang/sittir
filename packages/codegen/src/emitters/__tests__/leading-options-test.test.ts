@@ -8,12 +8,27 @@ describe('the options-first test', () => {
 		return line.slice(line.indexOf('= ') + 2, -1);
 	};
 
+	const setter = (param: string): string =>
+		leadingOptionsSet(
+			{ type: 'Options', keys },
+			(items) => `rebuild(${items})`,
+			(items, given) => `rebuildWith(${items}, ${given('delimiter')}, ${given('separator')})`,
+			param
+		);
+
 	it('is spelled alike in a builder and in a setter that takes options first', () => {
-		const set = leadingOptionsSet(keys, (items) => `rebuild(${items})`, 'vs');
-		expect(set).toContain(`${builderTest('vs')} ? withOptions(`);
+		expect(setter('vs')).toContain(`${builderTest('vs')} ? rebuildWith(`);
+	});
+
+	it('gives a setter each option by its name, to set in one build with the items after them', () => {
+		expect(setter('v')).toContain('rebuildWith((restItems(v.slice(1)) as unknown as typeof v), (v[0] as unknown as Options).delimiter, (v[0] as unknown as Options).separator) : rebuild(restItems(v))');
+	});
+
+	it('is not written in a setter of a kind with no options', () => {
+		expect(leadingOptionsSet(undefined, (items) => `rebuild(${items})`, () => 'rebuildWith()')).toBe('rebuild(restItems(vs))');
 	});
 
 	it('is written inline in a setter, not called', () => {
-		expect(leadingOptionsSet(keys, (items) => `rebuild(${items})`, 'v')).not.toContain('leadsWithOptions(');
+		expect(setter('v')).not.toContain('leadsWithOptions(');
 	});
 });

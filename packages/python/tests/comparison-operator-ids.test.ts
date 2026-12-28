@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import python from '../src/index.ts';
 import { createEngine } from '@sittir/common';
+import { dataOf } from '@sittir/common/utils';
 
 const py = await createEngine(python, { nodeStorage: 'object' });
 
@@ -15,7 +16,7 @@ function operatorsOf(source: string): unknown {
 		if ('_operators' in stored) found.push(stored._operators);
 		for (const key of Object.keys(stored)) if (key.startsWith('_')) walk(stored[key]);
 	};
-	walk(py.parse(source, { depth: Infinity }));
+	walk(dataOf(py.parse(source, { depth: Infinity })));
 	return found;
 }
 

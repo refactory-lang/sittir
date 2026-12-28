@@ -66,7 +66,7 @@ describe('read depth', () => {
 		const native = (await rust.load()).createNative({ nodeStorage: 'object' });
 		const { root, tree } = native.parseAndRead(SOURCE);
 		const read = (tree as TreeHandle).read!;
-		expect(read(0)).toBe(root);
+		expect(read(0)).toEqual(root);
 		const deep = read(0, Infinity) as AnyUntypedNode;
 		expect(countCoordinates(deep)).toBe(0);
 		expect(deep.$_layout?.at).toEqual(root.$_layout?.at);

@@ -36,7 +36,7 @@ interface Built {
 	next: string;
 }
 
-const trailed = (node: any, trailing: readonly unknown[]): unknown => (trailing.length === 0 ? node : node.$trivia.trailing(...trailing));
+const trailed = (node: any, trailing: readonly unknown[]): unknown => (trailing.length === 0 ? node : node.$trivia.with({ trailing: trailing }));
 
 const BUILT: Partial<Record<Name, Built>> = {
 	python: {
@@ -88,13 +88,15 @@ describe('a trailing comment keeps the blank lines its owner is followed by', ()
 				}
 			});
 		for (const [name, { source, kind, slot, next, comments }] of Object.entries(PARSED) as [Name, (typeof PARSED)[Name]][])
-			it(`${name}, ${nodeStorage}: a parsed list set again`, async () => {
+			it(`${name}, ${nodeStorage}: the items of a parsed list, in it and in one built`, async () => {
 				using engine = await engineOf(name, nodeStorage);
 				for (const comment of ['', ...comments]) {
 					const root = engine.parse(source(comment === '' ? '' : ` ${comment}`));
 					const list = root.$type === engine.kinds[kind] ? root : [...root.$query().$descendants.ofType(engine.kinds[kind])][0];
-					const text = String(list.$with[slot](...list[slot]()).$render());
-					expect([text.includes(comment), blankLinesBefore(text, next)], comment).toEqual([true, 2]);
+					const items = [...list[slot](), list[slot]()[0]];
+					const [edited, built] = [list.$with[slot](...items), engine.build[kind.charAt(0).toLowerCase() + kind.slice(1)]({ [slot]: items })].map((made) => String(made.$render()));
+					expect([edited!.includes(comment), blankLinesBefore(edited!, next)], comment).toEqual([true, 0]);
+					expect([built!.includes(comment), blankLinesBefore(built!, next)], comment).toEqual([true, 2]);
 				}
 			});
 	}

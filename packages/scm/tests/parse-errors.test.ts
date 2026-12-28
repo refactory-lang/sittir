@@ -56,6 +56,6 @@ describe('an ERROR region read as trivia', () => {
 		const [first] = engine.parse('(a) @b\n(c @d\n(e) @f\n').definitions();
 		const item = first!.$trivia.trailing().find((entry) => typeof entry !== 'number' && entry.$type === ERROR_KIND_ID);
 		const [other] = engine.parse('(x) @y\n').definitions();
-		expect(other!.$trivia.trailing(item!).$render()).toContain('(c @d\n(e) @f');
+		expect(other!.$trivia.with({ trailing: [item!] }).$render()).toContain('(c @d\n(e) @f');
 	});
 });

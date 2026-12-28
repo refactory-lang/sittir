@@ -4,12 +4,13 @@
 // from the records. Reports whether the block's snapshot is unchanged, whether
 // the statement's call is a node, its function leaf, what the call's `$with`
 // builds, and a side written on the call. Then a parsed name, with a comment of
-// its own, that only a built call names: its structure, whether it is still the
-// parsed node, and the call's render. Then a parsed
+// its own, that only a built call names: its structure, whether the call holds
+// it as a leaf placed at its own site, and the call's render. Then a parsed
 // type name only a built call names: its kind and text, and the call's render.
 // A child process, because a collection can only be forced under `--expose-gc`.
 import { arenaRefOf } from '../../src/built-ref.ts';
-import { isNode, isParsedNode, nodeText, snapshotOf } from '../../src/utils.ts';
+import { sitedLeaf } from '../../src/node-data.ts';
+import { isNode, nodeText, snapshotOf } from '../../src/utils.ts';
 import { structureOf } from '../../../../examples/helpers.ts';
 import rust from '../../../rust/src/index.ts';
 import { TSKindId } from '../../../rust/src/kinds.ts';
@@ -65,7 +66,7 @@ const node = isNode(call);
 const leaf = attempt(() => rs.render(call.function()).toString());
 let edited: ReturnType<typeof call.$with.function> | undefined;
 const editing = attempt(() => (edited = call.$with.function(b.identifier('z'))));
-const siding = attempt(() => call.$trivia.trailing(b.blockComment(b.blockCommentRegular(' c '))));
+const siding = attempt(() => call.$update((draft) => void draft.$trivia.with({ trailing: [b.blockComment(b.blockCommentRegular(' c '))] })));
 const done = edited;
 console.log(
 	JSON.stringify({
@@ -80,7 +81,11 @@ console.log(
 			if (typeof name !== 'object') throw new Error(`expected a node, got ${kindOf(name)}`);
 			return structureOf(snapshotOf(name));
 		}),
-		parsed: isParsedNode(named.function()),
+		sited: attemptValue(() => {
+			const name = named.function();
+			if (typeof name !== 'object') throw new Error(`expected a node, got ${kindOf(name)}`);
+			return sitedLeaf(name) !== undefined;
+		}),
 		namedRender: attempt(() => rs.render(named).toString()),
 		typeName: attemptValue(() => {
 			const name = typed.function();

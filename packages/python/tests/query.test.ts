@@ -7,6 +7,7 @@ import python from '../src/index.ts';
 import { hooks } from '../src/api.ts';
 import { createEngine } from '@sittir/common';
 import { nodeAddressOf, treeOf } from '@sittir/common/utils';
+import { routeReadOf } from '../../common/src/record-view.ts';
 import type { QueryPlan } from '@sittir/types';
 
 const py = await createEngine(python);
@@ -122,7 +123,7 @@ describe('traversal', () => {
 		).toBe(true);
 	});
 
-	it('pulls batches of 1, 4, 16, 64, then 256, and only as many as a terminal needs', () => {
+	it('pulls batches that grow four times at each call, and only as many as a terminal needs', () => {
 		const { root: data, tree } = py.diagnostics.parseAndRead(SOURCE.repeat(40));
 		const limits: number[] = [];
 		const query = (tree as { query?: { descendants(step: { limit: number }): unknown } }).query!;
@@ -136,7 +137,7 @@ describe('traversal', () => {
 		expect(limits).toEqual([1]);
 		limits.length = 0;
 		const all = [...wrapped.$query().$descendants];
-		expect(limits.slice(0, 6)).toEqual([1, 4, 16, 64, 256, 256]);
+		expect(limits.slice(0, 6)).toEqual([1, 4, 16, 64, 256, 1024]);
 		const nodes = all.filter((item) => typeof item === 'object');
 		expect(all.filter((item) => typeof item !== 'object').every((item) => typeof item === 'number')).toBe(true);
 		expect(new Set(nodes.map(occurrence)).size).toBe(nodes.length);
@@ -210,7 +211,7 @@ describe('where', () => {
 			[{ op: 'child', ...dots, anchor: 'rest', of: isDot }, true],
 			[{ op: 'child', ...dots, anchor: 'only', of: isDot }, false]
 		];
-		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan)[0]);
+		const natively = plans.map(([plan]) => treeOf(prefix!)!.query!.planHolds([nodeAddressOf(prefix!)!], plan, routeReadOf(prefix!))[0]);
 		expect(natively).toEqual(plans.map(([, expected]) => expected));
 		expect(plans.map(([plan]) => conditionReads(readRowsOf('python', hooks.querySlots), prefix!, { up: 0, via: [], plan }))).toEqual(natively);
 	});
@@ -248,6 +249,17 @@ describe('where', () => {
 				.where((c) => c.name.match(/^[ae]$/))
 		];
 		expect(children.map((fn) => firstLine(SOURCE, fn))).toEqual(['def a(x):', 'def e():']);
+	});
+
+	it('reads a variable of its callback again at each call, on a walk and on a slot view', () => {
+		type Named = { where(condition: (slots: { readonly name: { eq(text: string): never } }) => never): Iterable<unknown> };
+		const views = [descendants().ofType(K.FunctionDefinition), root.$query().statements] as unknown as readonly Named[];
+		let wanted = 'a';
+		const named = (slots: { readonly name: { eq(text: string): never } }): never => slots.name.eq(wanted);
+		const found = (): readonly string[][] => views.map((view) => [...view.where(named)].map((node) => firstLine(SOURCE, node)));
+		expect(found()).toEqual([['def a(x):'], ['def a(x):']]);
+		wanted = 'e';
+		expect(found()).toEqual([['def e():'], ['def e():']]);
 	});
 
 	it('an index-free filter gives the same items before or after ofType and where', () => {

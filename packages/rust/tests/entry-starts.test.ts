@@ -33,9 +33,11 @@ describe.each(['arena', 'object'] as const)('a render reads the sides its tree h
 
 	it('renders a comment a write gave an item after the parse', async () => {
 		using rs: any = await createEngine(rust, { nodeStorage });
-		const root: any = rs.parse('fn a() {}\nfn b() {}\n');
-		items(root)[1].$trivia.leading('// w');
-		expect(String(rs.render(root))).toBe('fn a() {}\n// w\nfn b() {}\n');
+		const root: any = rs.parse('fn a() {}\n\nfn b() {}\n');
+		items(root)[1].$update((draft: any) => {
+			draft.$trivia.with({ leading: ['// w'] });
+		});
+		expect(String(rs.render(root))).toBe('fn a() {}\n\n// w\nfn b() {}\n');
 	});
 
 	it('moves a comment with the item it leads when the items swap', async () => {

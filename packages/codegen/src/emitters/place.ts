@@ -54,19 +54,19 @@ export function placerAt(slot: AssembledNonterminal, nodeMap: NodeMap): string |
 	return placersOf(nodeMap).get(keyOf(slot, nodeMap))?.name;
 }
 
-export function placedAt(owner: { readonly kind: string }, slot: AssembledNonterminal, value: string, nodeMap: NodeMap, factoryScope = ''): string {
+export function placedAt(owner: { readonly kind: string }, slot: AssembledNonterminal, value: string, nodeMap: NodeMap): string {
 	if (wrapperChainFor(nodeMap, owner.kind, slot.name) !== undefined) return value;
-	return isMultiple(slot) ? placedItems(slot, value, nodeMap, factoryScope) : placedIn(slot, value, nodeMap, factoryScope);
+	return isMultiple(slot) ? placedItems(slot, value, nodeMap) : placedIn(slot, value, nodeMap);
 }
 
-export function placedIn(slot: AssembledNonterminal, value: string, nodeMap: NodeMap, factoryScope = ''): string {
+export function placedIn(slot: AssembledNonterminal, value: string, nodeMap: NodeMap): string {
 	const placer = placerAt(slot, nodeMap);
-	return placer === undefined ? value : `${factoryScope}${placer}(${value})`;
+	return placer === undefined ? value : `${placer}(${value})`;
 }
 
-export function placedItems(slot: AssembledNonterminal, items: string, nodeMap: NodeMap, factoryScope = ''): string {
+export function placedItems(slot: AssembledNonterminal, items: string, nodeMap: NodeMap): string {
 	const placer = placerAt(slot, nodeMap);
-	return placer === undefined ? items : `${factoryScope}${EACH}(${items}, ${factoryScope}${placer})`;
+	return placer === undefined ? items : `${EACH}(${items}, ${placer})`;
 }
 
 function kindsTakenAt(slot: AssembledNonterminal, nodeMap: NodeMap): ReadonlySet<string> {
@@ -114,9 +114,8 @@ function placedInFormText(slot: AssembledNonterminal, taker: string, form: strin
 	const held = new Set([...leafKinds, ...branchKinds, ...wordsHeldAt(content)]);
 	const nested = kinds.every((kind) => held.has(kind)) ? undefined : placerAt(content, nodeMap);
 	const value = nested === undefined ? 'value' : `${nested}(value)`;
-	const build = node.rawFactoryName;
 	const given = classifyFactoryShape(node, nodeMap) === 'config' ? `{ ${quoteKey(content.propertyName)}: ${value} }` : value;
-	return `(recordBuilders<{ readonly ${build}: typeof ${build} }>()?.${build} ?? ${build})(${given} as never)`;
+	return `${node.rawFactoryName}(${given} as never)`;
 }
 
 function placerText(placer: Placer, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], forLists: boolean): string {

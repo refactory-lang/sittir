@@ -34,9 +34,9 @@ export const triviaFacts = Object.freeze({
 		130, 131, 132, 133, 134, 250, 251, 253, 254, 255, 256, 257, 258, 259, 270, 271, 272, 273, 274, 275, 276, 277, 278,
 		280, 281, 282, 283, 284, 285, 287, 288, 289, 291, 292, 293, 294, 299, 300, 302
 	]),
-	listKinds: new Set<number>([187, 250, 251, 252, 253, 254, 255, 256, 257, 258, 260, 262, 263, 265, 296]),
 	layout: new Set<number>([136, 137, 138, 139, 140, 141, 142, 143]),
 	innerRegions: new Map<number, readonly string[]>([
+		[145, ['_package', '_statements']],
 		[150, ['_import_specs']],
 		[156, ['_var_specs']],
 		[161, ['_elements']],

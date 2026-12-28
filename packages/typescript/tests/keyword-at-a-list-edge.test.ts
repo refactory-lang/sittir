@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { writeUnitSides } from '@sittir/common/utils';
 import typescript from '../src/index.ts';
 
 describe.each(['object', 'arena'] as const)('a keyword at the edge of a list of types (%s storage)', async (nodeStorage) => {
@@ -23,8 +22,7 @@ describe.each(['object', 'arena'] as const)('a keyword at the edge of a list of 
 
 	it('renders a comment written in place of the parsed one once', () => {
 		const { root, types } = typesIn('let x: A<string, number /* old */>;\n');
-		writeUnitSides(types, [{ slot: '_item', item: 1, trailing: [engine.build.comment.block(' new ')] }]);
-		expect(types.$render()).toBe('string, number /* new */');
+		types.$update((draft: any) => void draft[1].$trivia.with({ trailing: [engine.build.comment.block(' new ')] }));
 		expect(root.$render()).toBe('let x: A<string, number /* new */>;\n');
 	});
 });

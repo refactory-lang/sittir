@@ -18,12 +18,15 @@ import type {
 	GrammarTypeMap,
 	NodeMethods,
 	HoldsTrivia,
+	WithEdits,
 	HoldsTree,
-	HoldsSource,
+	NodeMarker,
 	SavesFile,
 	TriviaSetter,
 	GrammarInnerTrivia,
 	SlotHint,
+	DraftRead,
+	DraftWrite,
 	PlacedHint,
 	BoundOf,
 	ParsedOf,
@@ -44,6 +47,7 @@ import { TSKindId } from './kinds.js';
 export { TSKindId } from './kinds.js';
 import type * as T from './types-internal.js';
 import type { KindMembers } from './is.js';
+import type { ir } from './ir.js';
 export type LeafScalarMap = {
 	[TSKindId.DecimalDigits]: NumberBeside<TSKindId> | bigint;
 };
@@ -552,6 +556,7 @@ export interface Pattern {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.Alternation | T.Term>;
 	};
+	readonly __draftSlots__?: DraftSlots<Pattern>;
 	readonly content: () => Alternation | Term;
 }
 
@@ -570,6 +575,7 @@ export interface Alternation {
 			readonly terms: PlacedHint<T.Alternation.LooseConfig['terms'], _N0, _N0>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<Alternation>;
 	readonly terms: () => TwoOrMoreArray<Term | null>;
 }
 
@@ -591,6 +597,7 @@ export interface Term {
 			readonly termGroups: PlacedHint<T.Term.LooseConfig['termGroups'], _N0, _N0>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<Term>;
 	readonly termGroups: () => NonEmptyArray<TermGroup>;
 }
 
@@ -606,6 +613,7 @@ export interface LookaroundAssertion {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.LookaheadAssertion | T.LookbehindAssertion>;
 	};
+	readonly __draftSlots__?: DraftSlots<LookaroundAssertion>;
 	readonly content: () => LookaheadAssertion | LookbehindAssertion;
 }
 
@@ -634,6 +642,7 @@ export interface LookaheadAssertion {
 			readonly pattern: PlacedHint<T.LookaheadAssertion.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<LookaheadAssertion>;
 	readonly operator: () => TSKindId.Eq | TSKindId.Bang;
 	readonly pattern: () => Alternation | Term;
 }
@@ -663,6 +672,7 @@ export interface LookbehindAssertion {
 			readonly pattern: PlacedHint<T.LookbehindAssertion.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<LookbehindAssertion>;
 	readonly operator: () => TSKindId.Eq | TSKindId.Bang;
 	readonly pattern: () => Alternation | Term;
 }
@@ -716,6 +726,7 @@ export interface CharacterClass {
 			readonly classAtoms: PlacedHint<T.CharacterClass.LooseConfig['classAtoms'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<CharacterClass>;
 	readonly negation: () => boolean;
 	readonly leading: () => boolean;
 	readonly classAtoms: () => readonly (
@@ -739,6 +750,7 @@ export interface PosixCharacterClass {
 	readonly __slotHints__?: {
 		readonly posixClassName: SlotHint<T.PosixClassName>;
 	};
+	readonly __draftSlots__?: DraftSlots<PosixCharacterClass>;
 	readonly posixClassName: () => PosixClassName;
 }
 
@@ -766,6 +778,7 @@ export interface ClassRange {
 			readonly end: PlacedHint<T.ClassRange.LooseConfig['end'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<ClassRange>;
 	readonly start: () => ClassCharacter | CharacterClassEscape | ControlEscape | TSKindId.Dash;
 	readonly end: () => ClassCharacter | CharacterClassEscape | ControlEscape | TSKindId.Dash;
 }
@@ -791,6 +804,7 @@ export interface AnonymousCapturingGroup {
 			readonly pattern: PlacedHint<T.AnonymousCapturingGroup.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<AnonymousCapturingGroup>;
 	readonly pattern: () => Alternation | Term;
 }
 
@@ -822,6 +836,7 @@ export interface NamedCapturingGroup {
 			readonly pattern: PlacedHint<T.NamedCapturingGroup.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<NamedCapturingGroup>;
 	readonly operator: () => TSKindId.LparenQmarkLt | TSKindId.LparenQmarkPLt;
 	readonly groupName: () => GroupName;
 	readonly pattern: () => Alternation | Term;
@@ -848,6 +863,7 @@ export interface NonCapturingGroup {
 			readonly pattern: PlacedHint<T.NonCapturingGroup.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<NonCapturingGroup>;
 	readonly pattern: () => Alternation | Term;
 }
 
@@ -863,6 +879,7 @@ export interface ZeroOrMore {
 	readonly __slotHints__?: {
 		readonly lazy: SlotHint<NonNullable<T.ZeroOrMore.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<ZeroOrMore>;
 	readonly lazy: () => boolean;
 }
 
@@ -878,6 +895,7 @@ export interface OneOrMore {
 	readonly __slotHints__?: {
 		readonly lazy: SlotHint<NonNullable<T.OneOrMore.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<OneOrMore>;
 	readonly lazy: () => boolean;
 }
 
@@ -893,6 +911,7 @@ export interface Optional {
 	readonly __slotHints__?: {
 		readonly lazy: SlotHint<NonNullable<T.Optional.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<Optional>;
 	readonly lazy: () => boolean;
 }
 
@@ -914,6 +933,7 @@ export interface CountQuantifier {
 		readonly content: SlotHint<T.CountQuantifierArm | T.DecimalDigits>;
 		readonly lazy: SlotHint<NonNullable<T.CountQuantifier.Config>['lazy'], true>;
 	};
+	readonly __draftSlots__?: DraftSlots<CountQuantifier>;
 	readonly content: () => CountQuantifierArm | DecimalDigits;
 	readonly lazy: () => boolean;
 }
@@ -927,6 +947,7 @@ export interface BackreferenceEscape {
 	readonly __slotHints__?: {
 		readonly groupName: SlotHint<T.GroupName>;
 	};
+	readonly __draftSlots__?: DraftSlots<BackreferenceEscape>;
 	readonly groupName: () => GroupName;
 }
 
@@ -939,6 +960,7 @@ export interface NamedGroupBackreference {
 	readonly __slotHints__?: {
 		readonly groupName: SlotHint<T.GroupName>;
 	};
+	readonly __draftSlots__?: DraftSlots<NamedGroupBackreference>;
 	readonly groupName: () => GroupName;
 }
 
@@ -954,6 +976,7 @@ export interface CharacterClassEscape {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<T.CharacterClassEscapeText1 | T.CharacterClassEscapeArm | T.UnicodeCharacterEscape>;
 	};
+	readonly __draftSlots__?: DraftSlots<CharacterClassEscape>;
 	readonly content: () => CharacterClassEscapeText1 | CharacterClassEscapeArm | UnicodeCharacterEscape;
 }
 
@@ -976,6 +999,7 @@ export interface UnicodePropertyValueExpression {
 			>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<UnicodePropertyValueExpression>;
 	readonly unicodePropertyValueExpressionGroup: () => UnicodePropertyValueExpressionGroup | undefined;
 	readonly unicodePropertyValue: () => UnicodePropertyValue;
 }
@@ -989,6 +1013,7 @@ export interface IdentityEscape {
 	readonly __slotHints__?: {
 		readonly content: SlotHint<string>;
 	};
+	readonly __draftSlots__?: DraftSlots<IdentityEscape>;
 	readonly content: () => string;
 }
 
@@ -1057,6 +1082,7 @@ export interface TermGroup {
 			readonly content: PlacedHint<T.TermGroup.LooseConfig['content'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<TermGroup>;
 	readonly content: () =>
 		| TSKindId.StartAssertion
 		| TSKindId.EndAssertion
@@ -1090,6 +1116,7 @@ export interface CountQuantifierGroup {
 	readonly __slotHints__?: {
 		readonly decimalDigits: SlotHint<T.DecimalDigits, true>;
 	};
+	readonly __draftSlots__?: DraftSlots<CountQuantifierGroup>;
 	readonly decimalDigits: () => DecimalDigits | undefined;
 }
 
@@ -1108,6 +1135,7 @@ export interface CountQuantifierArm {
 			readonly countQuantifierGroup: PlacedHint<T.CountQuantifierArm.LooseConfig['countQuantifierGroup'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<CountQuantifierArm>;
 	readonly decimalDigits: () => DecimalDigits;
 	readonly countQuantifierGroup: () => CountQuantifierGroup | undefined;
 }
@@ -1131,6 +1159,7 @@ export interface CharacterClassEscapeArm {
 			>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<CharacterClassEscapeArm>;
 	readonly characterClassEscapeText2: () => CharacterClassEscapeText2;
 	readonly unicodePropertyValueExpression: () => UnicodePropertyValueExpression;
 }
@@ -1144,6 +1173,7 @@ export interface UnicodePropertyValueExpressionGroup {
 	readonly __slotHints__?: {
 		readonly unicodePropertyName: SlotHint<T.UnicodePropertyName>;
 	};
+	readonly __draftSlots__?: DraftSlots<UnicodePropertyValueExpressionGroup>;
 	readonly unicodePropertyName: () => UnicodePropertyName;
 }
 
@@ -1171,6 +1201,7 @@ export interface InlineFlagsGroupEnable {
 			readonly pattern: PlacedHint<T.InlineFlagsGroupEnable.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<InlineFlagsGroupEnable>;
 	readonly enabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
 }
@@ -1202,6 +1233,7 @@ export interface InlineFlagsGroupToggle {
 			readonly pattern: PlacedHint<T.InlineFlagsGroupToggle.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<InlineFlagsGroupToggle>;
 	readonly enabled: () => Flags;
 	readonly disabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
@@ -1231,6 +1263,7 @@ export interface InlineFlagsGroupDisable {
 			readonly pattern: PlacedHint<T.InlineFlagsGroupDisable.LooseConfig['pattern'], never, never>;
 		};
 	};
+	readonly __draftSlots__?: DraftSlots<InlineFlagsGroupDisable>;
 	readonly disabled: () => Flags;
 	readonly pattern: () => Alternation | Term | undefined;
 }
@@ -2375,12 +2408,11 @@ export type LooseArgsFor<K extends keyof NamespaceMap> = NamespaceMap[K]['LooseA
 // <TypeName>.Config / .Bound / .Parsed / .Loose alongside using <TypeName> as a type.
 export namespace Pattern {
 	export type Config = ConfigFor<TSKindId.Pattern>;
-	export interface Bound extends BoundOf<T.Pattern, BoundByKindId>, NodeMethodsOf, HoldsSource, SavesFile {
+	export interface Bound extends BoundOf<T.Pattern, BoundByKindId>, NodeMethodsOf, NodeMarker, SavesFile {
 		readonly $type: T.Pattern['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.Pattern, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree, SavesFile {
+	export interface Parsed extends ParsedOf<T.Pattern, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree, SavesFile {
 		readonly $type: T.Pattern['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2395,11 +2427,11 @@ export namespace Pattern {
 
 export namespace Alternation {
 	export type Config = ConfigFor<TSKindId.Alternation>;
-	export interface Bound extends BoundOf<T.Alternation, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Alternation, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Alternation['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Alternation, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Alternation, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Alternation['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2425,11 +2457,11 @@ export namespace Alternation {
 
 export namespace Term {
 	export type Config = ConfigFor<TSKindId.Term>;
-	export interface Bound extends BoundOf<T.Term, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Term, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Term['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Term, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Term, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Term['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2474,12 +2506,12 @@ export namespace Term {
 
 export namespace LookaroundAssertion {
 	export type Config = ConfigFor<TSKindId.LookaroundAssertion>;
-	export interface Bound extends BoundOf<T.LookaroundAssertion, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.LookaroundAssertion, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.LookaroundAssertion['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.LookaroundAssertion, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.LookaroundAssertion, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.LookaroundAssertion['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2494,12 +2526,11 @@ export namespace LookaroundAssertion {
 
 export namespace LookaheadAssertion {
 	export type Config = ConfigFor<TSKindId.LookaheadAssertion>;
-	export interface Bound extends BoundOf<T.LookaheadAssertion, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.LookaheadAssertion, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.LookaheadAssertion['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.LookaheadAssertion, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.LookaheadAssertion, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.LookaheadAssertion['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2514,12 +2545,12 @@ export namespace LookaheadAssertion {
 
 export namespace LookbehindAssertion {
 	export type Config = ConfigFor<TSKindId.LookbehindAssertion>;
-	export interface Bound extends BoundOf<T.LookbehindAssertion, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.LookbehindAssertion, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.LookbehindAssertion['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.LookbehindAssertion, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.LookbehindAssertion, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.LookbehindAssertion['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2534,11 +2565,11 @@ export namespace LookbehindAssertion {
 
 export namespace CharacterClass {
 	export type Config = ConfigFor<TSKindId.CharacterClass>;
-	export interface Bound extends BoundOf<T.CharacterClass, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CharacterClass, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CharacterClass['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CharacterClass, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CharacterClass, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CharacterClass['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2553,12 +2584,12 @@ export namespace CharacterClass {
 
 export namespace PosixCharacterClass {
 	export type Config = ConfigFor<TSKindId.PosixCharacterClass>;
-	export interface Bound extends BoundOf<T.PosixCharacterClass, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.PosixCharacterClass, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.PosixCharacterClass['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.PosixCharacterClass, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.PosixCharacterClass, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.PosixCharacterClass['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2573,11 +2604,11 @@ export namespace PosixCharacterClass {
 
 export namespace ClassRange {
 	export type Config = ConfigFor<TSKindId.ClassRange>;
-	export interface Bound extends BoundOf<T.ClassRange, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ClassRange, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ClassRange['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ClassRange, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ClassRange, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ClassRange['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2592,12 +2623,12 @@ export namespace ClassRange {
 
 export namespace AnonymousCapturingGroup {
 	export type Config = ConfigFor<TSKindId.AnonymousCapturingGroup>;
-	export interface Bound extends BoundOf<T.AnonymousCapturingGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.AnonymousCapturingGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.AnonymousCapturingGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.AnonymousCapturingGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.AnonymousCapturingGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.AnonymousCapturingGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2612,12 +2643,12 @@ export namespace AnonymousCapturingGroup {
 
 export namespace NamedCapturingGroup {
 	export type Config = ConfigFor<TSKindId.NamedCapturingGroup>;
-	export interface Bound extends BoundOf<T.NamedCapturingGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.NamedCapturingGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.NamedCapturingGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.NamedCapturingGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.NamedCapturingGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.NamedCapturingGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2632,11 +2663,11 @@ export namespace NamedCapturingGroup {
 
 export namespace NonCapturingGroup {
 	export type Config = ConfigFor<TSKindId.NonCapturingGroup>;
-	export interface Bound extends BoundOf<T.NonCapturingGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.NonCapturingGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.NonCapturingGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.NonCapturingGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.NonCapturingGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.NonCapturingGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2651,11 +2682,11 @@ export namespace NonCapturingGroup {
 
 export namespace ZeroOrMore {
 	export type Config = ConfigFor<TSKindId.ZeroOrMore>;
-	export interface Bound extends BoundOf<T.ZeroOrMore, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.ZeroOrMore, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.ZeroOrMore['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.ZeroOrMore, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.ZeroOrMore, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.ZeroOrMore['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2670,11 +2701,11 @@ export namespace ZeroOrMore {
 
 export namespace OneOrMore {
 	export type Config = ConfigFor<TSKindId.OneOrMore>;
-	export interface Bound extends BoundOf<T.OneOrMore, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.OneOrMore, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.OneOrMore['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.OneOrMore, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.OneOrMore, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.OneOrMore['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2689,11 +2720,11 @@ export namespace OneOrMore {
 
 export namespace Optional {
 	export type Config = ConfigFor<TSKindId.Optional>;
-	export interface Bound extends BoundOf<T.Optional, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.Optional, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.Optional['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.Optional, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.Optional, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.Optional['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2708,11 +2739,11 @@ export namespace Optional {
 
 export namespace CountQuantifier {
 	export type Config = ConfigFor<TSKindId.CountQuantifier>;
-	export interface Bound extends BoundOf<T.CountQuantifier, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CountQuantifier, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CountQuantifier['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.CountQuantifier, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CountQuantifier, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CountQuantifier['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2727,12 +2758,12 @@ export namespace CountQuantifier {
 
 export namespace BackreferenceEscape {
 	export type Config = ConfigFor<TSKindId.BackreferenceEscape>;
-	export interface Bound extends BoundOf<T.BackreferenceEscape, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.BackreferenceEscape, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.BackreferenceEscape['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.BackreferenceEscape, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.BackreferenceEscape, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.BackreferenceEscape['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2747,12 +2778,12 @@ export namespace BackreferenceEscape {
 
 export namespace NamedGroupBackreference {
 	export type Config = ConfigFor<TSKindId.NamedGroupBackreference>;
-	export interface Bound extends BoundOf<T.NamedGroupBackreference, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.NamedGroupBackreference, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.NamedGroupBackreference['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.NamedGroupBackreference, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.NamedGroupBackreference, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.NamedGroupBackreference['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2767,12 +2798,12 @@ export namespace NamedGroupBackreference {
 
 export namespace CharacterClassEscape {
 	export type Config = ConfigFor<TSKindId.CharacterClassEscape>;
-	export interface Bound extends BoundOf<T.CharacterClassEscape, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CharacterClassEscape, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CharacterClassEscape['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.CharacterClassEscape, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.CharacterClassEscape, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CharacterClassEscape['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2789,12 +2820,12 @@ export namespace CharacterClassEscape {
 
 export namespace UnicodePropertyValueExpression {
 	export type Config = ConfigFor<TSKindId.UnicodePropertyValueExpression>;
-	export interface Bound extends BoundOf<T.UnicodePropertyValueExpression, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.UnicodePropertyValueExpression, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UnicodePropertyValueExpression['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.UnicodePropertyValueExpression, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.UnicodePropertyValueExpression, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UnicodePropertyValueExpression['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2811,11 +2842,11 @@ export namespace UnicodePropertyValueExpression {
 
 export namespace IdentityEscape {
 	export type Config = ConfigFor<TSKindId.IdentityEscape>;
-	export interface Bound extends BoundOf<T.IdentityEscape, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.IdentityEscape, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.IdentityEscape['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.IdentityEscape, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.IdentityEscape, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.IdentityEscape['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2830,11 +2861,11 @@ export namespace IdentityEscape {
 
 export namespace TermGroup {
 	export type Config = ConfigFor<TSKindId.TermGroup>;
-	export interface Bound extends BoundOf<T.TermGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.TermGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.TermGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed extends ParsedOf<T.TermGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.TermGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.TermGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2849,12 +2880,12 @@ export namespace TermGroup {
 
 export namespace CountQuantifierGroup {
 	export type Config = ConfigFor<TSKindId.CountQuantifierGroup>;
-	export interface Bound extends BoundOf<T.CountQuantifierGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CountQuantifierGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CountQuantifierGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.CountQuantifierGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.CountQuantifierGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CountQuantifierGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2869,12 +2900,11 @@ export namespace CountQuantifierGroup {
 
 export namespace CountQuantifierArm {
 	export type Config = ConfigFor<TSKindId.CountQuantifierArm>;
-	export interface Bound extends BoundOf<T.CountQuantifierArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CountQuantifierArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CountQuantifierArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
-	export interface Parsed
-		extends ParsedOf<T.CountQuantifierArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed extends ParsedOf<T.CountQuantifierArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CountQuantifierArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2889,12 +2919,12 @@ export namespace CountQuantifierArm {
 
 export namespace CharacterClassEscapeArm {
 	export type Config = ConfigFor<TSKindId.CharacterClassEscapeArm>;
-	export interface Bound extends BoundOf<T.CharacterClassEscapeArm, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.CharacterClassEscapeArm, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.CharacterClassEscapeArm['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.CharacterClassEscapeArm, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.CharacterClassEscapeArm, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.CharacterClassEscapeArm['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2910,12 +2940,12 @@ export namespace CharacterClassEscapeArm {
 export namespace UnicodePropertyValueExpressionGroup {
 	export type Config = ConfigFor<TSKindId.UnicodePropertyValueExpressionGroup>;
 	export interface Bound
-		extends BoundOf<T.UnicodePropertyValueExpressionGroup, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		extends BoundOf<T.UnicodePropertyValueExpressionGroup, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.UnicodePropertyValueExpressionGroup['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.UnicodePropertyValueExpressionGroup, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.UnicodePropertyValueExpressionGroup, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.UnicodePropertyValueExpressionGroup['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2930,12 +2960,12 @@ export namespace UnicodePropertyValueExpressionGroup {
 
 export namespace InlineFlagsGroupEnable {
 	export type Config = ConfigFor<TSKindId.InlineFlagsGroupEnable>;
-	export interface Bound extends BoundOf<T.InlineFlagsGroupEnable, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InlineFlagsGroupEnable, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InlineFlagsGroupEnable['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.InlineFlagsGroupEnable, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.InlineFlagsGroupEnable, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InlineFlagsGroupEnable['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2950,12 +2980,12 @@ export namespace InlineFlagsGroupEnable {
 
 export namespace InlineFlagsGroupToggle {
 	export type Config = ConfigFor<TSKindId.InlineFlagsGroupToggle>;
-	export interface Bound extends BoundOf<T.InlineFlagsGroupToggle, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InlineFlagsGroupToggle, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InlineFlagsGroupToggle['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.InlineFlagsGroupToggle, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.InlineFlagsGroupToggle, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InlineFlagsGroupToggle['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -2970,12 +3000,12 @@ export namespace InlineFlagsGroupToggle {
 
 export namespace InlineFlagsGroupDisable {
 	export type Config = ConfigFor<TSKindId.InlineFlagsGroupDisable>;
-	export interface Bound extends BoundOf<T.InlineFlagsGroupDisable, BoundByKindId>, NodeMethodsOf, HoldsSource {
+	export interface Bound extends BoundOf<T.InlineFlagsGroupDisable, BoundByKindId>, NodeMethodsOf, NodeMarker {
 		readonly $type: T.InlineFlagsGroupDisable['$type'];
 		readonly $with: BoundWithNode<this, BoundByKindId>;
 	}
 	export interface Parsed
-		extends ParsedOf<T.InlineFlagsGroupDisable, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		extends ParsedOf<T.InlineFlagsGroupDisable, ParsedByKindId>, NodeMethodsOf, NodeMarker, HoldsTree {
 		readonly $type: T.InlineFlagsGroupDisable['$type'];
 		readonly $with: WithNode<this, BoundByKindId>;
 		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
@@ -3111,11 +3141,12 @@ export namespace DoubleBlankline {
 
 export namespace PatternCharacter {
 	export type Config = PatternCharacterNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.PatternCharacter;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.PatternCharacter;
 		$text(): string;
 	}
@@ -3128,11 +3159,12 @@ export namespace PatternCharacter {
 
 export namespace PosixClassName {
 	export type Config = PosixClassNameNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.PosixClassName;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.PosixClassName;
 		$text(): string;
 	}
@@ -3145,11 +3177,12 @@ export namespace PosixClassName {
 
 export namespace ClassCharacter {
 	export type Config = ClassCharacterNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.ClassCharacter;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.ClassCharacter;
 		$text(): string;
 	}
@@ -3162,11 +3195,12 @@ export namespace ClassCharacter {
 
 export namespace Flags {
 	export type Config = FlagsNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.Flags;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.Flags;
 		$text(): string;
 	}
@@ -3179,11 +3213,12 @@ export namespace Flags {
 
 export namespace DecimalEscape {
 	export type Config = DecimalEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.DecimalEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.DecimalEscape;
 		$text(): string;
 	}
@@ -3196,11 +3231,12 @@ export namespace DecimalEscape {
 
 export namespace CharacterClassEscapeText1 {
 	export type Config = CharacterClassEscapeText1Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.CharacterClassEscapeText1;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.CharacterClassEscapeText1;
 		$text(): string;
 	}
@@ -3213,11 +3249,12 @@ export namespace CharacterClassEscapeText1 {
 
 export namespace CharacterClassEscapeText2 {
 	export type Config = CharacterClassEscapeText2Ns['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.CharacterClassEscapeText2;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.CharacterClassEscapeText2;
 		$text(): string;
 	}
@@ -3230,11 +3267,12 @@ export namespace CharacterClassEscapeText2 {
 
 export namespace UnicodeCharacterEscape {
 	export type Config = UnicodeCharacterEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.UnicodeCharacterEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.UnicodeCharacterEscape;
 		$text(): string;
 	}
@@ -3247,11 +3285,12 @@ export namespace UnicodeCharacterEscape {
 
 export namespace UnicodePropertyValue {
 	export type Config = UnicodePropertyValueNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.UnicodePropertyValue;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.UnicodePropertyValue;
 		$text(): string;
 	}
@@ -3264,11 +3303,12 @@ export namespace UnicodePropertyValue {
 
 export namespace ControlEscape {
 	export type Config = ControlEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.ControlEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.ControlEscape;
 		$text(): string;
 	}
@@ -3281,11 +3321,12 @@ export namespace ControlEscape {
 
 export namespace ControlLetterEscape {
 	export type Config = ControlLetterEscapeNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.ControlLetterEscape;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.ControlLetterEscape;
 		$text(): string;
 	}
@@ -3298,11 +3339,12 @@ export namespace ControlLetterEscape {
 
 export namespace GroupName {
 	export type Config = GroupNameNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.GroupName;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.GroupName;
 		$text(): string;
 	}
@@ -3315,11 +3357,12 @@ export namespace GroupName {
 
 export namespace DecimalDigits {
 	export type Config = DecimalDigitsNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.DecimalDigits;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.DecimalDigits;
 		$text(): string;
 	}
@@ -3332,11 +3375,12 @@ export namespace DecimalDigits {
 
 export namespace UnicodePropertyName {
 	export type Config = UnicodePropertyNameNs['Config'];
-	export interface Bound extends NodeMethodsOf, HoldsSource {
+	export interface Bound extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker {
 		readonly $type: TSKindId.UnicodePropertyName;
 		$text(): string;
 	}
-	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
+	export interface Parsed
+		extends NodeMethods<typeof ir>, HoldsTrivia<RegexTypeMap['trivia'], true>, NodeMarker, HoldsTree {
 		readonly $type: TSKindId.UnicodePropertyName;
 		$text(): string;
 	}
@@ -3353,8 +3397,111 @@ export interface RegexTypeMap extends GrammarTypeMap {
 	readonly trivia: Layout;
 }
 
-export type NodeMethodsOf = NodeMethods & HoldsTrivia<RegexTypeMap['trivia']>;
+export type NodeMethodsOf = NodeMethods<typeof ir> &
+	HoldsTrivia<RegexTypeMap['trivia']> &
+	WithEdits<typeof ir, BoundByKindId>;
 
 export type TriviaSetterOf<Self> = TriviaSetter<Self, RegexTypeMap['trivia']>;
 
 export type InnerTrivia<N> = GrammarInnerTrivia<N, RegexTypeMap['trivia']>;
+
+export interface DraftSlots<N> {
+	readonly $trivia: RegexTypeMap['trivia'];
+	readonly $kinds: NamespaceMap;
+	readonly characterClassEscapeText2: {
+		get characterClassEscapeText2(): DraftRead<N, 'characterClassEscapeText2'>;
+		set characterClassEscapeText2(value: DraftWrite<N, 'characterClassEscapeText2'>);
+	};
+	readonly classAtoms: {
+		get classAtoms(): DraftRead<N, 'classAtoms'>;
+		set classAtoms(value: DraftWrite<N, 'classAtoms'>);
+	};
+	readonly content: {
+		get content(): DraftRead<N, 'content'>;
+		set content(value: DraftWrite<N, 'content'>);
+	};
+	readonly countQuantifierGroup: {
+		get countQuantifierGroup(): DraftRead<N, 'countQuantifierGroup'>;
+		set countQuantifierGroup(value: DraftWrite<N, 'countQuantifierGroup'>);
+	};
+	readonly decimalDigits: {
+		get decimalDigits(): DraftRead<N, 'decimalDigits'>;
+		set decimalDigits(value: DraftWrite<N, 'decimalDigits'>);
+	};
+	readonly disabled: {
+		get disabled(): DraftRead<N, 'disabled'>;
+		set disabled(value: DraftWrite<N, 'disabled'>);
+	};
+	readonly enabled: {
+		get enabled(): DraftRead<N, 'enabled'>;
+		set enabled(value: DraftWrite<N, 'enabled'>);
+	};
+	readonly end: {
+		get end(): DraftRead<N, 'end'>;
+		set end(value: DraftWrite<N, 'end'>);
+	};
+	readonly groupName: {
+		get groupName(): DraftRead<N, 'groupName'>;
+		set groupName(value: DraftWrite<N, 'groupName'>);
+	};
+	readonly lazy: {
+		get lazy(): DraftRead<N, 'lazy'>;
+		set lazy(value: DraftWrite<N, 'lazy'>);
+	};
+	readonly leading: {
+		get leading(): DraftRead<N, 'leading'>;
+		set leading(value: DraftWrite<N, 'leading'>);
+	};
+	readonly negation: {
+		get negation(): DraftRead<N, 'negation'>;
+		set negation(value: DraftWrite<N, 'negation'>);
+	};
+	readonly operator: {
+		get operator(): DraftRead<N, 'operator'>;
+		set operator(value: DraftWrite<N, 'operator'>);
+	};
+	readonly pattern: {
+		get pattern(): DraftRead<N, 'pattern'>;
+		set pattern(value: DraftWrite<N, 'pattern'>);
+	};
+	readonly posixClassName: {
+		get posixClassName(): DraftRead<N, 'posixClassName'>;
+		set posixClassName(value: DraftWrite<N, 'posixClassName'>);
+	};
+	readonly quantifier: {
+		get quantifier(): DraftRead<N, 'quantifier'>;
+		set quantifier(value: DraftWrite<N, 'quantifier'>);
+	};
+	readonly start: {
+		get start(): DraftRead<N, 'start'>;
+		set start(value: DraftWrite<N, 'start'>);
+	};
+	readonly termGroups: {
+		get termGroups(): DraftRead<N, 'termGroups'>;
+		set termGroups(value: DraftWrite<N, 'termGroups'>);
+	};
+	readonly terms: {
+		get terms(): DraftRead<N, 'terms'>;
+		set terms(value: DraftWrite<N, 'terms'>);
+	};
+	readonly trailing: {
+		get trailing(): DraftRead<N, 'trailing'>;
+		set trailing(value: DraftWrite<N, 'trailing'>);
+	};
+	readonly unicodePropertyName: {
+		get unicodePropertyName(): DraftRead<N, 'unicodePropertyName'>;
+		set unicodePropertyName(value: DraftWrite<N, 'unicodePropertyName'>);
+	};
+	readonly unicodePropertyValue: {
+		get unicodePropertyValue(): DraftRead<N, 'unicodePropertyValue'>;
+		set unicodePropertyValue(value: DraftWrite<N, 'unicodePropertyValue'>);
+	};
+	readonly unicodePropertyValueExpression: {
+		get unicodePropertyValueExpression(): DraftRead<N, 'unicodePropertyValueExpression'>;
+		set unicodePropertyValueExpression(value: DraftWrite<N, 'unicodePropertyValueExpression'>);
+	};
+	readonly unicodePropertyValueExpressionGroup: {
+		get unicodePropertyValueExpressionGroup(): DraftRead<N, 'unicodePropertyValueExpressionGroup'>;
+		set unicodePropertyValueExpressionGroup(value: DraftWrite<N, 'unicodePropertyValueExpressionGroup'>);
+	};
+}
