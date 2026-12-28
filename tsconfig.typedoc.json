@@ -1,9 +1,0 @@
-{
-	"extends": "./tsconfig.json",
-	"include": [],
-	"references": [
-		{ "path": "packages/types/tsconfig.build.json" },
-		{ "path": "packages/codegen/tsconfig.build.json" },
-		{ "path": "packages/rust/tsconfig.build.json" }
-	]
-}

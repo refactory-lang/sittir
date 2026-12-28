@@ -11,6 +11,15 @@ on:
 permissions:
   contents: read
 
+# A pull request's run ends when a newer head of the same pull request starts
+# one: its result can no longer be merged, and it competes for runners with
+# the head that can. A run on master or on a tag has a group of its own, so
+# none is ever cancelled or dropped while it waits: each commit there needs
+# its own result.
+concurrency:
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 # Crate-download resilience for every cargo-running job. The napi builds fetch
 # from a cold registry and intermittently die on `download of <crate> failed` /
 # `[16] Error in the HTTP2 framing layer` (libcurl's HTTP/2 connection collapsing
