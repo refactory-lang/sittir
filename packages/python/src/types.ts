@@ -19126,8 +19126,16 @@ export namespace DictPattern {
 	export type BuildArgs =
 		| [value?: Admit<T.DictPatternElements>]
 		| T.DictPatternElements.BuildArgs
-		| Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>[]
-		| [elements: ListItems<Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>[]>];
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+		| Admit<T.KeyValuePattern>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+					| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+					| Admit<T.KeyValuePattern>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.DictPattern.Loose] | T.DictPatternElements.LooseArgs;
 	export type Kind = TSKindId.DictPattern;
 }
@@ -23475,7 +23483,11 @@ export namespace SuiteBlock {
 	}
 	export type Loose = LooseFor<TSKindId.SuiteBlock>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SuiteBlock>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| Admit<T.Statement>[]
+		| [elements: ListItems<Admit<T.Statement>[]>];
 	export type LooseArgs = [value?: T.SuiteBlock.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.SuiteBlock;
 }
@@ -24008,7 +24020,25 @@ export namespace SuiteBlockClassDeclaration {
 	}
 	export type Loose = LooseFor<TSKindId.SuiteBlockClassDeclaration>;
 	export type LooseConfig = LooseConfigFor<TSKindId.SuiteBlockClassDeclaration>;
-	export type BuildArgs = [value?: Admit<T.BlockClassDeclaration>] | T.BlockClassDeclaration.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.BlockClassDeclaration>]
+		| T.BlockClassDeclaration.BuildArgs
+		| Admit<
+				| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+				| T.ConstructorDeclaration
+				| T.DecoratedDefinitionClassDeclaration
+				| T.MethodDeclaration
+		  >[]
+		| [
+				elements: ListItems<
+					Admit<
+						| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+						| T.ConstructorDeclaration
+						| T.DecoratedDefinitionClassDeclaration
+						| T.MethodDeclaration
+					>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.SuiteBlockClassDeclaration.Loose] | T.BlockClassDeclaration.LooseArgs;
 	export type Kind = TSKindId.SuiteBlockClassDeclaration;
 }

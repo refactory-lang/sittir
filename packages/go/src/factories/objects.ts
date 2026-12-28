@@ -4308,11 +4308,18 @@ export function buildParameterList<
 		| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
 	>
 >(elements: V & RefuseUndeclared<V>): FoldBuilt<{ readonly elements: V }, TSKindId.ParameterList, T.FoldFacts>;
-export function buildParameterList<A extends Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>[]>(
-	...elements: A & RefuseUndeclared<A>
-): FoldBuilt<{ readonly elements: A }, TSKindId.ParameterList, T.FoldFacts>;
 export function buildParameterList<
-	V extends ListItems<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>[]>
+	A extends
+		| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+		| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
+		| Admit<T.ParameterDeclaration>[]
+>(...elements: A & RefuseUndeclared<A>): FoldBuilt<{ readonly elements: A }, TSKindId.ParameterList, T.FoldFacts>;
+export function buildParameterList<
+	V extends Readonly<
+		| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+		| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
+		| Admit<T.ParameterDeclaration>[]
+	>
 >(elements: V & RefuseUndeclared<V>): FoldBuilt<{ readonly elements: V }, TSKindId.ParameterList, T.FoldFacts>;
 export function buildParameterList(...args: unknown[]) {
 	if (
@@ -6645,12 +6652,19 @@ export function buildBlock<
 		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildBlock>;
-export function buildBlock<A extends Admit<T.Statement | T.EmptyLabeledStatement>[]>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildBlock>;
-export function buildBlock<V extends ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildBlock>;
+export function buildBlock<
+	A extends
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildBlock>;
+export function buildBlock<
+	V extends Readonly<
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildBlock>;
 export function buildBlock(...args: unknown[]) {
 	if (
 		args.length === 0 ||
@@ -7636,6 +7650,12 @@ export function buildReturnStatement<A extends NonEmptyArgs<Admit<T.Expression>>
 export function buildReturnStatement<V extends ListItems<NonEmptyArgs<Admit<T.Expression>>>>(
 	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'expressions'>>
 ): ReturnType<typeof _buildReturnStatement>;
+export function buildReturnStatement<A extends Admit<T.Expression>[]>(
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ExpressionList, 'expressions'>>
+): ReturnType<typeof _buildReturnStatement>;
+export function buildReturnStatement<V extends ListItems<Admit<T.Expression>[]>>(
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ExpressionList, 'expressions'>>
+): ReturnType<typeof _buildReturnStatement>;
 export function buildReturnStatement(...args: unknown[]) {
 	if (
 		args.length === 0 ||
@@ -8402,12 +8422,19 @@ export function buildDefaultCase<
 		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDefaultCase>;
-export function buildDefaultCase<A extends Admit<T.Statement | T.EmptyLabeledStatement>[]>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDefaultCase>;
-export function buildDefaultCase<V extends ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildDefaultCase>;
+export function buildDefaultCase<
+	A extends
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDefaultCase>;
+export function buildDefaultCase<
+	V extends Readonly<
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDefaultCase>;
 export function buildDefaultCase(...args: unknown[]) {
 	if (
 		args.length === 0 ||
@@ -15746,12 +15773,19 @@ export function buildForStatementBare<
 		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildForStatementBare>;
-export function buildForStatementBare<A extends Admit<T.Statement | T.EmptyLabeledStatement>[]>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildForStatementBare>;
-export function buildForStatementBare<V extends ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildForStatementBare>;
+export function buildForStatementBare<
+	A extends
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildForStatementBare>;
+export function buildForStatementBare<
+	V extends Readonly<
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildForStatementBare>;
 export function buildForStatementBare(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildForStatementBare(
@@ -18972,12 +19006,19 @@ export function buildDefaultCommunicationCase<
 		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDefaultCommunicationCase>;
-export function buildDefaultCommunicationCase<A extends Admit<T.Statement | T.EmptyLabeledStatement>[]>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDefaultCommunicationCase>;
-export function buildDefaultCommunicationCase<V extends ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildDefaultCommunicationCase>;
+export function buildDefaultCommunicationCase<
+	A extends
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDefaultCommunicationCase>;
+export function buildDefaultCommunicationCase<
+	V extends Readonly<
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDefaultCommunicationCase>;
 export function buildDefaultCommunicationCase(...args: unknown[]) {
 	if (
 		args.length === 0 ||

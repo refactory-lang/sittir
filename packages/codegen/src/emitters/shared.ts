@@ -401,12 +401,23 @@ export function slotListType(slot: AssembledNonterminal, element: (slot: Assembl
 	return minimum === 0 ? unionType([tuple([element(slot)]), tuple([])]) : tuple([element(slot)]);
 }
 
-export function possiblyEmptyListTypes(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression): readonly TypeExpression[] {
+export function possiblyEmptyListTypes(slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => TypeExpression, form: 'readonly' | 'mutable' = 'readonly'): readonly TypeExpression[] {
+	const formed = (list: TypeExpression): TypeExpression => (form === 'readonly' ? readonlyType(list) : list);
 	const seat = finalSeatOf(slot);
-	if (seat === undefined) return [readonlyType(arrayType(element(slot)))];
+	if (seat === undefined) return [formed(arrayType(element(slot)))];
 	const empty = lastTakesRest(seat) ? arrayType(element(seat.rest)) : tupleType([]);
-	return [slotListType(slot, element, 'readonly'), readonlyType(empty)];
+	return [slotListType(slot, element, form), formed(empty)];
 }
+
+export interface OpenItems {
+	readonly items: string;
+	readonly array: string;
+}
+
+export const openItemsOver = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string): OpenItems => {
+	const items = printTypeExpression(unionType(possiblyEmptyListTypes(slot, (own) => verbatimType(element(own)), 'mutable')));
+	return { items, array: finalSeatOf(slot) === undefined ? `ListItems<${items}>` : `Readonly<${items}>` };
+};
 
 export const slotListTypeOf = (slot: AssembledNonterminal, element: (slot: AssembledNonterminal) => string, form: 'readonly' | 'mutable', armRequired: boolean = false): string =>
 	printTypeExpression(slotListType(slot, (s) => verbatimType(element(s)), form, armRequired));

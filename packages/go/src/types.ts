@@ -15998,8 +15998,16 @@ export namespace ParameterList {
 	export type BuildArgs =
 		| [value?: Admit<T.ParameterListElements>]
 		| T.ParameterListElements.BuildArgs
-		| Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>[]
-		| [elements: ListItems<Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>[]>];
+		| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+		| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
+		| Admit<T.ParameterDeclaration>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+					| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
+					| Admit<T.ParameterDeclaration>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.ParameterList.Loose] | T.ParameterListElements.LooseArgs;
 	export type Kind = TSKindId.ParameterList;
 }
@@ -16471,8 +16479,16 @@ export namespace Block {
 	export type BuildArgs =
 		| [value?: Admit<T.StatementList>]
 		| T.StatementList.BuildArgs
-		| Admit<T.Statement | T.EmptyLabeledStatement>[]
-		| [elements: ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>];
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.Block.Loose] | T.StatementList.LooseArgs;
 	export type Kind = TSKindId.Block;
 }
@@ -16925,7 +16941,11 @@ export namespace ReturnStatement {
 	}
 	export type Loose = LooseFor<TSKindId.ReturnStatement>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ReturnStatement>;
-	export type BuildArgs = [value?: Admit<T.ExpressionList>] | T.ExpressionList.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ExpressionList>]
+		| T.ExpressionList.BuildArgs
+		| Admit<T.Expression>[]
+		| [elements: ListItems<Admit<T.Expression>[]>];
 	export type LooseArgs = [value?: T.ReturnStatement.Loose] | T.ExpressionList.LooseArgs;
 	export type Kind = TSKindId.ReturnStatement;
 }
@@ -17062,8 +17082,16 @@ export namespace DefaultCase {
 	export type BuildArgs =
 		| [value?: Admit<T.StatementList>]
 		| T.StatementList.BuildArgs
-		| Admit<T.Statement | T.EmptyLabeledStatement>[]
-		| [elements: ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>];
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.DefaultCase.Loose] | T.StatementList.LooseArgs;
 	export type Kind = TSKindId.DefaultCase;
 }
@@ -19566,8 +19594,16 @@ export namespace ForStatementBare {
 	export type BuildArgs =
 		| [value?: Admit<T.Block>]
 		| T.Block.BuildArgs
-		| Admit<T.Statement | T.EmptyLabeledStatement>[]
-		| [elements: ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>];
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.ForStatementBare.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.ForStatementBare;
 }
@@ -20571,8 +20607,16 @@ export namespace DefaultCommunicationCase {
 	export type BuildArgs =
 		| [value?: Admit<T.StatementList>]
 		| T.StatementList.BuildArgs
-		| Admit<T.Statement | T.EmptyLabeledStatement>[]
-		| [elements: ListItems<Admit<T.Statement | T.EmptyLabeledStatement>[]>];
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.DefaultCommunicationCase.Loose] | T.StatementList.LooseArgs;
 	export type Kind = TSKindId.DefaultCommunicationCase;
 }

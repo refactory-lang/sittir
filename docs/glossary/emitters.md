@@ -7783,6 +7783,10 @@ A parameter that holds a node (`admitsNodes`) is typed through `Admit`, so it ta
 /** The type a coercing caller may pass for the same position. */
 ```
 
+### `packages/codegen/src/emitters/factories.ts::FactoryParam::openItems`
+
+Set on the rest parameter of a kind that spreads its repeated slot: the slot's items where the list may be empty (`openItemsOver`). A builder that forwards to the kind declares them too when its own slot may be left out.
+
 ### `packages/codegen/src/emitters/factories.ts::FactoryParam::rowLooseOptional`
 
 Whether the loose row's parameter may be left out, where that differs from the strict one. A wrapper around a kind that can be built from nothing takes no argument on the coercing side (`argumentOptional`), while its strict row names the built child.
@@ -7947,7 +7951,7 @@ Whether a kind's one slot holds, through its wrapper chain, a list that some nod
 
 ### `packages/codegen/src/emitters/factories.ts::openItemsOf`
 
-The types of the open item arrays such a builder's argument row admits, one for each list kind its construction ends at.
+The open items (`OpenItems`) such a builder's argument row admits: one for each list kind its construction ends at, and one for each kind that spreads a non-empty repeated slot.
 
 ### `packages/codegen/src/emitters/factories.ts::constructorSurface`
 
@@ -12972,7 +12976,15 @@ Whether a list's final seat takes every kind its repeated elements have, so that
 
 ### `packages/codegen/src/emitters/shared.ts::possiblyEmptyListTypes`
 
-The arms of the type of a list that may be empty: a plain array for a list with no final seat; otherwise its non-empty type (`slotListType`) and the empty case, an array of the repeated kinds where the last position takes them (`lastTakesRest`) and an empty tuple where it doesn't. The storage and accessor types of a list slot (`types.ts`) both read it.
+The arms of the type of a list that may be empty: a plain array for a list with no final seat; otherwise its non-empty type (`slotListType`) and the empty case, an array of the repeated kinds where the last position takes them (`lastTakesRest`) and an empty tuple where it doesn't. The storage and accessor types of a list slot (`types.ts`) both read it; the open items of a builder (`openItemsOver`) read it in the `mutable` form.
+
+### `packages/codegen/src/emitters/shared.ts::OpenItems`
+
+What a builder takes for a list that may be empty, in both of its forms: `items` types the spread arguments, `array` the one array of them.
+
+### `packages/codegen/src/emitters/shared.ts::openItemsOver`
+
+The open items of a list slot: the possibly empty list (`possiblyEmptyListTypes`) as its spread arguments and as one array. A list with a final seat is a union of tuples, and its array is `Readonly<…>` of that union and not `ListItems<…>`: TypeScript accepts a wrong order for a union of an empty tuple and tuples intersected with an object type, so `ListItems` would let the final item stand anywhere.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 

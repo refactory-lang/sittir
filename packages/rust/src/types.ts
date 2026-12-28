@@ -29862,7 +29862,12 @@ export namespace MatchBlock {
 	}
 	export type Loose = LooseFor<TSKindId.MatchBlock>;
 	export type LooseConfig = LooseConfigFor<TSKindId.MatchBlock>;
-	export type BuildArgs = [value?: Admit<T.MatchBlockArms>] | T.MatchBlockArms.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.MatchBlockArms>]
+		| T.MatchBlockArms.BuildArgs
+		| [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]
+		| []
+		| [elements: Readonly<[...Admit<T.MatchArm>[], Admit<T.LastMatchArm>] | []>];
 	export type LooseArgs = [value?: T.MatchBlock.Loose] | T.MatchBlockArms.LooseArgs;
 	export type Kind = TSKindId.MatchBlock;
 }

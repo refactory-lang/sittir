@@ -12,7 +12,7 @@ const engines = await Promise.all(
 	}))
 );
 
-describe.each(engines)('an empty list in $nodeStorage storage', ({ loose }) => {
+describe.each(engines)('an empty list in $nodeStorage storage', ({ loose, strict }) => {
 	it('reads as [] where the source leaves its brackets out', () => {
 		const [struct, fn] = loose.parse('struct S;\nfn f() {}\n').statements();
 		if (struct === undefined || fn === undefined || !loose.is.functionItem(fn)) throw new Error('not the two items');
@@ -40,5 +40,15 @@ describe.each(engines)('an empty list in $nodeStorage storage', ({ loose }) => {
 		const again = loose.parse(cleared.$render()).$query().$descendants.ofType(loose.kinds.FunctionItem);
 		expect(cleared.typeParameters()).toEqual([]);
 		expect([...again.where((c) => c.typeParameters.count().eq(0))]).toHaveLength(1);
+	});
+
+	it('builds a match block again from the arms it reads, none or some', () => {
+		const none = strict.build.matchBlock([]);
+		expect(none.matchBlockArms()).toEqual([]);
+		expect(strict.build.matchBlock(none.matchBlockArms()).$render()).toBe(none.$render());
+		const [block] = strict.parse('fn f() { match x { a => 1, b => 2 } }\n').$query().$descendants.ofType(strict.kinds.MatchBlock);
+		if (block === undefined) throw new Error('no match block');
+		expect(block.matchBlockArms()).toHaveLength(2);
+		expect(strict.build.matchBlock(block.matchBlockArms()).matchBlockArms()).toHaveLength(2);
 	});
 });

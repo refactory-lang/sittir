@@ -12116,6 +12116,12 @@ export function buildFinallyClause<A extends Admit<T.Statement[]>>(
 export function buildFinallyClause<V extends ListItems<Admit<T.Statement[]>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<V extends ListItems<Admit<T.Statement>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildFinallyClause>;
 export function buildFinallyClause(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildFinallyClause(
@@ -12232,6 +12238,12 @@ export function buildUnsafeStatement<A extends Admit<T.Statement[]>>(
 	...children: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildUnsafeStatement>;
 export function buildUnsafeStatement<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildUnsafeStatement>;
+export function buildUnsafeStatement<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildUnsafeStatement>;
+export function buildUnsafeStatement<V extends ListItems<Admit<T.Statement>[]>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildUnsafeStatement>;
 export function buildUnsafeStatement(...args: unknown[]) {
@@ -32171,6 +32183,10 @@ export function buildDeclarationListBodyWithBody<V extends Admit<T.DeclarationLi
 	...value: [value?: V, options?: T.DeclarationListBodyWithBody.Options] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDeclarationListBodyWithBody>;
 export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration[]>>>(
+	children: V & RefuseUndeclared<V>,
+	options?: T.DeclarationListBodyWithBody.Options
+): ReturnType<typeof _buildDeclarationListBodyWithBody>;
+export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration>[]>>(
 	children: V & RefuseUndeclared<V>,
 	options?: T.DeclarationListBodyWithBody.Options
 ): ReturnType<typeof _buildDeclarationListBodyWithBody>;

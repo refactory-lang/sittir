@@ -13532,6 +13532,12 @@ export function buildMatchBlock<A extends [...Admit<T.MatchArm>[], Admit<T.LastM
 export function buildMatchBlock<V extends ListItems<[...Admit<T.MatchArm>[], Admit<T.LastMatchArm>]>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildMatchBlock>;
+export function buildMatchBlock<A extends [...Admit<T.MatchArm>[], Admit<T.LastMatchArm>] | []>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildMatchBlock>;
+export function buildMatchBlock<V extends Readonly<[...Admit<T.MatchArm>[], Admit<T.LastMatchArm>] | []>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildMatchBlock>;
 export function buildMatchBlock(...args: unknown[]) {
 	if (
 		args.length === 0 ||

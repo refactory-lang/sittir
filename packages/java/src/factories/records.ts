@@ -5340,6 +5340,12 @@ export function buildFinallyClause<A extends Admit<T.Statement[]>>(
 export function buildFinallyClause<V extends ListItems<Admit<T.Statement[]>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildFinallyClause>;
+export function buildFinallyClause<V extends ListItems<Admit<T.Statement>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildFinallyClause>;
 export function buildFinallyClause(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildFinallyClause(
@@ -10233,6 +10239,12 @@ export function buildStaticInitializer<A extends Admit<T.Statement[]>>(
 	...children: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildStaticInitializer>;
 export function buildStaticInitializer<V extends ListItems<Admit<T.Statement[]>>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildStaticInitializer>;
+export function buildStaticInitializer<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildStaticInitializer>;
+export function buildStaticInitializer<V extends ListItems<Admit<T.Statement>[]>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildStaticInitializer>;
 export function buildStaticInitializer(...args: unknown[]) {

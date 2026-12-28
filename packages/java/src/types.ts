@@ -19296,7 +19296,11 @@ export namespace FinallyClause {
 	}
 	export type Loose = LooseFor<TSKindId.FinallyClause>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FinallyClause>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| Admit<T.Statement>[]
+		| [elements: ListItems<Admit<T.Statement>[]>];
 	export type LooseArgs = [value?: T.FinallyClause.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.FinallyClause;
 }
@@ -20420,7 +20424,11 @@ export namespace StaticInitializer {
 	}
 	export type Loose = LooseFor<TSKindId.StaticInitializer>;
 	export type LooseConfig = LooseConfigFor<TSKindId.StaticInitializer>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| Admit<T.Statement>[]
+		| [elements: ListItems<Admit<T.Statement>[]>];
 	export type LooseArgs = [value?: T.StaticInitializer.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.StaticInitializer;
 }

@@ -2297,7 +2297,11 @@ export namespace String {
 	}
 	export type Loose = LooseFor<TSKindId.String>;
 	export type LooseConfig = LooseConfigFor<TSKindId.String>;
-	export type BuildArgs = [value?: Admit<T.StringContent>] | T.StringContent.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StringContent>]
+		| T.StringContent.BuildArgs
+		| Admit<T.StringContentText | T.EscapeSequence>[]
+		| [elements: ListItems<Admit<T.StringContentText | T.EscapeSequence>[]>];
 	export type LooseArgs = [value?: T.String.Loose] | T.StringContent.LooseArgs;
 	export type Kind = TSKindId.String;
 }
@@ -2316,7 +2320,11 @@ export namespace ImmediateString {
 	}
 	export type Loose = LooseFor<TSKindId.ImmediateString>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImmediateString>;
-	export type BuildArgs = [value?: Admit<T.StringContent>] | T.StringContent.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StringContent>]
+		| T.StringContent.BuildArgs
+		| Admit<T.StringContentText | T.EscapeSequence>[]
+		| [elements: ListItems<Admit<T.StringContentText | T.EscapeSequence>[]>];
 	export type LooseArgs = [value?: T.ImmediateString.Loose] | T.StringContent.LooseArgs;
 	export type Kind = TSKindId.ImmediateString;
 }

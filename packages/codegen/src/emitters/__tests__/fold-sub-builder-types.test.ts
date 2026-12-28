@@ -80,7 +80,7 @@ describe('a builder that forwards its arguments to the list it holds, where some
 		const strict = returnsOf(emitFactories({ grammar: 'demo', nodeMap, generatedIdTables }), 'buildHeld');
 		const loose = returnsOf(emitFrom({ grammar: 'demo', nodeMap, generatedIdTables }), 'coerceToHeld');
 		const built = (given: string): string => `FoldBuilt<${given}, TSKindId.Held, T.FoldFacts>`;
-		expect(strict.slice(0, -1)).toEqual(['T.EmptyHeld', built('{ readonly items: V }'), built('{ readonly items: A }'), built('{ readonly items: V }')]);
+		expect(strict.slice(0, -1)).toEqual(['T.EmptyHeld', built('{ readonly items: V }'), built('{ readonly items: A }'), built('{ readonly items: V }'), built('{ readonly items: A }'), built('{ readonly items: V }')]);
 		expect(loose.slice(0, -1)).toEqual(['T.EmptyHeld', built("FoldItems<A, TSKindId.Held, \"items\", false, true>"), built("FoldGiven<I, TSKindId.Held, \"items\">")]);
 	});
 });

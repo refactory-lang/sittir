@@ -8651,12 +8651,19 @@ export function buildDictPattern<
 		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
-export function buildDictPattern<A extends Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>[]>(
-	...elements: A & RefuseUndeclared<A>
-): ReturnType<typeof _buildDictPattern>;
-export function buildDictPattern<V extends ListItems<Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>[]>>(
-	elements: V & RefuseUndeclared<V>
-): ReturnType<typeof _buildDictPattern>;
+export function buildDictPattern<
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+		| Admit<T.KeyValuePattern>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
+export function buildDictPattern<
+	V extends Readonly<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+		| Admit<T.KeyValuePattern>[]
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
 	if (
 		args.length === 0 ||
@@ -20040,6 +20047,12 @@ export function buildSuiteBlock<A extends Admit<T.Statement[]>>(
 export function buildSuiteBlock<V extends ListItems<Admit<T.Statement[]>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildSuiteBlock>;
+export function buildSuiteBlock<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildSuiteBlock>;
+export function buildSuiteBlock<V extends ListItems<Admit<T.Statement>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildSuiteBlock>;
 export function buildSuiteBlock(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildSuiteBlock(
@@ -22213,6 +22226,24 @@ export function buildSuiteBlockClassDeclaration<
 				| T.MethodDeclaration
 			)[]
 		>
+	>
+>(children: V & RefuseUndeclared<V>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
+export function buildSuiteBlockClassDeclaration<
+	A extends Admit<
+		| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+		| T.ConstructorDeclaration
+		| T.DecoratedDefinitionClassDeclaration
+		| T.MethodDeclaration
+	>[]
+>(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
+export function buildSuiteBlockClassDeclaration<
+	V extends ListItems<
+		Admit<
+			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+			| T.ConstructorDeclaration
+			| T.DecoratedDefinitionClassDeclaration
+			| T.MethodDeclaration
+		>[]
 	>
 >(children: V & RefuseUndeclared<V>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
 export function buildSuiteBlockClassDeclaration(...args: unknown[]) {

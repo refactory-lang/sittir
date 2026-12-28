@@ -308,6 +308,12 @@ export function buildString<A extends NonEmptyArgs<Admit<T.StringContentText | T
 export function buildString<V extends ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildString>;
+export function buildString<A extends Admit<T.StringContentText | T.EscapeSequence>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildString>;
+export function buildString<V extends ListItems<Admit<T.StringContentText | T.EscapeSequence>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildString>;
 export function buildString(...args: unknown[]) {
 	if (
 		args.length === 0 ||
@@ -414,6 +420,12 @@ export function buildImmediateString<A extends NonEmptyArgs<Admit<T.StringConten
 	...children: A & RefuseUndeclared<A>
 ): ReturnType<typeof _buildImmediateString>;
 export function buildImmediateString<V extends ListItems<NonEmptyArgs<Admit<T.StringContentText | T.EscapeSequence>>>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildImmediateString>;
+export function buildImmediateString<A extends Admit<T.StringContentText | T.EscapeSequence>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildImmediateString>;
+export function buildImmediateString<V extends ListItems<Admit<T.StringContentText | T.EscapeSequence>[]>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImmediateString>;
 export function buildImmediateString(...args: unknown[]) {
