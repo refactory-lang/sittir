@@ -207,6 +207,8 @@ export class SlotFunctions {
 		const tagged = functions.filter((item) => item.kind === 'taggedFunction');
 		const results = [...tagged.flatMap(({ cases }) => cases.map(({ becomes }) => becomes)), ...slots.flatMap(({ config }) => config ?? [])];
 		const verifies = slots.some(({ fixed }) => fixed.some(({ refusedVerifying }) => refusedVerifying !== undefined));
+		const refusingReads = (['_isWrapperConfigOrRefuse', '_isOwnConfigOrRefuse'] as const).filter((name) => named.has(name));
+		const refusesKeys = refusingReads.length > 0 || named.has('_refuseUndeclaredKey');
 		const used = new Set<CoerceHelper>([
 			...(slots.length > 0 || named.has('_refuse') ? ['_refuse' as const] : []),
 			...(verifies || slots.some(({ fixed }) => fixed.some(({ becomes }) => becomes?.result === 'refused')) ? ['_member' as const] : []),
@@ -218,7 +220,9 @@ export class SlotFunctions {
 			...(this.#leads.length === 0 ? [] : ['_led' as const]),
 			...(named.has('_each') ? ['_each' as const] : []),
 			...(named.has('_hasItems') ? ['_hasItems' as const] : []),
-			...(named.has('_isConfig') || functions.some((item) => item.kind === 'itemFunction') ? ['_isConfig' as const] : [])
+			...(named.has('_isConfig') || refusingReads.length > 0 || functions.some((item) => item.kind === 'itemFunction') ? ['_isConfig' as const] : []),
+			...(refusesKeys ? ['_refuseUndeclaredKey' as const] : []),
+			...refusingReads
 		]);
 		return {
 			items: [...used].map((name) => ({ kind: 'coerceHelper', name })),
@@ -228,6 +232,8 @@ export class SlotFunctions {
 				'isNodeValue',
 				'describeValue',
 				...(verifies ? ['currentHandle'] : []),
+				...(refusingReads.length > 0 ? ['isWrapperConfig'] : []),
+				...(refusesKeys ? ['configFieldOr'] : []),
 				...(functions.some((item) => item.kind === 'itemFunction') ? ['isNodeOfKind'] : []),
 				...(functions.some((item) => item.kind === 'numberFunction') ? ['numberRefusal'] : [])
 			]

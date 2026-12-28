@@ -69,6 +69,11 @@ const TAKEN_NARROWER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readon
 	go: ['FunctionDeclaration', 'MethodDeclaration', 'FunctionType', 'FuncLiteral', 'MethodElem'].map((name) => `${name}.results: ParameterDeclaration`)
 };
 
+/** Slots a kind's config type has and its builder fills itself, so the builder's own input type refuses what the config type takes: python's `string` builds its start and end from `prefix` and the quote. */
+const FILLED_BY_BUILDER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = {
+	python: ['String.stringStart: StringStart', 'String.stringEnd: StringEnd']
+};
+
 describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 	it('is the only item of the list an array of it builds, unless the slot takes the node itself', async () => {
 		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
@@ -101,7 +106,7 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 				refused.push({ slot, what: `${slot}: ${item} ${outcome}`, value: `T.${item}.Bound` });
 			}
 		}
-		expect(takenByTypes(grammar, checked, refused)).toEqual([]);
+		expect(takenByTypes(grammar, checked, refused).map((what) => what.split(' throws: ')[0])).toEqual(FILLED_BY_BUILDER[grammar] ?? []);
 	}, 240_000);
 });
 

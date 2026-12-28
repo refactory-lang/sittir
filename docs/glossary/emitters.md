@@ -1369,7 +1369,7 @@ The `SiblingLeadRefusal` a polymorph coercer's input is intersected with: the fu
 
 ### `packages/codegen/src/emitters/from.ts::emitRestParamFromResolver`
 
-Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, declared by its row seat (`seatFunction` over `refusingParam`). The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). A sole argument that is a config of the list itself, told by `isWrapperConfig` as a wrapper's own config is, is called again as the options and items it holds (`configArguments`). A config with another kind's tag is an item, though it may hold the same key. The rest input is then read through `restItems`: one array in place of the items is the item list. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
+Emits a rest-parameter `from()` resolver for a container kind: `fn(...input: T.<X>.LooseArgs)`, declared by its row seat (`seatFunction` over `refusingParam`). The body runs the kind's admit statement and, when the kind has leading options (`leadingOptions`), splits them off the rest input (`leadingOptionsSplit`). A sole argument that is a config of the list itself is called again as the options and items it holds (`configArguments`). A config with another kind's tag is an item, though it may hold the same key. One that names the list by its tag and holds an undeclared key is refused (`_isWrapperConfigOrRefuse`), and where the items take no other kind's untagged config (`ownConfigOnly`), so is an untagged one (`_isOwnConfigOrRefuse`). A list with options calls `_refuseUndeclaredKey` after its own reads. As an item such a config would come back to this function without end where the list can hold itself. The rest input is then read through `restItems`: one array in place of the items is the item list. A kind with a numeric discriminant that does not hold its own kind also checks for a single node of the kind and returns that node as it is, never rebuilt from its storage, so it keeps its identity and everything it holds; with leading options it comes back through `withOptions`. Every other input calls `buildCallExpr` on the fresh input. The two callers, `emitRepeatedChildrenFrom` and `emitSeparatedListFrom`, supply `buildCallExpr`.
 
 ```text
 /**
@@ -8878,6 +8878,8 @@ The function for a list's item: `wrapper` is the kind the list wraps each item i
 
 The helpers a module may declare. Each is written only where something calls it.
 
+`_refuseUndeclaredKey` refuses a config by the key its owner doesn't declare. It tags the config with the owner's kind and hands it to `configFieldOr`, which refuses exactly that, so the text of the refusal has one source. `_isWrapperConfigOrRefuse` and `_isOwnConfigOrRefuse` answer as `isWrapperConfig` does and refuse what can only be the list's own config: the first one tagged with the list's kind, the second also an untagged one, for a list whose items take no other kind's untagged config. C#'s nested designations are such lists, and the item an untagged config would build is the list itself. Both ask `_isConfig` first, so a text, an array or a node leaves after the tests `isWrapperConfig` alone would make.
+
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceHelperItem`
 
 The declaration of one helper.
@@ -9765,6 +9767,12 @@ passes straight to the parent, and so does a config with the group's own slot
 key, which is the parent's config. Anything else is the group's config and is
 built first. The `$type` probe (`_built`) is what the raw forwarded wrapper
 used to do; it lives here now, once, because the seating is the overlay's.
+
+A group the method always builds (python's `string` makes its `stringStart` from
+the prefix) takes the place of whatever the config gives under the seat's own
+key, which the type doesn't offer. Under the run-time structure check the method
+refuses that key by name instead of dropping its value. The test costs one
+property read per such seat, also with the check off.
 
 #### options
 

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { type GrammarPackage, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { type GrammarPackage, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamScannerDirOf, upstreamWasmOf } from '../grammars.ts';
 import { transpileOverrides } from './transpile-overrides.ts';
 import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
@@ -163,20 +163,20 @@ export function ensureUpstreamWasm(grammarDir: string): { readonly wasmPath: str
 }
 
 function syncExternalScanner(grammarDir: string, targetDir: string): readonly string[] {
-	const targetScanner = join(targetDir, 'src', 'scanner.c');
-	if (existsSync(targetScanner)) return [];
-
 	const grammarName = grammarDir.split('/').pop() ?? '';
-	const candidates = [
-		join(grammarDir, 'node_modules', upstreamPackage(grammarName), 'src', 'scanner.c'),
-		join(grammarDir, 'node_modules', upstreamPackage(grammarName), grammarName, 'src', 'scanner.c')
-	];
-	const baseScanner = candidates.find((p) => existsSync(p));
-	if (!baseScanner) return [];
+	const scannerDir = upstreamScannerDirOf(join(grammarDir, 'node_modules', upstreamPackage(grammarName)), grammarName);
+	if (scannerDir === undefined) return [];
+	const baseScanner = join(scannerDir, 'scanner.c');
+	if (!existsSync(baseScanner)) return [];
 
-	mkdirSync(dirname(targetScanner), { recursive: true });
-	copyFileSync(baseScanner, targetScanner);
-	return [targetScanner, ...copyRelativeScannerIncludes(baseScanner, targetScanner)];
+	const targetScanner = join(targetDir, 'src', 'scanner.c');
+	const present = existsSync(targetScanner);
+	if (!present) {
+		mkdirSync(dirname(targetScanner), { recursive: true });
+		copyFileSync(baseScanner, targetScanner);
+	}
+	const includes = copyRelativeScannerIncludes(baseScanner, targetScanner);
+	return present ? includes : [targetScanner, ...includes];
 }
 
 export function copyRelativeScannerIncludes(baseScanner: string, sittirScanner: string, copied: string[] = []): readonly string[] {
