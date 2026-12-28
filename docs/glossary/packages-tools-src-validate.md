@@ -661,7 +661,7 @@ Each copied node keeps the source identity of the node it copies (`carryPlace`),
 
 ### `packages/tools/src/validate/common.ts::writtenByTemplate`
 
-Which nodes of a detached copy the render writes from their template: those that hold slots, and those of a kind without any (`KindSlots.nullary`: python's empty suite, rust's `..`). `materializeDetached` detaches the first alone unless told so, and a node without slots that keeps its place is written as its source text, which for an empty suite is nothing. Read-render-parse passes this, so its render and the replay of the fixture made from it write the same.
+Which nodes of a detached copy the render writes from their template: those that hold slots, and those of a kind without any (`KindSlots.nullary`: python's empty suite, rust's `..`). `materializeDetached` detaches the first alone unless told so, and a node without slots that keeps its place is written as its source text, which for an empty suite is nothing. Read-render-parse passes this, so its render and the replay of the fixture made from it write the same, and the kind probe does for the copies it renders.
 
 ### `packages/tools/src/validate/common.ts::holdingTreeOf`
 

@@ -85,6 +85,7 @@ import {
 	detachedHoldingTree,
 	holdingTreeOf,
 	materializeDetached,
+	writtenByTemplate,
 	loadSlotAccessorOf,
 	type SlotAccessorOf,
 	readNodeOf,
@@ -764,7 +765,7 @@ export function resolveNativeTraceUntypedNode(
 ): unknown {
 	return typed === undefined
 		? deepUntypedNode
-		: materializeDetached(typed, accessorOf, onAccessorThrow);
+		: materializeDetached(typed, accessorOf, onAccessorThrow, writtenByTemplate(accessorOf));
 }
 
 async function readProbeLanes(
@@ -919,7 +920,8 @@ function parseRange(spec: string): { start: number; end: number } {
  *  no other renderer. `materializeDetached` resolves the lazy
  *  wrap getters the native node cannot read. */
 async function renderUntypedNode(grammar: string, untypedNode: unknown): Promise<string> {
-	return renderUntypedNodeNative(grammar, materializeDetached(untypedNode, await loadSlotAccessorOf(grammar)));
+	const accessorOf = await loadSlotAccessorOf(grammar);
+	return renderUntypedNodeNative(grammar, materializeDetached(untypedNode, accessorOf, undefined, writtenByTemplate(accessorOf)));
 }
 
 /** @internal — the node data the engine renders for `untypedNode`: the

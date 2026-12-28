@@ -99,4 +99,13 @@ describe('probe-kind native trace helpers', () => {
 			deep: expect.objectContaining({ rendered: '(x for x in y)' })
 		});
 	});
+
+	it("writes an empty body's line break from its template, in the copy of the kind and in that of the module", async () => {
+		const source = 'while a:\nb\n';
+		const { trace } = await probeTrace('python', source, { kind: 'suite_empty', engine: 'native' });
+		expect(trace.native).toMatchObject({ deep: expect.objectContaining({ rendered: '\n' }) });
+
+		const { trace: whole } = await probeTrace('python', source, { engine: 'native' });
+		expect(whole.native).toMatchObject({ deep: expect.objectContaining({ rendered: source }) });
+	});
 });
