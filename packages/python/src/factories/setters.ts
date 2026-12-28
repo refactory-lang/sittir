@@ -3159,10 +3159,17 @@ function withExecStatement(node: object, setter: string, args: readonly unknown[
 			return applySetter(args, (value: Admit<T.String | T.Identifier>) =>
 				rebuilt(node, handle, () => buildExecStatement$set(node, 'code', { code: value }))
 			);
-		case 'globals':
+		case 'globals': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.ExecStatement.Config;
 			return applySetter(args, (value?: Admit<NonNullable<T.ExecStatement.Config>['globals']>) =>
-				rebuilt(node, handle, () => buildExecStatement$set(node, 'globals', { globals: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildExecStatement$patch(node, { ...config, globals: undefined, locals: undefined })
+						: buildExecStatement$set(node, 'globals', { globals: value })
+				)
 			);
+		}
 		case 'locals':
 			return applySetter(args, (value?: Admit<NonNullable<T.ExecStatement.Config>['locals']>) =>
 				rebuilt(node, handle, () => buildExecStatement$set(node, 'locals', { locals: value }))

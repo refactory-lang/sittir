@@ -163,10 +163,8 @@ function _lexed_number_hex(text: string, options?: object): any {
 		: F.buildNumberHex(groups.content as never, { radixPrefix: groups.radix_prefix, ...options } as never);
 }
 
-const _pattern_number_float_point =
-	/^(?<integer>(?:0|(?:0)?(?:[1-9])(?:(?:_)?(?:[0-9](?:_?[0-9])*))?))\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$/su;
 function _lexed_number_float_point(text: string, options?: object): any {
-	const groups = _pattern_number_float_point.exec(text)?.groups;
+	const groups = F._leafRe_buildNumberFloatPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildNumberFloatPoint(
@@ -180,10 +178,8 @@ function _lexed_number_float_point(text: string, options?: object): any {
 			);
 }
 
-const _pattern_number_float_leading_point =
-	/^\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$/su;
 function _lexed_number_float_leading_point(text: string, options?: object): any {
-	const groups = _pattern_number_float_leading_point.exec(text)?.groups;
+	const groups = F._leafRe_buildNumberFloatLeadingPoint.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildNumberFloatLeadingPoint(

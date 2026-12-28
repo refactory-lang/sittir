@@ -18083,18 +18083,42 @@ function withRealLiteralArm1(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'fraction', { fraction: value }))
 			);
-		case 'marker':
+		case 'marker': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralArm1.Config;
 			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'marker', { marker: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralArm1$patch(node, {
+								...config,
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralArm1$set(node, 'marker', { marker: value })
+				)
 			);
+		}
 		case 'exponentSign':
 			return applySetter(args, (value?: Admit<'-' | '+'>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'exponentSign', { exponentSign: value }))
 			);
-		case 'exponent':
+		case 'exponent': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralArm1.Config;
 			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'exponent', { exponent: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralArm1$patch(node, {
+								...config,
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralArm1$set(node, 'exponent', { exponent: value })
+				)
 			);
+		}
 		case 'content':
 			return applySetter(args, (value: Admit<string>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm1$set(node, 'content', { content: value }))
@@ -18254,18 +18278,42 @@ function withRealLiteralArm2(node: object, setter: string, args: readonly unknow
 			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'fraction', { fraction: value }))
 			);
-		case 'marker':
+		case 'marker': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralArm2.Config;
 			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'marker', { marker: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralArm2$patch(node, {
+								...config,
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralArm2$set(node, 'marker', { marker: value })
+				)
 			);
+		}
 		case 'exponentSign':
 			return applySetter(args, (value?: Admit<'-' | '+'>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'exponentSign', { exponentSign: value }))
 			);
-		case 'exponent':
+		case 'exponent': {
+			const inputs = builtInputs(node);
+			const config = inputs.config as T.RealLiteralArm2.Config;
 			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'exponent', { exponent: value }))
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralArm2$patch(node, {
+								...config,
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralArm2$set(node, 'exponent', { exponent: value })
+				)
 			);
+		}
 		case 'content':
 			return applySetter(args, (value: Admit<string>) =>
 				rebuilt(node, handle, () => buildRealLiteralArm2$set(node, 'content', { content: value }))

@@ -15,6 +15,7 @@ import type {
 } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
+	currentHandle,
 	wrapHoisted,
 	isNodeOfKind,
 	hydrateStored,
@@ -225,6 +226,10 @@ export const _leafRe_buildStringContent = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x
 export const _leafRe_buildRawStringStart = /^(?:(?:"{3,}))$/u;
 export const _leafRe_buildRawStringEnd = _leafRe_buildRawStringStart;
 export const _leafRe_buildRawStringContent = _leafRe_buildStringContent;
+export const _leafRe_buildRealLiteralArm1 =
+	/^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<content>(?:(?:[fFdDmM]))?)$/su;
+export const _leafRe_buildRealLiteralArm2 =
+	/^\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<content>(?:(?:[fFdDmM]))?)$/su;
 export const _slotRe_buildVerbatimStringLiteral_content = /^(?:(?:(?:(?:[^"])|""))*)$/u;
 export const _slotRe_buildVerbatimStringLiteral_content3 = /^(?:(?:(?:(u|U)8))?)$/u;
 export const _slotRe_buildShebangDirective_content = /^(?:(?:[^\x0A]*))$/u;
@@ -3132,6 +3137,11 @@ export function buildRealLiteralArm1$data(
 		throw new Error(`real_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildRealLiteralArm1_content.test(_content))
 		throw new Error(`real_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
+	currentHandle()?.admitText?.(
+		TSKindId.RealLiteralArm1,
+		_leafRe_buildRealLiteralArm1,
+		`${_integer}.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}${_content}`
+	);
 	return { _integer, _fraction, _marker, _exponent_sign, _exponent, _content } as unknown as Pick<
 		T.RealLiteralArm1,
 		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_content'
@@ -3169,6 +3179,11 @@ export function buildRealLiteralArm2$data(
 		throw new Error(`real_literal_arm2.content: text must be a string: ${describeValue(_content)}`);
 	if (!_slotRe_buildRealLiteralArm2_content.test(_content))
 		throw new Error(`real_literal_arm2.content: text does not match pattern: ${describeValue(_content)}`);
+	currentHandle()?.admitText?.(
+		TSKindId.RealLiteralArm2,
+		_leafRe_buildRealLiteralArm2,
+		`.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}${_content}`
+	);
 	return { _fraction, _marker, _exponent_sign, _exponent, _content } as unknown as Pick<
 		T.RealLiteralArm2,
 		'_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_content'

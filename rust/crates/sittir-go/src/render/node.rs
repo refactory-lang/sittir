@@ -18247,7 +18247,7 @@ fn prepare_field_declaration_embedded<N: FieldDeclarationEmbeddedPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 7, fields = FloatLiteralPointFields, prepare = FloatLiteralPointPrepare, view = FloatLiteralPointNodeRecord, prepare_fn = prepare_float_literal_point)]
+#[node(kind = kind::FLOAT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$", words = 7, fields = FloatLiteralPointFields, prepare = FloatLiteralPointPrepare, view = FloatLiteralPointNodeRecord, prepare_fn = prepare_float_literal_point)]
 pub struct FloatLiteralPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -18341,7 +18341,7 @@ fn prepare_float_literal_point<N: FloatLiteralPointPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 6, fields = FloatLiteralLeadingPointFields, prepare = FloatLiteralLeadingPointPrepare, view = FloatLiteralLeadingPointNodeRecord, prepare_fn = prepare_float_literal_leading_point)]
+#[node(kind = kind::FLOAT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?$", words = 6, fields = FloatLiteralLeadingPointFields, prepare = FloatLiteralLeadingPointPrepare, view = FloatLiteralLeadingPointNodeRecord, prepare_fn = prepare_float_literal_leading_point)]
 pub struct FloatLiteralLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19253,7 +19253,7 @@ fn prepare_imaginary_literal_hex<N: ImaginaryLiteralHexPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 7, fields = ImaginaryLiteralFloatPointFields, prepare = ImaginaryLiteralFloatPointPrepare, view = ImaginaryLiteralFloatPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_point)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$", words = 7, fields = ImaginaryLiteralFloatPointFields, prepare = ImaginaryLiteralFloatPointPrepare, view = ImaginaryLiteralFloatPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_point)]
 pub struct ImaginaryLiteralFloatPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -19347,7 +19347,7 @@ fn prepare_imaginary_literal_float_point<N: ImaginaryLiteralFloatPointPrepare + 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 6, fields = ImaginaryLiteralFloatLeadingPointFields, prepare = ImaginaryLiteralFloatLeadingPointPrepare, view = ImaginaryLiteralFloatLeadingPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_leading_point)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*)))?i$", words = 6, fields = ImaginaryLiteralFloatLeadingPointFields, prepare = ImaginaryLiteralFloatLeadingPointPrepare, view = ImaginaryLiteralFloatLeadingPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_leading_point)]
 pub struct ImaginaryLiteralFloatLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]

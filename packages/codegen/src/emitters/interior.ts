@@ -7,11 +7,13 @@ import {
 	AssembledNonterminal,
 	AssembledPattern,
 	AssembledSupertype,
+	isRequired,
 	storageKindOfRef,
 	storageNodeOf,
 	type AssembledNode
 } from '../compiler/model/node-map.ts';
 import type { NodeMap } from '../compiler/types.ts';
+import { coOptionalBranchOfNode } from '../compiler/model/factories.ts';
 import type { LooseRefusal } from './shared.ts';
 import { ownTextLeaf, resolveSingleFieldFactorySlot } from '../compiler/model/shared.ts';
 import { anchoredLeafRegex, regexLiteral } from '../compiler/model/leaf-pattern.ts';
@@ -127,6 +129,26 @@ export function optionalGroupPeers(node: AssembledNode, slotName: string): reado
 	const tree = interiorNodesOf(node);
 	const group = tree === undefined ? undefined : groupsOf(tree).find((members) => members.includes(slotName));
 	return group?.filter((name) => name !== slotName);
+}
+
+export function groupedTextGuard(node: AssembledNode): { readonly constName: string; readonly regex: RegExp } | undefined {
+	if (coOptionalBranchOfNode(node) === undefined || interiorOf(node) === undefined) return undefined;
+	const regex = leafGuard(node.kind, node);
+	return regex === undefined ? undefined : { constName: `_leafRe_${node.rawFactoryName!}`, regex };
+}
+
+const templateText = (text: string): string => text.replace(/[\\`]|\$\{/g, (found) => `\\${found}`);
+
+export function storedTextExpression(node: AssembledNode): string {
+	const { slots } = storageNodeOf(node);
+	const parts = interiorOf(node)!.entries.map((entry) => {
+		const name = entryName(entry);
+		if (name === undefined) return templateText((entry as { readonly lit: string }).lit);
+		const slot = slots.find((candidate) => candidate.name === name)!;
+		if ('flag' in entry) return `\${${slot.storageKey} ? ${asciiJson(entry.text)} : ''}`;
+		return isRequired(slot) ? `\${${slot.storageKey}}` : `\${${slot.storageKey} ?? ''}`;
+	});
+	return `\`${parts.join('')}\``;
 }
 
 export function collectInteriors(nodeMap: { readonly nodes: ReadonlyMap<string, AssembledNode> }): Map<string, NodeInterior> {

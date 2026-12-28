@@ -36894,7 +36894,7 @@ fn prepare_integer_literal_arm3<N: IntegerLiteralArm3Prepare + ?Sized>(node: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_ARM1, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$", words = 8, fields = RealLiteralArm1Fields, prepare = RealLiteralArm1Prepare, view = RealLiteralArm1NodeRecord, prepare_fn = prepare_real_literal_arm1)]
+#[node(kind = kind::REAL_LITERAL_ARM1, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<content>(?:(?:[fFdDmM]))?)$", words = 8, fields = RealLiteralArm1Fields, prepare = RealLiteralArm1Prepare, view = RealLiteralArm1NodeRecord, prepare_fn = prepare_real_literal_arm1)]
 pub struct RealLiteralArm1Node {
     #[wire(key = "$_layout")]
     #[layout]
@@ -36991,7 +36991,7 @@ fn prepare_real_literal_arm1<N: RealLiteralArm1Prepare + ?Sized>(node: &mut N, o
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_ARM2, interior = "^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$", words = 7, fields = RealLiteralArm2Fields, prepare = RealLiteralArm2Prepare, view = RealLiteralArm2NodeRecord, prepare_fn = prepare_real_literal_arm2)]
+#[node(kind = kind::REAL_LITERAL_ARM2, interior = "^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<content>(?:(?:[fFdDmM]))?)$", words = 7, fields = RealLiteralArm2Fields, prepare = RealLiteralArm2Prepare, view = RealLiteralArm2NodeRecord, prepare_fn = prepare_real_literal_arm2)]
 pub struct RealLiteralArm2Node {
     #[wire(key = "$_layout")]
     #[layout]

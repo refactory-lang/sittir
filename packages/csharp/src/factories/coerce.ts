@@ -161,10 +161,8 @@ function _number(v: number | bigint, where: string): any {
 	return _refuse(v, where, 'a number the language can write');
 }
 
-const _pattern_real_literal_arm1 =
-	/^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$/su;
 function _lexed_real_literal_arm1(text: string): any {
-	const groups = _pattern_real_literal_arm1.exec(text)?.groups;
+	const groups = F._leafRe_buildRealLiteralArm1.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildRealLiteralArm1({
@@ -177,10 +175,8 @@ function _lexed_real_literal_arm1(text: string): any {
 			} as never);
 }
 
-const _pattern_real_literal_arm2 =
-	/^\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$/su;
 function _lexed_real_literal_arm2(text: string): any {
-	const groups = _pattern_real_literal_arm2.exec(text)?.groups;
+	const groups = F._leafRe_buildRealLiteralArm2.exec(text)?.groups;
 	return groups === undefined
 		? undefined
 		: F.buildRealLiteralArm2({

@@ -12805,6 +12805,14 @@ The part the arm's text seat reads as, if any. Text forms of one slot collide on
 
 An own-text leaf's affixes, for the reader that reads its one slot by them: its interior must be its open text, the slot, then its close text. Adjacent literals of the interior are joined first, so an affix the rule spells as several literals (go's rune escape writes `'` and then `\`) is still that affix. Any other interior fails with `own-text-interior-not-affixed`.
 
+### `packages/codegen/src/emitters/interior.ts::groupedTextGuard`
+
+The whole-token pattern of a lexed kind that has an optional group of several slots, with the name of the one generated constant that holds it. The builder's check and the reading of a text into parts both use that constant. Other kinds give nothing.
+
+### `packages/codegen/src/emitters/interior.ts::storedTextExpression`
+
+The template literal that writes a lexed kind's text from its stored parts, in the order of its interior: fixed text as it is, a flag as its text when set, and an absent part as nothing.
+
 ### `packages/codegen/src/compiler/model/interior.ts::isOwnText`
 
 Whether a kind's node is one token, its own text, whether built or read: a text leaf (`isTextLeaf`) or an interior kind (`interiorOf`), the two the node struct's stamp writes as `text` and `interior` (`nodeArgs`). The kind flag table's `KIND_OWN_TEXT` comes from it (`ownTextIdsOf`), so a query walk returns such a node but does not enter what the parser nests inside it.
@@ -13944,6 +13952,10 @@ The value a slot stores for a fixed text: the kind id where the slot stores ids,
 ### `packages/codegen/src/emitters/factories.ts::kindEnumTextValue`
 
 The value a kind-enum slot takes for a bare text with no value in hand: the generated tests read a slot's first text without walking its values, so the text is matched against the catalog's literal entries and is kept as a string where none spells it. It is the one place a text match is the lookup; every value-bearing site goes through `valueKindIdExpr`.
+
+### `packages/codegen/src/emitters/factories.ts::groupStatement`
+
+The lines of a builder's shared data function that check the parts of the kind's optional group under `verifyStructure: 'runtime'`. A lexed kind has its text made of the stored parts matched against its whole-token pattern (`admitText`), and before that an option that spells the group is refused where the group is absent (`admitGroup`). A kind with no pattern has only the second check, over the group's slots. Each is an optional call on the handle, so with the check off no argument is evaluated. The lines sit in the data function because both storages' builders, the setters that rebuild and the draft builders all run it.
 
 ### `packages/codegen/src/emitters/pinned/tests.ts::emitNodeTests`
 
