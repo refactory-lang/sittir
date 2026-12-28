@@ -1,6 +1,6 @@
 import { mkdirSync, existsSync, writeFileSync, renameSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, posix } from 'node:path';
-import { layerPath, packageRequire, parserNameOf, SCANNER_SOURCES, sittirDirOf, topLayerPath, TRACKED_SCANNER_COPIES, type GrammarPackage } from '../grammars.ts';
+import { layerPath, packageRequire, parserNameOf, SCANNER_SOURCES, sittirDirOf, topLayerPath, TRACKED_SCANNER_COPIES, upstreamScannerDirOf, type GrammarPackage } from '../grammars.ts';
 import { GRAMMAR_ENTRY, grammarTypePrefix, upstreamPackage } from '@sittir/model/grammars';
 import { upstreamFileTypes } from '../compiler/upstream-file-types.ts';
 import { ensureConflictResolutions } from './conflict-resolutions-file.ts';
@@ -110,7 +110,8 @@ function checkTrackedScannerCopies(pkg: GrammarPackage, upstreamDir: string): vo
 	const upstream = upstreamPackage(pkg.name);
 	for (const file of TRACKED_SCANNER_COPIES) {
 		const copy = join(pkg.dir, file);
-		if (!existsSync(copy)) continue;
+		const original = join(upstreamDir, file);
+		if (!existsSync(copy) || (existsSync(original) && readFileSync(copy).equals(readFileSync(original)))) continue;
 		const { version } = JSON.parse(readFileSync(join(upstreamDir, 'package.json'), 'utf8')) as { version: string };
 		const named = new RegExp(`${upstream} (\\d+\\.\\d+\\.\\d+)`).exec(readFileSync(copy, 'utf8'))?.[1];
 		if (named === undefined) throw new Error(`transpileOverrides: ${copy} names no version of ${upstream}; its header must name the version it was copied from`);
@@ -129,17 +130,12 @@ function copyExternalScannerSources(pkg: GrammarPackage, parserName: string, out
 	}
 	checkTrackedScannerCopies(pkg, basePkgPath);
 	const targetSrc = join(outputDir, 'src');
-	const hasUpstreamScanner = [join(basePkgPath, 'src'), join(basePkgPath, grammar, 'src')].some((dir) =>
-		SCANNER_SOURCES.some((file) => existsSync(join(dir, file)))
-	);
-	if (!hasUpstreamScanner) {
-		mkdirSync(targetSrc, { recursive: true });
+	const baseSrc = upstreamScannerDirOf(basePkgPath, grammar);
+	mkdirSync(targetSrc, { recursive: true });
+	if (baseSrc === undefined) {
 		writeFileIfChanged(join(targetSrc, 'scanner.c'), stubScannerSource(parserName));
 		return;
 	}
-	const baseSrc = join(basePkgPath, 'src');
-	if (!existsSync(baseSrc)) return;
-	mkdirSync(targetSrc, { recursive: true });
 	for (const file of readdirSync(baseSrc)) {
 		if (SCANNER_SOURCES.includes(file)) {
 			const trackedCopy = join(pkg.dir, file);
