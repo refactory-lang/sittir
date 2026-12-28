@@ -1,15 +1,16 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, relative, resolve, dirname } from 'node:path';
+import { basename, join, relative, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { type GrammarPackage, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamScannerDirOf, upstreamWasmOf } from '../grammars.ts';
+import { type GrammarPackage, REPO_ROOT, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamScannerDirOf, upstreamWasmOf } from '../grammars.ts';
 import { transpileOverrides } from './transpile-overrides.ts';
 import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
 import { filesUnder, namedFrom, type PathFlavor } from '../util/files.ts';
 import { parserSourceFiles, quotedIncludesOf } from './parser-sources.ts';
+import { fromStaleParser, GrammarDiagnosticError } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { pruneOrphanedPlaceholderRules } from './prune-grammar-json.ts';
 
 const UPSTREAM_RECORD = 'upstream.json';
@@ -33,12 +34,41 @@ export function writeUpstreamRecord(sittirDir: string, record: UpstreamRecord): 
 
 export function buildParserWasm(grammarDir: string): string {
 	const sittirDir = sittirDirOf({ dir: grammarDir });
+	const wasmPath = join(sittirDir, PARSER_WASM);
+	const generated = generatedParserKey(sittirDir);
+	if (readParserRecord(sittirDir).generated !== generated) {
+		const stale = fromStaleParser(basename(grammarDir), relative(REPO_ROOT, wasmPath), 'parser.c was not generated from the grammar.json beside it');
+		throw new GrammarDiagnosticError([stale], [stale]);
+	}
 	syncExternalScanner(grammarDir, sittirDir);
 	runTreeSitterCli(['build', '--wasm', '-o', PARSER_WASM], sittirDir, 'pipe');
-	const wasmPath = join(sittirDir, PARSER_WASM);
-	const record: ParserRecord = { source: parserSourceKey(sittirDir), wasm: sha256(readFileSync(wasmPath)) };
-	writeFileSync(join(sittirDir, PARSER_RECORD), `${JSON.stringify(record, null, '\t')}\n`);
+	writeParserRecord(sittirDir, { generated, source: parserSourceKey(sittirDir), wasm: sha256(readFileSync(wasmPath)) });
 	return wasmPath;
+}
+
+interface ParserRecordFile extends ParserRecord {
+	readonly generated: string;
+}
+
+function readParserRecord(sittirDir: string): Partial<ParserRecordFile> {
+	const path = join(sittirDir, PARSER_RECORD);
+	return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Partial<ParserRecordFile>) : {};
+}
+
+function writeParserRecord(sittirDir: string, record: Partial<ParserRecordFile>): void {
+	writeFileSync(join(sittirDir, PARSER_RECORD), `${JSON.stringify(record, null, '\t')}\n`);
+}
+
+function generatedParserKey(sittirDir: string): string | null {
+	const files = ['grammar.json', 'parser.c'].map((file) => join(sittirDir, 'src', file));
+	return files.every((file) => existsSync(file)) ? sha256(files.map((file) => sha256(readFileSync(file))).join('\0')) : null;
+}
+
+export function recordGeneratedParser(sittirDir: string): void {
+	const generated = generatedParserKey(sittirDir);
+	if (generated === null) throw new Error(`recordGeneratedParser: ${sittirDir} holds no generated parser`);
+	const { source, wasm, generated: recorded } = readParserRecord(sittirDir);
+	if (recorded !== generated) writeParserRecord(sittirDir, { generated, source, wasm });
 }
 
 export interface ParserRecord {
@@ -83,6 +113,7 @@ export function builtUpstreamWasm(grammarDir: string): BuiltWasm<UpstreamRecord>
 
 export function generatedFromCurrentGrammar(pkg: GrammarPackage): boolean {
 	const sittirDir = sittirDirOf(pkg);
+	if (readParserRecord(sittirDir).generated !== generatedParserKey(sittirDir)) return false;
 	const work = mkdtempSync(join(tmpdir(), 'sittir-grammar-'));
 	const isCommitted = (path: string): boolean => {
 		const committed = join(sittirDir, relative(work, path));

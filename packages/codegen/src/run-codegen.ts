@@ -99,6 +99,8 @@ export async function runTreeSitterGenerate(pkg: GrammarPackage): Promise<void> 
 	console.log(`Running 'tree-sitter generate' in ${sittirDir}, deriving conflicts...`);
 	await generateWithDerivedConflicts(pkg);
 	pruneOrphanedPlaceholderRules(sittirDir);
+	const { recordGeneratedParser } = await import('./transpile/compile-parser.ts');
+	recordGeneratedParser(sittirDir);
 }
 
 export async function runStandaloneSteps(opts: CodegenOptions): Promise<void> {
@@ -544,7 +546,7 @@ async function refuseParserOfAnotherGrammar(grammar: string): Promise<void> {
 	const { generatedFromCurrentGrammar } = await import('./transpile/compile-parser.ts');
 	const pkg = grammarPackage(grammar);
 	if (generatedFromCurrentGrammar(pkg)) return;
-	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings or its scanner have changed since it was generated');
+	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings, its scanner or its generated sources have changed since it was generated');
 	throw new GrammarDiagnosticError([stale], [stale]);
 }
 
