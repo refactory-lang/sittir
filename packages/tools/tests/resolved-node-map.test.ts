@@ -44,17 +44,13 @@ describe.each([
 	);
 
 	it(
-		'recognizes a referenced fixed-text slot as filled when omitted',
+		'gives a kind whose whole body is one layout token no slot',
 		async () => {
 			const nodeMap = await loader('python');
-			const { AbstractAssembledCompound, holdsFixedText, storageNodeOf } = await load('modelNodeMap');
+			const { AbstractAssembledCompound, storageNodeOf } = await load('modelNodeMap');
 			const node = storageNodeOf(nodeMap.nodes.get('suite_empty'));
 			if (!(node instanceof AbstractAssembledCompound)) throw new Error('Expected suite_empty compound');
-			const slot = node.slots[0];
-			if (slot === undefined) throw new Error('Expected empty suite newline slot');
-
-			expect(holdsFixedText(slot)).toBe(true);
-			expect(node.argumentOptional(nodeMap)).toBe(true);
+			expect(node.slots).toEqual([]);
 		},
 		grammarCompilationTimeout
 	);

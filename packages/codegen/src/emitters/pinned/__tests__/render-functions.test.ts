@@ -64,6 +64,8 @@ const items: readonly NodeRsItem[] = [
 	{ kind: 'render', name: 'render_y', fields: 'YFields', views: [], body: [] },
 	{ kind: 'renderLeaf', name: 'render_word', fields: 'WordFields', kindId: 12 },
 	{ kind: 'renderLeaf', name: 'render_plain', fields: 'PlainFields' },
+	{ kind: 'renderLeaf', name: 'render_number', fields: 'NumberFields', joinsNext: true },
+	{ kind: 'render', name: 'render_arm', fields: 'ArmFields', views: [], body: [{ tag: 'text', text: '1' }, { tag: 'joinsNext' }] },
 	{ kind: 'renderFixed', name: 'render_pass', own: { kindId: 153 }, role: 'Owner', body: [{ tag: 'text', text: 'pass' }] },
 	{ kind: 'renderFixed', name: 'render_bare', role: 'Token', body: [TIGHT, { tag: 'text', text: '\\' }] },
 	{ kind: 'renderFixed', name: 'render_indent', own: { kindId: 7, depth: true }, role: 'Owner', body: [{ tag: 'indent' }, { tag: 'seam', kinds: { bits: 120 } }] }
@@ -156,6 +158,11 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render functions through t
 	it('writes a leaf\'s text, after its kind when it has edges to read', () => {
 		expect(bodyOf('render_word')).toBe(`fnrender_word<N:WordFields+?Sized>(t:&N,w:${sink})${result}{w.leaf_kind(::sittir_core::types::KindId(12));w.text(t.text())}`);
 		expect(bodyOf('render_plain')).toBe(`fnrender_plain<N:PlainFields+?Sized>(t:&N,w:${sink})${result}{w.text(t.text())}`);
+	});
+
+	it('says after its text that a token joins what follows', () => {
+		expect(bodyOf('render_number')).toBe(`fnrender_number<N:NumberFields+?Sized>(t:&N,w:${sink})${result}{w.text(t.text())?;w.joins_next();Ok(())}`);
+		expect(bodyOf('render_arm')).toContain('{w.text("1")?;w.joins_next();Ok(())}');
 	});
 
 	it('writes a fixed literal under its own layout, and ends a body without text in an explicit result', () => {

@@ -6,6 +6,7 @@ export interface JoinFacts {
 	readonly nextEnds: ReadonlyMap<RuleId, string>;
 	readonly joinsPrevious: ReadonlySet<RuleId>;
 	readonly joinsNextKinds: ReadonlySet<string>;
+	readonly joinsNextTokens: ReadonlySet<string>;
 	readonly pairs: readonly string[];
 	readonly seamIds: ReadonlyMap<string, ReadonlySet<RuleId>>;
 	readonly tight: ReadonlyMap<RuleId, ReadonlySet<SeamRole>>;
@@ -17,6 +18,7 @@ export const NO_JOINS: JoinFacts = {
 	nextEnds: new Map(),
 	joinsPrevious: new Set(),
 	joinsNextKinds: new Set(),
+	joinsNextTokens: new Set(),
 	pairs: [],
 	seamIds: new Map(),
 	tight: new Map(),

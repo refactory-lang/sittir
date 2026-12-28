@@ -7,6 +7,7 @@ import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
 import { leavesOut, takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
+import { isSymbolLayout } from '../compiler/merge-shape.ts';
 import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
 
 export interface LayoutSlot {
@@ -394,7 +395,7 @@ export function layoutDefaultsOf(input: GrammarInput, readEntries: ReadonlyMap<s
 	};
 	return new Map(
 		[...input.model.values()].flatMap((node): (readonly [string, string])[] => {
-			if (!node.seated || node.variantOf === null || readEntries.has(node.kind) || node.slots.length === 0 || !node.slots.every((slot) => isLayout(input, node.kind, slot))) return [];
+			if (!node.seated || node.variantOf === null || readEntries.has(node.kind) || !holdsLayoutAlone(input, node.kind)) return [];
 			const fallback = modelNode(input.model, node.variantOf)?.defaultSubtype;
 			const target = fallback == null || fallback === node.kind ? undefined : readsAs(fallback);
 			return target === undefined ? [] : [[node.kind, target]];
@@ -2493,10 +2494,14 @@ function takenKinds(model: SlotModel, route: SlotRoute): readonly string[] {
 	return landed.filter((kind) => captured.some((at) => shownAsKind(model, kind, at)));
 }
 
-const holdsLayoutAlone = (input: GrammarInput, kind: string): boolean => {
+function holdsLayoutAlone(input: GrammarInput, kind: string): boolean {
+	const node = modelNode(input.model, kind);
 	const slots = shownSlots(input.model, kind);
-	return modelNode(input.model, kind)?.layout === true || (slots.length > 0 && slots.every((slot) => isLayout(input, kind, slot)));
-};
+	if (node?.layout === true) return true;
+	return slots.length > 0 ? slots.every((slot) => isLayout(input, kind, slot)) : isLayoutSymbol(input, node?.templateLayout);
+}
+
+const isLayoutSymbol = (input: GrammarInput, template: unknown): boolean => isSymbolLayout(template) && modelNode(input.model, template.SYMBOL)?.layout === true;
 
 const SHOWN_KINDS = 8;
 

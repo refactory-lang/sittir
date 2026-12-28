@@ -2207,7 +2207,7 @@ Whether every selector of a container is held by the container's kind. A contain
 
 ### `packages/codegen/src/bindings/routes.ts::layoutDefaultsOf`
 
-The layout default for each seated variant with no read entry of its own: the default subtype of its parent variant, where every slot of the variant is a layout slot.
+The layout default for each seated variant with no read entry of its own: the default subtype of its parent variant, where the variant holds only layout (`holdsLayoutAlone`): every slot of it is a layout slot, or it has no slot and writes one layout token.
 
 ### `packages/codegen/src/bindings/routes.ts::listItems`
 

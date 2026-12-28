@@ -24,9 +24,7 @@ import { attributeBuilder, buildOptional, carryNodeFacts } from '../dsl/builders
 import { withId, withKindFacts, withAttrsFrom, sharedArmAttrs, absorbIds, absorbAlignedIds, armsCanFactor, factoredSeqOf, nonPositionFactsOf, sharedSeqFacts, structuralKey, factoredAtRoot } from '../dsl/rule-attrs.ts';
 import { RuleWalker } from '../dsl/rule-walker.ts';
 import { withoutSelfVariant } from '../dsl/annotations.ts';
-import { supertypeArmsOf } from '../dsl/symbol-table.ts';
 import { memberRuleId } from './rule-catalog.ts';
-import { LAYOUT_SUPERTYPE } from '../dsl/primitives/spacing.ts';
 
 function applySelfReferentialFold(ownName: string, rule: Rule<'link'>): Rule<'link'> {
 	if (rule.type !== CHOICE) return rule;
@@ -151,11 +149,7 @@ function stampTerminality(rules: Record<string, RenderRule>, wordMatcher: RegExp
 		}
 		return rule;
 	};
-	const layoutMembers = supertypeArmsOf([LAYOUT_SUPERTYPE], rules);
-	const isLayoutBody = (rule: RenderRule): boolean => rule.type === SYMBOL && layoutMembers.has(rule.name);
-	const out: Record<string, RenderRule> = {};
-	for (const [name, rule] of Object.entries(rules)) out[name] = isLayoutBody(rule) ? rule : stamp(ruleWalker.map(rule, stamp));
-	return out;
+	return Object.fromEntries(Object.entries(rules).map(([name, rule]) => [name, stamp(ruleWalker.map(rule, stamp))]));
 }
 
 function hasLiteralBesideTextArm(rule: ChoiceRule<'normalize'>): boolean {

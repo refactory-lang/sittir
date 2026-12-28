@@ -10,7 +10,14 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formConfig, isFormConfig, isGroupConfig, isNodeOfKind, isNodeValue } from '@sittir/common/utils';
+import {
+	currentHandle,
+	formConfig,
+	isFormConfig,
+	isGroupConfig,
+	isNodeOfKind,
+	isNodeValue
+} from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -819,7 +826,13 @@ export const expressionStatement$labeledBlock =
 export const rawStringLiteral$flatten$rawStringLiteralStart =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
@@ -832,7 +845,13 @@ export const rawStringLiteral$flatten$rawStringLiteralStart =
 export const rawStringLiteral$flatten$rawStringLiteralEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {

@@ -29767,16 +29767,11 @@ fn prepare_suite_block<N: SuiteBlockPrepare + ?Sized>(node: &mut N, overlay: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::SUITE_EMPTY, words = 3, order = [newline], edges =([slot(newline)], [slot(newline)]), fields = SuiteEmptyFields, prepare = SuiteEmptyPrepare, view = SuiteEmptyNodeRecord, prepare_fn = prepare_suite_empty)]
+#[node(kind = kind::SUITE_EMPTY, layout = [kind::_NEWLINE], words = 2, order = [], edges =([token(kind::_NEWLINE)], [token(kind::_NEWLINE)]), fields = SuiteEmptyFields, prepare = SuiteEmptyPrepare, view = SuiteEmptyNodeRecord, prepare_fn = prepare_suite_empty)]
 pub struct SuiteEmptyNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_newline")]
-    #[slot(word = 2)]
-    pub newline: ::sittir_core::SlotValue<NewlineNode>,
 }
 
 impl ::sittir_core::view::KindOf for SuiteEmptyNode {
@@ -29841,7 +29836,6 @@ impl ::sittir_core::prepare::Prepare for SuiteEmptyNode {
 fn prepare_suite_empty<N: SuiteEmptyPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.newline, overlay, ctx)?;
     Ok(())
 }
 
@@ -38781,6 +38775,7 @@ fn render_attribute<N: AttributeFields + ?Sized>(node: &N, w: &mut dyn ::sittir_
     w.edge(::sittir_core::types::KindId(224), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_ATTRIBUTE_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_ATTRIBUTE_DOT_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_property", ::sittir_core::types::ItemIndex(0), w, |w| property.render(w))?;
@@ -39691,6 +39686,7 @@ fn render_integer_legacy_octal_plain<N: IntegerLegacyOctalPlainFields + ?Sized>(
     w.text("0")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
+    w.joins_next();
     Ok(())
 }
 
@@ -39713,7 +39709,9 @@ fn render_integer_decimal_imaginary<N: IntegerDecimalImaginaryFields + ?Sized>(n
 }
 
 fn render_integer_decimal_plain<N: IntegerDecimalPlainFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.text(t.text())
+    w.text(t.text())?;
+    w.joins_next();
+    Ok(())
 }
 
 fn render_float_point<N: FloatPointFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -40043,8 +40041,7 @@ fn render_suite_block<N: SuiteBlockFields + ?Sized>(node: &N, w: &mut dyn ::sitt
 }
 
 fn render_suite_empty<N: SuiteEmptyFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let newline = node.newline();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_newline", ::sittir_core::types::ItemIndex(0), w, |w| newline.render(w))?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
     Ok(())
 }
 
@@ -41673,7 +41670,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
         false,
     ],
     char::is_alphanumeric,
-).with_join_pairs(&[(123, 123)]); // "{{"
+).with_join_pairs(&[(48, 46), (49, 46), (50, 46), (51, 46), (52, 46), (53, 46), (54, 46), (55, 46), (56, 46), (57, 46), (123, 123)]); // "0." "1." "2." "3." "4." "5." "6." "7." "8." "9." "{{"
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`
@@ -43880,7 +43877,7 @@ const _: () = assert!(::core::mem::size_of::<SuiteBlockNode>() == 64, "SuiteBloc
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SuiteClassDefinitionNode>() == 72, "SuiteClassDefinitionNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SuiteEmptyNode>() == 56, "SuiteEmptyNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SuiteEmptyNode>() == 8, "SuiteEmptyNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SuiteInlineNode>() == 64, "SuiteInlineNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

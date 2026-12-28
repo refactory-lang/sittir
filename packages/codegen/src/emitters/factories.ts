@@ -2077,7 +2077,7 @@ export function compoundStructureRow(
 		return kinds === undefined ? [] : [[f.propertyName, bareTextLabel(f, node.typeName), bareTextExpectation(f, nodeMap) ?? 'a built node', kinds] as const];
 	});
 	const folds = stored.flatMap((f) => foldPlacementsOf(f, f.storageKey, `${node.kind}.${f === spreadFacts?.slot ? 'children' : f.propertyName}`, nodeMap, kindEntries));
-	return structureRow(node.kind, {
+	const row = structureRow(node.kind, {
 		required,
 		single,
 		nonEmpty,
@@ -2091,6 +2091,7 @@ export function compoundStructureRow(
 		options,
 		arms: armRowsOf(node)
 	});
+	return row ?? (shape === 'nullary' ? { kind: node.kind, config: [] } : undefined);
 }
 
 function armRowsOf(node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>): NonNullable<StructureRow['arms']> {
@@ -2262,7 +2263,8 @@ export function admitStatement(
 	const row = structureRowOfKind(kind, nodeMap, kindEntries);
 	if (kindEntries === undefined || (row?.config === undefined && row?.lists === undefined)) return [];
 	const node = nodeMap.nodes.get(kind);
-	if (loose !== 'wrapper' && node !== undefined && isWrapperShape(classifyFactoryShape(node, nodeMap))) return [];
+	const shape = node === undefined ? null : classifyFactoryShape(node, nodeMap);
+	if ((loose !== 'wrapper' && isWrapperShape(shape)) || (loose === undefined && shape === 'nullary')) return [];
 	return [`  currentHandle()?.admit?.(${kindDiscriminantExpr(kind, nodeMap, kindEntries)}, ${args}${loose === undefined ? '' : ', undefined, true'});`];
 }
 

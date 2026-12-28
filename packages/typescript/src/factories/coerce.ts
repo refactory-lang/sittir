@@ -12961,13 +12961,13 @@ export function coerceToNumberFloatPoint(
 		currentHandle()?.admitOwn?.(TSKindId.NumberFloatPoint, input);
 		return input as unknown as ReturnType<typeof F.buildNumberFloatPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.NumberFloatPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_number_float_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'NumberFloatPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.NumberFloatPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.NumberFloatPoint, [_cfg], undefined, true);
 	return F.buildNumberFloatPoint(
 		{
 			integer:
@@ -13017,13 +13017,13 @@ export function coerceToNumberFloatLeadingPoint(
 		currentHandle()?.admitOwn?.(TSKindId.NumberFloatLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildNumberFloatLeadingPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.NumberFloatLeadingPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_number_float_leading_point(numberText('float', '', input), options) ??
 			_refuse(input, 'NumberFloatLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.NumberFloatLeadingPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.NumberFloatLeadingPoint, [_cfg], undefined, true);
 	return F.buildNumberFloatLeadingPoint(
 		{
 			fraction:
@@ -13069,13 +13069,13 @@ export function coerceToNumberFloatScientific(
 		currentHandle()?.admitOwn?.(TSKindId.NumberFloatScientific, input);
 		return input as unknown as ReturnType<typeof F.buildNumberFloatScientific>;
 	}
-	currentHandle()?.admit?.(TSKindId.NumberFloatScientific, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_number_float_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'NumberFloatScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.NumberFloatScientific.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.NumberFloatScientific, [_cfg], undefined, true);
 	return F.buildNumberFloatScientific(
 		{
 			integer:

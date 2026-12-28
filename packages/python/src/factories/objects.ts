@@ -663,10 +663,6 @@ export function placeSuite<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildSuiteBlock: typeof buildSuiteBlock }>()?.buildSuiteBlock ?? buildSuiteBlock
 			)(place55(value) as never) as T;
-		case TSKindId.Newline:
-			return (
-				recordBuilders<{ readonly buildSuiteEmpty: typeof buildSuiteEmpty }>()?.buildSuiteEmpty ?? buildSuiteEmpty
-			)(value as never) as T;
 		default:
 			return value;
 	}
@@ -696,7 +692,6 @@ export function place9<T>(value: T): T {
 		case TSKindId.FloatPoint:
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
-		case TSKindId.Newline:
 		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
@@ -903,7 +898,6 @@ export function place13<T>(value: T): T {
 		case TSKindId.FloatPoint:
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
-		case TSKindId.Newline:
 		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
@@ -999,7 +993,6 @@ export function place14<T>(value: T): T {
 		case TSKindId.FloatPoint:
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
-		case TSKindId.Newline:
 		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
@@ -1478,10 +1471,6 @@ export function place21<T>(value: T): T {
 				recordBuilders<{ readonly buildSuiteBlockClassDeclaration: typeof buildSuiteBlockClassDeclaration }>()
 					?.buildSuiteBlockClassDeclaration ?? buildSuiteBlockClassDeclaration
 			)(place60(value) as never) as T;
-		case TSKindId.Newline:
-			return (
-				recordBuilders<{ readonly buildSuiteEmpty: typeof buildSuiteEmpty }>()?.buildSuiteEmpty ?? buildSuiteEmpty
-			)(value as never) as T;
 		default:
 			return value;
 	}
@@ -20166,44 +20155,12 @@ export function objectSuiteBlock$with$block(this: WithMembers, ...args: unknown[
 	return callSetter(this, 'block', args);
 }
 
-export function buildSuiteEmpty(): ReturnType<typeof _buildSuiteEmpty>;
-export function buildSuiteEmpty<V extends Admit<TSKindId.Newline>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildSuiteEmpty>;
-export function buildSuiteEmpty(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteEmpty(undefined as unknown as Parameters<typeof _buildSuiteEmpty>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SuiteEmpty as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('SuiteEmpty: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0])
-		: _buildSuiteEmpty(buildNewline as Parameters<typeof _buildSuiteEmpty>[0]);
-}
-function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const _newline = kindIdStorage<NonNullable<T.SuiteEmpty['_newline']>>(
-		orDefault(value, () => TSKindId.Newline as const)
-	);
+export function buildSuiteEmpty(): T.SuiteEmpty.Bound {
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'suite_empty', { newline: _newline });
 	const node = {
 		$type: TSKindId.SuiteEmpty as const,
-		_newline,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		newline: objectSuiteEmpty$newline,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -20212,29 +20169,11 @@ function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
 		$engine: handle && objectEngine,
 		[SOURCE]: Source.Factory,
 		[HANDLE]: handle,
-		[WITH]: buildSuiteEmpty$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { newline: objectSuiteEmpty$with$newline, [RECEIVER]: node };
+	node.$with = { [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.SuiteEmpty.Bound;
-}
-
-function buildSuiteEmpty$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'newline':
-			return applySetter(args, (value: Admit<NonNullable<TSKindId.Newline>>) =>
-				rebuilt(node, handle, () => _buildSuiteEmpty(value))
-			);
-	}
-	throw new Error(`suite_empty has no $with.${setter}`);
-}
-export function objectSuiteEmpty$newline(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._newline;
-}
-export function objectSuiteEmpty$with$newline(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'newline', args);
 }
 
 export function buildNamespaceImportDeclaration<

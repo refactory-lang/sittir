@@ -576,7 +576,7 @@ function renderTypedDispatch(
 	const structsByKind = new Map(structs.map((s) => [s.kind, s]));
 	const functions: NodeRsItem[] = [
 		...payloadNodes.flatMap((node) => (layoutNodeOf(node) === node ? renderTypedKindFn(node, structsByKind, nodeMap, kindIdByKind, plan, armSeams, joins) : [])),
-		...[...fixed.values()].map((literal) => renderFixedLiteralFn(literal, plan))
+		...[...fixed.values()].map((literal) => renderFixedLiteralFn(literal, plan, joins))
 	];
 	const units = anyNodeUnitsOf(fixed);
 	const anyNode = (subject: ImplSubjectInput): RecordsCodecItem[] => [
@@ -655,7 +655,7 @@ function renderTypedKindFn(
 			return [renderTypedBranchFn(n, struct, nodeMap, kindIdByKind, plan, armSeams, joins)];
 		}
 		case 'pattern':
-			return [renderTypedLeafFn(node, nodeMap, kindIdByKind.get(node.kind))];
+			return [renderTypedLeafFn(node, nodeMap, kindIdByKind.get(node.kind), joins)];
 		case 'keyword':
 		case 'punctuation':
 			throw new Error(`${node.kind}: a fixed-text leaf is written as a fixed literal, not by a function that reads its text`);
@@ -689,10 +689,12 @@ function leafFunctionKindId(node: AssembledNode, nodeMap: NodeMap, kindId: numbe
 	return nodeStorage instanceof AssembledLeaf && (nodeStorage.freeText === true || leafEdgesOf(nodeStorage, nodeMap) !== undefined) ? kindId : undefined;
 }
 
-function renderTypedLeafFn(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined): NodeRsItem {
+function renderTypedLeafFn(node: AssembledNode, nodeMap: NodeMap, kindId: number | undefined, joins: JoinFacts): NodeRsItem {
 	const written = leafFunctionKindId(node, nodeMap, kindId);
-	return { kind: 'renderLeaf', ...renderFunctionOf(node), ...(written === undefined ? {} : { kindId: written }) };
+	return { kind: 'renderLeaf', ...renderFunctionOf(node), ...(written === undefined ? {} : { kindId: written }), ...(joins.joinsNextTokens.has(node.kind) ? { joinsNext: true as const } : {}) };
 }
+
+const joinsNextStatements = (joins: JoinFacts, kind: string): readonly RenderStatementInput[] => (joins.joinsNextTokens.has(kind) ? [{ tag: 'joinsNext' }] : []);
 
 function renderTypedBranchFn(
 	node: AssembledNode,
@@ -782,31 +784,27 @@ function renderTypedBranchFn(
 	for (const flank of doubledFlanks(struct.body)) {
 		throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
 	}
-	return {
-		kind: 'render',
-		...renderFunctionOf(node),
-		views,
-		body: renderStatements(struct.body, {
-			field: rustFieldIdent,
-			optional: (name) => isOptionalField(struct, name),
-			edge: kindEdgeWriterOf(plan, node),
-			site: (name) => seamSiteOf(plan, node, struct.kind, name).constName,
-			kindIds: (names) => gatedKindIds(names, nodeMap, kindIdByKind, struct.kind),
-			unitSlot: (name) => {
-				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
-				if (f === undefined) return undefined;
-				const shape = shapeByName.get(f.name);
-				if (shape?.tag === 'presence') return shape.count === true ? undefined : slotWireKey(f.storageName);
-				if (!f.hasNodeField || f.view === 'list' || f.multiple) return undefined;
-				return slotWireKey(f.storageName);
-			},
-			armSeams: (name) => {
-				const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
-				return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
-			},
-			innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
-		})
-	};
+	const written = renderStatements(struct.body, {
+		field: rustFieldIdent,
+		optional: (name) => isOptionalField(struct, name),
+		edge: kindEdgeWriterOf(plan, node),
+		site: (name) => seamSiteOf(plan, node, struct.kind, name).constName,
+		kindIds: (names) => gatedKindIds(names, nodeMap, kindIdByKind, struct.kind),
+		unitSlot: (name) => {
+			const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
+			if (f === undefined) return undefined;
+			const shape = shapeByName.get(f.name);
+			if (shape?.tag === 'presence') return shape.count === true ? undefined : slotWireKey(f.storageName);
+			if (!f.hasNodeField || f.view === 'list' || f.multiple) return undefined;
+			return slotWireKey(f.storageName);
+		},
+		armSeams: (name) => {
+			const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
+			return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
+		},
+		innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
+	});
+	return { kind: 'render', ...renderFunctionOf(node), views, body: [...written, ...joinsNextStatements(joins, node.kind)] };
 }
 
 function isOptionalField(struct: EmittedStruct, name: string): boolean {
@@ -3250,7 +3248,7 @@ function fixedSeatArm(variant: string, fixed: FixedLiteral): SeatArm {
 	return { variant, edgedKindId };
 }
 
-function renderFixedLiteralFn(fixed: FixedLiteral, plan: RenderPlan): NodeRsItem {
+function renderFixedLiteralFn(fixed: FixedLiteral, plan: RenderPlan, joins: JoinFacts): NodeRsItem {
 	const { ownId } = fixed;
 	const depth = ownId !== undefined && ownId !== 0 && (ownId === plan.indentId || ownId === plan.dedentId);
 	return {
@@ -3258,7 +3256,7 @@ function renderFixedLiteralFn(fixed: FixedLiteral, plan: RenderPlan): NodeRsItem
 		name: fixed.renderFn,
 		...(ownId === undefined ? {} : { own: { kindId: ownId, ...(depth ? { depth } : {}) } }),
 		role: fixed.owner ? 'Owner' : 'Token',
-		body: fixedWrites(fixed)
+		body: [...fixedWrites(fixed), ...joinsNextStatements(joins, fixed.kind)]
 	};
 }
 

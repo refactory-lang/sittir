@@ -26,6 +26,11 @@ export interface JoinPairRecord {
 	readonly proof: JoinProof;
 }
 
+export interface JoinTokenRecord {
+	readonly token: string;
+	readonly proof: JoinProof;
+}
+
 export interface BlockedJoinCheck {
 	readonly seam: string;
 	readonly pair: string;
@@ -62,6 +67,7 @@ export interface DisagreeingSeamRecord {
 export interface JoinSeamFacts {
 	readonly seams: readonly JoinSeamRecord[];
 	readonly pairs: readonly JoinPairRecord[];
+	readonly tokens: readonly JoinTokenRecord[];
 	readonly joinsNextKinds: readonly string[];
 	readonly blocked: readonly BlockedJoinCheck[];
 	readonly tight: readonly TightSeamRecord[];
@@ -78,6 +84,7 @@ export interface UnprovenArms {
 	readonly previous: readonly string[];
 	readonly next: readonly string[];
 	readonly pairs: readonly string[];
+	readonly tokens: readonly string[];
 }
 
 const STAMP_PARTS: readonly (readonly [string, (stamp: JoinStamp) => string])[] = [
@@ -96,6 +103,7 @@ export function joinSeamsFileOf(stamp: JoinStamp, facts: JoinSeamFacts): JoinSea
 		inputs: stamp.inputs,
 		seams: sortedBy(facts.seams, (record) => record.seam),
 		pairs: sortedBy(facts.pairs, (record) => record.pair),
+		tokens: sortedBy(facts.tokens, (record) => record.token),
 		joinsNextKinds: sortedBy(facts.joinsNextKinds, (kind) => kind),
 		blocked: sortedBy(facts.blocked, (check) => JSON.stringify(check)),
 		tight: sortedBy(facts.tight, (record) => `${record.seam}|${record.after ?? ''}`),
@@ -122,7 +130,8 @@ export function settleJoinSeams(
 		const stale = [
 			...STAMP_PARTS.filter(([, part]) => part(saved) !== part(stamp)).map(([name]) => name),
 			...(saved.tight === undefined || saved.disagreeing === undefined ? ['tight seams'] : []),
-			...(saved.seams.some((record) => record.next !== undefined && record.ends === undefined) ? ['token ends'] : [])
+			...(saved.seams.some((record) => record.next !== undefined && record.ends === undefined) ? ['token ends'] : []),
+			...(saved.tokens === undefined ? ['joining tokens'] : [])
 		];
 		if (stale.length === 0) return { file: saved, derived: false };
 		if (!rederive) return { stale };
@@ -130,10 +139,11 @@ export function settleJoinSeams(
 	return { file: derive(), derived: true };
 }
 
-export function unprovenArms(facts: Pick<JoinSeamFacts, 'seams' | 'pairs'>): UnprovenArms {
+export function unprovenArms(facts: Pick<JoinSeamFacts, 'seams' | 'pairs' | 'tokens'>): UnprovenArms {
 	return {
 		previous: facts.seams.filter((record) => record.previous === 'unproven').map((record) => record.seam),
 		next: facts.seams.filter((record) => record.next === 'unproven').map((record) => record.seam),
-		pairs: facts.pairs.filter((record) => record.proof === 'unproven').map((record) => record.pair)
+		pairs: facts.pairs.filter((record) => record.proof === 'unproven').map((record) => record.pair),
+		tokens: facts.tokens.filter((record) => record.proof === 'unproven').map((record) => record.token)
 	};
 }
