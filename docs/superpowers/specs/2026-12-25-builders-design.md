@@ -181,6 +181,8 @@ type BuildArgs =
 
 `{ integer: 1, exponentSign: '+' }` and `{ integer: 1 }, { marker: 'E' }` are type errors. It is a union of tuples because `ArgsOf` and `Parameters` read only the last signature of an overload. The second tuple takes both shapes, so a config held in a variable still builds. A flag is not a slot and is outside this rule.
 
+The option that spells the branch belongs to the branch (the user, 2026-12-28: "the marker should be co-optional with the exponent.... part of the exponent's 'template'"). A `marker` where there is no exponent is refused under `'runtime'` whatever the input is: `numberFloatPoint(1.5, { marker: 'E' })` and `numberFloatPoint('1.5', { marker: 'E' })` as much as the config above, and `n.$with.marker('E')` on a float without one. With an exponent it spells it: `numberFloatPoint('1.5e3', { marker: 'E' })` writes `1.5E3`. A node without the branch keeps no marker, clearing the branch clears it, and a setter that adds the exponent writes the grammar's default: `n.$with.exponent('3')` gives `1.5e3` (the user, 2026-12-28: "Default `e` is enough"). A caller who wants `E` builds the float with both.
+
 ### One config per arm
 
 A kind whose choice holds arms with different slots takes one config per arm (the user, 2026-11-22). Java's cast holds `types` and `value`, or its other arm:
