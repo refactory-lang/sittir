@@ -1714,15 +1714,11 @@ function _resolve21(v: unknown, where: string): any {
 		case 'string':
 			switch (v) {
 				case 'this':
-					break;
 				case 'true':
-					break;
 				case 'false':
-					break;
 				case 'null':
-					break;
 				case 'undefined':
-					break;
+					return _refuse(v, where, 'type_annotation, asserts_annotation, type_predicate_annotation');
 			}
 			if (_lexed_number_hex(v) !== undefined) break;
 			if (_lexed_number_float_point(v) !== undefined) break;

@@ -229,7 +229,7 @@ function _resolve_statement(v: unknown, where: string): any {
 				case ';':
 					return TSKindId.EmptyStatement;
 				case 'self':
-					break;
+					return _refuse(v, where, '_statement');
 			}
 			if (_lexed_float_literal(v) !== undefined) break;
 			if (_lexed_integer_literal_decimal(v) !== undefined) break;

@@ -1641,15 +1641,11 @@ function _resolve11(v: unknown, where: string): any {
 		case 'string':
 			switch (v) {
 				case 'nil':
-					break;
 				case 'true':
-					break;
 				case 'false':
-					break;
 				case 'iota':
-					break;
 				case 'fallthrough':
-					break;
+					return _refuse(v, where, 'block, if_statement');
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToBlock(v as never);
 			break;

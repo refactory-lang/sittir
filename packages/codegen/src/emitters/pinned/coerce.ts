@@ -108,10 +108,16 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const orLeave = (value: Expression | undefined): Statement => (value === undefined ? leave : ret(value)) as Statement;
 		const ids = item.ids.length === 0 ? [] : [chosen(v, [[item.ids.map(refOf), [ret(placedBy(item.idsPlaced ? place : undefined, v))]]])];
 		const memberCall = (helper: CoerceHelper, spelling: string, member: KindRefInput) => call(id(helper), where, str(spelling), str('member' in member ? member.member : String(member.id)));
-		const fixed = item.fixed.map(({ text: spelling, becomes, refusedVerifying }) => {
-			const built = orLeave(becomes === undefined || (becomes.result === 'refused' && becomes.member === undefined) ? undefined : becomes.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : textResult(becomes));
-			return [[str(spelling)], [...(refusedVerifying === undefined ? [] : [t.expressionStatement(memberCall('_memberVerified', spelling, refusedVerifying))]), built]] as const;
-		});
+		const refuse = call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes));
+		const refusedTexts = item.fixed.flatMap(({ text: spelling, becomes }) => (becomes?.result === 'refused' && becomes.member === undefined ? [str(spelling)] : []));
+		const fixed = [
+			...item.fixed.flatMap(({ text: spelling, becomes, refusedVerifying }) => {
+				if (becomes?.result === 'refused' && becomes.member === undefined) return [];
+				const built = orLeave(becomes === undefined ? undefined : becomes.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : textResult(becomes));
+				return [[[str(spelling)], [...(refusedVerifying === undefined ? [] : [t.expressionStatement(memberCall('_memberVerified', spelling, refusedVerifying))]), built]] as const];
+			}),
+			...(refusedTexts.length === 0 ? [] : [[refusedTexts, [ret(refuse)]] as const])
+		];
 		const patterns = lexedRuns(item.patterns).flatMap((run, index): Statement[] => {
 			if ('becomes' in run) {
 				const tested = 'constant' in run.pattern ? call(dot(builder(run.pattern.constant), 'test'), v) : isDefined(call(id(run.pattern.lexed), v));
@@ -164,7 +170,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			)]
 				: []),
 			...(cases.length === 0 ? [] : [chosen(t.unaryExpression({ operator: 'typeof', argument: v }), cases)]),
-			ret(call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes)))
+			ret(refuse)
 		);
 	};
 
