@@ -1760,8 +1760,14 @@ does with its payload (`renderStatements`).
 ### `packages/codegen/src/emitters/render-module.ts::renderTypedLeafFn`
 
 The render function of a pattern kind (`LeafFunctionInput`), which reads
-the leaf's text through its fields trait. The leaf's own `Render` calls the function, so
+the leaf's text through its fields trait. A leaf that joins the token after it
+with some of its texts (`JoinFacts.joinsNextTokens`) says so after the text, as
+every other render function of such a token does (`joinsNextStatements`). The leaf's own `Render` calls the function, so
 the native node and a record's view of it render through one body.
+
+### `packages/codegen/src/emitters/render-module.ts::joinsNextStatements`
+
+The last statement of a render function whose kind joins the token after it with some of its texts (`JoinFacts.joinsNextTokens`), and nothing for any other kind. A place's join arm can't say it: the first write takes the arm, and that can be a name inside what stands at the place.
 
 ### `packages/codegen/src/emitters/render-module.ts::isImmediateLeaf`
 
@@ -14067,7 +14073,7 @@ What an `if` arm of a render function tests. `present` holds when one of the slo
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RenderStatementInput`
 
-One statement of a render function, resolved: Rust field names, kind ids, site constants and layout kinds, so the emitter only writes it. `slot` renders a view, inside the layout of its unit when it has one. `write` and `writeItems` are what a kind without a body does with a slot: it writes the value, or each item of a list, through its own `Render`. `flank` is given only for the grammar root's edge, and says whether the source flanks that side.
+One statement of a render function, resolved: Rust field names, kind ids, site constants and layout kinds, so the emitter only writes it. `slot` renders a view, inside the layout of its unit when it has one. `write` and `writeItems` are what a kind without a body does with a slot: it writes the value, or each item of a list, through its own `Render`. `flank` is given only for the grammar root's edge, and says whether the source flanks that side. `joinsNext` says that the token just written can join whatever is written after it (`RenderSink::joins_next`).
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::SeparatorSpacingInput`
 
@@ -14091,7 +14097,7 @@ A kind's render function: its name, the fields trait it reads its node through, 
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::LeafFunctionInput`
 
-A leaf's render function, which writes its text, read through its fields trait. `kindId` is named to the writer first, for a leaf whose edges it reads by kind. A leaf enum has none: it writes its own text.
+A leaf's render function, which writes its text, read through its fields trait. `kindId` is named to the writer first, for a leaf whose edges it reads by kind. A leaf enum has none: it writes its own text. `joinsNext` calls `RenderSink::joins_next` after the text.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::FixedLiteralFunctionInput`
 
