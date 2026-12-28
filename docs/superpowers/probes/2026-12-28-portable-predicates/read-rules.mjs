@@ -19,8 +19,8 @@ const terminal = (value, extensions = []) => any(
   all(under('expression.member'), some('property', identifier(value))),
   ...extensions.map(rule => rule(value))
 );
-const namedCall = (value, extensions) => all(
-  any(exact('expression.call'), exact('expression.call.member'), exact('expression.call.qualified')),
+const namedCall = (value, { forms = [], extensions = [] } = {}) => all(
+  any(exact('expression.call'), exact('expression.call.member'), ...forms.map(exact)),
   some('callee', terminal(value, extensions))
 );
 const parameterName = value => any(
@@ -72,13 +72,16 @@ const pair = namedParameterOfType('x', 'T', true);
 const group = { parameters: [parameter({ names: [id('x'), id('y')], type: id('T') })] };
 const generic = call(member({ ...instance, type: id('f'), typeArguments: [id('T')] }), 'expression.call.member');
 const cases = [
-  ['generic member enabled', namedCall('f', [genericMember]), generic, true],
+  ['generic member enabled', namedCall('f', { extensions: [genericMember] }), generic, true],
   ['generic member disabled', f, generic, false],
   ['no arbitrary string fallback', f, call('f'), false],
   ['an unrelated string literal', f, call({ $path: 'literal.string', $value: 'f' }), false],
   ['preserve full name distinction', identifier('f'), qualified('f', id('p')), false],
   ['direct', f, call(id('f')), true],
-  ['qualified', f, call(qualified('f', id('a')), 'expression.call.qualified'), true],
+  ['qualified base callee', f, call(qualified('f', id('a'))), true],
+  ['refined call disabled', f, call(qualified('f', id('a')), 'expression.call.qualified'), false],
+  ['refined call enabled', namedCall('f', { forms: ['expression.call.qualified'] }),
+    call(qualified('f', id('a')), 'expression.call.qualified'), true],
   ['member', f, call(member(id('f')), 'expression.call.member'), true],
   ['selector only', namedCall('obj'), call(member(id('g')), 'expression.call.member'), false],
   ['no qualifier required for final name', terminal('f'), qualified('f'), true],
