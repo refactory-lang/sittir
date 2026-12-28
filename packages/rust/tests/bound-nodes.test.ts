@@ -9,12 +9,11 @@ const stampOf = (node: unknown): unknown => (node as { $engine?: () => unknown }
 describe('a node built over parsed children', () => {
 	it('renders through $render() exactly as through engine.render', async () => {
 		const engine = await createEngine(rust);
-		const root = engine.parse(SOURCE);
-		const fn = root.statements()[1] as rust.FunctionItem.Parsed;
-		const existing = (fn.parameters() ?? []) as readonly never[];
-		const params = engine.build.parameters(...existing);
-		expect(engine.render(params).toString()).toBe('(input: &str)');
-		expect(params.$render()).toBe('(input: &str)');
+		const root = engine.parse('fn process(input: &str, times: u8) {}');
+		const fn = root.statements()[0] as rust.FunctionItem.Parsed;
+		const params = engine.build.parameters(fn.parameters());
+		expect(engine.render(params).toString()).toBe('(input: &str, times: u8)');
+		expect(params.$render()).toBe('(input: &str, times: u8)');
 	});
 
 	it('is rendered by the calling engine, with its options, whichever engine parsed its children, in object storage', async () => {
@@ -97,12 +96,14 @@ describe('the engine a node belongs to', () => {
 		const engine = await createEngine(rust);
 		const other = await createEngine(rust);
 		const fn = engine.parse(SOURCE).statements()[1] as rust.FunctionItem.Parsed;
+		const renamed = engine.build.identifier('renamed');
 		let rebuilt: unknown;
 		other.render((build) => {
-			rebuilt = fn.$with.name('renamed' as never);
+			rebuilt = fn.$with.name(renamed);
 			return build.identifier('a');
 		});
 		expect(stampOf(rebuilt)).toBe(engine);
+		expect(engine.render(rebuilt as rust.FunctionItem.Bound).toString()).toContain('fn renamed(input: &str)');
 	});
 
 	it('detaches its nodes on dispose and leaves another engine alone', async () => {
