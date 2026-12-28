@@ -35,7 +35,7 @@ describe.each(['arena', 'object'] as const)('a foreign-kind refusal under verify
 
 	it('takes a parsed node of a kind the slot admits', async () => {
 		using engine = await createEngine(rust, { nodeStorage, verifyStructure: 'runtime' });
-		const fn = engine.parse('fn f(a: u8) { x }\n').statements()[0] as any;
-		expect(String(engine.build.functionItem({ name: 'g', parameters: fn.parameters(), body: fn.body() }))).toBe('fn g(a: u8) { x }');
+		const fn = engine.parse('fn f(a: u8) { x }\n').statements()[0] as rust.FunctionItem.Parsed;
+		expect(String(engine.build.functionItem({ name: 'g', parameters: fn.parameters()!, body: fn.body() }))).toBe('fn g(a: u8) { x }');
 	});
 });

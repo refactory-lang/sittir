@@ -688,7 +688,7 @@ function checkedSlotInput(f: AssembledNonterminal, expr: string, nodeMap: NodeMa
 	return splicedEnvelopeAdmission(f, holed, nodeMap, kindEntries, typeName);
 }
 
-function storedSlotType(f: AssembledNonterminal, typeName: string): string {
+export function storedSlotType(f: AssembledNonterminal, typeName: string): string {
 	return `NonNullable<T.${typeName}[${asciiJson(f.storageKey)}]>`;
 }
 
