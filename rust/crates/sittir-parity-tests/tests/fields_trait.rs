@@ -50,13 +50,13 @@ struct Function {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME)]
+    #[slot(number = 0, field = field::NAME)]
     name: SlotValue<Ident>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS)]
+    #[slot(number = 1, field = field::PARAMETERS)]
     parameters: Vec<SlotValue<Ident>>,
     #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE)]
+    #[slot(number = 2, field = field::RETURN_TYPE)]
     return_type: Option<SlotValue<Ident>>,
     #[wire(key = "_separator")]
     #[separator_kind(candidates = [kind::COMMA, kind::SEMI])]

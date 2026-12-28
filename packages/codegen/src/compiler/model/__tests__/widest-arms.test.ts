@@ -22,6 +22,11 @@ describe('widestArms', () => {
 		expect(widestArms<string>(arms)).toEqual([[['name', 'value'], ['name']]]);
 	});
 
+	it('asks about the keys its arms disagree on, not about every filling: thirty optional keys take no longer than three', () => {
+		const optional = Array.from({ length: 30 }, (_, i) => `k${i}`);
+		expect(widestArms([[optional, []], ...optional.map((key) => [[...optional, 'needed'], [key, 'needed']] as const), [['needed'], ['needed']]])).toEqual([[[...optional, 'needed'], []]]);
+	});
+
 	it('drops an arm another arm covers, and one of two equal arms', () => {
 		expect(
 			widestArms<string>([

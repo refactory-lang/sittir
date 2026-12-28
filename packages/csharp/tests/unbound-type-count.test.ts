@@ -44,4 +44,11 @@ describe.each(Object.entries(engines))("C#'s unbound type argument list holds a 
 		expect(tokens(rendered(engine, build.typeArgumentList()))).toBe('<>');
 		expect(tokens(rendered(engine, build.typeArgumentList(engine.kinds.IntKeyword, 'T')))).toBe('<int,T>');
 	});
+
+	it('prints a comment written inside it, and keeps one through an edit of its holes', () => {
+		const written = unboundIn(engine, 'var t = typeof(D<>);') as unknown as { readonly $trivia: { with(sides: { readonly inner: readonly string[] }): unknown } };
+		expect(tokens(rendered(engine, written.$trivia.with({ inner: ['/* c */'] })))).toBe('</*c*/>');
+		const held = unboundIn(engine, 'var t = typeof(D</* c */>);') as unknown as { readonly $with: { types(...types: null[]): unknown } };
+		expect(tokens(rendered(engine, held.$with.types(null, null, null)))).toBe('</*c*/,,>');
+	});
 });

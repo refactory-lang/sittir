@@ -30,16 +30,22 @@
 // packed, which <inbox>/<tree> holds for each tree that job built, the inbox
 // being the directory BUILD_STORE_INBOX names; it exits 1 when nothing is
 // stored under the label. upload puts the manifest last, since it marks the
-// bundle complete. Each fetched bundle leaves a directory named by its label
+// bundle complete. A label names what its bundle was built from, so nothing
+// stored is ever replaced: of two runs that store one label at the same time,
+// the one that adds the archive adds the manifest too, and the other leaves the
+// bundle to it (storeBundle). A run measures with the bundles its own jobs
+// packed, so it needs none of them stored. Each fetched bundle leaves a directory named by its label
 // in <scratch-dir>.
 // prune deletes the assets older than <days> days whose label no directory in
-// <kept-dir> names.
+// <kept-dir> names, and each archive or manifest a day old that lacks its other
+// half, which a run that died while storing leaves.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { setTimeout } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { pack, restore } from '../arena-benchmark-runtime.mjs';
 
@@ -102,6 +108,44 @@ export function uploadable(outboxes: Readonly<Record<string, readonly string[]>>
 	});
 }
 
+export interface BundleStore {
+	has(name: string): Promise<boolean>;
+	add(name: string): void;
+	wait(ms: number): Promise<unknown>;
+}
+
+const DAY_MS = 86_400_000;
+const WAIT_STEP_MS = 10_000;
+const WAIT_STEPS = 18;
+
+export async function storeBundle(label: string, store: BundleStore): Promise<'stored' | 'already stored' | 'left to another run'> {
+	const archive = `${label}.tar.gz`;
+	const manifest = `${label}.manifest.json`;
+	if (await store.has(manifest)) return 'already stored';
+	try {
+		store.add(archive);
+	} catch (err) {
+		for (let step = 0; step < WAIT_STEPS; step++) {
+			if (await store.has(archive)) return 'left to another run';
+			await store.wait(WAIT_STEP_MS);
+		}
+		throw err;
+	}
+	store.add(manifest);
+	return 'stored';
+}
+
+interface Asset {
+	readonly name: string;
+	readonly created: string;
+}
+
+export function loneHalves<A extends Asset>(assets: readonly A[], before: number): A[] {
+	const halves = new Map<string, number>();
+	for (const { name } of assets) halves.set(labelOf(name), (halves.get(labelOf(name)) ?? 0) + 1);
+	return assets.filter(({ name, created }) => halves.get(labelOf(name)) === 1 && Date.parse(created) < before);
+}
+
 export function readScopes(context: StoreContext, tree: string | undefined): ReadScope[] {
 	if (isMasterPush(context) || headOf(context) === undefined) return [{ scope: '', tree: null }];
 	const trees = [...new Set([tree, ...TRUSTED])];
@@ -146,12 +190,19 @@ function deleteAsset(asset: string, name: string): void {
 	console.log(`pruned ${name}`);
 }
 
-async function downloaded(name: string, directory: string): Promise<boolean> {
+async function assetResponse(name: string, method: 'GET' | 'HEAD'): Promise<Response | undefined> {
 	const repository = process.env.GITHUB_REPOSITORY;
 	if (!repository) throw new Error('the build store is read in a GitHub run, which names its repository (GITHUB_REPOSITORY)');
-	const response = await fetch(`https://github.com/${repository}/releases/download/${RELEASE}/${name}`);
-	if (response.status === 404) return false;
-	if (!response.ok || !response.body) throw new Error(`${name}: HTTP ${response.status}`);
+	const response = await fetch(`https://github.com/${repository}/releases/download/${RELEASE}/${name}`, { method });
+	if (response.status === 404) return undefined;
+	if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+	return response;
+}
+
+async function downloaded(name: string, directory: string): Promise<boolean> {
+	const response = await assetResponse(name, 'GET');
+	if (response === undefined) return false;
+	if (!response.body) throw new Error(`${name}: an empty response`);
 	await pipeline(Readable.fromWeb(response.body), createWriteStream(join(directory, name)));
 	return true;
 }
@@ -251,9 +302,13 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const bundles = uploadable(Object.fromEntries(trees.map((tree) => [tree, existsSync(join(outbox, tree)) ? readdirSync(join(outbox, tree)) : []])), context);
 		if (!bundles.length) console.log('nothing to store');
 		for (const { tree, label } of bundles) {
-			gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, `${label}.tar.gz`), '--clobber']);
-			gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, `${label}.manifest.json`), '--clobber']);
-			console.log(`stored ${label}`);
+			const upload = (name: string) => void gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, name)]);
+			const outcome = await storeBundle(label, {
+				has: async (name) => (await assetResponse(name, 'HEAD')) !== undefined,
+				add: upload,
+				wait: setTimeout
+			});
+			console.log(`${outcome}: ${label}`);
 		}
 	} else if (action === 'compiled-paths') {
 		console.log(compiledPaths().join('\n'));
@@ -268,9 +323,12 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const [days, kept] = args;
 		const window = wholeArgument(days);
 		const keep = new Set(existsSync(kept) ? readdirSync(kept) : []);
-		const cutoff = Date.now() - window * 86_400_000;
-		for (const { asset, name, created } of releaseAssets()) {
-			if (keep.has(labelOf(name)) || Date.parse(created) >= cutoff) continue;
+		const cutoff = Date.now() - window * DAY_MS;
+		const assets = releaseAssets();
+		const lone = new Set(loneHalves(assets, Date.now() - DAY_MS));
+		for (const row of assets) {
+			const { asset, name, created } = row;
+			if (!lone.has(row) && (keep.has(labelOf(name)) || Date.parse(created) >= cutoff)) continue;
 			deleteAsset(asset, name);
 		}
 	} else if (action === 'cap') {

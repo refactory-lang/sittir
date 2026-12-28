@@ -1,12 +1,12 @@
 //! What a record's view reads through, and the slot and list views a node's
 //! view hands out for its cells. A view renders after prepare, through shared
-//! borrows of the arenas, the trees, the store of written sides and the
+//! borrows of the arenas, the trees, the store of sides and the
 //! prepared overlay; every word it reads is bounds-checked, and a cell no
 //! writer writes renders as a record refusal (`RenderError::Record`).
 
-use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode, Sides};
+use super::{Address, ArenaRead, ArenaError, Cell, CellShape, CellWord, ListCell, Prepared, PreparedNode};
 use super::site::CellSite;
-use crate::layout::{list_units, render_framed, render_unit, BodyLayout, TriviaRole};
+use crate::layout::{render_framed, BodyLayout, TriviaRole};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink, SourceTable};
 use crate::slot::{ChangedEdges, CoordinateEdges, NodeIdOrCoordinate, NodeIdOrOwnedCoordinate};
@@ -18,9 +18,9 @@ use crate::view::{KindOf, KindTest, Slot};
 
 /// The node a render's root record renders as: its own, for a parsed record
 /// its source renders (`SourceTable::renders_as_source`), as a native read of
-/// it renders; none for a built record, or a parsed one that renders
-/// through its template (`SourceTable::renders_through_template`), which
-/// render through their views.
+/// it renders; none for a built record, or a parsed one in a render that
+/// reads templates (`SourceTable::reads_templates`), which render through
+/// their views.
 ///
 /// # Errors
 ///
@@ -29,25 +29,24 @@ use crate::view::{KindOf, KindTest, Slot};
 pub fn source_root<T>(root: super::CellAt, built: &dyn ArenaRead, reads: Option<&dyn ArenaRead>, store: &TriviaStore<T>, sources: &dyn SourceTable) -> Result<Option<NodeIdOrCoordinate<'static>>, ArenaError> {
     let prepared = Prepared::new();
     let ctx = RecordCtx::of(root.node, built, reads, sources, store, &prepared)?;
-    let Some(row) = ctx.cell_row(root.cell)? else { return Ok(None) };
-    let at = row.at(None);
-    sources.source_of(at).ok_or(malformed("record source", row.id.address()))?;
+    let Some(node) = ctx.parsed_node(root.cell)? else { return Ok(None) };
+    let at = node.at(None);
+    sources.source_of(at).ok_or(malformed("record source", node.id.address()))?;
     Ok(sources.renders_as_source(at).then_some(at))
 }
 
-/// Whether the parsed node `at` names, held by `cell`, renders through its
-/// record rather than as its source bytes: it renders through its template
-/// (`SourceTable::renders_through_template`), or the render reads templates
+/// Whether the parsed node `cell` holds renders through its record rather
+/// than as its source bytes: the render reads templates
 /// (`SourceTable::reads_templates`) and the node has a record, read or not,
 /// which a leaf and a unit never do.
 #[must_use]
-pub fn through_record(sources: &dyn SourceTable, at: NodeIdOrCoordinate<'_>, cell: Cell) -> bool {
-    sources.renders_through_template(at) || (sources.reads_templates() && matches!(cell, Cell::Child { .. }))
+pub fn through_record(sources: &dyn SourceTable, cell: Cell) -> bool {
+    sources.reads_templates() && matches!(cell, Cell::Child { .. })
 }
 
 /// What a record's view reads through: the arena its record is in and, for
 /// a record a read left, a node of its source; the arena its links reach; the
-/// render's sources, its store of written sides and its prepared overlay.
+/// render's sources, its store of sides and its prepared overlay.
 pub struct RecordCtx<'a, T> {
     arena: &'a dyn ArenaRead,
     node: Option<NodeId>,
@@ -107,24 +106,18 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// `cell`, which the read's record at `holder` holds at `word` and
-    /// `item`, naming its node: the holder's own node when the holder's
-    /// side record says that cell names it, else the node of that cell's
-    /// site. A unit is named only where a kept row describes its cell.
+    /// `item`, naming its node when it is a leaf: the holder's own node when
+    /// the holder's side record says that cell names it, else the node of
+    /// that cell's site. A unit is its kind alone.
     fn named(self, holder: Address, word: u32, item: u32, cell: Cell) -> Result<Cell, ArenaError> {
         if self.node.is_none() {
             return Ok(cell);
         }
-        let site = CellSite { word, item };
-        let id = |own: bool| if own { NodeId::record(holder.0) } else { NodeId::leaf(holder.0, word, item) };
         Ok(match cell {
             Cell::Leaf { kind, text, .. } => {
-                let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(site);
-                Cell::NamedLeaf { kind, text, id: id(own) }
+                let own = super::side::SideFacts::at_site_at(self.arena, super::side_of(self.arena, holder)?)? == Some(CellSite { word, item });
+                Cell::NamedLeaf { kind, text, id: if own { NodeId::record(holder.0) } else { NodeId::leaf(holder.0, word, item) } }
             }
-            Cell::Unit { kind } if kind != KindId::BLANK => match super::side::HolderRows::new(self.arena, holder).site_index(site)? {
-                Some(row) => Cell::NamedUnit { kind, id: id(row.0 == 1) },
-                None => cell,
-            },
             cell => cell,
         })
     }
@@ -151,19 +144,49 @@ impl<'a, T> RecordCtx<'a, T> {
         Self::parsed(node, self.reads, self.sources, self.store, self.prepared)
     }
 
-    /// The context the record a child cell names at `at` is read in: the
-    /// source of a record a read left, which a built record's cell names as
-    /// it names a built one; else this one.
+    /// The context the record a child cell names at `at` is read in: that of
+    /// the text a record that stands as its read left it names; else this
+    /// one.
     ///
     /// # Errors
     ///
     /// `ArenaError::Malformed` when the render reaches no arena of the
     /// record.
     pub fn child(self, at: Address) -> Result<Self, ArenaError> {
-        if self.node.is_none() && self.arena.read_record(at) {
+        if self.node.is_none() && super::side::stands_as_read(self.arena, at)? {
             return self.of_source(NodeId::record(at.0));
         }
         Ok(self)
+    }
+
+    /// The context the record of `kind` a child cell names at `at` is read
+    /// in (`child`), with its header word and the address of its side record,
+    /// all from one read of its header.
+    ///
+    /// # Errors
+    ///
+    /// As `child`, and `ArenaError::Malformed` for a header of another kind.
+    pub(super) fn child_header(self, at: Address, kind: KindId) -> Result<(Self, u32, Address), ArenaError> {
+        let (header, side, mask) = super::header_side_mask(self.arena, at)?;
+        let found = super::kind_of(header)?;
+        if found != kind {
+            return Err(malformed("record kind", u32::from(found.0)));
+        }
+        let read = self.node.is_none() && super::side::side_stands_as_read(self.arena, side, mask)?;
+        let ctx = if read { self.of_source(NodeId::record(at.0))? } else { self };
+        ctx.refuse_released(at)?;
+        Ok((ctx, header, side))
+    }
+
+    /// Refuses the built record at `at` once it is released, in a build with
+    /// debug assertions.
+    #[cfg_attr(not(debug_assertions), allow(unused_variables))]
+    fn refuse_released(self, at: Address) -> Result<(), ArenaError> {
+        #[cfg(debug_assertions)]
+        if self.node.is_none() && self.arena.released(at) {
+            return Err(malformed("released record", at.0));
+        }
+        Ok(())
     }
 
     #[must_use]
@@ -236,6 +259,24 @@ impl<'a, T> RecordCtx<'a, T> {
         self.arena.resolve_text(text)
     }
 
+    /// The text `text` names (`text`), less the `\r` that ends it before a
+    /// `\n` of its entry: the text of a leaf of a kind that swallows it
+    /// (`options::KindFlags::SWALLOWS_CR`). The two are one line break, which
+    /// is written with what holds its `\n`, as a slice of the leaf leaves it
+    /// (`SpacingWriter::at_whole_breaks`).
+    ///
+    /// # Errors
+    ///
+    /// What resolving the `TextRef` refuses.
+    pub fn text_at_whole_breaks(self, text: Address) -> Result<&'a [u8], ArenaError> {
+        let named = self.arena.text_ref_at(text)?;
+        let bytes = self.arena.text_of(named)?;
+        let super::TextRef::Slice { entry, offset, len, .. } = named else { return Ok(bytes) };
+        let end = (offset + len) as usize;
+        let swallowed = len > 0 && crate::line_endings::break_start(self.arena.entry_text(entry)?, end) < end;
+        Ok(&bytes[..bytes.len() - usize::from(swallowed)])
+    }
+
     /// The text a parsed cell's span names in its tree's source.
     ///
     /// # Errors
@@ -262,51 +303,44 @@ impl<'a, T> RecordCtx<'a, T> {
     }
 
     /// The parsed node `cell` names, whatever cell names it: a parsed leaf
-    /// or unit, or a parsed record, with the edges a child cell marks
-    /// changed; `None` for a built value.
+    /// or a parsed record, with the edges a child cell marks changed; `None`
+    /// for a unit and a built value.
     ///
     /// # Errors
     ///
     /// What reading a child's record or reaching its arena refuses.
-    pub fn cell_row(self, cell: Cell) -> Result<Option<ParsedRow>, ArenaError> {
+    pub fn parsed_node(self, cell: Cell) -> Result<Option<ParsedNode>, ArenaError> {
         Ok(match cell {
-            Cell::NamedLeaf { kind, id, .. } | Cell::NamedUnit { kind, id } => Some(ParsedRow { id, kind, changed: ChangedEdges::default() }),
-            Cell::Child { kind, at, changed } => {
-                let Some(ctx) = self.parsed_child(at, kind)? else { return Ok(None) };
-                row_of(ctx, at)?.map(|id| ParsedRow { id, kind, changed })
-            }
+            Cell::NamedLeaf { kind, id, .. } => Some(ParsedNode { id, kind, changed: ChangedEdges::default() }),
+            Cell::Child { kind, at, changed } => self.child_header(at, kind)?.0.node.map(|_| ParsedNode { id: NodeId::record(at.0), kind, changed }),
             _ => None,
         })
     }
 
-    /// The context a child cell's parsed record of `kind` is read in
-    /// (`child`); `None` for a built record.
-    fn parsed_child(self, at: Address, kind: KindId) -> Result<Option<Self>, ArenaError> {
-        let ctx = self.child(at)?;
-        if ctx.node.is_none() {
-            return Ok(None);
-        }
-        checked_record(ctx, at, crate::record::HEADER_WORDS, kind)?;
-        Ok(Some(ctx))
-    }
-
-    /// The id of the node a read left at `place`; none for a built node.
+    /// The id of the node at `place`, this context the one its record is read
+    /// in, when it stands as its read left it: its own, or for an envelope's
+    /// content its envelope's; none for a built node.
     #[must_use]
     pub fn read_node(self, place: PrepPlace) -> Option<NodeId> {
-        place.read_node(self.reads)
+        self.node?;
+        match place {
+            PrepPlace::Stored(Place::Node(id)) => Some(id),
+            PrepPlace::Content(Site { holder: Place::Node(id), .. }) => super::side::stands_as_read(self.arena, Address(id.address())).ok()?.then_some(id),
+            _ => None,
+        }
     }
 }
 
 /// A parsed node as a cell names it: its id, the kind the cell names it as,
 /// and the edges whose neighbour its holder changed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct ParsedRow {
+pub struct ParsedNode {
     pub id: NodeId,
     pub kind: KindId,
     pub changed: ChangedEdges,
 }
 
-impl ParsedRow {
+impl ParsedNode {
     /// The node, between the seams `edges`.
     #[must_use]
     pub fn at(self, edges: Option<CoordinateEdges>) -> NodeIdOrCoordinate<'static> {
@@ -318,14 +352,12 @@ impl ParsedRow {
 /// from where it is kept: what its prepare left in the overlay (its sides,
 /// its units' sides, its slots' per-item separators), the edges the overlay
 /// gives it at its site (`Prepared::edges`), the edges its site marks
-/// changed, where its sides render without their layout runs, and where it
-/// came from, which frames it: a parsed node's row, or the node a built node
-/// was rebuilt from.
+/// changed, where its sides render without their layout runs, and, for a
+/// parsed node, the slice of its source that frames it.
 pub struct RecordLayout<'a, T> {
     ctx: RecordCtx<'a, T>,
     place: PrepPlace,
     node: Option<&'a PreparedNode<T>>,
-    rebuilt_from: Option<Sides>,
     edges: Edges,
     changed: ChangedEdges,
 }
@@ -340,13 +372,12 @@ impl<T> Copy for RecordLayout<'_, T> {}
 
 impl<'a, T> RecordLayout<'a, T> {
     /// The layout of the node at `place`, held at `site`: `stored` is the
-    /// edges its record stores, `changed` the edges its site marks, and
-    /// `rebuilt_from` the node its side record names it rebuilt from.
+    /// edges its record stores, and `changed` the edges its site marks.
     #[must_use]
-    pub fn new(ctx: RecordCtx<'a, T>, place: PrepPlace, site: Option<Site<PrepPlace>>, stored: Edges, changed: ChangedEdges, rebuilt_from: Option<Sides>) -> Self {
+    pub fn new(ctx: RecordCtx<'a, T>, place: PrepPlace, site: Option<Site<PrepPlace>>, stored: Edges, changed: ChangedEdges) -> Self {
         let prepared = ctx.prepared;
         let node = prepared.node(place);
-        Self { ctx, place, node, rebuilt_from, edges: prepared.edges(stored, site, node), changed }
+        Self { ctx, place, node, edges: prepared.edges(stored, site, node), changed }
     }
 
     #[must_use]
@@ -376,32 +407,52 @@ impl<'a, T> RecordLayout<'a, T> {
         })
     }
 
-    /// Where a prepared node came from (`NodeLayout::at`, else
-    /// `NodeLayout::sides`): a parsed node, an envelope's content's envelope,
-    /// or the node a built node was rebuilt from.
+    /// Where a prepared node came from (`NodeLayout::at`): a parsed node, or
+    /// an envelope's content's envelope.
     fn origin(self) -> Option<NodeIdOrOwnedCoordinate> {
         self.node?;
-        match self.ctx.read_node(self.place) {
-            Some(id) => Some(NodeIdOrOwnedCoordinate::NodeId(id)),
-            None => self.rebuilt_from.map(Sides::at),
-        }
+        self.ctx.read_node(self.place).map(NodeIdOrOwnedCoordinate::NodeId)
     }
 
     fn trivia(self) -> Option<&'a NodeTrivia<T>> {
         self.node?.trivia.as_ref()
     }
+
+    /// The base slice of a changed record (`PreparedNode::base`).
+    fn base(self) -> Option<crate::layout::BaseSlice<'a>> {
+        self.node?.base.as_deref().map(crate::layout::NodeBase::slice)
+    }
+
+    /// The text the record keeps beside its cells (`side::kept_text`); none
+    /// for a node with no record of its own.
+    fn kept_text(self) -> Result<Option<&'a [u8]>, ArenaError> {
+        let PrepPlace::Stored(crate::trivia_store::Place::Node(id)) = self.place else { return Ok(None) };
+        let Some(record) = id.as_record() else { return Ok(None) };
+        super::side::kept_text(self.ctx.arena, Address(record))?.map(|text| self.ctx.arena.text_of(text)).transpose()
+    }
 }
 
 impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     /// Writes a node of `kind` between its layout, as `NodeLayout::render`
-    /// writes a native node.
+    /// writes a native node, its body the text its record keeps beside its
+    /// cells (`side::kept_text`) or else `body`.
     ///
     /// # Errors
     ///
     /// What `body`, or a trivia entry, refuses.
-    pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+    pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl Fn(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let origin = self.origin();
         let origin = origin.as_ref().map(NodeIdOrOwnedCoordinate::at);
+        if let Some(kind) = kind.filter(|&kind| w.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT)) {
+            if let Some(text) = self.kept_text().map_err(crate::render::RenderError::Record)? {
+                return render_framed(self.trivia(), self.edges, Some(kind), origin, role, w, |w| crate::layout::write_kept_text(kind, self.edges, text, w));
+            }
+        }
+        let base = self.base();
+        if let Some(base) = base {
+            w.splice_sides(base);
+        }
+        let body = |w: &mut dyn RenderSink| crate::layout::render_over(base, w, body);
         crate::stack::grown(|| match self.trivia() {
             Some(trivia) if self.changed.leading || self.changed.trailing => {
                 let mut trimmed = trivia.clone();
@@ -419,11 +470,11 @@ impl<'a, T: Render + TriviaSeam + std::fmt::Debug + 'a> BodyLayout<'a> for Recor
     }
 
     fn render_unit(self, slot: &str, item: ItemIndex, w: &mut dyn RenderSink, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        render_unit(self.node.map_or(&[], |node| &node.units), slot, item, w, body)
+        crate::layout::render_value(self.node.map_or(&[], |node| &node.units), self.base(), slot, item, w, body)
     }
 
     fn list_units(self, slot: &'a str) -> Option<(&'a str, &'a dyn crate::view::UnitFrames)> {
-        list_units(self.node.map(|node| &node.units), slot)
+        self.node.map(|node| (slot, node as &dyn crate::view::UnitFrames))
     }
 
     fn render_inner(self, w: &mut dyn RenderSink) -> RenderResult {
@@ -476,6 +527,16 @@ pub fn record_of<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: KindId) 
     Ok((words, ctx.side(side)?))
 }
 
+/// The text of the opaque token `side` is the side record of; none for a
+/// record that is not one (`SideRecord::opaque_token`).
+///
+/// # Errors
+///
+/// What reading the text refuses.
+pub fn opaque_text<'a, T>(ctx: RecordCtx<'a, T>, side: &super::SideRecord) -> Result<Option<&'a [u8]>, ArenaError> {
+    side.at.filter(|_| side.opaque_token).map(|text| ctx.arena.text_of(text)).transpose()
+}
+
 /// What `record_of` checks of a record before it reads its side record:
 /// its words, checked as `record_of` checks them, and the address of its
 /// side record, from one read of its words.
@@ -488,20 +549,14 @@ pub fn checked_record<T>(ctx: RecordCtx<'_, T>, at: Address, len: u32, kind: Kin
     if found != kind {
         return Err(malformed("record kind", u32::from(found.0)));
     }
-    #[cfg(debug_assertions)]
-    if ctx.node.is_none() && ctx.arena.released(at) {
-        return Err(malformed("released record", at.0));
-    }
-    if ctx.node.is_some() && !ctx.arena.parsed_chunk(at.chunk()) {
-        return Err(malformed("record address", at.0));
-    }
+    ctx.refuse_released(at)?;
     Ok((words, side))
 }
 
 /// The cells of the parsed record at `at` in `arena`, as its kind's shape,
 /// read from `shape`, lays them out: each slot's, a list slot's each
-/// item's, with its slot's shape and its item there, a cell naming a row as
-/// its record holds it.
+/// item's, with its slot's shape and its item there, a leaf's cell naming its
+/// node.
 ///
 /// # Errors
 ///
@@ -511,35 +566,18 @@ pub(super) fn parsed_cells(arena: &dyn ArenaRead, at: Address, shape: fn(KindId)
     let kind = arena.header_kind(at)?;
     let record = shape(kind).ok_or(malformed("record shape", u32::from(kind.0)))?;
     let mut cells = Vec::new();
-    super::cell::parsed_cell_walk(arena, at, record, |walked| {
-        if let super::cell::ParsedCell::Cell(shape, n, cell) = walked {
-            cells.push((shape, n, cell));
-        }
+    super::cell::parsed_cell_walk(arena, at, record, |shape, n, cell| {
+        cells.push((shape, n, cell));
         Ok(())
     })?;
     Ok(cells)
 }
 
-/// The id of the node of the parsed record at `at`; none for a built record.
-///
-/// # Errors
-///
-/// What reading the record's side record refuses.
-pub fn row_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> Result<Option<NodeId>, ArenaError> {
-    if ctx.node.is_none() {
-        return Ok(None);
-    }
-    Ok(Some(NodeId::record(at.0)))
-}
-
-/// The place of the record at `at`: a parsed record's node (`row_of`), or a
-/// built record's address.
-///
-/// # Errors
-///
-/// What reading the record's side record refuses.
-pub fn place_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> Result<PrepPlace, ArenaError> {
-    Ok(row_of(ctx, at)?.map_or_else(|| Place::record(at), Place::Node).into())
+/// The place of the record at `at`: a parsed record's node, or a built
+/// record's address.
+#[must_use]
+pub fn place_of<T>(ctx: RecordCtx<'_, T>, at: Address) -> PrepPlace {
+    if ctx.node.is_some() { Place::Node(NodeId::record(at.0)) } else { Place::record(at) }.into()
 }
 
 /// The place of the parsed leaf `id` names, held at `site`: its own, unless
@@ -588,38 +626,61 @@ pub fn built_leaf_place(site: Option<Site<PrepPlace>>) -> Result<PrepPlace, Aren
 }
 
 /// Text that is a slot's content with no kind of its own, or an `ERROR`
-/// node's text with its kind, as a record holds it (`VerbatimNode`).
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct VerbatimRecord<'a> {
-    pub text: &'a [u8],
-    pub kind: KindId,
+/// node, as a record holds it (`VerbatimNode`).
+pub enum VerbatimRecord<'a, T> {
+    Text(&'a [u8]),
+    /// An `ERROR`: the bytes its side record's text names, a slice of the
+    /// source it was read in, whose entry keeps their facts.
+    Error { text: super::TextRef, layout: RecordLayout<'a, T> },
 }
 
-impl<'a, T> RecordView<'a, T> for VerbatimRecord<'a> {
+impl<T> Clone for VerbatimRecord<'_, T> {
+    fn clone(&self) -> Self {
+        *self
+    }
+}
+
+impl<T> Copy for VerbatimRecord<'_, T> {}
+
+impl<'a, T> RecordView<'a, T> for VerbatimRecord<'a, T> {
     fn claims(kind: KindId) -> bool {
         kind == KindId::BLANK || kind == KindId::ERROR
     }
 
-    fn from_cell(ctx: RecordCtx<'a, T>, cell: Cell, _: Option<Site<PrepPlace>>) -> Result<Self, ArenaError> {
+    fn from_cell(ctx: RecordCtx<'a, T>, cell: Cell, site: Option<Site<PrepPlace>>) -> Result<Self, ArenaError> {
         match cell {
-            Cell::Text { text } => Ok(Self { text: ctx.text(text)?, kind: KindId::BLANK }),
-            Cell::Leaf { kind: KindId::ERROR, text, .. } => Ok(Self { text: ctx.text(text)?, kind: KindId::ERROR }),
+            Cell::Text { text } | Cell::Leaf { kind: KindId::ERROR, text, .. } => Ok(Self::Text(ctx.text(text)?)),
+            Cell::Child { kind: KindId::ERROR, at, changed } => {
+                let ctx = ctx.child(at)?;
+                let (_, side) = record_of(ctx, at, crate::record::HEADER_WORDS, KindId::ERROR)?;
+                let text = side.at.ok_or(malformed("ERROR text", at.0))?;
+                Ok(Self::Error { text, layout: RecordLayout::new(ctx, place_of(ctx, at), site, Edges::default(), held_changed(site.is_some(), changed, &side)) })
+            }
             _ => Err(malformed("verbatim cell", 0)),
         }
     }
 }
 
-impl Render for VerbatimRecord<'_> {
+impl<T: Render + TriviaSeam + Clone> Render for VerbatimRecord<'_, T> {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
-        w.text(self.text)
+        match *self {
+            Self::Text(text) => w.text(text),
+            Self::Error { text, layout } => {
+                let arena = layout.ctx.arena;
+                let bytes = arena.text_of(text).map_err(RenderError::Record)?;
+                let facts = arena.byte_facts(text.entry());
+                let facts = super::text_span(text).map_or(std::borrow::Cow::Borrowed(facts), |span| std::borrow::Cow::Owned(facts.of_part(span)));
+                layout.render(Some(KindId::ERROR), TriviaRole::Owner, w, |w| crate::trivia::TriviaText::write(KindId::ERROR, bytes, Some(&facts), w))
+            }
+        }
     }
 }
 
 /// What one slot's cell holds, as its view reads it.
 enum SlotCell<V> {
     Absent,
-    /// A parsed node, whatever cell names it: its row, and the cell.
-    Parsed(ParsedRow, Cell),
+    /// A parsed node, whatever cell names it, and the cell.
+    Parsed(ParsedNode, Cell),
     /// A built value's view.
     View(V),
     /// A parsed unit its holder's cell names by its kind alone, and the view
@@ -667,8 +728,8 @@ impl<'a, T, V: RecordView<'a, T>, const ADJACENT: bool> RecordSlot<'a, T, V, ADJ
     }
 
     fn cell(ctx: RecordCtx<'a, T>, site: Site<PrepPlace>, cell: Cell) -> SlotCell<V> {
-        match ctx.cell_row(cell) {
-            Ok(Some(row)) => SlotCell::Parsed(row, cell),
+        match ctx.parsed_node(cell) {
+            Ok(Some(node)) => SlotCell::Parsed(node, cell),
             Ok(None) => V::from_cell(ctx, cell, Some(site)).map_or_else(SlotCell::Refused, |view| match cell {
                 Cell::Unit { kind } if ctx.node.is_some() && kind != KindId::BLANK => SlotCell::Unit(kind, view),
                 _ => SlotCell::View(view),
@@ -678,8 +739,8 @@ impl<'a, T, V: RecordView<'a, T>, const ADJACENT: bool> RecordSlot<'a, T, V, ADJ
     }
 
     /// The parsed node, between the seams its prepare gave it.
-    fn at(&self, row: ParsedRow) -> NodeIdOrCoordinate<'static> {
-        row.at(self.ctx.prepared.coordinate_edges(self.site))
+    fn at(&self, node: ParsedNode) -> NodeIdOrCoordinate<'static> {
+        node.at(self.ctx.prepared.coordinate_edges(self.site))
     }
 
     /// The view a parsed node renders through when it renders through its
@@ -702,9 +763,9 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> Render for Reco
             SlotCell::Unit(_, view) if self.ctx.prepared.facet(self.site).is_some() => view.render(w),
             SlotCell::Unit(kind, view) => crate::slot::write_parsed_unit(*kind, self.ctx.prepared.coordinate_edges(self.site), ADJACENT, w, |w| view.render(w)),
             SlotCell::Refused(refused) => Err(RenderError::Record(refused.clone())),
-            &SlotCell::Parsed(row, cell) => {
-                let at = self.at(row);
-                if !through_record(self.ctx.sources, at, cell) && self.ctx.prepared.facet(self.site).is_none() {
+            &SlotCell::Parsed(node, cell) => {
+                let at = self.at(node);
+                if !through_record(self.ctx.sources, cell) && self.ctx.prepared.facet(self.site).is_none() {
                     return crate::slot::write_coordinate(at, ADJACENT, w);
                 }
                 self.edited(cell).map_err(RenderError::Record)?.render(w)
@@ -731,7 +792,7 @@ impl<'a, T, V: RecordView<'a, T> + Render, const ADJACENT: bool> Slot for Record
 impl<T, V: KindOf, const ADJACENT: bool> KindTest for RecordSlot<'_, T, V, ADJACENT> {
     fn kind_in(&self, _: &dyn RenderSink, kinds: &[KindId]) -> bool {
         match &self.cell {
-            SlotCell::Parsed(row, _) => kinds.contains(&row.kind),
+            SlotCell::Parsed(node, _) => kinds.contains(&node.kind),
             SlotCell::View(view) | SlotCell::Unit(_, view) => view.kind_in(kinds),
             SlotCell::Absent | SlotCell::Refused(_) => false,
         }
@@ -931,7 +992,7 @@ mod tests {
         node.separator_kind = Some(KindId(7));
         node.slot_mut(2).space_before = Some(KindId(8));
         node.slot_mut(2).space_after = Some(KindId(9));
-        let layout = RecordLayout::new(fixture.ctx(), place, None, Edges::default(), ChangedEdges::default(), None);
+        let layout = RecordLayout::new(fixture.ctx(), place, None, Edges::default(), ChangedEdges::default());
         assert_eq!(layout.separator_kind(None), Some(KindId(7)));
         assert_eq!(layout.separator_kind(Some(KindId(17))), Some(KindId(17)));
         assert_eq!(layout.space(2, true, None), Some(KindId(8)));
@@ -967,6 +1028,18 @@ mod tests {
         let ctx = fixture.ctx();
         let slot = WordSlot::of_shape(ctx, site(0), &holding(text), Address(1), SLOT);
         assert_eq!(rendered(&slot).expect("rendered, not refused"), "a\u{FFFD}b\u{FFFD}");
+    }
+
+    #[test]
+    fn a_leaf_s_text_leaves_out_the_carriage_return_of_the_line_break_after_it_alone() {
+        let mut fixture = Fixture::new();
+        let entry = fixture.arena.entry("ab\r\nc\rd\r");
+        let mut slice = |offset, len| fixture.arena.text_ref(&crate::arena::TextRef::Slice { kind: WORD, entry, offset, len });
+        let texts = [slice(0, 3), slice(0, 2), slice(4, 2), slice(4, 4), slice(3, 0), slice(2, 1)];
+        let whole = fixture.arena.text_ref(&crate::arena::TextRef::Whole { kind: WORD, entry });
+        let ctx = fixture.ctx();
+        assert_eq!(texts.map(|text| ctx.text_at_whole_breaks(text).expect("its text")), [&b"ab"[..], b"ab", b"c\r", b"c\rd\r", b"", b""]);
+        assert_eq!(ctx.text_at_whole_breaks(whole), ctx.text(whole));
     }
 
     #[test]

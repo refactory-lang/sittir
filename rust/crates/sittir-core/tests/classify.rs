@@ -75,40 +75,7 @@ fn a_carriage_return_is_a_line_break_whatever_its_spelling() {
     assert_eq!(classify_whitespace(b"\r\n    ", ALL, &TABLE), Some(NEWLINE));
 }
 
-use sittir_core::classify::{classify_kind, geometry_gap, GeometryGap};
-use sittir_core::points::{Point, PointSpan};
-
-const fn s(r0: u32, c0: u32, r1: u32, c1: u32) -> PointSpan {
-    PointSpan { start: Point { row: r0, column: c0 }, end: Point { row: r1, column: c1 } }
-}
-
-#[test]
-fn a_same_row_gap_is_its_columns() {
-    assert_eq!(geometry_gap(&s(0, 0, 0, 1), &s(0, 2, 0, 3)), GeometryGap { breaks: 0, spaces: 1 });
-    assert_eq!(geometry_gap(&s(0, 0, 0, 1), &s(0, 1, 0, 2)), GeometryGap { breaks: 0, spaces: 0 });
-}
-
-#[test]
-fn a_gap_across_rows_is_a_break_per_row_and_the_next_rows_indentation() {
-    assert_eq!(geometry_gap(&s(0, 0, 0, 3), &s(2, 4, 2, 5)), GeometryGap { breaks: 2, spaces: 4 });
-}
-
-#[test]
-fn a_gap_across_a_crlf_row_is_one_break() {
-    // "a\r\nb": `a` ends at column 1, before the `\r`; `b` starts on row 1.
-    assert_eq!(geometry_gap(&s(0, 0, 0, 1), &s(1, 0, 1, 1)), GeometryGap { breaks: 1, spaces: 0 });
-}
-
-#[test]
-fn a_span_ending_with_its_line_break_ends_on_the_row_it_closes() {
-    assert_eq!(geometry_gap(&s(0, 0, 1, 0), &s(1, 0, 1, 1)), GeometryGap { breaks: 1, spaces: 0 });
-}
-
-#[test]
-fn a_gap_after_a_multi_byte_char_counts_bytes() {
-    // "é = 1": `é` is two bytes, and `=` starts at byte column 3.
-    assert_eq!(geometry_gap(&s(0, 0, 0, 2), &s(0, 3, 0, 4)), GeometryGap { breaks: 0, spaces: 1 });
-}
+use sittir_core::classify::{classify_kind, GeometryGap};
 
 #[test]
 fn a_geometry_gap_classifies_as_its_text_does() {

@@ -15,6 +15,7 @@ import type { IndentChar, Options } from './options.js';
 import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
 import { buildCommentArm1, buildCommentArm2 } from './factories/raw.js';
 import { coerceToCommentArm1 } from './factories/coerce.js';
+import { viewNode } from './factories/objects.js';
 import { RENDER_MODULE_HASH } from './hash.js';
 import { createRenderEngine, type CompilationUnitRoot } from './render-engine.js';
 import { wrapNode, hydrate, nativeSlots, type CompilationUnitTree } from './wrap.js';
@@ -54,6 +55,9 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 		strict: () => import('./ir-strict.js').then((m) => m.ir)
 	}),
 	records: () => import('./factories/records.js'),
+	draftBuilders: () => import('./factories/draft.js'),
+	setters: () => import('./factories/setters.js'),
+	resolveSlot: () => import('./factories/coerce.js').then((m) => m.resolveSlot),
 	trivia: Object.freeze({
 		...triviaFacts,
 		comment: coerceToCommentArm1,
@@ -72,6 +76,7 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 	createNative: (options) => nativeLanguageEngine<CsharpAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as CompilationUnitRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
+	view: viewNode,
 	portableModules: Object.freeze({
 		build: () => import('./portable/build.js').then((m) => m.portableBuild),
 		project: () => import('./portable/project.js').then((m) => m.project)

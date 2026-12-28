@@ -3,6 +3,7 @@
     "expectedOutput": "hello",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -248,6 +249,7 @@
     "expectedOutput": "he..o",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -475,6 +477,7 @@
     "expectedOutput": "h*?e*l+.?",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -808,6 +811,7 @@
     "expectedOutput": "h{1,2}?el{1,2}.{3}t{4,}",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -1548,6 +1552,7 @@
     "expectedOutput": "{a",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -1676,6 +1681,7 @@
     "expectedOutput": "he..o|wo.ld",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -2216,6 +2222,7 @@
     "expectedOutput": "||he..o||wo.ld|||",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -2768,6 +2775,7 @@
     "expectedOutput": "^he..o$",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -3055,6 +3063,7 @@
     "expectedOutput": "\\Bhe..o\\b",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -3342,6 +3351,7 @@
     "expectedOutput": "^he..o$||w..ld$",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -3974,6 +3984,7 @@
     "expectedOutput": "Jack(?=Sprat)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -4734,6 +4745,7 @@
     "expectedOutput": "Jack(?!Sprat)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -5494,6 +5506,7 @@
     "expectedOutput": "(?<=Jack)Sprat",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -6219,6 +6232,7 @@
     "expectedOutput": "(?<!Jack)Sprat",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -6944,6 +6958,7 @@
     "expectedOutput": "[A-Za-z][^Xx]",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -7326,6 +7341,7 @@
     "expectedOutput": "[-]",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -7449,6 +7465,7 @@
     "expectedOutput": "[a-]",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -7592,6 +7609,7 @@
     "expectedOutput": "[---]",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -7762,6 +7780,7 @@
     "expectedOutput": "[\\-\\.]",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -7965,6 +7984,7 @@
     "expectedOutput": "\\a\\b\\c\\d\\\\\\{\\(\\[\\]\\)\\}",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -8667,6 +8687,7 @@
     "expectedOutput": "Jack(?:Sprat)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -9346,6 +9367,7 @@
     "expectedOutput": "\\S\\w\\cZ",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -9581,6 +9603,7 @@
     "expectedOutput": "\\f\\n\\r\\t\\v\\0",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -9865,6 +9888,7 @@
     "expectedOutput": "\\8230",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -9954,6 +9978,7 @@
     "expectedOutput": "\\p{General_Category=Decimal_Number}",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -10241,6 +10266,7 @@
     "expectedOutput": "\\p{Decimal_Number}",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -10461,6 +10487,7 @@
     "expectedOutput": "hello (.*)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -10954,6 +10981,7 @@
     "expectedOutput": "(?<the_world>.*)(?P<python>.*)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -11512,6 +11540,7 @@
     "expectedOutput": "(?<the_world>.*)\\k<the_world>(?P<python>.*)(?P=python)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -12216,6 +12245,7 @@
     "expectedOutput": "(?<year>[0-9]{4})-(?<month>[0-9]{2})-(?<day>[0-9]{2})",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -13925,6 +13955,7 @@
     "expectedOutput": "[-a-zA-Z0-9@:%._\\+~#=]{2,256}\\.[a-z]{2,6}\\b([-a-zA-Z0-9@:%_\\+.~#?&//=]*)",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -16070,6 +16101,7 @@
     "expectedOutput": "\n[[:alnum:]]+\n",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -16284,6 +16316,7 @@
     "expectedOutput": "\nH\\u0065e\\u006C\\u{006F}\n",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -16631,6 +16664,7 @@
     "expectedOutput": "\n\\u0048ow r \\u\\?\n",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -17021,6 +17055,7 @@
     "expectedOutput": "\n[\\u005D-\\uFFFF][A-\\uFFFF]\n",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -17491,6 +17526,7 @@
     "expectedOutput": "\n\\x0F\\xa8[\\x20-\\x5A\\x5c]\n",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {
@@ -17785,6 +17821,7 @@
     "expectedOutput": "\n(?aiLmsux)(?aiLmsux:test)(?aiLmsux-imsx:test)(?-imsx:test)(?-imsx)\n",
     "grammar": "regex",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 51,
       "_content": {

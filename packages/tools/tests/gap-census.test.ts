@@ -21,7 +21,7 @@ describe('lossyShapeOf', () => {
 });
 
 describe('gap census on a real grammar', () => {
-	it('measures a rebuilt list against the gaps its source spelled', async () => {
+	it('measures a list written anew against the gaps its source spelled', async () => {
 		using meter = await createGapMeter('typescript');
 		const measure = meter.measure('probe', 'f(a ,  b,\tc);\n');
 		expect(measure.status).toBe('measured');

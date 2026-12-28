@@ -83,15 +83,18 @@ fn a_tree_counts_its_depth_members_from_its_first_depth_move() {
     assert_eq!(tree.native_bytes(), parsed + table);
 }
 
+fn root_of(tree: &sittir_core::engine::ParsedTree<sittir_python::PythonGrammar>) -> sittir_core::slot::NodeCoordinate {
+    let root = tree.tree().root_node();
+    sittir_core::slot::NodeCoordinate::new(tree.tree_id(), NodeIndex::ROOT, NodeIndex::new(sittir_core::read::descendant_count(&root)), sittir_core::types::Span::of(&root))
+}
+
 /// The root of `tree` rendered as an untouched node crosses to a render:
 /// its coordinate.
 fn rendered_root(tree: &sittir_core::engine::ParsedTree<sittir_python::PythonGrammar>) -> String {
-    let root = tree.tree().root_node();
-    let coord = sittir_core::slot::NodeCoordinate::new(tree.tree_id(), NodeIndex::ROOT, NodeIndex::new(sittir_core::read::descendant_count(&root)), sittir_core::types::Span::of(&root));
     let options = sittir_python::render::options::defaults();
     let seating = tree.seating();
     let ctx = sittir_core::prepare::RenderContext::new(&options, &seating);
-    String::from_utf8(sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(coord), &ctx).expect("a render").1).expect("a render writes UTF-8")
+    String::from_utf8(sittir_python::render::render_node_parts(sittir_core::SlotValue::Coord(root_of(tree)), &ctx).expect("a render").1).expect("a render writes UTF-8")
 }
 
 #[test]
@@ -111,17 +114,18 @@ fn an_untouched_root_whose_last_block_closes_an_if_s_indent_renders_without_find
 }
 
 #[test]
-fn a_comment_written_after_the_root_finds_its_depth_members_and_renders_as_before() {
-    use sittir_core::trivia_table::TriviaSide;
-    let source = "def f(a):\n    if a:\n        return 1\n# c\n";
-    let mut tree = sittir_parity_tests::parsed(sittir_python::PythonGrammar, sittir_python::render::options::defaults(), source);
-    let count = sittir_core::read::descendant_count(&tree.tree().root_node());
-    let comment = (0..count)
-        .flat_map(|index| [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].map(|side| tree.trivia_side(NodeIndex::new(index), side)))
-        .flatten()
-        .find(|entry| matches!(entry, sittir_core::trivia::TriviaEntry::Value(sittir_core::SlotValue::Coord(_))))
-        .expect("the comment's entry");
-    tree.write_trivia_side(NodeIndex::ROOT, TriviaSide::Trailing, vec![comment]).expect("the root's trailing side");
-    assert_eq!(rendered_root(&tree), format!("{source}# c"));
-    assert_ne!(tree.layout_work().depth_nodes, 0, "the comment's run after the root reads its depth move");
+fn a_line_written_after_the_root_finds_its_depth_members() {
+    let source = "def f(a):\n    if a:\n        return 1\n";
+    let options = sittir_python::render::options::defaults();
+    let tree = sittir_parity_tests::parsed(sittir_python::PythonGrammar, options.clone(), source);
+    let mut text = Vec::new();
+    {
+        let seating = tree.seating();
+        let mut w = sittir_core::spacing::SpacingWriter::new(&mut text, sittir_core::spacing::WordMatcher::default_ident()).with_table(&sittir_python::render::options::WHITESPACE).with_indent(&options.indent).with_sources(&seating).with_options(&options);
+        sittir_core::slot::write_coordinate((&root_of(&tree)).into(), false, &mut w).expect("the root's bytes");
+        w.text("c").expect("the text after them");
+        w.finish().expect("a whole render");
+    }
+    assert_eq!(String::from_utf8(text).expect("a render writes UTF-8"), format!("{source}c"), "at the level the root leaves open: none");
+    assert_ne!(tree.layout_work().depth_nodes, 0, "the line after the root reads its depth move");
 }

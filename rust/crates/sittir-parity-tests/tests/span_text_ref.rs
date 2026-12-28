@@ -22,7 +22,7 @@ fn span_words(arena: &dyn ArenaRead, at: Address) -> Vec<u32> {
 #[test]
 fn a_record_s_span_is_a_blank_slice_of_its_read_s_source_entry() {
     use sittir_rust::render::{options, AnyNode};
-    let source = format!("// {}\nfn f() {{}}\n", "x".repeat(70_000));
+    let source = format!("const A: &str = \"{}\";\nfn f() {{}}\n", "x".repeat(70_000));
     let mut engine = Engine::new(sittir_rust::RustGrammar, options::defaults()).expect("an engine");
     let parsed = engine.parse_records::<AnyNode>(&source).expect("a read");
     let root = parsed.root.expect("a root record");
@@ -36,6 +36,6 @@ fn a_record_s_span_is_a_blank_slice_of_its_read_s_source_entry() {
         assert!(words.len() == 3 || length > 65_533, "{words:?}: extended only past the longest slice");
         assert!(offset + length <= len, "{words:?}: bytes of its source");
     }
-    assert!(spans.iter().any(|words| words.len() == 4), "the comment of 70,003 bytes takes the extended form");
+    assert!(spans.iter().any(|words| words.len() == 4), "the constant and its string take the extended form");
     assert!(spans.iter().any(|words| words.len() == 3), "the function takes a slice");
 }

@@ -52,9 +52,8 @@ function rebuiltAt(node: Rebuildable, text: string): { readonly root: Rebuildabl
  * `source` parsed by `engine` after one edit, made as the product makes it: the first node,
  * holders before what they hold, that renders as `text` is rebuilt with its own values
  * (`$with`), and so is each of its holders up to the root, each over the rebuilt child in the
- * slot it came from. Each rebuilt node renders from its template, its gaps from the options,
- * and every node the edit left alone renders as its source. Answers the rebuilt root and the
- * rebuilt node.
+ * slot it came from. Every value stands where it stood, so each rebuilt node keeps the
+ * source's bytes around them. Answers the rebuilt root and the rebuilt node.
  *
  * The walk from the root down is test support for what `$set` will do in place: once `$set`
  * lands, this helper edits through it and the walk goes.

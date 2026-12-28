@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { is } from '../src/is.ts';
-import { isFactoryNode, isNode, isParsedNode } from '@sittir/common/utils';
+import { isNode } from '@sittir/common/utils';
 import rust from '../src/index.ts';
 
 const rs = await createEngine(rust);
@@ -33,33 +33,19 @@ describe('rust kind guards', () => {
 	});
 });
 
-describe('rust node provenance', () => {
-	it('a built node is a factory node', () => {
-		const built = rs.build.identifier('x');
-		expect(isNode(built)).toBe(true);
-		expect(isFactoryNode(built)).toBe(true);
-		expect(isParsedNode(built)).toBe(false);
+describe('rust nodes', () => {
+	it('a built node is a node', () => {
+		expect(isNode(rs.build.identifier('x'))).toBe(true);
 	});
 
-	it('a parsed node stays parsed through an edit', () => {
-		const root = rs.parse('fn f() {}\n');
-		expect(isParsedNode(root)).toBe(true);
-		const edited = root.$with.statements(
-			rs.build.functionItem({ name: 'g', parameters: rs.build.parameters(), body: rs.build.block() })
-		);
-		expect(isParsedNode(edited)).toBe(true);
-		expect(isFactoryNode(edited)).toBe(false);
-	});
-
-	it('raw read data is parsed before it is wrapped', async () => {
+	it('raw read data is a node before it is wrapped', async () => {
 		const native = (await rust.load()).createNative();
 		const { root } = native.parseAndRead('fn f() {}\n');
-		expect(isParsedNode(root)).toBe(true);
+		expect(isNode(root)).toBe(true);
 		native.dispose();
 	});
 
 	it('a config bag is not a node', () => {
 		expect(isNode({ $type: kinds.FunctionItem })).toBe(false);
-		expect(isFactoryNode({ $type: kinds.FunctionItem })).toBe(false);
 	});
 });

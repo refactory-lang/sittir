@@ -180,7 +180,7 @@ function emptyByShape(): Record<LossyShape, number> {
 }
 
 interface TypedNode extends ReadNode {
-	readonly $with?: Record<string, ((...items: unknown[]) => { $render(): string }) | undefined>;
+	$snapshot(): unknown;
 }
 
 const isTypedNode = (value: unknown): value is TypedNode =>
@@ -218,18 +218,15 @@ function* slotValuesOf(node: TypedNode, accessorOf: SlotAccessorOf): Generator<{
 	}
 }
 
-function rebuiltLists(root: TypedNode, kindName: (id: number) => string, accessorOf: SlotAccessorOf, rebuildFailures: string[]): RebuiltList[] {
+function rebuiltLists(root: TypedNode, writeAnew: (node: TypedNode) => string, kindName: (id: number) => string, accessorOf: SlotAccessorOf, rebuildFailures: string[]): RebuiltList[] {
 	const lists: RebuiltList[] = [];
 	const visit = (node: TypedNode): void => {
 		for (const { camel, values, many } of slotValuesOf(node, accessorOf)) {
 			const items = values.filter(isTypedNode);
 			if (many && items.length >= 2) {
-				const rebuild = node.$with?.[camel];
 				const adjacent = items.slice(0, -1).map((item, at) => values.indexOf(items[at + 1]) === values.indexOf(item) + 1);
 				try {
-					if (rebuild !== undefined) {
-						lists.push({ owner: kindName(node.$type), slot: camel, items, spans: spansOf(items), adjacent, rendered: rebuild.call(node.$with, ...values).$render() });
-					}
+					lists.push({ owner: kindName(node.$type), slot: camel, items, spans: spansOf(items), adjacent, rendered: writeAnew(node) });
 				} catch (error) {
 					rebuildFailures.push(`${kindName(node.$type)}.${camel}: ${String(error).slice(0, 120)}`);
 				}
@@ -276,7 +273,7 @@ export async function createGapMeter(grammar: string): Promise<GapMeter> {
 		const rebuildFailures: string[] = [];
 		let lists: RebuiltList[];
 		try {
-			lists = rebuiltLists(engine.parse(source) as unknown as TypedNode, kindName, accessorOf, rebuildFailures);
+			lists = rebuiltLists(engine.parse(source) as unknown as TypedNode, (node) => String(engine.render(node.$snapshot() as never)), kindName, accessorOf, rebuildFailures);
 		} catch {
 			return { ...UNMEASURED, status: 'unrendered' };
 		}

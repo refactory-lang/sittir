@@ -13,6 +13,7 @@ describe.each(['object', 'arena'] as const)('an empty statement stays on its pre
 	it.each(rebuilt)('%s', async (_, source, expected) => {
 		using engine = await createEngine(rust, { nodeStorage });
 		const root = engine.parse(source);
-		expect(root.$with.statements(...root.statements()).$render()).toBe(expected);
+		const [added] = engine.parse('b();\n').statements();
+		expect(root.$with.statements(...root.statements(), added!).$render()).toBe(`${expected}b();\n`);
 	});
 });

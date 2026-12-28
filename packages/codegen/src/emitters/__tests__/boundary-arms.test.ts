@@ -22,6 +22,7 @@ function inputsOf(body: Body, slots: Record<string, BoundarySlot>, tokens: Recor
 			]
 		]),
 		members: new Map(),
+		displays: new Map(),
 		kindOf: (kind) => ({ id: kind === 'holder' ? HOLDER : kind === 'leaf' ? LEAF : undefined, hidden: false }),
 		tokenIdOf: (text) => tokens[text],
 		concrete: (kinds) => new Set(kinds)
@@ -124,6 +125,37 @@ describe('boundaryTableOf', () => {
 		fields: [1],
 		list: { tail: FLANK, leading: 'none', trailing: 'none', separators: [] }
 	};
+
+	const DISPLAY = 11;
+	const showing = (shown: BoundaryInputs, own?: BoundaryInputs): BoundaryInputs => ({
+		...shown,
+		templates: own === undefined ? shown.templates : new Map([...shown.templates, ['display', own.templates.get('holder')!]]),
+		displays: new Map([['display', 'holder']]),
+		kindOf: (kind) => (kind === 'display' ? { id: DISPLAY, hidden: false } : shown.kindOf(kind)),
+		tokenIdOf: (text) => shown.tokenIdOf(text) ?? own?.tokenIdOf(text)
+	});
+
+	it('gives a display kind with no row of its own the row of the kind it shows', () => {
+		const table = boundaryTableOf(showing(holdingEnum([{ text: '+', id: 30, before: 8, after: 9 }])));
+		const holder = table.rows.find((row) => row.kind === HOLDER)!;
+		expect(table.rows.find((row) => row.kind === DISPLAY)).toEqual({ ...holder, kind: DISPLAY });
+		const kinds = table.rows.map((row) => row.kind);
+		expect(kinds).toEqual([...kinds].sort((a, b) => a - b));
+	});
+
+	it("keeps a display kind's own arms on a side its row places some, and takes those of the kind it shows on the other", () => {
+		const own = inputsOf([{ kind: 'text', text: ';' }, { kind: 'seam', field: 'declarations' }, { kind: 'slot', name: 'declarations' }], { declarations }, { ';': SEMI });
+		const table = boundaryTableOf(showing(listThenLast({ members: [1], last: [2] }), own));
+		expect(table.dropped).toEqual([]);
+		expect(table.rows.find((row) => row.kind === DISPLAY)).toEqual({
+			kind: DISPLAY,
+			before: [{ next: LEAF, field: 1, marks: [{ at: 'flank', site: FLANK }] }],
+			after: [
+				{ next: SEMI, field: 1, marks: [{ at: 'flank', site: FLANK }] },
+				{ next: SEMI, marks: [{ at: 'site', site: SITE }] }
+			]
+		});
+	});
 
 	it("places a fixed token's marks on an arm with no field, after the arms of the fields a list's same token is tagged with", () => {
 		const table = boundaryTableOf(inputsOf([{ kind: 'text', text: ';' }, { kind: 'seam', field: 'declarations' }, { kind: 'slot', name: 'declarations' }], { declarations }, { ';': SEMI }));

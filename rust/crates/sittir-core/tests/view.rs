@@ -487,6 +487,9 @@ impl Output for Calls {
     fn text(&mut self, s: &[u8]) {
         self.0.push(String::from_utf8_lossy(s).into_owned());
     }
+    fn exact(&mut self, s: &[u8]) {
+        self.text(s);
+    }
     fn gap(&mut self, _: &[u8], facts: GapFacts) {
         self.1.push(facts.explicit);
     }

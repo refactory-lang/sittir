@@ -483,7 +483,8 @@ static EDGE_SPECS_3: &[SiteSpec] = &[
     SiteSpec { default_arm: KindId(6), strength: SeamStrength::Cascade },
 ];
 
-use sittir_core::prepare::{fill_edges, root_flanks, EdgeItems};
+use sittir_core::layout_kinds::{Flanks, LayoutKinds};
+use sittir_core::prepare::root_flanks;
 
 fn flank_text(kind: KindId) -> &'static str {
     match kind {
@@ -495,30 +496,30 @@ fn flank_text(kind: KindId) -> &'static str {
 }
 const FLANKS: WhitespaceTable = WhitespaceTable { text_of: flank_text, indent: KindId(0), dedent: KindId(0) , leaf_edges: &[], gaps: &[(1, KindId(1)), (8, KindId(3)), (16, KindId(4))]};
 
-#[test]
-fn a_root_reads_its_flanks_from_the_bytes_around_its_first_and_last_coordinate() {
-    let opts = ResolvedOptions::default();
-    let sources = source_tree();
-    let items = vec![parsed(1, 0, 6).unwrap(), parsed(2, 8, 17).unwrap()];
-    let flanks = root_flanks(items.first_item(&()), items.last_item(&()), Flanks::default(), &[KindId(1), KindId(3), KindId(4)], &[KindId(1), KindId(3), KindId(4)], &FLANKS, &ctx(&opts, &sources));
-    assert_eq!(flanks, Edges { before: Some(wire(1)), after: Some(wire(3)) });
+/// The edges a root holding `own` takes from its stamped `before` and
+/// `after`, at sites that admit the kinds of `FLANKS`.
+fn edged(own: Edges, before: LayoutKinds, after: LayoutKinds) -> Edges {
+    let admitted = &[KindId(1), KindId(3), KindId(4)];
+    let mut root = Edged3 { edges: own };
+    root_flanks(&mut root.edges, Flanks { before, after }, admitted, admitted, &FLANKS);
+    root.edges
 }
 
 #[test]
-fn a_rebuilt_edge_item_or_a_flank_that_is_not_whitespace_leaves_the_edge_unset() {
-    let opts = ResolvedOptions::default();
-    let sources = source_tree();
-    let rebuilt_first = vec![SlotValue::Node(Seatable { kind: 2, edges: Edges::default() }), parsed(1, 0, 6).unwrap()];
-    let flanks = root_flanks(rebuilt_first.first_item(&()), rebuilt_first.last_item(&()), Flanks::default(), &[KindId(1), KindId(3), KindId(4)], &[KindId(1), KindId(3), KindId(4)], &FLANKS, &ctx(&opts, &sources));
-    assert_eq!(flanks.before, None);
-    assert_eq!(flanks.after, None, "the bytes after `use x;` hold `fn f() {{}}`, which is not a flank");
+fn a_root_s_stamped_flanks_resolve_to_the_arms_its_sites_admit() {
+    assert_eq!(edged(Edges::default(), LayoutKinds::BLANKLINE, LayoutKinds::NEWLINE), Edges { before: Some(wire(4)), after: Some(wire(3)) });
+    assert_eq!(edged(Edges::default(), LayoutKinds::TIGHT, LayoutKinds::DOUBLE_BLANKLINE), Edges { before: Some(wire(1)), after: Some(wire(4)) }, "the widest admitted arm below a kind no site admits");
 }
 
 #[test]
-fn filling_root_edges_keeps_a_side_the_wire_set() {
-    let mut root = Edged3 { edges: Edges { before: Some(wire(4)), after: None } };
-    fill_edges(&mut root.edges, Edges { before: Some(wire(1)), after: Some(wire(3)) });
-    assert_eq!(root.edges, Edges { before: Some(wire(4)), after: Some(wire(3)) });
+fn a_side_with_no_stamp_leaves_the_root_s_edge_unset() {
+    assert_eq!(edged(Edges::default(), LayoutKinds::NONE, LayoutKinds::NEWLINE), Edges { before: None, after: Some(wire(3)) });
+}
+
+#[test]
+fn a_root_s_edge_the_wire_set_keeps_its_arm_against_a_stamp() {
+    let own = Edges { before: Some(wire(4)), after: None };
+    assert_eq!(edged(own, LayoutKinds::TIGHT, LayoutKinds::NEWLINE), Edges { before: Some(wire(4)), after: Some(wire(3)) });
 }
 
 static ROOT_SPECS: &[SiteSpec] = &[SiteSpec { default_arm: KindId(1), strength: SeamStrength::Cascade }, SiteSpec { default_arm: KindId(3), strength: SeamStrength::Cascade }];
@@ -614,85 +615,23 @@ fn a_root_edge_decides_its_gap_and_only_a_terminated_break_floors_it() {
     assert_eq!(floored, "// c\n");
 }
 
-use sittir_core::layout_kinds::{Flanks, LayoutKinds};
-use sittir_core::points::{Point, PointSpan};
-use sittir_core::prepare::{fill_slot_gaps, outermost, EdgeItem, SnapshotEdge, TriviaReach};
+use sittir_core::prepare::fill_slot_gaps;
 
-/// A snapshot item: where it lies, how far trivia leads or trails it, and the
-/// edges a list gap beside it is written on.
-struct Spanned {
-    edge: SnapshotEdge,
+/// An item whose edges a list gap beside it is written on.
+struct Gapped {
     edges: Edges,
 }
-impl Prepare for Spanned {
+impl Prepare for Gapped {
     fn prepare(&mut self, _: &RenderContext<'_>) -> Result<(), RenderError> {
         Ok(())
     }
     fn gap_edges(&mut self) -> Option<&mut Edges> {
         Some(&mut self.edges)
     }
-    fn snapshot_edge(&self) -> Option<SnapshotEdge> {
-        Some(self.edge)
-    }
 }
 
-use TriviaReach::{Bare, Unplaced};
-
-const fn at(r0: u32, c0: u32, r1: u32, c1: u32) -> PointSpan {
-    PointSpan { start: Point { row: r0, column: c0 }, end: Point { row: r1, column: c1 } }
-}
-
-fn spanned(span: PointSpan, leading: TriviaReach, trailing: TriviaReach) -> SlotValue<Spanned> {
-    SlotValue::Node(Spanned { edge: SnapshotEdge { span, leading, trailing }, edges: Edges::default() })
-}
-
-const ADMITTED: &[KindId] = &[KindId(1), KindId(3), KindId(4)];
-
-fn flanks_of(before: LayoutKinds, after: LayoutKinds) -> Flanks {
-    Flanks { before, after }
-}
-
-#[test]
-fn a_snapshot_root_resolves_its_stamped_flanks_to_the_arms_its_sites_admit() {
-    let opts = ResolvedOptions::default();
-    let sources = Sources(HashMap::new());
-    let items = Vec::from([spanned(at(2, 0, 2, 6), Bare, Bare), spanned(at(4, 0, 4, 6), Bare, Bare)]);
-    let flanks = root_flanks(items.first_item(&()), items.last_item(&()), flanks_of(LayoutKinds::BLANKLINE, LayoutKinds::NEWLINE), ADMITTED, ADMITTED, &FLANKS, &ctx(&opts, &sources));
-    assert_eq!(flanks, Edges { before: Some(wire(4)), after: Some(wire(3)) });
-    let unstamped = root_flanks(items.first_item(&()), items.last_item(&()), Flanks::default(), ADMITTED, ADMITTED, &FLANKS, &ctx(&opts, &sources));
-    assert_eq!(unstamped, Edges { before: None, after: None }, "a root its read stamped no flanks on leaves them unset");
-}
-
-#[test]
-fn a_snapshot_edge_item_with_unplaced_trivia_on_that_side_leaves_the_edge_unset() {
-    let opts = ResolvedOptions::default();
-    let sources = Sources(HashMap::new());
-    let items = Vec::from([spanned(at(2, 0, 2, 6), Unplaced, Bare), spanned(at(4, 0, 4, 6), Bare, Unplaced)]);
-    let flanks = root_flanks(items.first_item(&()), items.last_item(&()), flanks_of(LayoutKinds::BLANKLINE, LayoutKinds::NEWLINE), ADMITTED, ADMITTED, &FLANKS, &ctx(&opts, &sources));
-    assert_eq!(flanks, Edges { before: None, after: None });
-}
-
-#[test]
-fn a_snapshot_root_with_no_items_resolves_its_flanks_around_its_inner_trivia() {
-    let opts = ResolvedOptions::default();
-    let sources = Sources(HashMap::new());
-    let inner = Some(EdgeItem::Snapshot(SnapshotEdge { span: at(2, 0, 2, 7), leading: Bare, trailing: Bare }));
-    let none: Vec<SlotValue<Spanned>> = Vec::new();
-    let (first, last) = (outermost(none.first_item(&()), inner.clone(), Side::Before), outermost(none.last_item(&()), inner, Side::After));
-    let flanks = root_flanks(first, last, flanks_of(LayoutKinds::BLANKLINE, LayoutKinds::BLANKLINE), ADMITTED, ADMITTED, &FLANKS, &ctx(&opts, &sources));
-    assert_eq!(flanks, Edges { before: Some(wire(4)), after: Some(wire(4)) });
-}
-
-#[test]
-fn the_outermost_end_of_a_root_is_its_inner_trivia_when_that_lies_beyond_its_end_item() {
-    let item = spanned(at(2, 0, 2, 6), Bare, Bare);
-    let inner = Some(EdgeItem::Snapshot(SnapshotEdge { span: at(1, 0, 3, 4), leading: Bare, trailing: Bare }));
-    let edge = |item: Option<EdgeItem<'_>>| match item {
-        Some(EdgeItem::Snapshot(edge)) => edge.span,
-        other => panic!("a snapshot end, not {other:?}"),
-    };
-    assert_eq!(edge(outermost(item.first_item(&()), inner, Side::Before)), at(1, 0, 3, 4));
-    assert_eq!(edge(outermost(item.last_item(&()), None, Side::After)), at(2, 0, 2, 6));
+fn gapped(after: Option<EdgeArm>) -> SlotValue<Gapped> {
+    SlotValue::Node(Gapped { edges: Edges { before: None, after } })
 }
 
 fn slot(before: Option<KindId>, after: Option<KindId>) -> sittir_core::layout::SlotLayout {
@@ -702,7 +641,7 @@ fn slot(before: Option<KindId>, after: Option<KindId>) -> sittir_core::layout::S
 /// An edge's arm and strength, where one is set.
 type ArmAt = Option<(KindId, Option<SeamStrength>)>;
 
-fn edge_arms(item: Option<&SlotValue<Spanned>>) -> (ArmAt, ArmAt) {
+fn edge_arms(item: Option<&SlotValue<Gapped>>) -> (ArmAt, ArmAt) {
     match item {
         Some(SlotValue::Node(item)) => (item.edges.before.map(|e| (e.arm, e.strength)), item.edges.after.map(|e| (e.arm, e.strength))),
         _ => (None, None),
@@ -712,7 +651,7 @@ fn edge_arms(item: Option<&SlotValue<Spanned>>) -> (ArmAt, ArmAt) {
 #[test]
 fn a_slot_layout_gives_every_gap_between_present_items_its_classes_at_slot_strength() {
     let strength = Some(sittir_core::spacing::SeamStrength::Slot);
-    let mut items = [Some(spanned(at(0, 0, 0, 1), Bare, Bare)), None, Some(spanned(at(0, 3, 0, 4), Bare, Bare)), Some(spanned(at(0, 6, 0, 7), Bare, Bare))];
+    let mut items = [Some(gapped(None)), None, Some(gapped(None)), Some(gapped(None))];
     fill_slot_gaps(items.iter_mut().map(Option::as_mut), Some(&slot(Some(KindId(1)), Some(KindId(3)))));
     assert_eq!(edge_arms(items[0].as_ref()), (None, Some((KindId(1), strength))));
     assert_eq!(edge_arms(items[1].as_ref()), (None, None));
@@ -722,11 +661,7 @@ fn a_slot_layout_gives_every_gap_between_present_items_its_classes_at_slot_stren
 
 #[test]
 fn a_slot_layout_leaves_an_edge_already_set_and_a_side_it_stores_nothing_for() {
-    let mut first = spanned(at(0, 0, 0, 1), Bare, Bare);
-    if let SlotValue::Node(item) = &mut first {
-        item.edges.after = Some(wire(2));
-    }
-    let mut items = [Some(first), Some(spanned(at(0, 3, 0, 4), Bare, Bare))];
+    let mut items = [Some(gapped(Some(wire(2)))), Some(gapped(None))];
     fill_slot_gaps(items.iter_mut().map(Option::as_mut), Some(&slot(Some(KindId(1)), None)));
     assert_eq!(edge_arms(items[0].as_ref()).1.map(|(arm, _)| arm), Some(KindId(2)));
     assert_eq!(edge_arms(items[1].as_ref()), (None, None));

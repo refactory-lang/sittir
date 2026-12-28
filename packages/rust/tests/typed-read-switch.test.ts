@@ -14,7 +14,9 @@ describe('the typed read', () => {
 		const root = rs.parse(source);
 		const [first] = root.statements();
 		if (first === undefined || !rs.is.functionItem(first)) throw new Error('expected a function item');
-		first.$trivia.leading(rs.build.lineComment.regular(' new'));
+		first.$update((draft) => {
+			draft.$trivia.with({ leading: [rs.build.lineComment.regular(' new')] });
+		});
 		const rendered = root.$render().toString();
 		expect(rendered.startsWith('// new\nfn a() {}\n')).toBe(true);
 		const sibling = rendered.slice('// new\nfn a() {}\n'.length);

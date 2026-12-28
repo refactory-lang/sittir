@@ -1,12 +1,13 @@
 //! A render of parsed records keeps no table of the nodes it visits: at a
 //! fixed depth its peak heap above its output does not grow with the nodes
-//! it visits, and it decodes each entry of a run at most once.
+//! it visits, and the side records' facts it reads grow no faster than they
+//! do.
 #![cfg(feature = "arena")]
 
 use std::alloc::{GlobalAlloc, Layout, System};
 use std::fmt::Write;
 
-use sittir_core::arena::side::{run_entries_decoded, side_facts_read, RunEntry, SideRecord};
+use sittir_core::arena::side::{side_facts_read, SideRecord};
 use sittir_core::arena::{prepare_root, Address, ArenaRead, ArenaChunks, Cell, CellAt, RecordCells, RecordShape, SIDES_KEPT};
 use sittir_parity_tests::{coordinate_of, PlacedCell, Rebuilt as RebuiltRecord};
 use sittir_core::engine::{Engine, ReadSources, SourceRecords};
@@ -73,35 +74,27 @@ static PEAK: Peak = Peak;
 struct Rendered {
     above_output: usize,
     prepare_peak: usize,
-    decoded: u64,
-    entries: u64,
+    facts_read: u64,
+    children: u64,
 }
 
-/// The children the records under the rust record at `root` hold: the
-/// entries of their runs, and the child records their cells name that their
-/// runs leave out.
+/// The child records the cells of the records under the rust record at
+/// `root` name.
 fn children(arena: &dyn ArenaRead, root: Address) -> u64 {
     let shape = <RustNode as RecordCells>::shape;
-    sittir_parity_tests::records_under(arena, root, shape)
-        .into_iter()
-        .map(|at| {
-            let run = SideRecord::read(arena, Address(arena.words(at, 2).expect("a header")[1])).expect("a side record").run;
-            let in_run = |child: &Address| run.iter().any(|entry| matches!(entry, RunEntry::Record { at } if at == child));
-            (run.len() + sittir_parity_tests::cell_children(arena, at, shape).iter().filter(|child| !in_run(child)).count()) as u64
-        })
-        .sum()
+    sittir_parity_tests::records_under(arena, root, shape).into_iter().map(|at| sittir_parity_tests::cell_children(arena, at, shape).len() as u64).sum()
 }
 
 /// One render of the rust `source`'s root, from its templates when
 /// `templates`: its peak heap above what it held before and above its
-/// output, and the run entries it decoded against the children its records
-/// hold.
+/// output, and the side records whose facts it read against the children its
+/// records hold.
 fn rendered(source: &str, templates: bool) -> Rendered {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let options = engine.options().clone();
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(source).expect("a parse").root.expect("a root");
     let built = engine.written().built();
-    let entries = children(&*built, root);
+    let children = children(&*built, root);
     let prepare_peak = {
         let trees = SourceRecords::new(&engine, &built, |_| Ok(()));
         let read = ReadSources::over(&trees);
@@ -115,12 +108,12 @@ fn rendered(source: &str, templates: bool) -> Rendered {
         drop(prepared);
         held
     };
-    let (before, decoded) = (LIVE.with(std::cell::Cell::get), run_entries_decoded());
+    let (before, facts_read) = (LIVE.with(std::cell::Cell::get), side_facts_read());
     HIGHEST.with(|highest| highest.set(before));
     let text = engine.render_at(&built, root, ChangedEdges::default(), &options, templates, |_| Ok(())).expect("a render");
-    let (peak, decoded) = (HIGHEST.with(std::cell::Cell::get), run_entries_decoded() - decoded);
+    let (peak, facts_read) = (HIGHEST.with(std::cell::Cell::get), side_facts_read() - facts_read);
     assert_eq!(text, source.as_bytes(), "the render is the source");
-    Rendered { above_output: peak.saturating_sub(before + text.capacity()), prepare_peak, decoded, entries }
+    Rendered { above_output: peak.saturating_sub(before + text.capacity()), prepare_peak, facts_read, children }
 }
 
 fn functions(n: usize) -> String {
@@ -187,38 +180,30 @@ fn a_render_that_reads_few_records_reads_each_ones_side_facts_once_across_its_an
     }
 }
 
-/// The direct row reads a template render makes per ten children the
+/// The side records whose facts a template render reads per ten children the
 /// records of a wide list hold. It only falls.
-const TEMPLATE_DECODES_PER_TEN_ENTRIES: u64 = 39;
+const TEMPLATE_FACTS_READ_PER_TEN_CHILDREN: u64 = 17;
 
 #[test]
-fn a_wide_list_renders_in_linear_run_decodes() {
-    let plain = [100, 400, 1600].map(|items| rendered(&wide_list(items), false).decoded);
-    assert!(plain[2] <= plain[0], "a plain render's run decodes grow with the list: {plain:?} at 100, 400 and 1600 items");
+fn a_wide_list_renders_reading_side_facts_in_proportion_to_its_children() {
+    let plain = [100, 400, 1600].map(|items| rendered(&wide_list(items), false).facts_read);
+    assert!(plain[2] <= plain[0], "the side facts a plain render reads grow with the list: {plain:?} at 100, 400 and 1600 items");
     for items in [100, 400, 1600] {
         let render = rendered(&wide_list(items), true);
-        assert!(render.decoded * 10 <= render.entries * TEMPLATE_DECODES_PER_TEN_ENTRIES, "{items} items: a template render decoded {} run entries against the {} children the records hold", render.decoded, render.entries);
+        assert!(render.facts_read * 10 <= render.children * TEMPLATE_FACTS_READ_PER_TEN_CHILDREN, "{items} items: a template render read {} side records' facts against the {} children the records hold", render.facts_read, render.children);
     }
 }
 
 #[test]
-fn a_wide_list_with_edge_comments_renders_in_linear_run_decodes() {
-    let per_hundred_entries = |items| {
-        let render = rendered(&wide_list_with_edge_comments(items), true);
-        render.decoded * 100 / render.entries
-    };
-    let (small, large) = (per_hundred_entries(400), per_hundred_entries(6400));
-    assert!(large <= small + small / 10, "run entries decoded per hundred grow with the list: {small} at 400 items, {large} at 6400");
-}
-
-#[test]
-fn a_wide_list_of_leaves_and_calls_renders_in_linear_run_decodes() {
-    let per_hundred_entries = |items| {
-        let render = rendered(&wide_list_of_leaves_and_calls(items), true);
-        render.decoded * 100 / render.entries
-    };
-    let (small, large) = (per_hundred_entries(400), per_hundred_entries(6400));
-    assert!(large <= small + small / 10, "run entries decoded per hundred grow with the list: {small} at 400 items, {large} at 6400");
+fn a_wide_list_with_edge_comments_or_leaves_renders_reading_side_facts_in_proportion_to_its_children() {
+    for source in [wide_list_with_edge_comments, wide_list_of_leaves_and_calls] {
+        let per_hundred_children = |items| {
+            let render = rendered(&source(items), true);
+            render.facts_read * 100 / render.children
+        };
+        let (small, large) = (per_hundred_children(400), per_hundred_children(6400));
+        assert!(large <= small + small / 10, "the side facts read per hundred children grow with the list: {small} at 400 items, {large} at 6400");
+    }
 }
 
 /// An arena that counts the lookups of its word chunks.
@@ -255,8 +240,8 @@ fn a_side_record_reads_its_fields_from_one_lookup_of_its_chunk() {
     let side = Address(built.words(root, 2).expect("a header")[1]);
     let counted = CountedChunks(&*built, std::cell::Cell::new(0));
     let record = SideRecord::read(&counted, side).expect("a side record");
-    assert!(!record.run.is_empty(), "the root's side record holds a run");
-    assert!(counted.1.get() <= 2, "{} chunk lookups: one for the fields and one for the run's entries", counted.1.get());
+    assert!(!record.is_empty(), "the root's side record holds its span and its read");
+    assert_eq!(counted.1.get(), 1, "one chunk lookup for all its fields");
 }
 
 #[test]
@@ -264,58 +249,18 @@ fn a_records_sides_read_its_header_once() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
     let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
     let built = engine.written().built();
-    let list = engine.written().list_of(root, &*built).expect("its read's list");
     let counted = CountedChunks(&*built, std::cell::Cell::new(0));
-    let sides = engine.written().sides_in(sittir_core::trivia_store::Place::record(root), list, &counted).expect("its sides");
-    assert_eq!(sides, None, "a record no write and no parse gave a side");
-    assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record, its read's list in hand: one for its header", counted.1.get());
-}
-
-/// The chunk lookups one read of a read's list of replaced ranges takes
-/// from one of its records (`TriviaStore::list_of`): the record's header,
-/// its side record, its source's entry, and the read's side record.
-const LIST_LOOKUPS: u32 = 4;
-
-#[test]
-fn a_read_s_list_of_replaced_ranges_is_read_from_one_of_its_records_in_a_few_lookups() {
-    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let counted = CountedChunks(&*built, std::cell::Cell::new(0));
-    assert_eq!(engine.written().list_of(root, &counted).expect("its read's list"), sittir_core::arena::CellWord(0), "a read no write replaced a range of");
-    assert!(counted.1.get() <= LIST_LOOKUPS, "{} chunk lookups for a read's list", counted.1.get());
-}
-
-/// The reads of its read's list of replaced ranges a render of parsed
-/// records takes, whatever their number: once for its prepare and once for
-/// the tree over their source.
-const LIST_READS_A_RENDER: u64 = 2;
-
-#[test]
-fn a_render_of_many_parsed_records_reads_their_read_s_list_once_a_call() {
-    let reads = |n: usize| {
-        let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-        let options = engine.options().clone();
-        let source = functions(n);
-        let root = engine.parse_records::<sittir_rust::render::node::AnyNode>(&source).expect("a parse").root.expect("a root");
-        let built = engine.written().built();
-        let before = engine.written().list_reads();
-        let text = engine.render_at(&built, root, ChangedEdges::default(), &options, true, |_| Ok(())).expect("a render");
-        assert_eq!(text, source.as_bytes(), "the render is the source");
-        engine.written().list_reads() - before
-    };
-    let (few, many) = (reads(4), reads(64));
-    assert_eq!(few, many, "a render reads its read's list once a call, not once a record");
-    assert!(many <= LIST_READS_A_RENDER, "{many} reads of a read's list in one render");
+    let sides = engine.written().sides(sittir_core::trivia_store::Place::record(root), &counted).expect("its sides");
+    assert_eq!(sides, None, "a record its parse gave no side");
+    assert!(counted.1.get() <= 1, "{} chunk lookups for the sides of one record: one for its header", counted.1.get());
 }
 
 #[test]
 fn a_calls_records_read_the_engines_options_through_a_borrow() {
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").root.expect("a root");
+    let read = engine.parse_records::<sittir_rust::render::node::AnyNode>("fn f() {}\n").expect("a parse").read;
     let built = engine.written().built();
-    let side = SideRecord::read(&*built, Address(built.words(root, 2).expect("a header")[1])).expect("a side record");
-    let records = sittir_core::engine::Records::of_read(&engine, &built, side.read.expect("a read")).expect("the read's records");
+    let records = sittir_core::engine::Records::of_read(&engine, &built, read).expect("the read's records");
     assert!(std::ptr::eq(sittir_core::engine::Backing::options(&records), engine.options()), "the call's records hold their own copy of the engine's options");
 }
 
@@ -399,32 +344,32 @@ fn rebuilding(shape: Rebuilt, items: usize) -> (Engine<sittir_rust::RustGrammar>
     (engine, at)
 }
 
-/// The run entries one render of a list rebuilt in `shape` from the parsed
-/// leaves of its source decodes, per hundred items.
-fn decoded_rebuilding(shape: Rebuilt, items: usize) -> u64 {
+/// The side records whose facts one render of a list rebuilt in `shape` from
+/// the parsed leaves of its source reads, per hundred items.
+fn facts_read_rebuilding(shape: Rebuilt, items: usize) -> u64 {
     let (engine, at) = rebuilding(shape, items);
     let options = engine.options().clone();
     let built = engine.written().built();
-    let before = run_entries_decoded();
+    let before = side_facts_read();
     let text = sittir_parity_tests::rendered_text(engine.render_at(&built, at, ChangedEdges::default(), &options, false, |_| Ok(())).expect("a render"));
-    let decoded = run_entries_decoded() - before;
+    let facts_read = side_facts_read() - before;
     if matches!(shape, Rebuilt::CommentOnEveryItem) {
         assert_eq!(text.matches("/* c */").count(), items, "every item keeps its comment");
     }
-    decoded * 100 / items as u64
+    facts_read * 100 / items as u64
 }
 
 #[test]
-fn a_rebuilt_list_renders_in_linear_run_decodes() {
+fn a_rebuilt_list_renders_reading_side_facts_in_proportion_to_its_items() {
     for (name, shape) in [("reversed", Rebuilt::Reversed), ("interleaved", Rebuilt::Interleaved), ("alternating with rebuilt calls", Rebuilt::AlternatingWithCalls), ("a comment on every item", Rebuilt::CommentOnEveryItem)] {
-        let (small, large) = (decoded_rebuilding(shape, 400), decoded_rebuilding(shape, 6400));
-        assert!(large <= small + small / 10, "{name}: run entries decoded per hundred items grow with the list: {small} at 400 items, {large} at 6400");
+        let (small, large) = (facts_read_rebuilding(shape, 400), facts_read_rebuilding(shape, 6400));
+        assert!(large <= small + small / 10, "{name}: the side facts read per hundred items grow with the list: {small} at 400 items, {large} at 6400");
     }
 }
 
 /// The chunk lookups a prepare of a built list of built calls makes per
 /// built record. It only falls.
-const PREPARE_LOOKUPS_A_BUILT_RECORD: u32 = 27;
+const PREPARE_LOOKUPS_A_BUILT_RECORD: u32 = 22;
 
 #[test]
 fn a_built_records_prepare_reads_its_words_and_sides_once() {

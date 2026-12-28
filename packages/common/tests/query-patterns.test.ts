@@ -2,6 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import type { Cond, QueryPlan } from '@sittir/types';
 import rust from '@sittir/rust';
 import { createEngine } from '../src/create-engine.ts';
+import { routeReadOf } from '../src/record-view.ts';
 import { nodeAddressOf, treeOf } from '../src/utils.ts';
 import { hooks } from '../../rust/src/api.ts';
 import { slotSubjects } from './support/slot-subjects.ts';
@@ -26,7 +27,7 @@ const nativeOn = (texts: readonly string[]) => {
 	expect(nodes).toHaveLength(texts.length);
 	const addresses = nodes.map((node) => nodeAddressOf(node as never)!);
 	const query = treeOf(nodes[0]!)!.query!;
-	return (leaf: { op: 'match'; pattern: string } | { op: 'eq'; text: string }): readonly boolean[] => query.planHolds(addresses, { ...leaf, ...CONTENT } as QueryPlan);
+	return (leaf: { op: 'match'; pattern: string } | { op: 'eq'; text: string }): readonly boolean[] => query.planHolds(addresses, { ...leaf, ...CONTENT } as QueryPlan, routeReadOf(nodes[0]!));
 };
 
 const NAMES = ['café', 'x٣', 'plain', 'naïve_ünïcode'];

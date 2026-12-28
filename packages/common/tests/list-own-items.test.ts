@@ -15,9 +15,9 @@ type Found = Disposable & { readonly engine: any; readonly root: any; readonly n
 type Case = readonly [what: string, grammar: string, source: string, kind: string, slot: string, printed: string];
 
 const LISTS: readonly Case[] = [
-	['python type arguments', 'python', 'x: dict[\n    str,  # the key\n    int,\n] = {}\n', 'GenericType', 'typeParameter', 'dict[str, # the key\nint,]'],
-	['python with items', 'python', 'with (open(a) as b,  # first\n      open(c) as d):\n    pass\n', 'WithClauseParenthesized', 'withItems', '(open(a) as b, # first\nopen(c) as d)'],
-	['typescript decorators', 'typescript', '@foo /* note */ class A {}\n', 'ClassDeclaration', 'attributes', '@foo /* note */\nclass A {}\n'],
+	['python type arguments', 'python', 'x: dict[\n    str,  # the key\n    int,\n] = {}\n', 'GenericType', 'typeParameter', 'dict[\n    str,  # the key\n    int,\n]'],
+	['python with items', 'python', 'with (open(a) as b,  # first\n      open(c) as d):\n    pass\n', 'WithClauseParenthesized', 'withItems', '(open(a) as b,  # first\n      open(c) as d)'],
+	['typescript decorators', 'typescript', '@foo /* note */ class A {}\n', 'ClassDeclaration', 'attributes', '@foo /* note */ class A {}'],
 	['csharp collection elements', 'csharp', 'int[] x = [1, /* two */ 2, 3];\n', 'CollectionExpression', 'collectionElements', '[1, /* two */ 2, 3]'],
 	['rust attributes', 'rust', 'enum E {\n    // first\n    #[a]\n    B,\n}\n', 'AttributedEnumVariant', 'attributeItems', '// first\n#[a]\nB'],
 	['a java type list', 'java', 'class B implements /* a */ A {}\n', 'ClassDeclaration', 'implements', 'class B implements /* a */ A {}'],
@@ -25,8 +25,8 @@ const LISTS: readonly Case[] = [
 ];
 
 const HELD_LISTS: readonly Case[] = [
-	['a rust where clause that ends with its separator', 'rust', 'fn f<D>()\nwhere\n    D: A,\n{}\n', 'FunctionItem', 'whereClause', 'fn f<D>() where D: A, {}'],
-	['a rust where clause with a comment after it', 'rust', 'type Foo<T> where T: Copy/* 1 */ = Box<T>;\n', 'TypeItem', 'whereClause', 'type Foo<T> where T: Copy /* 1 */ = Box<T>;'],
+	['a rust where clause that ends with its separator', 'rust', 'fn f<D>()\nwhere\n    D: A,\n{}\n', 'FunctionItem', 'whereClause', 'fn f<D>()\nwhere\n    D: A,\n{}'],
+	['a rust where clause with a comment after it', 'rust', 'type Foo<T> where T: Copy/* 1 */ = Box<T>;\n', 'TypeItem', 'whereClause', 'type Foo<T> where T: Copy/* 1 */ = Box<T>;'],
 	['a csharp initializer with a comment before it', 'csharp', 'var x = new A /* 1 */ { a = 1, b = 2 };\n', 'ObjectCreationExpression', 'initializer', 'new A /* 1 */ { a = 1, b = 2 }']
 ];
 
@@ -63,6 +63,19 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const { node } = found;
 			expect(String(node.$with[slot](...itemsOf(node[slot]())))).toBe(printed);
 		});
+
+		it('keeps them through a draft given the items read before it', async () => {
+			using found = await find(grammar, source, kind);
+			const { node } = found;
+			const items = node[slot]();
+			expect(String(node.$withEdits((draft: any) => void (draft[slot] = items)))).toBe(printed);
+		});
+
+		it('keeps them through a draft given its own', async () => {
+			using found = await find(grammar, source, kind);
+			const { node } = found;
+			expect(String(node.$withEdits((draft: any) => void (draft[slot] = Array.isArray(draft[slot]) ? [...draft[slot]] : draft[slot])))).toBe(printed);
+		});
 	});
 
 	describe.each(HELD_LISTS)('%s', (_, grammar, source, kind, slot, printed) => {
@@ -71,6 +84,12 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const { node } = found;
 			expect(String(node.$with[slot](...node[slot]()))).toBe(printed);
 			expect(String(node.$with[slot]([...node[slot]()]))).toBe(printed);
+		});
+
+		it('is edited in place by a draft', async () => {
+			using found = await find(grammar, source, kind);
+			const { node } = found;
+			expect(String(node.$withEdits((draft: any) => void (draft[slot] = [...node[slot]()])))).toBe(printed);
 		});
 	});
 
@@ -94,23 +113,28 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 
 	const TYPES = 'x: dict[\n    str,\n    # the key\n    int,\n    float,\n] = {}\n';
 	const types = async (): Promise<Found> => find('python', TYPES, 'GenericType');
-	const set = (node: any, items: readonly unknown[]): unknown => node.$with.typeParameter(...items);
+	const EDITORS: Readonly<Record<string, (node: any, items: readonly unknown[]) => unknown>> = {
+		setter: (node, items) => node.$with.typeParameter(...items),
+		draft: (node, items) => node.$withEdits((draft: any) => void (draft.typeParameter = items))
+	};
 
-	describe('by its setter', () => {
+	describe.each(Object.keys(EDITORS))('by its %s', (editor) => {
+		const set = EDITORS[editor]!;
+
 		it('takes each comment along with its item in another order, and drops it with its item', async () => {
 			using found = await types();
 			const { node } = found;
 			const [str, int, float] = node.typeParameter();
-			expect(String(set(node, [int, float, str]))).toBe('dict[# the key\nint, float, str,]');
-			expect(String(set(node, [str, float]))).toBe('dict[str, float,]');
-			expect(String(set(node, [int]))).toBe('dict[# the key\nint,]');
+			expect(String(set(node, [int, float, str]))).toBe('dict[\n    # the key\n    int,\n    float,\n    str,\n]');
+			expect(String(set(node, [str, float]))).toBe('dict[\n    str,\n    float,\n]');
+			expect(String(set(node, [int]))).toBe('dict[\n    # the key\n    int,\n]');
 		});
 
 		it('gives an item it is given twice its comment once', async () => {
 			using found = await types();
 			const { node } = found;
 			const [str, int] = node.typeParameter();
-			expect(String(set(node, [str, int, int]))).toBe('dict[str, # the key\nint, int,]');
+			expect(String(set(node, [str, int, int]))).toBe('dict[\n    str,\n    # the key\n    int,\n    int,\n]');
 		});
 
 		it('knows its items by another view of them', async () => {
@@ -118,36 +142,36 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			const { root, node } = found;
 			const hit = [...root.$query().$descendants].find((found: any) => found.$type === python.kinds.Identifier && String(found) === 'int');
 			expect(hit).not.toBe(node.typeParameter()[1]);
-			expect(String(set(node, [node.typeParameter()[0], hit]))).toBe('dict[str, # the key\nint,]');
+			expect(String(set(node, [node.typeParameter()[0], hit]))).toBe('dict[\n    str,\n    # the key\n    int,\n]');
 		});
 
 		it('wraps an item it did not give, one that reads the same included', async () => {
 			using found = await types();
 			const { engine, node } = found;
 			const [str, int] = node.typeParameter();
-			expect(String(set(node, [engine.build.identifier('bytes'), str, int]))).toBe('dict[bytes, str, # the key\nint,]');
-			expect(String(set(node, [str, engine.build.identifier('int')]))).toBe('dict[str, int,]');
+			expect(String(set(node, [engine.build.identifier('bytes'), str, int]))).toBe('dict[\n    bytes, str,\n    # the key\n    int,\n]');
+			expect(String(set(node, [str, engine.build.identifier('int')]))).toBe('dict[\n    str,\n    int,\n]');
 		});
 
 		it('keeps the comment beside an item of an edited list', async () => {
 			using found = await types();
 			const { node } = found;
 			const once = set(node, node.typeParameter()) as any;
-			expect(String(set(once, once.typeParameter()))).toBe('dict[str, # the key\nint, float,]');
+			expect(String(set(once, once.typeParameter()))).toBe('dict[\n    str,\n    # the key\n    int,\n    float,\n]');
 		});
 	});
 
-	it('takes the items of another file as they are', async () => {
+	it.each(Object.keys(EDITORS))('takes the items of another file as they are, by its %s', async (editor) => {
 		using found = await types();
 		const other = found.engine.parse(TYPES.replace('str', 'foo').replace('int', 'bar').replace('float', 'baz')).$query().$descendants.ofType(python.kinds.GenericType).at(0);
-		expect(String(set(found.node, other.typeParameter()))).toBe('dict[foo, bar, baz,]');
+		expect(String(EDITORS[editor]!(found.node, other.typeParameter()))).toBe('dict[\n    foo,\n    bar,\n    baz,\n]');
 	});
 
-	it('never keeps its own items for those of another engine', async () => {
+	it.each(Object.keys(EDITORS))('never keeps its own items for those of another engine, by its %s', async (editor) => {
 		using found = await types();
 		using other = await find('python', TYPES.replace('str', 'foo').replace('int', 'bar').replace('float', 'baz'), 'GenericType');
-		const made = (): string => String(set(found.node, other.node.typeParameter()));
-		if (nodeStorage === 'object') expect(made()).toBe('dict[foo, bar, baz,]');
+		const made = (): string => String(EDITORS[editor]!(found.node, other.node.typeParameter()));
+		if (nodeStorage === 'object') expect(made()).toBe('dict[\n    foo,\n    bar,\n    baz,\n]');
 		else expect(made).toThrow('another engine');
 	});
 
@@ -155,8 +179,9 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 		using found = await find('typescript', 'let f: new<T>( p,   q ) => R;\n', 'ConstructorType');
 		const { node } = found;
 		const own = node.parameters();
-		expect(String(node.$with.parameters(own))).toBe('new <T>( p,   q ) => R');
-		expect(String(node.$with.parameters(...own))).toBe('new <T>(p, q) => R');
+		expect(String(node.$with.parameters(own))).toBe('new<T>( p,   q ) => R');
+		expect(String(node.$withEdits((draft: any) => void (draft.parameters = own)))).toBe('new<T>( p,   q ) => R');
+		expect(String(node.$with.parameters(...own))).toBe('new<T>( p,   q ) => R');
 	});
 
 	it('leaves the node it was read from as it was', async () => {
@@ -172,6 +197,12 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 		const { node } = found;
 		const printed = 'if /* c */ ((x)) y();';
 		expect(String(node.$with.condition(node.condition()))).toBe(printed);
+		expect(String(node.$withEdits((draft: any) => void (draft.condition = node.condition())))).toBe(printed);
+		const assignsItsOwn = (draft: any): void => {
+			const held = draft.condition;
+			draft.condition = held;
+		};
+		expect(String(node.$withEdits(assignsItsOwn))).toBe(printed);
 	});
 
 	describe('by iterating it', () => {
@@ -232,7 +263,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 		const list = async (args: string): Promise<Found> => find('rust', `fn f() { g(${args}); }\n`, 'Arguments');
 		const GIVEN: Readonly<Record<string, readonly [args: string, given: (items: readonly any[], build: any) => readonly unknown[], printed: string]>> = {
 			'as they were': ['true /* 1 */, x /* 2 */', (items) => items, '(true /* 1 */, x /* 2 */)'],
-			'as they were, a blank line between them': ['true,\n\n  b', (items) => items, '(true,\n\nb)'],
+			'as they were, a blank line between them': ['true,\n\n  b', (items) => items, '(true,\n\n  b)'],
 			'with two equal keywords last': ['true /* 1 */, true /* 2 */, x', ([one, two, x]) => [x, one, two], '(x, true /* 1 */, true /* 2 */)'],
 			'without one': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, , y]) => [one, y], '(true /* 1 */, y /* 3 */)'],
 			'with a new one between them': ['true /* 1 */, x /* 2 */, y /* 3 */', ([one, x, y], build) => [one, build.identifier('z'), x, y], '(true /* 1 */, z, x /* 2 */, y /* 3 */)'],
@@ -250,6 +281,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 				const values = given(own, engine.build);
 				expect(`(${String(items.$with.items(...values))})`).toBe(printed);
 				expect(String(node.$with.elements(...values))).toBe(printed);
+				expect(String(node.$withEdits((draft: any) => void (draft.elements = values)))).toBe(printed);
 			}
 		});
 
@@ -266,10 +298,30 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 			expect(String(once.$with.elements([engine.build.identifier('w'), ...once.elements()]))).toBe('[w, x.z, true /* 2 */]');
 		});
 
+		it.each(['x', 'x.y'])('finds a keyword by the item %s before it, in a parsed list and in a built one', async (item) => {
+			using found = await find('typescript', `[true /* 1 */, ${item}, true /* 2 */];\n`, 'Array');
+			const { engine, node } = found;
+			const built = node.$with.elements([...node.elements(), engine.build.identifier('z')]);
+			for (const list of [node, built]) {
+				const [, kept, two] = list.elements();
+				expect(String(list.$with.elements([kept, two]))).toBe(`[${item}, true /* 2 */]`);
+			}
+		});
+
 		describe('with items dropped, moved, edited and put in at random', () => {
+			const call = (items: string): string => `fn f() { g(${items}); }\n`;
+			const array = (items: string): string => `[${items}];\n`;
+			const itemsOf = (node: any): readonly any[] => [...node];
+			const elementsOf = (node: any): readonly any[] => node.elements();
+			const assigned = (node: any, items: readonly unknown[]): unknown => node.$withEdits((draft: any) => void (draft.elements = items));
+			const updated = (root: any, change: (draft: any) => void): unknown => (root.$update(change), root);
 			const LISTS = {
-				'a list with wrappers': ['rust', (items: string) => `fn f() { g(${items}); }\n`, 'ArgumentsElements', (node: any) => [...node], (node: any, items: readonly unknown[]) => node.$with.items(...items)],
-				'a list without': ['typescript', (items: string) => `[${items}];\n`, 'Array', (node: any) => node.elements(), (node: any, items: readonly unknown[]) => node.$with.elements(items)]
+				'a list with wrappers': ['rust', call, 'ArgumentsElements', itemsOf, (node: any, items: readonly unknown[]) => node.$with.items(...items)],
+				'a list with wrappers, set in a draft,': ['rust', call, 'Arguments', itemsOf, assigned],
+				'a list with wrappers, set in an update of its file,': ['rust', call, 'Arguments', itemsOf, (_: any, items: readonly unknown[], root: any) => updated(root, ({ statements: [fn] }) => void (fn.body.statements[0].content.expression.arguments = items))],
+				'a list without': ['typescript', array, 'Array', elementsOf, (node: any, items: readonly unknown[]) => node.$with.elements(items)],
+				'a list without, set in a draft,': ['typescript', array, 'Array', elementsOf, assigned],
+				'a list without, set in an update of its file,': ['typescript', array, 'Array', elementsOf, (_: any, items: readonly unknown[], root: any) => updated(root, ({ statements: [statement] }) => void (statement.expression.elements = items))]
 			} as const;
 			const notesOf = (list: string): readonly string[] => list.split(',').map((item) => /\/\* (\d+) \*\//.exec(item)?.[1] ?? '');
 
@@ -285,16 +337,17 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 				};
 				const wrong: string[] = [];
 				for (let run = 0; run < 300; run++) {
-					const texts = Array.from({ length: 1 + below(6) }, (_, at) => (below(3) > 0 ? ['true', 'false'][below(2)]! : `x.p${at}`));
-					const isNode = (at: number): boolean => texts[at]!.startsWith('x');
+					const texts = Array.from({ length: 1 + below(6) }, (_, at) => (below(3) > 0 ? ['true', 'false'][below(2)]! : [`x.p${at}`, `y${at}`][below(2)]!));
+					const isNode = (at: number): boolean => /^[xy]/.test(texts[at]!);
 					const from: (number | undefined)[] = texts.map((_, at) => [below(3) === 0 ? below(9) : at, at] as const).filter(() => below(3) > 0).sort(([one], [other]) => one - other).map(([, at]) => at);
 					for (let count = below(3); count > 0; count--) from.splice(below(from.length + 1), 0, undefined);
 					if (from.length === 0) continue;
 					const text = source(texts.map((item, at) => `${item} /* ${at} */`).join(', '));
-					const node = engine.parse(text).$query().$descendants.ofType(lang.kinds[kind]).at(0);
+					const root = engine.parse(text);
+					const node = root.$query().$descendants.ofType(lang.kinds[kind]).at(0);
 					const own = read(node);
-					const given = from.map((at) => (at === undefined ? engine.build.identifier('z') : isNode(at) && below(4) === 0 ? own[at].$with.property('e') : own[at]));
-					const made = String(write(node, given));
+					const given = from.map((at) => (at === undefined ? engine.build.identifier('z') : texts[at]!.startsWith('x') && below(4) === 0 ? own[at].$with.property('e') : own[at]));
+					const made = String(write(node, given, root));
 					const notes = notesOf(made);
 					const nodeBefore = (at: number, isKept: (at: number) => boolean): number => (at < 0 || isKept(at) ? at : nodeBefore(at - 1, isKept));
 					const runOf = (at: number): number | undefined => from[nodeBefore(at, (before) => from[before] !== undefined && isNode(from[before]))];
@@ -305,7 +358,7 @@ describe.each(['object', 'arena'] as const)('a list set from the items it gave, 
 						const kept = from.flatMap((other, there) => (other !== undefined && texts[other] === texts[at] && runOf(there) === runOf(place) ? [other] : []));
 						return runOf(place) === homeOf(at) && String(held) === String(kept) ? notes[place] === String(at) : texts[Number(notes[place])] === texts[at];
 					});
-					if (!right || new Set(notes.filter(Boolean)).size !== notes.filter(Boolean).length) wrong.push(`${text.trim()} set to items ${from.map((at) => at ?? 'new')} is ${made}`);
+					if (!right || new Set(notes.filter(Boolean)).size !== notes.filter(Boolean).length) wrong.push(`${text.trim()} set to items ${from.map((at) => at ?? 'new')} is ${made.trim()}`);
 				}
 				engine.dispose();
 				expect(wrong).toEqual([]);

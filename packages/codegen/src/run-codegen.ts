@@ -99,6 +99,8 @@ export async function runTreeSitterGenerate(pkg: GrammarPackage): Promise<void> 
 	console.log(`Running 'tree-sitter generate' in ${sittirDir}, deriving conflicts...`);
 	await generateWithDerivedConflicts(pkg);
 	pruneOrphanedPlaceholderRules(sittirDir);
+	const { recordGeneratedParser } = await import('./transpile/compile-parser.ts');
+	recordGeneratedParser(sittirDir);
 }
 
 export async function runStandaloneSteps(opts: CodegenOptions): Promise<void> {
@@ -319,6 +321,9 @@ async function runCodegenInternal(opts: CodegenOptions, read: SourceFingerprint 
 	await writeFile(join(factoriesDir, 'raw.ts'), result.factoriesDispatch);
 	await writeFile(join(factoriesDir, 'objects.ts'), result.factories);
 	await writeFile(join(factoriesDir, 'records.ts'), result.factoriesRecords);
+	await writeFile(join(factoriesDir, 'setters.ts'), result.factoriesSetters);
+	await writeFile(join(factoriesDir, 'data.ts'), result.factoriesData);
+	await writeFile(join(factoriesDir, 'draft.ts'), result.factoriesDrafts);
 	await writeFile(join(factoriesDir, 'coerce.ts'), result.from);
 	for (const [path, text] of Object.entries(result.builderNamespaceFiles)) await writeFile(join(outDir, path), text);
 	await writeFile(join(outDir, 'wrap.ts'), result.wrap);
@@ -544,7 +549,7 @@ async function refuseParserOfAnotherGrammar(grammar: string): Promise<void> {
 	const { generatedFromCurrentGrammar } = await import('./transpile/compile-parser.ts');
 	const pkg = grammarPackage(grammar);
 	if (generatedFromCurrentGrammar(pkg)) return;
-	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings or its scanner have changed since it was generated');
+	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings, its scanner or its generated sources have changed since it was generated');
 	throw new GrammarDiagnosticError([stale], [stale]);
 }
 

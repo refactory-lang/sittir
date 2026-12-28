@@ -2663,10 +2663,10 @@ export abstract class AbstractAssembledCompound<R extends RenderRule = RenderRul
 		if (tokens === 0) {
 			if (!this.grammarRoot) return [];
 			const rootSlot = slotWrittenAt(root, owned);
-			const repeat =
+			const held =
 				occurrences.find((occurrence) => isMultiple(occurrence.slot))?.slot ??
-				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : undefined);
-			return repeat === undefined ? [] : [{ key: repeat.name, precedingTokens: 0, slots: [...new Set([...slotsAt(0), storageKeyOf(repeat.storageName)])] }];
+				(rootSlot !== undefined && isMultiple(rootSlot) ? rootSlot : occurrences.at(-1)?.slot);
+			return held === undefined ? [] : [{ key: held.name, precedingTokens: 0, slots: [...new Set([...slotsAt(0), storageKeyOf(held.storageName)])] }];
 		}
 		return occurrences
 			.filter(

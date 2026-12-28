@@ -53,7 +53,7 @@ describe.each(['arena', 'object'] as const)('the typescript hoist sets through i
 		const [f, g] = root.statements();
 		if (!e.is.functionDeclaration(f!) || !e.is.functionDeclaration(g!)) throw new Error('expected functions');
 		const [b, c] = g.parameters() as readonly never[];
-		expect(String(e.render(f.$with.parameters(b!, c!)))).toBe('function f(b, c) {}\n');
+		expect(String(e.render(f.$with.parameters(b!, c!)))).toBe('function f(b, c) {}');
 		e[Symbol.dispose]();
 	});
 
@@ -63,7 +63,7 @@ describe.each(['arena', 'object'] as const)('the typescript hoist sets through i
 		if (!e.is.functionDeclaration(f!) || !e.is.functionDeclaration(g!)) throw new Error('expected functions');
 		const parameters = g.typeParameters();
 		if (parameters === undefined) throw new Error('expected type parameters');
-		expect(String(e.render(f.$with.typeParameters(parameters)))).toBe('function f<B, C>() {}\n');
+		expect(String(e.render(f.$with.typeParameters(parameters)))).toBe('function f<B, C>() {}');
 		e[Symbol.dispose]();
 	});
 });

@@ -140,7 +140,6 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 				body: call(id(over), t.arrowFunction.callSignature({ parameters: parameters(parameter('kind', 'number')), returnType: t.typeAnnotation(boolean), body: binary(id('kind'), '===', id('id')) }))
 			})
 		);
-	const undefinedId = id('undefined');
 	const numbers = t.readonlyType(t.arrayType(kinds.NumberKeyword));
 	const inRun = ([first, last]: IdRun): Expression => {
 		if (first === last) return binary(id('kind'), '===', num(first));
@@ -207,19 +206,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 									binary(
 										call(id('host'), id('v')),
 										'&&',
-										paren(
-											binary(
-												call(id('inner'), call(t.nonNullExpression(t.subscriptExpression({ object: paren(t.asExpression({ expression: id('v'), type: t.genericType({ type: 'Record', typeArguments: t.typeArguments(kinds.StringKeyword, t.functionType({ parameters: parameters(), returnType: unknown })) }) })), index: id('seat') })))),
-												'||',
-												paren(
-													binary(
-														binary(id('stored'), '!==', undefinedId),
-														'&&',
-														call(id('inner'), call(id('storedSlotRead'), t.asExpression({ expression: id('v'), type: kinds.ObjectKeyword }), id('seat'), id('stored'), t.false))
-													)
-												)
-											)
-										)
+										call(id('slotHolds'), t.asExpression({ expression: id('v'), type: kinds.ObjectKeyword }), id('seat'), id('inner'), id('stored'))
 									)
 								),
 								'||',
@@ -269,7 +256,7 @@ export function emitIs(builders: B, input: IsEmitInput, pin: string, kinds: Pinn
 	const imports = [
 		imported('./kinds.js', specifier('TSKindId')),
 		imported('@sittir/common/language', specifier('holdsKinds'), typeSpecifier('KindTest')),
-		...(input.seats ? [values('@sittir/common/language', 'storedSlotRead')] : []),
+		...(input.seats ? [values('@sittir/common/language', 'slotHolds')] : []),
 		types('./types.js', 'NamespaceMap'),
 		...(input.narrowImport ? [types('@sittir/types', 'NarrowTo')] : [])
 	];

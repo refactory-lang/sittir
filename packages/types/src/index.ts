@@ -48,7 +48,7 @@ export type {
 	PortableSurface
 } from './portable.ts';
 export type { PortableDecimalParts, StepAnchor } from './query-plan.ts';
-import type { Admit, HoldsSource, ListItems, WithRefusedWords } from './node-surface.ts';
+import type { Admit, ListItems, NodeMarker, WithRefusedWords } from './node-surface.ts';
 import type { IsKindConstant, ItemOfRead, NarrowedKeys, ReadAt } from './type-utils.ts';
 import type { BooleanKeywordText, IsBooleanKeyword, IsCountedKeyword } from './keyword-presence.ts';
 export type { BooleanKeyword, CountedKeyword } from './keyword-presence.ts';
@@ -970,6 +970,10 @@ type IsSingleType<T> = [T] extends [{ readonly $type: number }] ? (IsUnion<T> ex
  * is `never` has no coercer, so a bag could never be built from it — that
  * arm stays the node alone. Without a namespace map the discriminant itself
  * is the tag.
+ *
+ * A bag that is its row's projection is the same at every `Depth` and
+ * `Hops`, so it is a type of its own that names neither: the checker then
+ * makes it once, and not again for each path of bare hops that leads here.
  */
 type TagEachArm<
 	T,
@@ -978,20 +982,38 @@ type TagEachArm<
 	Depth extends number[],
 	NsMap,
 	Hops extends number[] = []
-> = T extends infer U
-	? U extends { readonly $type: infer K extends keyof NsMap }
+> =
+	| Admit<T>
+	| TaggedProjections<T, Scalars, Strings, NsMap>
+	| ([Unprojected<T, Scalars, Strings, NsMap>] extends [never] ? never : TaggedConfigs<Unprojected<T, Scalars, Strings, NsMap>, Scalars, Strings, Depth, NsMap, Hops>);
+
+/** @internal — the tagged bag of each member of `T` whose row has a {@link LooseProjection}. */
+type TaggedProjections<T, Scalars, Strings, NsMap> = T extends { readonly $type: infer K extends keyof NsMap }
+	? NsMap[K] extends { readonly Kind: infer Name extends number }
+		? [Name] extends [never]
+			? never
+			: [LooseProjection<T, Scalars, Strings, NsMap>] extends [never]
+				? never
+				: { $type: Name } & LooseProjection<T, Scalars, Strings, NsMap>
+		: never
+	: never;
+
+/** @internal — the members of `T` that take a tagged bag and have no {@link LooseProjection} for it. */
+type Unprojected<T, Scalars, Strings, NsMap> = T extends { readonly $type: infer K extends number }
+	? K extends keyof NsMap
 		? NsMap[K] extends { readonly Kind: infer Name extends number }
-			? [Name] extends [never]
-				? Admit<U>
-				:
-						| ({ $type: Name } & ([LooseProjection<U, Scalars, Strings, NsMap>] extends [never]
-								? LooseConfigOf<U, Scalars, Strings, [...Depth, 0], NsMap, Hops>
-								: LooseProjection<U, Scalars, Strings, NsMap>))
-						| Admit<U>
-			: Admit<U>
-		: U extends { readonly $type: infer K extends number }
-			? ({ $type: K } & LooseConfigOf<U, Scalars, Strings, [...Depth, 0], NsMap, Hops>) | Admit<U>
+			? [Name, LooseProjection<T, Scalars, Strings, NsMap>] extends [infer Tag, never]
+				? [Tag] extends [never]
+					? never
+					: T
+				: never
 			: never
+		: T
+	: never;
+
+/** @internal — the tagged bag of each member of `T`, projected from the kind's own interface. */
+type TaggedConfigs<T, Scalars, Strings, Depth extends number[], NsMap, Hops extends number[]> = T extends { readonly $type: infer K extends number }
+	? { $type: K extends keyof NsMap ? (NsMap[K] extends { readonly Kind: infer Name } ? Name : never) : K } & LooseConfigOf<T, Scalars, Strings, [...Depth, 0], NsMap, Hops>
 	: never;
 
 /**
@@ -1447,7 +1469,7 @@ export interface NodeNs<
 	Scalars = {},
 	Strings = {},
 	NsMap = {},
-	Bound = T & NodeMethods & HoldsTrivia & HoldsSource,
+	Bound = T & NodeMethods & HoldsTrivia & NodeMarker,
 	Bare extends string = never,
 	Kind extends number = never,
 	Parsed = Bound,
@@ -1601,6 +1623,7 @@ export interface LeafNs<
 
 export type { DerivedOptions, IndentOption, LayoutOption, NewlineOption, OptionsHintOf } from './options.ts';
 export type * from './node-surface.ts';
+export type * from './draft-surface.ts';
 export type {
 	CoercedSpelling,
 	Interior,

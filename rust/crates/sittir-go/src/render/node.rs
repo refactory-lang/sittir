@@ -18,7 +18,6 @@ use ::sittir_core::types::KindId;
 use ::sittir_core::layout::Layout as _;
 use super::options;
 use super::{field_ids as field, kind_ids as kind};
-use ::sittir_core::VerbatimNode;
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = AnyNodeRecord)]
@@ -1128,282 +1127,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AnyNode::SourceFile(t) => t.snapshot_edge(),
-            AnyNode::SourceFileText(t) => t.snapshot_edge(),
-            AnyNode::PackageClause(t) => t.snapshot_edge(),
-            AnyNode::ImportDeclaration(t) => t.snapshot_edge(),
-            AnyNode::ImportSpec(t) => t.snapshot_edge(),
-            AnyNode::ImportSpecList(t) => t.snapshot_edge(),
-            AnyNode::ConstDeclaration(t) => t.snapshot_edge(),
-            AnyNode::VarDeclaration(t) => t.snapshot_edge(),
-            AnyNode::VarSpecList(t) => t.snapshot_edge(),
-            AnyNode::FunctionDeclaration(t) => t.snapshot_edge(),
-            AnyNode::MethodDeclaration(t) => t.snapshot_edge(),
-            AnyNode::TypeParameterList(t) => t.snapshot_edge(),
-            AnyNode::TypeParameterDeclaration(t) => t.snapshot_edge(),
-            AnyNode::ParameterList(t) => t.snapshot_edge(),
-            AnyNode::ParameterDeclaration(t) => t.snapshot_edge(),
-            AnyNode::VariadicParameterDeclaration(t) => t.snapshot_edge(),
-            AnyNode::TypeAlias(t) => t.snapshot_edge(),
-            AnyNode::TypeDeclaration(t) => t.snapshot_edge(),
-            AnyNode::TypeSpec(t) => t.snapshot_edge(),
-            AnyNode::ExpressionList(t) => t.snapshot_edge(),
-            AnyNode::ParenthesizedType(t) => t.snapshot_edge(),
-            AnyNode::GenericType(t) => t.snapshot_edge(),
-            AnyNode::TypeArguments(t) => t.snapshot_edge(),
-            AnyNode::PointerType(t) => t.snapshot_edge(),
-            AnyNode::ArrayType(t) => t.snapshot_edge(),
-            AnyNode::ImplicitLengthArrayType(t) => t.snapshot_edge(),
-            AnyNode::SliceType(t) => t.snapshot_edge(),
-            AnyNode::StructType(t) => t.snapshot_edge(),
-            AnyNode::NegatedType(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclarationList(t) => t.snapshot_edge(),
-            AnyNode::InterfaceType(t) => t.snapshot_edge(),
-            AnyNode::MethodElem(t) => t.snapshot_edge(),
-            AnyNode::TypeElem(t) => t.snapshot_edge(),
-            AnyNode::MapType(t) => t.snapshot_edge(),
-            AnyNode::FunctionType(t) => t.snapshot_edge(),
-            AnyNode::Block(t) => t.snapshot_edge(),
-            AnyNode::StatementList(t) => t.snapshot_edge(),
-            AnyNode::ExpressionStatement(t) => t.snapshot_edge(),
-            AnyNode::SendStatement(t) => t.snapshot_edge(),
-            AnyNode::ReceiveStatement(t) => t.snapshot_edge(),
-            AnyNode::IncStatement(t) => t.snapshot_edge(),
-            AnyNode::DecStatement(t) => t.snapshot_edge(),
-            AnyNode::ShortVarDeclaration(t) => t.snapshot_edge(),
-            AnyNode::LabeledStatement(t) => t.snapshot_edge(),
-            AnyNode::EmptyLabeledStatement(t) => t.snapshot_edge(),
-            AnyNode::BreakStatement(t) => t.snapshot_edge(),
-            AnyNode::ContinueStatement(t) => t.snapshot_edge(),
-            AnyNode::GotoStatement(t) => t.snapshot_edge(),
-            AnyNode::ReturnStatement(t) => t.snapshot_edge(),
-            AnyNode::GoStatement(t) => t.snapshot_edge(),
-            AnyNode::DeferStatement(t) => t.snapshot_edge(),
-            AnyNode::IfStatement(t) => t.snapshot_edge(),
-            AnyNode::ForClause(t) => t.snapshot_edge(),
-            AnyNode::ExpressionSwitchStatement(t) => t.snapshot_edge(),
-            AnyNode::ExpressionCase(t) => t.snapshot_edge(),
-            AnyNode::DefaultCase(t) => t.snapshot_edge(),
-            AnyNode::TypeSwitchStatement(t) => t.snapshot_edge(),
-            AnyNode::TypeCase(t) => t.snapshot_edge(),
-            AnyNode::SelectStatement(t) => t.snapshot_edge(),
-            AnyNode::CommunicationCase(t) => t.snapshot_edge(),
-            AnyNode::ParenthesizedExpression(t) => t.snapshot_edge(),
-            AnyNode::VariadicArgument(t) => t.snapshot_edge(),
-            AnyNode::SpecialArgumentList(t) => t.snapshot_edge(),
-            AnyNode::ArgumentList(t) => t.snapshot_edge(),
-            AnyNode::SelectorExpression(t) => t.snapshot_edge(),
-            AnyNode::IndexExpression(t) => t.snapshot_edge(),
-            AnyNode::TypeAssertionExpression(t) => t.snapshot_edge(),
-            AnyNode::TypeConversionExpression(t) => t.snapshot_edge(),
-            AnyNode::TypeInstantiationExpression(t) => t.snapshot_edge(),
-            AnyNode::CompositeLiteral(t) => t.snapshot_edge(),
-            AnyNode::LiteralValue(t) => t.snapshot_edge(),
-            AnyNode::LiteralElement(t) => t.snapshot_edge(),
-            AnyNode::KeyedElement(t) => t.snapshot_edge(),
-            AnyNode::FuncLiteral(t) => t.snapshot_edge(),
-            AnyNode::UnaryExpression(t) => t.snapshot_edge(),
-            AnyNode::BinaryExpression(t) => t.snapshot_edge(),
-            AnyNode::QualifiedType(t) => t.snapshot_edge(),
-            AnyNode::Identifier(t) => t.snapshot_edge(),
-            AnyNode::RawStringLiteral(t) => t.snapshot_edge(),
-            AnyNode::InterpretedStringLiteral(t) => t.snapshot_edge(),
-            AnyNode::RawStringLiteralContent(t) => t.snapshot_edge(),
-            AnyNode::InterpretedStringLiteralContent(t) => t.snapshot_edge(),
-            AnyNode::ImportSpecs(t) => t.snapshot_edge(),
-            AnyNode::TypeParameterDeclarations(t) => t.snapshot_edge(),
-            AnyNode::ParameterListElements(t) => t.snapshot_edge(),
-            AnyNode::TypeElems(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclarations(t) => t.snapshot_edge(),
-            AnyNode::InterfaceElems(t) => t.snapshot_edge(),
-            AnyNode::ArgumentListElements(t) => t.snapshot_edge(),
-            AnyNode::Types(t) => t.snapshot_edge(),
-            AnyNode::LiteralValueElements(t) => t.snapshot_edge(),
-            AnyNode::SpecialArgumentListGroup(t) => t.snapshot_edge(),
-            AnyNode::SourceFileStatements(t) => t.snapshot_edge(),
-            AnyNode::ConstSpecList(t) => t.snapshot_edge(),
-            AnyNode::ConstSpecs(t) => t.snapshot_edge(),
-            AnyNode::VarSpecs(t) => t.snapshot_edge(),
-            AnyNode::TypeSpecList(t) => t.snapshot_edge(),
-            AnyNode::TypeSpecs(t) => t.snapshot_edge(),
-            AnyNode::IdentifierList(t) => t.snapshot_edge(),
-            AnyNode::PrimitiveType(t) => t.snapshot_edge(),
-            AnyNode::AssignmentStatementPlain(t) => t.snapshot_edge(),
-            AnyNode::AssignmentStatementCompound(t) => t.snapshot_edge(),
-            AnyNode::CallExpressionAllocation(t) => t.snapshot_edge(),
-            AnyNode::CallExpressionCall(t) => t.snapshot_edge(),
-            AnyNode::ChannelTypeBidirectional(t) => t.snapshot_edge(),
-            AnyNode::ChannelTypeSendOnly(t) => t.snapshot_edge(),
-            AnyNode::ChannelTypeReceiveOnly(t) => t.snapshot_edge(),
-            AnyNode::CommentLine(t) => t.snapshot_edge(),
-            AnyNode::CommentBlock(t) => t.snapshot_edge(),
-            AnyNode::ConstSpecImplicit(t) => t.snapshot_edge(),
-            AnyNode::ConstSpecExplicit(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceSimple(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceOctal(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceHex(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceUnicodeFixed(t) => t.snapshot_edge(),
-            AnyNode::EscapeSequenceUnicodeWide(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclarationNamed(t) => t.snapshot_edge(),
-            AnyNode::FieldDeclarationEmbedded(t) => t.snapshot_edge(),
-            AnyNode::FloatLiteralPoint(t) => t.snapshot_edge(),
-            AnyNode::FloatLiteralLeadingPoint(t) => t.snapshot_edge(),
-            AnyNode::FloatLiteralScientific(t) => t.snapshot_edge(),
-            AnyNode::FloatLiteralHex(t) => t.snapshot_edge(),
-            AnyNode::ForStatementBare(t) => t.snapshot_edge(),
-            AnyNode::ForStatementCondition(t) => t.snapshot_edge(),
-            AnyNode::ForStatementClause(t) => t.snapshot_edge(),
-            AnyNode::ForStatementRange(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralDecimal(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralBinary(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralOctal(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralHex(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralFloatPoint(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralFloatLeadingPoint(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralFloatScientific(t) => t.snapshot_edge(),
-            AnyNode::ImaginaryLiteralFloatHex(t) => t.snapshot_edge(),
-            AnyNode::IntLiteralDecimal(t) => t.snapshot_edge(),
-            AnyNode::IntLiteralBinary(t) => t.snapshot_edge(),
-            AnyNode::IntLiteralHex(t) => t.snapshot_edge(),
-            AnyNode::IntLiteralOctalPrefixed(t) => t.snapshot_edge(),
-            AnyNode::IntLiteralOctalLegacy(t) => t.snapshot_edge(),
-            AnyNode::RangeClauseBare(t) => t.snapshot_edge(),
-            AnyNode::RangeClauseAssign(t) => t.snapshot_edge(),
-            AnyNode::RangeClauseDefine(t) => t.snapshot_edge(),
-            AnyNode::RuneLiteralPlain(t) => t.snapshot_edge(),
-            AnyNode::RuneLiteralEscapedHex(t) => t.snapshot_edge(),
-            AnyNode::RuneLiteralEscapedOctal(t) => t.snapshot_edge(),
-            AnyNode::RuneLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            AnyNode::RuneLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
-            AnyNode::RuneLiteralEscapedSimple(t) => t.snapshot_edge(),
-            AnyNode::SliceExpressionSimple(t) => t.snapshot_edge(),
-            AnyNode::SliceExpressionFull(t) => t.snapshot_edge(),
-            AnyNode::VarSpecTyped(t) => t.snapshot_edge(),
-            AnyNode::VarSpecInferred(t) => t.snapshot_edge(),
-            AnyNode::ElidedLiteralValue(t) => t.snapshot_edge(),
-            AnyNode::ReceiveStatementAssign(t) => t.snapshot_edge(),
-            AnyNode::ReceiveStatementDefine(t) => t.snapshot_edge(),
-            AnyNode::DefaultCommunicationCase(t) => t.snapshot_edge(),
-            AnyNode::TypeElemUnion(t) => t.snapshot_edge(),
-            AnyNode::TypeConstraint(t) => t.snapshot_edge(),
-            AnyNode::Dot => None,
-            AnyNode::BlankIdentifier => None,
-            AnyNode::EmptyStatement(_) => None,
-            AnyNode::FallthroughStatement(_) => None,
-            AnyNode::Nil(_) => None,
-            AnyNode::True(_) => None,
-            AnyNode::False(_) => None,
-            AnyNode::Iota(_) => None,
-            AnyNode::LineBreak => None,
-            AnyNode::DefaultCaseLabel => None,
-            AnyNode::Tight => None,
-            AnyNode::Space => None,
-            AnyNode::Tab => None,
-            AnyNode::Newline => None,
-            AnyNode::Blankline => None,
-            AnyNode::DoubleBlankline => None,
-            AnyNode::Indent => None,
-            AnyNode::Dedent => None,
-            AnyNode::PackageKeyword => None,
-            AnyNode::Semi => None,
-            AnyNode::ImportKeyword => None,
-            AnyNode::DotPunctuation => None,
-            AnyNode::Lparen => None,
-            AnyNode::Rparen => None,
-            AnyNode::ConstKeyword => None,
-            AnyNode::VarKeyword => None,
-            AnyNode::FuncKeyword => None,
-            AnyNode::Lbrack => None,
-            AnyNode::Rbrack => None,
-            AnyNode::DotDotDot => None,
-            AnyNode::Eq => None,
-            AnyNode::TypeKeyword => None,
-            AnyNode::Star => None,
-            AnyNode::StructKeyword => None,
-            AnyNode::Tilde => None,
-            AnyNode::Lbrace => None,
-            AnyNode::Rbrace => None,
-            AnyNode::InterfaceKeyword => None,
-            AnyNode::MapKeyword => None,
-            AnyNode::LtDash => None,
-            AnyNode::PlusPlus => None,
-            AnyNode::DashDash => None,
-            AnyNode::ColonEq => None,
-            AnyNode::Colon => None,
-            AnyNode::FallthroughKeyword => None,
-            AnyNode::BreakKeyword => None,
-            AnyNode::ContinueKeyword => None,
-            AnyNode::GotoKeyword => None,
-            AnyNode::ReturnKeyword => None,
-            AnyNode::GoKeyword => None,
-            AnyNode::DeferKeyword => None,
-            AnyNode::IfKeyword => None,
-            AnyNode::ElseKeyword => None,
-            AnyNode::SwitchKeyword => None,
-            AnyNode::CaseKeyword => None,
-            AnyNode::SelectKeyword => None,
-            AnyNode::Comma => None,
-            AnyNode::Plus => None,
-            AnyNode::Dash => None,
-            AnyNode::Bang => None,
-            AnyNode::Caret => None,
-            AnyNode::Amp => None,
-            AnyNode::Slash => None,
-            AnyNode::Percent => None,
-            AnyNode::LtLt => None,
-            AnyNode::GtGt => None,
-            AnyNode::AmpCaret => None,
-            AnyNode::Pipe => None,
-            AnyNode::EqEq => None,
-            AnyNode::BangEq => None,
-            AnyNode::Lt => None,
-            AnyNode::LtEq => None,
-            AnyNode::Gt => None,
-            AnyNode::GtEq => None,
-            AnyNode::AmpAmp => None,
-            AnyNode::PipePipe => None,
-            AnyNode::Bquote => None,
-            AnyNode::Dquote => None,
-            AnyNode::NilKeyword => None,
-            AnyNode::TrueKeyword => None,
-            AnyNode::FalseKeyword => None,
-            AnyNode::IotaKeyword => None,
-            AnyNode::BoolKeyword => None,
-            AnyNode::StringKeyword => None,
-            AnyNode::IntKeyword => None,
-            AnyNode::Int8Keyword => None,
-            AnyNode::Int16Keyword => None,
-            AnyNode::Int32Keyword => None,
-            AnyNode::Int64Keyword => None,
-            AnyNode::UintKeyword => None,
-            AnyNode::Uint8Keyword => None,
-            AnyNode::Uint16Keyword => None,
-            AnyNode::Uint32Keyword => None,
-            AnyNode::Uint64Keyword => None,
-            AnyNode::UintptrKeyword => None,
-            AnyNode::Float32Keyword => None,
-            AnyNode::Float64Keyword => None,
-            AnyNode::RuneKeyword => None,
-            AnyNode::StarEq => None,
-            AnyNode::SlashEq => None,
-            AnyNode::PercentEq => None,
-            AnyNode::LtLtEq => None,
-            AnyNode::GtGtEq => None,
-            AnyNode::AmpEq => None,
-            AnyNode::AmpCaretEq => None,
-            AnyNode::PlusEq => None,
-            AnyNode::DashEq => None,
-            AnyNode::PipeEq => None,
-            AnyNode::CaretEq => None,
-            AnyNode::ChanKeyword => None,
-            AnyNode::DefaultKeyword => None,
-            AnyNode::ForKeyword => None,
-            AnyNode::RangeKeyword => None,
-            AnyNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AnyNode::SourceFile(t) => t.source_coordinate(),
@@ -1751,22 +1474,6 @@ impl ::sittir_core::prepare::Prepare for TriviaNode {
             TriviaNode::Text(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TriviaNode::CommentLine(t) => t.snapshot_edge(),
-            TriviaNode::CommentBlock(t) => t.snapshot_edge(),
-            TriviaNode::Tight => None,
-            TriviaNode::Space => None,
-            TriviaNode::Tab => None,
-            TriviaNode::Newline => None,
-            TriviaNode::Blankline => None,
-            TriviaNode::DoubleBlankline => None,
-            TriviaNode::Indent => None,
-            TriviaNode::Dedent => None,
-            TriviaNode::Verbatim(t) => t.snapshot_edge(),
-            TriviaNode::Text(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TriviaNode::CommentLine(t) => t.source_coordinate(),
@@ -1873,6 +1580,8 @@ impl ::sittir_core::trivia::TriviaSeam for TriviaNode {
 
 pub type NodeLayout = ::sittir_core::layout::NodeLayout<TriviaNode>;
 
+pub type VerbatimNode = ::sittir_core::VerbatimNode<TriviaNode>;
+
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind, view = ConstSpecNodeRecord)]
 pub enum ConstSpecNode {
@@ -1893,12 +1602,6 @@ impl ::sittir_core::prepare::Prepare for ConstSpecNode {
         match self {
             ConstSpecNode::ConstSpecExplicit(t) => t.gap_edges(),
             ConstSpecNode::ConstSpecImplicit(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ConstSpecNode::ConstSpecExplicit(t) => t.snapshot_edge(),
-            ConstSpecNode::ConstSpecImplicit(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -1967,12 +1670,6 @@ impl ::sittir_core::prepare::Prepare for VarSpecNode {
         match self {
             VarSpecNode::VarSpecTyped(t) => t.gap_edges(),
             VarSpecNode::VarSpecInferred(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            VarSpecNode::VarSpecTyped(t) => t.snapshot_edge(),
-            VarSpecNode::VarSpecInferred(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -2045,13 +1742,6 @@ impl ::sittir_core::prepare::Prepare for TypeNode {
             TypeNode::SimpleType(t) => t.gap_edges(),
             TypeNode::ParenthesizedType(t) => t.gap_edges(),
             TypeNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeNode::SimpleType(t) => t.snapshot_edge(),
-            TypeNode::ParenthesizedType(t) => t.snapshot_edge(),
-            TypeNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -2173,24 +1863,6 @@ impl ::sittir_core::prepare::Prepare for SimpleTypeNode {
             SimpleTypeNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            SimpleTypeNode::Identifier(t) => t.snapshot_edge(),
-            SimpleTypeNode::GenericType(t) => t.snapshot_edge(),
-            SimpleTypeNode::QualifiedType(t) => t.snapshot_edge(),
-            SimpleTypeNode::PointerType(t) => t.snapshot_edge(),
-            SimpleTypeNode::StructType(t) => t.snapshot_edge(),
-            SimpleTypeNode::InterfaceType(t) => t.snapshot_edge(),
-            SimpleTypeNode::ArrayType(t) => t.snapshot_edge(),
-            SimpleTypeNode::SliceType(t) => t.snapshot_edge(),
-            SimpleTypeNode::MapType(t) => t.snapshot_edge(),
-            SimpleTypeNode::ChannelType(t) => t.snapshot_edge(),
-            SimpleTypeNode::FunctionType(t) => t.snapshot_edge(),
-            SimpleTypeNode::NegatedType(t) => t.snapshot_edge(),
-            SimpleTypeNode::PrimitiveType(t) => t.snapshot_edge(),
-            SimpleTypeNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             SimpleTypeNode::Identifier(t) => t.source_coordinate(),
@@ -2295,12 +1967,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationNode {
             FieldDeclarationNode::FieldDeclarationEmbedded(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FieldDeclarationNode::FieldDeclarationNamed(t) => t.snapshot_edge(),
-            FieldDeclarationNode::FieldDeclarationEmbedded(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FieldDeclarationNode::FieldDeclarationNamed(t) => t.source_coordinate(),
@@ -2371,13 +2037,6 @@ impl ::sittir_core::prepare::Prepare for ChannelTypeNode {
             ChannelTypeNode::ChannelTypeBidirectional(t) => t.gap_edges(),
             ChannelTypeNode::ChannelTypeSendOnly(t) => t.gap_edges(),
             ChannelTypeNode::ChannelTypeReceiveOnly(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ChannelTypeNode::ChannelTypeBidirectional(t) => t.snapshot_edge(),
-            ChannelTypeNode::ChannelTypeSendOnly(t) => t.snapshot_edge(),
-            ChannelTypeNode::ChannelTypeReceiveOnly(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -2521,29 +2180,6 @@ impl ::sittir_core::prepare::Prepare for StatementNode {
             StatementNode::EmptyStatement(edges) => Some(edges),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StatementNode::ConstDeclaration(t) => t.snapshot_edge(),
-            StatementNode::TypeDeclaration(t) => t.snapshot_edge(),
-            StatementNode::VarDeclaration(t) => t.snapshot_edge(),
-            StatementNode::SimpleStatement(t) => t.snapshot_edge(),
-            StatementNode::ReturnStatement(t) => t.snapshot_edge(),
-            StatementNode::GoStatement(t) => t.snapshot_edge(),
-            StatementNode::DeferStatement(t) => t.snapshot_edge(),
-            StatementNode::IfStatement(t) => t.snapshot_edge(),
-            StatementNode::ForStatement(t) => t.snapshot_edge(),
-            StatementNode::ExpressionSwitchStatement(t) => t.snapshot_edge(),
-            StatementNode::TypeSwitchStatement(t) => t.snapshot_edge(),
-            StatementNode::SelectStatement(t) => t.snapshot_edge(),
-            StatementNode::LabeledStatement(t) => t.snapshot_edge(),
-            StatementNode::FallthroughStatement(_) => None,
-            StatementNode::BreakStatement(t) => t.snapshot_edge(),
-            StatementNode::ContinueStatement(t) => t.snapshot_edge(),
-            StatementNode::GotoStatement(t) => t.snapshot_edge(),
-            StatementNode::Block(t) => t.snapshot_edge(),
-            StatementNode::EmptyStatement(_) => None,
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             StatementNode::ConstDeclaration(t) => t.source_coordinate(),
@@ -2679,16 +2315,6 @@ impl ::sittir_core::prepare::Prepare for SimpleStatementNode {
             SimpleStatementNode::ShortVarDeclaration(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            SimpleStatementNode::ExpressionStatement(t) => t.snapshot_edge(),
-            SimpleStatementNode::SendStatement(t) => t.snapshot_edge(),
-            SimpleStatementNode::IncStatement(t) => t.snapshot_edge(),
-            SimpleStatementNode::DecStatement(t) => t.snapshot_edge(),
-            SimpleStatementNode::AssignmentStatement(t) => t.snapshot_edge(),
-            SimpleStatementNode::ShortVarDeclaration(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             SimpleStatementNode::ExpressionStatement(t) => t.source_coordinate(),
@@ -2769,12 +2395,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentStatementNode {
             AssignmentStatementNode::AssignmentStatementCompound(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            AssignmentStatementNode::AssignmentStatementPlain(t) => t.snapshot_edge(),
-            AssignmentStatementNode::AssignmentStatementCompound(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             AssignmentStatementNode::AssignmentStatementPlain(t) => t.source_coordinate(),
@@ -2849,14 +2469,6 @@ impl ::sittir_core::prepare::Prepare for ForStatementNode {
             ForStatementNode::ForStatementClause(t) => t.gap_edges(),
             ForStatementNode::ForStatementRange(t) => t.gap_edges(),
             ForStatementNode::ForStatementBare(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ForStatementNode::ForStatementCondition(t) => t.snapshot_edge(),
-            ForStatementNode::ForStatementClause(t) => t.snapshot_edge(),
-            ForStatementNode::ForStatementRange(t) => t.snapshot_edge(),
-            ForStatementNode::ForStatementBare(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -2935,13 +2547,6 @@ impl ::sittir_core::prepare::Prepare for RangeClauseNode {
             RangeClauseNode::RangeClauseBare(t) => t.gap_edges(),
             RangeClauseNode::RangeClauseAssign(t) => t.gap_edges(),
             RangeClauseNode::RangeClauseDefine(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RangeClauseNode::RangeClauseBare(t) => t.snapshot_edge(),
-            RangeClauseNode::RangeClauseAssign(t) => t.snapshot_edge(),
-            RangeClauseNode::RangeClauseDefine(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3107,34 +2712,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionNode {
             ExpressionNode::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ExpressionNode::UnaryExpression(t) => t.snapshot_edge(),
-            ExpressionNode::BinaryExpression(t) => t.snapshot_edge(),
-            ExpressionNode::SelectorExpression(t) => t.snapshot_edge(),
-            ExpressionNode::IndexExpression(t) => t.snapshot_edge(),
-            ExpressionNode::SliceExpression(t) => t.snapshot_edge(),
-            ExpressionNode::CallExpression(t) => t.snapshot_edge(),
-            ExpressionNode::TypeAssertionExpression(t) => t.snapshot_edge(),
-            ExpressionNode::TypeConversionExpression(t) => t.snapshot_edge(),
-            ExpressionNode::TypeInstantiationExpression(t) => t.snapshot_edge(),
-            ExpressionNode::Identifier(t) => t.snapshot_edge(),
-            ExpressionNode::CompositeLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::FuncLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::RawStringLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::InterpretedStringLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::IntLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::FloatLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::ImaginaryLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::RuneLiteral(t) => t.snapshot_edge(),
-            ExpressionNode::Nil(_) => None,
-            ExpressionNode::True(_) => None,
-            ExpressionNode::False(_) => None,
-            ExpressionNode::Iota(_) => None,
-            ExpressionNode::ParenthesizedExpression(t) => t.snapshot_edge(),
-            ExpressionNode::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ExpressionNode::UnaryExpression(t) => t.source_coordinate(),
@@ -3269,12 +2846,6 @@ impl ::sittir_core::prepare::Prepare for CallExpressionNode {
             CallExpressionNode::CallExpressionCall(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CallExpressionNode::CallExpressionAllocation(t) => t.snapshot_edge(),
-            CallExpressionNode::CallExpressionCall(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             CallExpressionNode::CallExpressionAllocation(t) => t.source_coordinate(),
@@ -3341,12 +2912,6 @@ impl ::sittir_core::prepare::Prepare for SliceExpressionNode {
         match self {
             SliceExpressionNode::SliceExpressionSimple(t) => t.gap_edges(),
             SliceExpressionNode::SliceExpressionFull(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            SliceExpressionNode::SliceExpressionSimple(t) => t.snapshot_edge(),
-            SliceExpressionNode::SliceExpressionFull(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3427,15 +2992,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralNode {
             IntLiteralNode::IntLiteralOctal(t) => t.gap_edges(),
             IntLiteralNode::IntLiteralHex(t) => t.gap_edges(),
             IntLiteralNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            IntLiteralNode::IntLiteralDecimal(t) => t.snapshot_edge(),
-            IntLiteralNode::IntLiteralBinary(t) => t.snapshot_edge(),
-            IntLiteralNode::IntLiteralOctal(t) => t.snapshot_edge(),
-            IntLiteralNode::IntLiteralHex(t) => t.snapshot_edge(),
-            IntLiteralNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3525,15 +3081,6 @@ impl ::sittir_core::prepare::Prepare for FloatLiteralNode {
             FloatLiteralNode::FloatLiteralScientific(t) => t.gap_edges(),
             FloatLiteralNode::FloatLiteralHex(t) => t.gap_edges(),
             FloatLiteralNode::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FloatLiteralNode::FloatLiteralPoint(t) => t.snapshot_edge(),
-            FloatLiteralNode::FloatLiteralLeadingPoint(t) => t.snapshot_edge(),
-            FloatLiteralNode::FloatLiteralScientific(t) => t.snapshot_edge(),
-            FloatLiteralNode::FloatLiteralHex(t) => t.snapshot_edge(),
-            FloatLiteralNode::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3637,18 +3184,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralNode {
             ImaginaryLiteralNode::ImaginaryLiteralFloatHex(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ImaginaryLiteralNode::ImaginaryLiteralDecimal(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralBinary(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralOctal(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralHex(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralFloatPoint(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralFloatLeadingPoint(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralFloatScientific(t) => t.snapshot_edge(),
-            ImaginaryLiteralNode::ImaginaryLiteralFloatHex(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ImaginaryLiteralNode::ImaginaryLiteralDecimal(t) => t.source_coordinate(),
@@ -3735,12 +3270,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralNode {
             RuneLiteralNode::RuneLiteralEscaped(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RuneLiteralNode::RuneLiteralPlain(t) => t.snapshot_edge(),
-            RuneLiteralNode::RuneLiteralEscaped(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             RuneLiteralNode::RuneLiteralPlain(t) => t.source_coordinate(),
@@ -3807,12 +3336,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralOctalNode {
         match self {
             IntLiteralOctalNode::IntLiteralOctalPrefixed(t) => t.gap_edges(),
             IntLiteralOctalNode::IntLiteralOctalLegacy(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            IntLiteralOctalNode::IntLiteralOctalPrefixed(t) => t.snapshot_edge(),
-            IntLiteralOctalNode::IntLiteralOctalLegacy(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -3893,15 +3416,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralEscapedNode {
             RuneLiteralEscapedNode::RuneLiteralEscapedUnicodeFixed(t) => t.gap_edges(),
             RuneLiteralEscapedNode::RuneLiteralEscapedUnicodeWide(t) => t.gap_edges(),
             RuneLiteralEscapedNode::RuneLiteralEscapedSimple(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            RuneLiteralEscapedNode::RuneLiteralEscapedHex(t) => t.snapshot_edge(),
-            RuneLiteralEscapedNode::RuneLiteralEscapedOctal(t) => t.snapshot_edge(),
-            RuneLiteralEscapedNode::RuneLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            RuneLiteralEscapedNode::RuneLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
-            RuneLiteralEscapedNode::RuneLiteralEscapedSimple(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4028,12 +3542,6 @@ impl ::sittir_core::prepare::Prepare for ImportDeclarationNamesNodeSlot {
             ImportDeclarationNamesNodeSlot::ImportSpecList(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ImportDeclarationNamesNodeSlot::ImportSpec(t) => t.snapshot_edge(),
-            ImportDeclarationNamesNodeSlot::ImportSpecList(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ImportDeclarationNamesNodeSlot::ImportSpec(t) => t.source_coordinate(),
@@ -4114,14 +3622,6 @@ impl ::sittir_core::prepare::Prepare for ImportSpecNameNodeSlot {
             ImportSpecNameNodeSlot::Dot => None,
             ImportSpecNameNodeSlot::BlankIdentifier => None,
             ImportSpecNameNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ImportSpecNameNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ImportSpecNameNodeSlot::Dot => None,
-            ImportSpecNameNodeSlot::BlankIdentifier => None,
-            ImportSpecNameNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4208,12 +3708,6 @@ impl ::sittir_core::prepare::Prepare for ImportSpecModuleNodeSlot {
             ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
-            ImportSpecModuleNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ImportSpecModuleNodeSlot::InterpretedStringLiteral(t) => t.source_coordinate(),
@@ -4290,13 +3784,6 @@ impl ::sittir_core::prepare::Prepare for ConstDeclarationDeclaratorsNodeSlot {
             ConstDeclarationDeclaratorsNodeSlot::ConstSpecExplicit(t) => t.gap_edges(),
             ConstDeclarationDeclaratorsNodeSlot::ConstSpecImplicit(t) => t.gap_edges(),
             ConstDeclarationDeclaratorsNodeSlot::ConstSpecList(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ConstDeclarationDeclaratorsNodeSlot::ConstSpecExplicit(t) => t.snapshot_edge(),
-            ConstDeclarationDeclaratorsNodeSlot::ConstSpecImplicit(t) => t.snapshot_edge(),
-            ConstDeclarationDeclaratorsNodeSlot::ConstSpecList(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4382,13 +3869,6 @@ impl ::sittir_core::prepare::Prepare for VarDeclarationDeclaratorsNodeSlot {
             VarDeclarationDeclaratorsNodeSlot::VarSpecList(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            VarDeclarationDeclaratorsNodeSlot::VarSpecTyped(t) => t.snapshot_edge(),
-            VarDeclarationDeclaratorsNodeSlot::VarSpecInferred(t) => t.snapshot_edge(),
-            VarDeclarationDeclaratorsNodeSlot::VarSpecList(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             VarDeclarationDeclaratorsNodeSlot::VarSpecTyped(t) => t.source_coordinate(),
@@ -4468,12 +3948,6 @@ impl ::sittir_core::prepare::Prepare for FunctionDeclarationResultsNodeSlot {
             FunctionDeclarationResultsNodeSlot::ParameterDeclaration(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FunctionDeclarationResultsNodeSlot::ParameterList(t) => t.snapshot_edge(),
-            FunctionDeclarationResultsNodeSlot::ParameterDeclaration(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FunctionDeclarationResultsNodeSlot::ParameterList(t) => t.source_coordinate(),
@@ -4550,13 +4024,6 @@ impl ::sittir_core::prepare::Prepare for TypeDeclarationDeclaratorsNodeSlot {
             TypeDeclarationDeclaratorsNodeSlot::TypeSpec(t) => t.gap_edges(),
             TypeDeclarationDeclaratorsNodeSlot::TypeAlias(t) => t.gap_edges(),
             TypeDeclarationDeclaratorsNodeSlot::TypeSpecList(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeDeclarationDeclaratorsNodeSlot::TypeSpec(t) => t.snapshot_edge(),
-            TypeDeclarationDeclaratorsNodeSlot::TypeAlias(t) => t.snapshot_edge(),
-            TypeDeclarationDeclaratorsNodeSlot::TypeSpecList(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4640,13 +4107,6 @@ impl ::sittir_core::prepare::Prepare for GenericTypeTypeNodeSlot {
             GenericTypeTypeNodeSlot::Identifier(t) => t.gap_edges(),
             GenericTypeTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
             GenericTypeTypeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            GenericTypeTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            GenericTypeTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            GenericTypeTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -4790,28 +4250,6 @@ impl ::sittir_core::prepare::Prepare for TypeElemContentNodeSlot {
             TypeElemContentNodeSlot::PrimitiveType(t) => t.gap_edges(),
             TypeElemContentNodeSlot::ParenthesizedType(t) => t.gap_edges(),
             TypeElemContentNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeElemContentNodeSlot::TypeElemUnion(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::GenericType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::PointerType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::StructType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::InterfaceType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::SliceType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::MapType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::ChannelTypeBidirectional(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::ChannelTypeSendOnly(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::ChannelTypeReceiveOnly(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::FunctionType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::NegatedType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::PrimitiveType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::ParenthesizedType(t) => t.snapshot_edge(),
-            TypeElemContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5076,39 +4514,6 @@ impl ::sittir_core::prepare::Prepare for StatementListItemNodeSlot {
             StatementListItemNodeSlot::EmptyLabeledStatement(t) => t.gap_edges(),
             StatementListItemNodeSlot::FallthroughStatement(edges) => Some(edges),
             StatementListItemNodeSlot::EmptyStatement(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            StatementListItemNodeSlot::ConstDeclaration(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::TypeDeclaration(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::VarDeclaration(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ExpressionStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::SendStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::IncStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::DecStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::AssignmentStatementPlain(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::AssignmentStatementCompound(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ShortVarDeclaration(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ReturnStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::GoStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::DeferStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::IfStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ForStatementCondition(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ForStatementClause(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ForStatementRange(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ForStatementBare(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ExpressionSwitchStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::TypeSwitchStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::SelectStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::LabeledStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::BreakStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::ContinueStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::GotoStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::Block(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::EmptyLabeledStatement(t) => t.snapshot_edge(),
-            StatementListItemNodeSlot::FallthroughStatement(_) => None,
-            StatementListItemNodeSlot::EmptyStatement(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -5504,57 +4909,6 @@ impl ::sittir_core::prepare::Prepare for ReceiveStatementContentNodeSlot {
             ReceiveStatementContentNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ReceiveStatementContentNodeSlot::ReceiveStatementAssign(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ReceiveStatementDefine(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::SelectorExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::SliceExpressionSimple(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::SliceExpressionFull(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::CallExpressionAllocation(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::CallExpressionCall(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::TypeAssertionExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::TypeConversionExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::TypeInstantiationExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::CompositeLiteral(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::FuncLiteral(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::IntLiteralDecimal(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::IntLiteralBinary(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::IntLiteralOctalPrefixed(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::IntLiteralOctalLegacy(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::IntLiteralHex(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::FloatLiteralPoint(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::FloatLiteralLeadingPoint(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::FloatLiteralScientific(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::FloatLiteralHex(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralDecimal(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralBinary(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralOctal(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralHex(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralFloatPoint(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralFloatLeadingPoint(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralFloatScientific(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ImaginaryLiteralFloatHex(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RuneLiteralPlain(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RuneLiteralEscapedHex(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RuneLiteralEscapedOctal(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RuneLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RuneLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::RuneLiteralEscapedSimple(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            ReceiveStatementContentNodeSlot::Nil(_) => None,
-            ReceiveStatementContentNodeSlot::True(_) => None,
-            ReceiveStatementContentNodeSlot::False(_) => None,
-            ReceiveStatementContentNodeSlot::Iota(_) => None,
-            ReceiveStatementContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ReceiveStatementContentNodeSlot::ReceiveStatementAssign(t) => t.source_coordinate(),
@@ -5854,12 +5208,6 @@ impl ::sittir_core::prepare::Prepare for IfStatementAlternativeNodeSlot {
             IfStatementAlternativeNodeSlot::IfStatement(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            IfStatementAlternativeNodeSlot::Block(t) => t.snapshot_edge(),
-            IfStatementAlternativeNodeSlot::IfStatement(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             IfStatementAlternativeNodeSlot::Block(t) => t.source_coordinate(),
@@ -5932,12 +5280,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionSwitchStatementCasesNodeSlot 
         match self {
             ExpressionSwitchStatementCasesNodeSlot::ExpressionCase(t) => t.gap_edges(),
             ExpressionSwitchStatementCasesNodeSlot::DefaultCase(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ExpressionSwitchStatementCasesNodeSlot::ExpressionCase(t) => t.snapshot_edge(),
-            ExpressionSwitchStatementCasesNodeSlot::DefaultCase(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6014,12 +5356,6 @@ impl ::sittir_core::prepare::Prepare for TypeSwitchStatementCasesNodeSlot {
             TypeSwitchStatementCasesNodeSlot::DefaultCase(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeSwitchStatementCasesNodeSlot::TypeCase(t) => t.snapshot_edge(),
-            TypeSwitchStatementCasesNodeSlot::DefaultCase(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TypeSwitchStatementCasesNodeSlot::TypeCase(t) => t.source_coordinate(),
@@ -6094,12 +5430,6 @@ impl ::sittir_core::prepare::Prepare for SelectStatementCasesNodeSlot {
             SelectStatementCasesNodeSlot::DefaultCommunicationCase(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            SelectStatementCasesNodeSlot::CommunicationCase(t) => t.snapshot_edge(),
-            SelectStatementCasesNodeSlot::DefaultCommunicationCase(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             SelectStatementCasesNodeSlot::CommunicationCase(t) => t.source_coordinate(),
@@ -6172,12 +5502,6 @@ impl ::sittir_core::prepare::Prepare for CommunicationCaseCommunicationNodeSlot 
         match self {
             CommunicationCaseCommunicationNodeSlot::SendStatement(t) => t.gap_edges(),
             CommunicationCaseCommunicationNodeSlot::ReceiveStatement(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CommunicationCaseCommunicationNodeSlot::SendStatement(t) => t.snapshot_edge(),
-            CommunicationCaseCommunicationNodeSlot::ReceiveStatement(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6300,24 +5624,6 @@ impl ::sittir_core::prepare::Prepare for TypeConversionExpressionTypeNodeSlot {
             TypeConversionExpressionTypeNodeSlot::NegatedType(t) => t.gap_edges(),
             TypeConversionExpressionTypeNodeSlot::ParenthesizedType(t) => t.gap_edges(),
             TypeConversionExpressionTypeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeConversionExpressionTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::StructType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::InterfaceType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::SliceType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::MapType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::ChannelTypeBidirectional(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::ChannelTypeSendOnly(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::FunctionType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::NegatedType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::ParenthesizedType(t) => t.snapshot_edge(),
-            TypeConversionExpressionTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6522,19 +5828,6 @@ impl ::sittir_core::prepare::Prepare for CompositeLiteralTypeNodeSlot {
             CompositeLiteralTypeNodeSlot::GenericType(t) => t.gap_edges(),
             CompositeLiteralTypeNodeSlot::QualifiedType(t) => t.gap_edges(),
             CompositeLiteralTypeNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CompositeLiteralTypeNodeSlot::MapType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::SliceType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::ArrayType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::ImplicitLengthArrayType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::StructType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            CompositeLiteralTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -6824,56 +6117,6 @@ impl ::sittir_core::prepare::Prepare for LiteralElementContentNodeSlot {
             LiteralElementContentNodeSlot::False(edges) => Some(edges),
             LiteralElementContentNodeSlot::Iota(edges) => Some(edges),
             LiteralElementContentNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LiteralElementContentNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::SelectorExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::SliceExpressionSimple(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::SliceExpressionFull(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::CallExpressionAllocation(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::CallExpressionCall(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::TypeAssertionExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::TypeConversionExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::TypeInstantiationExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::Identifier(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::CompositeLiteral(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::FuncLiteral(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::IntLiteralDecimal(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::IntLiteralBinary(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::IntLiteralOctalPrefixed(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::IntLiteralOctalLegacy(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::IntLiteralHex(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::FloatLiteralPoint(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::FloatLiteralLeadingPoint(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::FloatLiteralScientific(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::FloatLiteralHex(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralDecimal(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralBinary(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralOctal(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralHex(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralFloatPoint(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralFloatLeadingPoint(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralFloatScientific(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ImaginaryLiteralFloatHex(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RuneLiteralPlain(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RuneLiteralEscapedHex(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RuneLiteralEscapedOctal(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RuneLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RuneLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::RuneLiteralEscapedSimple(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::ElidedLiteralValue(t) => t.snapshot_edge(),
-            LiteralElementContentNodeSlot::Nil(_) => None,
-            LiteralElementContentNodeSlot::True(_) => None,
-            LiteralElementContentNodeSlot::False(_) => None,
-            LiteralElementContentNodeSlot::Iota(_) => None,
-            LiteralElementContentNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -7384,17 +6627,6 @@ impl ::sittir_core::prepare::Prepare for InterpretedStringLiteralElementsNodeSlo
             InterpretedStringLiteralElementsNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            InterpretedStringLiteralElementsNodeSlot::InterpretedStringLiteralContent(t) => t.snapshot_edge(),
-            InterpretedStringLiteralElementsNodeSlot::EscapeSequenceSimple(t) => t.snapshot_edge(),
-            InterpretedStringLiteralElementsNodeSlot::EscapeSequenceOctal(t) => t.snapshot_edge(),
-            InterpretedStringLiteralElementsNodeSlot::EscapeSequenceHex(t) => t.snapshot_edge(),
-            InterpretedStringLiteralElementsNodeSlot::EscapeSequenceUnicodeFixed(t) => t.snapshot_edge(),
-            InterpretedStringLiteralElementsNodeSlot::EscapeSequenceUnicodeWide(t) => t.snapshot_edge(),
-            InterpretedStringLiteralElementsNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             InterpretedStringLiteralElementsNodeSlot::InterpretedStringLiteralContent(t) => t.source_coordinate(),
@@ -7530,12 +6762,6 @@ impl ::sittir_core::prepare::Prepare for ParameterListElementsItemNodeSlot {
             ParameterListElementsItemNodeSlot::VariadicParameterDeclaration(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ParameterListElementsItemNodeSlot::ParameterDeclaration(t) => t.snapshot_edge(),
-            ParameterListElementsItemNodeSlot::VariadicParameterDeclaration(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             ParameterListElementsItemNodeSlot::ParameterDeclaration(t) => t.source_coordinate(),
@@ -7608,12 +6834,6 @@ impl ::sittir_core::prepare::Prepare for InterfaceElemsItemNodeSlot {
         match self {
             InterfaceElemsItemNodeSlot::MethodElem(t) => t.gap_edges(),
             InterfaceElemsItemNodeSlot::TypeElem(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            InterfaceElemsItemNodeSlot::MethodElem(t) => t.snapshot_edge(),
-            InterfaceElemsItemNodeSlot::TypeElem(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -7868,56 +7088,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListElementsItemNodeSlot {
             ArgumentListElementsItemNodeSlot::False(edges) => Some(edges),
             ArgumentListElementsItemNodeSlot::Iota(edges) => Some(edges),
             ArgumentListElementsItemNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            ArgumentListElementsItemNodeSlot::UnaryExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::SelectorExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::IndexExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::SliceExpressionSimple(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::SliceExpressionFull(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::CallExpressionAllocation(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::CallExpressionCall(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::TypeAssertionExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::TypeConversionExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::TypeInstantiationExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::Identifier(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::CompositeLiteral(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::FuncLiteral(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::InterpretedStringLiteral(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::IntLiteralDecimal(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::IntLiteralBinary(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::IntLiteralOctalPrefixed(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::IntLiteralOctalLegacy(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::IntLiteralHex(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::FloatLiteralPoint(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::FloatLiteralLeadingPoint(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::FloatLiteralScientific(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::FloatLiteralHex(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralDecimal(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralBinary(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralOctal(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralHex(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralFloatPoint(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralFloatLeadingPoint(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralFloatScientific(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ImaginaryLiteralFloatHex(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RuneLiteralPlain(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RuneLiteralEscapedHex(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RuneLiteralEscapedOctal(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RuneLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RuneLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::RuneLiteralEscapedSimple(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::VariadicArgument(t) => t.snapshot_edge(),
-            ArgumentListElementsItemNodeSlot::Nil(_) => None,
-            ArgumentListElementsItemNodeSlot::True(_) => None,
-            ArgumentListElementsItemNodeSlot::False(_) => None,
-            ArgumentListElementsItemNodeSlot::Iota(_) => None,
-            ArgumentListElementsItemNodeSlot::Verbatim(t) => t.snapshot_edge(),
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -8214,12 +7384,6 @@ impl ::sittir_core::prepare::Prepare for LiteralValueElementsItemNodeSlot {
             LiteralValueElementsItemNodeSlot::KeyedElement(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            LiteralValueElementsItemNodeSlot::LiteralElement(t) => t.snapshot_edge(),
-            LiteralValueElementsItemNodeSlot::KeyedElement(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             LiteralValueElementsItemNodeSlot::LiteralElement(t) => t.source_coordinate(),
@@ -8410,41 +7574,6 @@ impl ::sittir_core::prepare::Prepare for SourceFileStatementsItemNodeSlot {
             SourceFileStatementsItemNodeSlot::ImportDeclaration(t) => t.gap_edges(),
             SourceFileStatementsItemNodeSlot::FallthroughStatement(edges) => Some(edges),
             SourceFileStatementsItemNodeSlot::EmptyStatement(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            SourceFileStatementsItemNodeSlot::ConstDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::TypeDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::VarDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ExpressionStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::SendStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::IncStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::DecStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::AssignmentStatementPlain(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::AssignmentStatementCompound(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ShortVarDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ReturnStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::GoStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::DeferStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::IfStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ForStatementCondition(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ForStatementClause(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ForStatementRange(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ForStatementBare(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ExpressionSwitchStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::TypeSwitchStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::SelectStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::LabeledStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::BreakStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ContinueStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::GotoStatement(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::Block(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::FunctionDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::MethodDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::ImportDeclaration(t) => t.snapshot_edge(),
-            SourceFileStatementsItemNodeSlot::FallthroughStatement(_) => None,
-            SourceFileStatementsItemNodeSlot::EmptyStatement(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -8666,12 +7795,6 @@ impl ::sittir_core::prepare::Prepare for TypeSpecsItemNodeSlot {
             TypeSpecsItemNodeSlot::TypeAlias(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TypeSpecsItemNodeSlot::TypeSpec(t) => t.snapshot_edge(),
-            TypeSpecsItemNodeSlot::TypeAlias(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             TypeSpecsItemNodeSlot::TypeSpec(t) => t.source_coordinate(),
@@ -8849,16 +7972,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationEmbeddedTypeNodeSlot {
             FieldDeclarationEmbeddedTypeNodeSlot::Verbatim(t) => t.gap_edges(),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FieldDeclarationEmbeddedTypeNodeSlot::PointerType(t) => t.snapshot_edge(),
-            FieldDeclarationEmbeddedTypeNodeSlot::Identifier(t) => t.snapshot_edge(),
-            FieldDeclarationEmbeddedTypeNodeSlot::QualifiedType(t) => t.snapshot_edge(),
-            FieldDeclarationEmbeddedTypeNodeSlot::GenericType(t) => t.snapshot_edge(),
-            FieldDeclarationEmbeddedTypeNodeSlot::PrimitiveType(t) => t.snapshot_edge(),
-            FieldDeclarationEmbeddedTypeNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FieldDeclarationEmbeddedTypeNodeSlot::PointerType(t) => t.source_coordinate(),
@@ -8940,10 +8053,10 @@ pub struct SourceFileNode {
     #[height]
     height: u16,
     #[wire(key = "_package")]
-    #[slot(field = field::PACKAGE, word = 2)]
+    #[slot(number = 0, field = field::PACKAGE, word = 2)]
     pub package: Option<::sittir_core::SlotValue<PackageClauseNode>>,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 3)]
+    #[slot(number = 1, field = field::STATEMENTS, word = 3)]
     pub statements: Option<::sittir_core::SlotValue<SourceFileStatementsNode>>,
 }
 
@@ -8992,9 +8105,6 @@ impl ::sittir_core::prepare::Prepare for SourceFileNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9009,12 +8119,8 @@ impl ::sittir_core::prepare::Prepare for SourceFileNode {
 fn prepare_source_file<N: SourceFilePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    let inner = ::sittir_core::prepare::LayoutTarget::inner_item(&parts.layout, overlay);
-    let first = ::sittir_core::prepare::outermost([::sittir_core::prepare::EdgeItems::first_item(&parts.package, overlay), ::sittir_core::prepare::EdgeItems::first_item(&parts.statements, overlay)].into_iter().flatten().next(), inner.clone(), ::sittir_core::options::Side::Before);
-    let last = ::sittir_core::prepare::outermost([::sittir_core::prepare::EdgeItems::last_item(&parts.statements, overlay), ::sittir_core::prepare::EdgeItems::last_item(&parts.package, overlay)].into_iter().flatten().next(), inner, ::sittir_core::options::Side::After);
-    let stamped = ::sittir_core::prepare::LayoutTarget::flanks(&parts.layout, overlay);
-    let flanks = ::sittir_core::prepare::root_flanks(first, last, stamped, options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_BEFORE), options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_AFTER), &options::WHITESPACE, ctx);
-    ::sittir_core::prepare::fill_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks);
+    let flanks = ::sittir_core::prepare::LayoutTarget::flanks(&parts.layout, overlay);
+    ::sittir_core::prepare::root_flanks(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), flanks, options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_BEFORE), options::allowed(options::SITE_SOURCE_FILE_SOURCE_FILE_AFTER), &options::WHITESPACE);
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(145), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.package, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.statements, overlay, ctx)?;
@@ -9077,9 +8183,6 @@ impl ::sittir_core::prepare::Prepare for SourceFileTextNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9106,10 +8209,10 @@ pub struct PackageClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_terminator")]
-    #[slot(field = field::TERMINATOR, word = 3, defaulted)]
+    #[slot(number = 1, field = field::TERMINATOR, word = 3, defaulted)]
     pub terminator: Option<::sittir_core::SlotValue<PackageClauseTerminatorNodeSlot>>,
 }
 
@@ -9158,9 +8261,6 @@ impl ::sittir_core::prepare::Prepare for PackageClauseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9191,7 +8291,7 @@ pub struct ImportDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_names")]
-    #[slot(field = field::NAMES, word = 2)]
+    #[slot(number = 0, field = field::NAMES, word = 2)]
     pub names: ::sittir_core::SlotValue<ImportDeclarationNamesNodeSlot>,
 }
 
@@ -9240,9 +8340,6 @@ impl ::sittir_core::prepare::Prepare for ImportDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9271,10 +8368,10 @@ pub struct ImportSpecNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: Option<::sittir_core::SlotValue<ImportSpecNameNodeSlot>>,
     #[wire(key = "_module")]
-    #[slot(field = field::MODULE, word = 3)]
+    #[slot(number = 1, field = field::MODULE, word = 3)]
     pub module: ::sittir_core::SlotValue<ImportSpecModuleNodeSlot>,
 }
 
@@ -9322,9 +8419,6 @@ impl ::sittir_core::prepare::Prepare for ImportSpecNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -9417,7 +8511,7 @@ pub struct ImportSpecListNode {
     #[height]
     height: u16,
     #[wire(key = "_import_specs")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub import_specs: Option<::sittir_core::SlotValue<ImportSpecsNode>>,
 }
 
@@ -9466,9 +8560,6 @@ impl ::sittir_core::prepare::Prepare for ImportSpecListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9497,7 +8588,7 @@ pub struct ConstDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_declarators")]
-    #[slot(field = field::DECLARATORS, word = 2)]
+    #[slot(number = 0, field = field::DECLARATORS, word = 2)]
     pub declarators: ::sittir_core::SlotValue<ConstDeclarationDeclaratorsNodeSlot>,
 }
 
@@ -9546,9 +8637,6 @@ impl ::sittir_core::prepare::Prepare for ConstDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9577,7 +8665,7 @@ pub struct VarDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_declarators")]
-    #[slot(field = field::DECLARATORS, word = 2)]
+    #[slot(number = 0, field = field::DECLARATORS, word = 2)]
     pub declarators: ::sittir_core::SlotValue<VarDeclarationDeclaratorsNodeSlot>,
 }
 
@@ -9626,9 +8714,6 @@ impl ::sittir_core::prepare::Prepare for VarDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9657,7 +8742,7 @@ pub struct VarSpecListNode {
     #[height]
     height: u16,
     #[wire(key = "_var_specs")]
-    #[slot(field = field::VAR_SPECS, word = 2)]
+    #[slot(number = 0, field = field::VAR_SPECS, word = 2)]
     pub var_specs: Option<::sittir_core::SlotValue<VarSpecsNode>>,
 }
 
@@ -9706,9 +8791,6 @@ impl ::sittir_core::prepare::Prepare for VarSpecListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9737,19 +8819,19 @@ pub struct FunctionDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 3)]
+    #[slot(number = 1, field = field::TYPE_PARAMETERS, word = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 4)]
+    #[slot(number = 2, field = field::PARAMETERS, word = 4)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_results")]
-    #[slot(field = field::RESULTS, word = 5)]
+    #[slot(number = 3, field = field::RESULTS, word = 5)]
     pub results: Option<::sittir_core::SlotValue<FunctionDeclarationResultsNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 6)]
+    #[slot(number = 4, field = field::BODY, word = 6)]
     pub body: Option<::sittir_core::SlotValue<BlockNode>>,
 }
 
@@ -9798,9 +8880,6 @@ impl ::sittir_core::prepare::Prepare for FunctionDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9833,22 +8912,22 @@ pub struct MethodDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_receiver")]
-    #[slot(field = field::RECEIVER, word = 2)]
+    #[slot(number = 0, field = field::RECEIVER, word = 2)]
     pub receiver: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 4)]
+    #[slot(number = 2, field = field::TYPE_PARAMETERS, word = 4)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 5)]
+    #[slot(number = 3, field = field::PARAMETERS, word = 5)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_results")]
-    #[slot(field = field::RESULTS, word = 6)]
+    #[slot(number = 4, field = field::RESULTS, word = 6)]
     pub results: Option<::sittir_core::SlotValue<FunctionDeclarationResultsNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 7)]
+    #[slot(number = 5, field = field::BODY, word = 7)]
     pub body: Option<::sittir_core::SlotValue<BlockNode>>,
 }
 
@@ -9897,9 +8976,6 @@ impl ::sittir_core::prepare::Prepare for MethodDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -9933,7 +9009,7 @@ pub struct TypeParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_type_parameter_declarations")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub type_parameter_declarations: ::sittir_core::SlotValue<TypeParameterDeclarationsNode>,
 }
 
@@ -9982,9 +9058,6 @@ impl ::sittir_core::prepare::Prepare for TypeParameterListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10013,10 +9086,10 @@ pub struct TypeParameterDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_bounds")]
-    #[slot(field = field::BOUNDS, word = 3)]
+    #[slot(number = 1, field = field::BOUNDS, word = 3)]
     pub bounds: ::sittir_core::SlotValue<TypeElemNode>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -10071,9 +9144,6 @@ impl ::sittir_core::prepare::Prepare for TypeParameterDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10107,7 +9177,7 @@ pub struct ParameterListNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2)]
     pub elements: Option<::sittir_core::SlotValue<ParameterListElementsNode>>,
 }
 
@@ -10156,9 +9226,6 @@ impl ::sittir_core::prepare::Prepare for ParameterListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10187,10 +9254,10 @@ pub struct ParameterDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: Vec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_PARAMETER_DECLARATION_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -10245,9 +9312,6 @@ impl ::sittir_core::prepare::Prepare for ParameterDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10281,10 +9345,10 @@ pub struct VariadicParameterDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -10333,9 +9397,6 @@ impl ::sittir_core::prepare::Prepare for VariadicParameterDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10365,13 +9426,13 @@ pub struct TypeAliasNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 3)]
+    #[slot(number = 1, field = field::TYPE_PARAMETERS, word = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 4)]
+    #[slot(number = 2, field = field::VALUE, word = 4)]
     pub value: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -10420,9 +9481,6 @@ impl ::sittir_core::prepare::Prepare for TypeAliasNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10453,7 +9511,7 @@ pub struct TypeDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_declarators")]
-    #[slot(field = field::DECLARATORS, word = 2)]
+    #[slot(number = 0, field = field::DECLARATORS, word = 2)]
     pub declarators: ::sittir_core::SlotValue<TypeDeclarationDeclaratorsNodeSlot>,
 }
 
@@ -10502,9 +9560,6 @@ impl ::sittir_core::prepare::Prepare for TypeDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10533,13 +9588,13 @@ pub struct TypeSpecNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_type_parameters")]
-    #[slot(field = field::TYPE_PARAMETERS, word = 3)]
+    #[slot(number = 1, field = field::TYPE_PARAMETERS, word = 3)]
     pub type_parameters: Option<::sittir_core::SlotValue<TypeParameterListNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 4)]
+    #[slot(number = 2, field = field::VALUE, word = 4)]
     pub value: ::sittir_core::SlotValue<TypeNode>,
 }
 
@@ -10588,9 +9643,6 @@ impl ::sittir_core::prepare::Prepare for TypeSpecNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10621,7 +9673,7 @@ pub struct ExpressionListNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::EXPRESSION, separator = kind::COMMA, word = 2, run, seated)]
     pub expression: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_expression_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_EXPRESSION_LIST_EXPRESSION_SEPARATOR_SPACE_BEFORE)]
@@ -10676,9 +9728,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10712,7 +9761,7 @@ pub struct ParenthesizedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -10761,9 +9810,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10792,10 +9838,10 @@ pub struct GenericTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<GenericTypeTypeNodeSlot>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::TYPE_ARGUMENTS, word = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypeArgumentsNode>,
 }
 
@@ -10844,9 +9890,6 @@ impl ::sittir_core::prepare::Prepare for GenericTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10876,7 +9919,7 @@ pub struct TypeArgumentsNode {
     #[height]
     height: u16,
     #[wire(key = "_type_elems")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub type_elems: ::sittir_core::SlotValue<TypeElemsNode>,
 }
 
@@ -10925,9 +9968,6 @@ impl ::sittir_core::prepare::Prepare for TypeArgumentsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -10956,7 +9996,7 @@ pub struct PointerTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11005,9 +10045,6 @@ impl ::sittir_core::prepare::Prepare for PointerTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11036,10 +10073,10 @@ pub struct ArrayTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_length")]
-    #[slot(field = field::LENGTH, word = 2)]
+    #[slot(number = 0, field = field::LENGTH, word = 2)]
     pub length: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 3)]
+    #[slot(number = 1, field = field::ELEMENT, word = 3)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11088,9 +10125,6 @@ impl ::sittir_core::prepare::Prepare for ArrayTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11120,7 +10154,7 @@ pub struct ImplicitLengthArrayTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2)]
+    #[slot(number = 0, field = field::ELEMENT, word = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11169,9 +10203,6 @@ impl ::sittir_core::prepare::Prepare for ImplicitLengthArrayTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11200,7 +10231,7 @@ pub struct SliceTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2)]
+    #[slot(number = 0, field = field::ELEMENT, word = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11249,9 +10280,6 @@ impl ::sittir_core::prepare::Prepare for SliceTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11280,7 +10308,7 @@ pub struct StructTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_members")]
-    #[slot(field = field::MEMBERS, word = 2)]
+    #[slot(number = 0, field = field::MEMBERS, word = 2)]
     pub members: ::sittir_core::SlotValue<FieldDeclarationListNode>,
 }
 
@@ -11329,9 +10357,6 @@ impl ::sittir_core::prepare::Prepare for StructTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11360,7 +10385,7 @@ pub struct NegatedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11409,9 +10434,6 @@ impl ::sittir_core::prepare::Prepare for NegatedTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11440,7 +10462,7 @@ pub struct FieldDeclarationListNode {
     #[height]
     height: u16,
     #[wire(key = "_field_declarations")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub field_declarations: Option<::sittir_core::SlotValue<FieldDeclarationsNode>>,
 }
 
@@ -11489,9 +10511,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11520,7 +10539,7 @@ pub struct InterfaceTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_interface_elems")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub interface_elems: Option<::sittir_core::SlotValue<InterfaceElemsNode>>,
 }
 
@@ -11569,9 +10588,6 @@ impl ::sittir_core::prepare::Prepare for InterfaceTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11600,13 +10616,13 @@ pub struct MethodElemNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 2)]
+    #[slot(number = 0, field = field::NAME, word = 2)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 3)]
+    #[slot(number = 1, field = field::PARAMETERS, word = 3)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_results")]
-    #[slot(field = field::RESULTS, word = 4)]
+    #[slot(number = 2, field = field::RESULTS, word = 4)]
     pub results: Option<::sittir_core::SlotValue<FunctionDeclarationResultsNodeSlot>>,
 }
 
@@ -11655,9 +10671,6 @@ impl ::sittir_core::prepare::Prepare for MethodElemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11690,7 +10703,7 @@ pub struct TypeElemNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::TYPE, untagged, word = 2)]
+    #[slot(number = 0, field = field::TYPE, untagged, word = 2)]
     pub content: ::sittir_core::SlotValue<TypeElemContentNodeSlot>,
 }
 
@@ -11739,9 +10752,6 @@ impl ::sittir_core::prepare::Prepare for TypeElemNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11769,10 +10779,10 @@ pub struct MapTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2)]
+    #[slot(number = 0, field = field::KEY, word = 2)]
     pub key: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -11821,9 +10831,6 @@ impl ::sittir_core::prepare::Prepare for MapTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11853,10 +10860,10 @@ pub struct FunctionTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 2)]
+    #[slot(number = 0, field = field::PARAMETERS, word = 2)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_results")]
-    #[slot(field = field::RESULTS, word = 3)]
+    #[slot(number = 1, field = field::RESULTS, word = 3)]
     pub results: Option<::sittir_core::SlotValue<Box<FunctionDeclarationResultsNodeSlot>>>,
 }
 
@@ -11905,9 +10912,6 @@ impl ::sittir_core::prepare::Prepare for FunctionTypeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -11937,7 +10941,7 @@ pub struct BlockNode {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 2)]
+    #[slot(number = 0, field = field::STATEMENTS, word = 2)]
     pub statements: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -11986,9 +10990,6 @@ impl ::sittir_core::prepare::Prepare for BlockNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12017,7 +11018,7 @@ pub struct StatementListNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<StatementListItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -12078,9 +11079,6 @@ impl ::sittir_core::prepare::Prepare for StatementListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12101,7 +11099,7 @@ fn prepare_statement_list<N: StatementListPrepare + ?Sized>(node: &mut N, overla
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_STATEMENT_LIST_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(187), ctx.options.delimiter_at(options::DELIM_STATEMENT_LIST_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_STATEMENT_LIST_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(StatementListNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -12136,11 +11134,6 @@ impl ::sittir_core::prepare::Prepare for EmptyStatementNode {
             EmptyStatementNode::EmptyStatement(edges) => Some(edges),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            EmptyStatementNode::EmptyStatement(_) => None,
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             EmptyStatementNode::EmptyStatement(_) => None,
@@ -12171,7 +11164,7 @@ pub struct ExpressionStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12220,9 +11213,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12250,10 +11240,10 @@ pub struct SendStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_channel")]
-    #[slot(field = field::CHANNEL, word = 2)]
+    #[slot(number = 0, field = field::CHANNEL, word = 2)]
     pub channel: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12302,9 +11292,6 @@ impl ::sittir_core::prepare::Prepare for SendStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12334,7 +11321,7 @@ pub struct ReceiveStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(field = field::RIGHT, untagged, word = 2)]
+    #[slot(number = 0, field = field::RIGHT, untagged, word = 2)]
     pub content: ::sittir_core::SlotValue<ReceiveStatementContentNodeSlot>,
 }
 
@@ -12383,9 +11370,6 @@ impl ::sittir_core::prepare::Prepare for ReceiveStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12413,7 +11397,7 @@ pub struct IncStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_argument")]
-    #[slot(field = field::ARGUMENT, word = 2)]
+    #[slot(number = 0, field = field::ARGUMENT, word = 2)]
     pub argument: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12462,9 +11446,6 @@ impl ::sittir_core::prepare::Prepare for IncStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12493,7 +11474,7 @@ pub struct DecStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_argument")]
-    #[slot(field = field::ARGUMENT, word = 2)]
+    #[slot(number = 0, field = field::ARGUMENT, word = 2)]
     pub argument: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -12542,9 +11523,6 @@ impl ::sittir_core::prepare::Prepare for DecStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12573,10 +11551,10 @@ pub struct ShortVarDeclarationNode {
     #[height]
     height: u16,
     #[wire(key = "_names")]
-    #[slot(field = field::NAMES, word = 2)]
+    #[slot(number = 0, field = field::NAMES, word = 2)]
     pub names: ::sittir_core::SlotValue<IdentifierListNode>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 3)]
+    #[slot(number = 1, field = field::VALUES, word = 3)]
     pub values: ::sittir_core::SlotValue<ExpressionListNode>,
 }
 
@@ -12625,9 +11603,6 @@ impl ::sittir_core::prepare::Prepare for ShortVarDeclarationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12657,10 +11632,10 @@ pub struct LabeledStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2)]
+    #[slot(number = 0, field = field::LABEL, word = 2)]
     pub label: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<Box<StatementNode>>,
 }
 
@@ -12709,9 +11684,6 @@ impl ::sittir_core::prepare::Prepare for LabeledStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12741,7 +11713,7 @@ pub struct EmptyLabeledStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2)]
+    #[slot(number = 0, field = field::LABEL, word = 2)]
     pub label: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -12790,9 +11762,6 @@ impl ::sittir_core::prepare::Prepare for EmptyLabeledStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12837,11 +11806,6 @@ impl ::sittir_core::prepare::Prepare for FallthroughStatementNode {
             FallthroughStatementNode::FallthroughStatement(edges) => Some(edges),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FallthroughStatementNode::FallthroughStatement(_) => None,
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FallthroughStatementNode::FallthroughStatement(_) => None,
@@ -12872,7 +11836,7 @@ pub struct BreakStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2)]
+    #[slot(number = 0, field = field::LABEL, word = 2)]
     pub label: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -12921,9 +11885,6 @@ impl ::sittir_core::prepare::Prepare for BreakStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -12952,7 +11913,7 @@ pub struct ContinueStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2)]
+    #[slot(number = 0, field = field::LABEL, word = 2)]
     pub label: Option<::sittir_core::SlotValue<IdentifierNode>>,
 }
 
@@ -13001,9 +11962,6 @@ impl ::sittir_core::prepare::Prepare for ContinueStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13032,7 +11990,7 @@ pub struct GotoStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2)]
+    #[slot(number = 0, field = field::LABEL, word = 2)]
     pub label: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -13081,9 +12039,6 @@ impl ::sittir_core::prepare::Prepare for GotoStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13112,7 +12067,7 @@ pub struct ReturnStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 2)]
+    #[slot(number = 0, field = field::VALUES, word = 2)]
     pub values: Option<::sittir_core::SlotValue<ExpressionListNode>>,
 }
 
@@ -13161,9 +12116,6 @@ impl ::sittir_core::prepare::Prepare for ReturnStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13192,7 +12144,7 @@ pub struct GoStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_call")]
-    #[slot(field = field::CALL, word = 2)]
+    #[slot(number = 0, field = field::CALL, word = 2)]
     pub call: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -13241,9 +12193,6 @@ impl ::sittir_core::prepare::Prepare for GoStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13272,7 +12221,7 @@ pub struct DeferStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_call")]
-    #[slot(field = field::CALL, word = 2)]
+    #[slot(number = 0, field = field::CALL, word = 2)]
     pub call: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -13321,9 +12270,6 @@ impl ::sittir_core::prepare::Prepare for DeferStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13352,16 +12298,16 @@ pub struct IfStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2)]
+    #[slot(number = 0, field = field::INITIALIZER, word = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 3)]
+    #[slot(number = 1, field = field::CONDITION, word = 3)]
     pub condition: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_consequence")]
-    #[slot(field = field::CONSEQUENCE, word = 4)]
+    #[slot(number = 2, field = field::CONSEQUENCE, word = 4)]
     pub consequence: ::sittir_core::SlotValue<BlockNode>,
     #[wire(key = "_alternative")]
-    #[slot(field = field::ALTERNATIVE, word = 5)]
+    #[slot(number = 3, field = field::ALTERNATIVE, word = 5)]
     pub alternative: Option<::sittir_core::SlotValue<Box<IfStatementAlternativeNodeSlot>>>,
 }
 
@@ -13410,9 +12356,6 @@ impl ::sittir_core::prepare::Prepare for IfStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13444,13 +12387,13 @@ pub struct ForClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2)]
+    #[slot(number = 0, field = field::INITIALIZER, word = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 3)]
+    #[slot(number = 1, field = field::CONDITION, word = 3)]
     pub condition: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_update")]
-    #[slot(field = field::UPDATE, word = 4)]
+    #[slot(number = 2, field = field::UPDATE, word = 4)]
     pub update: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
 }
 
@@ -13499,9 +12442,6 @@ impl ::sittir_core::prepare::Prepare for ForClauseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13532,13 +12472,13 @@ pub struct ExpressionSwitchStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2)]
+    #[slot(number = 0, field = field::INITIALIZER, word = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_cases")]
-    #[slot(field = field::CASES, word = 4, run, seated)]
+    #[slot(number = 2, field = field::CASES, word = 4, run, seated)]
     pub cases: Vec<::sittir_core::SlotValue<ExpressionSwitchStatementCasesNodeSlot>>,
     #[wire(key = "_cases_separator_space")]
     #[space(slot = 4, side = after, site = options::SITE_EXPRESSION_SWITCH_STATEMENT_CASES_SEPARATOR_SPACE)]
@@ -13590,9 +12530,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionSwitchStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13628,10 +12565,10 @@ pub struct ExpressionCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_labels")]
-    #[slot(field = field::LABELS, word = 2)]
+    #[slot(number = 0, field = field::LABELS, word = 2)]
     pub labels: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 3)]
+    #[slot(number = 1, field = field::STATEMENTS, word = 3)]
     pub statements: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -13680,9 +12617,6 @@ impl ::sittir_core::prepare::Prepare for ExpressionCaseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13712,7 +12646,7 @@ pub struct DefaultCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 2)]
+    #[slot(number = 0, field = field::STATEMENTS, word = 2)]
     pub statements: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -13761,9 +12695,6 @@ impl ::sittir_core::prepare::Prepare for DefaultCaseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13792,16 +12723,16 @@ pub struct TypeSwitchStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_initializer")]
-    #[slot(field = field::INITIALIZER, word = 2)]
+    #[slot(number = 0, field = field::INITIALIZER, word = 2)]
     pub initializer: Option<::sittir_core::SlotValue<SimpleStatementNode>>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: Option<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 4)]
+    #[slot(number = 2, field = field::VALUE, word = 4)]
     pub value: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_cases")]
-    #[slot(field = field::CASES, word = 5, run, seated)]
+    #[slot(number = 3, field = field::CASES, word = 5, run, seated)]
     pub cases: Vec<::sittir_core::SlotValue<TypeSwitchStatementCasesNodeSlot>>,
     #[wire(key = "_cases_separator_space")]
     #[space(slot = 5, side = after, site = options::SITE_TYPE_SWITCH_STATEMENT_CASES_SEPARATOR_SPACE)]
@@ -13853,9 +12784,6 @@ impl ::sittir_core::prepare::Prepare for TypeSwitchStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13892,10 +12820,10 @@ pub struct TypeCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_labels")]
-    #[slot(field = field::LABELS, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::LABELS, separator = kind::COMMA, word = 2, run, seated)]
     pub labels: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 3)]
+    #[slot(number = 1, field = field::STATEMENTS, word = 3)]
     pub statements: Option<::sittir_core::SlotValue<StatementListNode>>,
     #[wire(key = "_labels_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_CASE_LABELS_SEPARATOR_SPACE_BEFORE)]
@@ -13950,9 +12878,6 @@ impl ::sittir_core::prepare::Prepare for TypeCaseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -13987,7 +12912,7 @@ pub struct SelectStatementNode {
     #[height]
     height: u16,
     #[wire(key = "_cases")]
-    #[slot(field = field::CASES, word = 2, run, seated)]
+    #[slot(number = 0, field = field::CASES, word = 2, run, seated)]
     pub cases: Vec<::sittir_core::SlotValue<SelectStatementCasesNodeSlot>>,
     #[wire(key = "_cases_separator_space")]
     #[space(slot = 2, side = after, site = options::SITE_SELECT_STATEMENT_CASES_SEPARATOR_SPACE)]
@@ -14039,9 +12964,6 @@ impl ::sittir_core::prepare::Prepare for SelectStatementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14075,10 +12997,10 @@ pub struct CommunicationCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_communication")]
-    #[slot(field = field::COMMUNICATION, word = 2)]
+    #[slot(number = 0, field = field::COMMUNICATION, word = 2)]
     pub communication: ::sittir_core::SlotValue<CommunicationCaseCommunicationNodeSlot>,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 3)]
+    #[slot(number = 1, field = field::STATEMENTS, word = 3)]
     pub statements: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -14127,9 +13049,6 @@ impl ::sittir_core::prepare::Prepare for CommunicationCaseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14159,7 +13078,7 @@ pub struct ParenthesizedExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -14208,9 +13127,6 @@ impl ::sittir_core::prepare::Prepare for ParenthesizedExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14239,7 +13155,7 @@ pub struct VariadicArgumentNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -14288,9 +13204,6 @@ impl ::sittir_core::prepare::Prepare for VariadicArgumentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14319,7 +13232,7 @@ pub struct SpecialArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_special_argument_list_group")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub special_argument_list_group: Option<::sittir_core::SlotValue<Box<SpecialArgumentListGroupNode>>>,
 }
 
@@ -14368,9 +13281,6 @@ impl ::sittir_core::prepare::Prepare for SpecialArgumentListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14399,7 +13309,7 @@ pub struct ArgumentListNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2)]
     pub elements: Option<::sittir_core::SlotValue<ArgumentListElementsNode>>,
 }
 
@@ -14448,9 +13358,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14479,10 +13386,10 @@ pub struct SelectorExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_object")]
-    #[slot(field = field::OBJECT, word = 2)]
+    #[slot(number = 0, field = field::OBJECT, word = 2)]
     pub object: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_property")]
-    #[slot(field = field::PROPERTY, word = 3)]
+    #[slot(number = 1, field = field::PROPERTY, word = 3)]
     pub property: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -14531,9 +13438,6 @@ impl ::sittir_core::prepare::Prepare for SelectorExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14563,10 +13467,10 @@ pub struct IndexExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_object")]
-    #[slot(field = field::OBJECT, word = 2)]
+    #[slot(number = 0, field = field::OBJECT, word = 2)]
     pub object: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_index")]
-    #[slot(field = field::INDEX, word = 3)]
+    #[slot(number = 1, field = field::INDEX, word = 3)]
     pub index: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -14615,9 +13519,6 @@ impl ::sittir_core::prepare::Prepare for IndexExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14647,10 +13548,10 @@ pub struct TypeAssertionExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 2)]
+    #[slot(number = 0, field = field::EXPRESSION, word = 2)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -14699,9 +13600,6 @@ impl ::sittir_core::prepare::Prepare for TypeAssertionExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14731,13 +13629,13 @@ pub struct TypeConversionExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeConversionExpressionTypeNodeSlot>>,
     #[wire(key = "_expression")]
-    #[slot(field = field::EXPRESSION, word = 3)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_trailing_comma")]
-    #[slot(field = field::TRAILING_COMMA, word = 4, defaulted)]
+    #[slot(number = 2, field = field::TRAILING_COMMA, word = 4, defaulted)]
     pub trailing_comma: Option<::sittir_core::SlotValue<TypeConversionExpressionTrailingCommaNodeSlot>>,
 }
 
@@ -14786,9 +13684,6 @@ impl ::sittir_core::prepare::Prepare for TypeConversionExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14820,10 +13715,10 @@ pub struct TypeInstantiationExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_function")]
-    #[slot(field = field::FUNCTION, word = 2)]
+    #[slot(number = 0, field = field::FUNCTION, word = 2)]
     pub function: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::TYPE_ARGUMENTS, word = 3)]
     pub type_arguments: ::sittir_core::SlotValue<TypesNode>,
 }
 
@@ -14872,9 +13767,6 @@ impl ::sittir_core::prepare::Prepare for TypeInstantiationExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14904,10 +13796,10 @@ pub struct CompositeLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<CompositeLiteralTypeNodeSlot>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<LiteralValueNode>,
 }
 
@@ -14956,9 +13848,6 @@ impl ::sittir_core::prepare::Prepare for CompositeLiteralNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -14988,7 +13877,7 @@ pub struct LiteralValueNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2)]
     pub elements: Option<::sittir_core::SlotValue<LiteralValueElementsNode>>,
 }
 
@@ -15037,9 +13926,6 @@ impl ::sittir_core::prepare::Prepare for LiteralValueNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15068,7 +13954,7 @@ pub struct LiteralElementNode {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub content: ::sittir_core::SlotValue<LiteralElementContentNodeSlot>,
 }
 
@@ -15117,9 +14003,6 @@ impl ::sittir_core::prepare::Prepare for LiteralElementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15147,10 +14030,10 @@ pub struct KeyedElementNode {
     #[height]
     height: u16,
     #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2)]
+    #[slot(number = 0, field = field::KEY, word = 2)]
     pub key: ::sittir_core::SlotValue<LiteralElementNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: ::sittir_core::SlotValue<LiteralElementNode>,
 }
 
@@ -15199,9 +14082,6 @@ impl ::sittir_core::prepare::Prepare for KeyedElementNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15231,13 +14111,13 @@ pub struct FuncLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, word = 2)]
+    #[slot(number = 0, field = field::PARAMETERS, word = 2)]
     pub parameters: ::sittir_core::SlotValue<ParameterListNode>,
     #[wire(key = "_results")]
-    #[slot(field = field::RESULTS, word = 3)]
+    #[slot(number = 1, field = field::RESULTS, word = 3)]
     pub results: Option<::sittir_core::SlotValue<Box<FunctionDeclarationResultsNodeSlot>>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 4)]
+    #[slot(number = 2, field = field::BODY, word = 4)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -15286,9 +14166,6 @@ impl ::sittir_core::prepare::Prepare for FuncLiteralNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15319,10 +14196,10 @@ pub struct UnaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 2)]
+    #[slot(number = 0, field = field::OPERATOR, word = 2)]
     pub operator: ::sittir_core::SlotValue<UnaryExpressionOperatorNodeSlot>,
     #[wire(key = "_argument")]
-    #[slot(field = field::ARGUMENT, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENT, word = 3)]
     pub argument: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -15371,9 +14248,6 @@ impl ::sittir_core::prepare::Prepare for UnaryExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15406,13 +14280,13 @@ pub struct BinaryExpressionNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 3)]
+    #[slot(number = 1, field = field::OPERATOR, word = 3)]
     pub operator: ::sittir_core::SlotValue<BinaryExpressionOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 4)]
+    #[slot(number = 2, field = field::RIGHT, word = 4)]
     pub right: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -15461,9 +14335,6 @@ impl ::sittir_core::prepare::Prepare for BinaryExpressionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15494,10 +14365,10 @@ pub struct QualifiedTypeNode {
     #[height]
     height: u16,
     #[wire(key = "_qualifier")]
-    #[slot(field = field::QUALIFIER, word = 2)]
+    #[slot(number = 0, field = field::QUALIFIER, word = 2)]
     pub qualifier: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, word = 3)]
+    #[slot(number = 1, field = field::NAME, word = 3)]
     pub name: ::sittir_core::SlotValue<IdentifierNode>,
 }
 
@@ -15545,9 +14416,6 @@ impl ::sittir_core::prepare::Prepare for QualifiedTypeNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -15625,9 +14493,6 @@ impl ::sittir_core::prepare::Prepare for IdentifierNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15654,7 +14519,7 @@ pub struct RawStringLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_raw_string_literal_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     pub raw_string_literal_content: ::sittir_core::SlotValue<RawStringLiteralContentNode>,
 }
 
@@ -15703,9 +14568,6 @@ impl ::sittir_core::prepare::Prepare for RawStringLiteralNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -15734,7 +14596,7 @@ pub struct InterpretedStringLiteralNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2, run)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2, run)]
     pub elements: Vec<::sittir_core::SlotValue<InterpretedStringLiteralElementsNodeSlot, true>>,
 }
 
@@ -15782,9 +14644,6 @@ impl ::sittir_core::prepare::Prepare for InterpretedStringLiteralNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -15834,11 +14693,6 @@ impl ::sittir_core::prepare::Prepare for NilNode {
             NilNode::Nil(edges) => Some(edges),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            NilNode::Nil(_) => None,
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             NilNode::Nil(_) => None,
@@ -15883,11 +14737,6 @@ impl ::sittir_core::prepare::Prepare for TrueNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             TrueNode::True(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            TrueNode::True(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -15936,11 +14785,6 @@ impl ::sittir_core::prepare::Prepare for FalseNode {
             FalseNode::False(edges) => Some(edges),
         }
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            FalseNode::False(_) => None,
-        }
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         match self {
             FalseNode::False(_) => None,
@@ -15985,11 +14829,6 @@ impl ::sittir_core::prepare::Prepare for IotaNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         match self {
             IotaNode::Iota(edges) => Some(edges),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            IotaNode::Iota(_) => None,
         }
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
@@ -16069,9 +14908,6 @@ impl ::sittir_core::prepare::Prepare for RawStringLiteralContentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16090,7 +14926,7 @@ fn prepare_raw_string_literal_content<N: RawStringLiteralContentPrepare + ?Sized
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::_INTERPRETED_STRING_LITERAL_CONTENT, text, words = 2, fields = InterpretedStringLiteralContentFields, prepare = InterpretedStringLiteralContentPrepare, view = InterpretedStringLiteralContentNodeRecord, prepare_fn = prepare_interpreted_string_literal_content)]
+#[node(kind = kind::_INTERPRETED_STRING_LITERAL_CONTENT, text, swallows_cr, words = 2, fields = InterpretedStringLiteralContentFields, prepare = InterpretedStringLiteralContentPrepare, view = InterpretedStringLiteralContentNodeRecord, prepare_fn = prepare_interpreted_string_literal_content)]
 pub struct InterpretedStringLiteralContentNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -16145,9 +14981,6 @@ impl ::sittir_core::prepare::Prepare for InterpretedStringLiteralContentNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16174,7 +15007,7 @@ pub struct ImportSpecsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ImportSpecNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16235,9 +15068,6 @@ impl ::sittir_core::prepare::Prepare for ImportSpecsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16258,7 +15088,7 @@ fn prepare_import_specs<N: ImportSpecsPrepare + ?Sized>(node: &mut N, overlay: &
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_IMPORT_SPECS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(250), ctx.options.delimiter_at(options::DELIM_IMPORT_SPECS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_IMPORT_SPECS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(ImportSpecsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -16277,7 +15107,7 @@ pub struct TypeParameterDeclarationsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeParameterDeclarationNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16335,9 +15165,6 @@ impl ::sittir_core::prepare::Prepare for TypeParameterDeclarationsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16358,7 +15185,7 @@ fn prepare_type_parameter_declarations<N: TypeParameterDeclarationsPrepare + ?Si
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_TYPE_PARAMETER_DECLARATIONS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(251), ctx.options.delimiter_at(options::DELIM_TYPE_PARAMETER_DECLARATIONS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_TYPE_PARAMETER_DECLARATIONS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -16373,7 +15200,7 @@ pub struct ParameterListElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ParameterListElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16431,9 +15258,6 @@ impl ::sittir_core::prepare::Prepare for ParameterListElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16454,7 +15278,7 @@ fn prepare_parameter_list_elements<N: ParameterListElementsPrepare + ?Sized>(nod
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_PARAMETER_LIST_ELEMENTS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(252), ctx.options.delimiter_at(options::DELIM_PARAMETER_LIST_ELEMENTS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_PARAMETER_LIST_ELEMENTS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -16469,7 +15293,7 @@ pub struct TypeElemsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeElemNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16527,9 +15351,6 @@ impl ::sittir_core::prepare::Prepare for TypeElemsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16550,7 +15371,7 @@ fn prepare_type_elems<N: TypeElemsPrepare + ?Sized>(node: &mut N, overlay: &mut 
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_TYPE_ELEMS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(253), ctx.options.delimiter_at(options::DELIM_TYPE_ELEMS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_TYPE_ELEMS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -16565,7 +15386,7 @@ pub struct FieldDeclarationsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<FieldDeclarationNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16626,9 +15447,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16649,7 +15467,7 @@ fn prepare_field_declarations<N: FieldDeclarationsPrepare + ?Sized>(node: &mut N
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_FIELD_DECLARATIONS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(254), ctx.options.delimiter_at(options::DELIM_FIELD_DECLARATIONS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_FIELD_DECLARATIONS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(FieldDeclarationsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -16668,7 +15486,7 @@ pub struct InterfaceElemsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<InterfaceElemsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16729,9 +15547,6 @@ impl ::sittir_core::prepare::Prepare for InterfaceElemsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16752,7 +15567,7 @@ fn prepare_interface_elems<N: InterfaceElemsPrepare + ?Sized>(node: &mut N, over
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_INTERFACE_ELEMS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(255), ctx.options.delimiter_at(options::DELIM_INTERFACE_ELEMS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_INTERFACE_ELEMS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(InterfaceElemsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -16771,7 +15586,7 @@ pub struct ArgumentListElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ArgumentListElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16829,9 +15644,6 @@ impl ::sittir_core::prepare::Prepare for ArgumentListElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16852,7 +15664,7 @@ fn prepare_argument_list_elements<N: ArgumentListElementsPrepare + ?Sized>(node:
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_ARGUMENT_LIST_ELEMENTS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(256), ctx.options.delimiter_at(options::DELIM_ARGUMENT_LIST_ELEMENTS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_ARGUMENT_LIST_ELEMENTS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -16867,7 +15679,7 @@ pub struct TypesNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -16925,9 +15737,6 @@ impl ::sittir_core::prepare::Prepare for TypesNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -16948,7 +15757,7 @@ fn prepare_types<N: TypesPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overla
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_TYPES_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(257), ctx.options.delimiter_at(options::DELIM_TYPES_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_TYPES_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -16963,7 +15772,7 @@ pub struct LiteralValueElementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA, word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<LiteralValueElementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -17021,9 +15830,6 @@ impl ::sittir_core::prepare::Prepare for LiteralValueElementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17044,7 +15850,7 @@ fn prepare_literal_value_elements<N: LiteralValueElementsPrepare + ?Sized>(node:
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_LITERAL_VALUE_ELEMENTS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(258), ctx.options.delimiter_at(options::DELIM_LITERAL_VALUE_ELEMENTS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_LITERAL_VALUE_ELEMENTS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.item, overlay, ctx)?;
     Ok(())
@@ -17059,13 +15865,13 @@ pub struct SpecialArgumentListGroupNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<Box<TypeNode>>,
     #[wire(key = "_sizes")]
-    #[slot(field = field::SIZES, separator = kind::COMMA, word = 3, run, seated)]
+    #[slot(number = 1, field = field::SIZES, separator = kind::COMMA, word = 3, run, seated)]
     pub sizes: Vec<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_trailing_comma")]
-    #[slot(field = field::TRAILING_COMMA, word = 4, defaulted)]
+    #[slot(number = 2, field = field::TRAILING_COMMA, word = 4, defaulted)]
     pub trailing_comma: Option<::sittir_core::SlotValue<TypeConversionExpressionTrailingCommaNodeSlot>>,
     #[wire(key = "_sizes_separator_space_before")]
     #[space(slot = 3, side = before, site = options::SITE_SPECIAL_ARGUMENT_LIST_GROUP_SIZES_SEPARATOR_SPACE_BEFORE)]
@@ -17120,9 +15926,6 @@ impl ::sittir_core::prepare::Prepare for SpecialArgumentListGroupNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17159,7 +15962,7 @@ pub struct SourceFileStatementsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<SourceFileStatementsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -17220,9 +16023,6 @@ impl ::sittir_core::prepare::Prepare for SourceFileStatementsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17243,7 +16043,7 @@ fn prepare_source_file_statements<N: SourceFileStatementsPrepare + ?Sized>(node:
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_SOURCE_FILE_STATEMENTS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(260), ctx.options.delimiter_at(options::DELIM_SOURCE_FILE_STATEMENTS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_SOURCE_FILE_STATEMENTS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(SourceFileStatementsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -17293,7 +16093,7 @@ pub struct ConstSpecListNode {
     #[height]
     height: u16,
     #[wire(key = "_const_specs")]
-    #[slot(field = field::CONST_SPECS, word = 2)]
+    #[slot(number = 0, field = field::CONST_SPECS, word = 2)]
     pub const_specs: Option<::sittir_core::SlotValue<ConstSpecsNode>>,
 }
 
@@ -17342,9 +16142,6 @@ impl ::sittir_core::prepare::Prepare for ConstSpecListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17373,7 +16170,7 @@ pub struct ConstSpecsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<ConstSpecNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -17434,9 +16231,6 @@ impl ::sittir_core::prepare::Prepare for ConstSpecsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17457,7 +16251,7 @@ fn prepare_const_specs<N: ConstSpecsPrepare + ?Sized>(node: &mut N, overlay: &mu
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_CONST_SPECS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(262), ctx.options.delimiter_at(options::DELIM_CONST_SPECS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_CONST_SPECS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(ConstSpecsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -17476,7 +16270,7 @@ pub struct VarSpecsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<VarSpecNode>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -17537,9 +16331,6 @@ impl ::sittir_core::prepare::Prepare for VarSpecsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17560,7 +16351,7 @@ fn prepare_var_specs<N: VarSpecsPrepare + ?Sized>(node: &mut N, overlay: &mut N:
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_VAR_SPECS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(263), ctx.options.delimiter_at(options::DELIM_VAR_SPECS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_VAR_SPECS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(VarSpecsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -17579,7 +16370,7 @@ pub struct TypeSpecListNode {
     #[height]
     height: u16,
     #[wire(key = "_type_specs")]
-    #[slot(field = field::TYPE_SPECS, word = 2)]
+    #[slot(number = 0, field = field::TYPE_SPECS, word = 2)]
     pub type_specs: Option<::sittir_core::SlotValue<TypeSpecsNode>>,
 }
 
@@ -17628,9 +16419,6 @@ impl ::sittir_core::prepare::Prepare for TypeSpecListNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17659,7 +16447,7 @@ pub struct TypeSpecsNode {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
+    #[slot(number = 0, field = field::ITEM, separator = [kind::SOURCE_FILE_TEXT, kind::SEMI, kind::NULL], word = 2, run, seated)]
     pub item: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeSpecsItemNodeSlot>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -17720,9 +16508,6 @@ impl ::sittir_core::prepare::Prepare for TypeSpecsNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -17743,7 +16528,7 @@ fn prepare_type_specs<N: TypeSpecsPrepare + ?Sized>(node: &mut N, overlay: &mut 
         ::sittir_core::prepare::SlotTarget::fill_gaps(&mut parts.item, overlay, slot.as_deref());
     }
     ::sittir_core::prepare::SeatSlot::fill_seats(&mut parts.item, overlay, options::SEATS_TYPE_SPECS_ITEM, ctx);
-    let delimiter = ::sittir_core::prepare::source_trailing_delimiter(::sittir_core::prepare::LayoutTarget::sides(&parts.layout, overlay).as_ref(), ::sittir_core::types::KindId(265), ctx.options.delimiter_at(options::DELIM_TYPE_SPECS_ITEM), ctx);
+    let delimiter = ::sittir_core::prepare::LayoutTarget::chosen_delimiter(&parts.layout, overlay, ctx.options.delimiter_at(options::DELIM_TYPE_SPECS_ITEM))?;
     ::sittir_core::prepare::Setting::fill(&mut parts.delimiter, overlay, delimiter);
     if let Some(kind) = ::sittir_core::prepare::LayoutTarget::slot(&parts.layout, overlay, "_item").and_then(|slot| slot.separator).and_then(TypeSpecsNode::separator_kind_of) {
         ::sittir_core::prepare::Setting::fill(&mut parts.separator_kind, overlay, kind);
@@ -17762,7 +16547,7 @@ pub struct IdentifierListNode {
     #[height]
     height: u16,
     #[wire(key = "_identifier")]
-    #[slot(field = field::IDENTIFIER, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::IDENTIFIER, separator = kind::COMMA, word = 2, run)]
     pub identifier: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_identifier_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_IDENTIFIER_LIST_IDENTIFIER_SEPARATOR_SPACE_BEFORE)]
@@ -17816,9 +16601,6 @@ impl ::sittir_core::prepare::Prepare for IdentifierListNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -17947,10 +16729,10 @@ pub struct AssignmentStatementPlainNode {
     #[height]
     height: u16,
     #[wire(key = "_targets")]
-    #[slot(field = field::TARGETS, word = 2)]
+    #[slot(number = 0, field = field::TARGETS, word = 2)]
     pub targets: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 3)]
+    #[slot(number = 1, field = field::VALUES, word = 3)]
     pub values: ::sittir_core::SlotValue<ExpressionListNode>,
 }
 
@@ -17999,9 +16781,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentStatementPlainNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18031,13 +16810,13 @@ pub struct AssignmentStatementCompoundNode {
     #[height]
     height: u16,
     #[wire(key = "_left")]
-    #[slot(field = field::LEFT, word = 2)]
+    #[slot(number = 0, field = field::LEFT, word = 2)]
     pub left: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_operator")]
-    #[slot(field = field::OPERATOR, word = 3)]
+    #[slot(number = 1, field = field::OPERATOR, word = 3)]
     pub operator: ::sittir_core::SlotValue<AssignmentStatementCompoundOperatorNodeSlot>,
     #[wire(key = "_right")]
-    #[slot(field = field::RIGHT, word = 4)]
+    #[slot(number = 2, field = field::RIGHT, word = 4)]
     pub right: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -18086,9 +16865,6 @@ impl ::sittir_core::prepare::Prepare for AssignmentStatementCompoundNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18119,10 +16895,10 @@ pub struct CallExpressionAllocationNode {
     #[height]
     height: u16,
     #[wire(key = "_callee")]
-    #[slot(field = field::CALLEE, word = 2)]
+    #[slot(number = 0, field = field::CALLEE, word = 2)]
     pub callee: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::ARGUMENTS, word = 3)]
     pub arguments: ::sittir_core::SlotValue<Box<SpecialArgumentListNode>>,
 }
 
@@ -18171,9 +16947,6 @@ impl ::sittir_core::prepare::Prepare for CallExpressionAllocationNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18203,13 +16976,13 @@ pub struct CallExpressionCallNode {
     #[height]
     height: u16,
     #[wire(key = "_callee")]
-    #[slot(field = field::CALLEE, word = 2)]
+    #[slot(number = 0, field = field::CALLEE, word = 2)]
     pub callee: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_type_arguments")]
-    #[slot(field = field::TYPE_ARGUMENTS, word = 3)]
+    #[slot(number = 1, field = field::TYPE_ARGUMENTS, word = 3)]
     pub type_arguments: Option<::sittir_core::SlotValue<TypeArgumentsNode>>,
     #[wire(key = "_arguments")]
-    #[slot(field = field::ARGUMENTS, word = 4)]
+    #[slot(number = 2, field = field::ARGUMENTS, word = 4)]
     pub arguments: ::sittir_core::SlotValue<ArgumentListNode>,
 }
 
@@ -18258,9 +17031,6 @@ impl ::sittir_core::prepare::Prepare for CallExpressionCallNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18291,7 +17061,7 @@ pub struct ChannelTypeBidirectionalNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2)]
+    #[slot(number = 0, field = field::ELEMENT, word = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -18340,9 +17110,6 @@ impl ::sittir_core::prepare::Prepare for ChannelTypeBidirectionalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18371,7 +17138,7 @@ pub struct ChannelTypeSendOnlyNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2)]
+    #[slot(number = 0, field = field::ELEMENT, word = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -18420,9 +17187,6 @@ impl ::sittir_core::prepare::Prepare for ChannelTypeSendOnlyNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18451,7 +17215,7 @@ pub struct ChannelTypeReceiveOnlyNode {
     #[height]
     height: u16,
     #[wire(key = "_element")]
-    #[slot(field = field::ELEMENT, word = 2)]
+    #[slot(number = 0, field = field::ELEMENT, word = 2)]
     pub element: ::sittir_core::SlotValue<Box<TypeNode>>,
 }
 
@@ -18500,9 +17264,6 @@ impl ::sittir_core::prepare::Prepare for ChannelTypeReceiveOnlyNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18523,16 +17284,16 @@ fn prepare_channel_type_receive_only<N: ChannelTypeReceiveOnlyPrepare + ?Sized>(
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::COMMENT_LINE, interior = "^//(?<content>(?:[^\\x0A]*))$", affixes =("//", ""), words = 4, fields = CommentLineFields, prepare = CommentLinePrepare, view = CommentLineNodeRecord, prepare_fn = prepare_comment_line)]
+#[node(kind = kind::COMMENT_LINE, interior = "^//(?<content>(?:[^\\x0A]*))$", affixes =("//", ""), words = 3, fields = CommentLineFields, prepare = CommentLinePrepare, view = CommentLineNodeRecord, prepare_fn = prepare_comment_line)]
 pub struct CommentLineNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -18587,9 +17348,6 @@ impl ::sittir_core::prepare::Prepare for CommentLineNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18608,16 +17366,16 @@ fn prepare_comment_line<N: CommentLinePrepare + ?Sized>(node: &mut N, overlay: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::COMMENT_BLOCK, interior = "^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$", affixes =("/*", "/"), words = 4, fields = CommentBlockFields, prepare = CommentBlockPrepare, view = CommentBlockNodeRecord, prepare_fn = prepare_comment_block)]
+#[node(kind = kind::COMMENT_BLOCK, interior = "^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$", affixes =("/*", "/"), words = 3, fields = CommentBlockFields, prepare = CommentBlockPrepare, view = CommentBlockNodeRecord, prepare_fn = prepare_comment_block)]
 pub struct CommentBlockNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -18672,9 +17430,6 @@ impl ::sittir_core::prepare::Prepare for CommentBlockNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18701,7 +17456,7 @@ pub struct ConstSpecImplicitNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_CONST_SPEC_IMPLICIT_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -18756,9 +17511,6 @@ impl ::sittir_core::prepare::Prepare for ConstSpecImplicitNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18791,13 +17543,13 @@ pub struct ConstSpecExplicitNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: Option<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 4)]
+    #[slot(number = 2, field = field::VALUES, word = 4)]
     pub values: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_CONST_SPEC_EXPLICIT_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -18851,9 +17603,6 @@ impl ::sittir_core::prepare::Prepare for ConstSpecExplicitNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -18912,16 +17661,16 @@ impl ::sittir_core::render::Render for DefaultCaseLabelNode {
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_SIMPLE, interior = "^\\\\(?<content>(?:[abfnrtv\\\\\"]))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceSimpleFields, prepare = EscapeSequenceSimplePrepare, view = EscapeSequenceSimpleNodeRecord, prepare_fn = prepare_escape_sequence_simple)]
+#[node(kind = kind::ESCAPE_SEQUENCE_SIMPLE, interior = "^\\\\(?<content>(?:[abfnrtv\\\\\"]))$", affixes =("\\", ""), words = 3, fields = EscapeSequenceSimpleFields, prepare = EscapeSequenceSimplePrepare, view = EscapeSequenceSimpleNodeRecord, prepare_fn = prepare_escape_sequence_simple)]
 pub struct EscapeSequenceSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -18976,9 +17725,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceSimpleNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -18997,16 +17743,16 @@ fn prepare_escape_sequence_simple<N: EscapeSequenceSimplePrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_OCTAL, interior = "^\\\\(?<content>(?:[0-7]{3}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceOctalFields, prepare = EscapeSequenceOctalPrepare, view = EscapeSequenceOctalNodeRecord, prepare_fn = prepare_escape_sequence_octal)]
+#[node(kind = kind::ESCAPE_SEQUENCE_OCTAL, interior = "^\\\\(?<content>(?:[0-7]{3}))$", affixes =("\\", ""), words = 3, fields = EscapeSequenceOctalFields, prepare = EscapeSequenceOctalPrepare, view = EscapeSequenceOctalNodeRecord, prepare_fn = prepare_escape_sequence_octal)]
 pub struct EscapeSequenceOctalNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -19061,9 +17807,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceOctalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19082,16 +17825,16 @@ fn prepare_escape_sequence_octal<N: EscapeSequenceOctalPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_HEX, interior = "^\\\\(?<content>(?:x[0-9a-fA-F]{2}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceHexFields, prepare = EscapeSequenceHexPrepare, view = EscapeSequenceHexNodeRecord, prepare_fn = prepare_escape_sequence_hex)]
+#[node(kind = kind::ESCAPE_SEQUENCE_HEX, interior = "^\\\\(?<content>(?:x[0-9a-fA-F]{2}))$", affixes =("\\", ""), words = 3, fields = EscapeSequenceHexFields, prepare = EscapeSequenceHexPrepare, view = EscapeSequenceHexNodeRecord, prepare_fn = prepare_escape_sequence_hex)]
 pub struct EscapeSequenceHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -19146,9 +17889,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19167,16 +17907,16 @@ fn prepare_escape_sequence_hex<N: EscapeSequenceHexPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_FIXED, interior = "^\\\\(?<content>(?:u[0-9a-fA-F]{4}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceUnicodeFixedFields, prepare = EscapeSequenceUnicodeFixedPrepare, view = EscapeSequenceUnicodeFixedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_fixed)]
+#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_FIXED, interior = "^\\\\(?<content>(?:u[0-9a-fA-F]{4}))$", affixes =("\\", ""), words = 3, fields = EscapeSequenceUnicodeFixedFields, prepare = EscapeSequenceUnicodeFixedPrepare, view = EscapeSequenceUnicodeFixedNodeRecord, prepare_fn = prepare_escape_sequence_unicode_fixed)]
 pub struct EscapeSequenceUnicodeFixedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -19231,9 +17971,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceUnicodeFixedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19252,16 +17989,16 @@ fn prepare_escape_sequence_unicode_fixed<N: EscapeSequenceUnicodeFixedPrepare + 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_WIDE, interior = "^\\\\(?<content>(?:U[0-9a-fA-F]{8}))$", affixes =("\\", ""), words = 4, fields = EscapeSequenceUnicodeWideFields, prepare = EscapeSequenceUnicodeWidePrepare, view = EscapeSequenceUnicodeWideNodeRecord, prepare_fn = prepare_escape_sequence_unicode_wide)]
+#[node(kind = kind::ESCAPE_SEQUENCE_UNICODE_WIDE, interior = "^\\\\(?<content>(?:U[0-9a-fA-F]{8}))$", affixes =("\\", ""), words = 3, fields = EscapeSequenceUnicodeWideFields, prepare = EscapeSequenceUnicodeWidePrepare, view = EscapeSequenceUnicodeWideNodeRecord, prepare_fn = prepare_escape_sequence_unicode_wide)]
 pub struct EscapeSequenceUnicodeWideNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -19316,9 +18053,6 @@ impl ::sittir_core::prepare::Prepare for EscapeSequenceUnicodeWideNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19345,13 +18079,13 @@ pub struct FieldDeclarationNamedNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_tag")]
-    #[slot(field = field::TAG, word = 4)]
+    #[slot(number = 2, field = field::TAG, word = 4)]
     pub tag: Option<::sittir_core::SlotValue<ImportSpecModuleNodeSlot>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_FIELD_DECLARATION_NAMED_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -19406,9 +18140,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationNamedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19443,10 +18174,10 @@ pub struct FieldDeclarationEmbeddedNode {
     #[height]
     height: u16,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 2)]
+    #[slot(number = 0, field = field::TYPE, word = 2)]
     pub type_: ::sittir_core::SlotValue<FieldDeclarationEmbeddedTypeNodeSlot>,
     #[wire(key = "_tag")]
-    #[slot(field = field::TAG, word = 3)]
+    #[slot(number = 1, field = field::TAG, word = 3)]
     pub tag: Option<::sittir_core::SlotValue<ImportSpecModuleNodeSlot>>,
 }
 
@@ -19495,9 +18226,6 @@ impl ::sittir_core::prepare::Prepare for FieldDeclarationEmbeddedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19519,28 +18247,28 @@ fn prepare_field_declaration_embedded<N: FieldDeclarationEmbeddedPrepare + ?Size
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 8, fields = FloatLiteralPointFields, prepare = FloatLiteralPointPrepare, view = FloatLiteralPointNodeRecord, prepare_fn = prepare_float_literal_point)]
+#[node(kind = kind::FLOAT_LITERAL_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 7, fields = FloatLiteralPointFields, prepare = FloatLiteralPointPrepare, view = FloatLiteralPointNodeRecord, prepare_fn = prepare_float_literal_point)]
 pub struct FloatLiteralPointNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 7)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_fraction")]
-    #[slot(capture = "fraction", word = 3)]
+    #[slot(number = 1, capture = "fraction", word = 3)]
     pub fraction: Option<String>,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 4)]
+    #[slot(number = 2, capture = "marker", word = 4)]
     pub marker: Option<String>,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 5)]
+    #[slot(number = 3, capture = "exponent_sign", word = 5)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 6)]
+    #[slot(number = 4, capture = "exponent", word = 6)]
     pub exponent: Option<String>,
 }
 
@@ -19595,9 +18323,6 @@ impl ::sittir_core::prepare::Prepare for FloatLiteralPointNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19616,25 +18341,25 @@ fn prepare_float_literal_point<N: FloatLiteralPointPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 7, fields = FloatLiteralLeadingPointFields, prepare = FloatLiteralLeadingPointPrepare, view = FloatLiteralLeadingPointNodeRecord, prepare_fn = prepare_float_literal_leading_point)]
+#[node(kind = kind::FLOAT_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?$", words = 6, fields = FloatLiteralLeadingPointFields, prepare = FloatLiteralLeadingPointPrepare, view = FloatLiteralLeadingPointNodeRecord, prepare_fn = prepare_float_literal_leading_point)]
 pub struct FloatLiteralLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_fraction")]
-    #[slot(capture = "fraction", word = 2)]
+    #[slot(number = 0, capture = "fraction", word = 2)]
     pub fraction: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 3)]
+    #[slot(number = 1, capture = "marker", word = 3)]
     pub marker: Option<String>,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 4)]
+    #[slot(number = 2, capture = "exponent_sign", word = 4)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 5)]
+    #[slot(number = 3, capture = "exponent", word = 5)]
     pub exponent: Option<String>,
 }
 
@@ -19689,9 +18414,6 @@ impl ::sittir_core::prepare::Prepare for FloatLiteralLeadingPointNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19710,25 +18432,25 @@ fn prepare_float_literal_leading_point<N: FloatLiteralLeadingPointPrepare + ?Siz
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::FLOAT_LITERAL_SCIENTIFIC, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))$", words = 7, fields = FloatLiteralScientificFields, prepare = FloatLiteralScientificPrepare, view = FloatLiteralScientificNodeRecord, prepare_fn = prepare_float_literal_scientific)]
+#[node(kind = kind::FLOAT_LITERAL_SCIENTIFIC, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))$", words = 6, fields = FloatLiteralScientificFields, prepare = FloatLiteralScientificPrepare, view = FloatLiteralScientificNodeRecord, prepare_fn = prepare_float_literal_scientific)]
 pub struct FloatLiteralScientificNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 3)]
+    #[slot(number = 1, capture = "marker", word = 3)]
     pub marker: String,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 4)]
+    #[slot(number = 2, capture = "exponent_sign", word = 4)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 5)]
+    #[slot(number = 3, capture = "exponent", word = 5)]
     pub exponent: String,
 }
 
@@ -19782,9 +18504,6 @@ impl ::sittir_core::prepare::Prepare for FloatLiteralScientificNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -19859,9 +18578,6 @@ impl ::sittir_core::prepare::Prepare for FloatLiteralHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19888,7 +18604,7 @@ pub struct ForStatementBareNode {
     #[height]
     height: u16,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 2)]
+    #[slot(number = 0, field = field::BODY, word = 2)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -19937,9 +18653,6 @@ impl ::sittir_core::prepare::Prepare for ForStatementBareNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -19968,10 +18681,10 @@ pub struct ForStatementConditionNode {
     #[height]
     height: u16,
     #[wire(key = "_condition")]
-    #[slot(field = field::CONDITION, word = 2)]
+    #[slot(number = 0, field = field::CONDITION, word = 2)]
     pub condition: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -20020,9 +18733,6 @@ impl ::sittir_core::prepare::Prepare for ForStatementConditionNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20052,10 +18762,10 @@ pub struct ForStatementClauseNode {
     #[height]
     height: u16,
     #[wire(key = "_clause")]
-    #[slot(field = field::CLAUSE, word = 2)]
+    #[slot(number = 0, field = field::CLAUSE, word = 2)]
     pub clause: ::sittir_core::SlotValue<ForClauseNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -20104,9 +18814,6 @@ impl ::sittir_core::prepare::Prepare for ForStatementClauseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20136,10 +18843,10 @@ pub struct ForStatementRangeNode {
     #[height]
     height: u16,
     #[wire(key = "_clause")]
-    #[slot(field = field::CLAUSE, word = 2)]
+    #[slot(number = 0, field = field::CLAUSE, word = 2)]
     pub clause: ::sittir_core::SlotValue<RangeClauseNode>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY, word = 3)]
+    #[slot(number = 1, field = field::BODY, word = 3)]
     pub body: ::sittir_core::SlotValue<BlockNode>,
 }
 
@@ -20188,9 +18895,6 @@ impl ::sittir_core::prepare::Prepare for ForStatementRangeNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20212,16 +18916,16 @@ fn prepare_for_statement_range<N: ForStatementRangePrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_DECIMAL, interior = "^(?<content>(?:[0-9](?:_?[0-9])*))i$", affixes =("", "i"), words = 4, fields = ImaginaryLiteralDecimalFields, prepare = ImaginaryLiteralDecimalPrepare, view = ImaginaryLiteralDecimalNodeRecord, prepare_fn = prepare_imaginary_literal_decimal)]
+#[node(kind = kind::IMAGINARY_LITERAL_DECIMAL, interior = "^(?<content>(?:[0-9](?:_?[0-9])*))i$", affixes =("", "i"), words = 3, fields = ImaginaryLiteralDecimalFields, prepare = ImaginaryLiteralDecimalPrepare, view = ImaginaryLiteralDecimalNodeRecord, prepare_fn = prepare_imaginary_literal_decimal)]
 pub struct ImaginaryLiteralDecimalNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -20276,9 +18980,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralDecimalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20297,19 +18998,19 @@ fn prepare_imaginary_literal_decimal<N: ImaginaryLiteralDecimalPrepare + ?Sized>
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_BINARY, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[01](?:_?[01])*))i$", words = 5, fields = ImaginaryLiteralBinaryFields, prepare = ImaginaryLiteralBinaryPrepare, view = ImaginaryLiteralBinaryNodeRecord, prepare_fn = prepare_imaginary_literal_binary)]
+#[node(kind = kind::IMAGINARY_LITERAL_BINARY, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[01](?:_?[01])*))i$", words = 4, fields = ImaginaryLiteralBinaryFields, prepare = ImaginaryLiteralBinaryPrepare, view = ImaginaryLiteralBinaryNodeRecord, prepare_fn = prepare_imaginary_literal_binary)]
 pub struct ImaginaryLiteralBinaryNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_radix_prefix")]
-    #[slot(capture = "radix_prefix", word = 2)]
+    #[slot(number = 0, capture = "radix_prefix", word = 2)]
     pub radix_prefix: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -20364,9 +19065,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralBinaryNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20385,19 +19083,19 @@ fn prepare_imaginary_literal_binary<N: ImaginaryLiteralBinaryPrepare + ?Sized>(n
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_OCTAL, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))i$", words = 5, fields = ImaginaryLiteralOctalFields, prepare = ImaginaryLiteralOctalPrepare, view = ImaginaryLiteralOctalNodeRecord, prepare_fn = prepare_imaginary_literal_octal)]
+#[node(kind = kind::IMAGINARY_LITERAL_OCTAL, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))i$", words = 4, fields = ImaginaryLiteralOctalFields, prepare = ImaginaryLiteralOctalPrepare, view = ImaginaryLiteralOctalNodeRecord, prepare_fn = prepare_imaginary_literal_octal)]
 pub struct ImaginaryLiteralOctalNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_radix_prefix")]
-    #[slot(capture = "radix_prefix", word = 2)]
+    #[slot(number = 0, capture = "radix_prefix", word = 2)]
     pub radix_prefix: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -20452,9 +19150,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralOctalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20473,19 +19168,19 @@ fn prepare_imaginary_literal_octal<N: ImaginaryLiteralOctalPrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_HEX, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))i$", words = 5, fields = ImaginaryLiteralHexFields, prepare = ImaginaryLiteralHexPrepare, view = ImaginaryLiteralHexNodeRecord, prepare_fn = prepare_imaginary_literal_hex)]
+#[node(kind = kind::IMAGINARY_LITERAL_HEX, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))i$", words = 4, fields = ImaginaryLiteralHexFields, prepare = ImaginaryLiteralHexPrepare, view = ImaginaryLiteralHexNodeRecord, prepare_fn = prepare_imaginary_literal_hex)]
 pub struct ImaginaryLiteralHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_radix_prefix")]
-    #[slot(capture = "radix_prefix", word = 2)]
+    #[slot(number = 0, capture = "radix_prefix", word = 2)]
     pub radix_prefix: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -20540,9 +19235,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20561,28 +19253,28 @@ fn prepare_imaginary_literal_hex<N: ImaginaryLiteralHexPrepare + ?Sized>(node: &
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 8, fields = ImaginaryLiteralFloatPointFields, prepare = ImaginaryLiteralFloatPointPrepare, view = ImaginaryLiteralFloatPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_point)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_POINT, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))\\.(?<fraction>(?:[0-9](?:_?[0-9])*))?(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 7, fields = ImaginaryLiteralFloatPointFields, prepare = ImaginaryLiteralFloatPointPrepare, view = ImaginaryLiteralFloatPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_point)]
 pub struct ImaginaryLiteralFloatPointNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 7)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_fraction")]
-    #[slot(capture = "fraction", word = 3)]
+    #[slot(number = 1, capture = "fraction", word = 3)]
     pub fraction: Option<String>,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 4)]
+    #[slot(number = 2, capture = "marker", word = 4)]
     pub marker: Option<String>,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 5)]
+    #[slot(number = 3, capture = "exponent_sign", word = 5)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 6)]
+    #[slot(number = 4, capture = "exponent", word = 6)]
     pub exponent: Option<String>,
 }
 
@@ -20637,9 +19329,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralFloatPointNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20658,25 +19347,25 @@ fn prepare_imaginary_literal_float_point<N: ImaginaryLiteralFloatPointPrepare + 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 7, fields = ImaginaryLiteralFloatLeadingPointFields, prepare = ImaginaryLiteralFloatLeadingPointPrepare, view = ImaginaryLiteralFloatLeadingPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_leading_point)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_LEADING_POINT, interior = "^\\.(?<fraction>(?:[0-9](?:_?[0-9])*))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))?)?i$", words = 6, fields = ImaginaryLiteralFloatLeadingPointFields, prepare = ImaginaryLiteralFloatLeadingPointPrepare, view = ImaginaryLiteralFloatLeadingPointNodeRecord, prepare_fn = prepare_imaginary_literal_float_leading_point)]
 pub struct ImaginaryLiteralFloatLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_fraction")]
-    #[slot(capture = "fraction", word = 2)]
+    #[slot(number = 0, capture = "fraction", word = 2)]
     pub fraction: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 3)]
+    #[slot(number = 1, capture = "marker", word = 3)]
     pub marker: Option<String>,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 4)]
+    #[slot(number = 2, capture = "exponent_sign", word = 4)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 5)]
+    #[slot(number = 3, capture = "exponent", word = 5)]
     pub exponent: Option<String>,
 }
 
@@ -20731,9 +19420,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralFloatLeadingPointNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20752,25 +19438,25 @@ fn prepare_imaginary_literal_float_leading_point<N: ImaginaryLiteralFloatLeading
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_SCIENTIFIC, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))i$", words = 7, fields = ImaginaryLiteralFloatScientificFields, prepare = ImaginaryLiteralFloatScientificPrepare, view = ImaginaryLiteralFloatScientificNodeRecord, prepare_fn = prepare_imaginary_literal_float_scientific)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_SCIENTIFIC, interior = "^(?<integer>(?:[0-9](?:_?[0-9])*))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9](?:_?[0-9])*))i$", words = 6, fields = ImaginaryLiteralFloatScientificFields, prepare = ImaginaryLiteralFloatScientificPrepare, view = ImaginaryLiteralFloatScientificNodeRecord, prepare_fn = prepare_imaginary_literal_float_scientific)]
 pub struct ImaginaryLiteralFloatScientificNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 6)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_integer")]
-    #[slot(capture = "integer", word = 2)]
+    #[slot(number = 0, capture = "integer", word = 2)]
     pub integer: String,
     #[wire(key = "_marker")]
-    #[slot(capture = "marker", word = 3)]
+    #[slot(number = 1, capture = "marker", word = 3)]
     pub marker: String,
     #[wire(key = "_exponent_sign")]
-    #[slot(capture = "exponent_sign", word = 4)]
+    #[slot(number = 2, capture = "exponent_sign", word = 4)]
     pub exponent_sign: Option<String>,
     #[wire(key = "_exponent")]
-    #[slot(capture = "exponent", word = 5)]
+    #[slot(number = 3, capture = "exponent", word = 5)]
     pub exponent: String,
 }
 
@@ -20825,9 +19511,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralFloatScientificNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -20846,16 +19529,16 @@ fn prepare_imaginary_literal_float_scientific<N: ImaginaryLiteralFloatScientific
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_HEX, interior = "^(?<content>(?:0[xX](?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*(?:\\.(?:[0-9a-fA-F](?:_?[0-9a-fA-F])*)?)?|\\.[0-9a-fA-F](?:_?[0-9a-fA-F])*)[pP][+-]?[0-9](?:_?[0-9])*))i$", affixes =("", "i"), words = 4, fields = ImaginaryLiteralFloatHexFields, prepare = ImaginaryLiteralFloatHexPrepare, view = ImaginaryLiteralFloatHexNodeRecord, prepare_fn = prepare_imaginary_literal_float_hex)]
+#[node(kind = kind::IMAGINARY_LITERAL_FLOAT_HEX, interior = "^(?<content>(?:0[xX](?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*(?:\\.(?:[0-9a-fA-F](?:_?[0-9a-fA-F])*)?)?|\\.[0-9a-fA-F](?:_?[0-9a-fA-F])*)[pP][+-]?[0-9](?:_?[0-9])*))i$", affixes =("", "i"), words = 3, fields = ImaginaryLiteralFloatHexFields, prepare = ImaginaryLiteralFloatHexPrepare, view = ImaginaryLiteralFloatHexNodeRecord, prepare_fn = prepare_imaginary_literal_float_hex)]
 pub struct ImaginaryLiteralFloatHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -20909,9 +19592,6 @@ impl ::sittir_core::prepare::Prepare for ImaginaryLiteralFloatHexNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -20986,9 +19666,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralDecimalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21007,19 +19684,19 @@ fn prepare_int_literal_decimal<N: IntLiteralDecimalPrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INT_LITERAL_BINARY, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[01](?:_?[01])*))$", words = 5, fields = IntLiteralBinaryFields, prepare = IntLiteralBinaryPrepare, view = IntLiteralBinaryNodeRecord, prepare_fn = prepare_int_literal_binary)]
+#[node(kind = kind::INT_LITERAL_BINARY, interior = "^(?<radix_prefix>0b|0B)(?<content>(?:_?[01](?:_?[01])*))$", words = 4, fields = IntLiteralBinaryFields, prepare = IntLiteralBinaryPrepare, view = IntLiteralBinaryNodeRecord, prepare_fn = prepare_int_literal_binary)]
 pub struct IntLiteralBinaryNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_radix_prefix")]
-    #[slot(capture = "radix_prefix", word = 2)]
+    #[slot(number = 0, capture = "radix_prefix", word = 2)]
     pub radix_prefix: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -21074,9 +19751,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralBinaryNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21095,19 +19769,19 @@ fn prepare_int_literal_binary<N: IntLiteralBinaryPrepare + ?Sized>(node: &mut N,
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INT_LITERAL_HEX, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))$", words = 5, fields = IntLiteralHexFields, prepare = IntLiteralHexPrepare, view = IntLiteralHexNodeRecord, prepare_fn = prepare_int_literal_hex)]
+#[node(kind = kind::INT_LITERAL_HEX, interior = "^(?<radix_prefix>0x|0X)(?<content>(?:_?[0-9a-fA-F](?:_?[0-9a-fA-F])*))$", words = 4, fields = IntLiteralHexFields, prepare = IntLiteralHexPrepare, view = IntLiteralHexNodeRecord, prepare_fn = prepare_int_literal_hex)]
 pub struct IntLiteralHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_radix_prefix")]
-    #[slot(capture = "radix_prefix", word = 2)]
+    #[slot(number = 0, capture = "radix_prefix", word = 2)]
     pub radix_prefix: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -21162,9 +19836,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21183,19 +19854,19 @@ fn prepare_int_literal_hex<N: IntLiteralHexPrepare + ?Sized>(node: &mut N, overl
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INT_LITERAL_OCTAL_PREFIXED, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))$", words = 5, fields = IntLiteralOctalPrefixedFields, prepare = IntLiteralOctalPrefixedPrepare, view = IntLiteralOctalPrefixedNodeRecord, prepare_fn = prepare_int_literal_octal_prefixed)]
+#[node(kind = kind::INT_LITERAL_OCTAL_PREFIXED, interior = "^(?<radix_prefix>0o|0O)(?<content>(?:_?[0-7](?:_?[0-7])*))$", words = 4, fields = IntLiteralOctalPrefixedFields, prepare = IntLiteralOctalPrefixedPrepare, view = IntLiteralOctalPrefixedNodeRecord, prepare_fn = prepare_int_literal_octal_prefixed)]
 pub struct IntLiteralOctalPrefixedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 4)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_radix_prefix")]
-    #[slot(capture = "radix_prefix", word = 2)]
+    #[slot(number = 0, capture = "radix_prefix", word = 2)]
     pub radix_prefix: String,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 3)]
+    #[slot(number = 1, capture = "content", word = 3)]
     pub content: String,
 }
 
@@ -21250,9 +19921,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralOctalPrefixedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21271,16 +19939,16 @@ fn prepare_int_literal_octal_prefixed<N: IntLiteralOctalPrefixedPrepare + ?Sized
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INT_LITERAL_OCTAL_LEGACY, interior = "^0(?<content>(?:_?[0-7](?:_?[0-7])*))$", affixes =("0", ""), words = 4, fields = IntLiteralOctalLegacyFields, prepare = IntLiteralOctalLegacyPrepare, view = IntLiteralOctalLegacyNodeRecord, prepare_fn = prepare_int_literal_octal_legacy)]
+#[node(kind = kind::INT_LITERAL_OCTAL_LEGACY, interior = "^0(?<content>(?:_?[0-7](?:_?[0-7])*))$", affixes =("0", ""), words = 3, fields = IntLiteralOctalLegacyFields, prepare = IntLiteralOctalLegacyPrepare, view = IntLiteralOctalLegacyNodeRecord, prepare_fn = prepare_int_literal_octal_legacy)]
 pub struct IntLiteralOctalLegacyNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -21335,9 +20003,6 @@ impl ::sittir_core::prepare::Prepare for IntLiteralOctalLegacyNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21364,7 +20029,7 @@ pub struct RangeClauseBareNode {
     #[height]
     height: u16,
     #[wire(key = "_iterable")]
-    #[slot(field = field::ITERABLE, word = 2)]
+    #[slot(number = 0, field = field::ITERABLE, word = 2)]
     pub iterable: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -21413,9 +20078,6 @@ impl ::sittir_core::prepare::Prepare for RangeClauseBareNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21444,13 +20106,13 @@ pub struct RangeClauseAssignNode {
     #[height]
     height: u16,
     #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2)]
+    #[slot(number = 0, field = field::KEY, word = 2)]
     pub key: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: Option<::sittir_core::SlotValue<ExpressionNode>>,
     #[wire(key = "_iterable")]
-    #[slot(field = field::ITERABLE, word = 4)]
+    #[slot(number = 2, field = field::ITERABLE, word = 4)]
     pub iterable: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -21499,9 +20161,6 @@ impl ::sittir_core::prepare::Prepare for RangeClauseAssignNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21532,13 +20191,13 @@ pub struct RangeClauseDefineNode {
     #[height]
     height: u16,
     #[wire(key = "_key")]
-    #[slot(field = field::KEY, word = 2)]
+    #[slot(number = 0, field = field::KEY, word = 2)]
     pub key: ::sittir_core::SlotValue<IdentifierNode>,
     #[wire(key = "_value")]
-    #[slot(field = field::VALUE, word = 3)]
+    #[slot(number = 1, field = field::VALUE, word = 3)]
     pub value: Option<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_iterable")]
-    #[slot(field = field::ITERABLE, word = 4)]
+    #[slot(number = 2, field = field::ITERABLE, word = 4)]
     pub iterable: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -21587,9 +20246,6 @@ impl ::sittir_core::prepare::Prepare for RangeClauseDefineNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21612,16 +20268,16 @@ fn prepare_range_clause_define<N: RangeClauseDefinePrepare + ?Sized>(node: &mut 
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_PLAIN, interior = "^'(?<content>(?:[^'\\\\]))'$", affixes =("'", "'"), words = 4, fields = RuneLiteralPlainFields, prepare = RuneLiteralPlainPrepare, view = RuneLiteralPlainNodeRecord, prepare_fn = prepare_rune_literal_plain)]
+#[node(kind = kind::RUNE_LITERAL_PLAIN, interior = "^'(?<content>(?:[^'\\\\]))'$", affixes =("'", "'"), words = 3, fields = RuneLiteralPlainFields, prepare = RuneLiteralPlainPrepare, view = RuneLiteralPlainNodeRecord, prepare_fn = prepare_rune_literal_plain)]
 pub struct RuneLiteralPlainNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -21676,9 +20332,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralPlainNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21697,16 +20350,16 @@ fn prepare_rune_literal_plain<N: RuneLiteralPlainPrepare + ?Sized>(node: &mut N,
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_ESCAPED_HEX, interior = "^'\\\\(?<content>(?:x[0-9a-fA-F]{2}))'$", affixes =("'\\", "'"), words = 4, fields = RuneLiteralEscapedHexFields, prepare = RuneLiteralEscapedHexPrepare, view = RuneLiteralEscapedHexNodeRecord, prepare_fn = prepare_rune_literal_escaped_hex)]
+#[node(kind = kind::RUNE_LITERAL_ESCAPED_HEX, interior = "^'\\\\(?<content>(?:x[0-9a-fA-F]{2}))'$", affixes =("'\\", "'"), words = 3, fields = RuneLiteralEscapedHexFields, prepare = RuneLiteralEscapedHexPrepare, view = RuneLiteralEscapedHexNodeRecord, prepare_fn = prepare_rune_literal_escaped_hex)]
 pub struct RuneLiteralEscapedHexNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -21761,9 +20414,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralEscapedHexNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21782,16 +20432,16 @@ fn prepare_rune_literal_escaped_hex<N: RuneLiteralEscapedHexPrepare + ?Sized>(no
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_ESCAPED_OCTAL, interior = "^'\\\\(?<content>(?:[0-7]{3}))'$", affixes =("'\\", "'"), words = 4, fields = RuneLiteralEscapedOctalFields, prepare = RuneLiteralEscapedOctalPrepare, view = RuneLiteralEscapedOctalNodeRecord, prepare_fn = prepare_rune_literal_escaped_octal)]
+#[node(kind = kind::RUNE_LITERAL_ESCAPED_OCTAL, interior = "^'\\\\(?<content>(?:[0-7]{3}))'$", affixes =("'\\", "'"), words = 3, fields = RuneLiteralEscapedOctalFields, prepare = RuneLiteralEscapedOctalPrepare, view = RuneLiteralEscapedOctalNodeRecord, prepare_fn = prepare_rune_literal_escaped_octal)]
 pub struct RuneLiteralEscapedOctalNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -21846,9 +20496,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralEscapedOctalNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21867,16 +20514,16 @@ fn prepare_rune_literal_escaped_octal<N: RuneLiteralEscapedOctalPrepare + ?Sized
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_ESCAPED_UNICODE_FIXED, interior = "^'\\\\(?<content>(?:u[0-9a-fA-F]{4}))'$", affixes =("'\\", "'"), words = 4, fields = RuneLiteralEscapedUnicodeFixedFields, prepare = RuneLiteralEscapedUnicodeFixedPrepare, view = RuneLiteralEscapedUnicodeFixedNodeRecord, prepare_fn = prepare_rune_literal_escaped_unicode_fixed)]
+#[node(kind = kind::RUNE_LITERAL_ESCAPED_UNICODE_FIXED, interior = "^'\\\\(?<content>(?:u[0-9a-fA-F]{4}))'$", affixes =("'\\", "'"), words = 3, fields = RuneLiteralEscapedUnicodeFixedFields, prepare = RuneLiteralEscapedUnicodeFixedPrepare, view = RuneLiteralEscapedUnicodeFixedNodeRecord, prepare_fn = prepare_rune_literal_escaped_unicode_fixed)]
 pub struct RuneLiteralEscapedUnicodeFixedNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -21931,9 +20578,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralEscapedUnicodeFixedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -21952,16 +20596,16 @@ fn prepare_rune_literal_escaped_unicode_fixed<N: RuneLiteralEscapedUnicodeFixedP
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_ESCAPED_UNICODE_WIDE, interior = "^'\\\\(?<content>(?:U[0-9a-fA-F]{8}))'$", affixes =("'\\", "'"), words = 4, fields = RuneLiteralEscapedUnicodeWideFields, prepare = RuneLiteralEscapedUnicodeWidePrepare, view = RuneLiteralEscapedUnicodeWideNodeRecord, prepare_fn = prepare_rune_literal_escaped_unicode_wide)]
+#[node(kind = kind::RUNE_LITERAL_ESCAPED_UNICODE_WIDE, interior = "^'\\\\(?<content>(?:U[0-9a-fA-F]{8}))'$", affixes =("'\\", "'"), words = 3, fields = RuneLiteralEscapedUnicodeWideFields, prepare = RuneLiteralEscapedUnicodeWidePrepare, view = RuneLiteralEscapedUnicodeWideNodeRecord, prepare_fn = prepare_rune_literal_escaped_unicode_wide)]
 pub struct RuneLiteralEscapedUnicodeWideNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -22016,9 +20660,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralEscapedUnicodeWideNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22037,16 +20678,16 @@ fn prepare_rune_literal_escaped_unicode_wide<N: RuneLiteralEscapedUnicodeWidePre
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::RUNE_LITERAL_ESCAPED_SIMPLE, interior = "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|')'$", words = 4, fields = RuneLiteralEscapedSimpleFields, prepare = RuneLiteralEscapedSimplePrepare, view = RuneLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_rune_literal_escaped_simple)]
+#[node(kind = kind::RUNE_LITERAL_ESCAPED_SIMPLE, interior = "^'\\\\(?<content>a|b|f|n|r|t|v|\\\\|')'$", words = 3, fields = RuneLiteralEscapedSimpleFields, prepare = RuneLiteralEscapedSimplePrepare, view = RuneLiteralEscapedSimpleNodeRecord, prepare_fn = prepare_rune_literal_escaped_simple)]
 pub struct RuneLiteralEscapedSimpleNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[wire(key = "$verbatim")]
-    #[slot(word = 3)]
+    #[verbatim]
     pub verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content", word = 2)]
+    #[slot(number = 0, capture = "content", word = 2)]
     pub content: String,
 }
 
@@ -22101,9 +20742,6 @@ impl ::sittir_core::prepare::Prepare for RuneLiteralEscapedSimpleNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22130,13 +20768,13 @@ pub struct SliceExpressionSimpleNode {
     #[height]
     height: u16,
     #[wire(key = "_object")]
-    #[slot(field = field::OBJECT, word = 2)]
+    #[slot(number = 0, field = field::OBJECT, word = 2)]
     pub object: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_start")]
-    #[slot(field = field::START, word = 3)]
+    #[slot(number = 1, field = field::START, word = 3)]
     pub start: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_stop")]
-    #[slot(field = field::STOP, word = 4)]
+    #[slot(number = 2, field = field::STOP, word = 4)]
     pub stop: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
 }
 
@@ -22185,9 +20823,6 @@ impl ::sittir_core::prepare::Prepare for SliceExpressionSimpleNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22218,16 +20853,16 @@ pub struct SliceExpressionFullNode {
     #[height]
     height: u16,
     #[wire(key = "_object")]
-    #[slot(field = field::OBJECT, word = 2)]
+    #[slot(number = 0, field = field::OBJECT, word = 2)]
     pub object: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_start")]
-    #[slot(field = field::START, word = 3)]
+    #[slot(number = 1, field = field::START, word = 3)]
     pub start: Option<::sittir_core::SlotValue<Box<ExpressionNode>>>,
     #[wire(key = "_stop")]
-    #[slot(field = field::STOP, word = 4)]
+    #[slot(number = 2, field = field::STOP, word = 4)]
     pub stop: ::sittir_core::SlotValue<Box<ExpressionNode>>,
     #[wire(key = "_capacity")]
-    #[slot(field = field::CAPACITY, word = 5)]
+    #[slot(number = 3, field = field::CAPACITY, word = 5)]
     pub capacity: ::sittir_core::SlotValue<Box<ExpressionNode>>,
 }
 
@@ -22276,9 +20911,6 @@ impl ::sittir_core::prepare::Prepare for SliceExpressionFullNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22310,13 +20942,13 @@ pub struct VarSpecTypedNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_type")]
-    #[slot(field = field::TYPE, word = 3)]
+    #[slot(number = 1, field = field::TYPE, word = 3)]
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 4)]
+    #[slot(number = 2, field = field::VALUES, word = 4)]
     pub values: Option<::sittir_core::SlotValue<ExpressionListNode>>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_VAR_SPEC_TYPED_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -22371,9 +21003,6 @@ impl ::sittir_core::prepare::Prepare for VarSpecTypedNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22408,10 +21037,10 @@ pub struct VarSpecInferredNode {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME, separator = kind::COMMA, word = 2, run)]
+    #[slot(number = 0, field = field::NAME, separator = kind::COMMA, word = 2, run)]
     pub name: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<IdentifierNode>>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 3)]
+    #[slot(number = 1, field = field::VALUES, word = 3)]
     pub values: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_name_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_VAR_SPEC_INFERRED_NAME_SEPARATOR_SPACE_BEFORE)]
@@ -22466,9 +21095,6 @@ impl ::sittir_core::prepare::Prepare for VarSpecInferredNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22502,7 +21128,7 @@ pub struct ElidedLiteralValueNode {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS, word = 2)]
+    #[slot(number = 0, field = field::ELEMENTS, word = 2)]
     pub elements: Option<::sittir_core::SlotValue<LiteralValueElementsNode>>,
 }
 
@@ -22551,9 +21177,6 @@ impl ::sittir_core::prepare::Prepare for ElidedLiteralValueNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22582,10 +21205,10 @@ pub struct ReceiveStatementAssignNode {
     #[height]
     height: u16,
     #[wire(key = "_targets")]
-    #[slot(field = field::TARGETS, word = 2)]
+    #[slot(number = 0, field = field::TARGETS, word = 2)]
     pub targets: ::sittir_core::SlotValue<ExpressionListNode>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 3)]
+    #[slot(number = 1, field = field::VALUES, word = 3)]
     pub values: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -22634,9 +21257,6 @@ impl ::sittir_core::prepare::Prepare for ReceiveStatementAssignNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22666,10 +21286,10 @@ pub struct ReceiveStatementDefineNode {
     #[height]
     height: u16,
     #[wire(key = "_names")]
-    #[slot(field = field::NAMES, word = 2)]
+    #[slot(number = 0, field = field::NAMES, word = 2)]
     pub names: ::sittir_core::SlotValue<IdentifierListNode>,
     #[wire(key = "_values")]
-    #[slot(field = field::VALUES, word = 3)]
+    #[slot(number = 1, field = field::VALUES, word = 3)]
     pub values: ::sittir_core::SlotValue<ExpressionNode>,
 }
 
@@ -22718,9 +21338,6 @@ impl ::sittir_core::prepare::Prepare for ReceiveStatementDefineNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22750,7 +21367,7 @@ pub struct DefaultCommunicationCaseNode {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS, word = 2)]
+    #[slot(number = 0, field = field::STATEMENTS, word = 2)]
     pub statements: Option<::sittir_core::SlotValue<StatementListNode>>,
 }
 
@@ -22799,9 +21416,6 @@ impl ::sittir_core::prepare::Prepare for DefaultCommunicationCaseNode {
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
     }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
     }
@@ -22830,7 +21444,7 @@ pub struct TypeElemUnionNode {
     #[height]
     height: u16,
     #[wire(key = "_types")]
-    #[slot(field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
+    #[slot(number = 0, field = field::TYPES, separator = kind::PIPE, word = 2, run, seated)]
     pub types: ::sittir_core::NonEmptyVec<::sittir_core::SlotValue<TypeNode>>,
     #[wire(key = "_types_separator_space_before")]
     #[space(slot = 2, side = before, site = options::SITE_TYPE_ELEM_UNION_TYPES_SEPARATOR_SPACE_BEFORE)]
@@ -22884,9 +21498,6 @@ impl ::sittir_core::prepare::Prepare for TypeElemUnionNode {
     }
     fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
         Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
     }
     fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
         ::sittir_core::layout::Layout::source_coordinate(&self.layout)
@@ -27855,6 +26466,7 @@ fn render_source_file<N: SourceFileFields + ?Sized>(node: &N, w: &mut dyn ::sitt
     let statements = View::new(node.statements(), "{}");
     w.root_edge(::sittir_core::types::KindId(145), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before, false);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_package", ::sittir_core::types::ItemIndex(0), w, |w| package.render(w))?;
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if statements.is_present() {
         w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     }
@@ -31465,9 +30077,9 @@ pub fn render_source_root(at: ::sittir_core::slot::NodeIdOrCoordinate<'_>, ctx: 
     render_root(ctx, |w| w.kind_of(at).is_some_and(|kind| kind::ROOT_KINDS.contains(&kind)), |w| write_source_root(at, w))
 }
 
-/// Write the built record `root` names into `w` as a trivia entry in
-/// the side that holds it (`sittir_core::arena::RecordGrammar::render_entry`),
-/// as `render_record` renders it, where `w` stands.
+/// Write the record `root` names into `w` as a trivia entry in the side
+/// that holds it (`sittir_core::arena::RecordGrammar::render_entry`), as
+/// `render_record` renders it, where `w` stands.
 pub fn render_entry_record(
     root: ::sittir_core::arena::CellAt,
     reads: Option<&dyn ::sittir_core::arena::ArenaRead>,
@@ -31477,7 +30089,7 @@ pub fn render_entry_record(
     w: &mut dyn ::sittir_core::render::RenderSink,
 ) -> ::sittir_core::render::RenderResult {
     if let Some(at) = ::sittir_core::arena::source_root(root, built, reads, store, ctx.sources).map_err(::sittir_core::render::RenderError::Record)? {
-        return ::sittir_core::slot::write_coordinate(at, false, w);
+        return ::sittir_core::slot::write_coordinate(::sittir_core::prepare::prepared_source(at, ctx)?, false, w);
     }
     with_record_node(root, reads, built, store, ctx, |node| node.render(w))
 }
@@ -33092,9 +31704,9 @@ const _: () = assert!(::core::mem::size_of::<ImaginaryLiteralOctalNode>() == 80,
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImplicitLengthArrayTypeNode>() == 56, "ImplicitLengthArrayTypeNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportDeclarationNamesNodeSlot>() == 120, "ImportDeclarationNamesNodeSlot is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportDeclarationNamesNodeSlot>() == 112, "ImportDeclarationNamesNodeSlot is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportDeclarationNode>() == 136, "ImportDeclarationNode is not the 136 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportDeclarationNode>() == 128, "ImportDeclarationNode is not the 128 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportKeywordNode>() == 0, "ImportKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -33102,9 +31714,9 @@ const _: () = assert!(::core::mem::size_of::<ImportSpecListNode>() == 64, "Impor
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecModuleNodeSlot>() == 56, "ImportSpecModuleNodeSlot is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportSpecNameNodeSlot>() == 40, "ImportSpecNameNodeSlot is not the 40 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportSpecNameNodeSlot>() == 32, "ImportSpecNameNodeSlot is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<ImportSpecNode>() == 120, "ImportSpecNode is not the 120 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<ImportSpecNode>() == 112, "ImportSpecNode is not the 112 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<ImportSpecsNode>() == 48, "ImportSpecsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -33362,7 +31974,7 @@ const _: () = assert!(::core::mem::size_of::<TightNode>() == 0, "TightNode is no
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TildeNode>() == 0, "TildeNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<TriviaNode>() == 96, "TriviaNode is not the 96 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<TriviaNode>() == 104, "TriviaNode is not the 104 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<TrueKeywordNode>() == 0, "TrueKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
