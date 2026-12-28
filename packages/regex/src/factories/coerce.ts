@@ -12,7 +12,6 @@ import {
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
-	isWrapperConfigOrRefuse,
 	numberRefusal,
 	restItems
 } from '@sittir/common/utils';
@@ -56,6 +55,17 @@ function _each(v: unknown, one: (item: unknown, where: string) => any, where: st
 
 function _isConfig(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
+}
+
+function _refuseUndeclaredKey(config: Record<string, unknown>, key: string, own: unknown): never {
+	throw configFieldOr({ ...config, $type: own }, key, () => undefined, own);
+}
+
+function _isWrapperConfigOrRefuse(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
+	return (
+		_isConfig(input) &&
+		(isWrapperConfig(input as unknown, key, own) || (input.$type === own && _refuseUndeclaredKey(input, key, own)))
+	);
 }
 
 function _number(v: number | bigint, where: string): any {
@@ -974,7 +984,7 @@ export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnTy
 	currentHandle()?.admit?.(TSKindId.Alternation, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
-	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'terms', TSKindId.Alternation))
+	if (input.length === 1 && _isWrapperConfigOrRefuse(input[0], 'terms', TSKindId.Alternation))
 		return (coerceToAlternation as (...args: readonly unknown[]) => ReturnType<typeof F.buildAlternation>)(
 			...configArguments(input[0], 'terms')
 		);
@@ -990,7 +1000,7 @@ export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.bu
 	currentHandle()?.admit?.(TSKindId.Term, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
-	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'termGroups', TSKindId.Term))
+	if (input.length === 1 && _isWrapperConfigOrRefuse(input[0], 'termGroups', TSKindId.Term))
 		return (coerceToTerm as (...args: readonly unknown[]) => ReturnType<typeof F.buildTerm>)(
 			...configArguments(input[0], 'termGroups')
 		);

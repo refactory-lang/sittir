@@ -11,6 +11,9 @@ const PAIRS = [
 /** Builders that throw for an undeclared key without naming it: rust's raw string misses its opening text first. */
 const KEY_NOT_NAMED: Readonly<Record<string, readonly string[]>> = { rust: ['rawStringLiteral'] };
 
+/** Builders with several keys that read a config with none of them as the value of their required slot, and refuse it as that value. */
+const KEYLESS_IS_VALUE: Readonly<Record<string, readonly string[]>> = { rust: ['RangePatternUpperBounded'] };
+
 /** The keys a builder fills from other keys of its config, each with a config it builds without the key and a source that holds the kind. */
 const FILLED_KEYS = {
 	python: { string: [{ prefix: 'r' }, ['stringStart', 'stringEnd'], "x = rb'''a'''\n"] },
@@ -58,6 +61,19 @@ describe.each([...GRAMMARS, 'regex'] as const)('a builder given a value that is 
 			if (!saidBy(() => engine.render(build({ zqz: 1 }) as never)).includes('zqz')) unnamed.push(name);
 		}
 		expect(unnamed.sort()).toEqual(KEY_NOT_NAMED[grammar] ?? []);
+	}, 120_000);
+
+	it('never takes a config tagged with the kind it builds for its own content', async () => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		using engine = await createEngine(lang);
+		const builders = engine.build as unknown as Record<string, Builder | undefined>;
+		const taken: string[] = [];
+		for (const [kind, id] of Object.entries(engine.kinds as unknown as Record<string, number>)) {
+			const build = builders[calleeOf(kind)];
+			if (typeof build !== 'function') continue;
+			if (new RegExp(`^${kind}\\.\\w+: takes .*, not `).test(saidBy(() => build({ $type: id, zqz: 1 })))) taken.push(kind);
+		}
+		expect(taken.sort()).toEqual(KEYLESS_IS_VALUE[grammar] ?? []);
 	}, 120_000);
 
 	it.each([undefined, 'runtime'] as const)('never hands a config with such a key back to itself, tagged with its own kind or not (structure check %s)', async (verifyStructure) => {

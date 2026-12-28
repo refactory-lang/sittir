@@ -920,7 +920,7 @@ const isDeclaredKey = (name: string, options: KeyPredicate | undefined): boolean
 
 const wraps = (config: Readonly<Record<string, unknown>>, key: string, options: KeyPredicate | undefined): boolean => key in config || Object.keys(config).every((name) => isDeclaredKey(name, options));
 
-export function refuseUndeclaredKey(config: object, key: string, own: unknown, options?: KeyPredicate): never {
+function refuseUndeclaredKey(config: object, key: string, own: unknown, options?: KeyPredicate): never {
 	const undeclared = Object.keys(config).find((name) => name !== key && !isDeclaredKey(name, options));
 	throw new TypeError(`${describeValue({ $type: own })}: undeclared config key '${undeclared}'; it takes '${key}'`);
 }
@@ -934,12 +934,8 @@ export function isWrapperConfig(
 	return isPlainConfig(input) && (!('$type' in input) || input.$type === own) && wraps(input, key, options);
 }
 
-export function isWrapperConfigOrRefuse(input: unknown, key: string, own: unknown, options?: KeyPredicate): input is Record<string, unknown> {
+function isWrapperConfigOrRefuse(input: unknown, key: string, own: unknown, options?: KeyPredicate): input is Record<string, unknown> {
 	return isPlainConfig(input) && ('$type' in input ? input.$type === own && (wraps(input, key, options) || refuseUndeclaredKey(input, key, own, options)) : wraps(input, key, options));
-}
-
-export function isOwnConfigOrRefuse(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
-	return isPlainConfig(input) && (!('$type' in input) || input.$type === own) && (wraps(input, key, undefined) || refuseUndeclaredKey(input, key, own));
 }
 
 export function taggedContent(input: unknown, key: string, own: number, kind: number): unknown {

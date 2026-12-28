@@ -122,7 +122,7 @@ export interface ItemFunctionInput {
 	readonly slot?: string;
 }
 
-export type CoerceHelper = '_refuse' | '_member' | '_memberVerified' | '_word' | '_text' | '_constant' | '_only' | '_each' | '_isConfig' | '_led';
+export type CoerceHelper = '_refuse' | '_member' | '_memberVerified' | '_word' | '_text' | '_constant' | '_only' | '_each' | '_isConfig' | '_isWrapperConfigOrRefuse' | '_isOwnConfigOrRefuse' | '_refuseUndeclaredKey' | '_led';
 
 export const NUMBER_FUNCTION = '_number';
 
