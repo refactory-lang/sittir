@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, loadPortableOn, treeParser, type CorpusEntry } from './common.ts';
+import { createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, loadPortableOn, treeParser, type CorpusEntry, type ValidatorSkip } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -33,6 +33,7 @@ export interface PortableRoundTripResult {
 	readonly carried: readonly PortableRoundTripCarried[];
 	readonly erred: readonly PortableRoundTripCarried[];
 	readonly armless: readonly PortableRoundTripArmless[];
+	readonly excluded: readonly ValidatorSkip[];
 	readonly errors: readonly PortableRoundTripFailure[];
 	readonly astMismatches: readonly PortableRoundTripFailure[];
 }
@@ -62,10 +63,12 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 	const carried: PortableRoundTripCarried[] = [];
 	const erred: PortableRoundTripCarried[] = [];
 	const armless: PortableRoundTripArmless[] = [];
+	const excluded: ValidatorSkip[] = [];
 	for (const { name, source } of entries) {
 		const carries: PortableRoundTripCarry[] = [];
 		const faults: PortableRoundTripCarry[] = [];
-		const structure = portable.project(engine.parse(source), (node, carry) => {
+		const parsed = engine.parse(source);
+		const structure = portable.project(parsed, (node, carry) => {
 			const kind = engine.trivia.kindName(node.$type);
 			if (kind === undefined) throw new Error(`portable round trip: ${name} carries a node of kind ${node.$type}, which has no name`);
 			(carry.reason === 'error' ? faults : carries).push({ kind, ...carry });
@@ -74,6 +77,10 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 		});
 		if (carries.length > 0) carried.push({ entry: name, carries });
 		if (faults.length > 0) erred.push({ entry: name, carries: faults });
+		if (parsed.$errors.length > 0) {
+			excluded.push({ entry: name, reason: 'parse-error', input: source });
+			continue;
+		}
 		if (!isStructure(structure)) {
 			errors.push({ entry: name, stage: 'read', message: 'the root reads as no vocabulary path' });
 			continue;
@@ -105,5 +112,5 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			errors.push({ entry: name, stage: 'render', message: messageOf(error) });
 		}
 	}
-	return { total: entries.length, pass, astMatchPass, spellingNormalized, flagReordered, carried, erred, armless, errors, astMismatches };
+	return { total: entries.length - excluded.length, pass, astMatchPass, spellingNormalized, flagReordered, carried, erred, armless, excluded, errors, astMismatches };
 }

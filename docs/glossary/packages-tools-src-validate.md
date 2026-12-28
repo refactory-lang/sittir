@@ -1906,7 +1906,7 @@ The round-trip result for a grammar: the totals, the carried entries, and the er
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::total`
 
-The number of entries.
+The number of entries, without the excluded ones.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::pass`
 
@@ -1919,6 +1919,10 @@ The number of entries whose syntax tree matched.
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::carried`
 
 The entries that carried something past the structure. The validation report has one row of code `portable-round-trip-carried`, at severity `info`, for each node an entry keeps, with its kind and, as the message, the reason. It holds the nodes a parse error keeps too, with the reason `error`.
+
+### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::excluded`
+
+The entries whose source doesn't parse cleanly, with the reason `parse-error`. They are read, so `erred` names the nodes kept for the error, but not built back: a broken source has no clean tree to compare. They aren't in `total`, and the report has them as one `portable-round-trip-excluded` row at severity `info`.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::errors`
 

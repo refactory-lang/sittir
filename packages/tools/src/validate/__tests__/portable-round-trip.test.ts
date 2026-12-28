@@ -20,6 +20,13 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 	typescript: ['extends_clause_single unclaimed']
 };
 
+const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
+	java: 32,
+	python: 3,
+	rust: 2,
+	typescript: 11
+};
+
 describe('the portable round trip', () => {
 	it('reads each entry of a bound grammar from its root, builds it back, and reparses its render to the same tree', async () => {
 		const result = await runPortableRoundTrip('rust', [
@@ -46,11 +53,12 @@ describe('the portable round trip', () => {
 	it('counts a carry a parse error forces apart from the carried entries: it marks a fault of the input, not a gap of the bindings', async () => {
 		const result = await runPortableRoundTrip('typescript', [{ name: 'signed literal type', source: 'let x: 2 | +4;' }]);
 		expect(result).toMatchObject({
-			total: 1,
+			total: 0,
 			carried: [],
 			erred: [{ entry: 'signed literal type', carries: [{ kind: 'or_type_expression', reason: 'error' }] }],
 			armless: [],
-			errors: [{ entry: 'signed literal type', stage: 'reparse', rendered: 'let x: 2 | +4;\n' }]
+			excluded: [{ entry: 'signed literal type', reason: 'parse-error' }],
+			errors: []
 		});
 	});
 
@@ -78,5 +86,6 @@ describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the
 		expect(pairs).toEqual(CARRIED_PAIRS[grammar as keyof typeof CARRIED_CEILING]);
 		expect(result?.carried.length).toBe(ceiling);
 		expect(result?.armless).toEqual([]);
+		expect(result?.excluded.map(({ reason }) => reason)).toEqual(Array(PARSE_ERRORS[grammar as keyof typeof CARRIED_CEILING]).fill('parse-error'));
 	}, 300_000);
 });

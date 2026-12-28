@@ -15,6 +15,7 @@ const clean: PortableRoundTripResult = {
 	carried: [],
 	erred: [],
 	armless: [],
+	excluded: [],
 	errors: [],
 	astMismatches: []
 };
@@ -80,6 +81,13 @@ describe('the validation report rows of the portable round trip', () => {
 			{ entry: 'Broken', kind: 'call', code: 'portable-round-trip-carried', severity: 'info', message: 'error' }
 		]);
 		expect(rows[0]).toMatchObject({ modifiers: ['debug'] });
+	});
+
+	it('has one info row for the entries whose source does not parse cleanly, with their count, and none under a ceiling', () => {
+		const excluded = ['Broken', 'Also broken'].map((entry) => ({ entry, reason: 'parse-error', input: 'x = (' }));
+		expect(rowsOf({ ...clean, excluded })).toMatchObject([
+			{ code: 'portable-round-trip-excluded', severity: 'info', message: 'parse-error', count: 2, entries: ['Also broken', 'Broken'] }
+		]);
 	});
 
 	it('shows a tree match gained between two reports as a removed row', () => {

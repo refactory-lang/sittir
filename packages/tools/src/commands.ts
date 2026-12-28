@@ -128,7 +128,7 @@ export function formatGrammarCounts(counts: GrammarCounts): string {
 		...(portableRoundTrip === undefined
 			? []
 			: [
-					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarried=${portableRoundTrip.carried.length}`
+					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarried=${portableRoundTrip.carried.length}    portable-round-tripExcluded=${portableRoundTrip.excluded.length}`
 				])
 	];
 	const rtFails = formatFirstFailures(
@@ -519,6 +519,7 @@ export function collectValidatorFailuresForGrammar(counts: GrammarCounts): Valid
 			severity: 'error',
 			label: portableFailureLabel(m)
 		});
+	if (portableRoundTrip !== undefined) pushSkips('portable-round-trip', portableRoundTrip);
 	for (const { entry, carries } of [...(portableRoundTrip?.carried ?? []), ...(portableRoundTrip?.erred ?? [])])
 		for (const { reason, ...carry } of carries)
 			failures.push({
