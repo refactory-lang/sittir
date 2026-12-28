@@ -320,10 +320,11 @@ impl TriviaText {
     /// between its kind's edges, holding the line end its kind leaves.
     pub(crate) fn write(kind: KindId, text: &[u8], w: &mut dyn RenderSink) -> RenderResult {
         if kind == KindId::ERROR {
+            w.text(text)?;
             if !text.is_empty() {
-                w.join_arm(crate::render::JoinArm::NEXT);
+                w.joins_next();
             }
-            return w.text(text);
+            return Ok(());
         }
         w.edge(kind, Side::Before, None);
         w.text(text)?;

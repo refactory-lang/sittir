@@ -52,6 +52,8 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 				return [tried(sink('text', str(statement.text)))];
 			case 'joinArm':
 				return [done(sink('join_arm', joinArm(statement)))];
+			case 'joinsNext':
+				return [done(sink('joins_next'))];
 			case 'seam':
 				return [done(sink(statement.lexeme === true ? 'lexeme_seam' : 'seam', layoutKinds(statement.kinds)))];
 			case 'site':
@@ -202,8 +204,12 @@ export const renderFunctionsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds)
 
 	const render = ({ name, fields, views, body }: RenderFunctionInput) => written(name, { parameter: parameter('node', shared('N')), fields }, [...views.flatMap(viewOf), ...statementsOf(body)], ok());
 
-	const leaf = ({ name, fields, kindId: own }: LeafFunctionInput) =>
-		written(name, { parameter: parameter('t', shared('N')), fields }, own === undefined ? [] : [done(sink('leaf_kind', kindId(own)))], sink('text', on('t', 'text')));
+	const leaf = ({ name, fields, kindId: own, joinsNext }: LeafFunctionInput) => {
+		const text = sink('text', on('t', 'text'));
+		const kind = own === undefined ? [] : [done(sink('leaf_kind', kindId(own)))];
+		const from = { parameter: parameter('t', shared('N')), fields };
+		return joinsNext === true ? written(name, from, [...kind, tried(text), done(sink('joins_next'))], ok()) : written(name, from, kind, text);
+	};
 
 	const literal = (body: readonly RenderStatementInput[]) => {
 		const last = body.at(-1);

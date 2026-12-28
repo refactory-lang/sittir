@@ -329,6 +329,9 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn join_arm(&mut self, arm: crate::render::JoinArm) {
         self.w.join_arm(arm);
     }
+    fn joins_next(&mut self) {
+        self.w.joins_next();
+    }
     fn site(&mut self, kind: crate::types::KindId) {
         self.w.site(kind);
     }

@@ -312,7 +312,7 @@ export class SeamWalk {
 		const token: Token = {
 			symbol,
 			text,
-			immediate: immediate || node.type === 'IMMEDIATE_TOKEN',
+			immediate: immediate || node.type === 'IMMEDIATE_TOKEN' || (node.type === 'SYMBOL' && view.isImmediate(node.name)),
 			role,
 			literal,
 			spellings
@@ -328,7 +328,7 @@ export class SeamWalk {
 		if (!view.tables.isTerminal(symbol) || view.endsLine(view.tables.names[symbol]!)) return false;
 		const read = view.readsSpace(symbol, token.text ?? '');
 		if (token.text === null) return read === 'unknown';
-		if (!view.isPunct(token.text) && read === 'other') return false;
+		if (!view.isPunct(token.text) && read === 'other' && !view.joinsPunctuation(symbol)) return false;
 		this.joinText.set(symbol, token.text);
 		return true;
 	}
