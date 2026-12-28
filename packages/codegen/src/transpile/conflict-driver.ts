@@ -1,3 +1,4 @@
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { conflictStaleRecord, conflictUnresolvableRecord } from '../compiler/diagnostics/conflicts.ts';
 import { GrammarDiagnosticError, writeGrammarDiagnosticsJson } from '../compiler/diagnostics/grammar-diagnostics.ts';
@@ -16,6 +17,8 @@ export interface ConflictResolutionsStore {
 	read(): ConflictResolutionsFile;
 	write(file: ConflictResolutionsFile): void;
 }
+
+const GENERATE = ['generate', '--json-summary'];
 
 export type GeneratedGrammar = 'base' | 'bound';
 
@@ -82,6 +85,17 @@ const settledLine = (grammar: GeneratedGrammar, result: SettledResult): string =
 		: `${grammar} ${result.resolutions.length} resolutions re-derived (${result.iterations} iterations)`) +
 	(result.withdrawn.length === 0 ? '' : `, ${result.withdrawn.length} inherited withdrawn`);
 
+export function generateInPlace(sittirDir: string): ReturnType<typeof runTreeSitterCliCapturing> {
+	const grammarJson = join(sittirDir, 'src', 'grammar.json');
+	const ofParser = existsSync(grammarJson) ? readFileSync(grammarJson) : undefined;
+	const run = runTreeSitterCliCapturing(GENERATE, sittirDir);
+	if (run.status !== 0) {
+		if (ofParser === undefined) rmSync(grammarJson, { force: true });
+		else writeFileSync(grammarJson, ofParser);
+	}
+	return run;
+}
+
 export async function generateWithDerivedConflicts(pkg: GrammarPackage): Promise<SettledConflicts> {
 	const sittirDir = sittirDirOf(pkg);
 	const result = await settleConflictResolutions({
@@ -91,8 +105,7 @@ export async function generateWithDerivedConflicts(pkg: GrammarPackage): Promise
 		},
 		inputs: evaluateForDerivation(pkg),
 		runGenerate: async (grammar) => {
-			const args = ['generate', '--json-summary'];
-			const run = grammar === 'base' ? withScratchEntry(pkg, 'sittir', (dir) => runTreeSitterCliCapturing(args, dir)) : runTreeSitterCliCapturing(args, sittirDir);
+			const run = grammar === 'base' ? withScratchEntry(pkg, 'sittir', (dir) => runTreeSitterCliCapturing(GENERATE, dir)) : generateInPlace(sittirDir);
 			if (run.status === 0) {
 				const { preamble, summary } = splitGenerateStderr(run.stderr);
 				process.stderr.write(preamble);

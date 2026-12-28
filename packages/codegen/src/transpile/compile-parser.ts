@@ -1,14 +1,16 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, copyFileSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, resolve, dirname } from 'node:path';
+import { join, relative, resolve, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ensureWasmToolchain, runTreeSitterCli, treeSitterToolchain } from './tree-sitter-cli.ts';
-import { UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { type GrammarPackage, UPSTREAM_GENERATION_CONFLICTS, sittirDirOf, upstreamWasmOf } from '../grammars.ts';
+import { transpileOverrides } from './transpile-overrides.ts';
 import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
-import { namedFrom, type PathFlavor } from '../util/files.ts';
+import { filesUnder, namedFrom, type PathFlavor } from '../util/files.ts';
 import { parserSourceFiles, quotedIncludesOf } from './parser-sources.ts';
+import { pruneOrphanedPlaceholderRules } from './prune-grammar-json.ts';
 
 const UPSTREAM_RECORD = 'upstream.json';
 const PARSER_RECORD = 'parser.json';
@@ -77,6 +79,26 @@ export function builtParserWasm(grammarDir: string): ParserWasm {
 
 export function builtUpstreamWasm(grammarDir: string): BuiltWasm<UpstreamRecord> {
 	return recordedWasm<UpstreamRecord>(upstreamWasmOf({ dir: grammarDir }), UPSTREAM_RECORD, ({ key = '', toolchain = [], wasm = '' }) => ({ key, toolchain, wasm }));
+}
+
+export function generatedFromCurrentGrammar(pkg: GrammarPackage): boolean {
+	const sittirDir = sittirDirOf(pkg);
+	const work = mkdtempSync(join(tmpdir(), 'sittir-grammar-'));
+	const isCommitted = (path: string): boolean => {
+		const committed = join(sittirDir, relative(work, path));
+		return existsSync(committed) && readFileSync(path).equals(readFileSync(committed));
+	};
+	try {
+		transpileOverrides({ package: pkg, outputDir: work });
+		if (!filesUnder(work).every(isCommitted)) return false;
+		const src = join(work, 'src');
+		mkdirSync(src, { recursive: true });
+		runTreeSitterCli(['generate', '--no-parser', '-o', src], sittirDir, 'pipe');
+		pruneOrphanedPlaceholderRules(work);
+		return isCommitted(join(src, 'grammar.json'));
+	} finally {
+		rmSync(work, { recursive: true, force: true });
+	}
 }
 
 export function parserSourceKey(sittirDir: string, flavor?: PathFlavor): string {

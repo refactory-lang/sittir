@@ -1,8 +1,11 @@
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { EMPTY_CONFLICT_RESOLUTIONS } from '../../dsl/conflict-resolutions.ts';
 import { type ConflictResolutionsFile, type DerivedResolution } from '@sittir/model/conflict-resolutions';
 import type { ConflictReport, GenerateOutcome } from '../conflict-summary.ts';
-import { settleConflictResolutions, type ConflictResolutionsStore, type GeneratedGrammar } from '../conflict-driver.ts';
+import { generateInPlace, settleConflictResolutions, type ConflictResolutionsStore, type GeneratedGrammar } from '../conflict-driver.ts';
 import type { DerivationInputs } from '../evaluate-for-derivation.ts';
 
 function reportFor(a: string, b: string): ConflictReport {
@@ -217,4 +220,30 @@ describe('settleConflictResolutions', () => {
 		expect(boundSections.some((section) => section.withdrawn?.length === 1)).toBe(true);
 		expect(boundSections.every((section) => !('withdrawn' in section) || (section.withdrawn?.length ?? 0) > 0)).toBe(true);
 	});
+});
+
+describe('generateInPlace', () => {
+	it('leaves grammar.json the one parser.c was generated from when a generate stops on a conflict', () => {
+		const dir = mkdtempSync(join(tmpdir(), 'sittir-in-place-'));
+		try {
+			const expression = (rule: string): void => writeFileSync(join(dir, 'grammar.js'), `export default grammar({ name: 'probe', rules: { source: ($) => $.expression, expression: ($) => ${rule} } });\n`);
+			const ambiguous = "choice(seq($.expression, '+', $.expression), /a/)";
+			const generated = (file: string): string => join(dir, 'src', file);
+			writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
+
+			expression(ambiguous);
+			expect(generateInPlace(dir).status).not.toBe(0);
+			expect(existsSync(generated('grammar.json'))).toBe(false);
+
+			expression('/a/');
+			expect(generateInPlace(dir).status).toBe(0);
+			const before = ['grammar.json', 'parser.c'].map((file) => readFileSync(generated(file), 'utf8'));
+
+			expression(ambiguous);
+			expect(generateInPlace(dir).status).not.toBe(0);
+			expect(['grammar.json', 'parser.c'].map((file) => readFileSync(generated(file), 'utf8'))).toEqual(before);
+		} finally {
+			rmSync(dir, { recursive: true, force: true });
+		}
+	}, 60_000);
 });

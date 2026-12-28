@@ -74,8 +74,8 @@ export const gen: CommandModule = {
 			.option('--tests-dir <dir>', 'Output directory for test files')
 			.option('--transpile', 'Transpile grammar.sittir.ts → .sittir/grammar.js')
 			.option('--compile-parser', 'Compile override grammar to .sittir/parser.wasm')
-			.option('--ts-generate', "Run 'tree-sitter generate' in .sittir/")
-			.option('--skip-ts-chain', 'Skip the auto transpile + tree-sitter generate chain')
+			.option('--ts-generate', "Transpile, then run 'tree-sitter generate' in .sittir/")
+			.option('--skip-ts-chain', 'Skip the auto transpile + tree-sitter generate chain; refused where the grammar has changed since the parser was generated')
 			.option('--roundtrip', 'Run validator probes after generation')
 			.addOption(
 				new Option('--post-generate-only', 'Run only the post-generate fixtures and probes').hideHelp()
