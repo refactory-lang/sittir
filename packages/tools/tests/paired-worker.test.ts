@@ -40,10 +40,18 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.wallMs).toBeLessThan(900);
 	});
 
-	it('gives the same identity in both node storages', () => {
-		const object = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
-		const arena = run({ kind: 'corpus', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
+	it.each([
+		['corpus', 'regex'],
+		['built', 'typescript']
+	] as const)('gives the same identity in both node storages for the %s kind of %s', (kind, grammar) => {
+		const object = run({ kind, grammar, storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind, grammar, storage: 'arena', warmupMs: 0, count: 1 });
 		expect(arena.signature).toBe(object.signature);
+	});
+
+	it.each(['object', 'arena'] as const)('reads the leaves of built trees in %s storage', (storage) => {
+		const { facts } = run({ kind: 'built', grammar: 'regex', storage, warmupMs: 0, count: 1 });
+		expect(Number(facts?.['leaves'])).toBeGreaterThan(0);
 	});
 
 	it('times the corpus pipeline again after forced collection only when asked', () => {

@@ -63,24 +63,31 @@ const stringRead = (node, accessor) => {
   }
 };
 
-/** What the built text phases need of the tree at `root`, for `engine` reading `grammar` in `nodeStorage`. */
-export async function builtText(root, grammar, engine, nodeStorage) {
+/** What the built text phases need of the tree at `root`, for `engine` reading `grammar`. */
+export async function builtText(root, grammar, engine) {
   const tools = root + '/packages/tools/dist/';
   const common = root + '/packages/common/dist/';
   const loadNodeModel = await exportOf(tools + 'validate/common.js', 'loadNodeModel');
   const buildFactoryNodeFromReference = await exportOf(tools + 'validate/common.js', 'buildFactoryNodeFromReference');
-  const materialize = await exportOf(tools + 'validate/common.js', nodeStorage === 'arena' ? 'materializeHoldingTree' : 'materialize');
+  const materialize = await exportOf(tools + 'validate/common.js', 'materializeHoldingTree');
   const accessorOf = await (await exportOf(tools + 'validate/common.js', 'loadSlotAccessorOf'))(grammar);
   const kindNameFromId = await (await exportOf(tools + 'validate/common.js', 'loadKindNameFromId'))(grammar);
   const scopeBuilders = await exportOf(common + 'engine-boundary.js', 'scopeBuilders');
-  const storedSlotValues = await exportOf(common + 'utils.js', 'storedSlotValues');
   const treeOf = await exportOf(common + 'tree-token.js', 'treeOf');
   const { loadBuilders } = await import(tools + 'validate/common.js');
   const factoryMap = loadBuilders === undefined ? await exportOf(root + '/packages/' + grammar + '/dist/factories/raw.js', '_factoryMap') : await loadBuilders(grammar);
   const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants } = await loadNodeModel(grammar);
   const artifacts = { factoryMap: scopeBuilders(engine, factoryMap), factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants };
-  const nodesUnder = (value) => storedSlotValues(value).flatMap(([, held]) => (Array.isArray(held) ? held : [held])).filter((held) => held !== null && typeof held === 'object' && typeof held.$type === 'number');
   const accessorsOf = (node) => Object.values(accessorOf(node.$type).accessors ?? {});
+  const readSlot = (node, accessor) => {
+    try {
+      return node[accessor]();
+    } catch {
+      return undefined;
+    }
+  };
+  /** The nodes `node`'s slots hold, as its accessors return them: what a slot stores need not be a node with readers. */
+  const nodesUnder = (node) => accessorsOf(node).flatMap((accessor) => readSlot(node, accessor) ?? []).filter(isNode);
 
   /** `node` rebuilt, else each of its children in turn: each rebuilt tree beside the read node it was built from. */
   const shallow = new Map();
@@ -300,8 +307,8 @@ export async function builtText(root, grammar, engine, nodeStorage) {
 // builtText, then its untimed check over every source and the non-ASCII
 // sources read whole, as every worker that times the built side runs it
 // before its first batch.
-export async function checkedBuiltText(root, grammar, engine, nodeStorage, sources, nonAscii) {
-  const built = await builtText(root, grammar, engine, nodeStorage);
+export async function checkedBuiltText(root, grammar, engine, sources, nonAscii) {
+  const built = await builtText(root, grammar, engine);
   const checked = sources.map((source) => engine.parse(source, { depth: Infinity }));
   const checkedForeign = nonAscii.map((source) => engine.parse(source, { depth: Infinity }));
   const builtCheck = { ascii: built.check(checked), nonAscii: built.check(checkedForeign), shallow: built.shallow(), leafSlots: built.classify([...checked, ...checkedForeign]) };

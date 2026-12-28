@@ -269,9 +269,9 @@ async function builtWorkload(request: WorkloadRequest, engine: Engine): Promise<
 	const sources = corpusEntries(request.grammar).map((entry) => entry.source);
 	const nonAscii = batches.nonAsciiSources(request.grammar, sources);
 	const { checkedBuiltText } = await scriptModule<{
-		checkedBuiltText(root: string, grammar: string, engine: Engine, storage: NodeStorage, sources: readonly string[], nonAscii: readonly string[]): Promise<{ built: unknown }>;
+		checkedBuiltText(root: string, grammar: string, engine: Engine, sources: readonly string[], nonAscii: readonly string[]): Promise<{ built: unknown }>;
 	}>('scripts/ci/paired-refs/built-text.mjs');
-	const { built } = await checkedBuiltText(request.tree, request.grammar, engine, request.storage, sources, nonAscii);
+	const { built } = await checkedBuiltText(request.tree, request.grammar, engine, sources, nonAscii);
 	return {
 		calibrated: true,
 		sample: () => {
