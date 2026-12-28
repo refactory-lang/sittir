@@ -325,6 +325,22 @@ export type LeafStringMap = {
 		| 'use'
 		| 'where'
 		| 'while';
+	[TSKindId.RawStringLiteralContent]: string;
+	[TSKindId.StringContent]: string;
+	[TSKindId.FloatLiteral]: string;
+	[TSKindId.BlockCommentContent]: string;
+	[TSKindId.DocComment]: string;
+	[TSKindId.LineCommentRegular]: string;
+	[TSKindId.TokenRepetitionPatternText]: string;
+	[TSKindId.IntegerLiteralDecimal]: string;
+	[TSKindId.IntegerLiteralHex]: string;
+	[TSKindId.IntegerLiteralBinary]: string;
+	[TSKindId.IntegerLiteralOctal]: string;
+	[TSKindId.StringOpen]: string;
+	[TSKindId.CharLiteralEmpty]: string;
+	[TSKindId.LineCommentExtraSlashes]: string;
+	[TSKindId.Identifier]: string;
+	[TSKindId.BlockCommentRegular]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([

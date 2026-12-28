@@ -326,6 +326,39 @@ export type LeafStringMap = {
 		| 'nuint'
 		| 'void';
 	[TSKindId.BooleanLiteral]: 'true' | 'false';
+	[TSKindId.InterpolationRegularStart]: string;
+	[TSKindId.InterpolationVerbatimStart]: string;
+	[TSKindId.InterpolationRawStart]: string;
+	[TSKindId.InterpolationStartQuote]: string;
+	[TSKindId.InterpolationEndQuote]: string;
+	[TSKindId.InterpolationOpenBrace]: string;
+	[TSKindId.InterpolationCloseBrace]: string;
+	[TSKindId.StringContent]: string;
+	[TSKindId.RawStringStart]: string;
+	[TSKindId.RawStringEnd]: string;
+	[TSKindId.RawStringContent]: string;
+	[TSKindId.StringLiteralContent]: string;
+	[TSKindId.AttributeTargetSpecifier]: string;
+	[TSKindId.TypeParameterConstraintClass]: string;
+	[TSKindId.InterpolationFormatClause]: string;
+	[TSKindId.CharacterLiteralContent]: string;
+	[TSKindId.IntegerLiteralArm1]: string;
+	[TSKindId.IntegerLiteralArm2]: string;
+	[TSKindId.IntegerLiteralArm3]: string;
+	[TSKindId.RealLiteralArm1]: string;
+	[TSKindId.RealLiteralArm2]: string;
+	[TSKindId.RealLiteralArm3]: string;
+	[TSKindId.RealLiteralArm4]: string;
+	[TSKindId.EscapeSequenceArm1]: string;
+	[TSKindId.EscapeSequenceArm2]: string;
+	[TSKindId.EscapeSequenceArm3]: string;
+	[TSKindId.EscapeSequenceArm4]: string;
+	[TSKindId.StringLiteralEncoding]: string;
+	[TSKindId.VerbatimStringLiteral]: string;
+	[TSKindId.RawStringLiteralText]: string;
+	[TSKindId.Identifier]: string;
+	[TSKindId.PreprocIfText2]: string;
+	[TSKindId.PreprocArg]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([

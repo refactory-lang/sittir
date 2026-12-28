@@ -195,6 +195,18 @@ export type LeafStringMap = {
 	[TSKindId.RequiresModifier]: 'transitive' | 'static';
 	[TSKindId.IntegralType]: 'byte' | 'short' | 'int' | 'long' | 'char';
 	[TSKindId.FloatingPointType]: 'float' | 'double';
+	[TSKindId.StringFragment]: string;
+	[TSKindId.DecimalIntegerLiteral]: string;
+	[TSKindId.HexIntegerLiteral]: string;
+	[TSKindId.BinaryIntegerLiteral]: string;
+	[TSKindId.DecimalFloatingPointLiteralPoint]: string;
+	[TSKindId.DecimalFloatingPointLiteralLeadingPoint]: string;
+	[TSKindId.DecimalFloatingPointLiteralScientific]: string;
+	[TSKindId.DecimalFloatingPointLiteralSuffixed]: string;
+	[TSKindId.HexFloatingPointLiteral]: string;
+	[TSKindId.MultilineStringFragment]: string;
+	[TSKindId.Identifier]: string;
+	[TSKindId.TextBlockWhiteSpace]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([

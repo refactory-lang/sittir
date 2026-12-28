@@ -244,6 +244,21 @@ export type LeafStringMap = {
 		| 'never'
 		| 'object'
 		| 'bigint';
+	[TSKindId.TemplateChars]: string;
+	[TSKindId.HtmlComment]: string;
+	[TSKindId.JsxText]: string;
+	[TSKindId.RegexPattern]: string;
+	[TSKindId.UnescapedDoubleStringFragment]: string;
+	[TSKindId.UnescapedSingleStringFragment]: string;
+	[TSKindId.RegexFlags]: string;
+	[TSKindId.NumberHex]: string;
+	[TSKindId.NumberFloatPoint]: string;
+	[TSKindId.NumberFloatLeadingPoint]: string;
+	[TSKindId.NumberFloatScientific]: string;
+	[TSKindId.NumberDecimal]: string;
+	[TSKindId.NumberBinary]: string;
+	[TSKindId.NumberOctal]: string;
+	[TSKindId.Identifier]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([

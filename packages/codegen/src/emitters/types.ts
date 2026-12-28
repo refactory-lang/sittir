@@ -136,13 +136,15 @@ export function emitTypesModules(config: EmitTypesConfig): TypesModules {
 	}
 	lines.item({ kind: 'typeAlias', name: 'LeafScalarMap', exported: true, type: objectType([...scalarEntries].map(([kind, type]) => ({ name: leafMapKey(kind), type }))) });
 
+	const openTextKinds = rankedTextChecks(nodeMap, kindEntries).flatMap(({ kind, pattern }) => (pattern === undefined || tokenTexts.has(kind) || (leafValueMap.get(kind)?.length ?? 0) > 0 ? [] : [kind]));
 	lines.item({
 		kind: 'typeAlias',
 		name: 'LeafStringMap',
 		exported: true,
 		type: objectType([
 			...[...tokenTexts].map(([kind, text]) => ({ name: leafMapKey(kind), type: literalType(text) })),
-			...[...leafValueMap].filter(([, values]) => values.length > 0).map(([kind, values]) => ({ name: leafMapKey(kind), type: stringUnionType(values) }))
+			...[...leafValueMap].filter(([, values]) => values.length > 0).map(([kind, values]) => ({ name: leafMapKey(kind), type: stringUnionType(values) })),
+			...openTextKinds.map((kind) => ({ name: leafMapKey(kind), type: predefinedType('string') }))
 		])
 	});
 

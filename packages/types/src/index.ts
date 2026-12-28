@@ -1238,12 +1238,13 @@ type WidenBranches<T, Scalars, Strings, Depth extends number[], NsMap, Visited e
 			| TagEachArm<T, Scalars, Strings, Depth, NsMap, Visited>
 			| WidenScalarKindId<KindsOf<T>, Scalars>
 			| (IsSingleType<Beside> extends true
-					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
-					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars>>);
+					? WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars, Strings, KindsOf<T>> | LooseOrConfigBag<T, Scalars, Strings, Depth, NsMap, Visited>
+					: ExceptBagsAndArrays<WithNodesOf<BareArmsHeld<T, Scalars, Strings, Depth, NsMap, Visited, Nodes>, Nodes, Scalars, Strings, KindsOf<T>>>);
 
 /** @internal — `V` with only those nodes, config bags and kind ids whose kind is one of `Nodes` ({@link BareNodesAt}),
- *  and only those numbers and booleans that are the literal of one of them. */
-type WithNodesOf<V, Nodes, Scalars> = unknown extends Nodes
+ *  and only those numbers and booleans that are the literal of one of them. Any text at all goes only where one of them,
+ *  or of the slot's own kinds `Own`, is read from a text of its own choosing, such as a name. */
+type WithNodesOf<V, Nodes, Scalars, Strings, Own = never> = unknown extends Nodes
 	? V
 	: V extends { readonly $type: infer K }
 		? K extends Nodes
@@ -1259,7 +1260,13 @@ type WithNodesOf<V, Nodes, Scalars> = unknown extends Nodes
 						? V
 						: never
 					: V
-				: V;
+				: V extends string
+					? string extends V
+						? string extends Strings[Extract<keyof Strings, Nodes | Own>]
+							? V
+							: never
+						: V
+					: V;
 
 /** @internal — the numbers and booleans that stand for a literal of one of the kinds `Kinds`. */
 type ScalarsOfKinds<Kinds, Scalars> = Scalars[Extract<keyof Scalars, Kinds>];
@@ -1301,7 +1308,7 @@ type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Visited
 		: never;
 
 /** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
-type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes, {}> | KindIdsOf<V, Nodes>);
+type ArrayOrItem<V, Nodes> = Extract<V, readonly unknown[]> | (unknown extends Nodes ? never : WithNodesOf<Extract<V, { readonly $type: unknown }>, Nodes, {}, {}> | KindIdsOf<V, Nodes>);
 
 /** @internal — the kind ids in `V` that are among `Nodes`. A plain number is none. */
 type KindIdsOf<V, Nodes> = V extends number ? (number extends V ? never : V extends Nodes ? V : never) : never;

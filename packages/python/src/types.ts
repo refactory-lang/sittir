@@ -176,6 +176,24 @@ export type LeafStringMap = {
 	[TSKindId.IsKeyword]: 'is';
 	[TSKindId.IsNot]: 'is not';
 	[TSKindId.InitUKeyword]: '__init__';
+	[TSKindId.StringFragment]: string;
+	[TSKindId.EscapeInterpolation]: string;
+	[TSKindId.FormatSpecifierText]: string;
+	[TSKindId.TypeConversion]: string;
+	[TSKindId.IntegerHexLong]: string;
+	[TSKindId.IntegerHexPlain]: string;
+	[TSKindId.IntegerOctalLong]: string;
+	[TSKindId.IntegerOctalPlain]: string;
+	[TSKindId.IntegerBinaryLong]: string;
+	[TSKindId.IntegerBinaryPlain]: string;
+	[TSKindId.IntegerDecimalLong]: string;
+	[TSKindId.IntegerDecimalImaginary]: string;
+	[TSKindId.IntegerDecimalPlain]: string;
+	[TSKindId.FloatPoint]: string;
+	[TSKindId.FloatLeadingPoint]: string;
+	[TSKindId.FloatScientific]: string;
+	[TSKindId.Identifier]: string;
+	[TSKindId.LineContinuationNewline]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([
