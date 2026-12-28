@@ -68,7 +68,7 @@ import { omittableWithDefault } from './refine-emit.ts';
 import { BuiltViewTable, leafLiteralLines, patchTwinLines, RECORD_CONSTRUCTION_IMPORTS, RECORD_VIEW_TYPES, recordParts, recordRefusalLines } from './record-construction.ts';
 import { listNests, membershipKindsOf } from './membership.ts';
 import { configKeysOf, configTupleKindAt, elementsSeatOf, emittedElementsSeats, flattenSeatsOf, prefixedKey } from '../compiler/model/sub-factories.ts';
-import { onlyNodeKind, heldSlotOf, chainWrapExpr, needsMoreWhenHeld, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
+import { alwaysHeld, onlyNodeKind, heldSlotOf, chainWrapExpr, needsMoreWhenHeld, readThroughSlots, wrapperChainFor, wrapperChainOfSlot, type WrapperChain } from '../compiler/model/wrapper-chain.ts';
 import { aloneInArray, buildsFromItems, chainReadsAsList, hoistedListKind, holdsOwnKind, itemsWrapped, type HoistedList } from '../compiler/model/held-lists.ts';
 import { splicedDisplayOf, splicedEnvelopeOf } from '../compiler/model/spliced-envelopes.ts';
 import type { CodegenEmitter } from './emitter.ts';
@@ -1123,7 +1123,7 @@ function fieldCarryingBuiltTypeSurface(
 		buildArgs:
 			spreadTarget === null
 				? (forwardedConstruction(node, surface, nodeMap, kindEntries)?.rows.join(' | ') ?? `${branchRows(rowsOf(surface.rowParams))}${arrayArgs(true)}`)
-				: `${rowsOf(surface.rowParams)}${spreadArgs('BuildArgs')}`,
+				: [`${rowsOf(surface.rowParams)}${spreadArgs('BuildArgs')}`, ...openItemsOf(node, nodeMap, kindEntries).flatMap((items) => [items, `[elements: ListItems<${items}>]`])].join(' | '),
 		looseArgs: `${branchRows(rowsOf(surface.rowLooseParams))}${arrayArgs(false)}${spreadArgs('LooseArgs')}`,
 		maxArgs: spreadTarget === null ? surface.arity : undefined
 	};
@@ -1817,6 +1817,19 @@ function refuseOptionDepth(node: FieldCarryingNode | AssembledAlias<FieldCarryin
 	}
 }
 
+function listMayBeLeftOut(node: AssembledNode, nodeMap: NodeMap): boolean {
+	const slot = soleSlotFacts(node, nodeMap)?.slot;
+	const chain = slot === undefined ? undefined : wrapperChainFor(nodeMap, node.kind, slot.name);
+	return chain !== undefined && chainReadsAsList(nodeMap, chain, slot!) && !alwaysHeld(chain, slot!);
+}
+
+const openItemsType = (list: Pick<ReturnType<typeof separatedListSurface>, 'strictElemType'>): string => itemsTypeOf(0, list.strictElemType);
+
+function openItemsOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly string[] {
+	if (!listMayBeLeftOut(node, nodeMap)) return [];
+	return constructorKindsOf(node, nodeMap, kindEntries).flatMap((kind) => (storageNodeOf(kind) instanceof AssembledList ? [openItemsType(separatedListSurface(kind as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries))] : []));
+}
+
 function forwardedConstruction(
 	node: FieldCarryingNode | AssembledAlias<FieldCarryingNode>,
 	surface: FactorySurface,
@@ -1838,10 +1851,11 @@ function forwardedConstruction(
 				: optionsTypeOf(node);
 	const trailingParameter: Parameter | undefined = trailingOptionsType === undefined ? undefined : { label: 'options', optional: true, type: trailingOptionsType };
 	const trailingOptions = trailingParameter === undefined ? undefined : parameterListText([trailingParameter]);
+	const leftOut = listMayBeLeftOut(node, nodeMap);
 	const targets = forwardedKindsOf(node, nodeMap, kindEntries).map((held) => ({
 		held,
-		surface: constructorSurface(held, held, nodeMap, kindEntries),
-		chained: constructorKindsOf(held, nodeMap, kindEntries).map((end) => constructorSurface(held, end, nodeMap, kindEntries))
+		surface: constructorSurface(held, held, nodeMap, kindEntries, leftOut),
+		chained: constructorKindsOf(held, nodeMap, kindEntries).map((end) => constructorSurface(held, end, nodeMap, kindEntries, leftOut))
 	}));
 	const built = targets.every(({ surface: held }) => held !== undefined);
 	const targetParams = targets[0]!.surface?.params;
@@ -1949,12 +1963,12 @@ type ConstructorSurface =
 	  }
 	| undefined;
 
-function constructorSurface(from: AssembledNode, target: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ConstructorSurface {
+function constructorSurface(from: AssembledNode, target: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[], leftOut = false): ConstructorSurface {
 	switch (target.modelType) {
 		case 'alias':
-			return constructorFamilySurface(from, target, target.storageNode.modelType, nodeMap, kindEntries);
+			return constructorFamilySurface(from, target, target.storageNode.modelType, nodeMap, kindEntries, leftOut);
 		default:
-			return constructorFamilySurface(from, target, target.modelType, nodeMap, kindEntries);
+			return constructorFamilySurface(from, target, target.modelType, nodeMap, kindEntries, leftOut);
 	}
 }
 
@@ -1983,23 +1997,26 @@ function constructorFamilySurface(
 	target: AssembledNode,
 	family: Exclude<ModelType, 'alias'>,
 	nodeMap: NodeMap,
-	kindEntries: readonly KindEnumEntry[]
+	kindEntries: readonly KindEnumEntry[],
+	leftOut: boolean
 ): ConstructorSurface {
 	const plain = (params: readonly Parameter[]): readonly RefusingParams[] => [plainParams(params)];
 	switch (family) {
 		case 'list': {
 			const list = separatedListSurface(target as AssembledList | AssembledAlias<AssembledList>, nodeMap, kindEntries);
 			const refused = refusedWordsAt(target, canonicalSeparatedListField(storageNodeOf(target) as AssembledList), nodeMap, kindEntries);
-			const forms = [
-				{ params: [{ label: 'elements', rest: true, type: list.itemsType }], declared: refusingParam('elements', list.itemsType, { rest: true, ...refused }) },
-				{ params: [{ label: 'elements', type: `ListItems<${list.itemsType}>` }], declared: refusingParam('elements', `ListItems<${list.itemsType}>`, refused) }
+			const formsOf = (items: string) => [
+				{ params: [{ label: 'elements', rest: true, type: items }], declared: refusingParam('elements', items, { rest: true, ...refused }) },
+				{ params: [{ label: 'elements', type: `ListItems<${items}>` }], declared: refusingParam('elements', `ListItems<${items}>`, refused) }
 			];
+			const forms = formsOf(list.itemsType);
+			const open = leftOut ? formsOf(openItemsType(list)) : [];
 			return list.optionsType === undefined
-				? { params: forms[0]!.params, paramsOverloads: forms.map(({ params }) => ({ params })), declarations: forms.map(({ declared }) => declared) }
+				? { params: forms[0]!.params, paramsOverloads: [...forms, ...open].map(({ params }) => ({ params })), declarations: [...forms, ...open].map(({ declared }) => declared) }
 				: {
 						params: forms[0]!.params,
-						paramsOverloads: forms.flatMap(({ params }) => [{ params: withLeadingOptions(list.optionsType!, params), optionsParam: true as const }, { params }]),
-						declarations: forms.flatMap(({ declared }) => [ledByOptions(list.optionsType!, declared), declared])
+						paramsOverloads: [...forms.flatMap(({ params }) => [{ params: withLeadingOptions(list.optionsType!, params), optionsParam: true as const }, { params }]), ...open.map(({ params }) => ({ params }))],
+						declarations: [...forms.flatMap(({ declared }) => [ledByOptions(list.optionsType!, declared), declared]), ...open.map(({ declared }) => declared)]
 					};
 		}
 		case 'envelope':
@@ -2637,6 +2654,7 @@ function fieldCarryingFactoryText(
 			? prebuiltKinds.map((kind) => `${givenType} === (${factoryTypeDiscriminant(kind, nodeMap, kindEntries)})`).join(' || ')
 			: `typeof ${givenType} === 'number'`;
 		const prebuiltCheck = `(${prebuiltTest})`;
+		const absentTest = surface.singleField !== undefined && !isRequired(surface.singleField) && listMayBeLeftOut(node, nodeMap) ? '(args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0))' : 'args[0] === undefined';
 		const returnOf = (declared: RefusingParams): string => forwardedFoldType(node, declared, nodeMap, kindEntries) ?? `ReturnType<typeof _${fn}>`;
 		const wrapper = [
 			...[...emptyOverloads(ctx, node.kind), ...forwarded.overloads.flatMap((declared) => declaredOverload(declared, returnOf(declared)))].map(overloadText),
@@ -2658,8 +2676,8 @@ function fieldCarryingFactoryText(
 				);
 			}
 			wrapper.push(
-				`  if (args[0] === undefined) {`,
-				`    return _${fn}(args[0] as unknown as Parameters<typeof _${fn}>[0], args[1] as never);`,
+				`  if (${absentTest}) {`,
+				`    return _${fn}(undefined as unknown as Parameters<typeof _${fn}>[0], args[1] as never);`,
 				`  }`
 			);
 			wrapper.push(
@@ -2683,8 +2701,8 @@ function fieldCarryingFactoryText(
 				wrapper.push(`  if (args.length === 0 || args[0] === undefined) {`, `    return _${fn}(${targetBuilt(omittedInputArgs)} as Parameters<typeof _${fn}>[0]);`, `  }`);
 			}
 			wrapper.push(
-				`  if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {`,
-				`    return _${fn}(args[0] as Parameters<typeof _${fn}>[0]);`,
+				`  if (args.length === 0 || (args.length === 1 && ${absentTest})) {`,
+				`    return _${fn}(undefined as unknown as Parameters<typeof _${fn}>[0]);`,
 				`  }`,
 				`  const built =`,
 				`    typeof args[0] === 'object' && args[0] !== null &&`,

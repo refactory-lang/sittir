@@ -7561,7 +7561,11 @@ The hops after `from` whose node can stand for the whole value given to a chain:
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::hoistedCardinality`
 
-The required, multiple and non-empty facts of a hoisted slot: required when the holder slot and every wrapper slot are, multiple when the slot or any hop holds a list, non-empty by the slot itself when it is a list, else by the chain's last slot.
+The required, multiple and non-empty facts of a hoisted slot: required when the holder slot and every wrapper slot are (`alwaysHeld`), multiple when the slot or any hop holds a list, non-empty when it is required and the list, which is the slot itself or the chain's last slot, is. An optional wrapper around a list that is never empty is a list that may be empty, as `combineMultiplicity` folds an optional over a non-empty repeat inside one rule.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::alwaysHeld`
+
+Whether the holder slot and every wrapper slot on the chain is required, so that the chain's list stands in every node of the holder. Where it is not, a list the chain holds reads as the empty list, its read type and its input type admit an empty array, and a strict builder that forwards to it takes one.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 

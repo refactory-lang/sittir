@@ -18,7 +18,7 @@ export function hoistRead(first: unknown, through: HoistedReader, list: boolean)
 	const held = typeof first === 'object' && first !== null;
 	if (held && reads.has(first)) return reads.get(first);
 	const read = hoistThrough(first, through);
-	const result = list && first !== undefined && first !== null && (read === undefined || read === null) ? EMPTY : read;
+	const result = list && (read === undefined || read === null) ? EMPTY : read;
 	if (held) reads.set(first, result);
 	return result;
 }

@@ -1881,7 +1881,7 @@ The end of a hoisted read at a list view: a frozen copy of the list's stored ele
 
 ### `packages/common/src/hoist-read.ts::hoistRead`
 
-The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A present holder whose list chain reads nothing reads as empty. The result is cached by the stored wrapper, so repeated reads return one value.
+The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A chain that reads as a list (`list`) reads as the empty list where it holds nothing, whether a wrapper on it is empty or the first one is absent. The result is cached by the stored wrapper, so repeated reads return one value.
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 

@@ -940,7 +940,9 @@ export type ArrayArgs<Args extends readonly unknown[]> = Extract<Args, readonly 
 
 type ClearingSetter<Cleared, Result> = Cleared extends true ? (items: readonly []) => Result : unknown;
 
-type OpenItemsSetter<Of, K, Cleared, Result> = Cleared extends true ? <const A extends ListItems<PlacedItems<Of, K>>>(items: [] extends A ? A : never) => Result : unknown;
+type OpenItemsSetter<Of, K, Cleared, Result> = Cleared extends true
+	? (<const A extends ListItems<PlacedItems<Of, K>>>(items: [] extends A ? A : never) => Result) & (<const A extends PlacedItems<Of, K>>(...items: [] extends A ? A : never) => Result)
+	: unknown;
 
 type ItemsSetter<Self, Of, K extends keyof SlotHintsOf<Of>, Args extends readonly unknown[], ByBound, Reflect extends boolean> = <const A extends Args>(
 	...args: RefusingInput<A, Args>
@@ -969,10 +971,12 @@ type ResolveInput<V, ByBound> =
 		: never;
 type BoundFormOf<Self, ByBound> = Self extends { readonly $type: infer T } ? (T extends keyof ByBound ? ByBound[T] : Self) : Self;
 type DraftTrivia<Self, ByBound> = Self extends { readonly $trivia: TriviaSetter<any, infer Trivia> } ? TriviaSetter<BoundFormOf<Self, ByBound>, Trivia> : never;
+type LeftOutRead<Self, K> = K extends keyof Self ? (Self[K] extends () => infer R ? (undefined extends R ? undefined : [Extract<R, readonly unknown[]>] extends [never] ? undefined : readonly []) : undefined) : undefined;
+type SetRead<Self, K, V, ByBound> = undefined extends V ? ResolveInput<Exclude<V, undefined>, ByBound> | LeftOutRead<BoundFormOf<Self, ByBound>, K> : ResolveInput<V, ByBound>;
 export type WithSlot<Self, K extends PropertyKey, V, ByBound> = Remap<Self, K | ClearedBy<Self, K> | '$with' | '$trivia' | '$query' | '$snapshot'> & {
-	[P in K]: () => ResolveInput<V, ByBound>;
+	[P in K]: () => SetRead<Self, P, V, ByBound>;
 } & {
-	readonly [P in ClearedBy<Self, K>]: () => undefined;
+	readonly [P in ClearedBy<Self, K>]: () => LeftOutRead<BoundFormOf<Self, ByBound>, P>;
 } & {
 	readonly $trivia: DraftTrivia<Self, ByBound>;
 	readonly $with: WithOf<WithSlot<Self, K, V, ByBound>, ByBound>;

@@ -4152,11 +4152,7 @@ export interface CatchFormalParameter {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly type: SlotHint<NonNullable<T.CatchFormalParameter.Config>['type']>;
 		readonly name: SlotHint<NonNullable<T.CatchFormalParameter.Config>['name']>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.CatchFormalParameter.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.CatchFormalParameter['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.CatchFormalParameter.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.CatchFormalParameter.LooseConfig['modifiers'], _N21, never>;
 			readonly dimensions: PlacedHint<T.CatchFormalParameter.LooseConfig['dimensions'], never, never>;
@@ -4169,7 +4165,7 @@ export interface CatchFormalParameter {
 	readonly modifiers: () => Modifiers | undefined;
 	readonly type: () => CatchType;
 	readonly name: () => Identifier | TSKindId.UnderscorePattern;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 }
 
 export interface FinallyClause {
@@ -4698,11 +4694,7 @@ export interface ElementValueArrayInitializer {
 		readonly element_values: _N5;
 	};
 	readonly __slotHints__?: {
-		readonly elementValues: SlotHint<
-			| Exclude<NonNullable<T.ElementValues>, readonly unknown[]>
-			| ReturnType<T.ElementValueArrayInitializer['elementValues']>,
-			true
-		>;
+		readonly elementValues: SlotHint<NonNullable<T.ElementValues>, true>;
 		readonly $placed: {
 			readonly elementValues: PlacedHint<T.ElementValueArrayInitializer.LooseConfig['elementValues'], _N5, _N5>;
 		};
@@ -4716,9 +4708,7 @@ export interface ElementValueArrayInitializer {
 			readonly elementValues: ListSlotHint<T.ElementValues.BuildArgs, true>;
 		};
 	};
-	readonly elementValues: () =>
-		| NonEmptyArray<Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation>
-		| undefined;
+	readonly elementValues: () => readonly (Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation)[];
 }
 
 export interface ModuleDeclaration {
@@ -5058,11 +5048,7 @@ export interface EnumDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly implements: SlotHint<
-			| Exclude<NonNullable<T.EnumDeclaration.Config>['implements'], readonly unknown[]>
-			| ReturnType<T.EnumDeclaration['implements']>,
-			true
-		>;
+		readonly implements: SlotHint<NonNullable<T.EnumDeclaration.Config>['implements'], true>;
 		readonly body: SlotHint<T.EnumBody>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.EnumDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -5075,7 +5061,7 @@ export interface EnumDeclaration {
 	};
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
-	readonly implements: () => NonEmptyArray<Type> | undefined;
+	readonly implements: () => readonly Type[];
 	readonly body: () => EnumBody;
 }
 
@@ -5117,11 +5103,7 @@ export interface EnumBody {
 		readonly enum_body_declarations: _N11;
 	};
 	readonly __slotHints__?: {
-		readonly enumConstants: SlotHint<
-			| Exclude<NonNullable<T.EnumBody.Config>['enumConstants'], readonly unknown[]>
-			| ReturnType<T.EnumBody['enumConstants']>,
-			true
-		>;
+		readonly enumConstants: SlotHint<NonNullable<T.EnumBody.Config>['enumConstants'], true>;
 		readonly enumBodyDeclarations: SlotHint<T.EnumBodyDeclarations, true>;
 		readonly $placed: {
 			readonly enumConstants: PlacedHint<T.EnumBody.LooseConfig['enumConstants'], never, never>;
@@ -5132,7 +5114,7 @@ export interface EnumBody {
 			readonly enumBodyDeclarations: ListSlotHint<T.EnumBodyDeclarations.BuildArgs, true>;
 		};
 	};
-	readonly enumConstants: () => NonEmptyArray<EnumConstant> | undefined;
+	readonly enumConstants: () => readonly EnumConstant[];
 	readonly enumBodyDeclarations: () => EnumBodyDeclarations | undefined;
 }
 
@@ -5463,22 +5445,10 @@ export interface ClassDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.ClassDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.ClassDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.ClassDeclaration.Config>['typeParameters'], true>;
 		readonly extends: SlotHint<NonNullable<T.ClassDeclaration.Config>['extends'], true>;
-		readonly implements: SlotHint<
-			| Exclude<NonNullable<T.ClassDeclaration.Config>['implements'], readonly unknown[]>
-			| ReturnType<T.ClassDeclaration['implements']>,
-			true
-		>;
-		readonly permitting: SlotHint<
-			| Exclude<NonNullable<T.ClassDeclaration.Config>['permitting'], readonly unknown[]>
-			| ReturnType<T.ClassDeclaration['permitting']>,
-			true
-		>;
+		readonly implements: SlotHint<NonNullable<T.ClassDeclaration.Config>['implements'], true>;
+		readonly permitting: SlotHint<NonNullable<T.ClassDeclaration.Config>['permitting'], true>;
 		readonly body: SlotHint<NonNullable<T.ClassDeclaration.Config>['body']>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.ClassDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -5498,10 +5468,10 @@ export interface ClassDeclaration {
 	};
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly extends: () => Type | undefined;
-	readonly implements: () => NonEmptyArray<Type> | undefined;
-	readonly permitting: () => NonEmptyArray<Type> | undefined;
+	readonly implements: () => readonly Type[];
+	readonly permitting: () => readonly Type[];
 	readonly body: () => readonly (
 		| FieldDeclaration
 		| RecordDeclaration
@@ -5690,11 +5660,7 @@ export interface TypeParameter {
 	readonly __slotHints__?: {
 		readonly attributes: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly bounds: SlotHint<
-			| Exclude<NonNullable<T.TypeParameter.Config>['bounds'], readonly unknown[]>
-			| ReturnType<T.TypeParameter['bounds']>,
-			true
-		>;
+		readonly bounds: SlotHint<NonNullable<T.TypeParameter.Config>['bounds'], true>;
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.TypeParameter.LooseConfig['attributes'], never, never>;
 			readonly bounds: PlacedHint<T.TypeParameter.LooseConfig['bounds'], _N10, _N10>;
@@ -5705,7 +5671,7 @@ export interface TypeParameter {
 	};
 	readonly attributes: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly name: () => Identifier;
-	readonly bounds: () => NonEmptyArray<Type> | undefined;
+	readonly bounds: () => readonly Type[];
 }
 
 export interface TypeBound {
@@ -6123,18 +6089,10 @@ export interface ConstructorDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.ConstructorDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['typeParameters'], true>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['parameters']>;
-		readonly thrown: SlotHint<
-			| Exclude<NonNullable<T.ConstructorDeclaration.Config>['thrown'], readonly unknown[]>
-			| ReturnType<T.ConstructorDeclaration['thrown']>,
-			true
-		>;
+		readonly thrown: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['thrown'], true>;
 		readonly body: SlotHint<NonNullable<T.ConstructorDeclaration.Config>['body']>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.ConstructorDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -6152,10 +6110,10 @@ export interface ConstructorDeclaration {
 		};
 	};
 	readonly modifiers: () => Modifiers | undefined;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly name: () => Identifier;
 	readonly parameters: () => FormalParametersElements | FormalParametersElementsReceiver | readonly never[] | undefined;
-	readonly thrown: () => NonEmptyArray<Type> | undefined;
+	readonly thrown: () => readonly Type[];
 	readonly body: () => readonly (ExplicitConstructorInvocation | Statement)[];
 }
 
@@ -6433,17 +6391,9 @@ export interface RecordDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.RecordDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.RecordDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.RecordDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.RecordDeclaration.Config>['parameters']>;
-		readonly implements: SlotHint<
-			| Exclude<NonNullable<T.RecordDeclaration.Config>['implements'], readonly unknown[]>
-			| ReturnType<T.RecordDeclaration['implements']>,
-			true
-		>;
+		readonly implements: SlotHint<NonNullable<T.RecordDeclaration.Config>['implements'], true>;
 		readonly body: SlotHint<NonNullable<T.RecordDeclaration.Config>['body']>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.RecordDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -6462,9 +6412,9 @@ export interface RecordDeclaration {
 	};
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly parameters: () => FormalParametersElements | readonly never[] | undefined;
-	readonly implements: () => NonEmptyArray<Type> | undefined;
+	readonly implements: () => readonly Type[];
 	readonly body: () => readonly (
 		| FieldDeclaration
 		| RecordDeclaration
@@ -6741,11 +6691,7 @@ export interface AnnotationTypeElementDeclaration {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly returnType: SlotHint<NonNullable<T.AnnotationTypeElementDeclaration.Config>['returnType']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.AnnotationTypeElementDeclaration.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.AnnotationTypeElementDeclaration['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.AnnotationTypeElementDeclaration.Config>['dimensions'], true>;
 		readonly defaultValue: SlotHint<NonNullable<T.AnnotationTypeElementDeclaration.Config>['defaultValue'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.AnnotationTypeElementDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -6761,7 +6707,7 @@ export interface AnnotationTypeElementDeclaration {
 	readonly modifiers: () => Modifiers | undefined;
 	readonly returnType: () => UnannotatedType;
 	readonly name: () => Identifier;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 	readonly defaultValue: () => Expression | ElementValueArrayInitializer | MarkerAnnotation | Annotation | undefined;
 }
 
@@ -6899,21 +6845,9 @@ export interface InterfaceDeclaration {
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.InterfaceDeclaration['typeParameters']>,
-			true
-		>;
-		readonly extends: SlotHint<
-			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['extends'], readonly unknown[]>
-			| ReturnType<T.InterfaceDeclaration['extends']>,
-			true
-		>;
-		readonly permitting: SlotHint<
-			| Exclude<NonNullable<T.InterfaceDeclaration.Config>['permitting'], readonly unknown[]>
-			| ReturnType<T.InterfaceDeclaration['permitting']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['typeParameters'], true>;
+		readonly extends: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['extends'], true>;
+		readonly permitting: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['permitting'], true>;
 		readonly body: SlotHint<NonNullable<T.InterfaceDeclaration.Config>['body']>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.InterfaceDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -6932,9 +6866,9 @@ export interface InterfaceDeclaration {
 	};
 	readonly modifiers: () => Modifiers | undefined;
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
-	readonly extends: () => NonEmptyArray<Type> | undefined;
-	readonly permitting: () => NonEmptyArray<Type> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
+	readonly extends: () => readonly Type[];
+	readonly permitting: () => readonly Type[];
 	readonly body: () => readonly (
 		| ConstantDeclaration
 		| EnumDeclaration
@@ -7185,11 +7119,7 @@ export interface VariableDeclarator {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<NonNullable<T.VariableDeclarator.Config>['name']>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.VariableDeclarator.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.VariableDeclarator['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.VariableDeclarator.Config>['dimensions'], true>;
 		readonly value: SlotHint<NonNullable<T.VariableDeclarator.Config>['value'], true>;
 		readonly $placed: {
 			readonly dimensions: PlacedHint<T.VariableDeclarator.LooseConfig['dimensions'], never, never>;
@@ -7201,7 +7131,7 @@ export interface VariableDeclarator {
 		};
 	};
 	readonly name: () => Identifier | TSKindId.UnderscorePattern;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 	readonly value: () => Expression | ArrayInitializer | undefined;
 }
 
@@ -7237,11 +7167,7 @@ export interface ArrayInitializer {
 		readonly variable_initializers: _N5;
 	};
 	readonly __slotHints__?: {
-		readonly variableInitializers: SlotHint<
-			| Exclude<NonNullable<T.VariableInitializers>, readonly unknown[]>
-			| ReturnType<T.ArrayInitializer['variableInitializers']>,
-			true
-		>;
+		readonly variableInitializers: SlotHint<NonNullable<T.VariableInitializers>, true>;
 		readonly $placed: {
 			readonly variableInitializers: PlacedHint<T.ArrayInitializer.LooseConfig['variableInitializers'], _N5, _N5>;
 		};
@@ -7255,7 +7181,7 @@ export interface ArrayInitializer {
 			readonly variableInitializers: ListSlotHint<T.VariableInitializers.BuildArgs, true>;
 		};
 	};
-	readonly variableInitializers: () => NonEmptyArray<Expression | ArrayInitializer> | undefined;
+	readonly variableInitializers: () => readonly (Expression | ArrayInitializer)[];
 }
 
 export interface AnnotatedType {
@@ -7552,11 +7478,7 @@ export interface FormalParameter {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly type: SlotHint<NonNullable<T.FormalParameter.Config>['type']>;
 		readonly name: SlotHint<NonNullable<T.FormalParameter.Config>['name']>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.FormalParameter.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.FormalParameter['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.FormalParameter.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.FormalParameter.LooseConfig['modifiers'], _N21, never>;
 			readonly dimensions: PlacedHint<T.FormalParameter.LooseConfig['dimensions'], never, never>;
@@ -7569,7 +7491,7 @@ export interface FormalParameter {
 	readonly modifiers: () => Modifiers | undefined;
 	readonly type: () => UnannotatedType;
 	readonly name: () => Identifier | TSKindId.UnderscorePattern;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 }
 
 export interface ReceiverParameter {
@@ -7974,25 +7896,13 @@ export interface MethodDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.MethodDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
 		readonly attributes: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly returnType: SlotHint<NonNullable<T.MethodDeclaration.Config>['returnType']>;
 		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.MethodDeclaration.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.MethodDeclaration['dimensions']>,
-			true
-		>;
-		readonly thrown: SlotHint<
-			| Exclude<NonNullable<T.MethodDeclaration.Config>['thrown'], readonly unknown[]>
-			| ReturnType<T.MethodDeclaration['thrown']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.MethodDeclaration.Config>['dimensions'], true>;
+		readonly thrown: SlotHint<NonNullable<T.MethodDeclaration.Config>['thrown'], true>;
 		readonly body: SlotHint<T.Block, true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.MethodDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -8013,13 +7923,13 @@ export interface MethodDeclaration {
 		};
 	};
 	readonly modifiers: () => Modifiers | undefined;
-	readonly typeParameters: () => NonEmptyArray<TypeParameter> | undefined;
+	readonly typeParameters: () => readonly TypeParameter[];
 	readonly attributes: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly returnType: () => UnannotatedType | TSKindId.VoidType;
 	readonly name: () => Identifier;
 	readonly parameters: () => FormalParametersElements | FormalParametersElementsReceiver | readonly never[] | undefined;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
-	readonly thrown: () => NonEmptyArray<Type> | undefined;
+	readonly dimensions: () => readonly Dimension[];
+	readonly thrown: () => readonly Type[];
 	readonly body: () => Block | undefined;
 }
 
@@ -8601,11 +8511,7 @@ export interface EnhancedForVariable {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly type: SlotHint<NonNullable<T.EnhancedForVariable.Config>['type']>;
 		readonly name: SlotHint<NonNullable<T.EnhancedForVariable.Config>['name']>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.EnhancedForVariable.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.EnhancedForVariable['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.EnhancedForVariable.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.EnhancedForVariable.LooseConfig['modifiers'], _N21, never>;
 			readonly dimensions: PlacedHint<T.EnhancedForVariable.LooseConfig['dimensions'], never, never>;
@@ -8618,7 +8524,7 @@ export interface EnhancedForVariable {
 	readonly modifiers: () => Modifiers | undefined;
 	readonly type: () => UnannotatedType;
 	readonly name: () => Identifier | TSKindId.UnderscorePattern;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 }
 
 export interface IntersectionType {
@@ -8780,11 +8686,7 @@ export interface ArrayCreationExpressionSized {
 		readonly attributes: SlotHint<(T.MarkerAnnotation | T.Annotation)[], true, true>;
 		readonly type: SlotHint<NonNullable<T.ArrayCreationExpressionSized.Config>['type']>;
 		readonly lengths: SlotHint<NonEmptyArray<T.DimensionsExpr>, false, true>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.ArrayCreationExpressionSized.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.ArrayCreationExpressionSized['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.ArrayCreationExpressionSized.Config>['dimensions'], true>;
 		readonly $placed: {
 			readonly attributes: PlacedHint<T.ArrayCreationExpressionSized.LooseConfig['attributes'], never, never>;
 			readonly dimensions: PlacedHint<T.ArrayCreationExpressionSized.LooseConfig['dimensions'], never, never>;
@@ -8796,7 +8698,7 @@ export interface ArrayCreationExpressionSized {
 	readonly attributes: () => readonly (MarkerAnnotation | Annotation)[];
 	readonly type: () => SimpleType;
 	readonly lengths: () => NonEmptyArray<DimensionsExpr>;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 }
 
 export interface ArrayCreationExpressionInitialized {
@@ -9650,11 +9552,7 @@ export interface ResourceDeclaration {
 		readonly modifiers: SlotHint<T.Modifiers, true>;
 		readonly type: SlotHint<NonNullable<T.ResourceDeclaration.Config>['type']>;
 		readonly name: SlotHint<NonNullable<T.ResourceDeclaration.Config>['name']>;
-		readonly dimensions: SlotHint<
-			| Exclude<NonNullable<T.ResourceDeclaration.Config>['dimensions'], readonly unknown[]>
-			| ReturnType<T.ResourceDeclaration['dimensions']>,
-			true
-		>;
+		readonly dimensions: SlotHint<NonNullable<T.ResourceDeclaration.Config>['dimensions'], true>;
 		readonly value: SlotHint<NonNullable<T.ResourceDeclaration.Config>['value']>;
 		readonly $placed: {
 			readonly modifiers: PlacedHint<T.ResourceDeclaration.LooseConfig['modifiers'], _N21, never>;
@@ -9669,7 +9567,7 @@ export interface ResourceDeclaration {
 	readonly modifiers: () => Modifiers | undefined;
 	readonly type: () => UnannotatedType;
 	readonly name: () => Identifier | TSKindId.UnderscorePattern;
-	readonly dimensions: () => NonEmptyArray<Dimension> | undefined;
+	readonly dimensions: () => readonly Dimension[];
 	readonly value: () => Expression;
 }
 
@@ -9993,11 +9891,7 @@ export interface FormalParametersElementsReceiver {
 	readonly __slotHints__?: {
 		readonly receiver: SlotHint<T.ReceiverParameter>;
 		readonly formalParametersElementsReceiverGroup: SlotHint<
-			| Exclude<
-					NonNullable<T.FormalParametersElementsReceiver.Config>['formalParametersElementsReceiverGroup'],
-					readonly unknown[]
-			  >
-			| ReturnType<T.FormalParametersElementsReceiver['formalParametersElementsReceiverGroup']>,
+			NonNullable<T.FormalParametersElementsReceiver.Config>['formalParametersElementsReceiverGroup'],
 			true
 		>;
 		readonly $placed: {
@@ -10016,7 +9910,7 @@ export interface FormalParametersElementsReceiver {
 		};
 	};
 	readonly receiver: () => ReceiverParameter;
-	readonly formalParametersElementsReceiverGroup: () => NonEmptyArray<FormalParameter | SpreadParameter> | undefined;
+	readonly formalParametersElementsReceiverGroup: () => readonly (FormalParameter | SpreadParameter)[];
 }
 
 export interface FormalParametersElementsReceiverGroup {
@@ -19671,7 +19565,11 @@ export namespace ElementValueArrayInitializer {
 	}
 	export type Loose = LooseFor<TSKindId.ElementValueArrayInitializer>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ElementValueArrayInitializer>;
-	export type BuildArgs = [value?: Admit<T.ElementValues>] | T.ElementValues.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ElementValues>]
+		| T.ElementValues.BuildArgs
+		| Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>[]
+		| [elements: ListItems<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>[]>];
 	export type LooseArgs = [value?: T.ElementValueArrayInitializer.Loose] | T.ElementValues.LooseArgs;
 	export type Kind = TSKindId.ElementValueArrayInitializer;
 }
@@ -20962,7 +20860,11 @@ export namespace ArrayInitializer {
 	}
 	export type Loose = LooseFor<TSKindId.ArrayInitializer>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ArrayInitializer>;
-	export type BuildArgs = [value?: Admit<T.VariableInitializers>] | T.VariableInitializers.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.VariableInitializers>]
+		| T.VariableInitializers.BuildArgs
+		| Admit<T.Expression | T.ArrayInitializer>[]
+		| [elements: ListItems<Admit<T.Expression | T.ArrayInitializer>[]>];
 	export type LooseArgs = [value?: T.ArrayInitializer.Loose] | T.VariableInitializers.LooseArgs;
 	export type Kind = TSKindId.ArrayInitializer;
 }
@@ -23548,7 +23450,7 @@ export namespace EmptyReturnStatement {
 
 export interface EmptyElementValueArrayInitializer extends ElementValueArrayInitializer.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elementValues: ElementValueArrayInitializer.Bound['elementValues'] & (() => undefined);
+	readonly elementValues: ElementValueArrayInitializer.Bound['elementValues'] & (() => readonly []);
 }
 
 export namespace EmptyElementValueArrayInitializer {
@@ -23571,7 +23473,7 @@ export namespace EmptyModuleBody {
 
 export interface EmptyEnumBody extends EnumBody.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly enumConstants: EnumBody.Bound['enumConstants'] & (() => undefined);
+	readonly enumConstants: EnumBody.Bound['enumConstants'] & (() => readonly []);
 	readonly enumBodyDeclarations: EnumBody.Bound['enumBodyDeclarations'] & (() => undefined);
 }
 
@@ -23627,7 +23529,7 @@ export namespace EmptyInterfaceBody {
 
 export interface EmptyArrayInitializer extends ArrayInitializer.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly variableInitializers: ArrayInitializer.Bound['variableInitializers'] & (() => undefined);
+	readonly variableInitializers: ArrayInitializer.Bound['variableInitializers'] & (() => readonly []);
 }
 
 export namespace EmptyArrayInitializer {

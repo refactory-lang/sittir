@@ -461,8 +461,11 @@ export function buildString<V extends ListItems<NonEmptyArgs<Admit<T.StringConte
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildString>;
 export function buildString(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildString(args[0] as Parameters<typeof _buildString>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildString(undefined as unknown as Parameters<typeof _buildString>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -577,8 +580,11 @@ export function buildImmediateString<V extends ListItems<NonEmptyArgs<Admit<T.St
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImmediateString>;
 export function buildImmediateString(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildImmediateString(args[0] as Parameters<typeof _buildImmediateString>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildImmediateString(undefined as unknown as Parameters<typeof _buildImmediateString>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&

@@ -5347,7 +5347,7 @@ export function buildFinallyClause(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildFinallyClause(args[0] as Parameters<typeof _buildFinallyClause>[0]);
+		return _buildFinallyClause(undefined as unknown as Parameters<typeof _buildFinallyClause>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -5816,7 +5816,7 @@ export function buildResourceSpecification<V extends ListItems<NonEmptyArgs<Admi
 ): ReturnType<typeof _buildResourceSpecification>;
 export function buildResourceSpecification(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildResourceSpecification(args[0] as Parameters<typeof _buildResourceSpecification>[0]);
+		return _buildResourceSpecification(undefined as unknown as Parameters<typeof _buildResourceSpecification>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -6985,9 +6985,24 @@ export function buildElementValueArrayInitializer<
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ElementValues, 'items'>>
 ): ReturnType<typeof _buildElementValueArrayInitializer>;
+export function buildElementValueArrayInitializer<
+	A extends Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>[]
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValueArrayInitializer>;
+export function buildElementValueArrayInitializer<
+	V extends ListItems<Admit<T.Expression | T.ElementValueArrayInitializer | T.MarkerAnnotation | T.Annotation>[]>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ElementValues, 'items'>>
+): ReturnType<typeof _buildElementValueArrayInitializer>;
 export function buildElementValueArrayInitializer(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildElementValueArrayInitializer(args[0] as Parameters<typeof _buildElementValueArrayInitializer>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildElementValueArrayInitializer(
+			undefined as unknown as Parameters<typeof _buildElementValueArrayInitializer>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -9833,7 +9848,7 @@ export function buildSuperInterfaces<V extends ListItems<NonEmptyArgs<Admit<T.Ty
 ): ReturnType<typeof _buildSuperInterfaces>;
 export function buildSuperInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuperInterfaces(args[0] as Parameters<typeof _buildSuperInterfaces>[0]);
+		return _buildSuperInterfaces(undefined as unknown as Parameters<typeof _buildSuperInterfaces>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -9985,7 +10000,7 @@ export function buildPermits<V extends ListItems<NonEmptyArgs<Admit<T.Type>>>>(
 ): ReturnType<typeof _buildPermits>;
 export function buildPermits(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPermits(args[0] as Parameters<typeof _buildPermits>[0]);
+		return _buildPermits(undefined as unknown as Parameters<typeof _buildPermits>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -10227,7 +10242,7 @@ export function buildStaticInitializer(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildStaticInitializer(args[0] as Parameters<typeof _buildStaticInitializer>[0]);
+		return _buildStaticInitializer(undefined as unknown as Parameters<typeof _buildStaticInitializer>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -12689,7 +12704,7 @@ export function buildExtendsInterfaces<V extends ListItems<NonEmptyArgs<Admit<T.
 ): ReturnType<typeof _buildExtendsInterfaces>;
 export function buildExtendsInterfaces(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildExtendsInterfaces(args[0] as Parameters<typeof _buildExtendsInterfaces>[0]);
+		return _buildExtendsInterfaces(undefined as unknown as Parameters<typeof _buildExtendsInterfaces>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -13260,9 +13275,18 @@ export function buildArrayInitializer<V extends ListItems<NonEmptyArgs<Admit<T.E
 export function buildArrayInitializer<V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.ArrayInitializer>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableInitializers, 'items'>>
 ): ReturnType<typeof _buildArrayInitializer>;
+export function buildArrayInitializer<A extends Admit<T.Expression | T.ArrayInitializer>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.VariableInitializers, 'items'>>
+): ReturnType<typeof _buildArrayInitializer>;
+export function buildArrayInitializer<V extends ListItems<Admit<T.Expression | T.ArrayInitializer>[]>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.VariableInitializers, 'items'>>
+): ReturnType<typeof _buildArrayInitializer>;
 export function buildArrayInitializer(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArrayInitializer(args[0] as Parameters<typeof _buildArrayInitializer>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArrayInitializer(undefined as unknown as Parameters<typeof _buildArrayInitializer>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -22406,7 +22430,7 @@ export function buildFormalParametersElementsReceiverGroup<
 export function buildFormalParametersElementsReceiverGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
 		return _buildFormalParametersElementsReceiverGroup(
-			args[0] as Parameters<typeof _buildFormalParametersElementsReceiverGroup>[0]
+			undefined as unknown as Parameters<typeof _buildFormalParametersElementsReceiverGroup>[0]
 		);
 	}
 	const built =
