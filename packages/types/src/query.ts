@@ -122,8 +122,9 @@ export interface SlotRef<F extends string = never, Item = never> extends TextRef
 	 * Holds when the slot has an item, or, given `condition`, when one item meets all of it. `p.ps.some(a).and(p.ps.some(b))` can
 	 * be met by two items; `p.ps.some((p) => a(p).and(b(p)))` asks for one that meets both.
 	 *
-	 * @param condition - Records the condition on an item. It can read a slot that any kind the item can be has. On an item
-	 * without the slot every test on it fails, so only `not` around the test holds there.
+	 * @param condition - Records the condition on an item. It can read a slot that any kind the item can be has. The
+	 * condition is about the items that have the slots it reads: `p.name.eq('x').not()` asks for a name other than `x`, and an
+	 * item without a name doesn't meet it. An `or` is met by either side alone.
 	 * @throws When `condition` returns anything but a recorded condition, or reads a slot or a modifier no kind the slot holds has.
 	 */
 	some(condition?: (item: ItemRecorder<Item>) => Cond): Cond;
@@ -204,8 +205,8 @@ type AnyModifierOf<N> = N extends unknown ? ModifiersHintOf<N> & string : never;
 
 /**
  * What the callback of a slot's `some` receives: one member per slot that any kind the item can be has, where a view's
- * {@link Recorder} has only the slots they share, and `is`, which takes a modifier any of them declares. On an item of a kind
- * without the slot or the modifier, a test on it fails.
+ * {@link Recorder} has only the slots they share, and `is`, which takes a modifier any of them declares. A condition is about
+ * the items that have the slots and modifiers it reads, `not` included.
  */
 export type ItemRecorder<N> = { readonly [S in AnySlotNameOf<N>]: ItemSlotRefOf<N, S> } & {
 	/**

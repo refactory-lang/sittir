@@ -2506,7 +2506,7 @@ The `querySlotKinds` hook, a generated `switch` on the kind and the slot's acces
 
 ### `packages/types/src/query.ts::ItemRecorder`
 
-What the callback of a slot's `some` receives. It has every slot some kind of item has, where `Recorder` has only the shared ones, because `some` is asked of slots that hold many kinds and a kind without the slot just doesn't match.
+What the callback of a slot's `some` receives. It has every slot some kind of item has, where `Recorder` has only the shared ones, because `some` is asked of slots that hold many kinds, and an item without the slot is not one the condition is about.
 
 ### `packages/types/src/query.ts::HoldersOf`
 

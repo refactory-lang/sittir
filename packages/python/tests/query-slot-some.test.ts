@@ -46,9 +46,14 @@ describe('some item of a slot', () => {
 		expect(found[0]!.$equals(calls.find()!)).toBe(true);
 	});
 
-	it('fails on an item without the slot, so `not` around the test holds there', () => {
-		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x').not())))).toEqual(['plain', 'typed', 'other', 'rest']);
-		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('y').not().and(p.type.match(/./)))))).toEqual(['typed']);
+	it('is only about the items that have the slots its tests read, under `not` too', () => {
+		const some = (condition: Parameters<Parameters<Parameters<ReturnType<typeof functions>['where']>[0]>[0]['parameters']['some']>[0]) => namesOf(functions().where((f) => f.parameters.some(condition)));
+		expect(some((p) => p.name.eq('x').not())).toEqual(['typed', 'other']);
+		expect(some((p) => p.name.eq('y').not())).toEqual(['typed']);
+		expect(some((p) => p.name.eq('y').or(p.pattern.eq('y')).not())).toEqual(['typed', 'rest']);
+		expect(some((p) => p.name.eq('y').and(p.type.eq('int')).not())).toEqual(['typed', 'other']);
+		expect(some((p) => p.default.count().eq(0))).toEqual([]);
+		expect(some((p) => p.name.eq('x').and(p.pattern.eq('x')).not())).toEqual([]);
 	});
 
 	it('takes a value from outside anew for each view', () => {
