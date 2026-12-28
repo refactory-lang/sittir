@@ -9,6 +9,7 @@ interface Opened {
 	readonly chunk: number;
 	readonly allocation: number;
 	readonly data: Uint32Array;
+	readonly meta: Uint8Array;
 	readonly freed: readonly number[];
 }
 
@@ -88,6 +89,16 @@ describe('the memory of a chunk an arena freed', () => {
 		expect(next.data.every((word) => word === 0)).toBe(true);
 	});
 
+	it('is read by no other view over it either, though the arrays the arena gave are gone', async () => {
+		engine.release(copied());
+		const views = (({ data, meta }) => [new Uint32Array(data.buffer), new Uint8Array(meta.buffer)])(open(1024));
+		arenaWords.mockClear();
+		await finalized();
+		expect(views.map(({ length }) => length > 0)).toEqual([true, true]);
+		engine.dispose();
+		expect(views.map(({ length }) => length)).toEqual([0, 0]);
+	});
+
 	it('stays with another owner its buffer was given to', async () => {
 		const list = copied();
 		const { chunk, data } = opened().find(({ data }) => data.length === ITEMS + 1)!;
@@ -103,20 +114,16 @@ describe('the memory of a chunk an arena freed', () => {
 		expect(kept).toEqual(words);
 	});
 
-	it('stays as it is while a view made before the last one still reads it', () => {
+	it('is read by no view made before the last one, a chunk having one buffer', () => {
 		const file = engine.parse(source);
 		expect(file.statements()).toHaveLength(ITEMS);
 		const read = readWords.mock.results.findIndex(({ value }) => value?.data !== undefined);
-		const { data, meta } = readWords.mock.results[read]!.value as { data: Uint32Array; meta: Uint8Array };
-		const { length } = data;
-		addon().readWords(...readWords.mock.calls[read]!);
+		const first = readWords.mock.results[read]!.value as { data: Uint32Array; meta: Uint8Array };
+		const last = addon().readWords(...readWords.mock.calls[read]!) as typeof first;
+		expect([last.data.buffer === first.data.buffer, last.meta.buffer === first.meta.buffer]).toEqual([true, true]);
 		engine.release(file);
 		engine.release(copied());
-		expect(data).toHaveLength(0);
-		const counts = meta.slice();
-		expect(counts.some((byte) => byte !== 0)).toBe(true);
-		for (let n = 0; n < 50; n++) open(length);
-		expect(meta).toEqual(counts);
+		expect([first.data, first.meta, last.data, last.meta].map(({ length }) => length)).toEqual([0, 0, 0, 0]);
 	});
 
 	it('is left alone by the finalizers that run once it was handed out again', async () => {

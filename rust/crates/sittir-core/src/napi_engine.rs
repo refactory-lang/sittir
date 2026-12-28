@@ -1755,22 +1755,21 @@ impl WeakValue {
 /// Drops the share of a chunk's memory a buffer's finalizer holds.
 #[cfg(feature = "arena")]
 unsafe extern "C" fn release_share<T: crate::arena::ChunkUnit>(_env: napi::sys::napi_env, _data: *mut std::ffi::c_void, hint: *mut std::ffi::c_void) {
-    // SAFETY: `hint` is the box `external_view` leaked for this buffer, and
+    // SAFETY: `hint` is the box `external_buffer` leaked for this buffer, and
     // the finalizer runs once.
     drop(unsafe { Box::from_raw(hint.cast::<std::sync::Arc<crate::arena::ChunkMem<T>>>()) });
 }
 
-/// A typed array over every element of `mem`, with no copy: an external
-/// array buffer whose finalizer holds a share of the memory, so the buffer
-/// never names freed memory.
+/// An array buffer over `mem`, with no copy, whose finalizer holds a share of
+/// the memory, so the buffer never names freed memory.
 ///
 /// # Errors
 ///
 /// `EXTERNAL_BUFFERS_REFUSED` where the runtime refuses external buffers,
 /// and any other status napi refuses with.
 #[cfg(feature = "arena")]
-fn external_view<T: ChunkElement + crate::arena::ChunkUnit>(env: &napi::Env, mem: std::sync::Arc<crate::arena::ChunkMem<T>>) -> napi::Result<napi::sys::napi_value> {
-    let (data, bytes, len) = (mem.as_ptr().cast::<std::ffi::c_void>(), mem.byte_len(), mem.len());
+fn external_buffer<T: crate::arena::ChunkUnit>(env: &napi::Env, mem: std::sync::Arc<crate::arena::ChunkMem<T>>) -> napi::Result<napi::sys::napi_value> {
+    let (data, bytes) = (mem.as_ptr().cast::<std::ffi::c_void>(), mem.byte_len());
     let hint = Box::into_raw(Box::new(mem)).cast::<std::ffi::c_void>();
     let mut buffer = std::ptr::null_mut();
     // SAFETY: `data` names `bytes` bytes that live while `hint`'s share does,
@@ -1784,10 +1783,34 @@ fn external_view<T: ChunkElement + crate::arena::ChunkUnit>(env: &napi::Env, mem
         }
         napi::check_status!(status)?;
     }
+    Ok(buffer)
+}
+
+/// The address and the bytes of `buffer`: null and none once it is detached.
+///
+/// # Errors
+///
+/// A status napi refuses with.
+#[cfg(feature = "arena")]
+fn extent(env: &napi::Env, buffer: napi::sys::napi_value) -> napi::Result<(*mut std::ffi::c_void, usize)> {
+    let (mut data, mut bytes) = (std::ptr::null_mut(), 0);
+    // SAFETY: `buffer` is a live array buffer this addon made.
+    napi::check_status!(unsafe { napi::sys::napi_get_arraybuffer_info(env.raw(), buffer, &raw mut data, &raw mut bytes) })?;
+    Ok((data, bytes))
+}
+
+/// A typed array over every element of `buffer`.
+///
+/// # Errors
+///
+/// A status napi refuses with.
+#[cfg(feature = "arena")]
+fn array_over<T: ChunkElement>(env: &napi::Env, buffer: napi::sys::napi_value) -> napi::Result<Made> {
+    let (_, bytes) = extent(env, buffer)?;
     let mut array = std::ptr::null_mut();
-    // SAFETY: `buffer` is live in `env` and holds `len` elements of `T`.
-    napi::check_status!(unsafe { napi::sys::napi_create_typedarray(env.raw(), T::TYPE, len, buffer, 0, &raw mut array) })?;
-    Ok(array)
+    // SAFETY: `buffer` is live in `env` and holds `bytes` bytes.
+    napi::check_status!(unsafe { napi::sys::napi_create_typedarray(env.raw(), T::TYPE, bytes / std::mem::size_of::<T>(), buffer, 0, &raw mut array) })?;
+    Ok(Made(array))
 }
 
 /// Refuses, by name, a runtime that does not allow external array buffers.
@@ -1797,43 +1820,27 @@ fn external_view<T: ChunkElement + crate::arena::ChunkUnit>(env: &napi::Env, mem
 /// `EXTERNAL_BUFFERS_REFUSED`, or any other status napi refuses with.
 #[cfg(feature = "arena")]
 pub fn check_external_buffers(env: &napi::Env) -> napi::Result<()> {
-    external_view(env, crate::arena::ChunkMem::<u8>::zeroed(1)).map(|_| ())
+    external_buffer(env, crate::arena::ChunkMem::<u8>::zeroed(1)).map(|_| ())
 }
 
-/// A typed array JavaScript reads a chunk's memory through, held weakly.
+/// The buffer JavaScript reads a chunk's memory through, held weakly: it
+/// lives while any array over it does.
 #[cfg(feature = "arena")]
 struct View {
-    array: WeakValue,
-    /// Whether its buffer is the first made for the chunk: one made before
-    /// may still be read.
+    buffer: WeakValue,
+    /// Whether it is the first made over the memory for the chunk. One made
+    /// before is gone, but its bytes may have another owner.
     first: bool,
 }
 
-#[cfg(feature = "arena")]
-type Views<K> = std::collections::HashMap<K, View, crate::heap::IndexState>;
-
-/// Holds `array` under `key`, in place of the view there, whose buffer may
-/// still be read.
-///
-/// # Errors
-///
-/// A reference napi refuses to make or let go of.
-#[cfg(feature = "arena")]
-fn hold<K: Eq + std::hash::Hash>(views: &mut Views<K>, env: &napi::Env, key: K, array: napi::sys::napi_value) -> napi::Result<()> {
-    let array = WeakValue::new(env, array)?;
-    let before = views.remove(&key);
-    views.insert(key, View { array, first: before.is_none() });
-    before.map_or(Ok(()), |before| before.array.delete(env))
-}
-
-/// The buffers JavaScript reads one arena's chunks through, by chunk, each
-/// held weakly so a freed chunk can detach it, the bytes of the arena's
-/// memory reported to V8, and the chunks freed since JavaScript was last told.
+/// The buffers JavaScript reads one arena's chunks through, by chunk and
+/// whether it is over the chunk's meta, each held weakly so a freed chunk can
+/// detach it, the bytes of the arena's memory reported to V8, and the chunks
+/// freed since JavaScript was last told.
 #[cfg(feature = "arena")]
 #[derive(Default)]
 pub struct Buffers {
-    held: Views<(bool, u32)>,
-    meta: Views<u32>,
+    held: std::collections::HashMap<(u32, bool), View, crate::heap::IndexState>,
     reported: Reported,
     unreported: Vec<u32>,
 }
@@ -1870,29 +1877,32 @@ unsafe impl Send for Buffers {}
 #[cfg(feature = "arena")]
 impl std::fmt::Debug for Buffers {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.debug_struct("Buffers").field("chunks", &self.held.len()).field("reported", &self.reported.0).field("unreported", &self.unreported).finish_non_exhaustive()
+        f.debug_struct("Buffers").field("held", &self.held.len()).field("reported", &self.reported.0).field("unreported", &self.unreported).finish_non_exhaustive()
     }
 }
 
 #[cfg(feature = "arena")]
 impl Buffers {
-    /// The typed array JavaScript reads chunk `chunk` (of the string chunks
-    /// when `bytes`) through: the one it was given while that lives, else a
-    /// new one over `mem`.
+    /// A typed array JavaScript reads chunk `chunk` through, or its meta when
+    /// `meta`: over the buffer held for it while that lives, else over a new
+    /// one over `mem`, held in its place. The buffer is held weakly, so
+    /// freeing the chunk detaches it.
     ///
     /// # Errors
     ///
-    /// As `external_view`, and a reference napi refuses to make or read.
-    pub fn view<T: ChunkElement + crate::arena::ChunkUnit>(&mut self, env: &napi::Env, bytes: bool, chunk: u32, mem: impl FnOnce() -> Option<std::sync::Arc<crate::arena::ChunkMem<T>>>) -> napi::Result<Option<Made>> {
-        if let Some(view) = self.held.get(&(bytes, chunk)) {
-            if let Some(array) = view.array.get(env)? {
-                return Ok(Some(Made(array)));
-            }
+    /// As `external_buffer`, and a reference napi refuses to make, read or
+    /// let go of.
+    pub fn view<T: ChunkElement + crate::arena::ChunkUnit>(&mut self, env: &napi::Env, chunk: u32, meta: bool, mem: std::sync::Arc<crate::arena::ChunkMem<T>>) -> napi::Result<Made> {
+        let before = self.held.get(&(chunk, meta));
+        if let Some(buffer) = before.map(|view| view.buffer.get(env)).transpose()?.flatten() {
+            return array_over::<T>(env, buffer);
         }
-        let Some(mem) = mem() else { return Ok(None) };
-        let array = external_view(env, mem)?;
-        hold(&mut self.held, env, (bytes, chunk), array)?;
-        Ok(Some(Made(array)))
+        let first = before.is_none();
+        let buffer = external_buffer(env, mem)?;
+        if let Some(before) = self.held.insert((chunk, meta), View { buffer: WeakValue::new(env, buffer)?, first }) {
+            before.buffer.delete(env)?;
+        }
+        array_over::<T>(env, buffer)
     }
 
     /// Reports `bytes`, the memory the buffers' holder takes now, to V8, in
@@ -1905,16 +1915,6 @@ impl Buffers {
         self.reported.report(env, bytes)
     }
 
-    /// Holds `array`, the buffer over chunk `chunk`'s meta, weakly, so
-    /// freeing the chunk detaches it.
-    ///
-    /// # Errors
-    ///
-    /// A reference napi refuses to make or let go of.
-    pub fn hold_meta(&mut self, env: &napi::Env, chunk: u32, array: napi::sys::napi_value) -> napi::Result<()> {
-        hold(&mut self.meta, env, chunk, array)
-    }
-
     /// Detaches the buffers over what `freed` held, its meta's included, lets
     /// go of each reference, and gives the memory no buffer reads any more to
     /// `spares`.
@@ -1925,10 +1925,10 @@ impl Buffers {
     pub fn detach_chunk(&mut self, env: &napi::Env, freed: crate::arena::FreedChunk, spares: &mut crate::arena::Spares) -> napi::Result<()> {
         use crate::arena::FreedUnits;
         let crate::arena::FreedChunk { chunk, mem, meta } = freed;
-        detach_over(env, self.meta.remove(&chunk), meta, &mut spares.bytes)?;
+        detach_over(env, self.held.remove(&(chunk, true)), meta, &mut spares.bytes)?;
         match mem {
-            Some(FreedUnits::Words(mem)) => detach_over(env, self.held.remove(&(false, chunk)), mem, &mut spares.words)?,
-            Some(FreedUnits::Bytes(mem)) => detach_over(env, self.held.remove(&(true, chunk)), mem, &mut spares.bytes)?,
+            Some(FreedUnits::Words(mem)) => detach_over(env, self.held.remove(&(chunk, false)), mem, &mut spares.words)?,
+            Some(FreedUnits::Bytes(mem)) => detach_over(env, self.held.remove(&(chunk, false)), mem, &mut spares.bytes)?,
             None => return Ok(()),
         }
         self.unreported.push(chunk);
@@ -1943,8 +1943,7 @@ impl Buffers {
     ///
     /// A status napi refuses with.
     pub fn detach(&mut self, env: &napi::Env) -> napi::Result<i64> {
-        let held: Vec<View> = self.held.drain().map(|(_, view)| view).chain(self.meta.drain().map(|(_, view)| view)).collect();
-        held.into_iter().try_for_each(|view| detach_weak(env, view.array).map(drop))?;
+        self.held.drain().try_for_each(|(_, view)| detach_weak(env, view.buffer).map(drop))?;
         self.report(env, 0)
     }
 }
@@ -1952,18 +1951,17 @@ impl Buffers {
 /// Detaches the buffer of `view`, which a chunk's freed memory `mem` was read
 /// through, and gives `mem` to `spares` when no buffer reads it any more:
 /// none was made for the chunk (`view` is none), or the one detached was the
-/// only one, and over `mem` to the end. A buffer whose array was collected
-/// may be read through another view, and one whose bytes were given to
-/// another owner before is read there.
+/// only one, and over `mem` to the end. The bytes of a buffer that is gone
+/// or was detached before may have another owner, which reads them there.
 ///
 /// # Errors
 ///
 /// A status napi refuses with.
 #[cfg(feature = "arena")]
 fn detach_over<T: crate::arena::ChunkUnit>(env: &napi::Env, view: Option<View>, mem: crate::arena::FreedMem<T>, spares: &mut crate::arena::SpareMem<T>) -> napi::Result<()> {
-    if let Some(View { array, first }) = view {
+    if let Some(View { buffer, first }) = view {
         let at = mem.as_ptr().map(<*mut T>::cast);
-        if detach_weak(env, array)? != at || !first {
+        if detach_weak(env, buffer)? != at || !first {
             return Ok(());
         }
     }
@@ -1973,20 +1971,16 @@ fn detach_over<T: crate::arena::ChunkUnit>(env: &napi::Env, view: Option<View>, 
     Ok(())
 }
 
-/// Detaches the buffer under `weak`'s typed array when it lives, and lets go
-/// of the reference. Answers the address the array was over: none for an
-/// array already collected, and null for one whose buffer was detached
-/// before.
+/// Detaches the buffer under `weak` when it lives, and lets go of the
+/// reference. Answers the address the buffer was over: none for one already
+/// collected, and null for one that was detached before.
 #[cfg(feature = "arena")]
 fn detach_weak(env: &napi::Env, weak: WeakValue) -> napi::Result<Option<*mut std::ffi::c_void>> {
     let mut detached = None;
-    if let Some(array) = weak.get(env)? {
-        let (mut kind, mut len, mut data, mut buffer, mut offset) = (0, 0, std::ptr::null_mut(), std::ptr::null_mut(), 0);
-        // SAFETY: `array` is a live typed array this addon made.
-        napi::check_status!(unsafe { napi::sys::napi_get_typedarray_info(env.raw(), array, &raw mut kind, &raw mut len, &raw mut data, &raw mut buffer, &raw mut offset) })?;
-        // SAFETY: `buffer` is the external buffer `external_view` made.
+    if let Some(buffer) = weak.get(env)? {
+        detached = Some(extent(env, buffer)?.0);
+        // SAFETY: `buffer` is the external buffer `external_buffer` made.
         napi::check_status!(unsafe { napi::sys::napi_detach_arraybuffer(env.raw(), buffer) })?;
-        detached = Some(data);
     }
     weak.delete(env).map(|()| detached)
 }
@@ -2066,30 +2060,27 @@ pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<
     let (chunk, data, meta, sealed) = match kind {
         ChunkKind::Strings => {
             let made = store.built_mut().open_strings(length).map_err(refused)?;
-            (made.chunk, buffers.view::<u8>(env, true, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+            (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
         }
         ChunkKind::TextRefs => {
             let made = store.built_mut().open_text_refs(length).map_err(refused)?;
-            (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+            (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
         }
         ChunkKind::Words => {
             let made = if own { store.built_mut().alloc_own_words(length) } else { store.built_mut().alloc_words(length) }.map_err(refused)?;
-            (made.chunk, buffers.view::<u32>(env, false, made.chunk, || Some(made.mem))?, made.meta, made.sealed)
+            (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
         }
         ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),
     };
-    let data = data.ok_or_else(|| napi::Error::from_reason("a built chunk made no buffer"))?;
     let allocation = store.built().allocation(chunk).ok_or_else(|| napi::Error::from_reason(format!("the built chunk {chunk} is not live")))?;
-    let meta = external_view::<u8>(env, meta)?;
-    buffers.hold_meta(env, chunk, meta)?;
-    let sealed = sealed.map(|(sealed, meta)| external_view::<u8>(env, meta).map(|meta| (sealed, meta))).transpose()?;
+    let meta = buffers.view(env, chunk, true, meta)?;
     settle_buffers(*env, &mut buffers, store)?;
     let sealed = sealed
         .map(|(sealed, meta)| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
-            buffers.hold_meta(env, sealed, meta)?;
+            let meta = buffers.view(env, sealed, true, meta)?;
             let mut object = napi::bindgen_prelude::Object::new(env)?;
             napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "chunk", sealed)?;
-            napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", Made(meta))?;
+            napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;
             Ok(object)
         })
         .transpose()?;
@@ -2100,7 +2091,7 @@ pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "chunk", chunk)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "allocation", allocation.0)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "data", data)?;
-    napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", Made(meta))?;
+    napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "freed", std::mem::take(&mut buffers.unreported))?;
     Ok(Made(object.raw()))
 }
@@ -2407,25 +2398,22 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     let built = store.built();
     let mut buffers = store.buffers();
     let (data, meta) = if let Some(read) = built.parsed_mem(chunk) {
-        let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
-        (Some(("data", data)), read.meta)
+        (Some(("data", buffers.view(env, chunk, false, read.mem)?)), read.meta)
     } else if let Some(read) = built.parsed_string_mem(chunk) {
         (None, read.meta)
     } else if let Some(read) = built.text_refs_mem(chunk) {
-        let Some(data) = buffers.view::<u32>(env, false, chunk, || Some(read.mem))? else { return Ok(None) };
-        (Some(("refs", data)), read.meta)
+        (Some(("refs", buffers.view(env, chunk, false, read.mem)?)), read.meta)
     } else {
         return Ok(None);
     };
     let Some(allocation) = built.allocation(chunk) else { return Ok(None) };
-    let meta = external_view::<u8>(env, meta)?;
-    buffers.hold_meta(env, chunk, meta)?;
+    let meta = buffers.view(env, chunk, true, meta)?;
     let mut object = napi::bindgen_prelude::Object::new(env)?;
     if let Some((name, data)) = data {
         napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, name, data)?;
     }
     napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "allocation", allocation.0)?;
-    napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", Made(meta))?;
+    napi::bindgen_prelude::JsObjectValue::set_named_property(&mut object, "meta", meta)?;
     Ok(Some(Made(object.raw())))
 }
 
