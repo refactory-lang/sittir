@@ -15,10 +15,10 @@ describe.each(['arena', 'object'] as const)('the typescript hoist reads through 
 		e[Symbol.dispose]();
 	});
 
-	it('reads absent type parameters as undefined', async () => {
+	it('reads absent type parameters as the empty list', async () => {
 		const { e, item } = await firstStatement('class A {}\n');
 		if (!e.is.classDeclaration(item)) throw new Error('expected a class');
-		expect(item.typeParameters()).toBeUndefined();
+		expect(item.typeParameters()).toEqual([]);
 		e[Symbol.dispose]();
 	});
 

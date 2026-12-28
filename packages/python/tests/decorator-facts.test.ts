@@ -130,7 +130,7 @@ describe.each(STORAGES)('a decorator that states a fact is that fact, in %s', (n
 
 	it('keeps a decorator that spells a fact its path cannot state as an attribute', () => {
 		const source = classOf('@override', 'def f(x):', '    pass');
-		expect(memberOf(source)).toEqual({ $path: 'declaration.function', name: 'f', parameters: ['x'], statements: ['pass'], attributes: [named('override')] });
+		expect(memberOf(source)).toEqual({ $path: 'declaration.function', name: 'f', typeParameters: [], parameters: ['x'], statements: ['pass'], attributes: [named('override')] });
 	});
 
 	it('reads a decorator that only resembles a fact as an attribute', () => {

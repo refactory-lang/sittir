@@ -988,7 +988,7 @@ export function buildAnonymousCapturingGroup<V extends Admit<T.Alternation | T.T
 ): ReturnType<typeof _buildAnonymousCapturingGroup>;
 export function buildAnonymousCapturingGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildAnonymousCapturingGroup(args[0] as Parameters<typeof _buildAnonymousCapturingGroup>[0]);
+		return _buildAnonymousCapturingGroup(undefined as unknown as Parameters<typeof _buildAnonymousCapturingGroup>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -1191,7 +1191,7 @@ export function buildNonCapturingGroup<V extends Admit<T.Alternation | T.Term>>(
 ): ReturnType<typeof _buildNonCapturingGroup>;
 export function buildNonCapturingGroup(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildNonCapturingGroup(args[0] as Parameters<typeof _buildNonCapturingGroup>[0]);
+		return _buildNonCapturingGroup(undefined as unknown as Parameters<typeof _buildNonCapturingGroup>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&

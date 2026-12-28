@@ -16,7 +16,7 @@ describe('the portable build through the strict table', () => {
 	it("reads a function's and a method's block as their statements and the expression they end with, and builds the block from them", () => {
 		const firstOf = (source: string): Readonly<Record<string, unknown>> => (runtime.read(runtime.engine.parse(source)) as { readonly statements: readonly Readonly<Record<string, unknown>>[] }).statements[0]!;
 		const fn = firstOf('fn f() { a; 1 }');
-		expect(fn).toEqual({ $path: 'declaration.function', name: 'f', parameters: [], statements: ['a'], trailingExpression: { $path: 'literal.number.integer', $value: 1 }, bounds: [] });
+		expect(fn).toEqual({ $path: 'declaration.function', name: 'f', typeParameters: [], parameters: [], statements: ['a'], trailingExpression: { $path: 'literal.number.integer', $value: 1 }, bounds: [] });
 		expect(render(runtime.build(fn as never))).toBe('fn f() {\n    a;\n    1\n}');
 		const method = (firstOf('impl S { fn m(&self) { a; } }').members as readonly Readonly<Record<string, unknown>>[])[0]!;
 		expect(method).toMatchObject({ $path: 'declaration.member.method', name: 'm', statements: ['a'] });

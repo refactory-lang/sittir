@@ -9,6 +9,7 @@ import {
 	decimalFrom,
 	erred,
 	handed,
+	heldItems,
 	integerFrom,
 	isNode,
 	joinedText,
@@ -1169,7 +1170,7 @@ const route21 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat21, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat21, true, true, false);
 	return typeParameters_seated;
 };
 const route22 = (node: any): any => {
@@ -1250,7 +1251,7 @@ const route27 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat26, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat26, true, true, false);
 	return typeParameters_seated;
 };
 const route28 = (node: any): any => {
@@ -1741,7 +1742,7 @@ const route79 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat71, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat71, true, true, false);
 	return typeParameters_seated;
 };
 const route80 = (node: any): any => {
@@ -2264,7 +2265,7 @@ const route133 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat123, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat123, true, true, false);
 	return typeParameters_seated;
 };
 const route134 = (node: any): any => {
@@ -2346,7 +2347,7 @@ const route139 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat128, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat128, true, true, false);
 	return typeParameters_seated;
 };
 const route140 = (node: any): any => {
@@ -2761,7 +2762,7 @@ const route189 = (node: any): any => {
 	const arguments0_0 = node_arguments;
 	const arguments_value = presentValue(arguments0_0);
 	const arguments_seated =
-		arguments_value === undefined ? undefined : slotValue(arguments_value, seat176, false, true, false);
+		arguments_value === undefined ? undefined : slotValue(arguments_value, seat176, true, true, false);
 	return arguments_seated;
 };
 const route190 = (node: any): any => {
@@ -2784,7 +2785,7 @@ const route192 = (node: any): any => {
 	const arguments0_0 = node_arguments;
 	const arguments_value = presentValue(arguments0_0);
 	const arguments_seated =
-		arguments_value === undefined ? undefined : slotValue(arguments_value, seat179, false, true, false);
+		arguments_value === undefined ? undefined : slotValue(arguments_value, seat179, true, true, false);
 	return arguments_seated;
 };
 const route193 = (node: any): any => {
@@ -10348,7 +10349,7 @@ const declaration_function$253 = (
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -10391,7 +10392,7 @@ const declaration_function$251 = (
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -10599,7 +10600,10 @@ const declaration_member_accessor_getter$485 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const unread = lostIn(node_accessibilityModifier, true)
@@ -10610,9 +10614,7 @@ const declaration_member_accessor_getter$485 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_getter_private$485 = (
 	node: any,
@@ -10649,7 +10651,10 @@ const declaration_member_accessor_getter_private$485 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_static, false) && !flags.includes('static')
@@ -10658,9 +10663,7 @@ const declaration_member_accessor_getter_private$485 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_getter_private_name$485 = (
 	node: any,
@@ -10694,7 +10697,10 @@ const declaration_member_accessor_getter_private_name$485 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 2) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const unread = lostIn(node_accessibilityModifier, true)
@@ -10705,9 +10711,7 @@ const declaration_member_accessor_getter_private_name$485 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_getter_protected$485 = (
 	node: any,
@@ -10744,7 +10748,10 @@ const declaration_member_accessor_getter_protected$485 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_static, false) && !flags.includes('static')
@@ -10753,9 +10760,7 @@ const declaration_member_accessor_getter_protected$485 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_getter_public$485 = (
 	node: any,
@@ -10792,7 +10797,10 @@ const declaration_member_accessor_getter_public$485 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(type_seated === undefined ? {} : { type: read(type_seated, carried, 1, fold0) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_static, false) && !flags.includes('static')
@@ -10801,9 +10809,7 @@ const declaration_member_accessor_getter_public$485 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_getter_signature$488 = (
 	node: any,
@@ -11207,7 +11213,10 @@ const declaration_member_accessor_setter$486 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const unread = lostIn(node_accessibilityModifier, true)
@@ -11218,9 +11227,7 @@ const declaration_member_accessor_setter$486 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_setter_private$486 = (
 	node: any,
@@ -11257,7 +11264,10 @@ const declaration_member_accessor_setter_private$486 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_static, false) && !flags.includes('static')
@@ -11266,9 +11276,7 @@ const declaration_member_accessor_setter_private$486 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_setter_private_name$486 = (
 	node: any,
@@ -11302,7 +11310,10 @@ const declaration_member_accessor_setter_private_name$486 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 2) }),
 		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const unread = lostIn(node_accessibilityModifier, true)
@@ -11313,9 +11324,7 @@ const declaration_member_accessor_setter_private_name$486 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_setter_protected$486 = (
 	node: any,
@@ -11352,7 +11361,10 @@ const declaration_member_accessor_setter_protected$486 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_static, false) && !flags.includes('static')
@@ -11361,9 +11373,7 @@ const declaration_member_accessor_setter_protected$486 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_setter_public$486 = (
 	node: any,
@@ -11400,7 +11410,10 @@ const declaration_member_accessor_setter_public$486 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
 		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_static, false) && !flags.includes('static')
@@ -11409,9 +11422,7 @@ const declaration_member_accessor_setter_public$486 = (
 				? 'override'
 				: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_setter_signature$489 = (
 	node: any,
@@ -13388,11 +13399,14 @@ const declaration_member_method$484 = (
 		$path: 'declaration.member.method',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_static = node.static();
 	const node_accessibilityModifier = node.accessibilityModifier();
@@ -13412,9 +13426,7 @@ const declaration_member_method$484 = (
 								? 'optional'
 								: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_private$484 = (
 	node: any,
@@ -13464,11 +13476,14 @@ const declaration_member_method_private$484 = (
 		$path: 'declaration.member.method.private',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_static = node.static();
 	const unread = lostIn(node_static, true)
@@ -13485,9 +13500,7 @@ const declaration_member_method_private$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_private_name$484 = (
 	node: any,
@@ -13534,11 +13547,14 @@ const declaration_member_method_private_name$484 = (
 		$path: 'declaration.member.method.private_name',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 2) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_static = node.static();
 	const node_accessibilityModifier = node.accessibilityModifier();
@@ -13558,9 +13574,7 @@ const declaration_member_method_private_name$484 = (
 								? 'optional'
 								: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_protected$484 = (
 	node: any,
@@ -13610,11 +13624,14 @@ const declaration_member_method_protected$484 = (
 		$path: 'declaration.member.method.protected',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_static = node.static();
 	const unread = lostIn(node_static, true)
@@ -13631,9 +13648,7 @@ const declaration_member_method_protected$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_public$484 = (
 	node: any,
@@ -13683,11 +13698,14 @@ const declaration_member_method_public$484 = (
 		$path: 'declaration.member.method.public',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_static = node.static();
 	const unread = lostIn(node_static, true)
@@ -13704,9 +13722,7 @@ const declaration_member_method_public$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_signature$487 = (
 	node: any,
@@ -14683,11 +14699,14 @@ const declaration_member_method_static$484 = (
 		$path: 'declaration.member.method.static',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const unread = lostIn(node_accessibilityModifier, true)
@@ -14704,9 +14723,7 @@ const declaration_member_method_static$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_static_private$484 = (
 	node: any,
@@ -14761,11 +14778,14 @@ const declaration_member_method_static_private$484 = (
 		$path: 'declaration.member.method.static.private',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_override, false) && !flags.includes('override')
@@ -14780,9 +14800,7 @@ const declaration_member_method_static_private$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_static_private_name$484 = (
 	node: any,
@@ -14834,11 +14852,14 @@ const declaration_member_method_static_private_name$484 = (
 		$path: 'declaration.member.method.static.private_name',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 2) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const node_accessibilityModifier = node.accessibilityModifier();
 	const unread = lostIn(node_accessibilityModifier, true)
@@ -14855,9 +14876,7 @@ const declaration_member_method_static_private_name$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_static_protected$484 = (
 	node: any,
@@ -14912,11 +14931,14 @@ const declaration_member_method_static_protected$484 = (
 		$path: 'declaration.member.method.static.protected',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_override, false) && !flags.includes('override')
@@ -14931,9 +14953,7 @@ const declaration_member_method_static_protected$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_static_public$484 = (
 	node: any,
@@ -14987,11 +15007,14 @@ const declaration_member_method_static_public$484 = (
 		$path: 'declaration.member.method.static.public',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
-		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1)
+		statements: statements_seated === undefined ? [] : read(statements_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread =
 		lostIn(node_override, false) && !flags.includes('override')
@@ -15006,9 +15029,7 @@ const declaration_member_method_static_public$484 = (
 							? 'optional'
 							: undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_property$497 = (
 	node: any,
@@ -17149,7 +17170,7 @@ const declaration_type_class$313 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		...(extends_seated === undefined ? {} : { extends: read(extends_seated, carried, 1) }),
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)
@@ -17178,7 +17199,7 @@ const declaration_type_class$248 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		...(extends_seated === undefined ? {} : { extends: read(extends_seated, carried, 1) }),
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)
@@ -18804,7 +18825,7 @@ const expression_call$435 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1, fold0),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
@@ -18825,7 +18846,7 @@ const expression_call$433 = (
 		$path: 'expression.call',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1, fold0),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
@@ -18899,7 +18920,7 @@ const expression_call_member$433 = (
 		$path: 'expression.call.member',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1, fold0),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
@@ -27848,7 +27869,7 @@ const readContainer426 = (node: any, carried: ((node: any, carry: any) => unknow
 			[
 				'attributes',
 				presentValue(held_attributes_0) === undefined
-					? undefined
+					? []
 					: slotValue(presentValue(held_attributes_0), seat342, true, true, false),
 				'decorators'
 			]

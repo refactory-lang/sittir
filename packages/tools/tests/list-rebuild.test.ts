@@ -6,10 +6,14 @@ const { rebuiltList } = (await import(SCRIPT)) as {
 	rebuiltList(engine: object, shape: 'flat' | 'nested'): Promise<{ items: number; steps: number; sha256: string; arenaChunkBytes?: number }>;
 };
 
+interface Name {
+	$text(): string;
+}
+
 interface Item {
-	name(): string;
+	name(): Name;
 	body(): Body;
-	readonly $with: { name(name: string): Item; body(body: Body): Item };
+	readonly $with: { name(name: Name): Item; body(body: Body): Item };
 }
 
 interface Body {
@@ -17,12 +21,19 @@ interface Body {
 	readonly $with: { statements(...items: Item[]): Body };
 }
 
-const item = (name: string, inner: Item[], drop: boolean): Item => {
+const identifier = (text: string): Name => ({ $text: () => text });
+
+const built = (name: Name): Name => {
+	if (typeof name !== 'object') throw new TypeError(`a setter takes a built node, not ${typeof name}`);
+	return name;
+};
+
+const item = (name: Name, inner: Item[], drop: boolean): Item => {
 	const made: Item = {
 		name: () => name,
 		body: () => body(inner, drop),
 		$with: {
-			name: (next) => (drop ? made : item(next, inner, drop)),
+			name: (next) => (drop ? made : item(built(next), inner, drop)),
 			body: (next) => (drop ? made : item(name, next.statements(), drop))
 		}
 	};
@@ -32,16 +43,17 @@ const item = (name: string, inner: Item[], drop: boolean): Item => {
 const body = (items: Item[], drop: boolean): Body => ({ statements: () => items, $with: { statements: (...next) => body(next, drop) } });
 
 const engineOf = (drop: boolean) => ({
+	build: { identifier },
 	parse: (source: string) =>
 		body(
 			source
 				.split('\n')
 				.filter(Boolean)
-				.map((line) => item(/fn (\w+)\(\)/.exec(line)![1]!, [...line.matchAll(/fn (g\d+)\(\)/g)].map((inner) => item(inner[1]!, [], drop)), drop)),
+				.map((line) => item(identifier(/fn (\w+)\(\)/.exec(line)![1]!), [...line.matchAll(/fn (g\d+)\(\)/g)].map((inner) => item(identifier(inner[1]!), [], drop)), drop)),
 			drop
 		),
 	release: () => undefined,
-	render: (root: Body) => ({ toString: () => root.statements().map((each) => `${each.name()}${each.body().statements().map((inner) => inner.name()).join(',')}`).join('\n') })
+	render: (root: Body) => ({ toString: () => root.statements().map((each) => `${each.name().$text()}${each.body().statements().map((inner) => inner.name().$text()).join(',')}`).join('\n') })
 });
 
 describe('the list rebuild', () => {

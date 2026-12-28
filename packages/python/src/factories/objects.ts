@@ -3453,7 +3453,7 @@ export function buildSimpleStatements<V extends ListItems<NonEmptyArgs<Admit<T.S
 ): ReturnType<typeof _buildSimpleStatements>;
 export function buildSimpleStatements(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSimpleStatements(args[0] as Parameters<typeof _buildSimpleStatements>[0]);
+		return _buildSimpleStatements(undefined as unknown as Parameters<typeof _buildSimpleStatements>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -6484,9 +6484,18 @@ export function buildParameters<V extends ListItems<NonEmptyArgs<Admit<T.Paramet
 export function buildParameters<V extends ListItems<NonEmptyArgs<Admit<T.Parameter>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ParametersElements, 'items'>>
 ): ReturnType<typeof _buildParameters>;
+export function buildParameters<A extends Admit<T.Parameter>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ParametersElements, 'items'>>
+): ReturnType<typeof _buildParameters>;
+export function buildParameters<V extends ListItems<Admit<T.Parameter>[]>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ParametersElements, 'items'>>
+): ReturnType<typeof _buildParameters>;
 export function buildParameters(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParameters(args[0] as Parameters<typeof _buildParameters>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildParameters(undefined as unknown as Parameters<typeof _buildParameters>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -6652,7 +6661,7 @@ export function buildLambdaParameters<V extends ListItems<NonEmptyArgs<Admit<T.P
 ): ReturnType<typeof _buildLambdaParameters>;
 export function buildLambdaParameters(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildLambdaParameters(args[0] as Parameters<typeof _buildLambdaParameters>[0]);
+		return _buildLambdaParameters(undefined as unknown as Parameters<typeof _buildLambdaParameters>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -7481,7 +7490,7 @@ export function buildTypeParameter<V extends ListItems<NonEmptyArgs<Admit<T.Type
 ): ReturnType<typeof _buildTypeParameter>;
 export function buildTypeParameter(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeParameter(args[0] as Parameters<typeof _buildTypeParameter>[0]);
+		return _buildTypeParameter(undefined as unknown as Parameters<typeof _buildTypeParameter>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -7712,9 +7721,24 @@ export function buildArgumentList<
 >(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
 ): ReturnType<typeof _buildArgumentList>;
+export function buildArgumentList<
+	A extends Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>[]
+>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.ArgumentListElements, 'items'>>
+): ReturnType<typeof _buildArgumentList>;
+export function buildArgumentList<
+	V extends ListItems<
+		Admit<T.Expression | T.ListSplat | T.DictionarySplat | T.ParenthesizedListSplat | T.KeywordArgument>[]
+	>
+>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.ArgumentListElements, 'items'>>
+): ReturnType<typeof _buildArgumentList>;
 export function buildArgumentList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildArgumentList(args[0] as Parameters<typeof _buildArgumentList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildArgumentList(undefined as unknown as Parameters<typeof _buildArgumentList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -8627,9 +8651,25 @@ export function buildDictPattern<
 		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
 	>
 >(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
+export function buildDictPattern<
+	A extends
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+		| Admit<T.KeyValuePattern>[]
+>(...elements: A & RefuseUndeclared<A>): ReturnType<typeof _buildDictPattern>;
+export function buildDictPattern<
+	V extends Readonly<
+		| [Admit<T.KeyValuePattern>, ...Admit<T.KeyValuePattern>[]]
+		| [...Admit<T.KeyValuePattern>[], Admit<T.KeyValuePattern | T.MapSpreadPattern.Case>]
+		| Admit<T.KeyValuePattern>[]
+	>
+>(elements: V & RefuseUndeclared<V>): ReturnType<typeof _buildDictPattern>;
 export function buildDictPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDictPattern(args[0] as Parameters<typeof _buildDictPattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildDictPattern(undefined as unknown as Parameters<typeof _buildDictPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -9492,9 +9532,18 @@ export function buildTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.Patte
 export function buildTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.Pattern>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TuplePatternElements, 'items'>>
 ): ReturnType<typeof _buildTuplePattern>;
+export function buildTuplePattern<A extends Admit<T.Pattern>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TuplePatternElements, 'items'>>
+): ReturnType<typeof _buildTuplePattern>;
+export function buildTuplePattern<V extends ListItems<Admit<T.Pattern>[]>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TuplePatternElements, 'items'>>
+): ReturnType<typeof _buildTuplePattern>;
 export function buildTuplePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTuplePattern(args[0] as Parameters<typeof _buildTuplePattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTuplePattern(undefined as unknown as Parameters<typeof _buildTuplePattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -9654,9 +9703,18 @@ export function buildListPattern<V extends ListItems<NonEmptyArgs<Admit<T.Patter
 export function buildListPattern<V extends ListItems<NonEmptyArgs<Admit<T.Pattern>>>>(
 	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Patterns, 'items'>>
 ): ReturnType<typeof _buildListPattern>;
+export function buildListPattern<A extends Admit<T.Pattern>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.Patterns, 'items'>>
+): ReturnType<typeof _buildListPattern>;
+export function buildListPattern<V extends ListItems<Admit<T.Pattern>[]>>(
+	elements: V & RefuseUndeclared<V, RefusedWordsAt<T.Patterns, 'items'>>
+): ReturnType<typeof _buildListPattern>;
 export function buildListPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildListPattern(args[0] as Parameters<typeof _buildListPattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildListPattern(undefined as unknown as Parameters<typeof _buildListPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -11767,9 +11825,18 @@ export function buildList<
 export function buildList<
 	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildList>;
+export function buildList<A extends Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.CollectionElements, 'items'>>
+): ReturnType<typeof _buildList>;
+export function buildList<
+	V extends ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>
+>(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildList>;
 export function buildList(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildList(args[0] as Parameters<typeof _buildList>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildList(undefined as unknown as Parameters<typeof _buildList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -11934,7 +12001,7 @@ export function buildSet<
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.CollectionElements, 'items'>>): ReturnType<typeof _buildSet>;
 export function buildSet(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSet(args[0] as Parameters<typeof _buildSet>[0]);
+		return _buildSet(undefined as unknown as Parameters<typeof _buildSet>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -12094,9 +12161,18 @@ export function buildTuple<
 export function buildTuple<
 	V extends ListItems<NonEmptyArgs<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>>>
 >(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTuple>;
+export function buildTuple<A extends Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>(
+	...elements: A & RefuseUndeclared<A, RefusedWordsAt<T.TupleElements, 'items'>>
+): ReturnType<typeof _buildTuple>;
+export function buildTuple<
+	V extends ListItems<Admit<T.Expression | T.Yield | T.ListSplat | T.ParenthesizedListSplat>[]>
+>(elements: V & RefuseUndeclared<V, RefusedWordsAt<T.TupleElements, 'items'>>): ReturnType<typeof _buildTuple>;
 export function buildTuple(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTuple(args[0] as Parameters<typeof _buildTuple>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildTuple(undefined as unknown as Parameters<typeof _buildTuple>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -12254,9 +12330,18 @@ export function buildDictionary<V extends ListItems<NonEmptyArgs<Admit<T.Pair | 
 export function buildDictionary<V extends ListItems<NonEmptyArgs<Admit<T.Pair | T.DictionarySplat>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDictionary>;
+export function buildDictionary<A extends Admit<T.Pair | T.DictionarySplat>[]>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildDictionary>;
+export function buildDictionary<V extends ListItems<Admit<T.Pair | T.DictionarySplat>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildDictionary>;
 export function buildDictionary(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildDictionary(args[0] as Parameters<typeof _buildDictionary>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildDictionary(undefined as unknown as Parameters<typeof _buildDictionary>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -15220,7 +15305,7 @@ export function buildTypeParams<V extends ListItems<NonEmptyArgs<Admit<T.TypePar
 ): ReturnType<typeof _buildTypeParams>;
 export function buildTypeParams(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildTypeParams(args[0] as Parameters<typeof _buildTypeParams>[0]);
+		return _buildTypeParams(undefined as unknown as Parameters<typeof _buildTypeParams>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -16399,7 +16484,7 @@ export function buildPrintStatementPlain<V extends ListItems<NonEmptyArgs<Admit<
 ): ReturnType<typeof _buildPrintStatementPlain>;
 export function buildPrintStatementPlain(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildPrintStatementPlain(args[0] as Parameters<typeof _buildPrintStatementPlain>[0]);
+		return _buildPrintStatementPlain(undefined as unknown as Parameters<typeof _buildPrintStatementPlain>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -18894,7 +18979,7 @@ export function buildParenthesizedImportList<V extends ListItems<NonEmptyArgs<Ad
 ): ReturnType<typeof _buildParenthesizedImportList>;
 export function buildParenthesizedImportList(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildParenthesizedImportList(args[0] as Parameters<typeof _buildParenthesizedImportList>[0]);
+		return _buildParenthesizedImportList(undefined as unknown as Parameters<typeof _buildParenthesizedImportList>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -19623,7 +19708,7 @@ export function buildWithClauseParenthesized<V extends ListItems<NonEmptyArgs<Ad
 ): ReturnType<typeof _buildWithClauseParenthesized>;
 export function buildWithClauseParenthesized(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildWithClauseParenthesized(args[0] as Parameters<typeof _buildWithClauseParenthesized>[0]);
+		return _buildWithClauseParenthesized(undefined as unknown as Parameters<typeof _buildWithClauseParenthesized>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -19797,7 +19882,7 @@ export function buildSuiteInline<V extends ListItems<NonEmptyArgs<Admit<T.Simple
 ): ReturnType<typeof _buildSuiteInline>;
 export function buildSuiteInline(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteInline(args[0] as Parameters<typeof _buildSuiteInline>[0]);
+		return _buildSuiteInline(undefined as unknown as Parameters<typeof _buildSuiteInline>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -19962,6 +20047,12 @@ export function buildSuiteBlock<A extends Admit<T.Statement[]>>(
 export function buildSuiteBlock<V extends ListItems<Admit<T.Statement[]>>>(
 	children: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildSuiteBlock>;
+export function buildSuiteBlock<A extends Admit<T.Statement>[]>(
+	...children: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildSuiteBlock>;
+export function buildSuiteBlock<V extends ListItems<Admit<T.Statement>[]>>(
+	children: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildSuiteBlock>;
 export function buildSuiteBlock(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildSuiteBlock(
@@ -19969,7 +20060,7 @@ export function buildSuiteBlock(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteBlock(args[0] as Parameters<typeof _buildSuiteBlock>[0]);
+		return _buildSuiteBlock(undefined as unknown as Parameters<typeof _buildSuiteBlock>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -20324,9 +20415,18 @@ export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.Ca
 export function buildCaseListPattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern<A extends Admit<T.CasePattern | T.SpreadPattern.Case>[]>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseListPattern>;
+export function buildCaseListPattern<V extends ListItems<Admit<T.CasePattern | T.SpreadPattern.Case>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseListPattern>;
 export function buildCaseListPattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseListPattern(args[0] as Parameters<typeof _buildCaseListPattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildCaseListPattern(undefined as unknown as Parameters<typeof _buildCaseListPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -20493,9 +20593,18 @@ export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.C
 export function buildCaseTuplePattern<V extends ListItems<NonEmptyArgs<Admit<T.CasePattern | T.SpreadPattern.Case>>>>(
 	elements: V & RefuseUndeclared<V>
 ): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern<A extends Admit<T.CasePattern | T.SpreadPattern.Case>[]>(
+	...elements: A & RefuseUndeclared<A>
+): ReturnType<typeof _buildCaseTuplePattern>;
+export function buildCaseTuplePattern<V extends ListItems<Admit<T.CasePattern | T.SpreadPattern.Case>[]>>(
+	elements: V & RefuseUndeclared<V>
+): ReturnType<typeof _buildCaseTuplePattern>;
 export function buildCaseTuplePattern(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseTuplePattern(args[0] as Parameters<typeof _buildCaseTuplePattern>[0]);
+	if (
+		args.length === 0 ||
+		(args.length === 1 && (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)))
+	) {
+		return _buildCaseTuplePattern(undefined as unknown as Parameters<typeof _buildCaseTuplePattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -20652,7 +20761,7 @@ export function buildCaseParenthesizedPattern<V extends Admit<T.CaseAsPattern | 
 ): ReturnType<typeof _buildCaseParenthesizedPattern>;
 export function buildCaseParenthesizedPattern(...args: unknown[]) {
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildCaseParenthesizedPattern(args[0] as Parameters<typeof _buildCaseParenthesizedPattern>[0]);
+		return _buildCaseParenthesizedPattern(undefined as unknown as Parameters<typeof _buildCaseParenthesizedPattern>[0]);
 	}
 	const built =
 		typeof args[0] === 'object' &&
@@ -22119,6 +22228,24 @@ export function buildSuiteBlockClassDeclaration<
 		>
 	>
 >(children: V & RefuseUndeclared<V>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
+export function buildSuiteBlockClassDeclaration<
+	A extends Admit<
+		| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+		| T.ConstructorDeclaration
+		| T.DecoratedDefinitionClassDeclaration
+		| T.MethodDeclaration
+	>[]
+>(...children: A & RefuseUndeclared<A>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
+export function buildSuiteBlockClassDeclaration<
+	V extends ListItems<
+		Admit<
+			| Exclude<T.Statement, T.DecoratedDefinition | T.FunctionDefinition>
+			| T.ConstructorDeclaration
+			| T.DecoratedDefinitionClassDeclaration
+			| T.MethodDeclaration
+		>[]
+	>
+>(children: V & RefuseUndeclared<V>): ReturnType<typeof _buildSuiteBlockClassDeclaration>;
 export function buildSuiteBlockClassDeclaration(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildSuiteBlockClassDeclaration(
@@ -22128,7 +22255,9 @@ export function buildSuiteBlockClassDeclaration(...args: unknown[]) {
 		);
 	}
 	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteBlockClassDeclaration(args[0] as Parameters<typeof _buildSuiteBlockClassDeclaration>[0]);
+		return _buildSuiteBlockClassDeclaration(
+			undefined as unknown as Parameters<typeof _buildSuiteBlockClassDeclaration>[0]
+		);
 	}
 	const built =
 		typeof args[0] === 'object' &&

@@ -4,7 +4,7 @@ import rust from '../src/index.ts';
 
 const items = (read: unknown): never[] => [...(read as Iterable<never>)];
 
-describe.each(['arena', 'object'] as const)('an empty hoisted list reads as the empty list, an absent wrapper as undefined, %s storage', (nodeStorage) => {
+describe.each(['arena', 'object'] as const)('an empty hoisted list and an absent wrapper read as the empty list, %s storage', (nodeStorage) => {
 	const open = async () => {
 		const e = await createEngine(rust, { nodeStorage });
 		return { e, [Symbol.dispose]: () => e[Symbol.dispose]() };
@@ -15,11 +15,11 @@ describe.each(['arena', 'object'] as const)('an empty hoisted list reads as the 
 		return fn;
 	};
 
-	it('reads a parsed `()` as the empty list and an absent `<…>` as undefined', async () => {
+	it('reads a parsed `()` and an absent `<…>` as the empty list', async () => {
 		using opened = await open();
 		const fn = functionOf(opened.e, 'fn f() {}\n');
 		expect(fn.parameters()).toEqual([]);
-		expect(fn.typeParameters()).toBeUndefined();
+		expect(fn.typeParameters()).toEqual([]);
 	});
 
 	it('reads the same empty list on every read, frozen like an ordinary empty list', async () => {
@@ -37,7 +37,7 @@ describe.each(['arena', 'object'] as const)('an empty hoisted list reads as the 
 		const omitted = build.statement.function({ name: 'f', parameters: undefined, body: {} } as never);
 		expect(given.parameters()).toEqual([]);
 		expect(omitted.parameters()).toEqual([]);
-		expect(given.typeParameters()).toBeUndefined();
+		expect(given.typeParameters()).toEqual([]);
 	});
 	it('iterates and measures both arms of the read the same way', async () => {
 		using opened = await open();

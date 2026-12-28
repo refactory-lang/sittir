@@ -14,7 +14,7 @@ function expectTrue<_T extends true>(): void {}
 
 export function chainOfTwoReadsAsItsElements(): void {
 	expectTrue<Equals<ReturnType<T.FunctionDefinition['parameters']>, readonly T.Parameter[]>>();
-	expectTrue<Equals<ReturnType<T.Parameters['elements']>, NonEmptyArray<T.Parameter> | undefined>>();
+	expectTrue<Equals<ReturnType<T.Parameters['elements']>, readonly T.Parameter[]>>();
 }
 
 export function singleWrapperReadsAsWhatItHolds(): void {
