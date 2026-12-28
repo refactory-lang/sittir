@@ -496,13 +496,12 @@ export class DraftEdit implements PartEdit {
 			const group = this.#through(item, grouped, name);
 			return group === undefined ? undefined : this.#read(group, name);
 		}
-		const listed = this.#kinds.readsAsList(item.kind, name);
-		if (!listed && this.#onlyOpened(item.cells.get(name))) return undefined;
+		if (this.#onlyOpened(item.cells.get(name)) && !this.#kinds.readsAsList(item.kind, name)) return undefined;
 		const { sites } = this.#path(item, name);
 		const { item: holder, slot } = sites.at(-1)!;
 		const held = this.#readable(holder, slot, this.#cell(holder, slot));
 		if (held !== undefined) return this.#exposed(holder !== item && this.#standsForNoItems(holder, slot, held) ? this.#itemsOf(held) : held, holder !== item);
-		const list = listed ? this.#listAt(item, name) : undefined;
+		const list = this.#kinds.readsAsList(item.kind, name) ? this.#listAt(item, name) : undefined;
 		return list === undefined ? undefined : this.#exposed(list, true);
 	}
 
