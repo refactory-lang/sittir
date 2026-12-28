@@ -31,9 +31,9 @@ const SHAPES = {
     source: (i) => `fn f${i}() { ${i} }\n`,
     names: (i) => [`f${i}`],
     namesOf: (item) => [textOf(item.name())],
-    rebuild: (item, i, step, _next, names) => {
+    rebuild: (build, item, i, step, _next, names) => {
       names[0] = `f${i}_${step}`;
-      return item.$with.name(names[0]);
+      return item.$with.name(build.identifier(names[0]));
     }
   },
   nested: {
@@ -42,19 +42,19 @@ const SHAPES = {
     source: (i) => `fn f${i}() {${Array.from({ length: INNER }, (_, at) => ` fn g${at}() {}`).join('')} }\n`,
     names: () => Array.from({ length: INNER }, (_, at) => `g${at}`),
     namesOf: (item) => [...item.body().statements()].map((inner) => textOf(inner.name())),
-    rebuild: (item, _i, step, next, names) => {
+    rebuild: (build, item, _i, step, next, names) => {
       const inner = [...item.body().statements()];
       const within = next(INNER);
       names[within] = `g${within}_${step}`;
-      inner[within] = inner[within].$with.name(names[within]);
+      inner[within] = inner[within].$with.name(build.identifier(names[within]));
       return item.$with.body(item.body().$with.statements(...inner));
     }
   }
 };
 
-/** `shape`'s list rebuilt in `engine`: the process and arena memory the rebuilds added, and the last root's render. `release` releases that root. */
-export async function rebuiltList(engine, shape) {
-  const { items, steps, source, names, namesOf, rebuild } = SHAPES[shape];
+/** `shape`'s list rebuilt in `engine`: the process and arena memory the rebuilds added, and the last root's render. `release` releases that root. `size` takes the place of the shape's `items` and `steps`, for a test. */
+export async function rebuiltList(engine, shape, size = {}) {
+  const { items, steps, source, names, namesOf, rebuild } = { ...SHAPES[shape], ...size };
   const expected = Array.from({ length: items }, (_, i) => names(i));
   const next = sequence(1);
   let root = engine.parse(Array.from({ length: items }, (_, i) => source(i)).join(''));
@@ -66,7 +66,7 @@ export async function rebuiltList(engine, shape) {
     const previous = root;
     const list = [...previous.statements()];
     const at = next(list.length);
-    list[at] = rebuild(list[at], at, step, next, expected[at]);
+    list[at] = rebuild(engine.build, list[at], at, step, next, expected[at]);
     root = previous.$with.statements(...list);
     engine.release(previous);
   }
