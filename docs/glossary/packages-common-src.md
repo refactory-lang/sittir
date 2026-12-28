@@ -1478,7 +1478,7 @@ Queues one release of the built entry at `address` in form `held`, without cross
 
 ### `packages/common/src/engine.ts::NativeEngineLike::crossReleases`
 
-Crosses the holds and releases waiting in JavaScript to native now, as the next engine function would, and throws a refusal one of them met, or one kept from a crossing at the end of the microtask. The built arena calls it through `ArenaRecords.cross` before it raises or checks a count while a release it handed over may still wait, so a record that release leaves unheld is refused at once, as it was when every release crossed by itself.
+Crosses the releases waiting in JavaScript to native now, after the holds that wait, as the next engine function would, and throws a refusal one of them met, or one kept from a crossing at the end of the microtask. Holds alone stay where they are: they can't leave a record unheld, and the next engine function tells native of them before it runs. The built arena calls it through `ArenaRecords.cross` before it raises or checks a count while a release it handed over may still wait, so a record that release leaves unheld is refused at once, as it was when every release crossed by itself.
 
 ### `packages/common/src/engine.ts::NativeEngineLike::onFreed`
 

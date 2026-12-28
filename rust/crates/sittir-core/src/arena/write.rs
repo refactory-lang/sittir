@@ -888,13 +888,14 @@ mod tests {
 
     #[test]
     #[cfg(feature = "read-debug-checks")]
-    fn a_placed_leaf_whose_span_is_not_its_holder_s_is_refused_under_read_debug_checks() {
+    fn a_placed_leaf_whose_span_has_another_length_than_its_holder_s_is_refused_under_read_debug_checks() {
         let (mut chunks, store) = (chunks(), TriviaStore::default());
         let name = read_pair(&mut chunks);
         let held = pair(None, SlotValue::Coord(at(7, 8).named(Some(name))), Vec::new());
         assert!(held.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)).is_ok());
-        let moved = pair(None, SlotValue::Coord(at(6, 8).named(Some(name))), Vec::new());
-        assert!(matches!(moved.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)), Err(ArenaError::Unwritable(_))));
+        let longer = NodeCoordinate { span: Span { start: 70, end: 74 }, ..at(7, 8) };
+        let longer = pair(None, SlotValue::Coord(longer.named(Some(name))), Vec::new());
+        assert!(matches!(longer.write_cell(&mut RecordSink::built(&mut chunks, &store, &mut unlinked)), Err(ArenaError::Unwritable(_))));
     }
 
     #[test]

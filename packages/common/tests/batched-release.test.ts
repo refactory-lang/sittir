@@ -45,6 +45,19 @@ describe('a batched release', () => {
 		expect(calls.map(([name]) => name)).toEqual(['arenaBump', 'arenaRelease', 'arenaRender', 'arenaRender']);
 	});
 
+	it('leaves holds alone when the arena asks for the releases and none waits, and sends them before one that does', () => {
+		const { calls, engine } = recording();
+		engine.holdSaturated!(64);
+		engine.crossReleases!();
+		expect(calls).toEqual([]);
+		engine.arenaRelease!(96, 0);
+		engine.crossReleases!();
+		expect(calls).toEqual([
+			['arenaBump', 64, 1],
+			['arenaRelease', [96, 0]]
+		]);
+	});
+
 	it('crosses at the end of the microtask when no engine call comes first', async () => {
 		const { calls, engine } = recording();
 		engine.arenaRelease!(64, 0);

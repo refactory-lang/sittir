@@ -439,13 +439,21 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		crossing = false;
 		crossKeepingFailure();
 	};
-	const settled = (): void => {
-		if (heldPast.size !== 0 || released !== 0) cross();
+	const throwRefused = (): void => {
 		if (refused === undefined) return;
 		const { error } = refused;
 		refused = undefined;
 		throw error;
 	};
+	const settled = (): void => {
+		if (heldPast.size !== 0 || released !== 0) cross();
+		throwRefused();
+	};
+	const crossReleases = (): void => {
+		if (released !== 0) cross();
+		throwRefused();
+	};
+
 	const release = (address: number, held: number): void => {
 		if (released + 2 > releases.length) {
 			const grown = new Float64Array(releases.length * 2);
@@ -489,7 +497,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 		},
 		holdSaturated: arenaBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),
 		arenaRelease: arenaRelease && release,
-		crossReleases: arenaRelease && settled,
+		crossReleases: arenaRelease && crossReleases,
 		crossKeepingFailure: arenaRelease && crossKeepingFailure,
 		onFreed:
 			arenaRelease &&
