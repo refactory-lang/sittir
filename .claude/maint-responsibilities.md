@@ -13,7 +13,12 @@ When maint sees one of these fall behind (a merged PR whose task isn't ticked, a
 
 ## 2. PR and CI watching
 
-- **Every open PR, each pass:** required checks, review threads (Copilot's included) and conflicts.
+- **Maint is the only watch** (the user, 2026-12-28): no other session polls CI or merge state (peers rule 19), so what maint doesn't report, nobody sees.
+- **Waiting on events, not polling:** for each open PR, and for `master`, one `gh event listen` in the background for check, state and head changes, with a timeout of 20 hours (GitHub ends a subscription after 24). When one fires or times out, read the PR's current state, send the messages below once per head, and start the next listener. Events are not replayed, so the state is read again each time a listener starts.
+- **CI ended on a PR's head:** tell the Owner line's session, and brainstorm when the PR is approved to merge or brainstorm asked: green with the head and the check counts, or red as below.
+- **A PR merged or `master` moved:** tell every session with an open PR or a branch that needs the new `master`: the commit, which PRs landed, and whether the lockfile or another input of the native binaries changed, since that asks for a rebuild.
+- **A session that still polls:** a `gh pr checks` or `gh run watch` loop, or a wait script around `gh`, in a peer's processes is reported to brainstorm.
+- **Every open PR, each time its state is read:** required checks, review threads (Copilot's included) and conflicts.
   - **Red:** tell the Owner line's session, naming the failing test and its first error, not just the job.
   - **Green with no open threads:** tell brainstorm `#N green on <sha>`, only once Copilot has reviewed the PR. A PR Copilot never reviewed has no threads because nobody read it. Tell its owner to request the review instead.
 - **A failure that may be a flake:** gather the proof and send it to brainstorm, who decides whether the merge goes ahead ("If something is provably a flake we can merge it", the user, 2026-11-12). The proof needs all three:
