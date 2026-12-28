@@ -1192,8 +1192,12 @@ export function declaredOverload(refusing: RefusingParams, returnType: TypeText)
 	return refusing.seat === undefined ? [{ typeParams: refusing.typeParams, params: refusing.params, returnType }] : seatOverloads(refusing.seat, returnType);
 }
 
+export function functionTypeText({ typeParams, params, returnType }: Signature): string {
+	return `${printTypeParameters(typeParams)}(${parameterListText(params)}) => ${typeText(returnType)}`;
+}
+
 export function functionTypeOf(refusing: RefusingParams, returnType: string, branch?: string): string {
-	if (refusing.seat === undefined) return `${printTypeParameters(refusing.typeParams)}(${parameterListText(refusing.params)}) => ${returnType}`;
+	if (refusing.seat === undefined) return functionTypeText({ ...refusing, returnType });
 	const seat = refusing.seat;
 	if (seat.words !== undefined) {
 		return seat.generic === 'Seat'

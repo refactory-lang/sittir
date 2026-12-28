@@ -161,7 +161,7 @@ function writeBuilderNamespaceFiles(config: BuilderNamespaceConfig): Pick<Builde
 			surface === 'loose'
 				? { kind: 'exportFrom', source: './coerce.js', specifiers: keyed.map((node) => ({ name: node.fromFunctionName, local: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] }
 				: { kind: 'exportFrom', source: './raw.js', specifiers: keyed.map((node) => ({ name: builderKeyOf(node) })) as [ImportSpecifierInput, ...ImportSpecifierInput[]] };
-		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namedOf(['TSKindId'], '../types.js', false), namespaceOf('T', '../types.js'), exported], [], { site: 'seated builders', lines: seated });
+		return moduleOf([namespaceOf('F', './raw.js', false), namespaceOf('C', './coerce.js', false), namespaceOf('K', './overlays/routes.js', false), namedOf(['withEmptyForm'], '@sittir/common/utils', false), sittirTypes, namedOf(['TSKindId'], '../types.js', false), namespaceOf('T', '../types-internal.js'), exported], [], { site: 'seated builders', lines: seated });
 	};
 
 	const asksSurface = readsLooseParam(namespaceItem);

@@ -3,7 +3,7 @@ import * as C from './coerce.js';
 import * as K from './overlays/routes.js';
 import { withEmptyForm } from '@sittir/common/utils';
 import type { EmptyForm, Seat, ShadowedTextsAt } from '@sittir/types';
-import type * as T from '../types.js';
+import type * as T from '../types-internal.js';
 export {
 	coerceToSourceFile as buildSourceFile,
 	coerceToSourceFileText as buildSourceFileText,

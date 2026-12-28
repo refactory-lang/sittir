@@ -4,15 +4,15 @@ import type { PortableMountCall } from '@sittir/model/portable-table';
 import { emitShapeFailure } from '../../compiler/diagnostics/emit-diagnostics.ts';
 import type { NodeMap } from '../../compiler/types.ts';
 import type { InnerSideCtx } from '../../compiler/model/trivia.ts';
-import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledEnum, AssembledList, AssembledSupertype, delimiterPreferenceOf, isAuthoredCompound, isKindIdStored, isNodeRef, isRequired, slotFilledWhenOmitted, storageKindOfRef, storageNodeOf, type AssembledNode, type AssembledNonterminal } from '../../compiler/model/node-map.ts';
 import { pascalCase } from '../../compiler/model/casing.ts';
 import type { KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
-import { arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, functionTypeOf, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
+import { arrayTypeOf, isOneOf, keyTest, coercerShadow, slotMinimum, leadingOptionsOf, declaredOverload, functionTypeOf, functionTypeText, plainParams, refusingParam, seatDeclaration, withTrailingParam, type LeadingOptions, type LooseRefusal, type Parameter, type RefusingParams } from '../shared.ts';
 import { quoteKey } from '../../util/identifier-shape.ts';
 import { classifyFactoryShape, ownTextLeaf, registeredSlots, resolveDirectFactorySlot } from '../../compiler/model/shared.ts';
 import { looseRefusal, numericSeatRefusal } from '../interior.ts';
-import { foldBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
-import { coOptionalBranchOfNode, formArgumentsOf, type FormArguments } from '../../compiler/model/factories.ts';
+import { foldBuiltType, foldItemsBuiltType, foldSlotsOf, heldArgumentsType, leadingOptionsSplit, omitRegistered, rowTuple, valueKindEntry, valueKindIdExpr, valueStorageExpr, type ArgumentRow, type BuiltTypeSurface, type FoldInput } from '../factories.ts';
+import { coOptionalBranchOfNode, formArgumentsOf, listSpreadTarget, type FormArguments } from '../../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf, type BuilderForm, type SlotPin } from '../../compiler/model/refine-forms.ts';
 import { kindDiscriminantExpr, kindDiscriminantType, kindIdRef } from '../kind-discriminant.ts';
 import type { TypeExpression } from '../inputs/type-expression.ts';
@@ -338,18 +338,20 @@ function seatedDeclarationOf(
 	const branch = coOptionalBranchOfNode(node);
 	const shadow = coercerShadow(node, nodeMap, kindEntries, false);
 	const seatWords = (surface: 'strict' | 'loose'): { readonly words?: TypeExpression } => (surface === 'loose' && shadow !== undefined ? { words: shadow } : {});
-	return (surface, argsType, returnType, expr) =>
-		seatDeclaration(
-			ctx,
-			node.kind,
-			name,
-			functionTypeOf(
-				refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...seatWords(surface) }),
-				returnType,
-				branch === undefined ? undefined : branch.needed.map((name) => asciiJson(name)).join(' | ')
-			),
-			expr
-		);
+	const items = foldItemsNodeOf(node, nodeMap, kindEntries);
+	return (surface, argsType, returnType, expr) => {
+		const row = refusingParam('args', argsType, { rest: true, loose: looseRefusal(nodeMap), numeric: numericSeatRefusal(node, nodeMap, surface), ...seatWords(surface) });
+		const built = items === undefined ? undefined : foldItemsBuiltType(node, items, surface === 'loose', nodeMap, kindEntries);
+		const type = built === undefined ? functionTypeOf(row, returnType, branch === undefined ? undefined : branch.needed.map((name) => asciiJson(name)).join(' | ')) : declaredOverload(row, built).map(functionTypeText).join(' & ');
+		return seatDeclaration(ctx, node.kind, name, type, expr);
+	};
+}
+
+function foldItemsNodeOf(node: AssembledNode, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): AssembledNode | undefined {
+	if (coOptionalBranchOfNode(node) !== undefined || foldSlotsOf(node, nodeMap).length === 0) return undefined;
+	if (storageNodeOf(node) instanceof AssembledList || classifyFactoryShape(node, nodeMap) === 'spread') return node;
+	const target = isAuthoredCompound(node) ? listSpreadTarget(node, nodeMap, kindEntries) : null;
+	return target === null ? undefined : nodeMap.nodes.get(target);
 }
 
 function composeBranch(wireSet: PolymorphWireSet, wires: PolymorphWires, ctx: InnerSideCtx, out: ChunkOut): SeatedParent {
@@ -797,15 +799,16 @@ function elementsShape(
 	m: string,
 	spread: boolean,
 	minimum: 0 | 1 | 2,
+	{ generic, type }: MethodReturn,
 	ownerTypeName?: string
 ): SeatShape {
 	if (spread) {
 		return {
 			method: [
-				`export const ${m} = <${PFS}, ${CF}>(parent: PF, child: CF) => {`,
+				`export const ${m} = <${PFS}, ${CF}${generic}>(parent: PF, child: CF) => {`,
 				`	const isConfig = ${configTest(groupKeys)};`,
-				`	return (...args: ${ownerTypeName === undefined ? 'ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>' : 'readonly unknown[]'}): ReturnType<PF> =>`,
-				`		_s<ReturnType<PF>>(parent)(...args.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)));`,
+				`	return (...args: ${ownerTypeName === undefined ? 'ReadonlyArray<ArgsOf<PF>[number] | ArgsOf<CF>[0] | undefined>' : 'readonly unknown[]'}): ${type} =>`,
+				`		_s<${type}>(parent)(...args.map((e) => (isConfig(e) ? ${CALL_C}(e) : e)));`,
 				`};`
 			],
 			spread: true
@@ -911,6 +914,7 @@ function seatEmission(
 					m,
 					forwardedTarget !== undefined || parentStorage instanceof AssembledList || classifyFactoryShape(parent, nodeMap) === 'spread',
 					isRequired(seat.slot) ? slotMinimum(seat.slot) : 0,
+					foldItemsNodeOf(parent, nodeMap, wires.kindEntries) === undefined ? PARENT_RETURN : DECLARED_RETURN,
 					forwardedTarget === undefined ? undefined : parent.typeName
 				);
 	return {
@@ -1173,7 +1177,7 @@ function referencedDecls(decls: readonly Decl[], roots: readonly string[]): Decl
 	return decls.filter((decl) => kept.has(decl.name));
 }
 
-export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldBuilt', 'FormArgs', 'FormItems', 'FormValue', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
+export const SITTIR_TYPES = ['ArgsOf', 'ArmRows', 'CoOptionalRows', 'ConfigObject', 'ConfigSeat', 'ElementsOf', 'EmptyForm', 'FoldBuilt', 'FoldItems', 'FormArgs', 'FormItems', 'FormValue', 'NoneOf', 'OmitEach', 'OmitLeadingOption', 'OptionalConfigSeat', 'OptionsArg', 'RefuseUndeclared', 'RefusingInput', 'RenameKeys', 'Seat', 'ShadowedTextsAt', 'WithoutGroup'];
 
 function entryRowsByIrPath(
 	rowKindByPath: ReadonlyMap<string, string>,
