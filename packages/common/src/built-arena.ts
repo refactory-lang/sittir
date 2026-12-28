@@ -2656,7 +2656,7 @@ export class Arena {
 		return decodeBuiltSide(this.words(word, 1), wordOf(word, this.format), this.format);
 	}
 
-	/** Notes in `rows` each value of `record`, a copy of the record at `from`, that the edit set; false where a value's range can't be told, or where more than the values changed. */
+	/** Notes in `rows` each value of `record`, a copy of the record at `from`, that the edit set; false where a value's range can't be told, or where more than the values changed. A list of as many items as a row's key counts is refused too, since the last row can stand one past the last item. */
 	#noteCells({ data, base: start, patched }: BuiltDraft, from: number, kind: number, base: BaseSlice, rows: BaseRows, noted: NotedRange | undefined): boolean {
 		const words = this.words(from, this.#widthOf(kind));
 		const old = wordOf(from, this.format);

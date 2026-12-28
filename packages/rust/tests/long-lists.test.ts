@@ -14,6 +14,7 @@ const CHUNK_WORDS = 2 ** format.chunkShift;
 const LONG_RUN_WORDS = format.longRunWords;
 
 const textOf = (n: number): string => Array.from({ length: n }, (_, at) => `x${at};\n`).join('');
+const unevenOf = (n: number): string => Array.from({ length: n }, (_, at) => `x${at};${at < n - 2 && at % 7 === 3 ? '   ' : at % 11 === 5 && at < n - 2 ? '\n\n\n' : '\n'}`).join('');
 
 describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, in %s storage', (storage) => {
 	const engine = createEngine(rust, { nodeStorage: storage });
@@ -56,6 +57,44 @@ describe.each(['arena', 'object'] as const)('a list longer than an arena chunk, 
 		expect([read[0], read[items - 1]].map((statement) => rs.render(statement!).toString())).toEqual(['x0;', `x${items - 1};`]);
 		expect(rs.render(rs.build.sourceFile({ statements: [...read] })).toString()).toBe(text);
 		expect(rs.render(root.$with.statements(...read, rs.build.expressionStatement.terminated(rs.build.identifier('tail')))).toString()).toBe(`${text}tail;\n`);
+	});
+
+	it.each([CHUNK_WORDS - 1, CHUNK_WORDS, CHUNK_WORDS + 1])('parsed of %i items, keeps its uneven gaps where an item is put in at the end or taken out, in every print', async (items) => {
+		const rs = await engine;
+		const text = unevenOf(items);
+		for (const [edit, expected] of [
+			[(statements: any[]) => void statements.push(rs.build.expressionStatement.terminated(rs.build.identifier('tail'))), `${text}tail;\n`],
+			[(statements: any[]) => void statements.pop(), text.slice(0, text.lastIndexOf('x'))]
+		] as const) {
+			const root = rs.parse(text);
+			root.$update((draft: any) => edit(draft.statements));
+			expect([rs.render(root).toString() === expected, rs.render(root).toString() === expected]).toEqual([true, true]);
+		}
+	});
+});
+
+describe('a list as long as the items a place in arena storage counts', () => {
+	const LIMIT = 2 ** format.nodeId.itemBits;
+	const laidAnew = (text: string): string => text.replaceAll(/; +/g, ';\n');
+
+	it.each([
+		{ storage: 'arena', items: LIMIT - 2, keeps: true },
+		{ storage: 'arena', items: LIMIT - 1, keeps: false },
+		{ storage: 'object', items: LIMIT - 1, keeps: true }
+	] as const)('$items items and one more, in $storage storage: keeps its gaps: $keeps', async ({ storage, items, keeps }) => {
+		const rs = await createEngine(rust, { nodeStorage: storage });
+		const text = unevenOf(items);
+		const root = rs.parse(text);
+		root.$update((draft: any) => void draft.statements.push(rs.build.expressionStatement.terminated(rs.build.identifier('tail'))));
+		expect(rs.render(root).toString() === `${keeps ? text : laidAnew(text)}tail;\n`).toBe(true);
+	});
+
+	it('lays out anew when one of them is taken out, blank lines kept', async () => {
+		const rs = await createEngine(rust, { nodeStorage: 'arena' });
+		const text = unevenOf(LIMIT);
+		const root = rs.parse(text);
+		root.$update((draft: any) => void draft.statements.pop());
+		expect(rs.render(root).toString() === laidAnew(text.slice(0, text.lastIndexOf('x')))).toBe(true);
 	});
 });
 
