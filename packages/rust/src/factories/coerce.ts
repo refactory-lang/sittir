@@ -121,6 +121,15 @@ function _number(v: number | bigint, where: string): any {
 	return _refuse(v, where, 'a number the language can write');
 }
 
+const _pattern_float_literal =
+	/^(?<content>(?:[0-9][0-9_]*(?:\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))(?<suffix>(?:[uif][0-9]+))?$/su;
+function _lexed_float_literal(text: string): any {
+	const groups = _pattern_float_literal.exec(text)?.groups;
+	return groups === undefined
+		? undefined
+		: F.buildFloatLiteral({ content: groups.content, suffix: groups.suffix } as never);
+}
+
 const _pattern_integer_literal_decimal =
 	/^(?<content>(?:[0-9][0-9_]*))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$/su;
 function _lexed_integer_literal_decimal(text: string): any {
@@ -155,15 +164,6 @@ function _lexed_integer_literal_octal(text: string): any {
 	return groups === undefined
 		? undefined
 		: F.buildIntegerLiteralOctal({ content: groups.content, suffix: groups.suffix } as never);
-}
-
-const _pattern_float_literal =
-	/^(?<content>(?:[0-9][0-9_]*(?:\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))(?<suffix>(?:[uif][0-9]+))?$/su;
-function _lexed_float_literal(text: string): any {
-	const groups = _pattern_float_literal.exec(text)?.groups;
-	return groups === undefined
-		? undefined
-		: F.buildFloatLiteral({ content: groups.content, suffix: groups.suffix } as never);
 }
 
 const _pattern_line_comment_lead = /^(?:(?:\/\/))/u;
@@ -228,7 +228,18 @@ function _resolve_statement(v: unknown, where: string): any {
 			switch (v) {
 				case ';':
 					return TSKindId.EmptyStatement;
+				case 'self':
+					return coerceToExpressionStatement(v as never);
+				case '()':
+					return coerceToExpressionStatement(v as never);
 			}
+			if (_lexed_float_literal(v) !== undefined) return coerceToExpressionStatement(v as never);
+			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToExpressionStatement(v as never);
+			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToExpressionStatement(v as never);
+			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToExpressionStatement(v as never);
+			if (_lexed_integer_literal_octal(v) !== undefined) return coerceToExpressionStatement(v as never);
+			if (F._leafRe_buildCharLiteralEmpty.test(v)) return coerceToExpressionStatement(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToExpressionStatement(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -1489,6 +1500,15 @@ function _resolve6(v: unknown, where: string): any {
 				case TSKindId.NeverType:
 					return F.place12(v);
 			}
+			break;
+		case 'string':
+			switch (v) {
+				case '!':
+					return coerceToOrderedFieldDeclarationList(v as never);
+				case '()':
+					return coerceToOrderedFieldDeclarationList(v as never);
+			}
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToOrderedFieldDeclarationList(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) return coerceToFieldDeclarationList(v as never);

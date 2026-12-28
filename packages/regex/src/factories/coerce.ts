@@ -205,6 +205,7 @@ function _resolve3(v: unknown, where: string): any {
 			if (F._leafRe_buildClassCharacter.test(v)) return F.buildClassCharacter(v as never);
 			if (F._leafRe_buildControlEscape.test(v)) return F.buildControlEscape(v as never);
 			if (F._leafRe_buildControlLetterEscape.test(v)) return F.buildControlLetterEscape(v as never);
+			if (F._leafRe_buildPosixClassName.test(v)) return coerceToPosixCharacterClass(v as never);
 			if (F._leafRe_buildCharacterClassEscapeText1.test(v)) return coerceToCharacterClassEscape(v as never);
 			if (F._leafRe_buildUnicodeCharacterEscape.test(v)) return coerceToCharacterClassEscape(v as never);
 			break;
@@ -430,6 +431,7 @@ function _resolve9(v: unknown, where: string): any {
 			if (F._leafRe_buildDecimalEscape.test(v)) return F.buildDecimalEscape(v as never);
 			if (F._leafRe_buildControlEscape.test(v)) return F.buildControlEscape(v as never);
 			if (F._leafRe_buildControlLetterEscape.test(v)) return F.buildControlLetterEscape(v as never);
+			if (F._leafRe_buildPosixClassName.test(v)) return coerceToPosixCharacterClass(v as never);
 			if (F._leafRe_buildCharacterClassEscapeText1.test(v)) return coerceToCharacterClassEscape(v as never);
 			if (F._leafRe_buildUnicodeCharacterEscape.test(v)) return coerceToCharacterClassEscape(v as never);
 			break;

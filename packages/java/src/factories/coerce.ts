@@ -723,6 +723,9 @@ function _resolve11(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place5(v);
 	switch (typeof v) {
+		case 'string':
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToMarkerAnnotation(v as never);
+			break;
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -2581,6 +2584,7 @@ function _resolve31(v: unknown, where: string): any {
 				case 'sealed':
 					return TSKindId.SealedKeyword;
 			}
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToMarkerAnnotation(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -3552,6 +3556,18 @@ function _resolve44(v: unknown, where: string): any {
 			return F.place56(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			if (F._leafRe_buildStringFragment.test(v)) return F.buildStringFragment(v as never);
+			if (_lexed_decimal_integer_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_hex_integer_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_binary_integer_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_point(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_leading_point(v) !== undefined)
+				return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_scientific(v) !== undefined)
+				return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_suffixed(v) !== undefined)
+				return coerceToStringInterpolation(v as never);
+			if (_lexed_hex_floating_point_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToStringInterpolation(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
@@ -3604,6 +3620,18 @@ function _resolve45(v: unknown, where: string): any {
 			return F.place57(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			if (F._leafRe_buildMultilineStringFragment.test(v)) return F.buildMultilineStringFragment(v as never);
+			if (_lexed_decimal_integer_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_hex_integer_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_binary_integer_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_point(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_leading_point(v) !== undefined)
+				return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_scientific(v) !== undefined)
+				return coerceToStringInterpolation(v as never);
+			if (_lexed_decimal_floating_point_literal_suffixed(v) !== undefined)
+				return coerceToStringInterpolation(v as never);
+			if (_lexed_hex_floating_point_literal(v) !== undefined) return coerceToStringInterpolation(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToStringInterpolation(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;
