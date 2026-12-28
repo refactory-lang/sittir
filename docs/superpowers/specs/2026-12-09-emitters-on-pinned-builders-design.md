@@ -84,7 +84,7 @@ Every file codegen or a sittir generator writes as `.ts` or `.rs`:
 
 | where | modules |
 |---|---|
-| `packages/<grammar>/src/` | every generated module: `types.ts`, `types-internal.ts`, `kinds.ts`, `factories/*`, `wrap.ts`, `utils.ts`, `consts.ts`, `options.ts`, `is.ts`, `ir.ts`, `ir-strict.ts`, `records.ts`, `hash.ts`, `reparse-hosts.ts`, `descriptor.ts`, `index.ts`, `api.ts`, `backend.ts`, `render-engine.ts`, `portable/*` |
+| `packages/<grammar>/src/` | every generated module: `types.ts`, `types-internal.ts`, `kinds.ts`, `factories/*`, `wrap.ts`, `utils.ts`, `consts.ts`, `options.ts`, `is.ts`, `ir.ts`, `ir-strict.ts`, `hash.ts`, `descriptor.ts`, `index.ts`, `api.ts`, `backend.ts`, `render-engine.ts`, `portable/*` |
 | `packages/<grammar>/` | `tests/nodes.test.ts`, the portable fits test, `vitest.config.ts`, `.sittir/portable.typed.ts` |
 | `rust/crates/sittir-<grammar>/` | `build.rs`, `src/lib.rs`, `src/render/{node,options,hash,mod,kind_ids,field_ids}.rs` |
 | outside codegen's emitters | the bindings modules (`packages/<grammar>/grammar.bindings.ts`, from `packages/tools/src/inventory`), the grammar shapes (`grammar-shapes/emit-grammar-shape.ts`), the factory-source emitter's rebuilds (`packages/tools/src/emit/factory-source.ts`) |

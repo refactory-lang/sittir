@@ -2111,6 +2111,14 @@ core constant.
 The literal text of the `dedent` whitespace kind: the DEDENT mark (U+FDD1)
 and a newline. `dedent()` is `string(DEDENT_TEXT)`.
 
+### `packages/model/src/node-model.ts::TokenInteriorShape`
+
+The structure of a token's text: its anchored regular expression and the slots its groups fill, each with its property and whether it is a flag. It stands on each kind whose text carries fixed parts, flags or enums around its content, and the tools read it to compare two spellings of one token.
+
+### `packages/model/src/node-model.ts::ReparseHostsShape`
+
+A grammar's `reparseHosts` block with its defaults resolved: the host templates, the order in which supertypes are tried and the gated kinds. A grammar without the block has `null`. A python expression host is written `_ = (…)`, because python allows a line break inside an expression only within brackets: a fragment read inside brackets, such as a `concatenated_string` whose strings sit on separate lines, is valid only in a bracketed context, and the parentheses supply it while the reparsed node at the fragment's offset is still the fragment.
+
 ### `packages/model/src/reparse-hosts.ts::ReparseHostsConfig`
 
 The grammar's `reparseHosts` block: a template per supertype or kind whose `$r` hole takes rendered text so it parses as a whole file, the priority order between reachable supertype hosts, and the kinds whose own host applies only when a variant is adopted. It passes through wire, evaluate and generate untouched and is emitted as data; the validator and the delimiter check both read it.

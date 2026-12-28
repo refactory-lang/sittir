@@ -18,7 +18,7 @@ import {
 	buildFactoryNodeFromReference,
 	loadNativeEngine,
 	loadNodeModel,
-	loadScopedFactoryMap,
+	loadScopedBuilders,
 	loadSlotAccessorOf,
 	loadStorageKindNameFromId,
 	useValidationNodeStorage,
@@ -27,10 +27,9 @@ import {
 	disposeNativeEngines
 } from '../src/validate/common.ts';
 import { validateFactoryStorage } from '../src/validate/factory-storage.ts';
-import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { structureOf } from '../../../examples/helpers.ts';
 
-const refusing = vi.hoisted(() => ({ kind: undefined as string | undefined }));
+const refusing = vi.hoisted(() => ({ builder: undefined as string | undefined }));
 
 vi.mock('../src/grammar-internals.ts', async (original) => {
 	const real = await original<typeof import('../src/grammar-internals.ts')>();
@@ -41,8 +40,8 @@ vi.mock('../src/grammar-internals.ts', async (original) => {
 		...real,
 		requireGrammarModule: async (grammar: string, module: string) => {
 			const loaded = await real.requireGrammarModule(grammar, module as 'factories/raw.ts');
-			const kind = refusing.kind;
-			return module !== 'factories/raw.ts' || kind === undefined ? loaded : { ...loaded, _factoryMap: { ...loaded._factoryMap, [kind]: refuse } };
+			const builder = refusing.builder;
+			return module !== 'factories/raw.ts' || builder === undefined ? loaded : { ...loaded, [builder]: refuse };
 		}
 	};
 });
@@ -54,7 +53,7 @@ useValidationNodeStorage('arena');
 async function artifactsOf(grammar: string): Promise<FactoryDispatchArtifacts> {
 	const model = await loadNodeModel(grammar);
 	return {
-		factoryMap: await loadScopedFactoryMap(grammar, (await requireGrammarModule(grammar, 'factories/raw.ts'))._factoryMap),
+		factoryMap: await loadScopedBuilders(grammar),
 		factoryShapes: model.factoryShapes,
 		fieldAliasMap: model.fieldAliasMap,
 		factoryFields: model.factoryFields,
@@ -136,12 +135,12 @@ describe.each(['csharp', 'java'])('the %s corpus, built as records, with cases w
 			const engine = await loadNativeEngine(grammar);
 			const live = (): number | undefined => engine.diagnostics.arenaMemory?.()?.live;
 			const before = live();
-			refusing.kind = 'class_declaration';
+			refusing.builder = 'buildClassDeclaration';
 			try {
 				const result = await validateFactoryStorage(grammar, 'native');
 				expect(result.errors.some((error) => error.message === 'factory threw: refused by the test')).toBe(true);
 			} finally {
-				refusing.kind = undefined;
+				refusing.builder = undefined;
 			}
 			expect(live()).toBe(before);
 		},

@@ -7632,6 +7632,10 @@ The list a chain ends at and its item slot, where the chain's last slot holds on
 
 The slots a read passes through, from the slot itself to the one whose values the accessor returns: the chain's slots as that slot holds them (`chainHeldBy`), then the item slot of a list the chain ends at (`heldListItems`), where the chain the accessor was made for ends at a list too: a slot that holds a narrower copy is read by the same accessor, which gives the list node where the kind may hold another node there. The read is present only when every one of them is required, and at most one of them is a list.
 
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::chainStepsOf`
+
+The nodes an accessor reads through, outermost first, each with its own slot on the way, from the slot's stamped chain. The chain is taken from the holder's `surfaceNodeOf`, because two rules can parse to one kind id (python's `lambda` and `lambda_expression`) and the accessor is that node's.
+
 ### `packages/codegen/src/compiler/model/surface.ts::SurfaceFacts`
 
 The builder routes of a node, as `resolveBuilderPaths` computes them.
@@ -7832,9 +7836,6 @@ one, else from the prefix convention — so this is a projection into the
  * `polymorphVariants`/`factorySlots`/`fieldAliasMap`). The validators read it
  * back via `validate/common.ts`'s `loadNodeModel`. This module is therefore a
  * pure derivation library — it produces no on-disk artifact of its own.
- *
- * The function-valued `_factoryMap` stays in `factories.ts` — it can't
- * round-trip through JSON.
  */
 ```
 
@@ -7858,7 +7859,7 @@ native options table's allowed and default ids, and the factory map's
 ```text
 The slot structure of a lexed kind, derived once from its render rule and its slots: an ordered list of
 literal, flag, enum and slot entries, the anchored regex with one named group per slot, and the config key of
-each slot. `node-model.json5`, `TOKEN_INTERIORS`, the wrap projection, the leaf registry and the per-slot
+each slot. `node-model.json5`, the wrap projection, the leaf registry and the per-slot
 guards all read this; nothing re-derives it. Slots are matched left to right, each greedy (the regex's own
 semantics, the lexer's longest match over the whole token). A lexed kind whose render rule is not a sequence, or
 whose member is neither template text nor a slot, is a compile-time error naming the kind and the member. An

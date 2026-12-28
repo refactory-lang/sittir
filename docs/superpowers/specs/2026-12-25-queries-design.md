@@ -8,14 +8,14 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | --- | --- |
 | [1. At a glance](#1-at-a-glance) | |
 | [2. Where a query starts](#2-where-a-query-starts) | built, except `$query(K)`, the verbs on `$query()` itself, and projects |
-| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition |
-| [4. Conditions](#4-conditions) | texts of slots, keywords, flags and patterns are built; the node's own text, `some`, `at` and `count` aren't |
+| [3. The views](#3-the-views) | built, except `count()` and `some()` without a condition, and a slot's own view where the getter reads through a wrapper: it still gives the wrapper |
+| [4. Conditions](#4-conditions) | texts of slots, keywords, flags, patterns, `at` and `count` are built, each on what the slot's getter gives; the node's own text and `some` aren't |
 | [5. Portable paths](#5-portable-paths) | built, partly in JavaScript |
 | [6. In a project](#6-in-a-project) | not built |
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
 | [8. Edits in a loop](#8-edits-in-a-loop) | not built |
 | [9. How a query runs](#9-how-a-query-runs) | the walk and the slot tests run in Rust; the rest is planned |
-| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with four known differences |
+| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with five known differences |
 | [11. Later](#11-later) | |
 | [12. What must hold](#12-what-must-hold) | |
 
@@ -31,7 +31,7 @@ ids.where(/^get/).some();               // is there a name that begins with get?
 const definitions = moduleRoot.$query(py.kinds.FunctionDefinition);
 definitions.where(f => f.name.match(/^test_/)).map(f => f.name());
 
-fn.$query().parameters.filter(isTyped).find(hasDefault);
+fn.$query().parameters.filter(isTyped).find(hasDefault);   // in python
 ```
 
 - **An accessor returns a value, a view describes a selection.** `fn.parameters()` is the array it always was. `ids` and `xs` read nothing. `find`, `count` and a loop do, each time from the start.
@@ -90,7 +90,7 @@ Rules:
 ids.where('x');                                       // the whole text
 ids.where(/^get/);
 functions.where(f => f.name.match(/^_/).and(f.name.match(/^__/).not()));
-functions.where(f => f.parameters.some(p => p.name.eq('x')));
+functions.where(f => f.parameters.some(p => p.name.eq('x')));   // in python
 classes.where(c => c.members.count().gt(3));
 calls.where(c => c.arguments.at(0).eq('x'));
 ```
@@ -105,11 +105,12 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `n.slot.eq(true)`, `n.slot.eq(false)` | the keyword is there, or isn't |
 | `n.is('async')`, `n.slot.is('async')` | the node, or some item of the slot, has that modifier |
 | `n.slot.some()`, `n.slot.some(p => …)` | the slot has an item; it has one item for which all of this holds. *Not built* |
-| `n.slot.at(i).eq('x')`, `n.slot.at(i).match(/p/)` | the item at that place passes, counted as an array counts. *Not built* |
-| `n.slot.count().eq(2)`, `.lt`, `.lte`, `.gt`, `.gte` | the slot has that many items. *Not built* |
+| `n.slot.at(i).eq('x')`, `n.slot.at(i).match(/p/)` | the item at that place passes, counted as an array counts: `at(-1)` is the last. A place past either end fails |
+| `n.slot.count().eq(2)`, `.lt`, `.lte`, `.gt`, `.gte` | the slot has that many items |
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
+- **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.
 - **What the function may return:** a recorded condition, and nothing else. `n => n.name === 'x'` gives a plain `false` and is refused. JavaScript's `&&`, `||` and `? :` can't be recorded: `a && b` quietly returns `b`. Write `a.and(b)`.
@@ -260,7 +261,10 @@ Rust tests conditions for code that was read. The portable guards test the same 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
-- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages.
+- a word the source doesn't spell out, as in `foo()⏎bar();`: Rust reads an empty text for it in object storage, and everything else its kind's own text, `\n`, which is right. For a word the parser adds to repair broken code, Rust reads an empty text in both storages;
+- a word the grammar spells in more than one way, as the prefix of python's `UR'a'`: JavaScript reads the one spelling its accessor returns, `ur`, and Rust the text as it is written, which is right.
+
+In one case both differ from the getter: **a hole in a list,** as in typescript's `[a, , b]`. The getter gives `null` for it, so it is an item, and counts and places should include it. Both evaluators skip it. It concerns `Array.elements` in typescript, `ArrayRankSpecifier.expressions` and `ArrayType.rank` in C#, and `Alternation.terms` in regex.
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 

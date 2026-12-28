@@ -17,8 +17,3 @@ export interface DescriptorEmitInput {
 	readonly portable?: PortableGuardsInput;
 }
 
-export interface ReparseHostsEmitInput {
-	readonly hosts: Readonly<Record<string, string>>;
-	readonly priority: readonly string[];
-	readonly gated: readonly string[];
-}

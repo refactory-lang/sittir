@@ -19,6 +19,16 @@ export interface SlotSubject {
 }
 
 /**
+ * What a slot's accessor reads through, for a slot whose value is a node that only holds what the accessor returns: each
+ * such node's kind and the number of its slot, the outermost first. `items` is the level whose slot holds the list, counted
+ * from the slot itself as 0, or the last level where none does.
+ */
+export interface QuerySlotPath {
+	readonly steps: readonly (readonly [kind: number, slot: number])[];
+	readonly items: number;
+}
+
+/**
  * One slot of a kind: the accessor a node reads it through, its number (`SlotSubject`), the keyword
  * when the slot holds that keyword's presence (`undefined` otherwise), the key the node stores it under, the keyword's kind id
  * when its storage stamps one, `true` when the slot is an optional preference whose blank arm its accessor reads as `null`,
@@ -42,24 +52,29 @@ export interface SelfText {
 /** What a comparison reads: a slot by its numbers, or the node's own text. */
 export type QuerySubject = SlotSubject | SelfText;
 
+/** Which of the values its slot holds a comparison or a `child` step reads: all of them, or with `at` the one at that place, counted from the end when negative, as an array's `at` counts. */
+export interface ItemPlace {
+	readonly at?: number;
+}
+
 /**
  * A compiled condition, each comparison reading the subject `S`. A `where` condition reads slots only (the default) and is
  * evaluated by the native walk; a portable read test may also read the node's own text (`QueryPlan<QuerySubject>`), which
  * the classifier and a grammar's generated reader evaluate and the native walk does not. An `is` leaf tests the kinds of the
  * values its slot holds, or the kind of the tested value itself: a node's stamped kind, or the id the read stores for a
  * unit. A `present` leaf holds when its slot holds a value, an `absent` leaf when the node has the slot and it holds none, and a
- * `count` leaf when the node has the slot and it holds at least `min` values: on a node without the slot all three fail, a
- * `count` of zero too. A `delimiter` leaf holds when the node is a list whose delimiter flags hold one of `delimiter`'s
+ * `count` leaf when the node has the slot and it holds at least `min` values and, where it is set, fewer than `below`: on a
+ * node without the slot all three fail, a `count` of zero too. A `delimiter` leaf holds when the node is a list whose delimiter flags hold one of `delimiter`'s
  * (`Delimiter`), and a `child` step evaluates its condition on each value its slot holds that its anchor keeps, a node or a
  * unit. The parts of a token are neither.
  */
 export type QueryPlan<S extends QuerySubject = SlotSubject> =
-	| ({ readonly op: 'eq'; readonly text: string } & S)
-	| ({ readonly op: 'match'; readonly pattern: string } & S)
+	| ({ readonly op: 'eq'; readonly text: string } & S & ItemPlace)
+	| ({ readonly op: 'match'; readonly pattern: string } & S & ItemPlace)
 	| ({ readonly op: 'present' | 'absent' } & SlotSubject)
-	| ({ readonly op: 'count'; readonly min: number } & SlotSubject)
+	| ({ readonly op: 'count'; readonly min: number; readonly below?: number } & SlotSubject)
 	| { readonly op: 'delimiter'; readonly delimiter: number }
-	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S> } & SlotSubject)
+	| ({ readonly op: 'child'; readonly anchor?: StepAnchor; readonly of: QueryPlan<S> } & SlotSubject & ItemPlace)
 	| ({ readonly op: 'is'; readonly types: readonly number[] } & (S | SelfText))
 	| { readonly op: 'not'; readonly of: QueryPlan<S> }
 	| { readonly op: 'and' | 'or'; readonly of: readonly QueryPlan<S>[] };

@@ -5,8 +5,6 @@ import rust from '@sittir/rust';
 import python from '@sittir/python';
 import typescript from '@sittir/typescript';
 import { createEngine } from '../src/create-engine.ts';
-import { keywordsRead } from '../src/portable/slot-values.ts';
-import { slotItems } from '../src/record-view.ts';
 import { spanSlicer } from '../src/span.ts';
 import { spanOf } from '../src/utils.ts';
 import { identityOf } from './support/occurrences.ts';
@@ -29,14 +27,19 @@ const GRAMMARS = [
 
 const at = (node: Node): string => identityOf(node);
 
+const itemsRead = (node: Node, accessor: string): readonly unknown[] => {
+	const value = (node as unknown as Record<string, () => unknown>)[accessor]!();
+	return (Array.isArray(value) ? value : [value]).filter((item) => item !== undefined && item !== null && item !== false && item !== 0);
+};
+
 const textOf = (slice: ReturnType<typeof spanSlicer>, item: unknown): string | undefined => {
 	if (typeof item === 'string') return item;
 	const span = typeof item === 'object' && item !== null ? spanOf(item) : undefined;
 	return span === undefined ? undefined : slice(span);
 };
 
-describe('a where over a slot selects the nodes its read gives the slot', () => {
-	it.each(GRAMMARS)('%s: every slot of every kind the source holds, natively as read', async (_, engineOf, querySlots: QuerySlots, text) => {
+describe('a where over a slot selects the nodes its getter gives the slot', () => {
+	it.each(GRAMMARS)('%s: every slot of every kind the source holds, natively as the getter reads it', async (_, engineOf, querySlots: QuerySlots, text) => {
 		const engine = await engineOf();
 		const root = engine.parse(text) as unknown as { $query(): { $descendants: View } };
 		const all = () => root.$query().$descendants;
@@ -47,7 +50,7 @@ describe('a where over a slot selects the nodes its read gives the slot', () => 
 		let checked = 0;
 		for (const [kind, nodes] of byKind) {
 			for (const [accessor, , keyword] of querySlots[kind] ?? []) {
-				const held = (node: Node) => slotItems(node, accessor).filter((item) => (keyword === undefined ? item !== false && item !== null : keywordsRead(item) > 0));
+				const held = (node: Node) => itemsRead(node, accessor);
 				const expected = nodes.filter((node) => held(node).length > 0).map(at);
 				const native = (condition: Parameters<View['where']>[0]) => [...all().ofType(kind).where(condition)].filter((node) => node.$type === kind).map(at);
 				const present = native((c) => (keyword === undefined ? c[accessor]!.match(/^/) : c[accessor]!.eq(true)));

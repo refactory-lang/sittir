@@ -273,18 +273,18 @@ const test66: SlotModifierTest = { types: [], kinds: [252] };
 const test67: SlotModifierTest = { types: [], kinds: [393] };
 const test68: SlotModifierTest = { types: [61, 63, 65, 67, 69, 72], kinds: [] };
 const test69: SlotModifierTest = { types: [399], kinds: [] };
-const test70: SlotModifierTest = { types: [324], kinds: [] };
-const test71: SlotModifierTest = { types: [], kinds: [324, 326] };
-const test72: SlotModifierTest = { types: [322], kinds: [] };
-const test73: SlotModifierTest = { types: [], kinds: [423, 424] };
-const test74: SlotModifierTest = { types: [], kinds: [235] };
-const test75: SlotModifierTest = { types: [], kinds: [234, 235] };
-const test76: SlotModifierTest = { types: [], kinds: [502, 504] };
-const test77: SlotModifierTest = { types: [], kinds: [209, 504] };
-const test78: SlotModifierTest = { types: [], kinds: [197, 209, 215, 216, 502, 504] };
-const test79: SlotModifierTest = { types: [], kinds: [212, 502] };
-const test80: SlotModifierTest = { types: [], kinds: [502] };
-const test81: SlotModifierTest = { types: [], kinds: [197, 209, 212, 215, 216, 502] };
+const test70: SlotModifierTest = { types: [], kinds: [212, 502] };
+const test71: SlotModifierTest = { types: [], kinds: [502] };
+const test72: SlotModifierTest = { types: [], kinds: [197, 209, 212, 215, 216, 502] };
+const test73: SlotModifierTest = { types: [], kinds: [502, 504] };
+const test74: SlotModifierTest = { types: [], kinds: [209, 504] };
+const test75: SlotModifierTest = { types: [], kinds: [197, 209, 215, 216, 502, 504] };
+const test76: SlotModifierTest = { types: [324], kinds: [] };
+const test77: SlotModifierTest = { types: [], kinds: [324, 326] };
+const test78: SlotModifierTest = { types: [322], kinds: [] };
+const test79: SlotModifierTest = { types: [], kinds: [235] };
+const test80: SlotModifierTest = { types: [], kinds: [423, 424] };
+const test81: SlotModifierTest = { types: [], kinds: [234, 235] };
 const test82: SlotModifierTest = { types: [], kinds: [233, 458] };
 const test83: SlotModifierTest = { types: [], kinds: [233] };
 const slot0 = (modifier: string) => {
@@ -359,110 +359,13 @@ const slot4 = (modifier: string) => {
 };
 const slot5 = (modifier: string) => {
 	switch (modifier) {
-		case 'exclusive':
-			return test66;
-		case 'unsigned':
-			return test68;
-		case 'writable':
-			return test69;
-		default:
-			return undefined;
-	}
-};
-const slot6 = (modifier: string) => {
-	switch (modifier) {
-		case 'byReference':
+		case 'async':
+		case 'const':
 			return test70;
-		case 'byte':
-			return test60;
-		case 'exclusive':
+		case 'byReference':
+			return test53;
+		case 'default':
 			return test71;
-		case 'mutable':
-			return test72;
-		default:
-			return undefined;
-	}
-};
-const slot7 = (modifier: string) => {
-	switch (modifier) {
-		case 'byReference':
-		case 'mutable':
-			return test73;
-		default:
-			return undefined;
-	}
-};
-const slot8 = (modifier: string) => {
-	switch (modifier) {
-		case 'mutable':
-			return test74;
-		default:
-			return undefined;
-	}
-};
-const slot9 = (modifier: string) => {
-	switch (modifier) {
-		case 'exclusive':
-			return test66;
-		case 'mutable':
-			return test75;
-		case 'unsafe':
-			return test67;
-		case 'unsigned':
-			return test68;
-		case 'writable':
-			return test69;
-		default:
-			return undefined;
-	}
-};
-const slot10 = (modifier: string) => {
-	switch (modifier) {
-		case 'byte':
-			return test60;
-		case 'exclusive':
-			return test66;
-		case 'unsafe':
-			return test67;
-		case 'unsigned':
-			return test68;
-		case 'writable':
-			return test69;
-		default:
-			return undefined;
-	}
-};
-const slot11 = (modifier: string) => {
-	switch (modifier) {
-		case 'async':
-		case 'const':
-		case 'default':
-			return test76;
-		case 'byReference':
-			return test53;
-		case 'mutable':
-			return test54;
-		case 'negative':
-			return test55;
-		case 'safe':
-			return test77;
-		case 'static':
-			return test57;
-		case 'unsafe':
-			return test78;
-		default:
-			return undefined;
-	}
-};
-const slot12 = (modifier: string) => {
-	switch (modifier) {
-		case 'async':
-		case 'const':
-			return test79;
-		case 'byReference':
-			return test53;
-		case 'default':
-			return test80;
 		case 'mutable':
 			return test54;
 		case 'negative':
@@ -472,7 +375,104 @@ const slot12 = (modifier: string) => {
 		case 'static':
 			return test57;
 		case 'unsafe':
+			return test72;
+		default:
+			return undefined;
+	}
+};
+const slot6 = (modifier: string) => {
+	switch (modifier) {
+		case 'exclusive':
+			return test66;
+		case 'unsigned':
+			return test68;
+		case 'writable':
+			return test69;
+		default:
+			return undefined;
+	}
+};
+const slot7 = (modifier: string) => {
+	switch (modifier) {
+		case 'async':
+		case 'const':
+		case 'default':
+			return test73;
+		case 'byReference':
+			return test53;
+		case 'mutable':
+			return test54;
+		case 'negative':
+			return test55;
+		case 'safe':
+			return test74;
+		case 'static':
+			return test57;
+		case 'unsafe':
+			return test75;
+		default:
+			return undefined;
+	}
+};
+const slot8 = (modifier: string) => {
+	switch (modifier) {
+		case 'byReference':
+			return test76;
+		case 'byte':
+			return test60;
+		case 'exclusive':
+			return test77;
+		case 'mutable':
+			return test78;
+		default:
+			return undefined;
+	}
+};
+const slot9 = (modifier: string) => {
+	switch (modifier) {
+		case 'mutable':
+			return test79;
+		default:
+			return undefined;
+	}
+};
+const slot10 = (modifier: string) => {
+	switch (modifier) {
+		case 'byReference':
+		case 'mutable':
+			return test80;
+		default:
+			return undefined;
+	}
+};
+const slot11 = (modifier: string) => {
+	switch (modifier) {
+		case 'exclusive':
+			return test66;
+		case 'mutable':
 			return test81;
+		case 'unsafe':
+			return test67;
+		case 'unsigned':
+			return test68;
+		case 'writable':
+			return test69;
+		default:
+			return undefined;
+	}
+};
+const slot12 = (modifier: string) => {
+	switch (modifier) {
+		case 'byte':
+			return test60;
+		case 'exclusive':
+			return test66;
+		case 'unsafe':
+			return test67;
+		case 'unsigned':
+			return test68;
+		case 'writable':
+			return test69;
 		default:
 			return undefined;
 	}
@@ -1740,6 +1740,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 197:
+			case 397:
+				switch (slot) {
+					case 'body':
+						return slot0(modifier);
+					default:
+						return undefined;
+				}
 			case 198:
 				switch (slot) {
 					case 'declarations':
@@ -1758,7 +1766,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return undefined;
 				}
 			case 205:
-			case 215:
 			case 251:
 			case 252:
 			case 365:
@@ -1791,7 +1798,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 211:
 			case 212:
-			case 381:
 			case 392:
 			case 393:
 			case 502:
@@ -1802,17 +1808,38 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
-			case 218:
+			case 215:
+				switch (slot) {
+					case 'type':
+						return slot4(modifier);
+					case 'body':
+						return slot5(modifier);
+					default:
+						return undefined;
+				}
+			case 216:
 				switch (slot) {
 					case 'bounds':
-						return slot5(modifier);
+						return slot6(modifier);
+					case 'body':
+						return slot7(modifier);
+					default:
+						return undefined;
+				}
+			case 217:
+			case 218:
+			case 224:
+			case 394:
+				switch (slot) {
+					case 'bounds':
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
 			case 220:
 				switch (slot) {
 					case 'type':
-						return slot5(modifier);
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -1827,6 +1854,8 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 223:
 				switch (slot) {
+					case 'bounds':
+						return slot6(modifier);
 					case 'default':
 						return slot4(modifier);
 					default:
@@ -1835,7 +1864,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 225:
 				switch (slot) {
 					case 'name':
-						return slot6(modifier);
+						return slot8(modifier);
 					case 'type':
 						return slot4(modifier);
 					case 'value':
@@ -1853,14 +1882,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 445:
 				switch (slot) {
 					case 'pattern':
-						return slot6(modifier);
+						return slot8(modifier);
 					default:
 						return undefined;
 				}
 			case 235:
 				switch (slot) {
 					case 'name':
-						return slot6(modifier);
+						return slot8(modifier);
 					case 'type':
 						return slot4(modifier);
 					default:
@@ -1871,7 +1900,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'type':
 						return slot4(modifier);
 					case 'trait':
-						return slot5(modifier);
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -1881,6 +1910,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return slot4(modifier);
 					case 'length':
 						return slot3(modifier);
+					default:
+						return undefined;
+				}
+			case 243:
+				switch (slot) {
+					case 'elements':
+						return slot4(modifier);
 					default:
 						return undefined;
 				}
@@ -1936,6 +1972,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 280:
+			case 451:
+				switch (slot) {
+					case 'elements':
+						return slot3(modifier);
+					default:
+						return undefined;
+				}
 			case 287:
 			case 297:
 				switch (slot) {
@@ -1947,7 +1991,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 288:
 				switch (slot) {
 					case 'pattern':
-						return slot6(modifier);
+						return slot8(modifier);
 					case 'value':
 						return slot3(modifier);
 					default:
@@ -1969,7 +2013,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return undefined;
 				}
 			case 295:
-			case 382:
 			case 406:
 				switch (slot) {
 					case 'body':
@@ -1980,7 +2023,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 296:
 				switch (slot) {
 					case 'pattern':
-						return slot6(modifier);
+						return slot8(modifier);
 					case 'condition':
 						return slot3(modifier);
 					default:
@@ -1989,9 +2032,16 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 299:
 				switch (slot) {
 					case 'target':
-						return slot6(modifier);
+						return slot8(modifier);
 					case 'iterable':
 						return slot3(modifier);
+					default:
+						return undefined;
+				}
+			case 302:
+				switch (slot) {
+					case 'parameters':
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
@@ -2019,19 +2069,42 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return undefined;
 				}
+			case 316:
+			case 317:
+			case 444:
+				switch (slot) {
+					case 'elements':
+						return slot8(modifier);
+					default:
+						return undefined;
+				}
+			case 318:
+				switch (slot) {
+					case 'arguments':
+						return slot8(modifier);
+					default:
+						return undefined;
+				}
+			case 319:
+				switch (slot) {
+					case 'fields':
+						return slot10(modifier);
+					default:
+						return undefined;
+				}
 			case 354:
 			case 357:
 			case 446:
 				switch (slot) {
 					case 'items':
-						return slot6(modifier);
+						return slot8(modifier);
 					default:
 						return undefined;
 				}
 			case 355:
 				switch (slot) {
 					case 'items':
-						return slot7(modifier);
+						return slot10(modifier);
 					default:
 						return undefined;
 				}
@@ -2052,7 +2125,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 372:
 				switch (slot) {
 					case 'items':
-						return slot8(modifier);
+						return slot9(modifier);
 					default:
 						return undefined;
 				}
@@ -2068,7 +2141,25 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 449:
 				switch (slot) {
 					case 'content':
+						return slot11(modifier);
+					default:
+						return undefined;
+				}
+			case 381:
+				switch (slot) {
+					case 'parameters':
 						return slot9(modifier);
+					case 'returnType':
+						return slot4(modifier);
+					default:
+						return undefined;
+				}
+			case 382:
+				switch (slot) {
+					case 'parameters':
+						return slot9(modifier);
+					case 'body':
+						return slot3(modifier);
 					default:
 						return undefined;
 				}
@@ -2076,6 +2167,8 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				switch (slot) {
 					case 'bounded':
 						return slot4(modifier);
+					case 'bounds':
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -2133,7 +2226,9 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 435:
 				switch (slot) {
 					case 'content':
-						return slot10(modifier);
+						return slot12(modifier);
+					case 'traitBounds':
+						return slot6(modifier);
 					default:
 						return undefined;
 				}
@@ -2148,14 +2243,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 456:
 				switch (slot) {
 					case 'declarations':
-						return slot11(modifier);
+						return slot7(modifier);
 					default:
 						return undefined;
 				}
 			case 457:
 				switch (slot) {
 					case 'declarations':
-						return slot12(modifier);
+						return slot5(modifier);
 					default:
 						return undefined;
 				}
@@ -2169,7 +2264,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 496:
 				switch (slot) {
 					case 'content':
-						return slot6(modifier);
+						return slot8(modifier);
 					default:
 						return undefined;
 				}
@@ -2192,14 +2287,31 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return false;
 				}
+			case 'arguments':
+				switch (modifier) {
+					case 'byReference':
+					case 'byte':
+					case 'exclusive':
+					case 'mutable':
+						return true;
+					default:
+						return false;
+				}
 			case 'body':
 				switch (modifier) {
 					case 'async':
+					case 'byReference':
 					case 'byte':
+					case 'const':
+					case 'default':
 					case 'exclusive':
 					case 'move':
+					case 'mutable':
+					case 'negative':
 					case 'raw':
+					case 'safe':
 					case 'static':
+					case 'unsafe':
 					case 'writable':
 						return true;
 					default:
@@ -2293,6 +2405,23 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					default:
 						return false;
 				}
+			case 'elements':
+				switch (modifier) {
+					case 'async':
+					case 'byReference':
+					case 'byte':
+					case 'exclusive':
+					case 'move':
+					case 'mutable':
+					case 'raw':
+					case 'static':
+					case 'unsafe':
+					case 'unsigned':
+					case 'writable':
+						return true;
+					default:
+						return false;
+				}
 			case 'end':
 				switch (modifier) {
 					case 'async':
@@ -2315,6 +2444,14 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'raw':
 					case 'static':
 					case 'writable':
+						return true;
+					default:
+						return false;
+				}
+			case 'fields':
+				switch (modifier) {
+					case 'byReference':
+					case 'mutable':
 						return true;
 					default:
 						return false;
@@ -2420,6 +2557,13 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'raw':
 					case 'static':
 					case 'writable':
+						return true;
+					default:
+						return false;
+				}
+			case 'parameters':
+				switch (modifier) {
+					case 'mutable':
 						return true;
 					default:
 						return false;
@@ -2534,6 +2678,15 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return false;
 				}
 			case 'trait':
+				switch (modifier) {
+					case 'exclusive':
+					case 'unsigned':
+					case 'writable':
+						return true;
+					default:
+						return false;
+				}
+			case 'traitBounds':
 				switch (modifier) {
 					case 'exclusive':
 					case 'unsigned':

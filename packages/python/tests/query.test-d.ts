@@ -27,6 +27,19 @@ export function recorder(): unknown[] {
 		[...defs.where((c) => c.returnType.match(/^int$/).and(c.name.eq('f').not()).or(c.parameters.match(/self/)))],
 		[...defs.where((c) => c.async.eq(true).and(c.name.eq('f')))],
 		[...defs.where((c) => c.async.eq(false))],
+		[...defs.where((c) => c.parameters.at(0).eq('self').and(c.parameters.at(-1).match(/=/)))],
+		[...defs.where((c) => c.parameters.count().gt(3).or(c.parameters.count().eq(0)))],
+		[...defs.where((c) => c.async.count().lte(0))],
+		// @ts-expect-error a count compares numbers
+		defs.where((c) => c.parameters.count().eq('2')),
+		// @ts-expect-error a count is compared, not returned
+		defs.where((c) => c.parameters.count()),
+		// @ts-expect-error a place is a number
+		defs.where((c) => c.parameters.at('0').eq('self')),
+		// @ts-expect-error the item at a place compares its text alone
+		defs.where((c) => c.parameters.at(0).count().eq(1)),
+		// @ts-expect-error a keyword has no places
+		defs.where((c) => c.async.at(0)),
 		// @ts-expect-error a boolean slot compares its value, not its text
 		defs.where((c) => c.async.eq('async')),
 		// @ts-expect-error a boolean slot has no match

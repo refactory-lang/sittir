@@ -12,7 +12,6 @@ import { SHARED_GENERATED_ENV, SHARED_WAIT_MS } from './shared-generated.ts';
 import type { PortableMapOutput } from '../portable-map.ts';
 
 export interface GeneratedFacts {
-	readonly factoriesHoldFactoryMap: boolean;
 	readonly fromHoldsCoercers: boolean;
 	readonly nodeCount: number;
 }
@@ -27,7 +26,6 @@ export const generateMap = async (grammar: string, root: string = tmpdir()): Pro
 	if (generated.portableMap === undefined) throw new Error(`${grammar} has no portable map`);
 	const { reads: _reads, ...map } = generated.portableMap;
 	const generatedFacts: GeneratedFacts = {
-		factoriesHoldFactoryMap: generated.factories.includes('_factoryMap'),
 		fromHoldsCoercers: generated.from.includes('export function coerceTo'),
 		nodeCount: generated.nodeMap.nodes.size
 	};
