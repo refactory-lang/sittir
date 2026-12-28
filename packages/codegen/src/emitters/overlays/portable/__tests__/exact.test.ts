@@ -2,6 +2,7 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { generate } from '../../../../generate.ts';
 import { exactSetsOf, rawGroupOf, type ExactSlots } from '../exact.ts';
 import type { PortableMapInput } from '../portable-map.ts';
+import { guardedOf, type ReadEntry } from '../../../../bindings/routes.ts';
 import { tmpdir } from 'node:os';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 
@@ -216,4 +217,63 @@ describe('exactSetsOf, typescript', () => {
 		expect(setIn(typescript, 'statement.labeled', 'label').raw).toEqual([]);
 		expect(reasonsAt(typescript, 'declaration.function', 'returnType', 'mapped_type')).toEqual(['unread']);
 	});
+});
+
+interface PinnedLiteral {
+	readonly slot: string;
+	readonly text: string;
+}
+
+const pinnedBy = (entry: ReadEntry): readonly PinnedLiteral[] => {
+	const { pins, children } = guardedOf(entry);
+	return [
+		...pins.map(({ slot, text }) => ({ slot, text })),
+		...children.flatMap((child) => {
+			const slot = child.subject.down.at(-1)?.field;
+			return 'text' in child && child.subject.up === 0 && slot != null ? [{ slot, text: child.text }] : [];
+		})
+	];
+};
+
+function takenPins({ routes, modifiers }: Pick<PortableMapInput, 'routes' | 'modifiers'>, slots: ExactSlots): { readonly asked: number; readonly taken: readonly string[] } {
+	let asked = 0;
+	const taken = new Set<string>();
+	for (const [kind, entries] of routes.readEntries)
+		for (const base of entries) {
+			const own = pinnedBy(base);
+			for (const refinement of entries.filter(({ vocab, refines }) => vocab !== base.vocab && refines.includes(base.vocab)))
+				for (const { slot, text } of pinnedBy(refinement)) {
+					if (own.some((pin) => pin.slot === slot && pin.text === text)) continue;
+					asked++;
+					const at = base.slots.filter((route) => route.path?.at(-1)?.slot === slot);
+					const held = at.some((route) => (route.route === 'presence' ? route.token === text : slots.get(base.vocab)?.get(route.name)?.texts.includes(text) === true));
+					if (held || modifiers.get(base.vocab)?.includes(text) === true) taken.add(`${kind}: ${base.vocab} takes ${slot} ${text}, which ${refinement.vocab} pins`);
+				}
+		}
+	return { asked, taken: [...taken] };
+}
+
+describe("a base path leaves out each literal one of its refinements pins", () => {
+	it.each(['go', 'java', 'python', 'rust', 'typescript'])('%s', { timeout: FULL_PIPELINE_TIMEOUT }, async (grammar) => {
+		const slots = await exactOf(grammar);
+		const { asked, taken } = takenPins(mapInputs.get(grammar)!, slots);
+		expect(asked).toBeGreaterThan(20);
+		expect(taken).toEqual([]);
+	});
+
+	it('names a base path that takes one, as a slot or as a modifier', async () => {
+		const slots = await exactOf('typescript');
+		const input = mapInputs.get('typescript')!;
+		const path = 'declaration.member.method';
+		const modifiers = new Map([...input.modifiers, [path, ['static']]]);
+		expect(takenPins({ routes: input.routes, modifiers }, slots).taken).toContain(`method_definition_plain: ${path} takes static static, which ${path}.static pins`);
+		const [kind, entries] = [...input.routes.readEntries].find(([, list]) => list.some(({ vocab }) => vocab === path && list.length > 1))!;
+		const base = entries.find(({ vocab }) => vocab === path)!;
+		const name = base.slots.find((route) => route.name === 'name')!;
+		const holding = { ...base, slots: [{ ...name, name: 'operator', path: [{ owner: kind, slot: 'static' }] }] };
+		const readEntries = new Map([[kind, entries.map((entry) => (entry === base ? holding : entry))]]);
+		const operator = { ...setIn(slots, path, name.name), texts: ['static'] };
+		const taken = takenPins({ routes: { ...input.routes, readEntries }, modifiers: new Map() }, new Map([[path, new Map([['operator', operator]])]])).taken;
+		expect(taken).toContain(`${kind}: ${path} takes static static, which ${path}.static pins`);
+	}, FULL_PIPELINE_TIMEOUT);
 });
