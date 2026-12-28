@@ -2079,13 +2079,6 @@ export function buildSuiteBlock$data(value: Admit<T.Block> | undefined): Pick<T.
 	return { _block } as unknown as Pick<T.SuiteBlock, '_block'>;
 }
 
-export function buildSuiteEmpty$data(value: Admit<TSKindId.Newline> | undefined): Pick<T.SuiteEmpty, '_newline'> {
-	const _newline = kindIdStorage<NonNullable<T.SuiteEmpty['_newline']>>(
-		orDefault(value, () => TSKindId.Newline as const)
-	);
-	return { _newline } as unknown as Pick<T.SuiteEmpty, '_newline'>;
-}
-
 export function buildNamespaceImportDeclaration$data(
 	config: T.NamespaceImportDeclaration.Config
 ): Pick<T.NamespaceImportDeclaration, '_module' | '_name'> {

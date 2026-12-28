@@ -243,7 +243,7 @@ pub(super) struct Splice<'s, 'a, O: Output + ?Sized> {
     joins: Option<JoinArm>,
     leading: Option<LayoutKinds>,
     /// The last characters after which the last token passed joins what
-    /// follows it (`JoinArm::next`).
+    /// follows it (`JoinArm::next`, `RenderSink::joins_next`).
     joins_next: TokenEnds,
     leaf_edges: Option<(LayoutKinds, LayoutKinds)>,
     /// Whether a token was written into the range being filled.
@@ -1239,6 +1239,13 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
         match self.phase {
             Phase::End | Phase::Fill { reached: true, .. } => self.w.join_arm(arm),
             _ => self.arm = self.arm.or(arm),
+        }
+    }
+
+    fn joins_next(&mut self) {
+        match self.phase {
+            Phase::End | Phase::Fill { reached: true, .. } => self.w.joins_next(),
+            _ => self.joins_next = TokenEnds::ALL,
         }
     }
 

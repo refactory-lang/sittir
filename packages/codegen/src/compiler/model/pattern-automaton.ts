@@ -578,6 +578,22 @@ export function longestAcceptedPrefix(dfa: PatternDfa, text: string): number {
 
 const PREFERRED_CODES = [...'ax0_A1'].map((char) => char.codePointAt(0)!);
 const FIRST_PRINTABLE = 0x21;
+const LAST_PRINTABLE = 0x7e;
+const PRINTABLE_CODES = [...new Set([...PREFERRED_CODES, ...Array.from({ length: LAST_PRINTABLE - FIRST_PRINTABLE + 1 }, (_, k) => FIRST_PRINTABLE + k)])];
+
+export function shortestEndings(dfa: PatternDfa): readonly string[] {
+	const texts = new Map<number, string>([[0, '']]);
+	const endings = new Map<number, string>();
+	for (const [at, text] of texts)
+		for (const { set, to } of dfa.states[at]!.edges)
+			for (const code of PRINTABLE_CODES) {
+				if (!set.has(code)) continue;
+				const longer = text + String.fromCodePoint(code);
+				if (dfa.states[to]!.accepting && !endings.has(code)) endings.set(code, longer);
+				if (!texts.has(to)) texts.set(to, longer);
+			}
+	return [...endings.values()];
+}
 
 function printableCode(set: CharSet): number {
 	const preferred = PREFERRED_CODES.find((code) => set.has(code));

@@ -5,8 +5,8 @@ import { Delimiter } from '@sittir/model/delimiter';
 import rust from '../../../rust/src/index.ts';
 import { separatedListFactoryOptions, type SlotAccessorOf } from '../../src/validate/common.ts';
 
-const list: SlotAccessorOf = () => ({ kind: 'list', slots: [], accessors: {}, separator: true });
-const unseparated: SlotAccessorOf = () => ({ kind: 'list', slots: [], accessors: {}, separator: false });
+const list: SlotAccessorOf = () => ({ kind: 'list', slots: [], accessors: {}, separator: true, nullary: false });
+const unseparated: SlotAccessorOf = () => ({ kind: 'list', slots: [], accessors: {}, separator: false, nullary: false });
 const withOption = { item: { propertyName: 'item', required: true, multiple: true, nonEmpty: true, separator: { default: 7 } } };
 
 describe('separatedListFactoryOptions', () => {

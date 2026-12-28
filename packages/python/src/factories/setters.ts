@@ -12543,22 +12543,7 @@ function withSuiteBlock(node: object, setter: string, args: readonly unknown[]):
 	throw new Error(`suite_block has no $with.${setter}`);
 }
 
-function _buildSuiteEmpty$patch(source: object, value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const { _newline } = D.buildSuiteEmpty$data(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'suite_empty', { newline: _newline });
-	handle?.verifyStored?.(TSKindId.SuiteEmpty as const, { _newline });
-	const node = setSlots(source, TSKindId.SuiteEmpty as const, [{ at: 0, key: '_newline', value: _newline }]);
-	return node as unknown as T.SuiteEmpty.Bound;
-}
-function withSuiteEmpty(node: object, setter: string, args: readonly unknown[]): unknown {
-	const handle = handleOf(node as RecordHandle);
-	switch (setter) {
-		case 'newline':
-			return applySetter(args, (value: Admit<NonNullable<TSKindId.Newline>>) =>
-				rebuilt(node, handle, () => _buildSuiteEmpty$patch(node, value))
-			);
-	}
+function withSuiteEmpty(_node: object, setter: string, _args: readonly unknown[]): unknown {
 	throw new Error(`suite_empty has no $with.${setter}`);
 }
 

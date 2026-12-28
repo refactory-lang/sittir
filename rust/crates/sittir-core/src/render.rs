@@ -544,7 +544,9 @@ pub enum LineHold {
 
 /// Which sides of a write's tokens can join a neighbouring token into a
 /// third one: `previous`, its first token with the token written before it;
-/// `next`, its last token with the token written after it. A space goes in
+/// `next`, its last token with the token written after it, where the text
+/// ends in punctuation (`RenderSink::joins_next` for a token that ends in a
+/// word character). A space goes in
 /// between two writes only where the left one's `next`, the right one's
 /// `previous` and the grammar's join table (`WordMatcher::is_join_pair`) all
 /// hold.
@@ -579,15 +581,21 @@ impl JoinArm {
     }
 }
 
-/// The last characters of the tokens an arm's `next` stands for: a bit for
-/// each of the 32 ASCII punctuation characters, which are all a join pair
-/// starts with (`WordMatcher::is_join_pair`).
+/// The last characters after which a token joins what follows: a bit for each
+/// of the 32 ASCII punctuation characters, and one for all other ASCII
+/// characters together. An arm's `next` holds punctuation only, as a place's
+/// tokens are told apart by it; a token that joins by its own kind
+/// (`RenderSink::joins_next`) joins after whatever character it ends in.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub struct TokenEnds(u32);
+pub struct TokenEnds(u64);
 
 impl TokenEnds {
     pub const NONE: Self = Self(0);
-    pub const ANY: Self = Self(u32::MAX);
+    /// Every punctuation character.
+    pub const ANY: Self = Self(Self::OTHER - 1);
+    /// Every ASCII character.
+    pub const ALL: Self = Self(Self::ANY.0 | Self::OTHER);
+    const OTHER: u64 = 1 << 32;
 
     const fn of(ends: &str) -> Self {
         let bytes = ends.as_bytes();
@@ -595,7 +603,7 @@ impl TokenEnds {
         let mut i = 0;
         while i < bytes.len() {
             let bit = Self::bit(bytes[i]);
-            assert!(bit != 0, "a join end is an ASCII punctuation character");
+            assert!(bit != Self::OTHER, "a join end is an ASCII punctuation character");
             bits |= bit;
             i += 1;
         }
@@ -608,13 +616,13 @@ impl TokenEnds {
         last.is_ascii() && self.0 & Self::bit(last as u8) != 0
     }
 
-    const fn bit(byte: u8) -> u32 {
+    const fn bit(byte: u8) -> u64 {
         match byte {
             b'!'..=b'/' => 1 << (byte - b'!'),
             b':'..=b'@' => 1 << (byte - b':' + 15),
             b'['..=b'`' => 1 << (byte - b'[' + 22),
             b'{'..=b'~' => 1 << (byte - b'{' + 28),
-            _ => 0,
+            _ => Self::OTHER,
         }
     }
 }
@@ -659,6 +667,14 @@ pub trait RenderSink {
     /// write combine and that write takes them; an empty write leaves them for
     /// the one after it.
     fn join_arm(&mut self, arm: JoinArm);
+    /// The token just written can join whatever is written after it: a number
+    /// can take the `.` of a member after it. A token whose kind says so
+    /// (`KindFlags::JOINS_NEXT`) calls this after its last write.
+    /// `JoinArm::next` can't say it for text that ends in a word character:
+    /// the first write takes the arm, and that can be a name inside what
+    /// stands at the place. An empty body is right only for a sink that puts
+    /// no space between tokens.
+    fn joins_next(&mut self);
     /// Text that keeps its source adjacency on both sides, an `ERROR`
     /// region's: `text` with the source's runs `before` and `after` it, each
     /// `Some` where the source spells that side in-line (empty where the
@@ -669,13 +685,14 @@ pub trait RenderSink {
     /// or written on the side) replaces the run. On a side that breaks, a
     /// line break writes and a seam that stays on the line does not, unless
     /// a whitespace entry spells it. The text's last token counts as joining
-    /// whatever is written after it (`JoinArm::next`).
+    /// whatever is written after it (`joins_next`).
     fn verbatim(&mut self, before: Option<&[u8]>, text: &[u8], after: Option<&[u8]>) -> RenderResult {
         let s = [before.unwrap_or_default(), text, after.unwrap_or_default()].concat();
+        self.text_bytes(&s)?;
         if !s.is_empty() {
-            self.join_arm(JoinArm::NEXT);
+            self.joins_next();
         }
-        self.text_bytes(&s)
+        Ok(())
     }
     /// The next text is a leaf whose pattern takes layout text only of the
     /// `LayoutKinds` bits in `leading` before it and `trailing` after it.
@@ -829,8 +846,10 @@ pub trait RenderSink {
     /// holds, and move the depth as the node's template would
     /// (`SourceTable::depth_move`). The slice's first token takes the arm
     /// set before it. Its last token counts as joining whatever is written
-    /// after it (`JoinArm::next`) when its kind carries
-    /// `KindFlags::JOINS_NEXT`, or when its kind is unknown. The default refuses: a sink with no source table cannot answer
+    /// after it (`JoinArm::next`) when the slice's kind carries
+    /// `KindFlags::JOINS_NEXT`, or when that kind is unknown; the kind of the
+    /// last token itself is asked at the slice's edge (`boundary`). The
+    /// default refuses: a sink with no source table cannot answer
     /// a coordinate, and answering it as empty would silently delete source.
     fn slice(&mut self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> RenderResult {
         Err(coord.unknown().into())

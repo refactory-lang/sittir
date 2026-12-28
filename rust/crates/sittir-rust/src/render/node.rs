@@ -47688,7 +47688,9 @@ fn render_block_comment<N: BlockCommentFields + ?Sized>(node: &N, w: &mut dyn ::
 }
 
 fn render_identifier<N: IdentifierFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.text(t.text())
+    w.text(t.text())?;
+    w.joins_next();
+    Ok(())
 }
 
 fn render_shebang<N: ShebangFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -49148,7 +49150,7 @@ fn render_range_pattern_bounded<N: RangePatternBoundedFields + ?Sized>(node: &N,
     let start = node.start();
     w.edge(::sittir_core::types::KindId(429), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_start", ::sittir_core::types::ItemIndex(0), w, |w| start.render(w))?;
-    w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("."));
+    w.join_arm(::sittir_core::render::JoinArm::BOTH.ending("."));
     if operator.kind_in(&*w, &[::sittir_core::types::KindId(54)]) {
         w.site_at(options::SITE_RANGE_PATTERN_BOUNDED_DOT_DOT_DOT_BEFORE);
     }
@@ -49178,7 +49180,7 @@ fn render_range_pattern_lower_bounded<N: RangePatternLowerBoundedFields + ?Sized
     w.edge(::sittir_core::types::KindId(430), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_start", ::sittir_core::types::ItemIndex(0), w, |w| start.render(w))?;
     w.site_at(options::SITE_RANGE_PATTERN_LOWER_BOUNDED_DOT_DOT_BEFORE);
-    w.join_arm(::sittir_core::render::JoinArm::NEXT);
+    w.join_arm(::sittir_core::render::JoinArm::BOTH);
     w.text("..")?;
     w.edge(::sittir_core::types::KindId(430), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -49506,6 +49508,7 @@ fn render_float_literal<N: FloatLiteralFields + ?Sized>(node: &N, w: &mut dyn ::
         w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_suffix", ::sittir_core::types::ItemIndex(0), w, |w| suffix.render(w))?;
     }
+    w.joins_next();
     Ok(())
 }
 
@@ -51415,8 +51418,8 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
     ],
     char::is_alphanumeric,
 ).with_join_pairs(
-    &[(33, 61), (37, 61), (38, 38), (38, 61), (39, 39), (42, 61), (43, 61), (45, 61), (45, 62), (46, 46), (46, 61), (47, 42), (47, 47), (47, 61), (58, 58), (60, 60), (60, 61), (61, 61), (61, 62), (62, 61), (62, 62), (94, 61), (124, 61), (124, 124)],
-); // "!=" "%=" "&&" "&=" "''" "*=" "+=" "-=" "->" ".." ".=" "/*" "//" "/=" "::" "<<" "<=" "==" "=>" ">=" ">>" "^=" "|=" "||"
+    &[(33, 61), (37, 61), (38, 38), (38, 61), (39, 39), (42, 61), (43, 61), (45, 61), (45, 62), (46, 46), (46, 61), (47, 42), (47, 47), (47, 61), (58, 58), (60, 60), (60, 61), (61, 61), (61, 62), (62, 61), (62, 62), (94, 61), (98, 34), (98, 39), (99, 34), (124, 61), (124, 124)],
+); // "!=" "%=" "&&" "&=" "''" "*=" "+=" "-=" "->" ".." ".=" "/*" "//" "/=" "::" "<<" "<=" "==" "=>" ">=" ">>" "^=" "b\"" "b'" "c\"" "|=" "||"
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`

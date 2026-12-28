@@ -8079,9 +8079,6 @@ function viewSuiteBlock(data: RecordPosition, tree: TreeHandle): T.SuiteBlock.Pa
 	return node as unknown as T.SuiteBlock.Parsed;
 }
 
-function viewSuiteEmpty$newline(this: RecordHandle) {
-	return childSlot(this, 2);
-}
 function viewSuiteEmpty(data: RecordPosition, tree: TreeHandle): T.SuiteEmpty.Parsed {
 	const node = {
 		$type: TSKindId.SuiteEmpty as const,
@@ -8093,7 +8090,6 @@ function viewSuiteEmpty(data: RecordPosition, tree: TreeHandle): T.SuiteEmpty.Pa
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		newline: viewSuiteEmpty$newline,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -8107,7 +8103,7 @@ function viewSuiteEmpty(data: RecordPosition, tree: TreeHandle): T.SuiteEmpty.Pa
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { newline: O.$with$newline, [RECEIVER]: node };
+	node.$with = { [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	return node as unknown as T.SuiteEmpty.Parsed;
 }

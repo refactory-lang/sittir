@@ -12661,52 +12661,21 @@ function objectSuiteBlock$view(data: NodeData, handle: EngineHandle | undefined,
 	return node;
 }
 
-export function buildSuiteEmpty(): ReturnType<typeof _buildSuiteEmpty>;
-export function buildSuiteEmpty<V extends Admit<TSKindId.Newline>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildSuiteEmpty>;
-export function buildSuiteEmpty(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SuiteEmpty as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('SuiteEmpty: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0])
-		: _buildSuiteEmpty(buildNewline as Parameters<typeof _buildSuiteEmpty>[0]);
-}
-function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const { _newline } = D.buildSuiteEmpty$data(value);
+export function buildSuiteEmpty(): T.SuiteEmpty.Bound {
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectSuiteEmpty$view(
-		{ $type: TSKindId.SuiteEmpty as const, _newline, $_layout: undefined },
+		{ $type: TSKindId.SuiteEmpty as const, $_layout: undefined },
 		handle,
 		start
 	) as unknown as T.SuiteEmpty.Bound;
 }
 
-function objectSuiteEmpty$newline(this: Held): unknown {
-	return this[INPUT]._newline;
-}
 function objectSuiteEmpty$view(data: NodeData, handle: EngineHandle | undefined, route: ObjectLink | null): object {
 	const node = {
 		$type: TSKindId.SuiteEmpty as const,
 		$link: route,
 		$with: undefined as unknown as object,
-		newline: objectSuiteEmpty$newline,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -12719,7 +12688,7 @@ function objectSuiteEmpty$view(data: NodeData, handle: EngineHandle | undefined,
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	node.$with = { newline: $with$newline, [RECEIVER]: node };
+	node.$with = { [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -15260,9 +15229,6 @@ export function $with$names(this: WithMembers, ...args: unknown[]): unknown {
 }
 export function $with$negative(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'negative', args);
-}
-export function $with$newline(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'newline', args);
 }
 export function $with$object(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'object', args);

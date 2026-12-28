@@ -314,7 +314,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "."
+			"text": ".",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -4642,8 +4646,8 @@
 	],
 	"suite_empty": [
 		{
-			"kind": "slot",
-			"name": "newline"
+			"kind": "tokenSeam",
+			"text": "\n"
 		}
 	],
 	"suite_inline": [

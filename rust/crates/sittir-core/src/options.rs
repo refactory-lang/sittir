@@ -147,8 +147,10 @@ impl KindFlags {
     pub const OWN_TEXT: Self = Self(1 << 3);
     /// A kind whose last token can join the token written after it into a
     /// third token: some grammar position that can end the kind holds a
-    /// derived `next` bit (`render::JoinArm::next`). A slice of the kind
-    /// arms its right edge from this flag.
+    /// derived `next` bit (`render::JoinArm::next`), or the kind is a token
+    /// some of whose texts join by themselves, as a number does with a `.`
+    /// (`render::RenderSink::joins_next`). A slice arms its right edge where
+    /// its own kind or its last token's has this flag.
     pub const JOINS_NEXT: Self = Self(1 << 4);
     /// A list item kind that spells nothing but the fixed token another item
     /// of its list ends with (an empty statement): no line break goes

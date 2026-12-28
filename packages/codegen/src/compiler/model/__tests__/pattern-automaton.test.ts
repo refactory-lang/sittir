@@ -5,7 +5,7 @@ import { allGrammars, grammarPackage, sittirDirOf } from '../../../grammars.ts';
 import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { anchoredLeafRegex } from '../leaf-pattern.ts';
-import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, breaksStandAlone, carriageReturnsOf, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, uniqueShortestAccepted } from '../pattern-automaton.ts';
+import { acceptsSomeEndingWith, acceptsSomeStartingWith, admitsInside, armsThrough, breaksStandAlone, carriageReturnsOf, dfaAccepts, endsWithLineBreak, includesNonEmpty, leadingChars, lineBreaksOf, opensLineEnd, patternDfa, patternsMeet, requiresNonSpace, shortestEndings, uniqueShortestAccepted } from '../pattern-automaton.ts';
 import { CharSet, shortestAccepted, type PatternDfa } from '@sittir/model/pattern-automaton';
 import { lineTerminated, lineTerminatedKinds, triviaKinds } from '../trivia.ts';
 import { storageNodeOf } from '../node-map.ts';
@@ -315,6 +315,20 @@ describe('acceptsSomeStartingWith and acceptsSomeEndingWith', () => {
 	it('finds the text anywhere a run of the pattern can stop', () => {
 		expect(acceptsSomeEndingWith(dfa('a(?:b|cL)'), 'L')).toBe(true);
 		expect(acceptsSomeEndingWith(dfa('a(?:b|cL)c'), 'L')).toBe(false);
+	});
+});
+
+describe('shortestEndings', () => {
+	const endings = (pattern: string) => [...shortestEndings(patternDfa(pattern)!)].sort();
+
+	it('gives, for each character a text can end in, the shortest text that does', () => {
+		expect(endings('0|[1-9][0-9]*')).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
+		expect(endings('[1-9][0-9_]*')).toEqual(['1', '10', '1_', '2', '3', '4', '5', '6', '7', '8', '9']);
+		expect(endings('0[xX][ab]+n?')).toEqual(['0xa', '0xan', '0xb']);
+	});
+
+	it('gives nothing for a pattern no printable text matches', () => {
+		expect(endings('\n')).toEqual([]);
 	});
 });
 

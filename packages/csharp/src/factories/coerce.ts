@@ -13059,10 +13059,10 @@ export function coerceToVerbatimStringLiteral(
 		currentHandle()?.admitOwn?.(TSKindId.VerbatimStringLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildVerbatimStringLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.VerbatimStringLiteral, [input], undefined, true);
 	if (typeof input === 'string')
 		return _lexed_verbatim_string_literal(input) ?? _refuse(input, 'VerbatimStringLiteral', 'the text of its kind');
 	const _cfg = input as T.VerbatimStringLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.VerbatimStringLiteral, [_cfg], undefined, true);
 	return F.buildVerbatimStringLiteral({
 		content: _resolve60(_cfg.content, 'VerbatimStringLiteral.content'),
 		content3: _resolve60(_cfg.content3, 'VerbatimStringLiteral.content3')
@@ -13744,13 +13744,13 @@ export function coerceToRealLiteralArm1(input: T.RealLiteralArm1.Loose): ReturnT
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm1, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm1>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm1(numberText('float', '.0', input)) ??
 			_refuse(input, 'RealLiteralArm1', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralArm1.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [_cfg], undefined, true);
 	return F.buildRealLiteralArm1({
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
@@ -13788,13 +13788,13 @@ export function coerceToRealLiteralArm2(input: T.RealLiteralArm2.Loose): ReturnT
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm2, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm2>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm2(numberText('float', '', input)) ??
 			_refuse(input, 'RealLiteralArm2', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralArm2.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [_cfg], undefined, true);
 	return F.buildRealLiteralArm2({
 		fraction:
 			typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
@@ -13828,13 +13828,13 @@ export function coerceToRealLiteralArm3(input: T.RealLiteralArm3.Loose): ReturnT
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm3, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm3>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_arm3(numberText('float', 'e0', input)) ??
 			_refuse(input, 'RealLiteralArm3', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralArm3.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [_cfg], undefined, true);
 	return F.buildRealLiteralArm3({
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
@@ -13867,10 +13867,10 @@ export function coerceToRealLiteralArm4(input: T.RealLiteralArm4.Loose): ReturnT
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralArm4, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralArm4>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm4, [input], undefined, true);
 	if (typeof input === 'string')
 		return _lexed_real_literal_arm4(input) ?? _refuse(input, 'RealLiteralArm4', 'the text of its kind');
 	const _cfg = input as T.RealLiteralArm4.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralArm4, [_cfg], undefined, true);
 	return F.buildRealLiteralArm4({
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'

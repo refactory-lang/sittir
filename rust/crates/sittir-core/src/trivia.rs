@@ -286,12 +286,14 @@ impl TriviaText {
     pub(crate) fn write(kind: KindId, text: &[u8], facts: Option<&crate::byte_facts::ByteFacts>, w: &mut dyn RenderSink) -> RenderResult {
         let text = crate::line_endings::without_swallowed_cr(text);
         if kind == KindId::ERROR {
-            if !text.is_empty() {
-                w.join_arm(crate::render::JoinArm::NEXT);
+            match facts {
+                Some(facts) => w.error_text_bytes(text, facts)?,
+                None => w.text(text)?,
             }
-            let Some(facts) = facts else { return w.text(text) };
-            w.error_text_bytes(text, facts)?;
-            if facts.owes_break(crate::types::Span::whole(text)) {
+            if !text.is_empty() {
+                w.joins_next();
+            }
+            if facts.is_some_and(|facts| facts.owes_break(crate::types::Span::whole(text))) {
                 w.hold_line_end(crate::render::LineHold::Terminated);
             }
             return Ok(());

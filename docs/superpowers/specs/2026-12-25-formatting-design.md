@@ -155,6 +155,8 @@ Only the writer can decide it: whether an optional neighbour is there depends on
 
 **Where it comes from.** For each place the generator reads the parser's own table: which tokens can follow, and would they lex as one. The table claims too much, so every claim is tried: the parser reads the shortest text with and without the space, and the space stays only where the trees differ (the user, 2026-11-12). Where the parser's states disagree about a place, the space is written (the user, 2026-11-12: "Any state arms it"): a few outputs have a space they don't need, such as rust's `| |` of an empty closure, and none reads differently.
 
+**A token whose text varies is marked by its own kind.** A whole number before a `.` would read on into a longer number, so `1.toFixed()` is written `1 .toFixed()`; `1.5` and `0x1` are tokens of other kinds and need no space. The place before the `.` can't carry the mark, because a name that ends in a digit can stand there too, and `a1.b` must stay as it is. The generator therefore tries such a token with one text for each character it can end in, and a place's mark counts only after punctuation.
+
 The result is `.sittir/join-seams.json` in each grammar, one record per line, stamped with the hashes of the parser and of the facts the parser doesn't hold (the user, 2026-11-13). Generation derives it again when a hash differs, and a test derives every grammar anew, because no hash sees a change of the derivation itself.
 
 One table for the whole grammar, without places, isn't enough: tried on the corpora, it repaired nothing and put a space into six outputs that were right.

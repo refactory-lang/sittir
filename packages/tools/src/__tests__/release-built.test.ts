@@ -4,7 +4,7 @@ import { buildFactoryNodeFromReference, type FactoryDispatchArtifacts, type Slot
 const KINDS = ['holder', 'child', 'mark', 'word', 'shared'];
 const id = (kind: string): number => KINDS.indexOf(kind) + 1;
 const kindNameFromId = (kindId: number): string | undefined => KINDS[kindId - 1];
-const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false });
+const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 const name = { propertyName: 'name', unnamed: false, slotCount: 1, required: false, multiple: false, nonEmpty: false };
 const factorySlots = { holder: { name }, child: { name } };
 

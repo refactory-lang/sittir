@@ -268,10 +268,15 @@ describe('checkInput', () => {
 		expect(() => checkInput(config, [{ $type: 1, value: 1, bodies: [] }])).not.toThrow();
 	});
 
-	it('reads only a plain object as a config', () => {
-		expect(() => checkInput(config, ['text'])).not.toThrow();
-		expect(() => checkInput(config, [[{ stray: 1 }]])).not.toThrow();
+	it('takes a plain object or nothing where the kind takes a config, and names what else it was given', () => {
+		expect(() => checkInput(config, ['text'])).toThrow("case: takes a config, not the string 'text'");
+		expect(() => checkInput(config, ['x'.repeat(41)])).toThrow(`case: takes a config, not the string '${'x'.repeat(40)}…'`);
+		expect(() => checkInput(config, [5])).toThrow('case: takes a config, not the number 5');
+		expect(() => checkInput(config, [() => 1])).toThrow('case: takes a config, not a function');
+		expect(() => checkInput(config, [[{ stray: 1 }]])).toThrow('case: takes a config, not an array');
 		expect(() => checkInput(config, [])).not.toThrow();
+		expect(() => checkInput(config, [undefined])).not.toThrow();
+		expect(() => checkInput(spread, ['text'])).not.toThrow();
 	});
 
 	it('refuses an absent item in a config list, by index', () => {

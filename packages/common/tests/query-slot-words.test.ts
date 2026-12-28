@@ -9,7 +9,6 @@ import csharp from '../../csharp/src/index.ts';
 import go from '../../go/src/index.ts';
 import java from '../../java/src/index.ts';
 import { hooks as goHooks } from '../../go/src/api.ts';
-import { hooks as pythonHooks } from '../../python/src/api.ts';
 import { hooks as rustHooks } from '../../rust/src/api.ts';
 import { hooks as typescriptHooks } from '../../typescript/src/api.ts';
 import { createEngine } from '../src/create-engine.ts';
@@ -38,23 +37,20 @@ const answersOf = (rows: ReadRows, node: Node, plan: QueryPlan) => ({
 	javascript: conditionReads(rows, node, { up: 0, via: [], plan })
 });
 
-const [rustRows, typescriptRows, pythonRows, goRows] = [
+const [rustRows, typescriptRows, goRows] = [
 	readRowsOf('rust', rustHooks.querySlots),
 	readRowsOf('typescript', typescriptHooks.querySlots),
-	readRowsOf('python', pythonHooks.querySlots),
 	readRowsOf('go', goHooks.querySlots)
 ];
 
 describe.each(STORAGES)('a word in a slot, in %s storage', async (nodeStorage) => {
 	const ts = await createEngine(typescript, { nodeStorage });
-	const py = await createEngine(python, { nodeStorage });
 	const gos = await createEngine(go, { nodeStorage });
 	const rs = await createEngine(rust, { nodeStorage });
-	afterAll(() => [ts, py, gos, rs].forEach((engine) => engine.dispose()));
+	afterAll(() => [ts, gos, rs].forEach((engine) => engine.dispose()));
 
 	const unwritten = [
 		{ grammar: 'typescript', source: 'foo()\nbar();\n', kind: () => ts.kinds.ExpressionStatement as number, slot: 'terminator', text: '\n', rows: typescriptRows, querySlots: typescriptHooks.querySlots, engine: () => ts as unknown as Engine },
-		{ grammar: 'python', source: 'while f():\n', kind: () => py.kinds.SuiteEmpty as number, slot: 'newline', text: '\n', rows: pythonRows, querySlots: pythonHooks.querySlots, engine: () => py as unknown as Engine },
 		{ grammar: 'go', source: 'package main\n\nvar x = 0\n', kind: () => gos.kinds.PackageClause as number, slot: 'terminator', text: '\n', rows: goRows, querySlots: goHooks.querySlots, engine: () => gos as unknown as Engine }
 	];
 

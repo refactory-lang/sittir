@@ -2494,9 +2494,6 @@
 			"name": "callee"
 		},
 		{
-			"kind": "adjacent"
-		},
-		{
 			"kind": "slot",
 			"name": "arguments"
 		},
@@ -2535,9 +2532,6 @@
 		{
 			"kind": "slot",
 			"name": "callee"
-		},
-		{
-			"kind": "adjacent"
 		},
 		{
 			"kind": "slot",
@@ -2671,7 +2665,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "."
+			"text": ".",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -3686,7 +3684,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "."
+			"text": ".",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -3922,7 +3924,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "."
+			"text": ".",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -4295,7 +4301,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "."
+			"text": ".",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",
@@ -5286,7 +5296,11 @@
 		},
 		{
 			"kind": "text",
-			"text": "."
+			"text": ".",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "seam",

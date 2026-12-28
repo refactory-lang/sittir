@@ -2173,31 +2173,8 @@ function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
 	return stageNode(TSKindId.SuiteBlock as const, { _block }) as unknown as T.SuiteBlock.Bound;
 }
 
-export function buildSuiteEmpty(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SuiteEmpty as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('SuiteEmpty: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0])
-		: _buildSuiteEmpty(buildNewline as Parameters<typeof _buildSuiteEmpty>[0]);
-}
-function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const { _newline } = D.buildSuiteEmpty$data(value);
-	return stageNode(TSKindId.SuiteEmpty as const, { _newline }) as unknown as T.SuiteEmpty.Bound;
+export function buildSuiteEmpty(): T.SuiteEmpty.Bound {
+	return stageNode(TSKindId.SuiteEmpty as const, {}) as unknown as T.SuiteEmpty.Bound;
 }
 
 export function buildNamespaceImportDeclaration(
@@ -3075,7 +3052,7 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 309 /* SuiteBlock */:
 			return R.buildSuiteBlock(slots._block as never);
 		case 310 /* SuiteEmpty */:
-			return R.buildSuiteEmpty(slots._newline as never);
+			return R.buildSuiteEmpty();
 		case 311 /* NamespaceImportDeclaration */:
 			return R.buildNamespaceImportDeclaration({ module: slots._module, name: slots._name } as never);
 		case 312 /* ComparisonOperatorComparator */:

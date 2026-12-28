@@ -883,8 +883,6 @@ export function placeSuite<T>(value: T): T {
 		case TSKindId.DecoratedDefinition:
 		case TSKindId.Block:
 			return buildSuiteBlock(place55(value) as never) as T;
-		case TSKindId.Newline:
-			return buildSuiteEmpty(value as never) as T;
 		default:
 			return value;
 	}
@@ -914,7 +912,6 @@ export function place9<T>(value: T): T {
 		case TSKindId.FloatPoint:
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
-		case TSKindId.Newline:
 		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
@@ -1113,7 +1110,6 @@ export function place13<T>(value: T): T {
 		case TSKindId.FloatPoint:
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
-		case TSKindId.Newline:
 		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
@@ -1207,7 +1203,6 @@ export function place14<T>(value: T): T {
 		case TSKindId.FloatPoint:
 		case TSKindId.FloatLeadingPoint:
 		case TSKindId.FloatScientific:
-		case TSKindId.Newline:
 		case TSKindId.SimpleStatements:
 		case TSKindId.ImportStatement:
 		case TSKindId.FutureImportStatement:
@@ -1655,8 +1650,6 @@ export function place21<T>(value: T): T {
 		case TSKindId.DecoratedDefinitionClassDeclaration:
 		case TSKindId.MethodDeclaration:
 			return buildSuiteBlockClassDeclaration(place60(value) as never) as T;
-		case TSKindId.Newline:
-			return buildSuiteEmpty(value as never) as T;
 		default:
 			return value;
 	}

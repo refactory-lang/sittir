@@ -5478,41 +5478,12 @@ function _buildSuiteBlock(value?: Admit<T.Block>): T.SuiteBlock.Bound {
 	});
 }
 
-export function buildSuiteEmpty(): ReturnType<typeof _buildSuiteEmpty>;
-export function buildSuiteEmpty<V extends Admit<TSKindId.Newline>>(
-	...value: [value?: V] & RefuseUndeclared<V>
-): ReturnType<typeof _buildSuiteEmpty>;
-export function buildSuiteEmpty(...args: unknown[]) {
-	if (args.length === 0 || (args.length === 1 && args[0] === undefined)) {
-		return _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0]);
-	}
-	const built =
-		typeof args[0] === 'object' && args[0] !== null && typeof (args[0] as { $type?: unknown }).$type === 'number';
-	const builtSelf =
-		typeof args[0] === 'object' &&
-		args[0] !== null &&
-		(args[0] as { $type?: unknown }).$type === (TSKindId.SuiteEmpty as const);
-	if (
-		(built || builtSelf) &&
-		typeof args[1] === 'object' &&
-		args[1] !== null &&
-		(args[1] as { $type?: unknown }).$type === undefined
-	) {
-		throw new TypeError('SuiteEmpty: a built node carries its own options; pass them when the node is built');
-	}
-	return built && args[1] === undefined
-		? _buildSuiteEmpty(args[0] as Parameters<typeof _buildSuiteEmpty>[0])
-		: _buildSuiteEmpty(buildNewline as Parameters<typeof _buildSuiteEmpty>[0]);
-}
-function _buildSuiteEmpty(value?: Admit<TSKindId.Newline>): T.SuiteEmpty.Bound {
-	const { _newline } = D.buildSuiteEmpty$data(value);
+export function buildSuiteEmpty(): T.SuiteEmpty.Bound {
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'suite_empty', { newline: _newline });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.SuiteEmpty as const, { _newline });
+	handle?.verifyStored?.(TSKindId.SuiteEmpty as const, {});
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.SuiteEmpty as const);
-		storeCell(arena, record, 2, _newline);
 		const node = arena.view(record);
 		return node as unknown as T.SuiteEmpty.Bound;
 	});
@@ -6883,7 +6854,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		307: 3,
 		308: 3,
 		309: 3,
-		310: 3,
+		310: 2,
 		311: 4,
 		312: 4,
 		313: 3,
@@ -7405,7 +7376,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		307: [[2, false, '_with_items']],
 		308: [[2, false, '_statements']],
 		309: [[2, false, '_block']],
-		310: [[2, false, '_newline']],
+		310: [],
 		311: [
 			[2, false, '_module'],
 			[3, false, '_name']
