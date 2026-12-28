@@ -750,6 +750,10 @@ The `name` of the `grammar.json` at a path.
 
 The real directory of the upstream package a grammar package depends on, found by walking `node_modules` up from the package. It does not use `require.resolve`, because that also searches `NODE_PATH`, and pnpm's bin shims put every hoisted package there, so a package with no upstream dependency would read another grammar's.
 
+### `packages/codegen/src/grammars.ts::upstreamScannerDirOf`
+
+The folder of an upstream package that holds a grammar's external scanner: `src/`, or `<grammar>/src/` in a package of several grammars (tree-sitter-typescript); none where neither has a scanner source. Transpile and the two WASM builds both ask it, so they take the scanner from one place.
+
 ### `packages/codegen/src/grammars.ts::SCANNER_SOURCES`
 
 File names tree-sitter recognises as an external scanner source.

@@ -68,6 +68,16 @@ describe('transpileOverrides', () => {
 		expect(existsSync(join(outputDir, 'src', 'scanner.c'))).toBe(true);
 	});
 
+	it("brings a scanner.c that is there up to upstream's, in a package of several grammars too", () => {
+		const typescript = packageCopy('typescript', false);
+		const upstream = dirname(packageRequire(grammarPackage('typescript')).resolve(`${upstreamPackage('typescript')}/package.json`));
+		const scanner = join(sittirDirOf(typescript), 'src', 'scanner.c');
+		mkdirSync(dirname(scanner), { recursive: true });
+		writeFileSync(scanner, '// an older wrapper\n');
+		transpileOverrides({ package: typescript });
+		expect(readFileSync(scanner, 'utf8')).toBe(readFileSync(join(upstream, 'typescript', 'src', 'scanner.c'), 'utf8'));
+	});
+
 	it('throws when grammar.sittir.ts does not exist', () => {
 		expect(() => transpileOverrides({ package: grammarPackage('nonexistent-grammar-xyz') })).toThrow(
 			/no grammar\.sittir\.ts/
