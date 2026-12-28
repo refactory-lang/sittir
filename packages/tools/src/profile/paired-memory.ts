@@ -47,9 +47,10 @@ export interface ArenaReading {
 	readonly ceiling: number | null;
 	readonly unread: boolean;
 	readonly overCeiling: boolean;
+	readonly judged: boolean;
 }
 
-export function arenaReadings(measurements: readonly ArenaMeasurement[]): ArenaReading[] {
+export function arenaReadings(measurements: readonly ArenaMeasurement[], held?: ReadonlySet<string>): ArenaReading[] {
 	const readings = new Map<string, ArenaReading>();
 	for (const { kind, grammar, version, storage, rows } of measurements) {
 		if (storage !== 'arena') continue;
@@ -58,7 +59,7 @@ export function arenaReadings(measurements: readonly ArenaMeasurement[]): ArenaR
 			const before = readings.get(key);
 			if (before?.unread) continue;
 			const values = rows[`${kind}.${figure}`] ?? [];
-			const reading = { kind, grammar, version, figure, ceiling: ceilingOf(kind, grammar, figure) };
+			const reading = { kind, grammar, version, figure, ceiling: ceilingOf(kind, grammar, figure), judged: held?.has(version) ?? true };
 			if (values.length === 0 || !values.every(Number.isFinite)) {
 				readings.set(key, { ...reading, bytes: null, unread: true, overCeiling: false });
 				continue;
@@ -70,11 +71,11 @@ export function arenaReadings(measurements: readonly ArenaMeasurement[]): ArenaR
 	return [...readings.values()];
 }
 
-const verdictOf = ({ bytes, ceiling, unread, overCeiling }: ArenaReading): string => {
+const verdictOf = ({ kind, bytes, ceiling, unread, overCeiling, judged }: ArenaReading): string => {
 	if (unread) return 'no figure read';
-	if (overCeiling) return 'over its ceiling';
 	if (ceiling === null) return 'no ceiling';
-	return bytes! < ceiling ? 'below its ceiling: lower it' : 'within';
+	if (overCeiling) return judged ? 'over its ceiling' : 'over its ceiling, not held to it';
+	return judged && KINDS[kind].held !== undefined && bytes! < ceiling ? 'below its ceiling: lower it' : 'within';
 };
 
 export function arenaSection(readings: readonly ArenaReading[]): string[] {
@@ -82,7 +83,7 @@ export function arenaSection(readings: readonly ArenaReading[]): string[] {
 	return [
 		'## Arena memory',
 		'',
-		'A held row has a ceiling per grammar, a rebuilt row one for its kind, both in bytes. A row over its ceiling fails the run, and so does an arena worker that read no finite figure. Each figure is the largest a version\'s workers read.',
+		'A held row has a ceiling per grammar, a rebuilt row one for its kind, both in bytes. A version held to the ceilings fails the run with a figure over one, or with an arena worker that read no finite figure. Each figure is the largest a version\'s workers read.',
 		'',
 		'| grammar | kind | figure | version | bytes | ceiling | verdict |',
 		'|---|---|---|---|---|---|---|',

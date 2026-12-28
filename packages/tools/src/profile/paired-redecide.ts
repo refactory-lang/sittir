@@ -41,6 +41,8 @@ function redecidedMarkdown(summary: PairedSummary, changes: readonly RowChange[]
 export function redecide(from: string, into: string, seed = 1): RowChange[] {
 	if (existsSync(into) && realpathSync(into) === realpathSync(from)) throw new Error(`--output ${into} is the run it reads, whose summaries it would overwrite`);
 	const summary = json<PairedSummary>(join(from, 'summary.json'));
+	if ('rebuilt' in summary || summary.arena?.some((reading) => !('figure' in reading)))
+		throw new Error(`${from} was written by an earlier runner, whose memory figures this one cannot show; decide it again with that runner`);
 	const receipts = json<Receipt[]>(join(from, 'receipts.json'));
 	const beside = join(from, 'noise-history.jsonl');
 	const history = readNoiseHistory(existsSync(beside) ? beside : noiseHistoryPath(resolve(from)));

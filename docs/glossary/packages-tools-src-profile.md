@@ -760,13 +760,13 @@ What one worker reports for a reading: its kind, grammar, version, the storage i
 
 ### `packages/tools/src/profile/paired-memory.ts::ArenaReading`
 
-One version's figure for one kind and grammar: the largest any of its workers read, its ceiling, and whether it is over it. `bytes` is null and `unread` true where a worker reported no finite figure.
+One version's figure for one kind and grammar: the largest any of its workers read, its ceiling, whether it is over it, and whether its version is held to the ceilings (`judged`). `bytes` is null and `unread` true where a worker reported no finite figure.
 
 ### `packages/tools/src/profile/paired-memory.ts::arenaReadings`
 
-One reading for each held or rebuilt kind, grammar, version and figure. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports. A held worker must report both figures and a rebuilt one its chunk bytes: an arena worker that lacks one, or reports one that is not a finite number, leaves the reading unread, which fails the run as an over-ceiling reading does, so a missing counter cannot pass as a clean run. A worker in object storage has no arena and yields none.
+One reading for each held or rebuilt kind, grammar, version and figure. It takes each worker's own rows, not the pairs', because a pair holds only the rows its base tree reports. A held worker must report both figures and a rebuilt one its chunk bytes: an arena worker that lacks one, or reports one that is not a finite number, leaves the reading unread, which fails the run as an over-ceiling reading does, so a missing counter cannot pass as a clean run. A worker in object storage has no arena and yields none. `held` names the versions that can fail the run, every version unless named: the ceilings are the ones of the code under test, and a reference tree built before one came down is over it.
 
 ### `packages/tools/src/profile/paired-memory.ts::arenaSection`
 
-The summary's table of those readings, in bytes. A reading below its ceiling says so, so the ceiling gets lowered.
+The summary's table of those readings, in bytes. A held row below its ceiling says so, so the ceiling gets lowered; a rebuilt row does not, since its ceiling is rounded up.
 

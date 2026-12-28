@@ -906,6 +906,26 @@ describe("a paired run's rebuilt rows", () => {
 		expect(await exitOf(over, 'arena')).toBe(1);
 	});
 
+	it('hold only the versions --ceilings names, so a base measured before a ceiling came down does not fail the run', async () => {
+		const lowered = { time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request: WorkerRequest) => (isFeature(request) ? 1_048_576 : 1_048_577) };
+		expect(await exitOf(harness(lowered), 'arena')).toBe(1);
+		const h = harness(lowered);
+		expect(await run({ ...rebuiltOptions(h.out, 'arena'), ceilings: ['feature'] }, h.seams)).toBe(0);
+		expect(h.summary().arena).toMatchObject([
+			{ version: 'master', judged: false, overCeiling: true },
+			{ version: 'feature', judged: true, overCeiling: false }
+		]);
+		await expect(run({ ...rebuiltOptions(harness(lowered).out, 'arena'), ceilings: ['nobody'] }, h.seams)).rejects.toThrow('--ceilings nobody names no measured version');
+	});
+
+	it('are not decided again from a summary an earlier runner wrote, whose memory figures this one cannot show', async () => {
+		const h = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
+		expect(await exitOf(h, 'arena')).toBe(0);
+		const summary = h.summary();
+		writeFileSync(join(h.out, 'summary.json'), JSON.stringify({ ...summary, arena: [], rebuilt: [{ kind: 'rebuilt-flat', bytes: 9, ceiling: 1, overCeiling: true }] }));
+		expect(() => redecide(h.out, mkdtempSync(join(tmpdir(), 'paired-redecided-')))).toThrow('written by an earlier runner');
+	});
+
 	it('fail an arena worker that reads no figure, and let an object worker omit it', async () => {
 		const none = { time: () => 100, rows: () => ['rebuilt-flat.heapUsedBytes'] };
 		const arena = harness(none);
