@@ -1,6 +1,6 @@
 import { slotFactsOf } from '@sittir/model/portable-unread';
 import { GENERATED_HEADER_TEXT } from '../../util/generated-source.ts';
-import type { PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
+import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject, StepAnchor } from '@sittir/types/query-plan';
 import type { PortableReadInput } from '../inputs/portable-project.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Expression, type Operand, type Primary, type Statement, type TypeNode, type UnionArm } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
@@ -314,7 +314,8 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 	};
 
 	const listOf = (reached: Reached): Primary => reached.list ?? t.array(id(reached.node!));
-	const subjectsOf = (reached: Reached, subject: QuerySubject): Primary => {
+	const subjectsOf = (reached: Reached, subject: QuerySubject & ItemPlace): Primary => {
+		if (subject.at !== undefined) throw new Error('a generated read compares every value of a slot, not the one at a place');
 		if ('self' in subject) return listOf(reached);
 		if (reached.node !== undefined) return paren(itemsIn(reached.node, subject, reached.kind));
 		return call(dot(reached.list!, 'flatMap'), lambda(ternary(call(value('isNode'), id('item')), itemsIn('item', subject), t.array()), 'item'));
@@ -402,6 +403,9 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 		}
 	};
 
+	const countTests = (length: Primary, min: number, below: number | undefined): readonly Operand[] =>
+		below === min + 1 ? [binary(length, '===', num(min))] : [...(min === 0 ? [] : [binary(length, '>=', num(min))]), ...(below === undefined ? [] : [binary(length, '<', num(below))])];
+
 	const planOf = (plan: Plan, reached: Reached): Operand => {
 		switch (plan.op) {
 			case 'eq': {
@@ -422,7 +426,9 @@ export function readKitOf(builders: B, input: PortableReadInput, imports: ReadIm
 			case 'absent':
 				return onHolderOf(reached, plan, (held) => [binary(dot(held, 'length'), '===', num(0))]);
 			case 'count':
-				return plan.min > 0 ? binary(dot(subjectsOf(reached, plan), 'length'), '>=', num(plan.min)) : onHolderOf(reached, plan, () => []);
+				return plan.min > 0
+					? and(countTests(dot(subjectsOf(reached, plan), 'length'), plan.min, plan.below))
+					: onHolderOf(reached, plan, (held) => countTests(dot(held, 'length'), plan.min, plan.below));
 			case 'delimiter': {
 				const item = fresh('item');
 				const flag = fresh('flag');

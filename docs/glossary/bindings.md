@@ -2507,7 +2507,7 @@ Whether a node the plan reaches has the subject's slot and holds nothing there. 
 
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::count`
 
-How many values a slot holds, over the reached nodes that have it, or `undefined` when none of them has it: a `count` leaf fails there, whatever its minimum.
+How many values a slot holds, over the reached nodes that have it, or `undefined` when none of them has it: a `count` leaf fails there, whatever its bounds.
 
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects::delimiters`
 
@@ -2520,6 +2520,10 @@ How a caller of `planSubjects` reads the items a plan reaches: which items are n
 ### `packages/codegen/src/bindings/read-entries.ts::reachedBy`
 
 The items a condition's `via` steps reach from the given items: each step keeps the nodes among them (`PlanItems.isNode`) and reads each one's items in the slot the step numbers, narrowed by the step's anchor (`anchoredValues`).
+
+### `packages/codegen/src/bindings/read-entries.ts::itemsAt`
+
+A slot's values as a text comparison at a place reads them (`ItemPlace`): the one at that place, none past either end, and all of them without one.
 
 ### `packages/codegen/src/bindings/read-entries.ts::planSubjects`
 
