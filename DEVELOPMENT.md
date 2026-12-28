@@ -399,7 +399,7 @@ highlights and the convention for adding a new diagnostic.
 ## API docs
 
 ```bash
-pnpm run docs                 # API pages of common, model and types, as markdown in docs/api (not committed)
+pnpm run docs                 # builds common, then writes the API pages of common, model and types to docs/api (markdown, not committed)
 ```
 
 ## Further reading
