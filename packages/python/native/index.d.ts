@@ -67,48 +67,6 @@ export interface TreeMemory {
   reported: number
 }
 
-export declare class SittirEngine {
-  constructor(options?: EngineOptions | undefined | null)
-  /**
-   * The handle the module's functions on this engine's state take:
-   * one call reaches the engine through it with no borrow of this
-   * object.
-   */
-  get handle(): object
-  get renderModuleHash(): string
-  get nativeRenderNodeAbi(): number
-  /**
-   * The profile build-native built this binary with, from the
-   * `SITTIR_BUILD_PROFILE` it passes the build; `undefined` for a
-   * binary build-native didn't build.
-   */
-  get buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
-  findAndRead(source: string, pattern: string): string
-  /**
-   * Read and validate a file, or bytes already in memory, once. An
-   * interceptor can ask for its text after parsing, so only that
-   * case retains the snapshot.
-   */
-  readSource(from: string | Uint8Array, retain: boolean): object
-  /** The snapshot a parse interceptor explicitly asked to see. */
-  sourceText(source: object): string
-  /**
-   * Parse `source` and keep its tree, adopting its style when
-   * `options` asks (`NativeParseOptions::adopt_style`). As JSON
-   * `{ treeId, errors }`: the id `read` and `disposeTree` take, and
-   * its error regions.
-   */
-  parse(source: string | object, options?: NativeParseOptions | undefined | null): string
-  /**
-   * Release the engine: it frees its built arena's chunks and
-   * detaches every buffer over them (`arenaWords`, `arenaBytes`),
-   * so a record they hold no longer renders as a trivia entry. The
-   * trees it parsed stay in the addon's table, since they belong to
-   * whoever still names them.
-   */
-  dispose(): void
-}
-
 /**
  * r" The bits of a packed record address or string offset below its
  * r" chunk (`arena::CHUNK_SHIFT`).
@@ -328,6 +286,13 @@ export declare function arenaWords(engine: object, length: number, own: boolean)
 export declare function backerParity(engine: object, source: string): BackerParityRead
 
 /**
+ * The profile build-native built this binary with, from the
+ * `SITTIR_BUILD_PROFILE` it passes the build; `undefined` for a
+ * binary build-native didn't build.
+ */
+export declare function buildProfile(): import('@sittir/types').EngineDiagnostics['buildProfile']
+
+/**
  * r" The chunk-0 offset a built blank arm's cell names
  * r" (`arena::cell::BLANK_UNIT`).
  */
@@ -349,6 +314,12 @@ export declare const COUNT_OWNED: number
 export declare const COUNT_SATURATED: number
 
 /**
+ * A new engine under `options`, owned by the handle answered: each
+ * function over an engine takes the handle, and one runs at a time.
+ */
+export declare function createEngine(options?: EngineOptions | undefined | null): object
+
+/**
  * One batch of a pre-order walk of the named descendants under
  * the node `from` names (JSON, see `query::Address`), filtered to
  * `kinds` when given and to the `where` plan (JSON, see
@@ -360,6 +331,15 @@ export declare const COUNT_SATURATED: number
  * whose pattern the native matcher cannot compile.
  */
 export declare function descendants(from: string, kinds: Array<import('../src/types.ts').TSKindId> | undefined | null, resume: Array<ChildPosition> | undefined | null, limit: number, plan?: string | undefined | null, depth?: number | undefined | null): string
+
+/**
+ * Release the engine: it frees its built arena's chunks and
+ * detaches every buffer over them (`arenaWords`, `arenaBytes`),
+ * so a record they hold no longer renders as a trivia entry. The
+ * trees it parsed stay in the addon's table, since they belong to
+ * whoever still names them.
+ */
+export declare function dispose(engine: object): void
 
 /**
  * Drop one tree, giving back what it reported to V8.
@@ -399,6 +379,8 @@ export interface EngineStamp {
  * r" through.
  */
 export declare function externalBuffers(): void
+
+export declare function findAndRead(engine: object, source: string, pattern: string): string
 
 /**
  * r" Set beside a tag in a release batch: the caller already
@@ -490,6 +472,9 @@ export interface NativeParseOptions {
   adoptStyle?: boolean
 }
 
+/** The version of the node form this addon's renders take. */
+export declare function nativeRenderNodeAbi(): number
+
 /**
  * r" The bits of a node's key that hold its holder's address, its
  * r" item and its slot word (`types::NodeId::HOLDER_BITS`,
@@ -517,6 +502,14 @@ export type NodeIndex = number
  * `triviaSide` does.
  */
 export declare function nodeLayout(treeId: TreeId, index: NodeIndex): { trivia?: { leading?: import('@sittir/types').WireNode[]; trailing?: import('@sittir/types').WireNode[]; inner?: import('@sittir/types').WireNode[] }; units?: import('@sittir/types').UnitSidesWire[]; slots?: import('@sittir/types').SlotLayoutWire[]; flanks?: number; trailing?: boolean; text?: string; written?: import('@sittir/types').ByteSpan; withSides?: import('@sittir/types').ByteSpan; stretches?: import('@sittir/types').ByteSpan[][] }
+
+/**
+ * Parse `source` and keep its tree, adopting its style when
+ * `options` asks (`NativeParseOptions::adopt_style`). As JSON
+ * `{ treeId, errors }`: the id `read` and `disposeTree` take, and
+ * its error regions.
+ */
+export declare function parse(engine: object, source: string | object, options?: NativeParseOptions | undefined | null): string
 
 /**
  * r" Parse `source` with `engine` and keep no tree: the read
@@ -559,6 +552,13 @@ export declare function read(treeId: TreeId, index: NodeIndex, depth?: number | 
  * r" entry the arena holds.
  */
 export declare function readEntryText(engine: object, entry: number, start?: number | undefined | null, end?: number | undefined | null, limit?: number | undefined | null): string
+
+/**
+ * Read and validate a file, or bytes already in memory, once. An
+ * interceptor can ask for its text after parsing, so only that
+ * case retains the snapshot.
+ */
+export declare function readSource(from: string | Uint8Array, retain: boolean): object
 
 /**
  * r" Chunk `chunk` of the built arena, which a read wrote into, with
@@ -641,6 +641,9 @@ export declare function renderBuiltLeaf(engine: object, owner: object, kind: num
  * r" (`save_rendered`), answering whether it wrote.
  */
 export declare function renderBuiltLeafToFile(engine: object, owner: object, kind: number, text: number, sides: { leading?: readonly number[], trailing?: readonly number[], inner?: readonly number[] } | undefined | null, leading: boolean, trailing: boolean, path: string, create: boolean, options?: object | undefined | null): boolean
+
+/** The hash of the render module this addon was built with. */
+export declare function renderModuleHash(): string
 
 /**
  * `render`'s text written to `path` (`save_rendered`), answering
@@ -804,6 +807,9 @@ export declare function snapshotLayouts(treeId: TreeId, index: NodeIndex, holder
 
 /** r" A source entry's head bytes (`arena::source`). */
 export declare const SOURCE_HEAD_BYTES: number
+
+/** The snapshot a parse interceptor explicitly asked to see. */
+export declare function sourceText(source: object): string
 
 /**
  * How much of its layout the live tree `treeId` stores apart from

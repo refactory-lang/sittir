@@ -321,18 +321,8 @@ export interface NativeEngineLike<TNode = unknown> {
 	dispose(): void;
 }
 
-/** The handle of a native engine's state (`NativeEngineInstance.handle`) that its module's engine functions take first. */
+/** The handle of a native engine: it owns the engine, and its module's engine functions take it first. */
 export type EngineHandle = object;
-
-/** A native `SittirEngine`: its lifecycle and parse, and the handle its module's engine functions take. */
-export interface NativeEngineInstance {
-	readonly handle: EngineHandle;
-	parse: NativeEngineLike['parse'];
-	readSource?: NativeEngineLike['readSource'];
-	sourceText?: NativeEngineLike['sourceText'];
-	dispose(): void;
-	readonly buildProfile?: EngineDiagnostics['buildProfile'];
-}
 
 const TREE_FUNCTIONS = [
 	'read',
@@ -383,8 +373,16 @@ type TreeFunction = (typeof TREE_FUNCTIONS)[number];
 type EngineFunction = (typeof ENGINE_FUNCTIONS)[number];
 type OnHandle<F> = F extends (...args: infer A) => infer R ? { call(handle: EngineHandle, ...args: A): R }['call'] : never;
 
-export type NativeModuleLike<TNode = unknown, TEngine extends NativeEngineInstance = NativeEngineInstance> = {
-	SittirEngine: new (options?: { options?: object }) => TEngine;
+export type NativeModuleLike<TNode = unknown> = {
+	/** A new engine, owned by the handle answered. */
+	createEngine(options?: { options?: object }): EngineHandle;
+	/** Releases the engine: its chunks are freed and every buffer over them is detached. The trees it parsed stay. */
+	dispose(engine: EngineHandle): void;
+	readonly parse: OnHandle<NativeEngineLike['parse']>;
+	readonly readSource?: NativeEngineLike['readSource'];
+	readonly sourceText?: NativeEngineLike['sourceText'];
+	/** The profile build-native built the addon with; `undefined` for one it didn't build. */
+	buildProfile?(): EngineDiagnostics['buildProfile'];
 	/** Release one parsed tree of this language. Driven by GC — see `treeDisposalRegistry`. An id that names no tree is ignored. */
 	disposeTree(treeId: number): void;
 	/** Trees of this language still held on this thread. Diagnostics only. */
@@ -407,9 +405,8 @@ const releaseRoom = new WeakMap<object, (releases: number) => void>();
  * A new engine of `native`, as {@link NativeEngineLike}: its module's tree functions as they are, and its engine
  * functions bound to the engine's handle.
  */
-export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(native: NativeModuleLike<TNode, TEngine>, options?: { options?: object }): NativeEngineLike<TNode> {
-	const instance = new native.SittirEngine(options);
-	const { handle } = instance;
+export function nativeEngineOf<TNode>(native: NativeModuleLike<TNode>, options?: { options?: object }): NativeEngineLike<TNode> {
+	const handle = native.createEngine(options);
 	const { arenaBump, arenaRelease, arenaBytes } = native;
 	const heldPast = new Map<number, number>();
 	let releases = new Float64Array(256);
@@ -478,12 +475,12 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 	};
 	const engine: Record<string, unknown> = {
 		handle,
-		buildProfile: instance.buildProfile,
-		readSource: instance.readSource?.bind(instance),
-		sourceText: instance.sourceText?.bind(instance),
+		buildProfile: native.buildProfile?.(),
+		readSource: native.readSource,
+		sourceText: native.sourceText,
 		parse: (source: string | object, options?: ParseOptions) => {
 			settled();
-			return instance.parse(source, options);
+			return native.parse(handle, source, options);
 		},
 		dispose: () => {
 			try {
@@ -492,7 +489,7 @@ export function nativeEngineOf<TNode, TEngine extends NativeEngineInstance>(nati
 				heldPast.clear();
 				released = 0;
 				refused = undefined;
-				instance.dispose();
+				native.dispose(handle);
 			}
 		},
 		holdSaturated: arenaBump && ((address: number) => void heldPast.set(address, (heldPast.get(address) ?? 0) + 1)),

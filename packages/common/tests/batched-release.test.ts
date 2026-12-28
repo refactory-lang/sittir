@@ -10,11 +10,9 @@ function recording(refusal?: Error) {
 			calls.push([name, ...args]);
 		};
 	const native = {
-		SittirEngine: class {
-			readonly handle = handle;
-			parse = () => '';
-			dispose = () => void calls.push(['dispose']);
-		},
+		createEngine: () => handle,
+		parse: () => '',
+		dispose: () => void calls.push(['dispose']),
 		arenaBump: call('arenaBump'),
 		arenaRelease: (_: object, batch: Float64Array) => {
 			calls.push(['arenaRelease', [...batch]]);

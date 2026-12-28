@@ -62,10 +62,10 @@ export async function measureCalls(request: CallsRequest): Promise<CallsResult> 
 			}
 		};
 	};
-	const native = addonOf<Record<string, unknown> & { readonly SittirEngine: { readonly prototype: Record<string, unknown> } }>(request);
+	const native = addonOf<Record<string, unknown> & { readonly SittirEngine?: { readonly prototype: Record<string, unknown> } }>(request);
 	for (const name of Object.keys(native)) if (name !== 'SittirEngine') wrap(native, name, name);
-	const prototype = native.SittirEngine.prototype;
-	for (const name of Object.getOwnPropertyNames(prototype)) if (name !== 'constructor' && typeof Object.getOwnPropertyDescriptor(prototype, name)?.value === 'function') wrap(prototype, name, `engine.${name}`);
+	const prototype = native.SittirEngine?.prototype;
+	if (prototype !== undefined) for (const name of Object.getOwnPropertyNames(prototype)) if (name !== 'constructor' && typeof Object.getOwnPropertyDescriptor(prototype, name)?.value === 'function') wrap(prototype, name, `engine.${name}`);
 	const engine = await engineOf(request);
 	const batches = await batchModule();
 	const { cpuModel } = await scriptModule<{ cpuModel(): string }>('scripts/ci/arena-benchmark-cpu.mjs');

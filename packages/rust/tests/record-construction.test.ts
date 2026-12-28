@@ -153,13 +153,13 @@ describe('record construction', () => {
 
 	it('refuses a release batch that is not pairs of whole numbers, naming why', () => {
 		const native = createRequire(import.meta.url)('../native/index.cjs') as Required<NativeModuleLike>;
-		const engine = new native.SittirEngine();
+		const engine = native.createEngine();
 		try {
-			expect(() => native.arenaRelease(engine.handle, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
-			expect(() => native.arenaRelease(engine.handle, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
-			expect(() => native.arenaRelease(engine.handle, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
+			expect(() => native.arenaRelease(engine, new Float64Array([64]))).toThrow('a release batch holds pairs, not 1 numbers');
+			expect(() => native.arenaRelease(engine, new Float64Array([64.5, 0]))).toThrow('address must be a whole number (got 64.5)');
+			expect(() => native.arenaRelease(engine, new Float64Array([64, -1]))).toThrow('held must not be negative (got -1)');
 		} finally {
-			engine.dispose();
+			native.dispose(engine);
 		}
 	});
 

@@ -544,6 +544,14 @@ The level count a native read takes for a set of parse options: one by default, 
 
 Adapts one grammar's native engine to the language hooks' native engine shape, the same for every grammar. `render` passes the call's flat options as the render options the native engine resolves over its own, and none when the call has none or an empty object. `parseAndRead` returns the native read untouched; the engine that owns the result binds its tree. `buildProfile` is the native build's compile profile.
 
+### `packages/common/src/engine.ts::NativeModuleLike::createEngine`
+
+Makes an engine and answers its handle, which owns it: nothing else holds the engine, and it goes with the handle. Every function of the module over an engine takes the handle first, and one such call runs on an engine at a time. The module has no engine class, because napi keeps every class instance it hands to Rust in one table behind a lock of the whole process.
+
+### `packages/common/src/engine.ts::NativeModuleLike::dispose`
+
+Frees the chunks of the engine a handle owns and detaches every buffer over them, without waiting for the handle to be collected. The trees the engine parsed stay in the module's table for whoever still names them.
+
 ### `packages/common/src/engine.ts::NativeEngineLike`
 
 The shared TypeScript contract of a grammar addon. Record lookup, deep hydration, typed candidate metadata, chunk copies, address rendering, candidate rendering and built-record rendering are independent capabilities. Built-record rendering borrows a built arena's chunks for the one call, without copying them, and refuses a chunk that is not a typed array of its kind over an ordinary `ArrayBuffer`: a `SharedArrayBuffer` could be written by another thread while the render reads it. Candidate enumeration exports only coordinates and addresses from the native typed record tree. Candidate rendering renders a native parsed row or record with its outer trivia excluded; it does not export node fields.

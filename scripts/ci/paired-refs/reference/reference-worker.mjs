@@ -29,6 +29,7 @@ import path from 'node:path';
 import { performance } from 'node:perf_hooks';
 import { corpusBatch, hash } from '../corpus-batch.mjs';
 import { loadCorpus, loadNative, loadOxfmt, loadSittir, loadTreeIdOf } from './corpus.mjs';
+import { nativeEngine } from '../native-engine.mjs';
 
 const CHUNK_BYTES = 2e6;
 const [tree, admitted, out, tool, batchesArg] = process.argv.slice(2);
@@ -61,7 +62,7 @@ if (tool === 'oxfmt') {
   const native = loadNative(path.resolve(tree), grammar);
   native.externalBuffers();
   const withEngine = (use) => {
-    const engine = new native.SittirEngine();
+    const engine = nativeEngine(native);
     try { return use(engine); } finally { engine.dispose(); }
   };
   describe = { tool, buildProfile: withEngine((engine) => engine.buildProfile) };
@@ -71,7 +72,7 @@ if (tool === 'oxfmt') {
     const roots = [];
     let readBytes = 0;
     for (const chunk of chunks) {
-      const engine = new native.SittirEngine();
+      const engine = nativeEngine(native);
       for (const source of chunk) {
         const start = performance.now();
         const read = native.parseRecords(engine.handle, source);

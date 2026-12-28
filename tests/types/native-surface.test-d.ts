@@ -1,7 +1,7 @@
 import { expectTypeOf } from 'vitest';
 import type { ByteSpan, NodeTrivia, SlotLayoutWire, UnitSidesWire, WireNode } from '../../packages/types/src/core-types.ts';
 import type { EngineDiagnostics } from '../../packages/types/src/engine-api.ts';
-import type { BackerParity, LayoutWork, NativeEngineInstance, NativeEngineLike, NativeModuleLike, StoredLayout } from '../../packages/common/src/engine.ts';
+import type { BackerParity, LayoutWork, NativeEngineLike, NativeModuleLike, StoredLayout } from '../../packages/common/src/engine.ts';
 import type { ReadOutput } from '../../packages/common/src/node-data.ts';
 import type { ChunkWords, TriviaSideName } from '../../packages/common/src/read.ts';
 import type { TriviaSides } from '../../packages/common/src/trivia.ts';
@@ -47,17 +47,15 @@ type Drift<M, Kind> = {
 	readonly parameters: { [K in Member<M>]-?: Admits<M[K], Declared[K]> extends true ? never : K }[Member<M>];
 	readonly returns: { [K in Member<M>]-?: ReturnsExactly<M[K], Declared[K], K extends KindIdReturns ? Kind : never> extends true ? never : K }[Member<M>];
 	readonly arity: { [K in Member<M>]-?: [Arity<M[K]>] extends [Arity<Declared[K]>] ? ([Arity<Declared[K]>] extends [Arity<M[K]>] ? never : K) : K }[Member<M>];
-	readonly engine: M extends { SittirEngine: abstract new (...args: never) => infer E } ? (E extends NativeEngineInstance ? never : 'SittirEngine') : 'SittirEngine';
 };
-type NoDrift = { readonly missing: never; readonly parameters: never; readonly returns: never; readonly arity: never; readonly engine: never };
+type NoDrift = { readonly missing: never; readonly parameters: never; readonly returns: never; readonly arity: never };
 
 type Ret<F> = F extends (...args: never) => infer R ? R : never;
 type NodeOf<F> = F extends (...args: infer A) => unknown ? A[1] : never;
 type SpanOf<F> = F extends (treeId: never, span: infer S) => unknown ? S : never;
-type ProfileOf<C> = C extends abstract new (...args: never) => { readonly buildProfile: infer P } ? P : never;
 type Renders<Read, Render, RenderToFile> = [Read] extends [NodeOf<Render> & NodeOf<RenderToFile>] ? true : false;
 type Shaped = Record<
-	| 'SittirEngine'
+	| 'buildProfile'
 	| 'read'
 	| 'render'
 	| 'renderToFile'
@@ -86,7 +84,7 @@ type Shapes<M extends Shaped> = {
 	readonly arenaTextRefs: Ret<M['arenaTextRefs']>;
 	readonly arenaMemory: Ret<M['arenaMemory']>;
 	readonly span: SpanOf<M['text']>;
-	readonly buildProfile: ProfileOf<M['SittirEngine']>;
+	readonly buildProfile: Ret<M['buildProfile']>;
 	readonly readsRender: Renders<Ret<M['read']>, M['render'], M['renderToFile']>;
 };
 type DeclaredShapes = {
