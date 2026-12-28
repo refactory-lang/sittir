@@ -2929,6 +2929,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -3616,6 +3617,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -28121,6 +28123,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -29000,6 +29003,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -29775,6 +29779,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -30650,6 +30655,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -31539,6 +31545,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -40740,6 +40747,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -41630,6 +41638,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -42415,6 +42424,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -43300,6 +43310,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -44199,6 +44210,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -61085,6 +61097,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [
@@ -61698,6 +61711,7 @@
 								}
 							],
 							"multiple": false,
+							"list": true,
 							"seats": [
 								{
 									"at": [

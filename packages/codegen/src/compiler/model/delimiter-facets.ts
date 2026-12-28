@@ -153,6 +153,14 @@ function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, c
 	};
 }
 
+function openerOf(members: readonly RenderRule[], close: AssembledLexedPattern, nodes: Nodes): AssembledLexedPattern | undefined {
+	const tokens = members.map((member) => delimiterTokenOf(member, nodes));
+	const end = tokens.indexOf(undefined);
+	const leading = end === -1 ? tokens : tokens.slice(0, end);
+	const mirrored = new Set(close.slots.map(({ name }) => name));
+	return leading.find((token) => token !== close && token!.slots.some(({ name }) => mirrored.has(name)));
+}
+
 function* delimitedPairs({ nodes, rules }: ModelTrees): Generator<readonly [AbstractAssembledCompound, AssembledLexedPattern, AssembledLexedPattern]> {
 	for (const node of nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
@@ -160,8 +168,8 @@ function* delimitedPairs({ nodes, rules }: ModelTrees): Generator<readonly [Abst
 		const rule = rules[nodeStorage.kind]!;
 		if (rule.type !== SEQ) continue;
 		const members = rule.members;
-		const open = delimiterTokenOf(members[0], nodes);
 		const close = delimiterTokenOf(members.at(-1), nodes);
+		const open = close === undefined ? undefined : openerOf(members, close, nodes);
 		if (open !== undefined && close !== undefined && open !== close) yield [nodeStorage, open, close];
 	}
 }

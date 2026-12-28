@@ -2404,7 +2404,8 @@ function interiorMembersOf(members: readonly RenderRule[]): readonly InteriorMem
 }
 
 function interiorTreeOf(rule: RenderRule): InteriorTree {
-	return rule.type === SEQ ? interiorMembersOf(rule.members) : { rootType: rule.type };
+	if (rule.type === SEQ) return interiorMembersOf(rule.members);
+	return rule.fieldName === undefined ? { rootType: rule.type } : interiorMembersOf([rule]);
 }
 
 export type TemplateToken =

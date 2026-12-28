@@ -7949,17 +7949,6 @@
           ]
         },
         {
-          "name": "typeParameters",
-          "route": "slot",
-          "slot": "type_parameters",
-          "path": [
-            {
-              "owner": "method_declaration",
-              "slot": "type_parameters"
-            }
-          ]
-        },
-        {
           "name": "attributes",
           "route": "slot",
           "slot": "attributes",

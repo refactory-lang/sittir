@@ -1169,7 +1169,7 @@ const route21 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat21, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat21, true, true, false);
 	return typeParameters_seated;
 };
 const route22 = (node: any): any => {
@@ -1250,7 +1250,7 @@ const route27 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat26, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat26, true, true, false);
 	return typeParameters_seated;
 };
 const route28 = (node: any): any => {
@@ -1741,7 +1741,7 @@ const route79 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat71, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat71, true, true, false);
 	return typeParameters_seated;
 };
 const route80 = (node: any): any => {
@@ -2264,7 +2264,7 @@ const route133 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat123, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat123, true, true, false);
 	return typeParameters_seated;
 };
 const route134 = (node: any): any => {
@@ -2346,7 +2346,7 @@ const route139 = (node: any): any => {
 	const typeParameters0_0 = node_typeParameters;
 	const typeParameters_value = presentValue(typeParameters0_0);
 	const typeParameters_seated =
-		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat128, false, true, false);
+		typeParameters_value === undefined ? undefined : slotValue(typeParameters_value, seat128, true, true, false);
 	return typeParameters_seated;
 };
 const route140 = (node: any): any => {
@@ -10348,7 +10348,7 @@ const declaration_function$253 = (
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -10391,7 +10391,7 @@ const declaration_function$251 = (
 		$path: 'declaration.function',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -13388,7 +13388,7 @@ const declaration_member_method$484 = (
 		$path: 'declaration.member.method',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -13464,7 +13464,7 @@ const declaration_member_method_private$484 = (
 		$path: 'declaration.member.method.private',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -13534,7 +13534,7 @@ const declaration_member_method_private_name$484 = (
 		$path: 'declaration.member.method.private_name',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 2) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -13610,7 +13610,7 @@ const declaration_member_method_protected$484 = (
 		$path: 'declaration.member.method.protected',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -13683,7 +13683,7 @@ const declaration_member_method_public$484 = (
 		$path: 'declaration.member.method.public',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -14683,7 +14683,7 @@ const declaration_member_method_static$484 = (
 		$path: 'declaration.member.method.static',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -14761,7 +14761,7 @@ const declaration_member_method_static_private$484 = (
 		$path: 'declaration.member.method.static.private',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -14834,7 +14834,7 @@ const declaration_member_method_static_private_name$484 = (
 		$path: 'declaration.member.method.static.private_name',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 2) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -14912,7 +14912,7 @@ const declaration_member_method_static_protected$484 = (
 		$path: 'declaration.member.method.static.protected',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -14987,7 +14987,7 @@ const declaration_member_method_static_public$484 = (
 		$path: 'declaration.member.method.static.public',
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		...(returnType_seated === undefined ? {} : { returnType: read(returnType_seated, carried, 1, fold0) }),
 		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
 		...(receiver_seated === undefined ? {} : { receiver: read(receiver_seated, carried, 1) }),
@@ -17149,7 +17149,7 @@ const declaration_type_class$313 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		...(extends_seated === undefined ? {} : { extends: read(extends_seated, carried, 1) }),
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)
@@ -17178,7 +17178,7 @@ const declaration_type_class$248 = (
 		...(flags.length === 0 ? {} : { $modifiers: flags }),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1),
 		...(name_seated === undefined ? {} : { name: read(name_seated, carried, 1) }),
-		...(typeParameters_seated === undefined ? {} : { typeParameters: read(typeParameters_seated, carried, 1) }),
+		typeParameters: typeParameters_seated === undefined ? [] : read(typeParameters_seated, carried, 1),
 		members: members_seated === undefined ? [] : read(members_seated, carried, 1),
 		...(extends_seated === undefined ? {} : { extends: read(extends_seated, carried, 1) }),
 		implements: implements_seated === undefined ? [] : read(implements_seated, carried, 1, fold0)

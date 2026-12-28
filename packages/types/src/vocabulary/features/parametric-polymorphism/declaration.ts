@@ -32,18 +32,7 @@ export namespace Declaration {
 		export interface Constructor<G extends GrammarMap, K extends Under<'declaration.member.constructor'> = 'declaration.member.constructor'> {
 		}
 		export interface Method<G extends GrammarMap, K extends Under<'declaration.member.method'> = 'declaration.member.method'> {
-			readonly typeParameters?:
-				Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter.Any<G>
-			> | Slot<
-				G,
-				K,
-				'typeParameters',
-				| V.Declaration.TypeParameter.Any<G>
-			>[];
+			readonly typeParameters?: Slot<G, K, 'typeParameters', V.Declaration.TypeParameter.Any<G>>[];
 		}
 		export namespace Method {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {

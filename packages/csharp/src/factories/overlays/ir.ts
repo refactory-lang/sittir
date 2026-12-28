@@ -22,10 +22,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly enumMemberDeclaration: Builders['buildEnumMemberDeclaration'];
 	readonly interfaceDeclaration: Builders['buildInterfaceDeclaration'];
 	readonly delegateDeclaration: Builders['buildDelegateDeclaration'];
-	readonly recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'];
 	readonly primaryConstructorBaseType: Builders['buildPrimaryConstructorBaseType'];
 	readonly typeParameterList: Builders['buildTypeParameterList'];
-	readonly typeParameter: Overlay.Routes<Builders>['typeParameter'];
+	readonly typeParameter: Builders['buildTypeParameter'];
 	readonly baseList: Builders['buildBaseList'];
 	readonly typeParameterConstraintsClause: Builders['buildTypeParameterConstraintsClause'];
 	readonly operatorDeclaration: Overlay.Routes<Builders>['operatorDeclaration'];
@@ -231,7 +230,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly realLiteralSuffixed: Builders['buildRealLiteralSuffixed'];
 	readonly interpolatedStringExpressionRegular: Builders['buildInterpolatedStringExpressionRegular'];
 	readonly interpolatedStringExpressionVerbatim: Builders['buildInterpolatedStringExpressionVerbatim'];
-	readonly interpolatedStringExpressionRaw: Builders['buildInterpolatedStringExpressionRaw'];
+	readonly interpolatedStringExpressionRaw: Overlay.Routes<Builders>['interpolatedStringExpressionRaw'];
 	readonly postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'];
 	readonly postfixUnaryExpressionNonNull: Overlay.Routes<Builders>['postfixUnaryExpressionNonNull'];
 	readonly prefixUnaryExpressionOperator: Builders['buildPrefixUnaryExpressionOperator'];
@@ -241,15 +240,19 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly enumDeclarationWithBody: Builders['buildEnumDeclarationWithBody'];
 	readonly enumDeclarationWithoutBody: Builders['buildEnumDeclarationWithoutBody'];
 	readonly declarationListBodyWithBody: Builders['buildDeclarationListBodyWithBody'];
+	readonly recordDeclarationClass: Builders['buildRecordDeclarationClass'];
+	readonly recordDeclarationStruct: Builders['buildRecordDeclarationStruct'];
 	readonly conditionalAccessExpressionMember: Overlay.Routes<Builders>['conditionalAccessExpressionMember'];
 	readonly conditionalAccessExpressionSubscript: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript'];
-	readonly recordBaseNames: Builders['buildRecordBaseNames'];
-	readonly recordBasePrimaryConstructor: Builders['buildRecordBasePrimaryConstructor'];
 	readonly gotoStatementLabel: Builders['buildGotoStatementLabel'];
 	readonly gotoStatementCase: Builders['buildGotoStatementCase'];
+	readonly interpolationVerbatimStart: Builders['buildInterpolationVerbatimStart'];
+	readonly interpolationRawStart: Builders['buildInterpolationRawStart'];
+	readonly interpolationOpenBrace: Builders['buildInterpolationOpenBrace'];
+	readonly interpolationCloseBrace: Builders['buildInterpolationCloseBrace'];
 	readonly elementBindingExpression: Builders['buildElementBindingExpression'];
 	readonly enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'];
-	readonly recordBase: Overlay.Routes<Builders>['recordBase'];
+	readonly recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'];
 	readonly declarationListBody: Overlay.Routes<Builders>['declarationListBody'];
 	readonly typeParameterConstraint: Overlay.Routes<Builders>['typeParameterConstraint'];
 	readonly declaration: Overlay.Routes<Builders>['declaration'];
@@ -275,6 +278,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly emptyStatement: typeof F.buildEmptyStatement;
 	readonly discard: typeof F.buildDiscard;
 	readonly nullLiteral: typeof F.buildNullLiteral;
+	readonly defaultSwitchLabel: typeof F.buildDefaultSwitchLabel;
 	readonly refReadonly: typeof F.buildRefReadonly;
 	readonly typeParameterConstraintStruct: typeof F.buildTypeParameterConstraintStruct;
 	readonly typeParameterConstraintNotnull: typeof F.buildTypeParameterConstraintNotnull;
@@ -282,9 +286,12 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly yieldStatementBreak: typeof F.buildYieldStatementBreak;
 	readonly declarationListBodyWithoutBody: typeof F.buildDeclarationListBodyWithoutBody;
 	readonly gotoStatementDefault: typeof F.buildGotoStatementDefault;
+	readonly interpolationRegularStart: typeof F.buildInterpolationRegularStart;
 	readonly shebangDirective: typeof F.buildShebangDirective;
 	readonly commentArm1: typeof F.buildCommentArm1;
 	readonly commentArm2: typeof F.buildCommentArm2;
+	readonly rawStringStart: typeof F.buildRawStringStart;
+	readonly rawStringEnd: typeof F.buildRawStringEnd;
 	readonly interpolationFormatClause: typeof F.buildInterpolationFormatClause;
 	readonly characterLiteralContent: typeof F.buildCharacterLiteralContent;
 	readonly stringLiteralContent: typeof F.buildStringLiteralContent;
@@ -293,14 +300,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly identifier: typeof F.buildIdentifier;
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
 	readonly preprocArg: typeof F.buildPreprocArg;
-	readonly interpolationRegularStart: typeof F.buildInterpolationRegularStart;
-	readonly interpolationVerbatimStart: typeof F.buildInterpolationVerbatimStart;
-	readonly interpolationRawStart: typeof F.buildInterpolationRawStart;
-	readonly interpolationOpenBrace: typeof F.buildInterpolationOpenBrace;
-	readonly interpolationCloseBrace: typeof F.buildInterpolationCloseBrace;
 	readonly stringContent: typeof F.buildStringContent;
-	readonly rawStringStart: typeof F.buildRawStringStart;
-	readonly rawStringEnd: typeof F.buildRawStringEnd;
 	readonly rawStringContent: typeof F.buildRawStringContent;
 	readonly attributeArgument: Overlay.Group<Builders, 'attributeArgument'>;
 	readonly argument: Overlay.Group<Builders, 'argument'>;
@@ -345,75 +345,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const usingDirective: Overlay.Routes<Builders>['usingDirective'] = Object.freeze(
 		Object.assign(delegate($at('buildUsingDirective')), { alias: usingDirective$alias } as const)
-	);
-	const recordDeclaration$class: Overlay.Routes<Builders>['recordDeclaration$class'] = K.recordDeclaration$class(
-		$at('buildRecordDeclaration'),
-		TSKindId.RecordDeclaration,
-		{ operator: TSKindId.ClassKeyword }
-	);
-	const recordDeclaration$struct: Overlay.Routes<Builders>['recordDeclaration$struct'] = K.recordDeclaration$struct(
-		$at('buildRecordDeclaration'),
-		TSKindId.RecordDeclaration,
-		{ operator: TSKindId.StructKeyword }
-	);
-	const recordDeclaration$names: Overlay.Routes<Builders>['recordDeclaration$names'] = K.recordDeclaration$names(
-		$at('buildRecordDeclaration'),
-		$at('buildRecordBaseNames')
-	);
-	const recordDeclaration$primaryConstructor: Overlay.Routes<Builders>['recordDeclaration$primaryConstructor'] =
-		K.recordDeclaration$primaryConstructor($at('buildRecordDeclaration'), $at('buildRecordBasePrimaryConstructor'));
-	const recordDeclaration$class$applied: Overlay.Routes<Builders>['recordDeclaration$class$applied'] =
-		K.recordDeclaration$class($at('buildRecordDeclaration'), TSKindId.RecordDeclaration, {
-			operator: TSKindId.ClassKeyword
-		});
-	const recordDeclaration$classnames: Overlay.Routes<Builders>['recordDeclaration$classnames'] =
-		K.recordDeclaration$classnames(recordDeclaration$class$applied, $at('buildRecordBaseNames'));
-	const recordDeclaration$classprimaryConstructor: Overlay.Routes<Builders>['recordDeclaration$classprimaryConstructor'] =
-		K.recordDeclaration$classprimaryConstructor(
-			recordDeclaration$class$applied,
-			$at('buildRecordBasePrimaryConstructor')
-		);
-	const recordDeclaration$struct$applied: Overlay.Routes<Builders>['recordDeclaration$struct$applied'] =
-		K.recordDeclaration$struct($at('buildRecordDeclaration'), TSKindId.RecordDeclaration, {
-			operator: TSKindId.StructKeyword
-		});
-	const recordDeclaration$structnames: Overlay.Routes<Builders>['recordDeclaration$structnames'] =
-		K.recordDeclaration$structnames(recordDeclaration$struct$applied, $at('buildRecordBaseNames'));
-	const recordDeclaration$structprimaryConstructor: Overlay.Routes<Builders>['recordDeclaration$structprimaryConstructor'] =
-		K.recordDeclaration$structprimaryConstructor(
-			recordDeclaration$struct$applied,
-			$at('buildRecordBasePrimaryConstructor')
-		);
-	const recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'] = Object.freeze(
-		Object.assign(delegate($at('buildRecordDeclaration')), {
-			class: Object.freeze(
-				Object.assign(recordDeclaration$class, {
-					names: recordDeclaration$classnames,
-					primaryConstructor: recordDeclaration$classprimaryConstructor
-				} as const)
-			),
-			struct: Object.freeze(
-				Object.assign(recordDeclaration$struct, {
-					names: recordDeclaration$structnames,
-					primaryConstructor: recordDeclaration$structprimaryConstructor
-				} as const)
-			),
-			names: recordDeclaration$names,
-			primaryConstructor: recordDeclaration$primaryConstructor
-		} as const)
-	);
-	const typeParameter$in: Overlay.Routes<Builders>['typeParameter$in'] = K.typeParameter$in(
-		$at('buildTypeParameter'),
-		TSKindId.TypeParameter,
-		{ operator: TSKindId.InKeyword }
-	);
-	const typeParameter$out: Overlay.Routes<Builders>['typeParameter$out'] = K.typeParameter$out(
-		$at('buildTypeParameter'),
-		TSKindId.TypeParameter,
-		{ operator: TSKindId.OutKeyword }
-	);
-	const typeParameter: Overlay.Routes<Builders>['typeParameter'] = Object.freeze(
-		Object.assign(delegate($at('buildTypeParameter')), { in: typeParameter$in, out: typeParameter$out } as const)
 	);
 	const operatorDeclaration: Overlay.Routes<Builders>['operatorDeclaration'] = $at('operatorDeclaration$seated');
 	const conversionOperatorDeclaration$implicit: Overlay.Routes<Builders>['conversionOperatorDeclaration$implicit'] =
@@ -735,12 +666,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		$at('buildSwitchSection'),
 		$at('buildSwitchSectionCase')
 	);
-	const switchSection$default: Overlay.Routes<Builders>['switchSection$default'] = K.switchSection$default(
-		$at('buildSwitchSection'),
-		TSKindId.SwitchSection,
-		{ switchSectionCase: TSKindId.DefaultKeyword },
-		$loose
-	);
 	const switchSection$case$constant: Overlay.Routes<Builders>['switchSection$case$constant'] =
 		K.switchSection$case$constant($at('buildSwitchSection'), switchSectionCase.constant);
 	const switchSection$case$declaration: Overlay.Routes<Builders>['switchSection$case$declaration'] =
@@ -865,8 +790,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					list: switchSection$case$list,
 					type: switchSection$case$type
 				} as const)
-			),
-			default: switchSection$default
+			)
 		} as const)
 	);
 	const subpattern$arm: Overlay.Routes<Builders>['subpattern$arm'] = K.subpattern$arm(
@@ -924,13 +848,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const invocationExpression$base: Overlay.Routes<Builders>['invocationExpression$base'] = K.invocationExpression$base(
 		$at('buildInvocationExpression'),
 		TSKindId.InvocationExpression,
-		{ function: TSKindId.BaseKeyword },
+		{ callee: TSKindId.BaseKeyword },
 		$loose
 	);
 	const invocationExpression$this: Overlay.Routes<Builders>['invocationExpression$this'] = K.invocationExpression$this(
 		$at('buildInvocationExpression'),
 		TSKindId.InvocationExpression,
-		{ function: TSKindId.ThisKeyword },
+		{ callee: TSKindId.ThisKeyword },
 		$loose
 	);
 	const invocationExpression: Overlay.Routes<Builders>['invocationExpression'] = Object.freeze(
@@ -946,7 +870,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildBracketedArgumentList'),
 			TSKindId.BracketedArgumentList,
 			TSKindId.ElementAccessExpression,
-			{ expression: TSKindId.BaseKeyword },
+			{ object: TSKindId.BaseKeyword },
 			$loose
 		);
 	const elementAccessExpression$this: Overlay.Routes<Builders>['elementAccessExpression$this'] =
@@ -955,7 +879,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildBracketedArgumentList'),
 			TSKindId.BracketedArgumentList,
 			TSKindId.ElementAccessExpression,
-			{ expression: TSKindId.ThisKeyword },
+			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
 	const elementAccessExpression: Overlay.Routes<Builders>['elementAccessExpression'] = Object.freeze(
@@ -966,11 +890,11 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const memberAccessExpression$base: Overlay.Routes<Builders>['memberAccessExpression$base'] =
 		K.memberAccessExpression$base($at('buildMemberAccessExpression'), TSKindId.MemberAccessExpression, {
-			expression: TSKindId.BaseKeyword
+			object: TSKindId.BaseKeyword
 		});
 	const memberAccessExpression$this: Overlay.Routes<Builders>['memberAccessExpression$this'] =
 		K.memberAccessExpression$this($at('buildMemberAccessExpression'), TSKindId.MemberAccessExpression, {
-			expression: TSKindId.ThisKeyword
+			object: TSKindId.ThisKeyword
 		});
 	const memberAccessExpression$dot: Overlay.Routes<Builders>['memberAccessExpression$dot'] =
 		K.memberAccessExpression$dot($at('buildMemberAccessExpression'), TSKindId.MemberAccessExpression, {
@@ -982,7 +906,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		});
 	const memberAccessExpression$base$applied: Overlay.Routes<Builders>['memberAccessExpression$base$applied'] =
 		K.memberAccessExpression$base($at('buildMemberAccessExpression'), TSKindId.MemberAccessExpression, {
-			expression: TSKindId.BaseKeyword
+			object: TSKindId.BaseKeyword
 		});
 	const memberAccessExpression$basedot: Overlay.Routes<Builders>['memberAccessExpression$basedot'] =
 		K.memberAccessExpression$basedot(memberAccessExpression$base$applied, TSKindId.MemberAccessExpression, {
@@ -994,7 +918,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		});
 	const memberAccessExpression$this$applied: Overlay.Routes<Builders>['memberAccessExpression$this$applied'] =
 		K.memberAccessExpression$this($at('buildMemberAccessExpression'), TSKindId.MemberAccessExpression, {
-			expression: TSKindId.ThisKeyword
+			object: TSKindId.ThisKeyword
 		});
 	const memberAccessExpression$thisdot: Overlay.Routes<Builders>['memberAccessExpression$thisdot'] =
 		K.memberAccessExpression$thisdot(memberAccessExpression$this$applied, TSKindId.MemberAccessExpression, {
@@ -1042,13 +966,13 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const rangeExpression$base: Overlay.Routes<Builders>['rangeExpression$base'] = K.rangeExpression$base(
 		$at('buildRangeExpression'),
 		TSKindId.RangeExpression,
-		{ expression2: TSKindId.BaseKeyword },
+		{ end: TSKindId.BaseKeyword },
 		$loose
 	);
 	const rangeExpression$this: Overlay.Routes<Builders>['rangeExpression$this'] = K.rangeExpression$this(
 		$at('buildRangeExpression'),
 		TSKindId.RangeExpression,
-		{ expression2: TSKindId.ThisKeyword },
+		{ end: TSKindId.ThisKeyword },
 		$loose
 	);
 	const rangeExpression: Overlay.Routes<Builders>['rangeExpression'] = Object.freeze(
@@ -1220,18 +1144,21 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	const realLiteralLeadingPoint: Overlay.Routes<Builders>['realLiteralLeadingPoint'] = $at(
 		'realLiteralLeadingPoint$seated'
 	);
+	const interpolatedStringExpressionRaw: Overlay.Routes<Builders>['interpolatedStringExpressionRaw'] = $at(
+		'interpolatedStringExpressionRaw$seated'
+	);
 	const postfixUnaryExpressionUpdate$base: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$base'] =
 		K.postfixUnaryExpressionUpdate$base(
 			$at('buildPostfixUnaryExpressionUpdate'),
 			TSKindId.PostfixUnaryExpressionUpdate,
-			{ expression: TSKindId.BaseKeyword },
+			{ argument: TSKindId.BaseKeyword },
 			$loose
 		);
 	const postfixUnaryExpressionUpdate$this: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate$this'] =
 		K.postfixUnaryExpressionUpdate$this(
 			$at('buildPostfixUnaryExpressionUpdate'),
 			TSKindId.PostfixUnaryExpressionUpdate,
-			{ expression: TSKindId.ThisKeyword },
+			{ argument: TSKindId.ThisKeyword },
 			$loose
 		);
 	const postfixUnaryExpressionUpdate: Overlay.Routes<Builders>['postfixUnaryExpressionUpdate'] = Object.freeze(
@@ -1256,7 +1183,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildMemberBindingExpression'),
 			TSKindId.MemberBindingExpression,
 			TSKindId.ConditionalAccessExpressionMember,
-			{ condition: TSKindId.BaseKeyword },
+			{ object: TSKindId.BaseKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionMember$this: Overlay.Routes<Builders>['conditionalAccessExpressionMember$this'] =
@@ -1265,7 +1192,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildMemberBindingExpression'),
 			TSKindId.MemberBindingExpression,
 			TSKindId.ConditionalAccessExpressionMember,
-			{ condition: TSKindId.ThisKeyword },
+			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionMember$memberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$memberBindingExpression'] =
@@ -1279,7 +1206,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildMemberBindingExpression'),
 			TSKindId.MemberBindingExpression,
 			TSKindId.ConditionalAccessExpressionMember,
-			{ condition: TSKindId.BaseKeyword },
+			{ object: TSKindId.BaseKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionMember$basememberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$basememberBindingExpression'] =
@@ -1293,7 +1220,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildMemberBindingExpression'),
 			TSKindId.MemberBindingExpression,
 			TSKindId.ConditionalAccessExpressionMember,
-			{ condition: TSKindId.ThisKeyword },
+			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionMember$thismemberBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionMember$thismemberBindingExpression'] =
@@ -1323,7 +1250,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildElementBindingExpression'),
 			TSKindId.ElementBindingExpression,
 			TSKindId.ConditionalAccessExpressionSubscript,
-			{ condition: TSKindId.BaseKeyword },
+			{ object: TSKindId.BaseKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionSubscript$this: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$this'] =
@@ -1332,7 +1259,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildElementBindingExpression'),
 			TSKindId.ElementBindingExpression,
 			TSKindId.ConditionalAccessExpressionSubscript,
-			{ condition: TSKindId.ThisKeyword },
+			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionSubscript$elementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$elementBindingExpression'] =
@@ -1346,7 +1273,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildElementBindingExpression'),
 			TSKindId.ElementBindingExpression,
 			TSKindId.ConditionalAccessExpressionSubscript,
-			{ condition: TSKindId.BaseKeyword },
+			{ object: TSKindId.BaseKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionSubscript$baseelementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$baseelementBindingExpression'] =
@@ -1360,7 +1287,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			$at('buildElementBindingExpression'),
 			TSKindId.ElementBindingExpression,
 			TSKindId.ConditionalAccessExpressionSubscript,
-			{ condition: TSKindId.ThisKeyword },
+			{ object: TSKindId.ThisKeyword },
 			$loose
 		);
 	const conditionalAccessExpressionSubscript$thiselementBindingExpression: Overlay.Routes<Builders>['conditionalAccessExpressionSubscript$thiselementBindingExpression'] =
@@ -1388,10 +1315,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		withBody: $at('buildEnumDeclarationWithBody'),
 		withoutBody: $at('buildEnumDeclarationWithoutBody')
 	} as const);
-	const recordBase: Overlay.Routes<Builders>['recordBase'] = Object.freeze({
-		names: $at('buildRecordBaseNames'),
-		primaryConstructor: $at('buildRecordBasePrimaryConstructor')
-	} as const);
+	const recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'] = Object.freeze(
+		Object.assign(
+			choiceBuilder($at('buildRecordDeclarationClass'), $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.RecordDeclarationStruct:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{ class: $at('buildRecordDeclarationClass'), struct: $at('buildRecordDeclarationStruct') } as const
+		)
+	);
 	const declarationListBody: Overlay.Routes<Builders>['declarationListBody'] = Object.freeze({
 		withBody: $at('buildDeclarationListBodyWithBody'),
 		withoutBody: F.buildDeclarationListBodyWithoutBody
@@ -1679,7 +1615,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			{
 				regular: $at('buildInterpolatedStringExpressionRegular'),
 				verbatim: $at('buildInterpolatedStringExpressionVerbatim'),
-				raw: $at('buildInterpolatedStringExpressionRaw')
+				raw: interpolatedStringExpressionRaw
 			} as const
 		)
 	);
@@ -1845,10 +1781,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		enumMemberDeclaration: $at('buildEnumMemberDeclaration'),
 		interfaceDeclaration: $at('buildInterfaceDeclaration'),
 		delegateDeclaration: $at('buildDelegateDeclaration'),
-		recordDeclaration: recordDeclaration,
 		primaryConstructorBaseType: $at('buildPrimaryConstructorBaseType'),
 		typeParameterList: $at('buildTypeParameterList'),
-		typeParameter: typeParameter,
+		typeParameter: $at('buildTypeParameter'),
 		baseList: $at('buildBaseList'),
 		typeParameterConstraintsClause: $at('buildTypeParameterConstraintsClause'),
 		operatorDeclaration: operatorDeclaration,
@@ -2054,7 +1989,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		realLiteralSuffixed: $at('buildRealLiteralSuffixed'),
 		interpolatedStringExpressionRegular: $at('buildInterpolatedStringExpressionRegular'),
 		interpolatedStringExpressionVerbatim: $at('buildInterpolatedStringExpressionVerbatim'),
-		interpolatedStringExpressionRaw: $at('buildInterpolatedStringExpressionRaw'),
+		interpolatedStringExpressionRaw: interpolatedStringExpressionRaw,
 		postfixUnaryExpressionUpdate: postfixUnaryExpressionUpdate,
 		postfixUnaryExpressionNonNull: postfixUnaryExpressionNonNull,
 		prefixUnaryExpressionOperator: $at('buildPrefixUnaryExpressionOperator'),
@@ -2064,15 +1999,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		enumDeclarationWithBody: $at('buildEnumDeclarationWithBody'),
 		enumDeclarationWithoutBody: $at('buildEnumDeclarationWithoutBody'),
 		declarationListBodyWithBody: $at('buildDeclarationListBodyWithBody'),
+		recordDeclarationClass: $at('buildRecordDeclarationClass'),
+		recordDeclarationStruct: $at('buildRecordDeclarationStruct'),
 		conditionalAccessExpressionMember: conditionalAccessExpressionMember,
 		conditionalAccessExpressionSubscript: conditionalAccessExpressionSubscript,
-		recordBaseNames: $at('buildRecordBaseNames'),
-		recordBasePrimaryConstructor: $at('buildRecordBasePrimaryConstructor'),
 		gotoStatementLabel: $at('buildGotoStatementLabel'),
 		gotoStatementCase: $at('buildGotoStatementCase'),
+		interpolationVerbatimStart: $at('buildInterpolationVerbatimStart'),
+		interpolationRawStart: $at('buildInterpolationRawStart'),
+		interpolationOpenBrace: $at('buildInterpolationOpenBrace'),
+		interpolationCloseBrace: $at('buildInterpolationCloseBrace'),
 		elementBindingExpression: $at('buildElementBindingExpression'),
 		enumDeclaration: enumDeclaration,
-		recordBase: recordBase,
+		recordDeclaration: recordDeclaration,
 		declarationListBody: declarationListBody,
 		typeParameterConstraint: typeParameterConstraint,
 		declaration: declaration,
@@ -2098,6 +2037,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		emptyStatement: F.buildEmptyStatement,
 		discard: F.buildDiscard,
 		nullLiteral: F.buildNullLiteral,
+		defaultSwitchLabel: F.buildDefaultSwitchLabel,
 		refReadonly: F.buildRefReadonly,
 		typeParameterConstraintStruct: F.buildTypeParameterConstraintStruct,
 		typeParameterConstraintNotnull: F.buildTypeParameterConstraintNotnull,
@@ -2105,9 +2045,12 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		yieldStatementBreak: F.buildYieldStatementBreak,
 		declarationListBodyWithoutBody: F.buildDeclarationListBodyWithoutBody,
 		gotoStatementDefault: F.buildGotoStatementDefault,
+		interpolationRegularStart: F.buildInterpolationRegularStart,
 		shebangDirective: F.buildShebangDirective,
 		commentArm1: F.buildCommentArm1,
 		commentArm2: F.buildCommentArm2,
+		rawStringStart: F.buildRawStringStart,
+		rawStringEnd: F.buildRawStringEnd,
 		interpolationFormatClause: F.buildInterpolationFormatClause,
 		characterLiteralContent: F.buildCharacterLiteralContent,
 		stringLiteralContent: F.buildStringLiteralContent,
@@ -2116,14 +2059,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		identifier: F.buildIdentifier,
 		preprocIfText2: F.buildPreprocIfText2,
 		preprocArg: F.buildPreprocArg,
-		interpolationRegularStart: F.buildInterpolationRegularStart,
-		interpolationVerbatimStart: F.buildInterpolationVerbatimStart,
-		interpolationRawStart: F.buildInterpolationRawStart,
-		interpolationOpenBrace: F.buildInterpolationOpenBrace,
-		interpolationCloseBrace: F.buildInterpolationCloseBrace,
 		stringContent: F.buildStringContent,
-		rawStringStart: F.buildRawStringStart,
-		rawStringEnd: F.buildRawStringEnd,
 		rawStringContent: F.buildRawStringContent,
 		attributeArgument: Object.freeze({
 			named: $at('buildNamedAttributeArgument'),

@@ -351,7 +351,9 @@ export interface SubBuilderRowKind {
 	'declaration.operator': TSKindId.OperatorDeclaration;
 	'declaration.preprocIf': TSKindId.PreprocIf;
 	'declaration.property': TSKindId.PropertyDeclaration;
-	'declaration.record': TSKindId.RecordDeclaration;
+	'declaration.record': TSKindId.RecordDeclarationClass;
+	'declaration.record.class': TSKindId.RecordDeclarationClass;
+	'declaration.record.struct': TSKindId.RecordDeclarationStruct;
 	'declaration.struct': TSKindId.StructDeclaration;
 	'declaration.usingDirective': TSKindId.UsingDirective;
 	'declarationListBody.withBody': TSKindId.DeclarationListBodyWithBody;
@@ -400,8 +402,9 @@ export interface SubBuilderRowKind {
 	'realLiteral.point': TSKindId.RealLiteralPoint;
 	'realLiteral.scientific': TSKindId.RealLiteralScientific;
 	'realLiteral.suffixed': TSKindId.RealLiteralSuffixed;
-	'recordBase.names': TSKindId.RecordBaseNames;
-	'recordBase.primaryConstructor': TSKindId.RecordBasePrimaryConstructor;
+	recordDeclaration: TSKindId.RecordDeclarationClass;
+	'recordDeclaration.class': TSKindId.RecordDeclarationClass;
+	'recordDeclaration.struct': TSKindId.RecordDeclarationStruct;
 	statement: TSKindId.ExpressionStatement;
 	'statement.block': TSKindId.Block;
 	'statement.break': TSKindId.BreakStatement;
@@ -443,7 +446,9 @@ export interface SubBuilderRowKind {
 	'typeDeclaration.enum.withBody': TSKindId.EnumDeclarationWithBody;
 	'typeDeclaration.enum.withoutBody': TSKindId.EnumDeclarationWithoutBody;
 	'typeDeclaration.interface': TSKindId.InterfaceDeclaration;
-	'typeDeclaration.record': TSKindId.RecordDeclaration;
+	'typeDeclaration.record': TSKindId.RecordDeclarationClass;
+	'typeDeclaration.record.class': TSKindId.RecordDeclarationClass;
+	'typeDeclaration.record.struct': TSKindId.RecordDeclarationStruct;
 	'typeDeclaration.struct': TSKindId.StructDeclaration;
 	typeParameterConstraint: TSKindId.TypeParameterConstraintDefault;
 	'typeParameterConstraint.class': TSKindId.TypeParameterConstraintClass;

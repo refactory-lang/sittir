@@ -8094,9 +8094,7 @@ type declaration_function$Slots = {
 	readonly returnType: declaration_function$211_returnType$Item;
 	readonly statements: declaration_function$211_statements$Item;
 	readonly trailingExpression: declaration_function$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function$211_typeParameters$Item
-		| declaration_function$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function$211_typeParameters$item$Item;
 };
 type declaration_function_extern$Slots = {
 	readonly bounds: declaration_function_extern$211_bounds$Item;
@@ -8107,9 +8105,7 @@ type declaration_function_extern$Slots = {
 	readonly returnType: declaration_function_extern$211_returnType$Item;
 	readonly statements: declaration_function_extern$211_statements$Item;
 	readonly trailingExpression: declaration_function_extern$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_extern$211_typeParameters$Item
-		| declaration_function_extern$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_extern$211_typeParameters$item$Item;
 };
 type declaration_function_extern_private$Slots = {
 	readonly bounds: declaration_function_extern_private$211_bounds$Item;
@@ -8120,9 +8116,7 @@ type declaration_function_extern_private$Slots = {
 	readonly returnType: declaration_function_extern_private$211_returnType$Item;
 	readonly statements: declaration_function_extern_private$211_statements$Item;
 	readonly trailingExpression: declaration_function_extern_private$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_extern_private$211_typeParameters$Item
-		| declaration_function_extern_private$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_extern_private$211_typeParameters$item$Item;
 };
 type declaration_function_extern_public$Slots = {
 	readonly bounds: declaration_function_extern_public$211_bounds$Item;
@@ -8133,9 +8127,7 @@ type declaration_function_extern_public$Slots = {
 	readonly returnType: declaration_function_extern_public$211_returnType$Item;
 	readonly statements: declaration_function_extern_public$211_statements$Item;
 	readonly trailingExpression: declaration_function_extern_public$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_extern_public$211_typeParameters$Item
-		| declaration_function_extern_public$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_extern_public$211_typeParameters$item$Item;
 };
 type declaration_function_extern_public_internal$Slots = {
 	readonly bounds: declaration_function_extern_public_internal$211_bounds$Item;
@@ -8146,9 +8138,7 @@ type declaration_function_extern_public_internal$Slots = {
 	readonly returnType: declaration_function_extern_public_internal$211_returnType$Item;
 	readonly statements: declaration_function_extern_public_internal$211_statements$Item;
 	readonly trailingExpression: declaration_function_extern_public_internal$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_extern_public_internal$211_typeParameters$Item
-		| declaration_function_extern_public_internal$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_extern_public_internal$211_typeParameters$item$Item;
 };
 type declaration_function_extern_public_restricted$Slots = {
 	readonly bounds: declaration_function_extern_public_restricted$211_bounds$Item;
@@ -8162,9 +8152,7 @@ type declaration_function_extern_public_restricted$Slots = {
 	readonly returnType: declaration_function_extern_public_restricted$211_returnType$Item;
 	readonly statements: declaration_function_extern_public_restricted$211_statements$Item;
 	readonly trailingExpression: declaration_function_extern_public_restricted$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_extern_public_restricted$211_typeParameters$Item
-		| declaration_function_extern_public_restricted$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_extern_public_restricted$211_typeParameters$item$Item;
 };
 type declaration_function_private$Slots = {
 	readonly bounds: declaration_function_private$211_bounds$Item;
@@ -8175,9 +8163,7 @@ type declaration_function_private$Slots = {
 	readonly returnType: declaration_function_private$211_returnType$Item;
 	readonly statements: declaration_function_private$211_statements$Item;
 	readonly trailingExpression: declaration_function_private$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_private$211_typeParameters$Item
-		| declaration_function_private$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_private$211_typeParameters$item$Item;
 };
 type declaration_function_public$Slots = {
 	readonly bounds: declaration_function_public$211_bounds$Item;
@@ -8188,9 +8174,7 @@ type declaration_function_public$Slots = {
 	readonly returnType: declaration_function_public$211_returnType$Item;
 	readonly statements: declaration_function_public$211_statements$Item;
 	readonly trailingExpression: declaration_function_public$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_public$211_typeParameters$Item
-		| declaration_function_public$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_public$211_typeParameters$item$Item;
 };
 type declaration_function_public_internal$Slots = {
 	readonly bounds: declaration_function_public_internal$211_bounds$Item;
@@ -8201,9 +8185,7 @@ type declaration_function_public_internal$Slots = {
 	readonly returnType: declaration_function_public_internal$211_returnType$Item;
 	readonly statements: declaration_function_public_internal$211_statements$Item;
 	readonly trailingExpression: declaration_function_public_internal$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_public_internal$211_typeParameters$Item
-		| declaration_function_public_internal$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_public_internal$211_typeParameters$item$Item;
 };
 type declaration_function_public_restricted$Slots = {
 	readonly bounds: declaration_function_public_restricted$211_bounds$Item;
@@ -8217,9 +8199,7 @@ type declaration_function_public_restricted$Slots = {
 	readonly returnType: declaration_function_public_restricted$211_returnType$Item;
 	readonly statements: declaration_function_public_restricted$211_statements$Item;
 	readonly trailingExpression: declaration_function_public_restricted$211_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_function_public_restricted$211_typeParameters$Item
-		| declaration_function_public_restricted$211_typeParameters$item$Item;
+	readonly typeParameters: declaration_function_public_restricted$211_typeParameters$item$Item;
 };
 type declaration_function_signature$Slots = {
 	readonly bounds: declaration_function_signature$212_bounds$Item;
@@ -8509,9 +8489,7 @@ type declaration_member_method$Slots = {
 	readonly returnType: declaration_member_method$502_returnType$Item;
 	readonly statements: declaration_member_method$502_statements$Item;
 	readonly trailingExpression: declaration_member_method$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method$502_typeParameters$Item
-		| declaration_member_method$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method$502_typeParameters$item$Item;
 };
 type declaration_member_method_extern$Slots = {
 	readonly bounds: declaration_member_method_extern$502_bounds$Item;
@@ -8522,9 +8500,7 @@ type declaration_member_method_extern$Slots = {
 	readonly returnType: declaration_member_method_extern$502_returnType$Item;
 	readonly statements: declaration_member_method_extern$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_extern$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_extern$502_typeParameters$Item
-		| declaration_member_method_extern$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_extern$502_typeParameters$item$Item;
 };
 type declaration_member_method_extern_private$Slots = {
 	readonly bounds: declaration_member_method_extern_private$502_bounds$Item;
@@ -8535,9 +8511,7 @@ type declaration_member_method_extern_private$Slots = {
 	readonly returnType: declaration_member_method_extern_private$502_returnType$Item;
 	readonly statements: declaration_member_method_extern_private$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_extern_private$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_extern_private$502_typeParameters$Item
-		| declaration_member_method_extern_private$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_extern_private$502_typeParameters$item$Item;
 };
 type declaration_member_method_extern_public$Slots = {
 	readonly bounds: declaration_member_method_extern_public$502_bounds$Item;
@@ -8548,9 +8522,7 @@ type declaration_member_method_extern_public$Slots = {
 	readonly returnType: declaration_member_method_extern_public$502_returnType$Item;
 	readonly statements: declaration_member_method_extern_public$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_extern_public$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_extern_public$502_typeParameters$Item
-		| declaration_member_method_extern_public$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_extern_public$502_typeParameters$item$Item;
 };
 type declaration_member_method_extern_public_internal$Slots = {
 	readonly bounds: declaration_member_method_extern_public_internal$502_bounds$Item;
@@ -8561,9 +8533,7 @@ type declaration_member_method_extern_public_internal$Slots = {
 	readonly returnType: declaration_member_method_extern_public_internal$502_returnType$Item;
 	readonly statements: declaration_member_method_extern_public_internal$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_extern_public_internal$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_extern_public_internal$502_typeParameters$Item
-		| declaration_member_method_extern_public_internal$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_extern_public_internal$502_typeParameters$item$Item;
 };
 type declaration_member_method_extern_public_restricted$Slots = {
 	readonly bounds: declaration_member_method_extern_public_restricted$502_bounds$Item;
@@ -8577,9 +8547,7 @@ type declaration_member_method_extern_public_restricted$Slots = {
 	readonly returnType: declaration_member_method_extern_public_restricted$502_returnType$Item;
 	readonly statements: declaration_member_method_extern_public_restricted$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_extern_public_restricted$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_extern_public_restricted$502_typeParameters$Item
-		| declaration_member_method_extern_public_restricted$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_extern_public_restricted$502_typeParameters$item$Item;
 };
 type declaration_member_method_private$Slots = {
 	readonly bounds: declaration_member_method_private$502_bounds$Item;
@@ -8590,9 +8558,7 @@ type declaration_member_method_private$Slots = {
 	readonly returnType: declaration_member_method_private$502_returnType$Item;
 	readonly statements: declaration_member_method_private$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_private$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_private$502_typeParameters$Item
-		| declaration_member_method_private$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_private$502_typeParameters$item$Item;
 };
 type declaration_member_method_public$Slots = {
 	readonly bounds: declaration_member_method_public$502_bounds$Item;
@@ -8603,9 +8569,7 @@ type declaration_member_method_public$Slots = {
 	readonly returnType: declaration_member_method_public$502_returnType$Item;
 	readonly statements: declaration_member_method_public$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_public$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_public$502_typeParameters$Item
-		| declaration_member_method_public$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_public$502_typeParameters$item$Item;
 };
 type declaration_member_method_public_internal$Slots = {
 	readonly bounds: declaration_member_method_public_internal$502_bounds$Item;
@@ -8616,9 +8580,7 @@ type declaration_member_method_public_internal$Slots = {
 	readonly returnType: declaration_member_method_public_internal$502_returnType$Item;
 	readonly statements: declaration_member_method_public_internal$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_public_internal$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_public_internal$502_typeParameters$Item
-		| declaration_member_method_public_internal$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_public_internal$502_typeParameters$item$Item;
 };
 type declaration_member_method_public_restricted$Slots = {
 	readonly bounds: declaration_member_method_public_restricted$502_bounds$Item;
@@ -8632,9 +8594,7 @@ type declaration_member_method_public_restricted$Slots = {
 	readonly returnType: declaration_member_method_public_restricted$502_returnType$Item;
 	readonly statements: declaration_member_method_public_restricted$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_public_restricted$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_public_restricted$502_typeParameters$Item
-		| declaration_member_method_public_restricted$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_public_restricted$502_typeParameters$item$Item;
 };
 type declaration_member_method_signature$Slots = {
 	readonly bounds: declaration_member_method_signature$504_bounds$Item;
@@ -8837,9 +8797,7 @@ type declaration_member_method_static$Slots = {
 	readonly returnType: declaration_member_method_static$502_returnType$Item;
 	readonly statements: declaration_member_method_static$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static$502_typeParameters$Item
-		| declaration_member_method_static$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_extern$Slots = {
 	readonly bounds: declaration_member_method_static_extern$502_bounds$Item;
@@ -8850,9 +8808,7 @@ type declaration_member_method_static_extern$Slots = {
 	readonly returnType: declaration_member_method_static_extern$502_returnType$Item;
 	readonly statements: declaration_member_method_static_extern$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_extern$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_extern$502_typeParameters$Item
-		| declaration_member_method_static_extern$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_extern$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_extern_private$Slots = {
 	readonly bounds: declaration_member_method_static_extern_private$502_bounds$Item;
@@ -8863,9 +8819,7 @@ type declaration_member_method_static_extern_private$Slots = {
 	readonly returnType: declaration_member_method_static_extern_private$502_returnType$Item;
 	readonly statements: declaration_member_method_static_extern_private$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_extern_private$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_extern_private$502_typeParameters$Item
-		| declaration_member_method_static_extern_private$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_extern_private$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_extern_public$Slots = {
 	readonly bounds: declaration_member_method_static_extern_public$502_bounds$Item;
@@ -8876,9 +8830,7 @@ type declaration_member_method_static_extern_public$Slots = {
 	readonly returnType: declaration_member_method_static_extern_public$502_returnType$Item;
 	readonly statements: declaration_member_method_static_extern_public$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_extern_public$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_extern_public$502_typeParameters$Item
-		| declaration_member_method_static_extern_public$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_extern_public$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_extern_public_internal$Slots = {
 	readonly bounds: declaration_member_method_static_extern_public_internal$502_bounds$Item;
@@ -8889,9 +8841,7 @@ type declaration_member_method_static_extern_public_internal$Slots = {
 	readonly returnType: declaration_member_method_static_extern_public_internal$502_returnType$Item;
 	readonly statements: declaration_member_method_static_extern_public_internal$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_extern_public_internal$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_extern_public_internal$502_typeParameters$Item
-		| declaration_member_method_static_extern_public_internal$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_extern_public_internal$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_extern_public_restricted$Slots = {
 	readonly bounds: declaration_member_method_static_extern_public_restricted$502_bounds$Item;
@@ -8905,9 +8855,7 @@ type declaration_member_method_static_extern_public_restricted$Slots = {
 	readonly returnType: declaration_member_method_static_extern_public_restricted$502_returnType$Item;
 	readonly statements: declaration_member_method_static_extern_public_restricted$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_extern_public_restricted$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_extern_public_restricted$502_typeParameters$Item
-		| declaration_member_method_static_extern_public_restricted$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_extern_public_restricted$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_private$Slots = {
 	readonly bounds: declaration_member_method_static_private$502_bounds$Item;
@@ -8918,9 +8866,7 @@ type declaration_member_method_static_private$Slots = {
 	readonly returnType: declaration_member_method_static_private$502_returnType$Item;
 	readonly statements: declaration_member_method_static_private$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_private$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_private$502_typeParameters$Item
-		| declaration_member_method_static_private$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_private$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_public$Slots = {
 	readonly bounds: declaration_member_method_static_public$502_bounds$Item;
@@ -8931,9 +8877,7 @@ type declaration_member_method_static_public$Slots = {
 	readonly returnType: declaration_member_method_static_public$502_returnType$Item;
 	readonly statements: declaration_member_method_static_public$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_public$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_public$502_typeParameters$Item
-		| declaration_member_method_static_public$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_public$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_public_internal$Slots = {
 	readonly bounds: declaration_member_method_static_public_internal$502_bounds$Item;
@@ -8944,9 +8888,7 @@ type declaration_member_method_static_public_internal$Slots = {
 	readonly returnType: declaration_member_method_static_public_internal$502_returnType$Item;
 	readonly statements: declaration_member_method_static_public_internal$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_public_internal$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_public_internal$502_typeParameters$Item
-		| declaration_member_method_static_public_internal$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_public_internal$502_typeParameters$item$Item;
 };
 type declaration_member_method_static_public_restricted$Slots = {
 	readonly bounds: declaration_member_method_static_public_restricted$502_bounds$Item;
@@ -8960,9 +8902,7 @@ type declaration_member_method_static_public_restricted$Slots = {
 	readonly returnType: declaration_member_method_static_public_restricted$502_returnType$Item;
 	readonly statements: declaration_member_method_static_public_restricted$502_statements$Item;
 	readonly trailingExpression: declaration_member_method_static_public_restricted$502_trailingExpression$Item;
-	readonly typeParameters:
-		| declaration_member_method_static_public_restricted$502_typeParameters$Item
-		| declaration_member_method_static_public_restricted$502_typeParameters$item$Item;
+	readonly typeParameters: declaration_member_method_static_public_restricted$502_typeParameters$item$Item;
 };
 type declaration_module$Slots = {
 	readonly statements: declaration_module$397_statements$item$Item;
@@ -19748,70 +19688,6 @@ const declaration_function$211_trailingExpression = (value: declaration_function
 			return unbuilt('declaration.function.trailingExpression', value);
 	}
 };
-type declaration_function$211_typeParameters$Item = _I5 | RustMap['wrappers']['declaration.function']['typeParameters'];
-const declaration_function$211_typeParameters = (value: declaration_function$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.typeParameters', value);
-	}
-};
 type declaration_function$211_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.function']['typeParameters'];
@@ -21485,72 +21361,6 @@ const declaration_function_extern$211_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.function.extern.trailingExpression', value);
-	}
-};
-type declaration_function_extern$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.extern']['typeParameters'];
-const declaration_function_extern$211_typeParameters = (value: declaration_function_extern$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.extern.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.extern.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.extern.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.extern.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.extern.typeParameters', value);
 	}
 };
 type declaration_function_extern$211_typeParameters$item$Item =
@@ -23257,78 +23067,6 @@ const declaration_function_extern_private$211_trailingExpression = (
 			return unbuilt('declaration.function.extern.private.trailingExpression', value);
 	}
 };
-type declaration_function_extern_private$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.extern.private']['typeParameters'];
-const declaration_function_extern_private$211_typeParameters = (
-	value: declaration_function_extern_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.extern.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.function.extern.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.extern.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.function.extern.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.extern.private.typeParameters', value);
-	}
-};
 type declaration_function_extern_private$211_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.function.extern.private']['typeParameters'];
@@ -25031,78 +24769,6 @@ const declaration_function_extern_public$211_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.function.extern.public.trailingExpression', value);
-	}
-};
-type declaration_function_extern_public$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.extern.public']['typeParameters'];
-const declaration_function_extern_public$211_typeParameters = (
-	value: declaration_function_extern_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.extern.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.function.extern.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.extern.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.function.extern.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.extern.public.typeParameters', value);
 	}
 };
 type declaration_function_extern_public$211_typeParameters$item$Item =
@@ -26829,78 +26495,6 @@ const declaration_function_extern_public_internal$211_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.function.extern.public.internal.trailingExpression', value);
-	}
-};
-type declaration_function_extern_public_internal$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.extern.public.internal']['typeParameters'];
-const declaration_function_extern_public_internal$211_typeParameters = (
-	value: declaration_function_extern_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.extern.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.function.extern.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.extern.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.function.extern.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.extern.public.internal.typeParameters', value);
 	}
 };
 type declaration_function_extern_public_internal$211_typeParameters$item$Item =
@@ -28725,78 +28319,6 @@ const declaration_function_extern_public_restricted$211_trailingExpression = (
 			return unbuilt('declaration.function.extern.public.restricted.trailingExpression', value);
 	}
 };
-type declaration_function_extern_public_restricted$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.extern.public.restricted']['typeParameters'];
-const declaration_function_extern_public_restricted$211_typeParameters = (
-	value: declaration_function_extern_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.extern.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.function.extern.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.extern.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.function.extern.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.extern.public.restricted.typeParameters', value);
-	}
-};
 type declaration_function_extern_public_restricted$211_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.function.extern.public.restricted']['typeParameters'];
@@ -30451,74 +29973,6 @@ const declaration_function_private$211_trailingExpression = (
 			return unbuilt('declaration.function.private.trailingExpression', value);
 	}
 };
-type declaration_function_private$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.private']['typeParameters'];
-const declaration_function_private$211_typeParameters = (
-	value: declaration_function_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.private.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.private.typeParameters', value);
-	}
-};
 type declaration_function_private$211_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.function.private']['typeParameters'];
@@ -32167,72 +31621,6 @@ const declaration_function_public$211_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.function.public.trailingExpression', value);
-	}
-};
-type declaration_function_public$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.public']['typeParameters'];
-const declaration_function_public$211_typeParameters = (value: declaration_function_public$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.function.public.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.function.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.public.typeParameters', value);
 	}
 };
 type declaration_function_public$211_typeParameters$item$Item =
@@ -33912,78 +33300,6 @@ const declaration_function_public_internal$211_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.function.public.internal.trailingExpression', value);
-	}
-};
-type declaration_function_public_internal$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.public.internal']['typeParameters'];
-const declaration_function_public_internal$211_typeParameters = (
-	value: declaration_function_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.function.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.function.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.public.internal.typeParameters', value);
 	}
 };
 type declaration_function_public_internal$211_typeParameters$item$Item =
@@ -35761,78 +35077,6 @@ const declaration_function_public_restricted$211_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.function.public.restricted.trailingExpression', value);
-	}
-};
-type declaration_function_public_restricted$211_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.function.public.restricted']['typeParameters'];
-const declaration_function_public_restricted$211_typeParameters = (
-	value: declaration_function_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.function.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.function.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.function.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.function.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.function.public.restricted.typeParameters', value);
 	}
 };
 type declaration_function_public_restricted$211_typeParameters$item$Item =
@@ -53536,72 +52780,6 @@ const declaration_member_method$502_trailingExpression = (
 			return unbuilt('declaration.member.method.trailingExpression', value);
 	}
 };
-type declaration_member_method$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method']['typeParameters'];
-const declaration_member_method$502_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.typeParameters', value);
-	}
-};
 type declaration_member_method$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method']['typeParameters'];
@@ -55285,78 +54463,6 @@ const declaration_member_method_extern$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.extern.trailingExpression', value);
-	}
-};
-type declaration_member_method_extern$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.extern']['typeParameters'];
-const declaration_member_method_extern$502_typeParameters = (
-	value: declaration_member_method_extern$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.extern.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.extern.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.extern.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.extern.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.extern.typeParameters', value);
 	}
 };
 type declaration_member_method_extern$502_typeParameters$item$Item =
@@ -57085,78 +56191,6 @@ const declaration_member_method_extern_private$502_trailingExpression = (
 			return unbuilt('declaration.member.method.extern.private.trailingExpression', value);
 	}
 };
-type declaration_member_method_extern_private$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.extern.private']['typeParameters'];
-const declaration_member_method_extern_private$502_typeParameters = (
-	value: declaration_member_method_extern_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.extern.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.extern.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.extern.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.extern.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.extern.private.typeParameters', value);
-	}
-};
 type declaration_member_method_extern_private$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.extern.private']['typeParameters'];
@@ -58877,78 +57911,6 @@ const declaration_member_method_extern_public$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.extern.public.trailingExpression', value);
-	}
-};
-type declaration_member_method_extern_public$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.extern.public']['typeParameters'];
-const declaration_member_method_extern_public$502_typeParameters = (
-	value: declaration_member_method_extern_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.extern.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.extern.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.extern.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.extern.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.extern.public.typeParameters', value);
 	}
 };
 type declaration_member_method_extern_public$502_typeParameters$item$Item =
@@ -60675,78 +59637,6 @@ const declaration_member_method_extern_public_internal$502_trailingExpression = 
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.extern.public.internal.trailingExpression', value);
-	}
-};
-type declaration_member_method_extern_public_internal$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.extern.public.internal']['typeParameters'];
-const declaration_member_method_extern_public_internal$502_typeParameters = (
-	value: declaration_member_method_extern_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.extern.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.extern.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.extern.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.extern.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.extern.public.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_extern_public_internal$502_typeParameters$item$Item =
@@ -62571,78 +61461,6 @@ const declaration_member_method_extern_public_restricted$502_trailingExpression 
 			return unbuilt('declaration.member.method.extern.public.restricted.trailingExpression', value);
 	}
 };
-type declaration_member_method_extern_public_restricted$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.extern.public.restricted']['typeParameters'];
-const declaration_member_method_extern_public_restricted$502_typeParameters = (
-	value: declaration_member_method_extern_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.extern.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.extern.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.extern.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.extern.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.extern.public.restricted.typeParameters', value);
-	}
-};
 type declaration_member_method_extern_public_restricted$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.extern.public.restricted']['typeParameters'];
@@ -64318,78 +63136,6 @@ const declaration_member_method_private$502_trailingExpression = (
 			return unbuilt('declaration.member.method.private.trailingExpression', value);
 	}
 };
-type declaration_member_method_private$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.private']['typeParameters'];
-const declaration_member_method_private$502_typeParameters = (
-	value: declaration_member_method_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.private.typeParameters', value);
-	}
-};
 type declaration_member_method_private$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.private']['typeParameters'];
@@ -66050,78 +64796,6 @@ const declaration_member_method_public$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.public.trailingExpression', value);
-	}
-};
-type declaration_member_method_public$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.public']['typeParameters'];
-const declaration_member_method_public$502_typeParameters = (
-	value: declaration_member_method_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.public.typeParameters', value);
 	}
 };
 type declaration_member_method_public$502_typeParameters$item$Item =
@@ -67815,78 +66489,6 @@ const declaration_member_method_public_internal$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.public.internal.trailingExpression', value);
-	}
-};
-type declaration_member_method_public_internal$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.public.internal']['typeParameters'];
-const declaration_member_method_public_internal$502_typeParameters = (
-	value: declaration_member_method_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.public.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_public_internal$502_typeParameters$item$Item =
@@ -69676,78 +68278,6 @@ const declaration_member_method_public_restricted$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.public.restricted.trailingExpression', value);
-	}
-};
-type declaration_member_method_public_restricted$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.public.restricted']['typeParameters'];
-const declaration_member_method_public_restricted$502_typeParameters = (
-	value: declaration_member_method_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.public.restricted.typeParameters', value);
 	}
 };
 type declaration_member_method_public_restricted$502_typeParameters$item$Item =
@@ -84408,78 +82938,6 @@ const declaration_member_method_static$502_trailingExpression = (
 			return unbuilt('declaration.member.method.static.trailingExpression', value);
 	}
 };
-type declaration_member_method_static$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static']['typeParameters'];
-const declaration_member_method_static$502_typeParameters = (
-	value: declaration_member_method_static$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.typeParameters', value);
-	}
-};
 type declaration_member_method_static$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.static']['typeParameters'];
@@ -86200,78 +84658,6 @@ const declaration_member_method_static_extern$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.static.extern.trailingExpression', value);
-	}
-};
-type declaration_member_method_static_extern$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.extern']['typeParameters'];
-const declaration_member_method_static_extern$502_typeParameters = (
-	value: declaration_member_method_static_extern$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.extern.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.extern.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.extern.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.extern.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.extern.typeParameters', value);
 	}
 };
 type declaration_member_method_static_extern$502_typeParameters$item$Item =
@@ -88000,78 +86386,6 @@ const declaration_member_method_static_extern_private$502_trailingExpression = (
 			return unbuilt('declaration.member.method.static.extern.private.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_extern_private$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.extern.private']['typeParameters'];
-const declaration_member_method_static_extern_private$502_typeParameters = (
-	value: declaration_member_method_static_extern_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.extern.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.extern.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.extern.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.extern.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.extern.private.typeParameters', value);
-	}
-};
 type declaration_member_method_static_extern_private$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.static.extern.private']['typeParameters'];
@@ -89796,78 +88110,6 @@ const declaration_member_method_static_extern_public$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.static.extern.public.trailingExpression', value);
-	}
-};
-type declaration_member_method_static_extern_public$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.extern.public']['typeParameters'];
-const declaration_member_method_static_extern_public$502_typeParameters = (
-	value: declaration_member_method_static_extern_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.extern.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.extern.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.extern.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.extern.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.extern.public.typeParameters', value);
 	}
 };
 type declaration_member_method_static_extern_public$502_typeParameters$item$Item =
@@ -91595,78 +89837,6 @@ const declaration_member_method_static_extern_public_internal$502_trailingExpres
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.static.extern.public.internal.trailingExpression', value);
-	}
-};
-type declaration_member_method_static_extern_public_internal$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.extern.public.internal']['typeParameters'];
-const declaration_member_method_static_extern_public_internal$502_typeParameters = (
-	value: declaration_member_method_static_extern_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.extern.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.extern.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.extern.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.extern.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.extern.public.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_static_extern_public_internal$502_typeParameters$item$Item =
@@ -93492,78 +91662,6 @@ const declaration_member_method_static_extern_public_restricted$502_trailingExpr
 			return unbuilt('declaration.member.method.static.extern.public.restricted.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_extern_public_restricted$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.extern.public.restricted']['typeParameters'];
-const declaration_member_method_static_extern_public_restricted$502_typeParameters = (
-	value: declaration_member_method_static_extern_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.extern.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.extern.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.extern.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.extern.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.extern.public.restricted.typeParameters', value);
-	}
-};
 type declaration_member_method_static_extern_public_restricted$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.static.extern.public.restricted']['typeParameters'];
@@ -95255,78 +93353,6 @@ const declaration_member_method_static_private$502_trailingExpression = (
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.static.private.trailingExpression', value);
-	}
-};
-type declaration_member_method_static_private$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.private']['typeParameters'];
-const declaration_member_method_static_private$502_typeParameters = (
-	value: declaration_member_method_static_private$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.private.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.private.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.private.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.private.typeParameters', value);
 	}
 };
 type declaration_member_method_static_private$502_typeParameters$item$Item =
@@ -97022,78 +95048,6 @@ const declaration_member_method_static_public$502_trailingExpression = (
 			return unbuilt('declaration.member.method.static.public.trailingExpression', value);
 	}
 };
-type declaration_member_method_static_public$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.public']['typeParameters'];
-const declaration_member_method_static_public$502_typeParameters = (
-	value: declaration_member_method_static_public$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.public.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.public.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.public.typeParameters', value);
-	}
-};
 type declaration_member_method_static_public$502_typeParameters$item$Item =
 	| _I5
 	| RustMap['wrappers']['declaration.member.method.static.public']['typeParameters'];
@@ -98785,78 +96739,6 @@ const declaration_member_method_static_public_internal$502_trailingExpression = 
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.static.public.internal.trailingExpression', value);
-	}
-};
-type declaration_member_method_static_public_internal$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.public.internal']['typeParameters'];
-const declaration_member_method_static_public_internal$502_typeParameters = (
-	value: declaration_member_method_static_public_internal$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.internal.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.internal.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.public.internal.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.public.internal.typeParameters', value);
 	}
 };
 type declaration_member_method_static_public_internal$502_typeParameters$item$Item =
@@ -100646,78 +98528,6 @@ const declaration_member_method_static_public_restricted$502_trailingExpression 
 			return statement_return$274(value);
 		default:
 			return unbuilt('declaration.member.method.static.public.restricted.trailingExpression', value);
-	}
-};
-type declaration_member_method_static_public_restricted$502_typeParameters$Item =
-	| _I5
-	| RustMap['wrappers']['declaration.member.method.static.public.restricted']['typeParameters'];
-const declaration_member_method_static_public_restricted$502_typeParameters = (
-	value: declaration_member_method_static_public_restricted$Slots['typeParameters']
-) => {
-	if (typeof value === 'string') {
-		return untexted('declaration.member.method.static.public.restricted.typeParameters', value);
-	}
-	if (typeof value === 'number') {
-		return unnumbered(
-			'declaration.member.method.static.public.restricted.typeParameters',
-			Number.isSafeInteger(value) ? 'integer' : 'float'
-		);
-	}
-	if (isNode(value)) {
-		if (seated(value, [455])) return b.typeParameters(b.typeParametersElements(value));
-		if (seated(value, [222, 223, 224])) return b.typeParameters(b.typeParametersElements(value));
-		return unseated('declaration.member.method.static.public.restricted.typeParameters', value);
-	}
-	if (value === null || typeof value !== 'object')
-		return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
-	switch (value.$path) {
-		case 'type_parameter':
-		case 'declaration.type_parameter':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter$223(value)
-						: {
-								content: declaration_type_parameter$223(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter$223_attributes)
-							}
-				)
-			);
-		case 'lifetime':
-		case 'declaration.type_parameter.lifetime':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_lifetime$224(value)
-						: {
-								content: declaration_type_parameter_lifetime$224(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_lifetime$224_attributes)
-							}
-				)
-			);
-		case 'value':
-		case 'declaration.type_parameter.value':
-			return b.typeParameters(
-				b.typeParametersElements(
-					(value.attributes ?? []).length === 0
-						? declaration_type_parameter_value$222(value)
-						: {
-								content: declaration_type_parameter_value$222(value),
-								attributeItems:
-									(value.attributes ?? []).length === 0
-										? undefined
-										: (value.attributes ?? []).map(declaration_type_parameter_value$222_attributes)
-							}
-				)
-			);
-		default:
-			return unbuilt('declaration.member.method.static.public.restricted.typeParameters', value);
 	}
 };
 type declaration_member_method_static_public_restricted$502_typeParameters$item$Item =
@@ -191591,8 +189401,8 @@ const declaration_function$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191602,22 +189412,14 @@ const declaration_function$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$211_typeParameters$item)
-							)
+			typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$211_typeParameters(input.typeParameters),
+					),
 			returnType: input.returnType === undefined ? undefined : declaration_function$211_returnType(input.returnType),
 			parameters: b.parameters(
 				holdsNone('declaration.function.parameters', parameters$first, input.parameters ?? [])
@@ -191654,22 +189456,14 @@ const declaration_function$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function$211_typeParameters$item)
-							)
+			typeParameters: holdsNone('declaration.function.typeParameters', typeParameters$first, input.typeParameters ?? [])
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function$211_typeParameters(input.typeParameters),
+					),
 			returnType: input.returnType === undefined ? undefined : declaration_function$211_returnType(input.returnType),
 			parameters: b.parameters(
 				input.receiver === undefined
@@ -191739,8 +189533,8 @@ const declaration_function_extern$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191750,22 +189544,18 @@ const declaration_function_extern$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_extern$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_function_extern$211_returnType(input.returnType),
 			extern: b.externModifier(input.abi === undefined ? undefined : declaration_function_extern$211_abi(input.abi)),
@@ -191804,22 +189594,18 @@ const declaration_function_extern$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_extern$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_function_extern$211_returnType(input.returnType),
 			extern: b.externModifier(input.abi === undefined ? undefined : declaration_function_extern$211_abi(input.abi)),
@@ -191891,8 +189677,8 @@ const declaration_function_extern_private$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -191902,22 +189688,18 @@ const declaration_function_extern_private$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_extern_private$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_private$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_private$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_private$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_private$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_private$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -191965,22 +189747,18 @@ const declaration_function_extern_private$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_extern_private$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_private$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_private$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_private$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_private$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_private$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192061,8 +189839,8 @@ const declaration_function_extern_public$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -192072,22 +189850,18 @@ const declaration_function_extern_public$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_extern_public$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192131,22 +189905,18 @@ const declaration_function_extern_public$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_extern_public$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192223,8 +189993,8 @@ const declaration_function_extern_public_internal$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.public.internal.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -192234,22 +190004,18 @@ const declaration_function_extern_public_internal$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_extern_public_internal$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public_internal$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public_internal$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public_internal$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public_internal$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public_internal$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192297,22 +190063,18 @@ const declaration_function_extern_public_internal$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_extern_public_internal$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public_internal$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public_internal$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public_internal$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public_internal$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public_internal$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192394,8 +190156,8 @@ const declaration_function_extern_public_restricted$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.extern.public.restricted.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -192415,22 +190177,18 @@ const declaration_function_extern_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_extern_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192486,22 +190244,18 @@ const declaration_function_extern_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_extern_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192571,22 +190325,18 @@ const declaration_function_extern_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_extern_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192645,22 +190395,18 @@ const declaration_function_extern_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_extern_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_extern_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_extern_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_extern_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -192733,8 +190479,8 @@ const declaration_function_private$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -192744,22 +190490,18 @@ const declaration_function_private$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_private$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_private$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_private$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_private$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_private$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_private$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_function_private$211_returnType(input.returnType),
 			parameters: b.parameters(
@@ -192798,22 +190540,18 @@ const declaration_function_private$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_private$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_private$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_private$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_private$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_private$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_private$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_function_private$211_returnType(input.returnType),
 			parameters: b.parameters(
@@ -192875,8 +190613,8 @@ const declaration_function_public$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -192886,22 +190624,18 @@ const declaration_function_public$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_public$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_function_public$211_returnType(input.returnType),
 			parameters: b.parameters(
@@ -192940,22 +190674,18 @@ const declaration_function_public$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_public$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_function_public$211_returnType(input.returnType),
 			parameters: b.parameters(
@@ -193017,8 +190747,8 @@ const declaration_function_public_internal$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.internal.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -193028,22 +190758,18 @@ const declaration_function_public_internal$211 = (
 	if (input.receiver === undefined)
 		return b.functionItem({
 			name: declaration_function_public_internal$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public_internal$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public_internal$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public_internal$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public_internal$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public_internal$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -193088,22 +190814,18 @@ const declaration_function_public_internal$211 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.functionItem({
 			name: declaration_function_public_internal$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public_internal$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public_internal$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public_internal$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public_internal$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public_internal$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -193181,8 +190903,8 @@ const declaration_function_public_restricted$211 = (
 		['async', 'const', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.function.public.restricted.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -193202,22 +190924,18 @@ const declaration_function_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -193270,22 +190988,18 @@ const declaration_function_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -193352,22 +191066,18 @@ const declaration_function_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -193423,22 +191133,18 @@ const declaration_function_public_restricted$211 = (
 	)
 		return b.functionItem({
 			name: declaration_function_public_restricted$211_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.function.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.function.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_function_public_restricted$211_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_function_public_restricted$211_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_function_public_restricted$211_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -195865,8 +193571,8 @@ const declaration_member_method$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -195875,22 +193581,18 @@ const declaration_member_method$502 = (
 	const bounds$rest = (input.bounds ?? []).slice(1);
 	return b.methodDeclaration({
 		name: declaration_member_method$502_name(input.name),
-		typeParameters: listed(input.typeParameters)
-			? holdsNone(
-					'declaration.member.method.typeParameters',
-					typeParameters$first,
-					listed(input.typeParameters) ? input.typeParameters : []
-				)
-				? undefined
-				: b.typeParameters(
-						b.typeParametersElements(
-							declaration_member_method$502_typeParameters$item(typeParameters$first),
-							...typeParameters$rest.map(declaration_member_method$502_typeParameters$item)
-						)
+		typeParameters: holdsNone(
+			'declaration.member.method.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameters(
+					b.typeParametersElements(
+						declaration_member_method$502_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method$502_typeParameters$item)
 					)
-			: input.typeParameters === undefined
-				? undefined
-				: declaration_member_method$502_typeParameters(input.typeParameters),
+				),
 		returnType: input.returnType === undefined ? undefined : declaration_member_method$502_returnType(input.returnType),
 		parameters: b.parameters(
 			b.parametersElementsReceiver({
@@ -195960,8 +193662,8 @@ const declaration_member_method_extern$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -195971,22 +193673,18 @@ const declaration_member_method_extern$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_extern$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -196039,22 +193737,18 @@ const declaration_member_method_extern$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_extern$502_returnType(input.returnType),
 			extern: b.externModifier(
@@ -196118,8 +193812,8 @@ const declaration_member_method_extern_private$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -196129,22 +193823,18 @@ const declaration_member_method_extern_private$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196204,22 +193894,18 @@ const declaration_member_method_extern_private$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196290,8 +193976,8 @@ const declaration_member_method_extern_public$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -196301,22 +193987,18 @@ const declaration_member_method_extern_public$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196376,22 +194058,18 @@ const declaration_member_method_extern_public$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196462,8 +194140,8 @@ const declaration_member_method_extern_public_internal$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.public.internal.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -196473,22 +194151,18 @@ const declaration_member_method_extern_public_internal$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public_internal$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public_internal$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196552,22 +194226,18 @@ const declaration_member_method_extern_public_internal$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public_internal$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public_internal$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196647,8 +194317,8 @@ const declaration_member_method_extern_public_restricted$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.extern.public.restricted.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -196668,22 +194338,18 @@ const declaration_member_method_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196758,22 +194424,18 @@ const declaration_member_method_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196845,22 +194507,18 @@ const declaration_member_method_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -196928,22 +194586,18 @@ const declaration_member_method_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_extern_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -197014,8 +194668,8 @@ const declaration_member_method_private$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -197025,22 +194679,18 @@ const declaration_member_method_private$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_private$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -197091,22 +194741,18 @@ const declaration_member_method_private$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_private$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -197158,8 +194804,8 @@ const declaration_member_method_public$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -197169,22 +194815,18 @@ const declaration_member_method_public$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_public$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -197235,22 +194877,18 @@ const declaration_member_method_public$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_public$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -197302,8 +194940,8 @@ const declaration_member_method_public_internal$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.internal.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -197313,22 +194951,18 @@ const declaration_member_method_public_internal$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public_internal$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public_internal$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -197385,22 +195019,18 @@ const declaration_member_method_public_internal$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public_internal$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public_internal$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -197468,8 +195098,8 @@ const declaration_member_method_public_restricted$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.restricted.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -197489,22 +195119,18 @@ const declaration_member_method_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -197572,22 +195198,18 @@ const declaration_member_method_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -197652,22 +195274,18 @@ const declaration_member_method_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -197724,22 +195342,18 @@ const declaration_member_method_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201120,8 +198734,8 @@ const declaration_member_method_static$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -201131,22 +198745,18 @@ const declaration_member_method_static$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_static$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -201196,22 +198806,18 @@ const declaration_member_method_static$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined ? undefined : declaration_member_method_static$502_returnType(input.returnType),
 			parameters: b.parameters(
@@ -201272,8 +198878,8 @@ const declaration_member_method_static_extern$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.extern.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -201283,22 +198889,18 @@ const declaration_member_method_static_extern$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_extern$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_extern$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201357,22 +198959,18 @@ const declaration_member_method_static_extern$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_extern$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_extern$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201446,8 +199044,8 @@ const declaration_member_method_static_extern_private$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.extern.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -201457,22 +199055,18 @@ const declaration_member_method_static_extern_private$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_extern_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_extern_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201532,22 +199126,18 @@ const declaration_member_method_static_extern_private$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_extern_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_extern_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201626,8 +199216,8 @@ const declaration_member_method_static_extern_public$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.extern.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -201637,22 +199227,18 @@ const declaration_member_method_static_extern_public$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_extern_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_extern_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201712,22 +199298,18 @@ const declaration_member_method_static_extern_public$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_extern_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_extern_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201803,8 +199385,8 @@ const declaration_member_method_static_extern_public_internal$502 = (
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.static.extern.public.internal.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -201814,24 +199396,20 @@ const declaration_member_method_static_extern_public_internal$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(
-									declaration_member_method_static_extern_public_internal$502_typeParameters$item
-								)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(
+								declaration_member_method_static_extern_public_internal$502_typeParameters$item
 							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201895,24 +199473,20 @@ const declaration_member_method_static_extern_public_internal$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(
-									declaration_member_method_static_extern_public_internal$502_typeParameters$item
-								)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(
+								declaration_member_method_static_extern_public_internal$502_typeParameters$item
 							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -201997,8 +199571,8 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 	);
 	if (input.parameters === undefined)
 		return missing('declaration.member.method.static.extern.public.restricted.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -202018,24 +199592,20 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(
-									declaration_member_method_static_extern_public_restricted$502_typeParameters$item
-								)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(
+								declaration_member_method_static_extern_public_restricted$502_typeParameters$item
 							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202112,24 +199682,20 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(
-									declaration_member_method_static_extern_public_restricted$502_typeParameters$item
-								)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(
+								declaration_member_method_static_extern_public_restricted$502_typeParameters$item
 							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202203,24 +199769,20 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(
-									declaration_member_method_static_extern_public_restricted$502_typeParameters$item
-								)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(
+								declaration_member_method_static_extern_public_restricted$502_typeParameters$item
 							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202290,24 +199852,20 @@ const declaration_member_method_static_extern_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_extern_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.extern.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(
-									declaration_member_method_static_extern_public_restricted$502_typeParameters$item
-								)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.extern.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_extern_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(
+								declaration_member_method_static_extern_public_restricted$502_typeParameters$item
 							)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_extern_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202380,8 +199938,8 @@ const declaration_member_method_static_private$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.private.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -202391,22 +199949,18 @@ const declaration_member_method_static_private$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202463,22 +200017,18 @@ const declaration_member_method_static_private$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_private$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.private.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_private$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_private$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.private.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_private$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_private$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_private$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202536,8 +200086,8 @@ const declaration_member_method_static_public$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -202547,22 +200097,18 @@ const declaration_member_method_static_public$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202619,22 +200165,18 @@ const declaration_member_method_static_public$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202696,8 +200238,8 @@ const declaration_member_method_static_public_internal$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.internal.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -202707,22 +200249,18 @@ const declaration_member_method_static_public_internal$502 = (
 	if ((input.parameters ?? []).length === 0 || input.receiver !== undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public_internal$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public_internal$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202783,22 +200321,18 @@ const declaration_member_method_static_public_internal$502 = (
 	if (input.receiver === undefined)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public_internal$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.internal.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public_internal$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public_internal$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.internal.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public_internal$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public_internal$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public_internal$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202878,8 +200412,8 @@ const declaration_member_method_static_public_restricted$502 = (
 		['async', 'const', 'default', 'unsafe']
 	);
 	if (input.parameters === undefined) return missing('declaration.member.method.static.public.restricted.parameters');
-	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
-	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$first = (input.parameters ?? [])[0];
 	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
@@ -202899,22 +200433,18 @@ const declaration_member_method_static_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -202986,22 +200516,18 @@ const declaration_member_method_static_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -203070,22 +200596,18 @@ const declaration_member_method_static_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined
@@ -203150,22 +200672,18 @@ const declaration_member_method_static_public_restricted$502 = (
 	)
 		return b.methodDeclaration({
 			name: declaration_member_method_static_public_restricted$502_name(input.name),
-			typeParameters: listed(input.typeParameters)
-				? holdsNone(
-						'declaration.member.method.static.public.restricted.typeParameters',
-						typeParameters$first,
-						listed(input.typeParameters) ? input.typeParameters : []
-					)
-					? undefined
-					: b.typeParameters(
-							b.typeParametersElements(
-								declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
-								...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
-							)
+			typeParameters: holdsNone(
+				'declaration.member.method.static.public.restricted.typeParameters',
+				typeParameters$first,
+				input.typeParameters ?? []
+			)
+				? undefined
+				: b.typeParameters(
+						b.typeParametersElements(
+							declaration_member_method_static_public_restricted$502_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_static_public_restricted$502_typeParameters$item)
 						)
-				: input.typeParameters === undefined
-					? undefined
-					: declaration_member_method_static_public_restricted$502_typeParameters(input.typeParameters),
+					),
 			returnType:
 				input.returnType === undefined
 					? undefined

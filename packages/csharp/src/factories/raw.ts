@@ -53,9 +53,6 @@ export const buildInterfaceDeclaration = /* @__PURE__ */ dispatched(
 export const buildDelegateDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildDelegateDeclaration ?? O.buildDelegateDeclaration
 );
-export const buildRecordDeclaration = /* @__PURE__ */ dispatched(
-	() => records()?.buildRecordDeclaration ?? O.buildRecordDeclaration
-);
 export const buildPrimaryConstructorBaseType = /* @__PURE__ */ dispatched(
 	() => records()?.buildPrimaryConstructorBaseType ?? O.buildPrimaryConstructorBaseType
 );
@@ -597,6 +594,7 @@ export const buildSubpatternArm = /* @__PURE__ */ dispatched(
 export const buildAnonymousObjectMemberDeclaratorArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildAnonymousObjectMemberDeclaratorArm ?? O.buildAnonymousObjectMemberDeclaratorArm
 );
+export const buildDefaultSwitchLabel = O.buildDefaultSwitchLabel;
 export const buildSlicePattern = /* @__PURE__ */ dispatched(() => records()?.buildSlicePattern ?? O.buildSlicePattern);
 export const buildNamedArgument = /* @__PURE__ */ dispatched(
 	() => records()?.buildNamedArgument ?? O.buildNamedArgument
@@ -693,17 +691,17 @@ export const buildDeclarationListBodyWithBody = /* @__PURE__ */ dispatched(
 	() => records()?.buildDeclarationListBodyWithBody ?? O.buildDeclarationListBodyWithBody
 );
 export const buildDeclarationListBodyWithoutBody = O.buildDeclarationListBodyWithoutBody;
+export const buildRecordDeclarationClass = /* @__PURE__ */ dispatched(
+	() => records()?.buildRecordDeclarationClass ?? O.buildRecordDeclarationClass
+);
+export const buildRecordDeclarationStruct = /* @__PURE__ */ dispatched(
+	() => records()?.buildRecordDeclarationStruct ?? O.buildRecordDeclarationStruct
+);
 export const buildConditionalAccessExpressionMember = /* @__PURE__ */ dispatched(
 	() => records()?.buildConditionalAccessExpressionMember ?? O.buildConditionalAccessExpressionMember
 );
 export const buildConditionalAccessExpressionSubscript = /* @__PURE__ */ dispatched(
 	() => records()?.buildConditionalAccessExpressionSubscript ?? O.buildConditionalAccessExpressionSubscript
-);
-export const buildRecordBaseNames = /* @__PURE__ */ dispatched(
-	() => records()?.buildRecordBaseNames ?? O.buildRecordBaseNames
-);
-export const buildRecordBasePrimaryConstructor = /* @__PURE__ */ dispatched(
-	() => records()?.buildRecordBasePrimaryConstructor ?? O.buildRecordBasePrimaryConstructor
 );
 export const buildUsingDirectiveAlias = /* @__PURE__ */ dispatched(
 	() => records()?.buildUsingDirectiveAlias ?? O.buildUsingDirectiveAlias
@@ -718,9 +716,7 @@ export const buildGotoStatementCase = /* @__PURE__ */ dispatched(
 	() => records()?.buildGotoStatementCase ?? O.buildGotoStatementCase
 );
 export const buildGotoStatementDefault = O.buildGotoStatementDefault;
-export const buildInterpolationRegularStart = /* @__PURE__ */ dispatched(
-	() => records()?.buildInterpolationRegularStart ?? O.buildInterpolationRegularStart
-);
+export const buildInterpolationRegularStart = O.buildInterpolationRegularStart;
 export const buildInterpolationVerbatimStart = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpolationVerbatimStart ?? O.buildInterpolationVerbatimStart
 );

@@ -10,7 +10,7 @@ import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { alias, arm, copy, edit, enrich, field, prec, preference, reauthored, refine, role, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, arm, copy, edit, enrich, field, prec, preference, reauthored, refine, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
@@ -168,6 +168,7 @@ export default grammar(enrich(base), wire({
 		fixed_statement: { '"("/before': preference('space') },
 		implicit_object_creation_expression: { '"new"/after': preference('tight') },
 		array_rank_specifier: { before: preference('tight') },
+		interpolation_verbatim_start: { 'mark:': preference('$@') },
 		bracketed_argument_list: { before: preference('tight') },
 		nullable_type: { '"?"/before': preference('tight') },
 		named_argument: { '":"/before': preference('tight') },
@@ -175,7 +176,8 @@ export default grammar(enrich(base), wire({
 		class_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		struct_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		interface_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
-		record_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
+		record_declaration_class: { 'attribute_lists:/(_)/after': preference('newline') },
+		record_declaration_struct: { 'attribute_lists:/(_)/after': preference('newline') },
 		enum_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		method_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		constructor_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
@@ -210,7 +212,6 @@ export default grammar(enrich(base), wire({
 		preproc_region: { before: preference('newline') },
 		preproc_undef: { before: preference('newline') },
 		preproc_warning: { before: preference('newline') },
-		record_base_primary_constructor: { 'name:/start': preference('tight') },
 		type_parameter_list: { before: preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
 		binary_expression: { 'operator:/after': preference('space') },
 		assignment_expression: { 'operator:/after': preference('space') },
@@ -256,20 +257,21 @@ export default grammar(enrich(base), wire({
 		}
 	},
 	expectDiagnostics: {
+		'portable-kind-unclaimed': ['preproc_if', 'preproc_if_in_attribute_list', 'preproc_if_in_enum_member_declaration', 'preproc_if_in_expression', 'preproc_if_in_top_level'],
 		'token-interior-unstructurable': ['identifier'],
 		'unclassifiable-shape': ['lambda_expression', 'parameter', 'recursive_pattern']
 	},
 	renderAs: (_$) => ({
-		interpolation_regular_start: /\$+/,
-		interpolation_verbatim_start: /@\$+|\$+@/,
-		interpolation_raw_start: /\$+/,
-		interpolation_start_quote: /"+/,
-		interpolation_end_quote: /"+/,
-		interpolation_open_brace: /\{+/,
-		interpolation_close_brace: /\s*\}+/,
+		interpolation_regular_start: '$',
+		interpolation_verbatim_start: token(field('mark', choice('$@', '@$'))),
+		interpolation_raw_start: token(seq('$', field('dollars', optional(/\$+/)))),
+		interpolation_start_quote: token.immediate(seq('"""', field('quotes', /"*/))),
+		interpolation_end_quote: token.immediate(seq('"""', field('quotes', /"*/))),
+		interpolation_open_brace: token.immediate(seq('{', field('opening', optional(/\{+/)))),
+		interpolation_close_brace: token(seq('}', field('closing', optional(/\}+/)))),
 		interpolation_string_content: /[\s\S]+/,
-		raw_string_start: /"{3,}/,
-		raw_string_end: /"{3,}/,
+		raw_string_start: token(seq('"""', field('quotes', /"*/))),
+		raw_string_end: token.immediate(seq('"""', field('quotes', /"*/))),
 		raw_string_content: /[\s\S]+/
 	}),
 	reparseHosts: {
@@ -338,14 +340,23 @@ export default grammar(enrich(base), wire({
 		preproc_pragma: { '1/0/2/0/0/0': identifierOrContextualKeyword, '1/0/2/0/1/0/1/0': identifierOrContextualKeyword, '1/1/1': field('file_name'), '1/1/2': field('guid'), '1/1/3': field('checksum') },
 		enum_declaration: { '1/0': variant('with_body'), '1/1': variant('without_body') },
 		_declaration_list_body: { 0: variant('with_body'), 1: variant('without_body') },
+		array_type: { 0: field('element') },
 		class_declaration: { 1: field('declaration_list_body') },
 		interface_declaration: { 1: field('declaration_list_body') },
-		record_declaration: { 1: field('declaration_list_body') },
+		record_declaration: [
+			{
+				'.': ($) =>
+					choice(
+						seq($._record_declaration_initializer, field('declaration_list_body', $._declaration_list_body)),
+						seq($._record_struct_declaration_initializer, field('declaration_list_body', $._declaration_list_body))
+					)
+			},
+			{ 0: variant('class', { default: true }), 1: variant('struct') }
+		],
 		struct_declaration: { 1: field('declaration_list_body') },
 		type_argument_list: { '.': ($) => seq('<', field('types', seq(optional($.type), repeat(seq(',', optional($.type))))), '>') },
 		conditional_access_expression: { '2/0': variant('member'), '2/1': variant('subscript') },
 		implicit_array_creation_expression: { '.': ($) => seq('new', field('rank', $.array_rank_specifier), field('initializer_expression', $.initializer_expression)) },
-		record_base: { 0: variant('names'), 1: variant('primary_constructor') },
 		_join_header: [{ 1: identifierOrContextualKeyword }, { 1: field('name'), 3: field('source') }],
 		_join_body: { 1: field('left'), 3: field('right') },
 		_anonymous_object_member_declarator: [{ '0/0': identifierOrContextualKeyword }, { '0/0': field('name'), '0/2': field('value') }],
@@ -366,7 +377,7 @@ export default grammar(enrich(base), wire({
 				return seq(choice(seq(flag('this'), optional(field('scoped', prec.dynamic(1, 'scoped'))), mode()), seq(mode(), flag('this'))), optional(field('type', $.type)));
 			}
 		},
-		switch_section: [{ '0/0/1': ($) => seq($.pattern, optional($.when_clause)) }, { '0/0': variant('case') }],
+		switch_section: [{ '0/0/1': ($) => seq($.pattern, optional($.when_clause)) }, { '0/0': variant('case') }, { '0/1': ($) => $.default_switch_label }, { 0: field('switch_label') }],
 		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
 		_class_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword, 4: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
 		_struct_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
@@ -374,7 +385,7 @@ export default grammar(enrich(base), wire({
 		enum_member_declaration: { '1/0': identifierOrContextualKeyword },
 		_interface_declaration_initializer: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword },
 		_delegate_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword },
-		_record_declaration_initializer: { 1: optionalModifiers, '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list))) },
+		_record_declaration_initializer: { 1: optionalModifiers, 3: () => flag('class'), '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list))), 6: ($) => optional(field('base_list', $.base_list)) },
 		type_parameter: { '2/0': identifierOrContextualKeyword },
 		type_parameter_constraints_clause: { 1: identifierOrContextualKeyword },
 		_constructor_declaration_initializer: { 1: optionalModifiers, '2/0': identifierOrContextualKeyword },
@@ -429,6 +440,20 @@ export default grammar(enrich(base), wire({
 		preproc_if_text2: { '.': /\n+/ }
 	},
 	rules: {
+		_record_struct_declaration_initializer: vocabulary(($) =>
+			seq(
+				field('attribute_lists', repeat($._attribute_list)),
+				optionalModifiers($),
+				'record',
+				'struct',
+				field('name', $._identifier),
+				optional(field('type_parameters', $.type_parameter_list)),
+				optional(field('parameters', $.parameter_list)),
+				optional(field('base_list', $.base_list)),
+				field('type_parameter_constraints_clause', repeat($.type_parameter_constraints_clause))
+			)
+		),
+		default_switch_label: vocabulary(() => 'default'),
 		_simple_name_expression: vocabulary(($) => choice($._identifier, prec.dynamic(-1, $.generic_name))),
 		_primary_expression: vocabulary({ serves: 'conditional_access_expression' }, ($) =>
 			choice(

@@ -21,7 +21,6 @@ export {
 	buildEnumMemberDeclaration,
 	buildInterfaceDeclaration,
 	buildDelegateDeclaration,
-	buildRecordDeclaration,
 	buildPrimaryConstructorBaseType,
 	buildTypeParameterList,
 	buildTypeParameter,
@@ -238,6 +237,7 @@ export {
 	buildForeachStatementInitializerArm,
 	buildSubpatternArm,
 	buildAnonymousObjectMemberDeclaratorArm,
+	buildDefaultSwitchLabel,
 	buildSlicePattern,
 	buildNamedArgument,
 	buildReferenceArgument,
@@ -276,10 +276,10 @@ export {
 	buildEnumDeclarationWithoutBody,
 	buildDeclarationListBodyWithBody,
 	buildDeclarationListBodyWithoutBody,
+	buildRecordDeclarationClass,
+	buildRecordDeclarationStruct,
 	buildConditionalAccessExpressionMember,
 	buildConditionalAccessExpressionSubscript,
-	buildRecordBaseNames,
-	buildRecordBasePrimaryConstructor,
 	buildUsingDirectiveAlias,
 	buildSwitchSectionCase,
 	buildGotoStatementLabel,
@@ -399,3 +399,14 @@ export const realLiteralLeadingPoint$seated: Seat<
 	{ fraction: true; exponent: true },
 	'marker' | 'exponent'
 > = K.realLiteralLeadingPoint$branch(F.buildRealLiteralLeadingPoint);
+
+export const interpolatedStringExpressionRaw$seated: Seat<
+	T.InterpolatedStringExpressionRaw.BuildArgs,
+	ReturnType<typeof F.buildInterpolatedStringExpressionRaw>
+> = K.interpolatedStringExpressionRaw$flatten$interpolationEndQuote(
+	K.interpolatedStringExpressionRaw$flatten$interpolationStartQuote(
+		F.buildInterpolatedStringExpressionRaw,
+		F.buildInterpolationStartQuote
+	),
+	F.buildInterpolationEndQuote
+);
