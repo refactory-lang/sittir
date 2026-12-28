@@ -22,7 +22,7 @@ describe.each(['object', 'arena'] as const)('a list read through its element wra
 
 	it.each([
 		['fields', 'struct P {\n  x: i32,\n\n  y: i32,\n}', rust.kinds.FieldDeclarationListElements, 'x: i32,\n\ny: i32,'],
-		['arguments', 'fn f() { g(a,\n\n  b); }', rust.kinds.ArgumentsElements, 'a,\n\nb']
+		['arguments', 'fn f() { g(a,\n\n  b); }', rust.kinds.ArgumentsElements, 'a,\n\n  b']
 	] as const)('keeps the blank line after a member of a list of %s rebuilt with its own items', async (_, source, kind, expected) => {
 		using engine = await createEngine(rust, { nodeStorage });
 		const list = listOf(engine.parse(source), kind);

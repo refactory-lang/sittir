@@ -73,7 +73,7 @@ fn a_line_continuation_after_an_entry_leading_a_list_s_first_item_takes_that_ent
         let mut entries: Vec<_> = (0..sittir_core::read::descendant_count(&tree.tree().root_node()))
             .map(NodeIndex::new)
             .flat_map(|index| [TriviaSide::Leading, TriviaSide::Inner, TriviaSide::Trailing].map(|side| (index, side)))
-            .flat_map(|(index, side)| tree.side_entries(index, side, false).into_iter().filter_map(move |entry| if let SideEntry::Source { span, .. } = entry { Some((span.start, index, side)) } else { None }))
+            .flat_map(|(index, side)| tree.side_entries(index, side, false).into_iter().filter_map(move |entry| if let SideEntry::Source { span: Some(span), .. } = entry { Some((span.start, index, side)) } else { None }))
             .collect();
         entries.sort_unstable_by_key(|&(start, ..)| start);
         let [(comment, at, side), (continuation, held, held_side)] = entries[..] else { panic!("{source:?}: a comment and a continuation, not {entries:?}") };

@@ -37,13 +37,6 @@ pub struct NodeCoordinate {
     pub carried: Option<Box<CoordinateCarried>>,
 }
 
-impl HeapBytes for NodeCoordinate {
-    fn heap_bytes(&self) -> usize {
-        let Self { tree: _, index: _, end: _, span: _, kind: _, edges, carried } = self;
-        edges.heap_bytes() + carried.heap_bytes()
-    }
-}
-
 /// What a coordinate carries past its place in a tree, kept off the read's
 /// own path in one box (`NodeCoordinate::carried`): what JavaScript wrote on
 /// a coordinate it sent back, the node's name where its records outlive
@@ -60,13 +53,6 @@ pub struct CoordinateCarried {
     /// The derived facet the delimiter token its name names renders in,
     /// which its holder's prepare chose (`delimiters::fill`).
     pub(crate) facet: Option<String>,
-}
-
-impl HeapBytes for CoordinateCarried {
-    fn heap_bytes(&self) -> usize {
-        let Self { changed: ChangedEdges { leading: _, trailing: _ }, name: _, facet } = self;
-        facet.as_ref().map_or(0, String::capacity)
-    }
 }
 
 /// The edges of a node whose neighbour is not the one its source had there.
@@ -114,13 +100,6 @@ impl HeapBytes for SeamArm {
 pub struct CoordinateEdges {
     pub before: Option<SeamArm>,
     pub after: Option<SeamArm>,
-}
-
-impl HeapBytes for CoordinateEdges {
-    fn heap_bytes(&self) -> usize {
-        let Self { before, after } = self;
-        before.heap_bytes() + after.heap_bytes()
-    }
 }
 
 /// A parsed node as a source table is asked about it and a render writes it:
@@ -232,6 +211,14 @@ impl<'c> NodeIdOrCoordinate<'c> {
         }
     }
 
+    /// The kind a coordinate says its node was read as; none for a node named by its id.
+    pub(crate) fn own_kind(self) -> Option<crate::types::KindId> {
+        match self {
+            Self::NodeId { .. } => None,
+            Self::Coordinate(coord) => coord.kind,
+        }
+    }
+
     /// The node's bytes, where `sources` holds it.
     #[must_use]
     pub fn span(self, sources: &dyn SourceTable) -> Option<Span> {
@@ -246,7 +233,7 @@ impl<'c> NodeIdOrCoordinate<'c> {
     pub fn stamp(self, sources: &dyn SourceTable) -> Option<crate::types::KindId> {
         match self {
             Self::NodeId { .. } => sources.stamp_of(self),
-            Self::Coordinate(coord) => coord.kind,
+            Self::Coordinate(_) => self.own_kind(),
         }
     }
 
@@ -274,11 +261,19 @@ impl<'c> NodeIdOrCoordinate<'c> {
 
     /// The bytes this names, or why the table cannot give them.
     pub fn resolve(self, sources: &dyn SourceTable) -> Result<&[u8], CoordinateError> {
+        let (source, span) = self.located(sources)?;
+        Ok(&source[span.range()])
+    }
+
+    /// The source this names bytes of, and the span they stand at, whole
+    /// characters of it, or why the table cannot give them.
+    pub(crate) fn located(self, sources: &dyn SourceTable) -> Result<(&[u8], Span), CoordinateError> {
         let source = sources.source_of(self).ok_or_else(|| self.unknown())?;
         let span = self.span(sources).ok_or_else(|| self.unknown())?;
-        crate::utf8::span(source, span.range()).ok_or_else(|| {
-            self.refusal(format!("span {}..{} is not a character range of its source of {} bytes", span.start, span.end, source.len()))
-        })
+        if crate::utf8::span(source, span.range()).is_none() {
+            return Err(self.refusal(format!("span {}..{} is not a character range of its source of {} bytes", span.start, span.end, source.len())));
+        }
+        Ok((source, span))
     }
 
     /// Write this node's bytes between its kind's edge seams and what the
@@ -371,10 +366,15 @@ impl crate::render::RenderSink for UnitBytes<'_> {
     fn defer_trailing(&mut self, render: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
         render(self)
     }
+    fn splice(&mut self, _: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        body(self)
+    }
+    fn splice_slot(&mut self, _: crate::layout::BaseSlice<'_>, _: &str, _: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        body(self)
+    }
 }
 
-/// Write a parsed unit of `kind` that no row names, as a coordinate's bytes
-/// are written: the text `body` writes, and for a zero-width unit only the
+/// Write a parsed unit of `kind` as a coordinate's bytes are written: the text `body` writes, and for a zero-width unit only the
 /// seam it stands for (`RenderSink::unit_seam`).
 ///
 /// # Errors
@@ -492,15 +492,6 @@ pub enum SlotValue<T, const ADJACENT: bool = false> {
     Coord(NodeCoordinate),
     /// The content is in this message.
     Node(T),
-}
-
-impl<T: HeapBytes, const ADJACENT: bool> HeapBytes for SlotValue<T, ADJACENT> {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Coord(coord) => coord.heap_bytes(),
-            Self::Node(node) => node.heap_bytes(),
-        }
-    }
 }
 
 impl<T, const ADJACENT: bool> SlotValue<T, ADJACENT> {

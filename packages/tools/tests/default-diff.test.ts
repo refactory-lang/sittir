@@ -1,5 +1,12 @@
-import { describe, expect, it } from 'vitest';
-import { type DefaultDiffReport, type Token, aggregate, alignTokens, differences, gapClassOf, optionsOf, sitesOf } from '../src/exercise/default-diff.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { type DefaultDiffReport, type Token, aggregate, alignTokens, defaultDiff, differences, gapClassOf, optionsOf, sitesOf } from '../src/exercise/default-diff.ts';
+
+const emitted = vi.hoisted(() => ({ text: undefined as string | undefined }));
+
+vi.mock('../src/emit/factory-source.ts', async (original) => {
+	const real = await original<typeof import('../src/emit/factory-source.ts')>();
+	return { ...real, emitFactorySourceText: async (...args: Parameters<typeof real.emitFactorySourceText>) => emitted.text ?? real.emitFactorySourceText(...args) };
+});
 
 function tokensOfText(text: string): Token[] {
 	return [...text.matchAll(/\S+/g)].map((match) => ({ text: match[0], from: match.index, to: match.index + match[0].length }));
@@ -121,5 +128,16 @@ describe('aggregate', () => {
 			['(y)/after', 'space', 5, 4, 1]
 		]);
 		expect(table[0]!.examples).toEqual(['one.rs:1: "(x)/before"', 'two.rs:1: "(x)/before"']);
+	});
+});
+
+describe('defaultDiff', () => {
+	it("refuses a `Generated` that builds a node of a kind other than the grammar's root", async () => {
+		emitted.text = "import rust from '@sittir/rust';\nconst rs = await rust.createEngine();\nconst built = rs.build.identifier('x');\nrs.dispose();\nexport const Generated = () => built;\n";
+		try {
+			await expect(defaultDiff('rust', 'fn f() {}\n', { attribute: false })).rejects.toThrow("default-diff: `Generated` did not build a node of the grammar's root kind");
+		} finally {
+			emitted.text = undefined;
+		}
 	});
 });

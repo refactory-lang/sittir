@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
+import { dataOf } from '@sittir/common/utils';
 import csharp from '../src/index.ts';
 
 const cs = await sharedEngine(() => createEngine(csharp, { nodeStorage: 'object' }));
@@ -17,7 +18,7 @@ const classWith = (...modifiers: number[]) => cs.build.classDeclaration({ modifi
 describe('keyword extraction at an array slot', () => {
 	it('loose member kind ids build the keyword arm per element and equal the read', () => {
 		const built = classWith(csharp.kinds.StaticKeyword);
-		expect([(built as unknown as { _modifier: unknown })._modifier].flat()).toEqual([cs.kinds.StaticKeyword]);
+		expect([(dataOf(built) as { _modifier: unknown })._modifier].flat()).toEqual([cs.kinds.StaticKeyword]);
 		expect(readModifiers(built.$render().toString())).toEqual([cs.kinds.StaticKeyword]);
 	});
 

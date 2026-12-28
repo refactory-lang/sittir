@@ -14,7 +14,7 @@ import rust from '@sittir/rust';
 using rs = await rust.createEngine();
 const name = rs.build.identifier('value');
 name.$render(); // "value"
-rs.isFactoryNode(name); // true
+rs.isNode(name); // true
 ```
 
 ## Construction and coercion
@@ -108,7 +108,7 @@ Parsed nodes can reuse their source bytes. A fresh build is rendered from its st
 
 ## Comments and layout
 
-Use `$trivia` rather than editing raw layout storage. Leading and trailing trivia belong to the node. Inner trivia requires an appropriate empty node; the grammar and engine determine eligibility.
+Use `$trivia` rather than editing raw layout storage. Leading and trailing trivia belong to the node. Inner trivia requires an appropriate empty node; the grammar and engine determine eligibility. `$trivia.with` gives a changed copy, and `$update` changes the node where it stands. After an update, read the nodes of that tree again from its root.
 
 ```ts
 import rust from '@sittir/rust';
@@ -119,7 +119,13 @@ const fn = rs.build.statement.function({
 	parameters: [],
 	body: rs.build.block()
 });
-fn.$trivia.leading('// entry point').$render(); // "// entry point\nfn main() {}"
+fn.$trivia.with({ leading: ['// entry point'] }).$render(); // "// entry point\nfn main() {}"
+
+fn.$update((draft) => {
+	draft.name = 'start';
+	draft.$trivia.with({ leading: ['// entry point'] });
+});
+fn.$render(); // "// entry point\nfn start() {}"
 ```
 
 ## Types and engine selection

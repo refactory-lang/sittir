@@ -1,10 +1,12 @@
 import { hexFloatValue, holdsDecimal, holdsHexFloat, integerValue } from '../number.ts';
 import type { ErrorRegion, NodeTrivia, PortableCarried, PortableCarry, UnitSidesWire } from '@sittir/types';
-import { nodeText, parseErrorsOf, sidesOf, spanOf, unitSidesOf } from '../node-data.ts';
+import { coordinateOf, nodeText, parseErrorsOf, sidesOf, unitSidesOf } from '../node-data.ts';
+import { arenaRefOf } from '../built-ref.ts';
 import { TRIVIA_SIDES } from '../trivia.ts';
 import { isErrorNode } from '../utils.ts';
-import { storedSlotRead } from '../stored-slot.ts';
-import { engineSlotsOf, slotItems, treeOfNode } from '../record-view.ts';
+import { slotTablesOf, storedSlotRead } from '../stored-slot.ts';
+import { isRecordPosition } from '../handle.ts';
+import { slotItems } from '../record-view.ts';
 import { asList, Carrying, hasKind, isNode, NO_KIND, presentItems, valueKind, valueText, type ReadNode } from './slot-values.ts';
 
 export const accessedValues = (node: object, accessor: string): readonly unknown[] => slotItems(node, accessor).filter((item) => item !== null);
@@ -17,7 +19,7 @@ export const storedValues = (node: object, accessor: string, storage: string): r
 export const presentValue = (value: unknown): unknown => (value === null || (Array.isArray(value) && value.length === 0) ? undefined : value);
 
 export const storedRead = (node: object, native: (this: object) => unknown, accessor: string, storage: string): unknown =>
-	treeOfNode(node) === undefined ? storedSlotRead(node, accessor, storage) : native.call(node);
+	isRecordPosition(node) ? native.call(node) : storedSlotRead(node, accessor, storage);
 
 const firstText = (value: unknown): string | undefined => valueText(presentItems(value)[0], () => undefined);
 
@@ -113,9 +115,11 @@ const holdersOf = (errors: readonly ErrorRegion[]): ReadonlySet<string> => {
 	return found;
 };
 
-const holdsMissing = (node: { readonly $type: number }, errors: readonly ErrorRegion[]): boolean => {
-	const span = spanOf(node);
-	return span !== undefined && holdersOf(errors).has(holderKey(node.$type, span));
+const holdsMissing = (node: { readonly $type: number }, errors: readonly ErrorRegion[] | undefined): boolean => {
+	const ref = arenaRefOf(node);
+	if (ref?.at !== undefined) return ref.arena.holdsMissing(ref.at);
+	const span = coordinateOf(node)?.$span;
+	return errors !== undefined && span !== undefined && holdersOf(errors).has(holderKey(node.$type, span));
 };
 
 export const erred = (node: { readonly $type: number }): boolean => {
@@ -123,10 +127,10 @@ export const erred = (node: { readonly $type: number }): boolean => {
 	const errors = parseErrorsOf(node);
 	if (errors?.length === 0) return false;
 	const holdsError = (sides: NodeTrivia | UnitSidesWire): boolean => TRIVIA_SIDES.some((side) => sides[side]?.some(isErrorNode) === true);
-	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || (errors !== undefined && holdsMissing(node, errors));
+	return holdsError(sidesOf(node) ?? {}) || (unitSidesOf(node) ?? []).some(holdsError) || holdsMissing(node, errors);
 };
 
-let handedOn = new Set<string>();
+let handedOn = new Set<object>();
 
 export const withRead = <T>(read: () => T): T => {
 	const outer = handedOn;
@@ -139,23 +143,17 @@ export const withRead = <T>(read: () => T): T => {
 };
 
 export const handed = <T extends { readonly $type: number }>(node: T): T => {
-	const span = spanOf(node);
-	if (span !== undefined) handedOn.add(holderKey(node.$type, span));
+	handedOn.add(node);
 	return node;
-};
-
-const wasHanded = (node: { readonly $type: number }): boolean => {
-	const span = spanOf(node);
-	return span !== undefined && handedOn.has(holderKey(node.$type, span));
 };
 
 type ReadThrough = (kind: number, accessor: string) => boolean;
 
 const usedUpErred = (node: { readonly $type: number }, readThrough: ReadThrough | undefined): boolean =>
-	engineSlotsOf(node)(node.$type).some(([accessor, , keyword, storage, , blank, spellings]) => {
+	(slotTablesOf(node)?.querySlots[node.$type] ?? []).some(([accessor, , keyword, storage, , blank, spellings]) => {
 		const items = keyword !== undefined || blank !== undefined || spellings !== undefined ? accessedValues(node, accessor) : storedValues(node, accessor, storage);
 		const through = items.length === 1 && readThrough?.(node.$type, accessor) === true;
-		return items.some((item) => hasKind(item) && (through || !wasHanded(item)) && (erred(item) || usedUpErred(item, readThrough)));
+		return items.some((item) => hasKind(item) && (through || !handedOn.has(item)) && (erred(item) || usedUpErred(item, readThrough)));
 	});
 
 export const settled = (node: { readonly $type: number }, result: unknown, carried: PortableCarried | undefined, readThrough?: ReadThrough): unknown =>

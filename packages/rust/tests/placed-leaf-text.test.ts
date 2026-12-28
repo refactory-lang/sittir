@@ -1,9 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { arenaRefOf } from '../../common/src/built-ref.ts';
+import { getActiveBackend } from '../src/backend.ts';
 import rust from '../src/index.ts';
 
 type Node = { [member: string]: any } & Disposable;
+
+const native = () => {
+	const status = getActiveBackend();
+	if (status.name !== 'native') throw new Error(status.reason);
+	return status.native;
+};
 
 describe("a placed leaf's text, arena storage", () => {
 	it('is read when the leaf is acquired, from the TextRef decoded there, and kept', async () => {
@@ -28,5 +35,23 @@ describe("a placed leaf's text, arena storage", () => {
 		for (let n = 0; n < 2000; n++) rs.parse(`fn q${n}() { w${n}; }\n`)[Symbol.dispose]();
 		expect(names.map((name) => name.$text())).toEqual(['a', 'bé']);
 		expect(edits.map((edit) => String(edit.$render()))).toEqual(['fn a() {}', 'fn bé() {}']);
+	});
+
+	it.each([
+		['a', 0],
+		['abcd', 0],
+		['abcdefg', 0],
+		['x'.repeat(32), 0],
+		['x'.repeat(33), 1],
+		['bé', 1],
+		['abcé', 1]
+	])('built as %s is read with %i native calls', async (text, calls) => {
+		using natively = vi.spyOn(native(), 'readEntryText');
+		using rs = (await createEngine(rust, { nodeStorage: 'arena' })) as unknown as Node;
+		const { build } = rs;
+		const fn: Node = build.functionItem({ name: build.identifier(text), parameters: build.parameters(), body: build.block() });
+		expect(fn.name().$text()).toBe(text);
+		expect(natively).toHaveBeenCalledTimes(calls);
+		expect(String(fn)).toBe(`fn ${text}() {}`);
 	});
 });

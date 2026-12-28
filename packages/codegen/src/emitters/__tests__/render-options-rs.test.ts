@@ -394,6 +394,20 @@ describe('a kind edge over a choice of tokens', () => {
 		expect(row.afterArms).toEqual([]);
 	});
 
+	it('gives a kind an alias shows another as that kind\'s edge sites, and leaves a row of its own alone', () => {
+		const tables = deriveAddressTables(armSites, entries, makeSiteKindsNodeMap(armSites, entries), optionArmOf(entries as never), (() => []) as never);
+		const own = edgeSitesOf(plan)[0]!;
+		const rowOf = (displays: ReadonlyMap<number, number>, kind: number) => {
+			const { edgeSites, edgeRows } = renderOptionsInput(plan, tables, entries, [], new Map(), displays);
+			const at = edgeRows[kind];
+			return at === undefined || at === null ? undefined : edgeSites[at];
+		};
+		expect(rowOf(new Map(), 41)).toBeUndefined();
+		expect(rowOf(new Map([[41, 40]]), 41)).toEqual(rowOf(new Map(), 40));
+		expect(rowOf(new Map([[41, 40]]), 41)?.before).toBe(own.before);
+		expect(rowOf(new Map([[40, 41]]), 40)?.before).toBe(own.before);
+	});
+
 	it('refuses an arm token with no kind id', () => {
 		const lost = [armSites[0]!, { ...armSites[1]!, spacing: { at: 'seam', token: 'unknown_token', side: 'before' } as const, edgeArm: {} }];
 		const lostPlan = planRenderOptions(lost, entries, makeSiteKindsNodeMap(lost, entries), NO_JOINS, whitespaceText, undefined, 'rust');

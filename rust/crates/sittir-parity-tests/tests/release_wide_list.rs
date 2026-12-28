@@ -4,7 +4,6 @@
 //! its process.
 #![cfg(feature = "arena")]
 
-use sittir_core::arena::count::Held;
 use sittir_core::engine::Engine;
 use std::fmt::Write;
 use std::time::{Duration, Instant};
@@ -20,9 +19,9 @@ fn release_time(items: usize) -> Duration {
         source
     });
     let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse").root.expect("a root record");
+    let parsed = engine.parse_records::<sittir_rust::render::AnyNode>(&source).expect("a parse");
     let start = Instant::now();
-    engine.written().release(Held::Record(root), true).expect("the root's release");
+    sittir_parity_tests::release_parsed(&engine, &parsed);
     start.elapsed()
 }
 

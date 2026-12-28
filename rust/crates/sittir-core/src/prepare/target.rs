@@ -9,13 +9,13 @@
 
 use std::borrow::Cow;
 
-use super::{fill_runs, fill_seated_gaps, fill_slot_gaps, EdgeItem, EdgeItems, Prepare, RenderContext, SeatTarget, SnapshotEdge};
-use crate::layout::{Layout, NodeLayout, SlotLayout};
+use super::{fill_runs, fill_seated_gaps, fill_slot_gaps, Prepare, RenderContext, SeatTarget};
+use crate::layout::{Layout, NodeBase, NodeLayout, ReplacedPart, SlotLayout};
 use crate::options::Edges;
 use crate::render::{Render, RenderError, RenderResult, RenderSink};
 use crate::slot::SlotValue;
 use crate::trivia::TriviaSeam;
-use crate::types::{KindId, SiteId};
+use crate::types::{Delimiter, KindId, SiteId};
 
 /// A node's layout as its prepare reads and writes it: prepared and its edges
 /// filled.
@@ -34,14 +34,32 @@ pub trait LayoutTarget<O> {
     fn edges_mut<'s>(&'s mut self, overlay: &'s mut O) -> &'s mut Edges;
     /// The stored layout of the node's list slot `slot` (`Layout::slot`).
     fn slot(&self, overlay: &O, slot: &str) -> Option<Cow<'_, SlotLayout>>;
-    /// The node a built node was rebuilt from (`Layout::sides`).
-    fn sides(&self, overlay: &O) -> Option<crate::slot::NodeIdOrOwnedCoordinate>;
-    /// `Layout::snapshot_edge`.
-    fn snapshot_edge(&self, overlay: &O) -> Option<SnapshotEdge>;
-    /// `Layout::inner_item`.
-    fn inner_item(&self, overlay: &O) -> Option<EdgeItem<'_>>;
+    /// The delimiters a list takes where no setting says: `default`, its
+    /// options', with its own trailing choice (`Layout::trailing`) in place
+    /// of `default`'s `TRAILING` (`Delimiter::chosen`).
+    ///
+    /// # Errors
+    ///
+    /// What reading a record's side record refuses.
+    fn chosen_delimiter(&self, overlay: &O, default: Delimiter) -> Result<Delimiter, RenderError>;
     /// `Layout::flanks`.
     fn flanks(&self, overlay: &O) -> crate::layout_kinds::Flanks;
+    /// The base slice of a changed node (`layout::NodeLayout::base`).
+    fn base_mut<'s>(&'s mut self, overlay: &'s mut O) -> Option<&'s mut NodeBase>;
+    /// Has the node's template write all of it, none of its base slice
+    /// copied (`layout::ReplacedRows::whole`).
+    fn lay_anew(&mut self, overlay: &mut O) {
+        if let Some(base) = self.base_mut(overlay) {
+            base.rows.whole = true;
+        }
+    }
+    /// `lay_anew` when the value of `slot`, whose kind picks one of the
+    /// node's fixed tokens, was replaced by one of another kind.
+    fn lay_anew_over(&mut self, overlay: &mut O, slot: &str) {
+        if let Some(base) = self.base_mut(overlay) {
+            base.rows.whole |= base.rows.slots.iter().any(|row| row.slot == slot && row.part == ReplacedPart::OtherKind);
+        }
+    }
 }
 
 impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for Option<Box<NodeLayout<T>>> {
@@ -57,20 +75,53 @@ impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for Option<Box<NodeLayo
         Layout::slot(self, slot).map(Cow::Borrowed)
     }
 
-    fn sides(&self, (): &()) -> Option<crate::slot::NodeIdOrOwnedCoordinate> {
-        Layout::sides(self).cloned().map(crate::slot::NodeIdOrOwnedCoordinate::Coordinate)
-    }
-
-    fn snapshot_edge(&self, (): &()) -> Option<SnapshotEdge> {
-        Layout::snapshot_edge(self)
-    }
-
-    fn inner_item(&self, (): &()) -> Option<EdgeItem<'_>> {
-        Layout::inner_item(self)
+    fn chosen_delimiter(&self, (): &(), default: Delimiter) -> Result<Delimiter, RenderError> {
+        Ok(default.chosen(Layout::trailing(self)))
     }
 
     fn flanks(&self, (): &()) -> crate::layout_kinds::Flanks {
         Layout::flanks(self)
+    }
+
+    fn base_mut<'s>(&'s mut self, (): &'s mut ()) -> Option<&'s mut NodeBase> {
+        self.as_mut()?.base.as_deref_mut()
+    }
+}
+
+/// The handle of the layout a native node of a struct holds: with the slots
+/// of the struct, by their wire keys, in the order its template writes them.
+pub struct OwnLayout<'a, L> {
+    pub layout: &'a mut L,
+    pub order: &'static [&'static str],
+}
+
+impl<T: Prepare + TriviaSeam + 'static> LayoutTarget<()> for OwnLayout<'_, Option<Box<NodeLayout<T>>>> {
+    fn prepare(&mut self, overlay: &mut (), ctx: &RenderContext<'_>) -> Result<(), RenderError> {
+        let order = self.order;
+        if let Some(base) = self.base_mut(overlay) {
+            base.rows.in_order(order);
+        }
+        LayoutTarget::prepare(self.layout, overlay, ctx)
+    }
+
+    fn edges_mut<'s>(&'s mut self, overlay: &'s mut ()) -> &'s mut Edges {
+        LayoutTarget::edges_mut(self.layout, overlay)
+    }
+
+    fn slot(&self, overlay: &(), slot: &str) -> Option<Cow<'_, SlotLayout>> {
+        LayoutTarget::slot(self.layout, overlay, slot)
+    }
+
+    fn chosen_delimiter(&self, overlay: &(), default: Delimiter) -> Result<Delimiter, RenderError> {
+        self.layout.chosen_delimiter(overlay, default)
+    }
+
+    fn flanks(&self, overlay: &()) -> crate::layout_kinds::Flanks {
+        LayoutTarget::flanks(self.layout, overlay)
+    }
+
+    fn base_mut<'s>(&'s mut self, overlay: &'s mut ()) -> Option<&'s mut NodeBase> {
+        self.layout.base_mut(overlay)
     }
 }
 
@@ -87,26 +138,22 @@ impl<O, L: LayoutTarget<O> + ?Sized> LayoutTarget<O> for &mut L {
         (**self).slot(overlay, slot)
     }
 
-    fn sides(&self, overlay: &O) -> Option<crate::slot::NodeIdOrOwnedCoordinate> {
-        (**self).sides(overlay)
-    }
-
-    fn snapshot_edge(&self, overlay: &O) -> Option<SnapshotEdge> {
-        (**self).snapshot_edge(overlay)
-    }
-
-    fn inner_item(&self, overlay: &O) -> Option<EdgeItem<'_>> {
-        (**self).inner_item(overlay)
+    fn chosen_delimiter(&self, overlay: &O, default: Delimiter) -> Result<Delimiter, RenderError> {
+        (**self).chosen_delimiter(overlay, default)
     }
 
     fn flanks(&self, overlay: &O) -> crate::layout_kinds::Flanks {
         (**self).flanks(overlay)
     }
+
+    fn base_mut<'s>(&'s mut self, overlay: &'s mut O) -> Option<&'s mut NodeBase> {
+        (**self).base_mut(overlay)
+    }
 }
 
 /// A slot as its holder's prepare writes it: its values prepared, the gaps
 /// between its present items given its stored layout. A single slot is a slot of at most one item.
-pub trait SlotTarget<O>: EdgeItems<O> {
+pub trait SlotTarget<O> {
     /// Prepare every value the slot holds.
     ///
     /// # Errors

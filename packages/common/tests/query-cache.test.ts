@@ -18,7 +18,7 @@ function nameSlots(slot: number, kind = 42): QuerySlots {
 	return Object.freeze({ [kind]: [['name', slot, undefined, '_name']] });
 }
 
-describe('compiled query cache', () => {
+describe('the plans of a where', () => {
 	it.each([
 		[0, 1],
 		[1, 0]
@@ -50,14 +50,16 @@ describe('compiled query cache', () => {
 		expect(valid.walks[0]?.plan).toEqual({ op: 'eq', text: 'target', slots: { 42: 0 } });
 	});
 
-	it('reuses a compiled plan across contexts sharing a query-slot table', () => {
-		const slots = nameSlots(2);
-		const condition = vi.fn((recorder: NameRecorder) => recorder.name.eq('target'));
-		for (const context of [queryContext(slots), queryContext(slots)]) {
-			expect([...context.view.ofType(42).where(condition)]).toEqual([]);
-			expect(context.walks[0]?.plan).toEqual({ op: 'eq', text: 'target', slots: { 42: 2 } });
-		}
-		expect(condition).toHaveBeenCalledTimes(1);
+	it('records its callback at each call of where, and a view keeps what its own call recorded', () => {
+		const { view, walks } = queryContext(nameSlots(2));
+		let wanted = 'first';
+		const condition = vi.fn((slots: NameRecorder) => slots.name.eq(wanted));
+		const first = view.ofType(42).where(condition);
+		wanted = 'second';
+		const second = view.ofType(42).where(condition);
+		for (const found of [first, second, first]) expect([...found]).toEqual([]);
+		expect(walks.map(({ plan }) => plan)).toEqual(['first', 'second', 'first'].map((text) => ({ op: 'eq', text, slots: { 42: 2 } })));
+		expect(condition).toHaveBeenCalledTimes(2);
 	});
 
 	it('pushes one plan down for a kind whose members number the slot apart, each member under its own number', () => {

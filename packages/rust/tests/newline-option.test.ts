@@ -1,6 +1,7 @@
 // The line ending is one of the arms of the grammar's `_newline` member its
 // parser reads as a line break (`LineEnding`: '\n', '\r\n'), set under
-// `render.layout`, per engine or per call. Every break of a render takes it.
+// `render.layout`, per engine or per call. Every layout break of a render takes
+// it; the bytes inside a token or a comment keep their own line breaks.
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import rust from '../src/index.ts';
@@ -48,5 +49,42 @@ describe('newline option', () => {
 		await expect(createEngine(rust, { render: { indent: '\t' } })).rejects.toThrow(/unknown key indent/);
 		// @ts-expect-error newline lives under layout
 		await expect(createEngine(rust, { render: { newline: '\n' } })).rejects.toThrow(/unknown key newline/);
+	});
+});
+
+const engines = {
+	object: await createEngine(rust, { nodeStorage: 'object' }),
+	arena: await createEngine(rust, { nodeStorage: 'arena' })
+};
+
+describe.each(['object', 'arena'] as const)("a token's own line breaks in %s storage", (storage) => {
+	const engine = engines[storage];
+	const crlf = 'fn f() {\r\n    let s = "a\r\nb";\r\n    /* c\r\nd */\r\n}\r\n';
+
+	it('keep their spelling while the layout between tokens takes the line ending', () => {
+		const root = engine.parse(crlf);
+		expect(engine.render(root).toString()).toBe('fn f() {\n    let s = "a\r\nb";\n    /* c\r\nd */\n}\n');
+		expect(engine.render(root, { layout: { newline: '\r\n' } }).toString()).toBe(crlf);
+		expect(engine.diagnostics.renderTemplates(root)).toBe('fn f() {\n    let s = "a\r\nb";\n    /* c\r\nd */\n}\n');
+	});
+
+	it('keep their spelling in a node an edit copies from its source', () => {
+		const [fn] = engine.parse(crlf).statements();
+		if (fn === undefined || !engine.is.functionItem(fn)) throw new Error('expected a function');
+		const renamed = fn.$with.name(engine.build.identifier('g'));
+		expect(engine.render(renamed).toString()).toBe('fn g() {\n    let s = "a\r\nb";\n    /* c\r\nd */\n}');
+	});
+
+	it('keep an LF-only spelling under a CRLF line ending', () => {
+		const root = engine.parse('fn f() {\n    let s = "a\nb";\n}\n');
+		expect(engine.render(root, { layout: { newline: '\r\n' } }).toString()).toBe(
+			'fn f() {\r\n    let s = "a\nb";\r\n}\r\n'
+		);
+	});
+
+	it("leave a line comment's line break to the layout", () => {
+		const root = engine.parse('fn f() {\r\n    // c\r\n}\r\n');
+		expect(engine.render(root).toString()).toBe('fn f() {\n    // c\n}\n');
+		expect(engine.render(root, { layout: { newline: '\r\n' } }).toString()).toBe('fn f() {\r\n    // c\r\n}\r\n');
 	});
 });

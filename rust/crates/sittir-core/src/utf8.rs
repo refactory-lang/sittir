@@ -14,7 +14,7 @@ const fn continues(byte: u8) -> bool {
 
 /// Whether byte `at` of `bytes` starts a character or ends `bytes`: no
 /// UTF-8 continuation byte, as `str::is_char_boundary` has it.
-fn is_boundary(bytes: &[u8], at: usize) -> bool {
+pub(crate) fn is_boundary(bytes: &[u8], at: usize) -> bool {
     bytes.get(at).map_or(at == bytes.len(), |&byte| !continues(byte))
 }
 

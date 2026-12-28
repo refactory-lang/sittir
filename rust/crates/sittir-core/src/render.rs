@@ -22,9 +22,9 @@ pub enum RenderError {
     Record(crate::arena::ArenaError),
     /// No delimiter a composite derives fits its content.
     Delimiter(crate::delimiters::DelimiterRefusal),
-    /// The render that counts holes' levels has each count it asked for,
-    /// and goes no further.
-    Measured,
+    /// A range an edit replaced of a changed node's base slice names a slot
+    /// its template does not come to in the order of the ranges.
+    Unfilled,
 }
 
 impl fmt::Display for RenderError {
@@ -36,7 +36,7 @@ impl fmt::Display for RenderError {
             #[cfg(feature = "arena")]
             Self::Record(e) => fmt::Display::fmt(e, f),
             Self::Delimiter(refusal) => fmt::Display::fmt(refusal, f),
-            Self::Measured => f.write_str("the render that counts holes' levels has each count"),
+            Self::Unfilled => f.write_str("a replaced range names a slot its node's template does not write there"),
         }
     }
 }
@@ -166,23 +166,21 @@ pub struct EdgeLevel {
 pub trait SourceTable {
     fn source_of(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&[u8]>;
 
-    /// Whether `one` and `other` are nodes of one source as a tree or a read
-    /// holds it: of one tree, or left by one read. Two reads of one text are
-    /// two sources. A table that knows no more compares the texts it slices
-    /// by address.
-    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        match (self.source_of(one), self.source_of(other)) {
-            (Some(one), Some(other)) => std::ptr::eq(one, other),
-            _ => false,
-        }
+    /// What the writer asks of the bytes of `at`'s source, whichever slice of
+    /// them it writes (`byte_facts`). A table that does not know answers
+    /// none: no line is known to begin inside a token, and no break to be a
+    /// token's.
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        let _ = at;
+        None
     }
 
-    /// Whether the source of `at` spells every line break `\n`, holding
-    /// no `\r`, as its parse found: a slice of it enters the writer as it is.
-    /// A table that does not know says no, and the writer respells the slice.
-    fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        let _ = at;
-        false
+    /// How the source of `at` spells its line breaks outside tokens
+    /// (`ByteFacts::spelling`): a slice of it whose spelling agrees with the
+    /// render's newline goes out as it is. A table that does not know says
+    /// `Other`, and the writer splits the slice.
+    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+        self.byte_facts(at).map_or(crate::line_endings::BreakSpelling::Other, crate::byte_facts::ByteFacts::spelling)
     }
 
     /// The kind of the node a coordinate names, when the table still holds
@@ -198,23 +196,6 @@ pub trait SourceTable {
     /// visits none.
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         let _ = (coord, visit);
-    }
-
-    /// The byte offsets of the lines under the node a coordinate names that
-    /// begin inside a token (`engine::line_starts_inside_tokens`): a slice
-    /// re-indented to its new column leaves these lines as they are. A table
-    /// of bare sources knows no tokens and answers none.
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        let _ = coord;
-        Vec::new()
-    }
-
-    /// The delimiter the read resolved for the list of `kind` that `at`
-    /// names, found going down from `at`. A table of bare sources cannot
-    /// answer and says so.
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: KindId) -> Option<crate::types::Delimiter> {
-        let _ = (at, kind);
-        None
     }
 
     /// Visits the node a coordinate names, then each first (`Side::Before`)
@@ -255,8 +236,7 @@ pub trait SourceTable {
     }
 
     /// The sides of the node a coordinate names, as its tree's trivia table
-    /// and writes give them (`ParsedTree::trivia_side`), or `None` when it has
-    /// none. A table of bare sources knows no sides.
+    /// gives them (`ParsedTree::trivia_side`), or `None` when it has none. A table of bare sources knows no sides.
     fn sides(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<Box<dyn crate::trivia::FramedTrivia>> {
         let _ = coord;
         None
@@ -270,19 +250,6 @@ pub trait SourceTable {
         crate::trivia::Frames { own: self.sides(coord), items: Vec::new() }
     }
 
-    /// The ranges of a coordinate's bytes that the sides of its read's list
-    /// of replaced ranges replace, each with the side that fills it, in the
-    /// order a template writes them; none where the list names no side of a
-    /// node inside it. A table of bare sources knows no list.
-    ///
-    /// # Errors
-    ///
-    /// A table that ends the render at the coordinate's slice refuses.
-    fn holes(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, RenderError> {
-        let _ = coord;
-        Ok(Vec::new())
-    }
-
     /// The stored layout of each list slot of the node a coordinate names
     /// (`layout::SlotLayout`), as its tree measures it; none for a table of
     /// bare sources.
@@ -291,41 +258,19 @@ pub trait SourceTable {
         Vec::new()
     }
 
-    /// The bytes the node a coordinate names renders over with its sides: its
-    /// span, widened to the outermost extra or `ERROR` of its leading and
-    /// trailing sides. A layout run is the gap beside them, and a written
-    /// entry has no bytes. A table of bare sources knows no sides and answers
-    /// the span.
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        match coord {
-            crate::slot::NodeIdOrCoordinate::Coordinate(at) => Some(at.span),
-            at @ crate::slot::NodeIdOrCoordinate::NodeId { .. } => self.span_of(at),
-        }
-    }
-
-    /// Whether the parsed node a coordinate names renders through its
-    /// template: its read's list of replaced ranges replaces its own inner
-    /// side. A table that holds no tree answers no.
-    fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        let _ = coord;
-        false
-    }
-
     /// Whether a read node from the node a coordinate names renders as that
-    /// coordinate, its source bytes, each side its read's list replaces a
-    /// hole in them: a parsed node that does not render through its template
-    /// (`renders_through_template`). A table that holds no tree, or one a
-    /// render reads templates through on purpose, answers no.
+    /// coordinate, its source bytes: a parsed node this table holds. A table
+    /// that holds no tree, or one a render reads templates through on
+    /// purpose, answers no.
     fn renders_as_source(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         let _ = coord;
         false
     }
 
     /// Whether a render through this table reads each parsed node it meets
-    /// that has a record and renders it from its template, as it does a node
-    /// whose own inner side a write replaced (`renders_through_template`); a
-    /// leaf or a unit still writes its source bytes. Only a table a render
-    /// reads templates through on purpose (`ThroughTemplates`) answers yes.
+    /// that has a record and renders it from its template; a leaf or a unit
+    /// still writes its source bytes. Only a table a render reads templates
+    /// through on purpose (`ThroughTemplates`) answers yes.
     fn reads_templates(&self) -> bool {
         false
     }
@@ -406,11 +351,11 @@ pub trait SourceTable {
         None
     }
 
-    /// Writes the parsed node `at` names into `w` as a render writes a node
-    /// whose own inner side a write replaced, under `options` over `table`: through its template,
-    /// each node under it as `table` decides, which no side admits as an
-    /// entry; as its source bytes when `table` says it renders as them
-    /// (`renders_as_source`). A table that reads no node refuses.
+    /// Writes the parsed node `at` names into `w` through its template, under
+    /// `options` over `table`, each node under it as `table` decides, which
+    /// no side admits as an entry; as its source bytes when `table` says it
+    /// renders as them (`renders_as_source`). A table that reads no node
+    /// refuses.
     ///
     /// # Errors
     ///
@@ -432,12 +377,12 @@ impl SourceTable for ThroughTemplates<'_> {
         self.0.source_of(at)
     }
 
-    fn same_source(&self, one: crate::slot::NodeIdOrCoordinate<'_>, other: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.0.same_source(one, other)
+    fn byte_facts(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> Option<&crate::byte_facts::ByteFacts> {
+        self.0.byte_facts(at)
     }
 
-    fn breaks_spelled_lf(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.0.breaks_spelled_lf(at)
+    fn breaks_spelled(&self, at: crate::slot::NodeIdOrCoordinate<'_>) -> crate::line_endings::BreakSpelling {
+        self.0.breaks_spelled(at)
     }
 
     fn kind_of(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<KindId> {
@@ -446,14 +391,6 @@ impl SourceTable for ThroughTemplates<'_> {
 
     fn for_each_descendant(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, visit: &mut dyn FnMut(KindId, &[u8]) -> bool) {
         self.0.for_each_descendant(coord, visit);
-    }
-
-    fn line_starts_inside_tokens(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<u32> {
-        self.0.line_starts_inside_tokens(coord)
-    }
-
-    fn list_delimiter(&self, at: crate::slot::NodeIdOrCoordinate<'_>, kind: KindId) -> Option<crate::types::Delimiter> {
-        self.0.list_delimiter(at, kind)
     }
 
     fn for_each_edge_level(&self, coord: crate::slot::NodeIdOrCoordinate<'_>, side: crate::options::Side, f: &mut dyn FnMut(EdgeLevel)) {
@@ -476,20 +413,8 @@ impl SourceTable for ThroughTemplates<'_> {
         self.0.frames(coord)
     }
 
-    fn holes(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, RenderError> {
-        self.0.holes(coord)
-    }
-
     fn slot_layouts(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Vec<crate::layout::SlotLayout> {
         self.0.slot_layouts(coord)
-    }
-
-    fn framed_span(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Option<crate::types::Span> {
-        self.0.framed_span(coord)
-    }
-
-    fn renders_through_template(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        self.0.renders_through_template(coord)
     }
 
     fn renders_as_source(&self, _: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
@@ -595,7 +520,7 @@ impl fmt::Display for CoordinateError {
                 "handle {handle} names tree {tree_id}, which is not live in this language's table (never parsed on this thread, or already released)"
             ),
             Self::BadSpan { handle, detail } => write!(f, "handle {handle}: {detail}"),
-            Self::Unread { handle, detail } => write!(f, "handle {handle}: the node holds a write, and its read failed: {detail}"),
+            Self::Unread { handle, detail } => write!(f, "handle {handle}: the node's read failed: {detail}"),
             Self::Node { id, detail } => write!(f, "node {id:?}: {detail}"),
             #[cfg(feature = "arena")]
             Self::Record(e) => fmt::Display::fmt(e, f),
@@ -703,14 +628,41 @@ impl TokenEnds {
 }
 
 pub trait RenderSink {
-    /// Writes `text`'s bytes as text. Native reads no text it writes as
-    /// UTF-8; a bad sequence reaches the output as it is, and the string
-    /// made from the output replaces it (`utf8::REPLACEMENT`).
+    /// Writes `text`, the bytes of a token or a comment, which keep their
+    /// line breaks as they are spelled, save where it ends in layout
+    /// (`swallow_cr`, `layout_text_bytes`).
+    /// Native reads no text it writes as UTF-8; a bad sequence reaches the
+    /// output as it is, and the string made from the output replaces it
+    /// (`utf8::REPLACEMENT`).
     ///
     /// # Errors
     ///
     /// What writing the text refuses.
     fn text_bytes(&mut self, text: &[u8]) -> RenderResult;
+    /// Writes `text`, which ends in layout: that of an entry of a side, or
+    /// of a kind whose last line breaks take the render's newline
+    /// (`options::KindFlags::LAYOUT_BREAKS`), as a gap's do. Any other line
+    /// break in it keeps its bytes. A sink that keeps no line break apart
+    /// from another writes it as `text_bytes` does.
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    fn layout_text_bytes(&mut self, text: &[u8]) -> RenderResult {
+        self.text_bytes(text)
+    }
+    /// Writes `text`, an `ERROR`'s, `facts` those of its bytes: the line
+    /// breaks between the tokens it holds take the render's newline, as a
+    /// gap's do, and each token keeps its own. A sink that keeps no line
+    /// break apart from another writes it as `text_bytes` does.
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    fn error_text_bytes(&mut self, text: &[u8], facts: &crate::byte_facts::ByteFacts) -> RenderResult {
+        let _ = facts;
+        self.text_bytes(text)
+    }
     /// Arms the join test of the next write (`JoinArm`). Arms given before one
     /// write combine and that write takes them; an empty write leaves them for
     /// the one after it.
@@ -866,8 +818,10 @@ pub trait RenderSink {
     /// indentation it began with.
     fn close_frame(&mut self) {}
     /// Whether the open frame is `coord`'s node's: an alias envelope rebuilt
-    /// around its read content names one parser node twice, and its sides
-    /// frame the content once.
+    /// around its read content names one parser node twice, as two kinds,
+    /// and its sides frame the content once. A copy of the node itself that
+    /// stands below its rebuilt one has the node's kind, and a frame of its
+    /// own.
     fn in_frame_of(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
         let _ = coord;
         false
@@ -912,13 +866,6 @@ pub trait RenderSink {
     fn frames(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<crate::trivia::Frames, RenderError> {
         let _ = coord;
         Ok(crate::trivia::Frames::default())
-    }
-    /// The holes in a coordinate's bytes, from the tree table this writer
-    /// holds (`SourceTable::holes`), each fill prepared as a frame is; a sink
-    /// with no table answers none.
-    fn holes(&self, coord: crate::slot::NodeIdOrCoordinate<'_>) -> Result<Vec<crate::trivia::Hole>, RenderError> {
-        let _ = coord;
-        Ok(Vec::new())
     }
     /// Writes the built record `record`, which the store `held` answered, as
     /// a trivia entry here, through this sink's tree table
@@ -1029,6 +976,14 @@ pub trait RenderSink {
     fn take_blank_seam(&mut self) -> Option<HeldSeam> {
         None
     }
+    /// The blank line after a list's item, once that is written and before
+    /// `separator`, which stands between it and the next: set aside until the
+    /// separator is written (`take_blank_seam`), or left where it is held
+    /// where the separator `opens` the next item.
+    fn blank_after_item(&mut self, separator: &str, opens: bool) -> Option<HeldSeam> {
+        let _ = separator;
+        if opens { None } else { self.take_blank_seam() }
+    }
     /// Merge a seam set aside by `take_seam` back in, under two seam laws.
     /// Where the output already stands at a line start (text whose span
     /// includes its terminator), one break of the seam is already written: a
@@ -1046,10 +1001,15 @@ pub trait RenderSink {
         let _ = (kind, flag);
         false
     }
-    /// Whether the text now being written belongs to a line-terminated kind,
-    /// whose pattern can take the `\r` of a `\r\n` as its last character: a
-    /// text ending in `\r` then drops it, and the break is written by whatever
-    /// follows. Returns the setting it replaces, so a caller can restore it.
+    /// Whether the text now being written ends in layout, as an entry's and
+    /// that of a kind the options name (`options::KindFlags::LAYOUT_BREAKS`)
+    /// do. A pattern in it can take the `\r` of a `\r\n` as its last
+    /// character: a text ending in `\r` then drops it, and the break is
+    /// written by whatever follows, a seam of the kind's own or the line end
+    /// held after it; the line breaks that end the text otherwise take the
+    /// render's newline. A caller-flanked text (`verbatim`) holds no line
+    /// end, so a `\r` ending it is its break. Returns the setting it
+    /// replaces, so a caller can restore it.
     fn swallow_cr(&mut self, on: bool) -> bool {
         let _ = on;
         false
@@ -1081,12 +1041,37 @@ pub trait RenderSink {
     /// body's start, and where it is a list's flank. A sink that holds no
     /// seam does nothing.
     fn drop_held_breaks(&mut self) {}
-    /// Notes, for each of `nodes`, the levels the next line indents: the
-    /// nodes a render that counts holes' levels counts here
-    /// (`SpacingWriter::levels_toward`), by their place in its list. A sink
-    /// that keeps no depth notes nothing.
-    fn count_levels(&mut self, nodes: &[usize]) {
-        let _ = nodes;
+    /// Writes a changed node over its base slice `base`: the bytes it had,
+    /// each range its edits replaced filled by `body`, the node's template,
+    /// which hands each slot's value to `splice_slot`. A sink with no source
+    /// table, a render that reads templates, and a node laid out anew
+    /// (`ReplacedRows::whole`) write `body` alone.
+    ///
+    /// # Errors
+    ///
+    /// What `body` or the node's source refuses.
+    fn splice(&mut self, base: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult;
+    /// Writes with `body` the value at item `item` of the slot `slot` of the
+    /// node whose base slice is `base`. While that slice is copied
+    /// (`splice`), only a value one of its rows names is written, in the
+    /// place of the row's range, and of a changed node that stands where it
+    /// stood what its own rows name.
+    ///
+    /// # Errors
+    ///
+    /// What `body` refuses.
+    fn splice_slot(&mut self, base: crate::layout::BaseSlice<'_>, slot: &str, item: crate::types::ItemIndex, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult;
+    /// A changed node with the base slice `base` is about to be written with
+    /// its sides: while the slice of its holder is copied, of which it is a
+    /// part, each side its rows name is written in the place of its range,
+    /// and the other stays as it was.
+    fn splice_sides(&mut self, base: crate::layout::BaseSlice<'_>) {
+        let _ = base;
+    }
+    /// The entries of an outer side of the node that is written next, or
+    /// was, begin (`true`) or end: the frames opened between are theirs.
+    fn within_side(&mut self, begins: bool) {
+        let _ = begins;
     }
     /// Render trailing trivia that shares its owner's row, held until the
     /// anonymous tokens after the owner are written: the sink seats it before
@@ -1109,6 +1094,32 @@ impl dyn RenderSink + '_ {
     /// What writing the text refuses.
     pub fn text(&mut self, text: impl AsRef<[u8]>) -> RenderResult {
         self.text_bytes(text.as_ref())
+    }
+
+    /// Writes `text`, which ends in layout, through a sink of any type
+    /// (`RenderSink::layout_text_bytes`).
+    ///
+    /// # Errors
+    ///
+    /// What writing the text refuses.
+    pub(crate) fn layout_text(&mut self, text: impl AsRef<[u8]>) -> RenderResult {
+        self.layout_text_bytes(text.as_ref())
+    }
+
+    /// Runs `body`, with `swallow_cr` on when the text it writes
+    /// `ends_in_layout`, then gives back the setting it replaced.
+    ///
+    /// # Errors
+    ///
+    /// What `body` refuses.
+    pub(crate) fn with_swallow_cr(&mut self, ends_in_layout: bool, body: impl FnOnce(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
+        if !ends_in_layout {
+            return body(self);
+        }
+        let outer = self.swallow_cr(true);
+        let written = body(self);
+        self.swallow_cr(outer);
+        written
     }
 }
 
@@ -1199,7 +1210,8 @@ pub fn write_root(
 }
 
 /// `write_root` past its closures, so the writer is compiled once here and not
-/// once per root.
+/// once per root. The output spells layout's line breaks with the options'
+/// newline as it appends them, so the bytes it holds are the render's.
 fn write_either(
     ctx: &crate::prepare::RenderContext<'_>,
     word: &WordMatcher,
@@ -1208,9 +1220,11 @@ fn write_either(
     root: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult,
 ) -> Result<Vec<u8>, RenderError> {
     let mut out = Vec::new();
+    let newline = ctx.options.newline.as_str();
     match ctx.options.width {
-        None => write_to(&mut out, ctx, word, table, document, root)?,
-        Some(width) => write_to(&mut crate::break_output::BreakOutput::new(&mut out, width, &ctx.options.indent), ctx, word, table, document, root)?,
+        None if newline == "\n" => write_to(&mut out, ctx, word, table, document, root)?,
+        None => write_to(&mut crate::output::Spelled { out: &mut out, newline: newline.as_bytes() }, ctx, word, table, document, root)?,
+        Some(width) => write_to(&mut crate::break_output::BreakOutput::new(&mut out, width, &ctx.options.indent).with_newline(newline), ctx, word, table, document, root)?,
     }
     Ok(out)
 }

@@ -177,7 +177,7 @@ export function emitRenderOptions(
 		),
 		documented(
 			table('KIND_FLAGS', 'KindFlags', slice(input.kindFlags.map((flags) => newId('KindFlags', num(flags))))),
-			"Per kind id, its `KindFlags`: `ANON` (the parser's anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `OWN_TEXT`, `JOINS_NEXT`, `TERMINATOR_ONLY`."
+			"Per kind id, its `KindFlags`: `ANON` (the parser's anonymous token), `LINE_TERMINATED`, `LINE_BREAK_TERMINATED`, `OWN_TEXT`, `JOINS_NEXT`, `TERMINATOR_ONLY`, `LAYOUT_BREAKS`, `SWALLOWS_CR`, `KEEPS_TEXT`."
 		),
 		documented(
 			pubConst('LEAF_EDGES', sliceRef('u16'), slice(input.leafEdges.map(num))),
