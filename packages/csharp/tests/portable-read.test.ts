@@ -91,6 +91,16 @@ describe.each(Object.entries(engines))("C#'s portable reading, in %s storage", (
 		expect(await memberOf('static extern unsafe C();')).toMatchObject({ $path: 'declaration.member.constructor.signature.extern', $modifiers: ['static', 'unsafe'] });
 	});
 
+	it('tells an anonymous method that leaves its parameters out from one that takes none', async () => {
+		const parametersOf = async (source: string) => {
+			const { statement, rebuilt } = await readOf(`x = ${source} { };`);
+			expect(rebuilt.replace(/\s+/g, '')).toBe(`x=${source}{};`);
+			return (statement.right as Read).parameters;
+		};
+		expect(await parametersOf('delegate')).toBeUndefined();
+		expect(await parametersOf('delegate()')).toEqual([]);
+	});
+
 	it('leaves out the empty parameter list a destructor always has, and writes it back', async () => {
 		const member = await memberOf('~C() {}');
 		expect(member).toMatchObject({ $path: 'declaration.member.destructor', name: 'C', statements: [] });

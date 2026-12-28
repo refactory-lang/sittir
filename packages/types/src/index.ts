@@ -16,6 +16,7 @@ export type {
 	QueryPath,
 	QueryPaths,
 	QuerySlotModifiers,
+	QuerySlotKinds,
 	QuerySlotPaths,
 	SlotModifierRefusal,
 	SlotModifierTest,
@@ -28,6 +29,7 @@ export type {
 	NativeSlots,
 	QuerySlots,
 	QuerySubject,
+	ItemRecorder,
 	Recorder,
 	SelfText,
 	SlotNameOf,
@@ -737,8 +739,8 @@ type BooleanKeywordSlotText<T> = T extends readonly (infer E)[] ? BooleanKeyword
 type IsKindEnumSlot<T> = IsKindEnum<T> extends true ? true : T extends readonly (infer E)[] ? IsKindEnum<E> : false;
 
 /** @internal — widen a KindEnum slot back to its string-friendly input surface. */
-type KindEnumSlotInput<T> = T extends readonly unknown[]
-	? { readonly [I in keyof T]: KindEnumText<T[I]> | Admit<T[I]> }
+type KindEnumSlotInput<T> = T extends readonly (infer E)[]
+	? { readonly [I in keyof T]: KindEnumText<T[I]> | Admit<T[I]> } | KindEnumText<E> | Admit<E>
 	: KindEnumText<T> | Admit<T>;
 
 /** A tree node with no typed field access — returned by `.children()`. */

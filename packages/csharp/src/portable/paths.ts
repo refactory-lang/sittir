@@ -469,6 +469,84 @@ const kinds0 = (kind: number): any => {
 			return false;
 	}
 };
+const kinds1 = (kind: number): any => {
+	switch (kind) {
+		case 1:
+		case 135:
+		case 140:
+		case 141:
+		case 210:
+		case 211:
+		case 212:
+		case 213:
+		case 214:
+		case 215:
+		case 216:
+		case 223:
+		case 224:
+		case 225:
+		case 226:
+		case 227:
+		case 232:
+		case 233:
+		case 328:
+		case 403:
+		case 404:
+		case 407:
+		case 408:
+		case 421:
+		case 423:
+		case 424:
+		case 425:
+		case 426:
+		case 427:
+		case 428:
+		case 432:
+		case 433:
+		case 434:
+		case 442:
+		case 444:
+		case 445:
+		case 446:
+		case 447:
+		case 450:
+		case 451:
+		case 452:
+		case 454:
+		case 455:
+		case 456:
+		case 457:
+		case 461:
+		case 463:
+		case 464:
+		case 467:
+		case 468:
+		case 469:
+		case 470:
+		case 471:
+		case 472:
+		case 473:
+		case 474:
+		case 475:
+		case 480:
+		case 483:
+		case 484:
+		case 491:
+		case 558:
+		case 559:
+		case 560:
+		case 561:
+		case 562:
+		case 563:
+		case 564:
+		case 565:
+		case 577:
+		case 578:
+			return true;
+		default:
+			return false;
+	}
+};
 const holds0 = (items: any) =>
 	items.some((item0: any) => valueKind(item0) === 544) &&
 	items
@@ -2424,9 +2502,9 @@ export const pathOf388 = (node: any): any => {
 };
 
 export const pathOf391 = (node: any): any => {
-	const node_label = storedSlotRead(node, 'label', '_label');
-	const node_label_items = presentItems(node_label);
-	const held0 = node_label_items.some((item0: any) => valueKind(item0) === 529);
+	const node_member = node.member();
+	const node_member_items = presentItems(node_member);
+	const held0 = node_member_items.some((item0: any) => kinds1(valueKind(item0)));
 	if (held0) return 'pattern.element.struct.field';
 	return undefined;
 };

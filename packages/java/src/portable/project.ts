@@ -2315,7 +2315,7 @@ const route93 = (node: any): any => {
 	const arguments0_0 = node_arguments;
 	const arguments_value = presentValue(arguments0_0);
 	const arguments_seated =
-		arguments_value === undefined ? undefined : slotValue(arguments_value, seat104, false, true, false);
+		arguments_value === undefined ? undefined : slotValue(arguments_value, seat104, true, true, false);
 	return arguments_seated;
 };
 const route94 = (node: any): any => {
@@ -2338,7 +2338,7 @@ const route96 = (node: any): any => {
 	const arguments0_0 = node_arguments;
 	const arguments_value = presentValue(arguments0_0);
 	const arguments_seated =
-		arguments_value === undefined ? undefined : slotValue(arguments_value, seat107, false, true, false);
+		arguments_value === undefined ? undefined : slotValue(arguments_value, seat107, true, true, false);
 	return arguments_seated;
 };
 const route97 = (node: any): any => {
@@ -2453,7 +2453,7 @@ const route110 = (node: any): any => {
 	const arguments0_0 = node_arguments;
 	const arguments_value = presentValue(arguments0_0);
 	const arguments_seated =
-		arguments_value === undefined ? undefined : slotValue(arguments_value, seat119, false, true, false);
+		arguments_value === undefined ? undefined : slotValue(arguments_value, seat119, true, true, false);
 	return arguments_seated;
 };
 const route111 = (node: any): any => {
@@ -14375,17 +14375,17 @@ const declaration_type_enum$246 = (
 			const members_i0 = members_flat && members_p0 ? read(members_s0, carried, 1) : undefined;
 			const members_i1 = members_flat && members_p1 ? read(members_s1, carried, 1) : undefined;
 			const members_flatItems = [members_i0 ?? [], members_i1 ?? []].flat();
-			return members_seated === undefined
-				? {}
-				: {
-						members: members_flat
-							? members_flatItems
-							: members_at === 0
+			return {
+				members: members_flat
+					? members_flatItems
+					: members_seated === undefined
+						? []
+						: members_at === 0
+							? read(members_seated, carried, 1)
+							: members_at === 1
 								? read(members_seated, carried, 1)
-								: members_at === 1
-									? read(members_seated, carried, 1)
-									: undefined
-					};
+								: undefined
+			};
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
@@ -14496,17 +14496,17 @@ const declaration_type_enum_private$246 = (
 			const members_i0 = members_flat && members_p0 ? read(members_s0, carried, 1) : undefined;
 			const members_i1 = members_flat && members_p1 ? read(members_s1, carried, 1) : undefined;
 			const members_flatItems = [members_i0 ?? [], members_i1 ?? []].flat();
-			return members_seated === undefined
-				? {}
-				: {
-						members: members_flat
-							? members_flatItems
-							: members_at === 0
+			return {
+				members: members_flat
+					? members_flatItems
+					: members_seated === undefined
+						? []
+						: members_at === 0
+							? read(members_seated, carried, 1)
+							: members_at === 1
 								? read(members_seated, carried, 1)
-								: members_at === 1
-									? read(members_seated, carried, 1)
-									: undefined
-					};
+								: undefined
+			};
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
@@ -14617,17 +14617,17 @@ const declaration_type_enum_protected$246 = (
 			const members_i0 = members_flat && members_p0 ? read(members_s0, carried, 1) : undefined;
 			const members_i1 = members_flat && members_p1 ? read(members_s1, carried, 1) : undefined;
 			const members_flatItems = [members_i0 ?? [], members_i1 ?? []].flat();
-			return members_seated === undefined
-				? {}
-				: {
-						members: members_flat
-							? members_flatItems
-							: members_at === 0
+			return {
+				members: members_flat
+					? members_flatItems
+					: members_seated === undefined
+						? []
+						: members_at === 0
+							? read(members_seated, carried, 1)
+							: members_at === 1
 								? read(members_seated, carried, 1)
-								: members_at === 1
-									? read(members_seated, carried, 1)
-									: undefined
-					};
+								: undefined
+			};
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
@@ -14738,17 +14738,17 @@ const declaration_type_enum_public$246 = (
 			const members_i0 = members_flat && members_p0 ? read(members_s0, carried, 1) : undefined;
 			const members_i1 = members_flat && members_p1 ? read(members_s1, carried, 1) : undefined;
 			const members_flatItems = [members_i0 ?? [], members_i1 ?? []].flat();
-			return members_seated === undefined
-				? {}
-				: {
-						members: members_flat
-							? members_flatItems
-							: members_at === 0
+			return {
+				members: members_flat
+					? members_flatItems
+					: members_seated === undefined
+						? []
+						: members_at === 0
+							? read(members_seated, carried, 1)
+							: members_at === 1
 								? read(members_seated, carried, 1)
-								: members_at === 1
-									? read(members_seated, carried, 1)
-									: undefined
-					};
+								: undefined
+			};
 		})(),
 		attributes: attributes_seated === undefined ? [] : read(attributes_seated, carried, 1)
 	};
@@ -16139,7 +16139,7 @@ const expression_call$187 = (
 	const structure0 = {
 		$path: 'expression.call',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
@@ -16160,7 +16160,7 @@ const expression_call$329 = (
 		$path: 'expression.call',
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1),
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) })
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1)
 	};
 	return structure0;
 };
@@ -16232,7 +16232,7 @@ const expression_call_member$187 = (
 	const structure0 = {
 		$path: 'expression.call.member',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) }),
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1)
 	};
 	return structure0;
@@ -16253,7 +16253,7 @@ const expression_call_member$330 = (
 	const structure0 = {
 		$path: 'expression.call.member',
 		...(callee_seated === undefined ? {} : { callee: read(callee_seated, carried, 1) }),
-		...(arguments_seated === undefined ? {} : { arguments: read(arguments_seated, carried, 1) }),
+		arguments: arguments_seated === undefined ? [] : read(arguments_seated, carried, 1),
 		typeArguments: typeArguments_seated === undefined ? [] : read(typeArguments_seated, carried, 1)
 	};
 	return structure0;

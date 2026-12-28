@@ -1046,9 +1046,9 @@
 (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern) @arguments))
 (recursive_pattern property_pattern_clause: (property_pattern_clause (subpatterns item: (_) @fields)))
 (recursive_pattern variable_designation: (_) @name)
-((subpattern (subpattern_arm)) @pattern.element.struct.field)
-(subpattern (subpattern_arm member: (_) @member))
-(subpattern (subpattern_arm) pattern: (_) @pattern)
+((subpattern member: (_)) @pattern.element.struct.field)
+(subpattern member: (_) @member)
+(subpattern member: (_) pattern: (_) @pattern)
 (subpattern pattern: (_) @element)
 (list_pattern) @pattern.expression.collection.list
 (list_pattern elements: (list_pattern_elements item: (_) @elements))

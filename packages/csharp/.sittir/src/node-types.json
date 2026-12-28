@@ -9596,12 +9596,16 @@
     "type": "subpattern",
     "named": true,
     "fields": {
-      "label": {
+      "member": {
         "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "subpattern_arm",
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -9612,26 +9616,6 @@
         "types": [
           {
             "type": "pattern",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "subpattern_arm",
-    "named": true,
-    "fields": {
-      "member": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "expression",
-            "named": true
-          },
-          {
-            "type": "identifier",
             "named": true
           }
         ]

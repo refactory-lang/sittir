@@ -481,7 +481,6 @@ export default grammar(enrich(base), wire({
 		type_parameter_declaration: { 'name:': orPredeclared },
 		variadic_parameter_declaration: { 'name:': orPredeclared },
 		parameter_declaration: { 'name:': orPredeclared },
-		field_declaration_named: { 'name:': orPredeclared },
 		assignment_statement: { 0: variant('plain', { default: true }), 1: variant('compound') },
 		call_expression: { 0: variant('allocation'), 1: variant('call', { default: true }) },
 		channel_type: [
@@ -503,7 +502,7 @@ export default grammar(enrich(base), wire({
 		},
 		expression_case: { 'value:': field('labels'), 'statement_list:': field('statements') },
 		field_declaration: { '0/0': variant('named', { default: true }), '0/1': variant('embedded') },
-		field_declaration_named: [{ 'tag:/0': stringForms }, { 'tag:/0/(raw_string_literal)': arm.default }],
+		field_declaration_named: [{ 'name:': orPredeclared, 'tag:/0': stringForms }, { 'tag:/0/(raw_string_literal)': arm.default }],
 		field_declaration_embedded: [{
 			'0/0': blank(),
 			'0/1': ($, original) => {

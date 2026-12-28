@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "da9883611a78af163cea32e5bf8e0264e8f16c7d279154e857c26dcb9f2dac85",
-		"wasm": "b15dbb561dd271a0ad3c8e0b22786e44f331516222b37f41c19da3d7f2a3c0e3"
+		"source": "b5ba90f1b556443ec0bd8fb2146894fbe4187bcf7ea9c6d8f5caf9d7a2a5dec6",
+		"wasm": "bbce18f468e1762ca256c551480c83d86eebf44453205125a1463650ef537308"
 	},
-	"inputs": "3ea958935e6653228800cd8e4aa09c730851168e5f2ac710602503d08ff03b1f",
+	"inputs": "44a5c268bc3194ee4c0dac133ba025b9728339bbbeb12ce87d4834cd114e9ea0",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven","ends":"+-"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven","ends":"+-"},
@@ -256,6 +256,7 @@
 		"_scoped_base_type",
 		"_select_or_group_clause",
 		"_struct_declaration_initializer",
+		"_subpattern_optional1",
 		"_unary_operand",
 		"amp",
 		"and_pattern",
@@ -332,7 +333,6 @@
 		"spread_element",
 		"star",
 		"subpattern",
-		"subpattern_arm",
 		"subpatterns",
 		"switch_expression_arm",
 		"switch_expression_arms",

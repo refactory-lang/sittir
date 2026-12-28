@@ -20328,13 +20328,13 @@ export interface RustMap extends V.GrammarMap {
 				| 'u8'
 				| 'usize';
 			readonly $forms:
-				| V.Form<'name', 'attributes' | 'type'>
+				| V.Form<'name', 'type', { readonly attributes?: readonly [] }>
 				| V.Form<'name' | 'type'>
 				| V.Form<'attributes' | 'type', 'name'>;
 			readonly $arms: {
 				readonly attributed_parameter$449: V.Form<'attributes' | 'type', 'name'>;
 				readonly attributed_parameter: V.Form<'attributes' | 'type', 'name'>;
-				readonly closure_parameter: V.Form<'name', 'attributes' | 'type'>;
+				readonly closure_parameter: V.Form<'name', 'type', { readonly attributes?: readonly [] }>;
 				readonly parameter: V.Form<
 					'name',
 					never,

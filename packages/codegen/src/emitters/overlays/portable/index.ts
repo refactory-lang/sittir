@@ -228,10 +228,10 @@ function unreadSlots({ vocabulary }: GrammarInput, { readEntries }: GrammarRoute
 		entries.flatMap((entry) => {
 			const { vocab, claim, slots, emptySlots = [] } = entry;
 			if (textKind(vocabulary, vocab)) return [];
-			const present = slotsTestedPresent(entry);
+			const present = new Set([...slotsTestedPresent(entry), ...emptySlots]);
 			const read = slotNames(slots).union(new Set(emptySlots));
 			const arms = (table.paths[vocab]?.arms ?? []).filter((arm) => arm.kind === typeOf(kind));
-			const unread = [...vocabulary.slots(vocab)].filter(([slot, facts]) => !facts.optional && !slot.startsWith('$') && (!read.has(slot) || (!facts.modifier && facts.arity !== 'list' && !present.has(slot) && arms.some((arm) => !alwaysReads(arm, slot)))));
+			const unread = [...vocabulary.slots(vocab)].filter(([slot, facts]) => !facts.optional && !slot.startsWith('$') && (!read.has(slot) || (!facts.modifier && !present.has(slot) && arms.some((arm) => !alwaysReads(arm, slot)))));
 			return unread.map(([slot]): PickDiagnostic => ({ code: 'portable-slot-unread', path: vocab, kinds: [kind], slot, line: claim.line }));
 		})
 	);

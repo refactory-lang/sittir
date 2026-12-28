@@ -9308,11 +9308,33 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "label",
+					"test": "member",
 					"body": [
 						{
-							"kind": "slot",
-							"name": "label"
+							"kind": "if",
+							"arms": [
+								{
+									"test": "member",
+									"body": [
+										{
+											"kind": "slot",
+											"name": "member"
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "seam",
+							"field": "colon_before"
+						},
+						{
+							"kind": "text",
+							"text": ":"
+						},
+						{
+							"kind": "seam",
+							"field": "colon_after"
 						}
 					]
 				}
@@ -9330,28 +9352,6 @@
 		{
 			"kind": "seam",
 			"field": "subpattern_after"
-		}
-	],
-	"subpattern_arm": [
-		{
-			"kind": "seam",
-			"field": "subpattern_arm_before"
-		},
-		{
-			"kind": "slot",
-			"name": "member"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_before"
-		},
-		{
-			"kind": "text",
-			"text": ":"
-		},
-		{
-			"kind": "seam",
-			"field": "subpattern_arm_after"
 		}
 	],
 	"subpatterns": [

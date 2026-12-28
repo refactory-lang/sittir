@@ -4,7 +4,7 @@ import { compileGrammar } from '../../compile.ts';
 import { loadGeneratedIdTables } from '../../generated-metadata.ts';
 import { grammarPackage } from '../../../grammars.ts';
 import { AbstractAssembledCompound, storageNodeOf } from '../node-map.ts';
-import { lexicalExtrasRun, lineBreakTerminated, lineTerminated, triviaKinds, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
+import { innerKinds, lexicalExtrasRun, lineBreakTerminated, lineTerminated, renderedInnerGap, triviaKinds, whitespaceTrivia, whitespaceTriviaKinds } from '../trivia.ts';
 import { assertWhitespaceAdmitted } from '../../assemble.ts';
 import { evaluateTempGrammar } from '../../../__tests__/helpers/temp-grammar.ts';
 import type { NodeMap } from '../../types.ts';
@@ -25,12 +25,17 @@ function nodeMapOf(grammar: string): Promise<NodeMap> {
 	return nodeMap;
 }
 
-beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm'].map(nodeMapOf)), 120_000);
+beforeAll(() => Promise.all(['rust', 'python', 'typescript', 'scm', 'csharp'].map(nodeMapOf)), 120_000);
 
 function innerGapsOf(nodeMap: NodeMap, kind: string, ctx: AdmitsOnlyTightCtx = {}): unknown {
 	const node = nodeMap.nodes.get(kind);
 	const storage = node === undefined ? undefined : storageNodeOf(node);
 	return storage instanceof AbstractAssembledCompound ? storage.innerGaps({ ...ctx, rules: nodeMap.normalizedRules }) : undefined;
+}
+
+function renderedInnerGapOf(nodeMap: NodeMap, kind: string): string | undefined {
+	const storage = storageNodeOf(nodeMap.nodes.get(kind)!);
+	return storage instanceof AbstractAssembledCompound ? renderedInnerGap(storage, { nodeMap }) : undefined;
 }
 
 function idOfText(rule: RenderRule | undefined, text: string): RuleId | undefined {
@@ -90,6 +95,16 @@ describe('trivia model facts', () => {
 			'comment_line',
 			'html_comment'
 		]);
+	});
+
+	it('renders the inner trivia of a node whose only children are the keywords of its flags beside them, and calls no such node empty', async () => {
+		const [csharp, rust] = [await nodeMapOf('csharp'), await nodeMapOf('rust')];
+		expect(renderedInnerGapOf(csharp, 'type_parameter_constraint_class')).toBe('nullable');
+		expect(renderedInnerGapOf(rust, 'variadic_parameter')).toBe('pattern');
+		expect(renderedInnerGapOf(rust, 'self_parameter')).toBeUndefined();
+		expect(renderedInnerGapOf(rust, 'block')).toBe('statements');
+		expect(innerKinds({ nodeMap: csharp }).has('type_parameter_constraint_class')).toBe(false);
+		expect(innerKinds({ nodeMap: rust }).has('variadic_parameter')).toBe(false);
 	});
 
 	it('keeps the extras as the rule list the grammar declares', async () => {

@@ -7734,18 +7734,8 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "FIELD",
-                "name": "label",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "subpattern_arm",
-                  "annotations": {
-                    "symbolSource": "group-lift"
-                  }
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
+                "type": "SYMBOL",
+                "name": "_subpattern_optional1"
               },
               {
                 "type": "BLANK"
@@ -15595,66 +15585,6 @@
         "hoisted": true
       }
     },
-    "subpattern_arm": {
-      "type": "PREC_RIGHT",
-      "value": 0,
-      "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "member",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "expression"
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              },
-              {
-                "type": "STRING",
-                "value": ":"
-              }
-            ],
-            "annotations": {
-              "variantOf": "subpattern_arm",
-              "definedBy": "enrich"
-            }
-          },
-          {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "member",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_identifier"
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              },
-              {
-                "type": "STRING",
-                "value": ":"
-              }
-            ],
-            "annotations": {
-              "variantOf": "subpattern_arm",
-              "definedBy": "enrich"
-            }
-          }
-        ]
-      },
-      "annotations": {
-        "hoisted": true
-      }
-    },
     "anonymous_object_member_declarator_arm": {
       "type": "SEQ",
       "members": [
@@ -16116,6 +16046,35 @@
           "annotations": {
             "fieldSource": "override"
           }
+        }
+      ]
+    },
+    "_subpattern_optional1": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "FIELD",
+          "name": "member",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_identifier"
+              }
+            ]
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ":"
         }
       ]
     },
@@ -19790,6 +19749,19 @@
       "_simple_name_expression"
     ],
     [
+      "_subpattern_optional1",
+      "_argument_name"
+    ],
+    [
+      "_subpattern_optional1",
+      "_simple_name_expression",
+      "_argument_name"
+    ],
+    [
+      "_subpattern_optional1",
+      "_simple_name_expression"
+    ],
+    [
       "_unary_operand",
       "conditional_access_expression_member",
       "conditional_access_expression_subscript"
@@ -19967,19 +19939,6 @@
     [
       "scoped_type",
       "_identifier"
-    ],
-    [
-      "subpattern_arm",
-      "_argument_name"
-    ],
-    [
-      "subpattern_arm",
-      "_simple_name_expression",
-      "_argument_name"
-    ],
-    [
-      "subpattern_arm",
-      "_simple_name_expression"
     ],
     [
       "tuple_element",

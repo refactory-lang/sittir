@@ -8,6 +8,7 @@ import { utilsEmitInput } from '../client-utils.ts';
 import type { StructureRow } from '@sittir/types';
 import { compoundStructureRow, listStructureRow } from '../factories.ts';
 import { collectKindEntries, type KindEnumEntry } from '../../compiler/model/kind-discriminant.ts';
+import { entriesOf } from './support/kind-entries.ts';
 
 describe('the structure table: what a built node of each kind must hold', () => {
 	let nodeMap: NodeMap;
@@ -112,6 +113,6 @@ describe('the structure table: what a built node of each kind must hold', () => 
 
 	it('carries the table into the language utils input by kind id', () => {
 		const row = { kind: 'probe', nonEmpty: [['_items', 'probe.items']] } satisfies StructureRow;
-		expect(utilsEmitInput({ grammar: 'python', nodeMap, structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
+		expect(utilsEmitInput({ grammar: 'python', nodeMap, kindEntries: entriesOf(nodeMap), structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
 	});
 });

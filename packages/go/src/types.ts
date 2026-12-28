@@ -1972,11 +1972,7 @@ export interface SourceFile {
 	};
 	readonly __slotHints__?: {
 		readonly package: SlotHint<T.PackageClause, true>;
-		readonly statements: SlotHint<
-			| Exclude<NonNullable<T.SourceFile.Config>['statements'], readonly unknown[]>
-			| ReturnType<T.SourceFile['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.SourceFile.Config>['statements'], true>;
 		readonly $placed: {
 			readonly package: PlacedHint<T.SourceFile.LooseConfig['package'], never, never>;
 			readonly statements: PlacedHint<T.SourceFile.LooseConfig['statements'], _N1, _N1>;
@@ -1986,9 +1982,7 @@ export interface SourceFile {
 		};
 	};
 	readonly package: () => PackageClause | undefined;
-	readonly statements: () =>
-		| NonEmptyArray<Statement | FunctionDeclaration | MethodDeclaration | ImportDeclaration>
-		| undefined;
+	readonly statements: () => readonly (Statement | FunctionDeclaration | MethodDeclaration | ImportDeclaration)[];
 }
 
 export interface PackageClause {
@@ -2094,10 +2088,7 @@ export interface ImportSpecList {
 		readonly import_specs: _N4;
 	};
 	readonly __slotHints__?: {
-		readonly importSpecs: SlotHint<
-			Exclude<NonNullable<T.ImportSpecs>, readonly unknown[]> | ReturnType<T.ImportSpecList['importSpecs']>,
-			true
-		>;
+		readonly importSpecs: SlotHint<NonNullable<T.ImportSpecs>, true>;
 		readonly $placed: {
 			readonly importSpecs: PlacedHint<T.ImportSpecList.LooseConfig['importSpecs'], never, never>;
 		};
@@ -2112,7 +2103,7 @@ export interface ImportSpecList {
 			readonly importSpecs: ListSlotHint<T.ImportSpecs.BuildArgs, true>;
 		};
 	};
-	readonly importSpecs: () => NonEmptyArray<ImportSpec> | undefined;
+	readonly importSpecs: () => readonly ImportSpec[];
 }
 
 export interface ConstDeclaration {
@@ -2182,10 +2173,7 @@ export interface VarSpecList {
 		readonly var_specs: _N7;
 	};
 	readonly __slotHints__?: {
-		readonly varSpecs: SlotHint<
-			Exclude<NonNullable<T.VarSpecs>, readonly unknown[]> | ReturnType<T.VarSpecList['varSpecs']>,
-			true
-		>;
+		readonly varSpecs: SlotHint<NonNullable<T.VarSpecs>, true>;
 		readonly $placed: {
 			readonly varSpecs: PlacedHint<T.VarSpecList.LooseConfig['varSpecs'], never, never>;
 		};
@@ -2200,7 +2188,7 @@ export interface VarSpecList {
 			readonly varSpecs: ListSlotHint<T.VarSpecs.BuildArgs, true>;
 		};
 	};
-	readonly varSpecs: () => NonEmptyArray<VarSpec> | undefined;
+	readonly varSpecs: () => readonly VarSpec[];
 }
 
 export interface FunctionDeclaration {
@@ -2211,7 +2199,7 @@ export interface FunctionDeclaration {
 	readonly _results?:
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -2247,7 +2235,7 @@ export interface FunctionDeclaration {
 		readonly results?:
 			| {
 					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+					readonly elements: () => readonly ParameterDeclaration[];
 			  }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
@@ -2263,7 +2251,7 @@ export interface FunctionDeclaration {
 						readonly _elements: ReturnType<
 							{
 								readonly $type: TSKindId.ParameterList;
-								readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+								readonly elements: () => readonly ParameterDeclaration[];
 							}['elements']
 						>;
 					},
@@ -2303,17 +2291,10 @@ export interface FunctionDeclaration {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.FunctionDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.FunctionDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.FunctionDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.FunctionDeclaration.Config>['parameters']>;
 		readonly results: SlotHint<
-			| {
-					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-			  }
+			| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
 					readonly names: () => readonly [];
@@ -2356,7 +2337,7 @@ export interface FunctionDeclaration {
 		};
 	};
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameterDeclaration> | undefined;
+	readonly typeParameters: () => readonly TypeParameterDeclaration[];
 	readonly parameters: () =>
 		| NonEmptyArray<ParameterDeclaration>
 		| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration]
@@ -2364,7 +2345,7 @@ export interface FunctionDeclaration {
 	readonly results: () =>
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -2379,7 +2360,7 @@ export interface MethodDeclaration {
 	readonly $type: TSKindId.MethodDeclaration;
 	readonly _receiver: {
 		readonly $type: TSKindId.ParameterList;
-		readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+		readonly elements: () => readonly ParameterDeclaration[];
 	};
 	readonly _name: Identifier;
 	readonly _type_parameters?: TypeParameterList;
@@ -2387,7 +2368,7 @@ export interface MethodDeclaration {
 	readonly _results?:
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -2414,7 +2395,7 @@ export interface MethodDeclaration {
 	readonly __wrapperHints__?: {
 		readonly receiver: {
 			readonly $type: TSKindId.ParameterList;
-			readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+			readonly elements: () => readonly ParameterDeclaration[];
 		};
 		readonly type_parameters: TypeParameterList;
 		readonly parameters: ParameterList;
@@ -2423,7 +2404,7 @@ export interface MethodDeclaration {
 		readonly receiver:
 			| {
 					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+					readonly elements: () => readonly ParameterDeclaration[];
 			  }
 			| {
 					readonly $type: TSKindId.ParameterListElements;
@@ -2440,7 +2421,7 @@ export interface MethodDeclaration {
 		readonly results?:
 			| {
 					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+					readonly elements: () => readonly ParameterDeclaration[];
 			  }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
@@ -2456,7 +2437,7 @@ export interface MethodDeclaration {
 						readonly _elements: ReturnType<
 							{
 								readonly $type: TSKindId.ParameterList;
-								readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+								readonly elements: () => readonly ParameterDeclaration[];
 							}['elements']
 						>;
 					},
@@ -2500,17 +2481,10 @@ export interface MethodDeclaration {
 	readonly __slotHints__?: {
 		readonly receiver: SlotHint<NonNullable<T.MethodDeclaration.Config>['receiver']>;
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.MethodDeclaration.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.MethodDeclaration['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['typeParameters'], true>;
 		readonly parameters: SlotHint<NonNullable<T.MethodDeclaration.Config>['parameters']>;
 		readonly results: SlotHint<
-			| {
-					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-			  }
+			| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
 					readonly names: () => readonly [];
@@ -2574,7 +2548,7 @@ export interface MethodDeclaration {
 	};
 	readonly receiver: () => readonly ParameterDeclaration[];
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameterDeclaration> | undefined;
+	readonly typeParameters: () => readonly TypeParameterDeclaration[];
 	readonly parameters: () =>
 		| NonEmptyArray<ParameterDeclaration>
 		| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration]
@@ -2582,7 +2556,7 @@ export interface MethodDeclaration {
 	readonly results: () =>
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -2700,10 +2674,7 @@ export interface ParameterList {
 		readonly elements: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.ParameterListElements>, readonly unknown[]> | ReturnType<T.ParameterList['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.ParameterListElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.ParameterList.LooseConfig['elements'], _N11, _N11>;
 		};
@@ -2720,7 +2691,7 @@ export interface ParameterList {
 	readonly elements: () =>
 		| NonEmptyArray<ParameterDeclaration>
 		| readonly [...ParameterDeclaration[], ParameterDeclaration | VariadicParameterDeclaration]
-		| undefined;
+		| readonly ParameterDeclaration[];
 }
 
 export interface ParameterDeclaration {
@@ -2918,11 +2889,7 @@ export interface TypeAlias {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.TypeAlias.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.TypeAlias['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.TypeAlias.Config>['typeParameters'], true>;
 		readonly value: SlotHint<NonNullable<T.TypeAlias.Config>['value']>;
 		readonly $placed: {
 			readonly typeParameters: PlacedHint<T.TypeAlias.LooseConfig['typeParameters'], never, never>;
@@ -2932,7 +2899,7 @@ export interface TypeAlias {
 		};
 	};
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameterDeclaration> | undefined;
+	readonly typeParameters: () => readonly TypeParameterDeclaration[];
 	readonly value: () => Type;
 }
 
@@ -3027,11 +2994,7 @@ export interface TypeSpec {
 	};
 	readonly __slotHints__?: {
 		readonly name: SlotHint<T.Identifier>;
-		readonly typeParameters: SlotHint<
-			| Exclude<NonNullable<T.TypeSpec.Config>['typeParameters'], readonly unknown[]>
-			| ReturnType<T.TypeSpec['typeParameters']>,
-			true
-		>;
+		readonly typeParameters: SlotHint<NonNullable<T.TypeSpec.Config>['typeParameters'], true>;
 		readonly value: SlotHint<NonNullable<T.TypeSpec.Config>['value']>;
 		readonly $placed: {
 			readonly typeParameters: PlacedHint<T.TypeSpec.LooseConfig['typeParameters'], never, never>;
@@ -3041,7 +3004,7 @@ export interface TypeSpec {
 		};
 	};
 	readonly name: () => Identifier;
-	readonly typeParameters: () => NonEmptyArray<TypeParameterDeclaration> | undefined;
+	readonly typeParameters: () => readonly TypeParameterDeclaration[];
 	readonly value: () => Type;
 }
 
@@ -3573,11 +3536,7 @@ export interface FieldDeclarationList {
 		readonly field_declarations: _N11;
 	};
 	readonly __slotHints__?: {
-		readonly fieldDeclarations: SlotHint<
-			| Exclude<NonNullable<T.FieldDeclarations>, readonly unknown[]>
-			| ReturnType<T.FieldDeclarationList['fieldDeclarations']>,
-			true
-		>;
+		readonly fieldDeclarations: SlotHint<NonNullable<T.FieldDeclarations>, true>;
 		readonly $placed: {
 			readonly fieldDeclarations: PlacedHint<T.FieldDeclarationList.LooseConfig['fieldDeclarations'], _N11, _N11>;
 		};
@@ -3592,7 +3551,7 @@ export interface FieldDeclarationList {
 			readonly fieldDeclarations: ListSlotHint<T.FieldDeclarations.BuildArgs, true>;
 		};
 	};
-	readonly fieldDeclarations: () => NonEmptyArray<FieldDeclaration> | undefined;
+	readonly fieldDeclarations: () => readonly FieldDeclaration[];
 }
 
 export interface InterfaceType {
@@ -3620,10 +3579,7 @@ export interface InterfaceType {
 		readonly interfaceElems: _W2;
 	};
 	readonly __slotHints__?: {
-		readonly interfaceElems: SlotHint<
-			Exclude<NonNullable<T.InterfaceElems>, readonly unknown[]> | ReturnType<T.InterfaceType['interfaceElems']>,
-			true
-		>;
+		readonly interfaceElems: SlotHint<NonNullable<T.InterfaceElems>, true>;
 		readonly $placed: {
 			readonly interfaceElems: PlacedHint<T.InterfaceType.LooseConfig['interfaceElems'], _N11, _N11>;
 		};
@@ -3638,7 +3594,7 @@ export interface InterfaceType {
 			readonly interfaceElems: ListSlotHint<T.InterfaceElems.BuildArgs, true>;
 		};
 	};
-	readonly interfaceElems: () => NonEmptyArray<MethodElem | TypeElem> | undefined;
+	readonly interfaceElems: () => readonly (MethodElem | TypeElem)[];
 }
 
 export interface MethodElem {
@@ -3648,7 +3604,7 @@ export interface MethodElem {
 	readonly _results?:
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -3678,7 +3634,7 @@ export interface MethodElem {
 		readonly results?:
 			| {
 					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+					readonly elements: () => readonly ParameterDeclaration[];
 			  }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
@@ -3694,7 +3650,7 @@ export interface MethodElem {
 						readonly _elements: ReturnType<
 							{
 								readonly $type: TSKindId.ParameterList;
-								readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+								readonly elements: () => readonly ParameterDeclaration[];
 							}['elements']
 						>;
 					},
@@ -3721,10 +3677,7 @@ export interface MethodElem {
 		readonly name: SlotHint<T.Identifier>;
 		readonly parameters: SlotHint<NonNullable<T.MethodElem.Config>['parameters']>;
 		readonly results: SlotHint<
-			| {
-					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-			  }
+			| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
 					readonly names: () => readonly [];
@@ -3769,7 +3722,7 @@ export interface MethodElem {
 	readonly results: () =>
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -3947,7 +3900,7 @@ export interface FunctionType {
 	readonly _results?:
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -3976,7 +3929,7 @@ export interface FunctionType {
 		readonly results?:
 			| {
 					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+					readonly elements: () => readonly ParameterDeclaration[];
 			  }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
@@ -3992,7 +3945,7 @@ export interface FunctionType {
 						readonly _elements: ReturnType<
 							{
 								readonly $type: TSKindId.ParameterList;
-								readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+								readonly elements: () => readonly ParameterDeclaration[];
 							}['elements']
 						>;
 					},
@@ -4015,10 +3968,7 @@ export interface FunctionType {
 	readonly __slotHints__?: {
 		readonly parameters: SlotHint<NonNullable<T.FunctionType.Config>['parameters']>;
 		readonly results: SlotHint<
-			| {
-					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-			  }
+			| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
 					readonly names: () => readonly [];
@@ -4062,7 +4012,7 @@ export interface FunctionType {
 	readonly results: () =>
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -4111,10 +4061,7 @@ export interface Block {
 		readonly statements: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<
-			Exclude<NonNullable<T.StatementList>, readonly unknown[]> | ReturnType<T.Block['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.StatementList>, true>;
 		readonly $placed: {
 			readonly statements: PlacedHint<T.Block.LooseConfig['statements'], _N1, _N1>;
 		};
@@ -4132,7 +4079,7 @@ export interface Block {
 	readonly statements: () =>
 		| NonEmptyArray<Statement>
 		| readonly [...Statement[], Statement | EmptyLabeledStatement]
-		| undefined;
+		| readonly Statement[];
 }
 
 export interface StatementList {
@@ -4456,10 +4403,7 @@ export interface ReturnStatement {
 		readonly values: _N12;
 	};
 	readonly __slotHints__?: {
-		readonly values: SlotHint<
-			Exclude<NonNullable<T.ExpressionList>, readonly unknown[]> | ReturnType<T.ReturnStatement['values']>,
-			true
-		>;
+		readonly values: SlotHint<NonNullable<T.ExpressionList>, true>;
 		readonly $placed: {
 			readonly values: PlacedHint<T.ReturnStatement.LooseConfig['values'], _N12, _N12>;
 		};
@@ -4467,7 +4411,7 @@ export interface ReturnStatement {
 			readonly values: ListSlotHint<T.ExpressionList.BuildArgs, true>;
 		};
 	};
-	readonly values: () => NonEmptyArray<Expression> | undefined;
+	readonly values: () => readonly Expression[];
 }
 
 export interface GoStatement {
@@ -4723,11 +4667,7 @@ export interface ExpressionCase {
 	};
 	readonly __slotHints__?: {
 		readonly labels: SlotHint<NonNullable<T.ExpressionCase.Config>['labels']>;
-		readonly statements: SlotHint<
-			| Exclude<NonNullable<T.ExpressionCase.Config>['statements'], readonly unknown[]>
-			| ReturnType<T.ExpressionCase['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.ExpressionCase.Config>['statements'], true>;
 		readonly $placed: {
 			readonly labels: PlacedHint<T.ExpressionCase.LooseConfig['labels'], _N12, _N12>;
 			readonly statements: PlacedHint<T.ExpressionCase.LooseConfig['statements'], _N1, _N1>;
@@ -4741,7 +4681,7 @@ export interface ExpressionCase {
 	readonly statements: () =>
 		| NonEmptyArray<Statement>
 		| readonly [...Statement[], Statement | EmptyLabeledStatement]
-		| undefined;
+		| readonly Statement[];
 }
 
 export interface DefaultCase {
@@ -4783,10 +4723,7 @@ export interface DefaultCase {
 		readonly statements: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<
-			Exclude<NonNullable<T.StatementList>, readonly unknown[]> | ReturnType<T.DefaultCase['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.StatementList>, true>;
 		readonly $placed: {
 			readonly statements: PlacedHint<T.DefaultCase.LooseConfig['statements'], _N1, _N1>;
 		};
@@ -4804,7 +4741,7 @@ export interface DefaultCase {
 	readonly statements: () =>
 		| NonEmptyArray<Statement>
 		| readonly [...Statement[], Statement | EmptyLabeledStatement]
-		| undefined;
+		| readonly Statement[];
 }
 
 export interface TypeSwitchStatement {
@@ -4941,10 +4878,7 @@ export interface TypeCase {
 			false,
 			true
 		>;
-		readonly statements: SlotHint<
-			Exclude<NonNullable<T.TypeCase.Config>['statements'], readonly unknown[]> | ReturnType<T.TypeCase['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.TypeCase.Config>['statements'], true>;
 		readonly $placed: {
 			readonly statements: PlacedHint<T.TypeCase.LooseConfig['statements'], _N1, _N1>;
 		};
@@ -4956,7 +4890,7 @@ export interface TypeCase {
 	readonly statements: () =>
 		| NonEmptyArray<Statement>
 		| readonly [...Statement[], Statement | EmptyLabeledStatement]
-		| undefined;
+		| readonly Statement[];
 }
 
 export interface SelectStatement {
@@ -5018,11 +4952,7 @@ export interface CommunicationCase {
 	};
 	readonly __slotHints__?: {
 		readonly communication: SlotHint<T.SendStatement | T.ReceiveStatement>;
-		readonly statements: SlotHint<
-			| Exclude<NonNullable<T.CommunicationCase.Config>['statements'], readonly unknown[]>
-			| ReturnType<T.CommunicationCase['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.CommunicationCase.Config>['statements'], true>;
 		readonly $placed: {
 			readonly communication: PlacedHint<T.CommunicationCase.LooseConfig['communication'], _N12, never>;
 			readonly statements: PlacedHint<T.CommunicationCase.LooseConfig['statements'], _N1, _N1>;
@@ -5035,7 +4965,7 @@ export interface CommunicationCase {
 	readonly statements: () =>
 		| NonEmptyArray<Statement>
 		| readonly [...Statement[], Statement | EmptyLabeledStatement]
-		| undefined;
+		| readonly Statement[];
 }
 
 export interface ParenthesizedExpression {
@@ -5150,10 +5080,7 @@ export interface ArgumentList {
 		readonly elements: _N12;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.ArgumentListElements>, readonly unknown[]> | ReturnType<T.ArgumentList['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.ArgumentListElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.ArgumentList.LooseConfig['elements'], _N12, _N12>;
 		};
@@ -5167,7 +5094,7 @@ export interface ArgumentList {
 			readonly elements: ListSlotHint<T.ArgumentListElements.BuildArgs, true>;
 		};
 	};
-	readonly elements: () => NonEmptyArray<Expression | VariadicArgument> | undefined;
+	readonly elements: () => readonly (Expression | VariadicArgument)[];
 }
 
 export interface SelectorExpression {
@@ -5582,10 +5509,7 @@ export interface LiteralValue {
 		readonly elements: _N12;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.LiteralValueElements>, readonly unknown[]> | ReturnType<T.LiteralValue['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.LiteralValueElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.LiteralValue.LooseConfig['elements'], _N12, _N12>;
 		};
@@ -5599,7 +5523,7 @@ export interface LiteralValue {
 			readonly elements: ListSlotHint<T.LiteralValueElements.BuildArgs, true>;
 		};
 	};
-	readonly elements: () => NonEmptyArray<LiteralElement | KeyedElement> | undefined;
+	readonly elements: () => readonly (LiteralElement | KeyedElement)[];
 }
 
 export interface LiteralElement {
@@ -5685,7 +5609,7 @@ export interface FuncLiteral {
 	readonly _results?:
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -5721,7 +5645,7 @@ export interface FuncLiteral {
 		readonly results?:
 			| {
 					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+					readonly elements: () => readonly ParameterDeclaration[];
 			  }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
@@ -5737,7 +5661,7 @@ export interface FuncLiteral {
 						readonly _elements: ReturnType<
 							{
 								readonly $type: TSKindId.ParameterList;
-								readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+								readonly elements: () => readonly ParameterDeclaration[];
 							}['elements']
 						>;
 					},
@@ -5776,10 +5700,7 @@ export interface FuncLiteral {
 	readonly __slotHints__?: {
 		readonly parameters: SlotHint<NonNullable<T.FuncLiteral.Config>['parameters']>;
 		readonly results: SlotHint<
-			| {
-					readonly $type: TSKindId.ParameterList;
-					readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-			  }
+			| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 			| {
 					readonly $type: TSKindId.ParameterDeclaration;
 					readonly names: () => readonly [];
@@ -5826,7 +5747,7 @@ export interface FuncLiteral {
 	readonly results: () =>
 		| {
 				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<ParameterDeclaration> | undefined;
+				readonly elements: () => readonly ParameterDeclaration[];
 		  }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
@@ -6471,10 +6392,7 @@ export interface ConstSpecList {
 		readonly const_specs: _N29;
 	};
 	readonly __slotHints__?: {
-		readonly constSpecs: SlotHint<
-			Exclude<NonNullable<T.ConstSpecs>, readonly unknown[]> | ReturnType<T.ConstSpecList['constSpecs']>,
-			true
-		>;
+		readonly constSpecs: SlotHint<NonNullable<T.ConstSpecs>, true>;
 		readonly $placed: {
 			readonly constSpecs: PlacedHint<T.ConstSpecList.LooseConfig['constSpecs'], never, never>;
 		};
@@ -6489,7 +6407,7 @@ export interface ConstSpecList {
 			readonly constSpecs: ListSlotHint<T.ConstSpecs.BuildArgs, true>;
 		};
 	};
-	readonly constSpecs: () => NonEmptyArray<ConstSpec> | undefined;
+	readonly constSpecs: () => readonly ConstSpec[];
 }
 
 export interface ConstSpecs {
@@ -6563,10 +6481,7 @@ export interface TypeSpecList {
 		readonly type_specs: _N30;
 	};
 	readonly __slotHints__?: {
-		readonly typeSpecs: SlotHint<
-			Exclude<NonNullable<T.TypeSpecs>, readonly unknown[]> | ReturnType<T.TypeSpecList['typeSpecs']>,
-			true
-		>;
+		readonly typeSpecs: SlotHint<NonNullable<T.TypeSpecs>, true>;
 		readonly $placed: {
 			readonly typeSpecs: PlacedHint<T.TypeSpecList.LooseConfig['typeSpecs'], never, never>;
 		};
@@ -6581,7 +6496,7 @@ export interface TypeSpecList {
 			readonly typeSpecs: ListSlotHint<T.TypeSpecs.BuildArgs, true>;
 		};
 	};
-	readonly typeSpecs: () => NonEmptyArray<TypeSpec | TypeAlias> | undefined;
+	readonly typeSpecs: () => readonly (TypeSpec | TypeAlias)[];
 }
 
 export interface TypeSpecs {
@@ -8346,10 +8261,7 @@ export interface VarSpecTyped {
 	readonly __slotHints__?: {
 		readonly names: SlotHint<NonEmptyArray<T.Identifier>, false, true>;
 		readonly type: SlotHint<NonNullable<T.VarSpecTyped.Config>['type']>;
-		readonly values: SlotHint<
-			Exclude<NonNullable<T.VarSpecTyped.Config>['values'], readonly unknown[]> | ReturnType<T.VarSpecTyped['values']>,
-			true
-		>;
+		readonly values: SlotHint<NonNullable<T.VarSpecTyped.Config>['values'], true>;
 		readonly $placed: {
 			readonly values: PlacedHint<T.VarSpecTyped.LooseConfig['values'], _N12, _N12>;
 		};
@@ -8359,7 +8271,7 @@ export interface VarSpecTyped {
 	};
 	readonly names: () => NonEmptyArray<Identifier>;
 	readonly type: () => Type;
-	readonly values: () => NonEmptyArray<Expression> | undefined;
+	readonly values: () => readonly Expression[];
 }
 
 export interface VarSpecInferred {
@@ -8427,10 +8339,7 @@ export interface ElidedLiteralValue {
 		readonly elements: _N12;
 	};
 	readonly __slotHints__?: {
-		readonly elements: SlotHint<
-			Exclude<NonNullable<T.LiteralValueElements>, readonly unknown[]> | ReturnType<T.ElidedLiteralValue['elements']>,
-			true
-		>;
+		readonly elements: SlotHint<NonNullable<T.LiteralValueElements>, true>;
 		readonly $placed: {
 			readonly elements: PlacedHint<T.ElidedLiteralValue.LooseConfig['elements'], _N12, _N12>;
 		};
@@ -8444,7 +8353,7 @@ export interface ElidedLiteralValue {
 			readonly elements: ListSlotHint<T.LiteralValueElements.BuildArgs, true>;
 		};
 	};
-	readonly elements: () => NonEmptyArray<LiteralElement | KeyedElement> | undefined;
+	readonly elements: () => readonly (LiteralElement | KeyedElement)[];
 }
 
 export interface ReceiveStatementAssign {
@@ -8569,10 +8478,7 @@ export interface DefaultCommunicationCase {
 		readonly statements: _N1;
 	};
 	readonly __slotHints__?: {
-		readonly statements: SlotHint<
-			Exclude<NonNullable<T.StatementList>, readonly unknown[]> | ReturnType<T.DefaultCommunicationCase['statements']>,
-			true
-		>;
+		readonly statements: SlotHint<NonNullable<T.StatementList>, true>;
 		readonly $placed: {
 			readonly statements: PlacedHint<T.DefaultCommunicationCase.LooseConfig['statements'], _N1, _N1>;
 		};
@@ -8590,7 +8496,7 @@ export interface DefaultCommunicationCase {
 	readonly statements: () =>
 		| NonEmptyArray<Statement>
 		| readonly [...Statement[], Statement | EmptyLabeledStatement]
-		| undefined;
+		| readonly Statement[];
 }
 
 export interface TypeElemUnion {
@@ -15964,7 +15870,11 @@ export namespace ImportSpecList {
 	}
 	export type Loose = LooseFor<TSKindId.ImportSpecList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportSpecList>;
-	export type BuildArgs = [value?: Admit<T.ImportSpecs>] | T.ImportSpecs.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ImportSpecs>]
+		| T.ImportSpecs.BuildArgs
+		| Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>[]
+		| [elements: ListItems<Admit<T.ImportSpec | T.InterpretedStringLiteral | T.RawStringLiteral>[]>];
 	export type LooseArgs = [value?: T.ImportSpecList.Loose] | T.ImportSpecs.LooseArgs;
 	export type Kind = TSKindId.ImportSpecList;
 }
@@ -16021,7 +15931,11 @@ export namespace VarSpecList {
 	}
 	export type Loose = LooseFor<TSKindId.VarSpecList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.VarSpecList>;
-	export type BuildArgs = [value?: Admit<T.VarSpecs>] | T.VarSpecs.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.VarSpecs>]
+		| T.VarSpecs.BuildArgs
+		| Admit<T.VarSpec>[]
+		| [elements: ListItems<Admit<T.VarSpec>[]>];
 	export type LooseArgs = [value?: T.VarSpecList.Loose] | T.VarSpecs.LooseArgs;
 	export type Kind = TSKindId.VarSpecList;
 }
@@ -16121,7 +16035,19 @@ export namespace ParameterList {
 	}
 	export type Loose = LooseFor<TSKindId.ParameterList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ParameterList>;
-	export type BuildArgs = [value?: Admit<T.ParameterListElements>] | T.ParameterListElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ParameterListElements>]
+		| T.ParameterListElements.BuildArgs
+		| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+		| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
+		| Admit<T.ParameterDeclaration>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.ParameterDeclaration>, ...Admit<T.ParameterDeclaration>[]]
+					| [...Admit<T.ParameterDeclaration>[], Admit<T.ParameterDeclaration | T.VariadicParameterDeclaration>]
+					| Admit<T.ParameterDeclaration>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.ParameterList.Loose] | T.ParameterListElements.LooseArgs;
 	export type Kind = TSKindId.ParameterList;
 }
@@ -16425,7 +16351,11 @@ export namespace StructType {
 	}
 	export type Loose = LooseFor<TSKindId.StructType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.StructType>;
-	export type BuildArgs = [value?: Admit<T.FieldDeclarationList>] | T.FieldDeclarationList.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.FieldDeclarationList>]
+		| T.FieldDeclarationList.BuildArgs
+		| Admit<T.FieldDeclaration>[]
+		| [elements: ListItems<Admit<T.FieldDeclaration>[]>];
 	export type LooseArgs = [value?: T.StructType.Loose] | T.FieldDeclarationList.LooseArgs;
 	export type Kind = TSKindId.StructType;
 }
@@ -16464,7 +16394,11 @@ export namespace FieldDeclarationList {
 	}
 	export type Loose = LooseFor<TSKindId.FieldDeclarationList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.FieldDeclarationList>;
-	export type BuildArgs = [value?: Admit<T.FieldDeclarations>] | T.FieldDeclarations.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.FieldDeclarations>]
+		| T.FieldDeclarations.BuildArgs
+		| Admit<T.FieldDeclaration>[]
+		| [elements: ListItems<Admit<T.FieldDeclaration>[]>];
 	export type LooseArgs = [value?: T.FieldDeclarationList.Loose] | T.FieldDeclarations.LooseArgs;
 	export type Kind = TSKindId.FieldDeclarationList;
 }
@@ -16483,7 +16417,11 @@ export namespace InterfaceType {
 	}
 	export type Loose = LooseFor<TSKindId.InterfaceType>;
 	export type LooseConfig = LooseConfigFor<TSKindId.InterfaceType>;
-	export type BuildArgs = [value?: Admit<T.InterfaceElems>] | T.InterfaceElems.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.InterfaceElems>]
+		| T.InterfaceElems.BuildArgs
+		| Admit<T.MethodElem | T.TypeElem>[]
+		| [elements: ListItems<Admit<T.MethodElem | T.TypeElem>[]>];
 	export type LooseArgs = [value?: T.InterfaceType.Loose] | T.InterfaceElems.LooseArgs;
 	export type Kind = TSKindId.InterfaceType;
 }
@@ -16578,7 +16516,19 @@ export namespace Block {
 	}
 	export type Loose = LooseFor<TSKindId.Block>;
 	export type LooseConfig = LooseConfigFor<TSKindId.Block>;
-	export type BuildArgs = [value?: Admit<T.StatementList>] | T.StatementList.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StatementList>]
+		| T.StatementList.BuildArgs
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.Block.Loose] | T.StatementList.LooseArgs;
 	export type Kind = TSKindId.Block;
 }
@@ -17031,7 +16981,11 @@ export namespace ReturnStatement {
 	}
 	export type Loose = LooseFor<TSKindId.ReturnStatement>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ReturnStatement>;
-	export type BuildArgs = [value?: Admit<T.ExpressionList>] | T.ExpressionList.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ExpressionList>]
+		| T.ExpressionList.BuildArgs
+		| Admit<T.Expression>[]
+		| [elements: ListItems<Admit<T.Expression>[]>];
 	export type LooseArgs = [value?: T.ReturnStatement.Loose] | T.ExpressionList.LooseArgs;
 	export type Kind = TSKindId.ReturnStatement;
 }
@@ -17165,7 +17119,19 @@ export namespace DefaultCase {
 	}
 	export type Loose = LooseFor<TSKindId.DefaultCase>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DefaultCase>;
-	export type BuildArgs = [value?: Admit<T.StatementList>] | T.StatementList.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StatementList>]
+		| T.StatementList.BuildArgs
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.DefaultCase.Loose] | T.StatementList.LooseArgs;
 	export type Kind = TSKindId.DefaultCase;
 }
@@ -17349,7 +17315,11 @@ export namespace ArgumentList {
 	}
 	export type Loose = LooseFor<TSKindId.ArgumentList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ArgumentList>;
-	export type BuildArgs = [value?: Admit<T.ArgumentListElements>] | T.ArgumentListElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ArgumentListElements>]
+		| T.ArgumentListElements.BuildArgs
+		| Admit<T.Expression | T.VariadicArgument>[]
+		| [elements: ListItems<Admit<T.Expression | T.VariadicArgument>[]>];
 	export type LooseArgs = [value?: T.ArgumentList.Loose] | T.ArgumentListElements.LooseArgs;
 	export type Kind = TSKindId.ArgumentList;
 }
@@ -17504,7 +17474,11 @@ export namespace LiteralValue {
 	}
 	export type Loose = LooseFor<TSKindId.LiteralValue>;
 	export type LooseConfig = LooseConfigFor<TSKindId.LiteralValue>;
-	export type BuildArgs = [value?: Admit<T.LiteralValueElements>] | T.LiteralValueElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.LiteralValueElements>]
+		| T.LiteralValueElements.BuildArgs
+		| Admit<T.LiteralElement | T.KeyedElement>[]
+		| [elements: ListItems<Admit<T.LiteralElement | T.KeyedElement>[]>];
 	export type LooseArgs = [value?: T.LiteralValue.Loose] | T.LiteralValueElements.LooseArgs;
 	export type Kind = TSKindId.LiteralValue;
 }
@@ -18721,7 +18695,11 @@ export namespace ConstSpecList {
 	}
 	export type Loose = LooseFor<TSKindId.ConstSpecList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ConstSpecList>;
-	export type BuildArgs = [value?: Admit<T.ConstSpecs>] | T.ConstSpecs.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.ConstSpecs>]
+		| T.ConstSpecs.BuildArgs
+		| Admit<T.ConstSpec>[]
+		| [elements: ListItems<Admit<T.ConstSpec>[]>];
 	export type LooseArgs = [value?: T.ConstSpecList.Loose] | T.ConstSpecs.LooseArgs;
 	export type Kind = TSKindId.ConstSpecList;
 }
@@ -18896,7 +18874,11 @@ export namespace TypeSpecList {
 	}
 	export type Loose = LooseFor<TSKindId.TypeSpecList>;
 	export type LooseConfig = LooseConfigFor<TSKindId.TypeSpecList>;
-	export type BuildArgs = [value?: Admit<T.TypeSpecs>] | T.TypeSpecs.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.TypeSpecs>]
+		| T.TypeSpecs.BuildArgs
+		| Admit<T.TypeSpec | T.TypeAlias>[]
+		| [elements: ListItems<Admit<T.TypeSpec | T.TypeAlias>[]>];
 	export type LooseArgs = [value?: T.TypeSpecList.Loose] | T.TypeSpecs.LooseArgs;
 	export type Kind = TSKindId.TypeSpecList;
 }
@@ -19649,7 +19631,19 @@ export namespace ForStatementBare {
 	}
 	export type Loose = LooseFor<TSKindId.ForStatementBare>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ForStatementBare>;
-	export type BuildArgs = [value?: Admit<T.Block>] | T.Block.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.Block>]
+		| T.Block.BuildArgs
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.ForStatementBare.Loose] | T.Block.LooseArgs;
 	export type Kind = TSKindId.ForStatementBare;
 }
@@ -20586,7 +20580,11 @@ export namespace ElidedLiteralValue {
 	}
 	export type Loose = LooseFor<TSKindId.ElidedLiteralValue>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ElidedLiteralValue>;
-	export type BuildArgs = [value?: Admit<T.LiteralValueElements>] | T.LiteralValueElements.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.LiteralValueElements>]
+		| T.LiteralValueElements.BuildArgs
+		| Admit<T.LiteralElement | T.KeyedElement>[]
+		| [elements: ListItems<Admit<T.LiteralElement | T.KeyedElement>[]>];
 	export type LooseArgs = [value?: T.ElidedLiteralValue.Loose] | T.LiteralValueElements.LooseArgs;
 	export type Kind = TSKindId.ElidedLiteralValue;
 }
@@ -20646,7 +20644,19 @@ export namespace DefaultCommunicationCase {
 	}
 	export type Loose = LooseFor<TSKindId.DefaultCommunicationCase>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DefaultCommunicationCase>;
-	export type BuildArgs = [value?: Admit<T.StatementList>] | T.StatementList.BuildArgs;
+	export type BuildArgs =
+		| [value?: Admit<T.StatementList>]
+		| T.StatementList.BuildArgs
+		| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+		| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+		| Admit<T.Statement>[]
+		| [
+				elements: Readonly<
+					| [Admit<T.Statement>, ...Admit<T.Statement>[]]
+					| [...Admit<T.Statement>[], Admit<T.Statement | T.EmptyLabeledStatement>]
+					| Admit<T.Statement>[]
+				>
+		  ];
 	export type LooseArgs = [value?: T.DefaultCommunicationCase.Loose] | T.StatementList.LooseArgs;
 	export type Kind = TSKindId.DefaultCommunicationCase;
 }
@@ -21208,7 +21218,7 @@ export type InnerTrivia<N> = GrammarInnerTrivia<N, GoTypeMap['trivia']>;
 
 export interface EmptyImportSpecList extends ImportSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly importSpecs: ImportSpecList.Bound['importSpecs'] & (() => undefined);
+	readonly importSpecs: ImportSpecList.Bound['importSpecs'] & (() => readonly []);
 }
 
 export namespace EmptyImportSpecList {
@@ -21219,7 +21229,7 @@ export namespace EmptyImportSpecList {
 
 export interface EmptyVarSpecList extends VarSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly varSpecs: VarSpecList.Bound['varSpecs'] & (() => undefined);
+	readonly varSpecs: VarSpecList.Bound['varSpecs'] & (() => readonly []);
 }
 
 export namespace EmptyVarSpecList {
@@ -21230,7 +21240,7 @@ export namespace EmptyVarSpecList {
 
 export interface EmptyParameterList extends ParameterList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: ParameterList.Bound['elements'] & (() => undefined);
+	readonly elements: ParameterList.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyParameterList {
@@ -21241,7 +21251,7 @@ export namespace EmptyParameterList {
 
 export interface EmptyFieldDeclarationList extends FieldDeclarationList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly fieldDeclarations: FieldDeclarationList.Bound['fieldDeclarations'] & (() => undefined);
+	readonly fieldDeclarations: FieldDeclarationList.Bound['fieldDeclarations'] & (() => readonly []);
 }
 
 export namespace EmptyFieldDeclarationList {
@@ -21252,7 +21262,7 @@ export namespace EmptyFieldDeclarationList {
 
 export interface EmptyInterfaceType extends InterfaceType.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly interfaceElems: InterfaceType.Bound['interfaceElems'] & (() => undefined);
+	readonly interfaceElems: InterfaceType.Bound['interfaceElems'] & (() => readonly []);
 }
 
 export namespace EmptyInterfaceType {
@@ -21263,7 +21273,7 @@ export namespace EmptyInterfaceType {
 
 export interface EmptyBlock extends Block.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly statements: Block.Bound['statements'] & (() => undefined);
+	readonly statements: Block.Bound['statements'] & (() => readonly []);
 }
 
 export namespace EmptyBlock {
@@ -21322,7 +21332,7 @@ export namespace EmptySpecialArgumentList {
 
 export interface EmptyArgumentList extends ArgumentList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: ArgumentList.Bound['elements'] & (() => undefined);
+	readonly elements: ArgumentList.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyArgumentList {
@@ -21333,7 +21343,7 @@ export namespace EmptyArgumentList {
 
 export interface EmptyLiteralValue extends LiteralValue.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: LiteralValue.Bound['elements'] & (() => undefined);
+	readonly elements: LiteralValue.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyLiteralValue {
@@ -21344,7 +21354,7 @@ export namespace EmptyLiteralValue {
 
 export interface EmptyConstSpecList extends ConstSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly constSpecs: ConstSpecList.Bound['constSpecs'] & (() => undefined);
+	readonly constSpecs: ConstSpecList.Bound['constSpecs'] & (() => readonly []);
 }
 
 export namespace EmptyConstSpecList {
@@ -21355,7 +21365,7 @@ export namespace EmptyConstSpecList {
 
 export interface EmptyTypeSpecList extends TypeSpecList.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly typeSpecs: TypeSpecList.Bound['typeSpecs'] & (() => undefined);
+	readonly typeSpecs: TypeSpecList.Bound['typeSpecs'] & (() => readonly []);
 }
 
 export namespace EmptyTypeSpecList {
@@ -21366,7 +21376,7 @@ export namespace EmptyTypeSpecList {
 
 export interface EmptyElidedLiteralValue extends ElidedLiteralValue.Bound {
 	readonly $trivia: TriviaSetterOf<this> & InnerTrivia<this>;
-	readonly elements: ElidedLiteralValue.Bound['elements'] & (() => undefined);
+	readonly elements: ElidedLiteralValue.Bound['elements'] & (() => readonly []);
 }
 
 export namespace EmptyElidedLiteralValue {

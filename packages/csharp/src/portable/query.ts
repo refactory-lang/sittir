@@ -1608,7 +1608,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.variable.constant':
 			return { kinds: [378], reads: reads341 };
 		case 'element':
-			return { kinds: [289, 460, 466, 530, 550] };
+			return { kinds: [289, 460, 466, 529, 550] };
 		case 'element.ordering':
 			return { kinds: [550] };
 		case 'element.ordering.ascending':
@@ -1616,7 +1616,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'element.ordering.descending':
 			return { kinds: [550], reads: reads343 };
 		case 'element.pair':
-			return { kinds: [530] };
+			return { kinds: [529] };
 		case 'element.predicate':
 			return { kinds: [289] };
 		case 'element.spread':
@@ -2636,7 +2636,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 			case 415:
 			case 428:
 			case 466:
-			case 530:
+			case 529:
 			case 539:
 			case 540:
 			case 541:
@@ -2969,7 +2969,7 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 				}
 			case 391:
 				switch (slot) {
-					case 'label':
+					case 'member':
 						return slot2(modifier);
 					default:
 						return undefined;
@@ -3218,13 +3218,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 					case 'accessors':
 						return slot8(modifier);
 					case 'value':
-						return slot2(modifier);
-					default:
-						return undefined;
-				}
-			case 529:
-				switch (slot) {
-					case 'member':
 						return slot2(modifier);
 					default:
 						return undefined;
@@ -3650,17 +3643,6 @@ export const querySlotModifiers: QuerySlotModifiers = Object.freeze({
 						return false;
 				}
 			case 'key':
-				switch (modifier) {
-					case 'async':
-					case 'optionalChain':
-					case 'prefix':
-					case 'raw':
-					case 'static':
-						return true;
-					default:
-						return false;
-				}
-			case 'label':
 				switch (modifier) {
 					case 'async':
 					case 'optionalChain':

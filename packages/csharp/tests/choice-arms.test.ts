@@ -13,12 +13,12 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { verifyStructure: 'runtime', nodeStorage: 'object' }))
 };
 
-describe.each(Object.entries(engines))("a subpattern's label, in %s storage", (_, engine) => {
+describe.each(Object.entries(engines))("a subpattern's member, in %s storage", (_, engine) => {
 	it('is a name or an expression, each built back from its parse', () => {
 		const parsed = engine.parse('var b = x is { P: 1, Q.R: 2 };\n');
 		const read = [...parsed.$query().$descendants.ofType(engine.kinds.Subpattern)] as unknown as Read[];
 		const build = engine.build.subpattern as unknown as Build;
-		expect(read.map((subpattern) => tokens(build({ label: subpattern.label!(), pattern: subpattern.pattern!() })))).toEqual(['P:1', 'Q.R:2']);
+		expect(read.map((subpattern) => tokens(build({ member: subpattern.member!(), pattern: subpattern.pattern!() })))).toEqual(['P:1', 'Q.R:2']);
 	});
 });
 

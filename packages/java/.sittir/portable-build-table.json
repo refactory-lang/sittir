@@ -43331,6 +43331,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [
@@ -43572,6 +43573,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [
@@ -44499,6 +44501,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [
@@ -44755,6 +44758,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [

@@ -132,6 +132,7 @@ export type { FormatSpecifiers } from './string-interpolation/format-specifiers/
 export type { FormatStrings } from './string-interpolation/format-strings/index.ts';
 export type { FromImports } from './modules/from-imports/index.ts';
 export type { FunctionAttributes } from './attributes/function-attributes/index.ts';
+export type { FunctionExpressionParameters } from './function-expressions/function-expression-parameters/index.ts';
 export type { FunctionExpressions } from './function-expressions/index.ts';
 export type { FunctionPointerTypes } from './type-annotations/function-pointer-types/index.ts';
 export type { FunctionReceivers } from './explicit-receivers/function-receivers/index.ts';

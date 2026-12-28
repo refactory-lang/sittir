@@ -3943,22 +3943,6 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.CallingConventionArm;
 	};
-	subpatternArm<
-		T extends
-			| {
-					readonly $type: number;
-			  }
-			| number
-	>(
-		v: T
-	): v is Extract<
-		T,
-		{
-			readonly $type: number;
-		}
-	> & {
-		readonly $type: TSKindId.SubpatternArm;
-	};
 	anonymousObjectMemberDeclaratorArm<
 		T extends
 			| {
@@ -8088,7 +8072,6 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_CollectionElements_guard = _g(TSKindId.CollectionElements);
 	const _kind_Expressions_guard = _g(TSKindId.Expressions);
 	const _kind_WithInitializers_guard = _g(TSKindId.WithInitializers);
-	const _kind_SubpatternArm_guard = _g(TSKindId.SubpatternArm);
 	const _kind_AnonymousObjectMemberDeclaratorArm_guard = _g(TSKindId.AnonymousObjectMemberDeclaratorArm);
 	const _kind_SlicePattern_guard = _g(TSKindId.SlicePattern);
 	const _kind_NamedArgument_guard = _g(TSKindId.NamedArgument);
@@ -8534,7 +8517,6 @@ export function guardsWith(test: KindTest): IsGuards {
 		preprocPragmaArm2: _kind_PreprocPragmaArm2_guard,
 		propertyDeclarationArm: _kind_PropertyDeclarationArm_guard,
 		callingConventionArm: _kind_CallingConventionArm_guard,
-		subpatternArm: _kind_SubpatternArm_guard,
 		anonymousObjectMemberDeclaratorArm: _kind_AnonymousObjectMemberDeclaratorArm_guard,
 		slicePattern: _kind_SlicePattern_guard,
 		namedArgument: _kind_NamedArgument_guard,

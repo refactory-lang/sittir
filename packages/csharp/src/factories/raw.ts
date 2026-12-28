@@ -555,9 +555,6 @@ export const buildPropertyDeclarationArm = /* @__PURE__ */ dispatched(
 export const buildCallingConventionArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildCallingConventionArm ?? O.buildCallingConventionArm
 );
-export const buildSubpatternArm = /* @__PURE__ */ dispatched(
-	() => records()?.buildSubpatternArm ?? O.buildSubpatternArm
-);
 export const buildAnonymousObjectMemberDeclaratorArm = /* @__PURE__ */ dispatched(
 	() => records()?.buildAnonymousObjectMemberDeclaratorArm ?? O.buildAnonymousObjectMemberDeclaratorArm
 );

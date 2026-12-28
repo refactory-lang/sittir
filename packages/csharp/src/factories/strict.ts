@@ -224,7 +224,6 @@ export {
 	buildPreprocPragmaArm2,
 	buildPropertyDeclarationArm,
 	buildCallingConventionArm,
-	buildSubpatternArm,
 	buildAnonymousObjectMemberDeclaratorArm,
 	buildDefaultSwitchLabel,
 	buildSlicePattern,
@@ -319,11 +318,6 @@ export const recursivePattern$seated: Seat<
 	T.RecursivePattern.BuildArgs,
 	ReturnType<typeof F.buildRecursivePattern>
 > = K.recursivePattern$branch(F.buildRecursivePattern);
-
-export const subpattern$seated: Seat<
-	T.Subpattern.BuildArgs,
-	ReturnType<typeof F.buildSubpattern>
-> = K.subpattern$flatten$label(F.buildSubpattern, F.buildSubpatternArm);
 
 export const switchExpression$seated: Seat<
 	T.SwitchExpression.BuildArgs,

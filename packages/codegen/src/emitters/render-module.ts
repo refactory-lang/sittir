@@ -157,7 +157,7 @@ import type { Rule } from '@sittir/model/rule';
 import type { KindEntryLike } from '@sittir/model/symbol-table';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';
-import { continuationTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
+import { continuationTriviaKinds, renderedInnerGap, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
 import { RESERVED_SUPERTYPE_ENUM_NAMES, classifySlotForEmit, supertypeNodeKinds } from '../compiler/model/slot-kinds.ts';
 import { RUST_KEYWORDS, rustFieldIdent, rustTypeIdent } from '../util/rust-identifier.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
@@ -784,6 +784,7 @@ function renderTypedBranchFn(
 	for (const flank of doubledFlanks(struct.body)) {
 		throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
 	}
+	const innerGap = nodeStorage instanceof AbstractAssembledCompound ? renderedInnerGap(nodeStorage, { nodeMap, ...(joins.tight === undefined ? {} : { tight: joins.tight }) }) : undefined;
 	const written = renderStatements(struct.body, {
 		field: rustFieldIdent,
 		optional: (name) => isOptionalField(struct, name),
@@ -802,7 +803,7 @@ function renderTypedBranchFn(
 			const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 			return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 		},
-		innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
+		innerGap: (name) => innerGap === name
 	});
 	return { kind: 'render', ...renderFunctionOf(node), views, body: [...written, ...joinsNextStatements(joins, node.kind)] };
 }

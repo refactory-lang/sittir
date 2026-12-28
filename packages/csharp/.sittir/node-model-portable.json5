@@ -38853,7 +38853,77 @@
               "plan": {
                 "op": "is",
                 "types": [
-                  529
+                  451,
+                  452,
+                  450,
+                  423,
+                  403,
+                  432,
+                  404,
+                  484,
+                  140,
+                  141,
+                  425,
+                  225,
+                  224,
+                  226,
+                  227,
+                  223,
+                  426,
+                  457,
+                  577,
+                  578,
+                  421,
+                  463,
+                  434,
+                  328,
+                  1,
+                  454,
+                  455,
+                  456,
+                  461,
+                  212,
+                  210,
+                  211,
+                  560,
+                  558,
+                  559,
+                  427,
+                  424,
+                  447,
+                  469,
+                  442,
+                  135,
+                  444,
+                  445,
+                  446,
+                  407,
+                  562,
+                  561,
+                  563,
+                  565,
+                  564,
+                  491,
+                  408,
+                  474,
+                  483,
+                  214,
+                  213,
+                  215,
+                  216,
+                  470,
+                  471,
+                  472,
+                  467,
+                  473,
+                  480,
+                  428,
+                  433,
+                  475,
+                  468,
+                  233,
+                  232,
+                  464
                 ],
                 "slots": {
                   "391": 0
@@ -38865,6 +38935,17 @@
       ],
       "slots": [
         {
+          "name": "member",
+          "route": "slot",
+          "slot": "member",
+          "path": [
+            {
+              "owner": "subpattern",
+              "slot": "member"
+            }
+          ]
+        },
+        {
           "name": "pattern",
           "route": "slot",
           "slot": "pattern",
@@ -38872,31 +38953,6 @@
             {
               "owner": "subpattern",
               "slot": "pattern"
-            }
-          ]
-        },
-        {
-          "name": "member",
-          "route": "nested",
-          "via": [
-            {
-              "field": null,
-              "kind": "subpattern_arm",
-              "after": null,
-              "anchor": null
-            }
-          ],
-          "parent": "subpattern_arm",
-          "slot": "member",
-          "multiple": false,
-          "path": [
-            {
-              "owner": "subpattern",
-              "slot": "label"
-            },
-            {
-              "owner": "subpattern_arm",
-              "slot": "member"
             }
           ]
         }

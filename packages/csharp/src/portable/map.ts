@@ -95474,8 +95474,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'expression.update.increment'>
 				| V.Read<CsharpMap, 'expression.with'>
 				| V.Read<CsharpMap, 'identifier'>
-				| V.Text<CsharpMap, 'identifier.receiver'>
-				| V.Text<CsharpMap, 'identifier.super'>
 				| V.Read<CsharpMap, 'literal.boolean.false'>
 				| V.Read<CsharpMap, 'literal.boolean.true'>
 				| V.Read<CsharpMap, 'literal.character'>
@@ -95498,9 +95496,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'literal.string.raw'>
 				| V.Read<CsharpMap, 'literal.string.verbatim'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
-				| 'base'
 				| 'false'
-				| 'this'
 				| 'true'
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed

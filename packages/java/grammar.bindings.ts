@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '2f4aeef5be64f038e8c8f7cafc164e9494461f3946c4efaf919837d563eef78d';
+export const hash = '93b5069568c5223cadbdbb4e506055410808aa59d72d4c7cf4ea79765892ff80';
 
 export const renames = {
 	program: 'file',

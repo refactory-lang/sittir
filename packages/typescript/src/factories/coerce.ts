@@ -1711,8 +1711,30 @@ function _resolve21(v: unknown, where: string): any {
 			return F.place26(_number(v, where));
 		case 'boolean':
 			return F.place26(v ? TSKindId.True : TSKindId.False);
+		case 'string':
+			switch (v) {
+				case 'this':
+					return coerceToTypeAnnotation(v as never);
+				case 'true':
+					return coerceToTypeAnnotation(v as never);
+				case 'false':
+					return coerceToTypeAnnotation(v as never);
+				case 'null':
+					return coerceToTypeAnnotation(v as never);
+				case 'undefined':
+					return coerceToTypeAnnotation(v as never);
+			}
+			if (_lexed_number_hex(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (_lexed_number_float_point(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (_lexed_number_float_leading_point(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (_lexed_number_float_scientific(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (F._leafRe_buildNumberDecimal.test(v)) return coerceToTypeAnnotation(v as never);
+			if (_lexed_number_binary(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (_lexed_number_octal(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToTypeAnnotation(v as never);
+			break;
 		case 'object':
-			if (Array.isArray(v)) break;
+			if (Array.isArray(v)) return coerceToTypeAnnotation(v as never);
 			if ('$type' in v) {
 				const tagged = _tagged40(v, where);
 				if (tagged !== undefined) return F.place26(tagged);

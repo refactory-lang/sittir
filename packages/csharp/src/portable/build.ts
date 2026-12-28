@@ -12573,6 +12573,458 @@ type _I63 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation.nullable'];
 type _I64 =
+	| 'false'
+	| 'true'
+	| Text<CsharpMap, 'identifier'>
+	| false
+	| number
+	| true
+	| ArmInput<BuildInput<CsharpMap, 'expression.assignment'>, expression_assignment$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.assignment', 'assignment'>, expression_assignment$Slots>
+	| CsharpMap['nodes']['expression.assignment']
+	| ArmInput<BuildInput<CsharpMap, 'expression.assignment.compound.add'>, expression_assignment_compound_add$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.add', 'compound.add'>,
+			expression_assignment_compound_add$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.add']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.bitwise_and', 'bitwise_and'>,
+			expression_assignment_compound_bitwise_and$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.bitwise_and']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.bitwise_or', 'bitwise_or'>,
+			expression_assignment_compound_bitwise_or$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.bitwise_or']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.bitwise_xor', 'bitwise_xor'>,
+			expression_assignment_compound_bitwise_xor$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.bitwise_xor']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.coalesce', 'compound.coalesce'>,
+			expression_assignment_compound_coalesce$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.coalesce']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.divide', 'compound.divide'>,
+			expression_assignment_compound_divide$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.divide']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.modulo', 'compound.modulo'>,
+			expression_assignment_compound_modulo$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.modulo']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.multiply', 'compound.multiply'>,
+			expression_assignment_compound_multiply$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.multiply']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.shift_left', 'shift_left'>,
+			expression_assignment_compound_shift_left$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.shift_left']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.shift_right', 'shift_right'>,
+			expression_assignment_compound_shift_right$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.shift_right']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.shift_right_unsigned', 'shift_right_unsigned'>,
+			expression_assignment_compound_shift_right_unsigned$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.shift_right_unsigned']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.assignment.compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.assignment.compound.subtract', 'compound.subtract'>,
+			expression_assignment_compound_subtract$Slots
+	  >
+	| CsharpMap['nodes']['expression.assignment.compound.subtract']
+	| ArmInput<BuildInput<CsharpMap, 'expression.await'>, expression_await$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.await', 'await'>, expression_await$Slots>
+	| CsharpMap['nodes']['expression.await']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.arithmetic.add'>, expression_binary_arithmetic_add$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.arithmetic.add', 'arithmetic.add'>,
+			expression_binary_arithmetic_add$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.arithmetic.add']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.arithmetic.divide'>, expression_binary_arithmetic_divide$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.arithmetic.divide', 'arithmetic.divide'>,
+			expression_binary_arithmetic_divide$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.arithmetic.divide']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.arithmetic.modulo'>, expression_binary_arithmetic_modulo$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.arithmetic.modulo', 'arithmetic.modulo'>,
+			expression_binary_arithmetic_modulo$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.arithmetic.modulo']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.arithmetic.multiply', 'arithmetic.multiply'>,
+			expression_binary_arithmetic_multiply$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.arithmetic.multiply']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.arithmetic.subtract', 'arithmetic.subtract'>,
+			expression_binary_arithmetic_subtract$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.arithmetic.subtract']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.bitwise.and', 'bitwise.and'>, expression_binary_bitwise_and$Slots>
+	| CsharpMap['nodes']['expression.binary.bitwise.and']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.bitwise.or', 'bitwise.or'>, expression_binary_bitwise_or$Slots>
+	| CsharpMap['nodes']['expression.binary.bitwise.or']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.bitwise.xor'>, expression_binary_bitwise_xor$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.bitwise.xor', 'xor'>, expression_binary_bitwise_xor$Slots>
+	| CsharpMap['nodes']['expression.binary.bitwise.xor']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.coalesce'>, expression_binary_coalesce$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.coalesce', 'binary.coalesce'>, expression_binary_coalesce$Slots>
+	| CsharpMap['nodes']['expression.binary.coalesce']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.comparison.equal'>, expression_binary_comparison_equal$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.comparison.equal', 'equal'>,
+			expression_binary_comparison_equal$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.comparison.equal']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.comparison.greater'>, expression_binary_comparison_greater$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.comparison.greater', 'greater'>,
+			expression_binary_comparison_greater$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.comparison.greater']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.comparison.greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.comparison.greater_equal', 'greater_equal'>,
+			expression_binary_comparison_greater_equal$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.comparison.greater_equal']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.comparison.less'>, expression_binary_comparison_less$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.comparison.less', 'less'>, expression_binary_comparison_less$Slots>
+	| CsharpMap['nodes']['expression.binary.comparison.less']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.comparison.less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.comparison.less_equal', 'less_equal'>,
+			expression_binary_comparison_less_equal$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.comparison.less_equal']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.comparison.not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.comparison.not_equal', 'not_equal'>,
+			expression_binary_comparison_not_equal$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.comparison.not_equal']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.logical.and'>, expression_binary_logical_and$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.logical.and', 'logical.and'>, expression_binary_logical_and$Slots>
+	| CsharpMap['nodes']['expression.binary.logical.and']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.logical.or'>, expression_binary_logical_or$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.logical.or', 'logical.or'>, expression_binary_logical_or$Slots>
+	| CsharpMap['nodes']['expression.binary.logical.or']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.membership.instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.membership.instanceof', 'instanceof'>,
+			expression_binary_membership_instanceof$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.membership.instanceof']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.shift.left'>, expression_binary_shift_left$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.shift.left', 'left'>, expression_binary_shift_left$Slots>
+	| CsharpMap['nodes']['expression.binary.shift.left']
+	| ArmInput<BuildInput<CsharpMap, 'expression.binary.shift.right'>, expression_binary_shift_right$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.binary.shift.right', 'right'>, expression_binary_shift_right$Slots>
+	| CsharpMap['nodes']['expression.binary.shift.right']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.binary.shift.right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.binary.shift.right_unsigned', 'right_unsigned'>,
+			expression_binary_shift_right_unsigned$Slots
+	  >
+	| CsharpMap['nodes']['expression.binary.shift.right_unsigned']
+	| ArmInput<BuildInput<CsharpMap, 'expression.call', 'invocation_expression'>, expression_call$427$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.call', 'call', 'invocation_expression'>, expression_call$427$Slots>
+	| CsharpMap['nodes']['expression.call']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.call.construct', 'object_creation_expression'>,
+			expression_call_construct$444$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.call.construct', 'construct', 'object_creation_expression'>,
+			expression_call_construct$444$Slots
+	  >
+	| CsharpMap['nodes']['expression.call.construct']
+	| ArmInput<BuildInput<CsharpMap, 'expression.call.construct.inferred'>, expression_call_construct_inferred$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.call.construct.inferred', 'construct.inferred'>,
+			expression_call_construct_inferred$Slots
+	  >
+	| CsharpMap['nodes']['expression.call.construct.inferred']
+	| ArmInput<BuildInput<CsharpMap, 'expression.call.member'>, expression_call_member$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.call.member', 'call.member'>, expression_call_member$Slots>
+	| CsharpMap['nodes']['expression.call.member']
+	| ArmInput<BuildInput<CsharpMap, 'expression.cast'>, expression_cast$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.cast', 'cast'>, expression_cast$Slots>
+	| CsharpMap['nodes']['expression.cast']
+	| ArmInput<BuildInput<CsharpMap, 'expression.cast.conditional'>, expression_cast_conditional$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.cast.conditional', 'cast.conditional'>, expression_cast_conditional$Slots>
+	| CsharpMap['nodes']['expression.cast.conditional']
+	| ArmInput<BuildInput<CsharpMap, 'expression.cast.non_null'>, expression_cast_non_null$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.cast.non_null', 'non_null'>, expression_cast_non_null$Slots>
+	| CsharpMap['nodes']['expression.cast.non_null']
+	| ArmInput<BuildInput<CsharpMap, 'expression.checked'>, expression_checked$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.checked', 'checked'>, expression_checked$Slots>
+	| CsharpMap['nodes']['expression.checked']
+	| ArmInput<BuildInput<CsharpMap, 'expression.collection.list'>, expression_collection_list$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.collection.list', 'list'>, expression_collection_list$Slots>
+	| CsharpMap['nodes']['expression.collection.list']
+	| ArmInput<BuildInput<CsharpMap, 'expression.collection.list.bare'>, expression_collection_list_bare$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.collection.list.bare', 'bare'>, expression_collection_list_bare$Slots>
+	| CsharpMap['nodes']['expression.collection.list.bare']
+	| ArmInput<BuildInput<CsharpMap, 'expression.collection.list.inferred'>, expression_collection_list_inferred$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.collection.list.inferred', 'list.inferred'>,
+			expression_collection_list_inferred$Slots
+	  >
+	| CsharpMap['nodes']['expression.collection.list.inferred']
+	| ArmInput<
+			BuildInput<CsharpMap, 'expression.collection.list.stack_allocated'>,
+			expression_collection_list_stack_allocated$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'expression.collection.list.stack_allocated', 'stack_allocated'>,
+			expression_collection_list_stack_allocated$Slots
+	  >
+	| CsharpMap['nodes']['expression.collection.list.stack_allocated']
+	| ArmInput<BuildInput<CsharpMap, 'expression.collection.object'>, expression_collection_object$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.collection.object', 'object'>, expression_collection_object$Slots>
+	| CsharpMap['nodes']['expression.collection.object']
+	| ArmInput<BuildInput<CsharpMap, 'expression.collection.tuple'>, expression_collection_tuple$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.collection.tuple', 'tuple'>, expression_collection_tuple$Slots>
+	| CsharpMap['nodes']['expression.collection.tuple']
+	| ArmInput<BuildInput<CsharpMap, 'expression.comprehension.query'>, expression_comprehension_query$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.comprehension.query', 'query'>, expression_comprehension_query$Slots>
+	| CsharpMap['nodes']['expression.comprehension.query']
+	| ArmInput<BuildInput<CsharpMap, 'expression.conditional'>, expression_conditional$Slots>
+	| CsharpMap['nodes']['expression.conditional']
+	| ArmInput<BuildInput<CsharpMap, 'expression.function'>, expression_function$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.function', 'function'>, expression_function$Slots>
+	| CsharpMap['nodes']['expression.function']
+	| ArmInput<BuildInput<CsharpMap, 'expression.lambda'>, expression_lambda$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
+	| CsharpMap['nodes']['expression.lambda']
+	| ArmInput<BuildInput<CsharpMap, 'expression.makeref'>, expression_makeref$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.makeref', 'makeref'>, expression_makeref$Slots>
+	| CsharpMap['nodes']['expression.makeref']
+	| ArmInput<BuildInput<CsharpMap, 'expression.member'>, expression_member$Slots>
+	| CsharpMap['nodes']['expression.member']
+	| ArmInput<BuildInput<CsharpMap, 'expression.member.pointer'>, expression_member_pointer$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.member.pointer', 'pointer'>, expression_member_pointer$Slots>
+	| CsharpMap['nodes']['expression.member.pointer']
+	| ArmInput<BuildInput<CsharpMap, 'expression.parenthesized'>, expression_parenthesized$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.parenthesized', 'parenthesized'>, expression_parenthesized$Slots>
+	| CsharpMap['nodes']['expression.parenthesized']
+	| ArmInput<BuildInput<CsharpMap, 'expression.range.exclusive'>, expression_range_exclusive$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.range.exclusive', 'exclusive'>, expression_range_exclusive$Slots>
+	| CsharpMap['nodes']['expression.range.exclusive']
+	| ArmInput<BuildInput<CsharpMap, 'expression.reference'>, expression_reference$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.reference', 'reference'>, expression_reference$Slots>
+	| CsharpMap['nodes']['expression.reference']
+	| ArmInput<BuildInput<CsharpMap, 'expression.reftype'>, expression_reftype$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.reftype', 'reftype'>, expression_reftype$Slots>
+	| CsharpMap['nodes']['expression.reftype']
+	| ArmInput<BuildInput<CsharpMap, 'expression.refvalue'>, expression_refvalue$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.refvalue', 'refvalue'>, expression_refvalue$Slots>
+	| CsharpMap['nodes']['expression.refvalue']
+	| ArmInput<BuildInput<CsharpMap, 'expression.subscript'>, expression_subscript$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.subscript', 'subscript'>, expression_subscript$Slots>
+	| CsharpMap['nodes']['expression.subscript']
+	| ArmInput<BuildInput<CsharpMap, 'expression.switch'>, expression_switch$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.switch', 'switch'>, expression_switch$Slots>
+	| CsharpMap['nodes']['expression.switch']
+	| ArmInput<BuildInput<CsharpMap, 'expression.throw'>, expression_throw$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.throw', 'throw'>, expression_throw$Slots>
+	| CsharpMap['nodes']['expression.throw']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.bitwise_not', 'bitwise_not'>, expression_unary_bitwise_not$Slots>
+	| CsharpMap['nodes']['expression.unary.bitwise_not']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.deref'>, expression_unary_deref$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.deref', 'deref'>, expression_unary_deref$Slots>
+	| CsharpMap['nodes']['expression.unary.deref']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.from_end'>, expression_unary_from_end$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.from_end', 'from_end'>, expression_unary_from_end$Slots>
+	| CsharpMap['nodes']['expression.unary.from_end']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.negation'>, expression_unary_negation$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.negation', 'negation'>, expression_unary_negation$Slots>
+	| CsharpMap['nodes']['expression.unary.negation']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.not'>, expression_unary_not$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.not', 'not'>, expression_unary_not$Slots>
+	| CsharpMap['nodes']['expression.unary.not']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.plus'>, expression_unary_plus$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.plus', 'plus'>, expression_unary_plus$Slots>
+	| CsharpMap['nodes']['expression.unary.plus']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unary.sizeof'>, expression_unary_sizeof$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unary.sizeof', 'sizeof'>, expression_unary_sizeof$Slots>
+	| CsharpMap['nodes']['expression.unary.sizeof']
+	| ArmInput<BuildInput<CsharpMap, 'expression.unchecked'>, expression_unchecked$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.unchecked', 'unchecked'>, expression_unchecked$Slots>
+	| CsharpMap['nodes']['expression.unchecked']
+	| ArmInput<BuildInput<CsharpMap, 'expression.update.decrement'>, expression_update_decrement$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.update.decrement', 'decrement'>, expression_update_decrement$Slots>
+	| CsharpMap['nodes']['expression.update.decrement']
+	| ArmInput<BuildInput<CsharpMap, 'expression.update.increment'>, expression_update_increment$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.update.increment', 'increment'>, expression_update_increment$Slots>
+	| CsharpMap['nodes']['expression.update.increment']
+	| ArmInput<BuildInput<CsharpMap, 'expression.with'>, expression_with$Slots>
+	| ArmInput<TailInput<CsharpMap, 'expression.with', 'with'>, expression_with$Slots>
+	| CsharpMap['nodes']['expression.with']
+	| BuildInput<CsharpMap, 'identifier'>
+	| CsharpMap['nodes']['identifier']
+	| BuildInput<CsharpMap, 'literal.boolean.false'>
+	| TailInput<CsharpMap, 'literal.boolean.false', 'false'>
+	| CsharpMap['nodes']['literal.boolean.false']
+	| BuildInput<CsharpMap, 'literal.boolean.true'>
+	| TailInput<CsharpMap, 'literal.boolean.true', 'true'>
+	| CsharpMap['nodes']['literal.boolean.true']
+	| BuildInput<CsharpMap, 'literal.character'>
+	| TailInput<CsharpMap, 'literal.character', 'character'>
+	| CsharpMap['nodes']['literal.character']
+	| ArmInput<BuildInput<CsharpMap, 'literal.class'>, literal_class$Slots>
+	| ArmInput<TailInput<CsharpMap, 'literal.class', 'class'>, literal_class$Slots>
+	| CsharpMap['nodes']['literal.class']
+	| ArmInput<BuildInput<CsharpMap, 'literal.default'>, literal_default$Slots>
+	| ArmInput<TailInput<CsharpMap, 'literal.default', 'default'>, literal_default$Slots>
+	| CsharpMap['nodes']['literal.default']
+	| BuildInput<CsharpMap, 'literal.null'>
+	| TailInput<CsharpMap, 'literal.null', 'null'>
+	| CsharpMap['nodes']['literal.null']
+	| BuildInput<CsharpMap, 'literal.number.float'>
+	| TailInput<CsharpMap, 'literal.number.float', 'float'>
+	| CsharpMap['nodes']['literal.number.float']
+	| BuildInput<CsharpMap, 'literal.number.float.leading_point'>
+	| TailInput<CsharpMap, 'literal.number.float.leading_point', 'leading_point'>
+	| CsharpMap['nodes']['literal.number.float.leading_point']
+	| BuildInput<CsharpMap, 'literal.number.float.scientific'>
+	| TailInput<CsharpMap, 'literal.number.float.scientific', 'scientific'>
+	| CsharpMap['nodes']['literal.number.float.scientific']
+	| BuildInput<CsharpMap, 'literal.number.integer'>
+	| TailInput<CsharpMap, 'literal.number.integer', 'integer'>
+	| CsharpMap['nodes']['literal.number.integer']
+	| BuildInput<CsharpMap, 'literal.number.integer.binary'>
+	| TailInput<CsharpMap, 'literal.number.integer.binary', 'binary'>
+	| CsharpMap['nodes']['literal.number.integer.binary']
+	| BuildInput<CsharpMap, 'literal.number.integer.hex'>
+	| TailInput<CsharpMap, 'literal.number.integer.hex', 'hex'>
+	| CsharpMap['nodes']['literal.number.integer.hex']
+	| BuildInput<CsharpMap, 'literal.string'>
+	| TailInput<CsharpMap, 'literal.string', 'string'>
+	| CsharpMap['nodes']['literal.string']
+	| BuildInput<CsharpMap, 'literal.string.bytes'>
+	| TailInput<CsharpMap, 'literal.string.bytes', 'bytes'>
+	| CsharpMap['nodes']['literal.string.bytes']
+	| BuildInput<CsharpMap, 'literal.string.bytes.raw'>
+	| TailInput<CsharpMap, 'literal.string.bytes.raw', 'bytes.raw'>
+	| CsharpMap['nodes']['literal.string.bytes.raw']
+	| BuildInput<CsharpMap, 'literal.string.bytes.verbatim'>
+	| TailInput<CsharpMap, 'literal.string.bytes.verbatim', 'bytes.verbatim'>
+	| CsharpMap['nodes']['literal.string.bytes.verbatim']
+	| ArmInput<BuildInput<CsharpMap, 'literal.string.interpolated'>, literal_string_interpolated$Slots>
+	| ArmInput<TailInput<CsharpMap, 'literal.string.interpolated', 'interpolated'>, literal_string_interpolated$Slots>
+	| CsharpMap['nodes']['literal.string.interpolated']
+	| ArmInput<BuildInput<CsharpMap, 'literal.string.interpolated.raw'>, literal_string_interpolated_raw$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'literal.string.interpolated.raw', 'interpolated.raw'>,
+			literal_string_interpolated_raw$Slots
+	  >
+	| CsharpMap['nodes']['literal.string.interpolated.raw']
+	| ArmInput<BuildInput<CsharpMap, 'literal.string.interpolated.verbatim'>, literal_string_interpolated_verbatim$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'literal.string.interpolated.verbatim', 'interpolated.verbatim'>,
+			literal_string_interpolated_verbatim$Slots
+	  >
+	| CsharpMap['nodes']['literal.string.interpolated.verbatim']
+	| BuildInput<CsharpMap, 'literal.string.raw'>
+	| TailInput<CsharpMap, 'literal.string.raw', 'string.raw'>
+	| CsharpMap['nodes']['literal.string.raw']
+	| BuildInput<CsharpMap, 'literal.string.verbatim'>
+	| TailInput<CsharpMap, 'literal.string.verbatim', 'string.verbatim'>
+	| CsharpMap['nodes']['literal.string.verbatim']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation']
+	| Unmapped<'csharp:preproc_if_in_expression'>;
+type _I65 =
 	| '_'
 	| 'base'
 	| 'false'
@@ -13051,7 +13503,7 @@ type _I64 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I65 =
+type _I66 =
 	| '_'
 	| 'base'
 	| 'false'
@@ -13530,20 +13982,20 @@ type _I65 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I66 =
+type _I67 =
 	| ArmInput<
 			PathInput<CsharpMap, 'declaration.variable', never, 'variable_declaration'>,
 			declaration_variable$319$Slots
 	  >
 	| CsharpMap['nodes']['declaration.variable'];
-type _I67 =
+type _I68 =
 	| ArmInput<BuildInput<CsharpMap, 'clause.import.wildcard'>, clause_import_wildcard$Slots>
 	| ArmInput<TailInput<CsharpMap, 'clause.import.wildcard', 'wildcard'>, clause_import_wildcard$Slots>
 	| CsharpMap['nodes']['clause.import.wildcard']
 	| ArmInput<BuildInput<CsharpMap, 'declaration.import.specifier'>, declaration_import_specifier$Slots>
 	| ArmInput<TailInput<CsharpMap, 'declaration.import.specifier', 'specifier'>, declaration_import_specifier$Slots>
 	| CsharpMap['nodes']['declaration.import.specifier'];
-type _I68 =
+type _I69 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -14005,7 +14457,7 @@ type _I68 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I69 =
+type _I70 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -14470,7 +14922,7 @@ type _I69 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I70 =
+type _I71 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -14935,10 +15387,10 @@ type _I70 =
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation']
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I71 =
+type _I72 =
 	| ArmInput<PathInput<CsharpMap, 'clause.case.switch'>, clause_case_switch$Slots>
 	| CsharpMap['nodes']['clause.case.switch'];
-type _I72 =
+type _I73 =
 	| 'base'
 	| 'false'
 	| 'this'
@@ -14987,8 +15439,8 @@ type _I72 =
 			readonly $value: number;
 	  }
 	| Unmapped<'csharp:preproc_if_in_expression'>;
-type _I73 = ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots> | CsharpMap['nodes']['clause.catch'];
-type _I74 =
+type _I74 = ArmInput<PathInput<CsharpMap, 'clause.catch'>, clause_catch$Slots> | CsharpMap['nodes']['clause.catch'];
+type _I75 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -15070,7 +15522,7 @@ type _I74 =
 	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
 	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 	| CsharpMap['nodes']['type.scoped'];
-type _I75 =
+type _I76 =
 	| 'Cdecl'
 	| 'Fastcall'
 	| 'Stdcall'
@@ -15079,7 +15531,7 @@ type _I75 =
 	| Text<CsharpMap, 'identifier'>
 	| BuildInput<CsharpMap, 'identifier'>
 	| CsharpMap['nodes']['identifier'];
-type _I76 =
+type _I77 =
 	| ArmInput<
 			BuildInput<CsharpMap, 'declaration.parameter', 'function_pointer_parameter'>,
 			declaration_parameter$340$Slots
@@ -15116,7 +15568,7 @@ type _I76 =
 			declaration_parameter_output$340$Slots
 	  >
 	| CsharpMap['nodes']['declaration.parameter.output'];
-type _I77 =
+type _I78 =
 	| null
 	| 'bool'
 	| 'byte'
@@ -15196,7 +15648,7 @@ type _I77 =
 	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
 	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
 	| CsharpMap['nodes']['type.scoped'];
-type _I78 =
+type _I79 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -15249,7 +15701,7 @@ type _I78 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I79 =
+type _I80 =
 	| Text<CsharpMap, 'identifier'>
 	| BuildInput<CsharpMap, 'identifier'>
 	| CsharpMap['nodes']['identifier']
@@ -17839,7 +18291,7 @@ type element_ordering_descending$Slots = {
 	readonly expression: element_ordering_descending$550_expression$Item;
 };
 type element_pair$Slots = {
-	readonly value: element_pair$530_value$Item;
+	readonly value: element_pair$529_value$Item;
 };
 type element_predicate$Slots = {
 	readonly bounds: element_predicate$289_bounds$Item;
@@ -246738,8 +247190,8 @@ const element_ordering_descending$550_expression = (value: element_ordering_desc
 			return unbuilt('element.ordering.descending.expression', value);
 	}
 };
-type element_pair$530_key$Item = _I1;
-const element_pair$530_key = (value: element_pair$530_key$Item) => {
+type element_pair$529_key$Item = _I1;
+const element_pair$529_key = (value: element_pair$529_key$Item) => {
 	if (typeof value === 'string') {
 		if (
 			/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
@@ -246764,8 +247216,8 @@ const element_pair$530_key = (value: element_pair$530_key$Item) => {
 			return unbuilt('element.pair.key', value);
 	}
 };
-type element_pair$530_value$Item = _I3;
-const element_pair$530_value = (value: element_pair$Slots['value']) => {
+type element_pair$529_value$Item = _I3;
+const element_pair$529_value = (value: element_pair$Slots['value']) => {
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'base':
@@ -287065,7 +287517,7 @@ const expression_collection_object$452_properties = (value: expression_collectio
 					1, 37, 44, 135, 140, 141, 210, 211, 212, 213, 214, 215, 216, 223, 224, 225, 226, 227, 232, 233, 328, 399, 400,
 					401, 403, 404, 405, 406, 407, 408, 421, 422, 423, 424, 425, 426, 427, 428, 432, 433, 434, 435, 442, 444, 445,
 					446, 447, 450, 451, 452, 454, 455, 456, 457, 461, 463, 464, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476,
-					477, 478, 479, 480, 482, 483, 484, 491, 530, 558, 559, 560, 561, 562, 563, 564, 565, 570, 577, 578
+					477, 478, 479, 480, 482, 483, 484, 491, 529, 558, 559, 560, 561, 562, 563, 564, 565, 570, 577, 578
 				]
 			)
 		)
@@ -287076,7 +287528,7 @@ const expression_collection_object$452_properties = (value: expression_collectio
 	switch (value.$path) {
 		case 'pair':
 		case 'element.pair':
-			return element_pair$530(value);
+			return element_pair$529(value);
 		case 'assignment':
 		case 'expression.assignment':
 			return expression_assignment$403(value);
@@ -305075,23 +305527,16 @@ const pattern_element_spread$536_pattern = (value: pattern_element_spread$Slots[
 			return unbuilt('pattern.element.spread.pattern', value);
 	}
 };
-type pattern_element_struct_field$391_member$Item = _I3;
+type pattern_element_struct_field$391_member$Item = _I64;
 const pattern_element_struct_field$391_member = (value: pattern_element_struct_field$Slots['member']) => {
 	if (typeof value === 'string') {
-		switch (value) {
-			case 'base':
-				return 44;
-			case 'this':
-				return 37;
-			default:
-				if (
-					/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
-						value
-					)
-				)
-					return b.identifier(admittedWord(value, refusedWords0, 'SubpatternArm.member'));
-				return b.identifier(admittedWord(value, refusedWords0, 'SubpatternArm.member'));
-		}
+		if (
+			/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u.test(
+				value
+			)
+		)
+			return b.identifier(admittedWord(value, refusedWords0, 'Subpattern.member'));
+		return b.identifier(admittedWord(value, refusedWords0, 'Subpattern.member'));
 	}
 	if (typeof value === 'number') {
 		if (Number.isSafeInteger(value)) {
@@ -305108,10 +305553,10 @@ const pattern_element_struct_field$391_member = (value: pattern_element_struct_f
 			seated(
 				value,
 				[
-					1, 37, 44, 135, 140, 141, 210, 211, 212, 213, 214, 215, 216, 223, 224, 225, 226, 227, 232, 233, 328, 399, 400,
-					401, 403, 404, 405, 406, 407, 408, 421, 422, 423, 424, 425, 426, 427, 428, 432, 433, 434, 435, 442, 444, 445,
-					446, 447, 450, 451, 452, 454, 455, 456, 457, 461, 463, 464, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476,
-					477, 478, 479, 480, 482, 483, 484, 491, 558, 559, 560, 561, 562, 563, 564, 565, 570, 577, 578
+					1, 135, 140, 141, 210, 211, 212, 213, 214, 215, 216, 223, 224, 225, 226, 227, 232, 233, 328, 399, 400, 401,
+					403, 404, 405, 406, 407, 408, 421, 422, 423, 424, 425, 426, 427, 428, 432, 433, 434, 435, 442, 444, 445, 446,
+					447, 450, 451, 452, 454, 455, 456, 457, 461, 463, 464, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477,
+					478, 479, 480, 482, 483, 484, 491, 558, 559, 560, 561, 562, 563, 564, 565, 570, 577, 578
 				]
 			)
 		)
@@ -305375,7 +305820,7 @@ const pattern_element_struct_field$391_member = (value: pattern_element_struct_f
 		case 'expression.with':
 			return expression_with$464(value);
 		case 'identifier':
-			return identifier$1(admittedStructure(value, refusedWords0, 'SubpatternArm.member'));
+			return identifier$1(admittedStructure(value, refusedWords0, 'Subpattern.member'));
 		case 'false':
 		case 'literal.boolean.false':
 			return literal_boolean_false$141(value);
@@ -309392,7 +309837,7 @@ const pattern_expression_call_construct$382_name = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.name', value);
 	}
 };
-type pattern_expression_call_construct$388$1_arguments$Item = _I64;
+type pattern_expression_call_construct$388$1_arguments$Item = _I65;
 const pattern_expression_call_construct$388$1_arguments = (
 	value: pattern_expression_call_construct$Slots['arguments']
 ) => {
@@ -309868,7 +310313,7 @@ const pattern_expression_call_construct$388$1_arguments = (
 			return unbuilt('pattern.expression.call.construct.arguments', value);
 	}
 };
-type pattern_expression_call_construct$388$1_arguments$kind$Item = _I64;
+type pattern_expression_call_construct$388$1_arguments$kind$Item = _I65;
 const pattern_expression_call_construct$388$1_arguments$kind = (
 	value: pattern_expression_call_construct$Slots['arguments']
 ): number | undefined => {
@@ -310323,7 +310768,7 @@ const pattern_expression_call_construct$388$1_arguments$kind = (
 			return undefined;
 	}
 };
-type pattern_expression_call_construct$388$1_fields$Item = _I64;
+type pattern_expression_call_construct$388$1_fields$Item = _I65;
 const pattern_expression_call_construct$388$1_fields = (value: pattern_expression_call_construct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -311009,7 +311454,7 @@ const pattern_expression_call_construct$388$1_type = (value: pattern_expression_
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_expression_call_construct$388_fields$Item = _I64;
+type pattern_expression_call_construct$388_fields$Item = _I65;
 const pattern_expression_call_construct$388_fields = (value: pattern_expression_call_construct$Slots['fields']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -311695,7 +312140,7 @@ const pattern_expression_call_construct$388_type = (value: pattern_expression_ca
 			return unbuilt('pattern.expression.call.construct.type', value);
 	}
 };
-type pattern_expression_collection_list$387_elements$Item = _I65;
+type pattern_expression_collection_list$387_elements$Item = _I66;
 const pattern_expression_collection_list$387_elements = (
 	value: pattern_expression_collection_list$Slots['elements']
 ) => {
@@ -314159,7 +314604,7 @@ const statement_block_unsafe$370_statements = (value: statement_block_unsafe$Slo
 			return unbuilt('statement.block.unsafe.statements', value);
 	}
 };
-type statement_fixed$355_declaration$Item = _I66;
+type statement_fixed$355_declaration$Item = _I67;
 const statement_fixed$355_declaration = (value: statement_fixed$Slots['declaration']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.fixed.declaration', value);
@@ -315684,7 +316129,7 @@ const statement_if$376_statements = (value: statement_if$Slots['statements']) =>
 			return unbuilt('statement.if.statements', value);
 	}
 };
-type statement_import$260_argument$Item = _I67;
+type statement_import$260_argument$Item = _I68;
 const statement_import$260_argument = (value: statement_import$Slots['argument']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.import.argument', value);
@@ -317361,7 +317806,7 @@ const statement_loop_counted$356_increments = (value: statement_loop_counted$Slo
 			return unbuilt('statement.loop.counted.increments', value);
 	}
 };
-type statement_loop_counted$356_initializers$1$Item = _I68;
+type statement_loop_counted$356_initializers$1$Item = _I69;
 const statement_loop_counted$356_initializers$1 = (value: statement_loop_counted$Slots['initializers']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -319241,7 +319686,7 @@ const statement_loop_for_each$372_statements = (value: statement_loop_for_each$S
 			return unbuilt('statement.loop.for_each.statements', value);
 	}
 };
-type statement_loop_for_each$372_target$Item = _I69;
+type statement_loop_for_each$372_target$Item = _I70;
 const statement_loop_for_each$372_target = (value: statement_loop_for_each$Slots['target']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -320256,7 +320701,7 @@ const statement_loop_while$377_statements = (value: statement_loop_while$Slots['
 			return unbuilt('statement.loop.while.statements', value);
 	}
 };
-type statement_resource$371_resources$Item = _I70;
+type statement_resource$371_resources$Item = _I71;
 const statement_resource$371_resources = (value: statement_resource$Slots['resources']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -321290,7 +321735,7 @@ const statement_return$358_expression = (value: statement_return$Slots['expressi
 			return unbuilt('statement.return.expression', value);
 	}
 };
-type statement_switch$551_cases$item$Item = _I71;
+type statement_switch$551_cases$item$Item = _I72;
 const statement_switch$551_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -321711,7 +322156,7 @@ const statement_switch$551_value = (value: statement_switch$Slots['value']) => {
 			return unbuilt('statement.switch.value', value);
 	}
 };
-type statement_switch$552_cases$item$Item = _I71;
+type statement_switch$552_cases$item$Item = _I72;
 const statement_switch$552_cases$item = (value: statement_switch$Slots['cases']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.cases', value);
@@ -321735,7 +322180,7 @@ const statement_switch$552_cases$item = (value: statement_switch$Slots['cases'])
 			return unbuilt('statement.switch.cases', value);
 	}
 };
-type statement_switch$552_value$Item = _I72;
+type statement_switch$552_value$Item = _I73;
 const statement_switch$552_value = (value: statement_switch$Slots['value']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.switch.value', value);
@@ -321759,7 +322204,7 @@ const statement_switch$552_value = (value: statement_switch$Slots['value']) => {
 			return unbuilt('statement.switch.value', value);
 	}
 };
-type statement_switch$552_value$kind$Item = _I72;
+type statement_switch$552_value$kind$Item = _I73;
 const statement_switch$552_value$kind = (value: statement_switch$Slots['value']): number | undefined => {
 	if (typeof value === 'string') {
 		return undefined;
@@ -322395,7 +322840,7 @@ const statement_try$365_finalizer = (value: statement_try$Slots['finalizer']) =>
 			return unbuilt('statement.try.finalizer', value);
 	}
 };
-type statement_try$365_handlers$Item = _I73;
+type statement_try$365_handlers$Item = _I74;
 const statement_try$365_handlers = (value: statement_try$Slots['handlers']) => {
 	if (typeof value === 'string') {
 		return untexted('statement.try.handlers', value);
@@ -323753,7 +324198,7 @@ const type_expression_collection_list$332_lengths = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.lengths', value);
 	}
 };
-type type_expression_collection_tuple$346_elements$Item = _I74;
+type type_expression_collection_tuple$346_elements$Item = _I75;
 const type_expression_collection_tuple$346_elements = (value: type_expression_collection_tuple$Slots['elements']) => {
 	if (typeof value === 'string') {
 		switch (value) {
@@ -323863,7 +324308,7 @@ const type_expression_collection_tuple$346_elements = (value: type_expression_co
 			return unbuilt('type.expression.collection.tuple.elements', value);
 	}
 };
-type type_expression_function_pointer$338_callingConvention$Item = _I75;
+type type_expression_function_pointer$338_callingConvention$Item = _I76;
 const type_expression_function_pointer$338_callingConvention = (
 	value: type_expression_function_pointer$338_callingConvention$Item
 ) => {
@@ -323932,7 +324377,7 @@ const type_expression_function_pointer$338_callingConvention = (
 			return unbuilt('type.expression.function.pointer.callingConvention', value);
 	}
 };
-type type_expression_function_pointer$338_callingConvention$item$Item = _I75;
+type type_expression_function_pointer$338_callingConvention$item$Item = _I76;
 const type_expression_function_pointer$338_callingConvention$item = (
 	value: type_expression_function_pointer$338_callingConvention$item$Item
 ) => {
@@ -323992,7 +324437,7 @@ const type_expression_function_pointer$338_callingConvention$item = (
 			return unbuilt('type.expression.function.pointer.callingConvention', value);
 	}
 };
-type type_expression_function_pointer$338_parameters$Item = _I76;
+type type_expression_function_pointer$338_parameters$Item = _I77;
 const type_expression_function_pointer$338_parameters = (
 	value: type_expression_function_pointer$Slots['parameters']
 ) => {
@@ -324158,7 +324603,7 @@ const type_expression_instantiation$328_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$328_typeArguments$item$Item = _I77;
+type type_expression_instantiation$328_typeArguments$item$Item = _I78;
 const type_expression_instantiation$328_typeArguments$item = (
 	value: type_expression_instantiation$Slots['typeArguments']
 ) => {
@@ -324267,7 +324712,7 @@ const type_expression_instantiation$328_typeArguments$item = (
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
-type type_expression_instantiation_nullable$335_type$Item = _I78;
+type type_expression_instantiation_nullable$335_type$Item = _I79;
 const type_expression_instantiation_nullable$335_type = (
 	value: type_expression_instantiation_nullable$Slots['type']
 ) => {
@@ -324702,7 +325147,7 @@ const type_expression_reference_raw$336_type = (value: type_expression_reference
 			return unbuilt('type.expression.reference.raw.type', value);
 	}
 };
-type type_scoped$344_type$Item = _I79;
+type type_scoped$344_type$Item = _I80;
 const type_scoped$344_type = (value: type_scoped$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (
@@ -347048,13 +347493,13 @@ const element_ordering_descending$550 = (
 	refuseUnheld('element.ordering.descending', input, ['expression']);
 	return b.ordering({ expression: element_ordering_descending$550_expression(input.expression), direction: 193 });
 };
-const element_pair$530 = (
+const element_pair$529 = (
 	input: ArmInput<PathInput<CsharpMap, 'element.pair', 'pair'>, element_pair$Slots>
 ): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> => {
 	refuseUnheld('element.pair', input, ['key', 'value']);
 	return b.anonymousObjectMemberDeclaratorArm({
-		key: element_pair$530_key(input.key),
-		value: input.value === undefined ? missing('element.pair.value') : element_pair$530_value(input.value)
+		key: element_pair$529_key(input.key),
+		value: input.value === undefined ? missing('element.pair.value') : element_pair$529_value(input.value)
 	});
 };
 const element_predicate$289 = (
@@ -348100,19 +348545,14 @@ const expression_function$451 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.anonymousMethodExpression> => {
 	refuseUnheld('expression.function', input, ['parameters', 'statements'], ['async', 'static']);
-	if (input.parameters === undefined) return missing('expression.function.parameters');
 	if (input.statements === undefined) return missing('expression.function.statements');
-	const parameters$first = (input.parameters ?? [])[0];
-	const parameters$rest = (input.parameters ?? []).slice(1);
 	const statements$first = (input.statements ?? [])[0];
 	const statements$rest = (input.statements ?? []).slice(1);
 	return b.anonymousMethodExpression({
-		parameters: holdsNone('expression.function.parameters', parameters$first, input.parameters ?? [])
-			? undefined
-			: b.parameterList(
-					expression_function$451_parameters(parameters$first),
-					...parameters$rest.map(expression_function$451_parameters)
-				),
+		parameters:
+			input.parameters === undefined
+				? undefined
+				: b.parameterList(...(input.parameters ?? []).map(expression_function$451_parameters)),
 		block: holdsNone('expression.function.statements', statements$first, input.statements ?? [])
 			? b.block()
 			: b.block(
@@ -348903,11 +349343,11 @@ const pattern_element_struct_field$391 = (
 ): ReturnType<typeof b.subpattern> => {
 	refuseUnheld('pattern.element.struct.field', input, ['member', 'pattern']);
 	return b.subpattern({
+		member: pattern_element_struct_field$391_member(input.member),
 		pattern:
 			input.pattern === undefined
 				? missing('pattern.element.struct.field.pattern')
-				: pattern_element_struct_field$391_pattern(input.pattern),
-		member: pattern_element_struct_field$391_member(input.member)
+				: pattern_element_struct_field$391_pattern(input.pattern)
 	});
 };
 const pattern_expression_binary_comparison_greater$392 = (
@@ -352860,7 +353300,7 @@ const element_pair = (
 	input: ArmInput<PathInput<CsharpMap, 'element.pair'>, element_pair$Slots>
 ): ReturnType<typeof b.anonymousObjectMemberDeclaratorArm> => {
 	refuseOtherPath('element.pair', input);
-	return element_pair$530(input);
+	return element_pair$529(input);
 };
 const element_predicate = (
 	input: ArmInput<PathInput<CsharpMap, 'element.predicate'>, element_predicate$Slots>

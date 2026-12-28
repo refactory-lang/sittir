@@ -82,10 +82,10 @@ const LIST_PATTERN_WITNESSES = [
 	{ text: 'y = x switch { [1] when z => 1 };\n', form: [{ symbol: 'list_pattern' }, { symbol: 'when_clause' }, '=>', expressionSymbol], kind: 'switch_expression_arm' }
 ] as const;
 const CONSTANT_PATTERN_MISREAD = [
-	{ text: 'y = x is Foo && z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_pattern_expression', nodeText: 'x is Foo' },
-	{ text: 'y = x is not null || z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_pattern_expression', nodeText: 'x is not null' }
+	{ text: 'y = x is Foo && z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_expression', nodeText: 'x is Foo' },
+	{ text: 'y = x is not null || z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_expression', nodeText: 'x is not null' }
 ] as const;
-const RELATIONAL_PATTERN_MISREAD = [{ text: 'y = x is > 5 && z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_pattern_expression', nodeText: 'x is > 5' }] as const;
+const RELATIONAL_PATTERN_MISREAD = [{ text: 'y = x is > 5 && z;\n', form: [expressionSymbol, 'is', { symbol: 'pattern' }], kind: 'is_expression', nodeText: 'x is > 5' }] as const;
 const IS_TYPE_MISREAD = [{ text: 'y = x is A switch { 1 => 2 };\n', form: [expressionSymbol, 'switch', { symbol: '_switch_expression_body' }], kind: 'switch_expression', nodeText: 'A switch { 1 => 2 }' }] as const;
 const TYPE_PATTERN_MISREAD = [{ text: 'y = x is not A switch { 1 => 2 };\n', form: [expressionSymbol, 'switch', { symbol: '_switch_expression_body' }], kind: 'switch_expression', nodeText: 'A switch { 1 => 2 }' }] as const;
 const DECLARATION_PATTERN_MISREAD = [{ text: 'y = x is A.B<C> z;\n', form: [{ symbol: 'type' }, { symbol: '_variable_designation' }], kind: 'declaration_pattern', nodeText: 'A.B<C> z' }] as const;
@@ -103,7 +103,7 @@ const CAST_MISREAD = [
 	{ text: 'x = (a) - b;\n', form: [expressionSymbol, '-', expressionSymbol], kind: 'binary_expression', nodeText: '(a) - b' },
 	{ text: 'x = (a) && b;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'binary_expression', nodeText: '(a) && b' }
 ] as const;
-const PATTERN_OPERAND_MISREAD = [{ text: 'y = x is A<B> && z;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'is_pattern_expression', nodeText: 'x is A<B>' }] as const;
+const PATTERN_OPERAND_MISREAD = [{ text: 'y = x is A<B> && z;\n', form: [expressionSymbol, '&&', expressionSymbol], kind: 'is_expression', nodeText: 'x is A<B>' }] as const;
 const COLLECTION_MISREAD = [{ text: 'x = (a)[b];\n', form: [expressionSymbol, { symbol: 'bracketed_argument_list' }], kind: 'element_access_expression', nodeText: '(a)[b]' }] as const;
 
 const OPTIONAL_SEMICOLON = "C# record_body: '{' class_member_declaration* '}' ';'?, and the same optional `;` after the body of a class, struct, interface, enum and namespace; white space may stand before it as before any token";
@@ -184,7 +184,7 @@ export default grammar(enrich(base), wire({
 		nullable_type: { '"?"/before': preference('tight') },
 		named_argument: { '":"/before': preference('tight') },
 		positional_attribute_argument: { '":"/before': preference('tight') },
-		subpattern_arm: { '":"/before': preference('tight') },
+		subpattern: { '":"/before': preference('tight') },
 		list_attribute: { '":"/before': preference('tight') },
 		pointer_type: { '"*"/before': preference('tight') },
 		function_pointer_type: { '"*"/before': preference('tight'), '"<"/before': preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
@@ -463,7 +463,7 @@ export default grammar(enrich(base), wire({
 		_foreach_statement_initializer: [{ '3/0': ($) => $.foreach_variable_declaration, '3/1': ($) => prec.dynamic(-DECISIVE, $.expression) }, { 3: field('target') }],
 		labeled_statement: { 0: identifierOrContextualKeyword },
 		_local_function_declaration: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword },
-		subpattern: [{ '0/0/1/0': identifierOrContextualKeyword }, { '0/0/0/0': field('member'), '0/0/1/0': field('member') }, { '0/0': field('label') }],
+		subpattern: { '0': ($) => optional($._subpattern_optional1) },
 		_variable_designation: { 2: ($) => $._identifier },
 		from_clause: { '2/0': identifierOrContextualKeyword },
 		query_expression: {
@@ -501,6 +501,7 @@ export default grammar(enrich(base), wire({
 				field('type_parameter_constraints_clause', repeat($.type_parameter_constraints_clause))
 			)
 		),
+		_subpattern_optional1: vocabulary(($) => seq(field('member', choice($.expression, $._identifier)), ':')),
 		default_switch_label: vocabulary(() => 'default'),
 		_simple_name_expression: vocabulary(($) => choice($._identifier, prec.dynamic(-1, $.generic_name))),
 		_primary_expression: vocabulary({ serves: 'conditional_access_expression' }, ($) =>

@@ -81245,7 +81245,6 @@ const expression_function$235 = (
 	input: ArmInput<PathInput<GoMap, 'expression.function', 'function'>, expression_function$Slots>
 ): ReturnType<typeof b.funcLiteral> => {
 	refuseUnheld('expression.function', input, ['parameters', 'results', 'statements']);
-	if (input.parameters === undefined) return missing('expression.function.parameters');
 	if (input.statements === undefined) return missing('expression.function.statements');
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);

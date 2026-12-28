@@ -613,6 +613,133 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "conflict between _subpattern_optional1, _argument_name on 'alias' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_subpattern_optional1",
+          "_argument_name"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_subpattern_optional1"
+        ],
+        [
+          "_argument_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'is'",
+          "'('",
+          "_identifier",
+          "':'"
+        ],
+        "lookahead": "'alias'",
+        "interpretations": [
+          "_subpattern_optional1",
+          "_argument_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _subpattern_optional1, _simple_name_expression, _argument_name on ':' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_subpattern_optional1",
+          "_simple_name_expression",
+          "_argument_name"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_subpattern_optional1"
+        ],
+        [
+          "_simple_name_expression",
+          "_primary_expression",
+          "_unary_operand"
+        ],
+        [
+          "_argument_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'is'",
+          "'('",
+          "_identifier"
+        ],
+        "lookahead": "':'",
+        "interpretations": [
+          "_subpattern_optional1",
+          "_simple_name_expression",
+          "_argument_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between _subpattern_optional1, _simple_name_expression on ':' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "_subpattern_optional1",
+          "_simple_name_expression"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "_subpattern_optional1"
+        ],
+        [
+          "_simple_name_expression",
+          "_primary_expression",
+          "_unary_operand"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'is'",
+          "'{'",
+          "_identifier"
+        ],
+        "lookahead": "':'",
+        "interpretations": [
+          "_subpattern_optional1",
+          "_simple_name_expression"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "conflict between _unary_operand, conditional_access_expression_member, conditional_access_expression_subscript on '?' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -2313,133 +2440,6 @@
         "interpretations": [
           "scoped_type",
           "_identifier"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between subpattern_arm, _argument_name on 'alias' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "subpattern_arm",
-          "_argument_name"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "subpattern_arm"
-        ],
-        [
-          "_argument_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'is'",
-          "'('",
-          "_identifier",
-          "':'"
-        ],
-        "lookahead": "'alias'",
-        "interpretations": [
-          "subpattern_arm",
-          "_argument_name"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between subpattern_arm, _simple_name_expression, _argument_name on ':' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "subpattern_arm",
-          "_simple_name_expression",
-          "_argument_name"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "subpattern_arm"
-        ],
-        [
-          "_simple_name_expression",
-          "_primary_expression",
-          "_unary_operand"
-        ],
-        [
-          "_argument_name"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'is'",
-          "'('",
-          "_identifier"
-        ],
-        "lookahead": "':'",
-        "interpretations": [
-          "subpattern_arm",
-          "_simple_name_expression",
-          "_argument_name"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
-    "message": "conflict between subpattern_arm, _simple_name_expression on ':' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "subpattern_arm",
-          "_simple_name_expression"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "subpattern_arm"
-        ],
-        [
-          "_simple_name_expression",
-          "_primary_expression",
-          "_unary_operand"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "expression",
-          "'is'",
-          "'{'",
-          "_identifier"
-        ],
-        "lookahead": "':'",
-        "interpretations": [
-          "subpattern_arm",
-          "_simple_name_expression"
         ]
       }
     }

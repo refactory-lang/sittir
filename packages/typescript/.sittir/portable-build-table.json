@@ -74878,6 +74878,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [
@@ -75259,6 +75260,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [
@@ -76250,6 +76252,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [
@@ -101927,6 +101930,7 @@
 		"FieldSignatures",
 		"FieldsAndModifiers",
 		"ForEachTargets",
+		"FunctionExpressionParameters",
 		"FunctionExpressions",
 		"FunctionReceivers",
 		"FunctionReturnTypes",

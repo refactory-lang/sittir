@@ -11,6 +11,7 @@ import {
 	type AdmitsOnlyTightCtx,
 	surfaceNodeOf
 } from './node-map.ts';
+import { keywordPresenceKind } from './field-storage.ts';
 import { endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
@@ -202,6 +203,11 @@ export function innerKinds(ctx: InnerSideCtx): ReadonlySet<string> {
 		}
 		return kinds;
 	});
+}
+
+export function renderedInnerGap(node: AbstractAssembledCompound, ctx: InnerSideCtx): string | undefined {
+	const gaps = { ...ctx, rules: ctx.nodeMap.normalizedRules };
+	return node.innerSite(gaps)?.key ?? node.flagGap({ ...gaps, isFlag: (slot) => keywordPresenceKind(slot, ctx.nodeMap) !== null });
 }
 
 export function innerRegions(ctx: InnerSideCtx): ReadonlyMap<number, readonly string[]> {

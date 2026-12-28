@@ -99,7 +99,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly recursivePattern: Overlay.Routes<Builders>['recursivePattern'];
 	readonly positionalPatternClause: Builders['buildPositionalPatternClause'];
 	readonly propertyPatternClause: Builders['buildPropertyPatternClause'];
-	readonly subpattern: Overlay.Routes<Builders>['subpattern'];
+	readonly subpattern: Builders['buildSubpattern'];
 	readonly relationalPattern: Builders['buildRelationalPattern'];
 	readonly negatedPattern: Builders['buildNegatedPattern'];
 	readonly andPattern: Builders['buildAndPattern'];
@@ -508,7 +508,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			identifier: recursivePattern$identifier
 		} as const)
 	);
-	const subpattern: Overlay.Routes<Builders>['subpattern'] = $at('subpattern$seated');
 	const declarationPattern$discard: Overlay.Routes<Builders>['declarationPattern$discard'] =
 		K.declarationPattern$discard(
 			$at('buildDeclarationPattern'),
@@ -1751,7 +1750,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		recursivePattern: recursivePattern,
 		positionalPatternClause: $at('buildPositionalPatternClause'),
 		propertyPatternClause: $at('buildPropertyPatternClause'),
-		subpattern: subpattern,
+		subpattern: $at('buildSubpattern'),
 		relationalPattern: $at('buildRelationalPattern'),
 		negatedPattern: $at('buildNegatedPattern'),
 		andPattern: $at('buildAndPattern'),

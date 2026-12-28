@@ -1,6 +1,6 @@
 # C# Reads and Builds Through the Vocabulary
 
-**Status:** Built on `feat/csharp-bindings` (2026-12-28, sittir-design), checked on this machine, before CI. Two answers of the user are built (§ Rulings). The access levels' synonyms wait for the user's answer. Every name below is an API row the user sees with the pull request.
+**Status:** Built on `feat/csharp-bindings` (2026-12-28, sittir-design), checked on this machine, before CI. The user's answers are built (§ Rulings). Every name below is an API row the user sees with the pull request.
 
 **Goal:** `packages/csharp/bindings.scm`, so that C# has the portable API and its own builders take the vocabulary's slot names.
 
@@ -13,7 +13,8 @@
 | date | question | the user's words | built as |
 | --- | --- | --- | --- |
 | 2026-12-28 | `class C : B, I { }` | "bases - but let's put this behavior behind a feature common to Python and C#, so we can eventually implement a lowering targeting this" | `bases`, owned by `base-lists`, which python and C# compose |
-| 2026-12-28 | `protected internal`, `private protected`, `file` | "Nested but we should consider whether there are common cross language terms that we can alias from/to" | `.protected.internal`, `.private.protected`, `.private.file`; the synonyms are open |
+| 2026-12-28 | `protected internal`, `private protected`, `file` | "Nested but we should consider whether there are common cross language terms that we can alias from/to" | `.protected.internal`, `.private.protected`, `.private.file` |
+| 2026-12-28 | another language's word for a level | "Add fileprivate", then the path "`.private.fileprivate` (Recommended)" | `fileprivate` is a synonym of the segment `file`, so a claim may write `private.fileprivate` for `private.file` |
 | 2026-12-28 | `#if`, `#region`, … | "Definitely another namespace think we open an issue for it" | no directive is claimed; each stands in the inventory with its reason |
 | 2026-12-27 | a Go field's tag | "Backquotes" | the default of go's `field_declaration` tag, carried by this branch with the three defaults below |
 
@@ -81,6 +82,12 @@ Each reading is the built reader's output, with empty lists and the parts a row 
 - **An argument** kept the rank it has upstream.
 - Over 3,990 files, master's parser refuses 265 and this one 258, with none newly refused. Every remaining difference from upstream's tree is one where ours follows the language.
 
+## Changes in the vocabulary the merge with master asked for
+
+- **A required slot a claim may not read stops the generation.** C#'s `delegate { }` has no parameter list, which differs from `delegate() { }`: the first converts to any delegate. So `expression.function` declares `parameters` optional, and `function-expression-parameters` restates it required for JavaScript, TypeScript and Go.
+- **A property pattern's part before the colon is one slot, `member`,** a name or an expression. It stood as two, `member` and `label`.
+- **A comment inside `class ?`** is kept when the constraint is written from its template: a flag's keyword counts as a token of the node.
+
 ## Carried whole
 
 These build back as written and have no portable reading of their own yet: an element access with several indexes (`a[1, 2]`), `static abstract` interface members, extern operators and constructors with a body, raw interpolated strings with more than one `$`, a function pointer's `unmanaged[A, B]`, and an unclaimed word in a modifier list.
@@ -88,6 +95,7 @@ These build back as written and have no portable reading of their own yet: an el
 ## Riding along
 
 - **Four defaults that take a bare node:** go's `import_spec` module, go's `field_declaration` tag, a rust match arm's `attributes`, and the content of python's `parenthesized_list_splat`.
+- **A TypeScript return type takes a bare type,** as a parameter's does: `returnType: 'A'` is an annotation, never `asserts x` or `x is T`.
 - **Nested types in Java.** Java and C# compose `nested-types`, so a query for `declaration.member` finds a type declared in a class. Both also compose `overloading`.
 
 ## Checks
@@ -98,8 +106,6 @@ These build back as written and have no portable reading of their own yet: an el
 
 ## Left
 
-- [ ] The user's answer on the access levels' synonyms.
 - [ ] CI on the draft pull request.
 - [ ] Issues: `a[1, 2]` and `static abstract`; codegen gives no type to an optional branch beside a seat; the tool that compares our parser's trees with upstream's; options on merged kinds; the size of C#'s generated `portable/build.ts` (14.7 MB) and `map.ts` (10.2 MB), which comes from a path for every access level.
-- [ ] Go's composition leaves out `manifest-typing` and `structural-conformance`, which §4.3's Go column marks: check which of the two is right.
 - Directives have a design of their own, after this.

@@ -9190,7 +9190,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'readonly' };
 	}
 	interface Subpattern {
-		readonly __slotModifiers__?: { readonly label: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
+		readonly __slotModifiers__?: { readonly member: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface RelationalPattern {
 		readonly __slotModifiers__?: { readonly right: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
@@ -9528,9 +9528,6 @@ declare module '../types.js' {
 			readonly accessors: 'readonly';
 			readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 		};
-	}
-	interface SubpatternArm {
-		readonly __slotModifiers__?: { readonly member: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface AnonymousObjectMemberDeclaratorArm {
 		readonly __slotModifiers__?: { readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };

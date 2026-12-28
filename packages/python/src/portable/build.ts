@@ -12560,7 +12560,8 @@ const clause_case_match$162_statements = (value: clause_case_match$Slots['statem
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -12572,7 +12573,8 @@ const clause_case_match$162_statements = (value: clause_case_match$Slots['statem
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -13474,7 +13476,8 @@ const clause_catch$166_statements = (value: clause_catch$Slots['statements']) =>
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -13486,7 +13489,8 @@ const clause_catch$166_statements = (value: clause_catch$Slots['statements']) =>
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -17079,7 +17083,8 @@ const declaration_function$171_statements = (value: declaration_function$Slots['
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -17091,7 +17096,8 @@ const declaration_function$171_statements = (value: declaration_function$Slots['
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -18192,7 +18198,8 @@ const declaration_function$335_statements = (value: declaration_function$335_380
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -18204,7 +18211,8 @@ const declaration_function$335_statements = (value: declaration_function$335_380
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -19327,7 +19335,8 @@ const declaration_function$380_statements = (value: declaration_function$335_380
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -19339,7 +19348,8 @@ const declaration_function$380_statements = (value: declaration_function$335_380
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -20210,7 +20220,8 @@ const declaration_member_accessor_getter$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -20222,7 +20233,8 @@ const declaration_member_accessor_getter$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -21675,7 +21687,8 @@ const declaration_member_accessor_setter$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -21687,7 +21700,8 @@ const declaration_member_accessor_setter$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -22796,7 +22810,8 @@ const declaration_member_constructor$335_statements = (value: declaration_member
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -22808,7 +22823,8 @@ const declaration_member_constructor$335_statements = (value: declaration_member
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -23939,7 +23955,8 @@ const declaration_member_method$380_statements = (value: declaration_member_meth
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -23951,7 +23968,8 @@ const declaration_member_method$380_statements = (value: declaration_member_meth
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -25078,7 +25096,8 @@ const declaration_member_method_class$380_statements = (value: declaration_membe
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -25090,7 +25109,8 @@ const declaration_member_method_class$380_statements = (value: declaration_membe
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -26251,7 +26271,8 @@ const declaration_member_method_class_private_name$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -26263,7 +26284,8 @@ const declaration_member_method_class_private_name$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -27414,7 +27436,8 @@ const declaration_member_method_private_name$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -27426,7 +27449,8 @@ const declaration_member_method_private_name$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -28575,7 +28599,8 @@ const declaration_member_method_special$380$1_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -28587,7 +28612,8 @@ const declaration_member_method_special$380$1_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -29736,7 +29762,8 @@ const declaration_member_method_special$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -29748,7 +29775,8 @@ const declaration_member_method_special$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -30887,7 +30915,8 @@ const declaration_member_method_static$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -30899,7 +30928,8 @@ const declaration_member_method_static$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -32060,7 +32090,8 @@ const declaration_member_method_static_private_name$380_statements = (
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -32072,7 +32103,8 @@ const declaration_member_method_static_private_name$380_statements = (
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -34420,7 +34452,8 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 		case 'function':
 		case 'declaration.function':
 			if (spelledValueIs(value.name, '__init__', false)) {
-				if ((value.attributes ?? []).length === 0) return declaration_function$335(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$335(value);
 				return b.decoratedDefinitionClassDeclaration({
 					definition: declaration_function$335(value),
 					decorators: atLeast(
@@ -34431,7 +34464,8 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 				});
 			}
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$380(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$380(value);
 				return b.decoratedDefinitionClassDeclaration({
 					definition: declaration_function$380(value),
 					decorators: atLeast(
@@ -34557,7 +34591,8 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 			});
 		case 'constructor':
 		case 'declaration.member.constructor': {
-			if ((value.attributes ?? []).length === 0) return declaration_member_constructor$335(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_member_constructor$335(value);
 			return b.decoratedDefinitionClassDeclaration({
 				definition: declaration_member_constructor$335(value),
 				decorators: atLeast(
@@ -34569,7 +34604,10 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 		}
 		case 'method':
 		case 'declaration.member.method': {
-			if ((value.attributes ?? []).length === 0 && !(value.$modifiers ?? []).includes('override'))
+			if (
+				(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+				!(value.$modifiers ?? []).includes('override')
+			)
 				return declaration_member_method$380(value);
 			return b.decoratedDefinitionClassDeclaration({
 				definition: declaration_member_method$380(value),
@@ -34698,7 +34736,10 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 			});
 		case 'method.private_name':
 		case 'declaration.member.method.private_name': {
-			if ((value.attributes ?? []).length === 0 && !(value.$modifiers ?? []).includes('override'))
+			if (
+				(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+				!(value.$modifiers ?? []).includes('override')
+			)
 				return declaration_member_method_private_name$380(value);
 			return b.decoratedDefinitionClassDeclaration({
 				definition: declaration_member_method_private_name$380(value),
@@ -34740,7 +34781,10 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 		case 'special':
 		case 'declaration.member.method.special':
 			if (textIsOneOf(value.name, ['__class_getitem__', '__init_subclass__', '__new__']) && value.name !== undefined) {
-				if ((value.attributes ?? []).length === 0 && !(value.$modifiers ?? []).includes('override'))
+				if (
+					(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+					!(value.$modifiers ?? []).includes('override')
+				)
 					return declaration_member_method_special$380(value);
 				return b.decoratedDefinitionClassDeclaration({
 					definition: declaration_member_method_special$380(value),
@@ -34777,7 +34821,10 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 				});
 			}
 			{
-				if ((value.attributes ?? []).length === 0 && !(value.$modifiers ?? []).includes('override'))
+				if (
+					(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+					!(value.$modifiers ?? []).includes('override')
+				)
 					return declaration_member_method_special$380$1(value);
 				return b.decoratedDefinitionClassDeclaration({
 					definition: declaration_member_method_special$380$1(value),
@@ -34906,7 +34953,8 @@ const declaration_type_class$180_members = (value: declaration_type_class$Slots[
 			});
 		case 'type.class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinitionClassDeclaration({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -70630,7 +70678,8 @@ const file$134_statements = (value: file$Slots['statements']) => {
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -70642,7 +70691,8 @@ const file$134_statements = (value: file$Slots['statements']) => {
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -77010,7 +77060,8 @@ const statement_if$157_alternative$1 = (value: statement_if$157_158$Slots['alter
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -77022,7 +77073,8 @@ const statement_if$157_alternative$1 = (value: statement_if$157_158$Slots['alter
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -77942,7 +77994,8 @@ const statement_if$157_statements = (value: statement_if$157_158$Slots['statemen
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -77954,7 +78007,8 @@ const statement_if$157_statements = (value: statement_if$157_158$Slots['statemen
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -78569,7 +78623,8 @@ const statement_if$158_alternative$1 = (value: statement_if$157_158$Slots['alter
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -78581,7 +78636,8 @@ const statement_if$158_alternative$1 = (value: statement_if$157_158$Slots['alter
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -79501,7 +79557,8 @@ const statement_if$158_statements = (value: statement_if$157_158$Slots['statemen
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -79513,7 +79570,8 @@ const statement_if$158_statements = (value: statement_if$157_158$Slots['statemen
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -80255,7 +80313,8 @@ const statement_loop_for_each$163_alternative = (value: statement_loop_for_each$
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -80267,7 +80326,8 @@ const statement_loop_for_each$163_alternative = (value: statement_loop_for_each$
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -81172,7 +81232,8 @@ const statement_loop_for_each$163_statements = (value: statement_loop_for_each$S
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -81184,7 +81245,8 @@ const statement_loop_for_each$163_statements = (value: statement_loop_for_each$S
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -81845,7 +81907,8 @@ const statement_loop_while$164_alternative = (value: statement_loop_while$Slots[
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -81857,7 +81920,8 @@ const statement_loop_while$164_alternative = (value: statement_loop_while$Slots[
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -82759,7 +82823,8 @@ const statement_loop_while$164_statements = (value: statement_loop_while$Slots['
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -82771,7 +82836,8 @@ const statement_loop_while$164_statements = (value: statement_loop_while$Slots['
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -84625,7 +84691,8 @@ const statement_resource$168_statements = (value: statement_resource$Slots['stat
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -84637,7 +84704,8 @@ const statement_resource$168_statements = (value: statement_resource$Slots['stat
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -86119,7 +86187,8 @@ const statement_try$165_alternative = (value: statement_try$Slots['alternative']
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -86131,7 +86200,8 @@ const statement_try$165_alternative = (value: statement_try$Slots['alternative']
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -86746,7 +86816,8 @@ const statement_try$165_finalizer = (value: statement_try$Slots['finalizer']) =>
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -86758,7 +86829,8 @@ const statement_try$165_finalizer = (value: statement_try$Slots['finalizer']) =>
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -87395,7 +87467,8 @@ const statement_try$165_statements = (value: statement_try$Slots['statements']) 
 					'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 				);
 			{
-				if ((value.attributes ?? []).length === 0) return declaration_function$171(value);
+				if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+					return declaration_function$171(value);
 				return b.decoratedDefinition({
 					definition: declaration_function$171(value),
 					decorators: atLeast(
@@ -87407,7 +87480,8 @@ const statement_try$165_statements = (value: statement_try$Slots['statements']) 
 			}
 		case 'class':
 		case 'declaration.type.class': {
-			if ((value.attributes ?? []).length === 0) return declaration_type_class$180(value);
+			if (Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined)
+				return declaration_type_class$180(value);
 			return b.decoratedDefinition({
 				definition: declaration_type_class$180(value),
 				decorators: atLeast(
@@ -93711,7 +93785,8 @@ function declaration_function(
 		throw new Error(
 			'portable build: declaration.function\'s name "__init__" builds only in its holder\'s members or statements slot'
 		);
-	if ((input.attributes ?? []).length === 0) return declaration_function$171(input);
+	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
+		return declaration_function$171(input);
 	return b.decoratedDefinition({
 		definition: declaration_function$171(input),
 		decorators: atLeast(
@@ -93868,7 +93943,8 @@ function declaration_member_constructor(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.constructor'>, declaration_member_constructor$Slots>
 ) {
 	refuseOtherPath('declaration.member.constructor', input);
-	if ((input.attributes ?? []).length === 0) return declaration_member_constructor$335(input);
+	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
+		return declaration_member_constructor$335(input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_constructor$335(input),
 		decorators: atLeast(
@@ -93892,7 +93968,10 @@ function declaration_member_method(
 	input: ArmInput<PathInput<PythonMap, 'declaration.member.method'>, declaration_member_method$Slots>
 ) {
 	refuseOtherPath('declaration.member.method', input);
-	if ((input.attributes ?? []).length === 0 && !(input.$modifiers ?? []).includes('override'))
+	if (
+		(Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined) &&
+		!(input.$modifiers ?? []).includes('override')
+	)
 		return declaration_member_method$380(input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method$380(input),
@@ -94051,7 +94130,10 @@ function declaration_member_method_private_name(
 	>
 ) {
 	refuseOtherPath('declaration.member.method.private_name', input);
-	if ((input.attributes ?? []).length === 0 && !(input.$modifiers ?? []).includes('override'))
+	if (
+		(Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined) &&
+		!(input.$modifiers ?? []).includes('override')
+	)
 		return declaration_member_method_private_name$380(input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_private_name$380(input),
@@ -94113,7 +94195,10 @@ function declaration_member_method_special(
 ) {
 	refuseOtherPath('declaration.member.method.special', input);
 	if (textIsOneOf(input.name, ['__class_getitem__', '__init_subclass__', '__new__']) && input.name !== undefined) {
-		if ((input.attributes ?? []).length === 0 && !(input.$modifiers ?? []).includes('override'))
+		if (
+			(Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined) &&
+			!(input.$modifiers ?? []).includes('override')
+		)
 			return declaration_member_method_special$380(input);
 		return b.decoratedDefinitionClassDeclaration({
 			definition: declaration_member_method_special$380(input),
@@ -94149,7 +94234,10 @@ function declaration_member_method_special(
 			)
 		});
 	}
-	if ((input.attributes ?? []).length === 0 && !(input.$modifiers ?? []).includes('override'))
+	if (
+		(Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined) &&
+		!(input.$modifiers ?? []).includes('override')
+	)
 		return declaration_member_method_special$380$1(input);
 	return b.decoratedDefinitionClassDeclaration({
 		definition: declaration_member_method_special$380$1(input),
@@ -94306,7 +94394,8 @@ function declaration_type_class(
 	input: ArmInput<PathInput<PythonMap, 'declaration.type.class'>, declaration_type_class$Slots>
 ) {
 	refuseOtherPath('declaration.type.class', input);
-	if ((input.attributes ?? []).length === 0) return declaration_type_class$180(input);
+	if (Array.isArray(input.attributes) ? input.attributes.length === 0 : input.attributes === undefined)
+		return declaration_type_class$180(input);
 	return b.decoratedDefinition({
 		definition: declaration_type_class$180(input),
 		decorators: atLeast(

@@ -181,7 +181,7 @@ describe('a list read through a container that may be left out, where the list m
 		const table = readPortableTable('rust')!;
 		expect(table.paths['declaration.type_parameter']!.arms.flatMap((arm) => arm.slots.filter((route) => route.name === 'bounds' && route.emptyContainer === true))).toEqual([]);
 		const parameter = [...structuresIn(runtime.read(engine.parse('fn f<T>() {}\n')))].find((candidate) => candidate.$path === 'declaration.type_parameter')!;
-		expect(parameter).toEqual({ $path: 'declaration.type_parameter', name: 'T', bounds: [] });
+		expect(parameter).toEqual({ $path: 'declaration.type_parameter', name: 'T', bounds: [], attributes: [] });
 	});
 });
 
@@ -733,7 +733,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableOn(engine);
 		const read = runtime.read(engine.parse(`enum E { ${variant} }\n`));
-		expect([...structuresIn(read)].find((candidate) => candidate.$path.startsWith(ENUM_MEMBER))).toEqual({ $path: `${ENUM_MEMBER}.${path}`, ...slots });
+		expect([...structuresIn(read)].find((candidate) => candidate.$path.startsWith(ENUM_MEMBER))).toEqual({ $path: `${ENUM_MEMBER}.${path}`, ...slots, attributes: [] });
 		expect(engine.render(runtime.build(read as Structure) as never).toString().replace(/\s+/g, ' ').trim()).toBe(`enum E { ${rendered} }`);
 	});
 

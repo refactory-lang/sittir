@@ -29755,6 +29755,7 @@
 								}
 							],
 							"multiple": false,
+							"readsAsList": true,
 							"seats": [
 								{
 									"at": [

@@ -451,8 +451,6 @@ pub enum AnyNode {
     PropertyDeclarationArm(Box<PropertyDeclarationArmNode>),
     #[kind(kind::CALLING_CONVENTION_ARM)]
     CallingConventionArm(CallingConventionArmNode),
-    #[kind(kind::SUBPATTERN_ARM)]
-    SubpatternArm(SubpatternArmNode),
     #[kind(kind::ANONYMOUS_OBJECT_MEMBER_DECLARATOR_ARM)]
     AnonymousObjectMemberDeclaratorArm(Box<AnonymousObjectMemberDeclaratorArmNode>),
     #[kind(kind::SLICE_PATTERN)]
@@ -1273,7 +1271,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::PreprocPragmaArm2(t) => t.prepare(ctx),
             AnyNode::PropertyDeclarationArm(t) => t.prepare(ctx),
             AnyNode::CallingConventionArm(t) => t.prepare(ctx),
-            AnyNode::SubpatternArm(t) => t.prepare(ctx),
             AnyNode::AnonymousObjectMemberDeclaratorArm(t) => t.prepare(ctx),
             AnyNode::SlicePattern(t) => t.prepare(ctx),
             AnyNode::NamedArgument(t) => t.prepare(ctx),
@@ -1787,7 +1784,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::PreprocPragmaArm2(t) => t.gap_edges(),
             AnyNode::PropertyDeclarationArm(t) => t.gap_edges(),
             AnyNode::CallingConventionArm(t) => t.gap_edges(),
-            AnyNode::SubpatternArm(t) => t.gap_edges(),
             AnyNode::AnonymousObjectMemberDeclaratorArm(t) => t.gap_edges(),
             AnyNode::SlicePattern(t) => t.gap_edges(),
             AnyNode::NamedArgument(t) => t.gap_edges(),
@@ -2301,7 +2297,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::PreprocPragmaArm2(t) => t.snapshot_edge(),
             AnyNode::PropertyDeclarationArm(t) => t.snapshot_edge(),
             AnyNode::CallingConventionArm(t) => t.snapshot_edge(),
-            AnyNode::SubpatternArm(t) => t.snapshot_edge(),
             AnyNode::AnonymousObjectMemberDeclaratorArm(t) => t.snapshot_edge(),
             AnyNode::SlicePattern(t) => t.snapshot_edge(),
             AnyNode::NamedArgument(t) => t.snapshot_edge(),
@@ -2815,7 +2810,6 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::PreprocPragmaArm2(t) => t.source_coordinate(),
             AnyNode::PropertyDeclarationArm(t) => t.source_coordinate(),
             AnyNode::CallingConventionArm(t) => t.source_coordinate(),
-            AnyNode::SubpatternArm(t) => t.source_coordinate(),
             AnyNode::AnonymousObjectMemberDeclaratorArm(t) => t.source_coordinate(),
             AnyNode::SlicePattern(t) => t.source_coordinate(),
             AnyNode::NamedArgument(t) => t.source_coordinate(),
@@ -10883,6 +10877,787 @@ impl ::sittir_core::render::Render for RecursivePatternTypeNodeSlotRecord<'_> {
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(choice, stamp = kind::decided_kind, view = SubpatternMemberNodeSlotRecord)]
+pub enum SubpatternMemberNodeSlot {
+    #[kind(kind::BINARY_EXPRESSION)]
+    BinaryExpression(BinaryExpressionNode),
+    #[kind(kind::INTERPOLATED_STRING_EXPRESSION_REGULAR)]
+    InterpolatedStringExpressionRegular(InterpolatedStringExpressionRegularNode),
+    #[kind(kind::INTERPOLATED_STRING_EXPRESSION_VERBATIM)]
+    InterpolatedStringExpressionVerbatim(InterpolatedStringExpressionVerbatimNode),
+    #[kind(kind::INTERPOLATED_STRING_EXPRESSION_RAW)]
+    InterpolatedStringExpressionRaw(InterpolatedStringExpressionRawNode),
+    #[kind(kind::CONDITIONAL_EXPRESSION)]
+    ConditionalExpression(ConditionalExpressionNode),
+    #[kind(kind::CONDITIONAL_ACCESS_EXPRESSION_MEMBER)]
+    ConditionalAccessExpressionMember(ConditionalAccessExpressionMemberNode),
+    #[kind(kind::CONDITIONAL_ACCESS_EXPRESSION_SUBSCRIPT)]
+    ConditionalAccessExpressionSubscript(ConditionalAccessExpressionSubscriptNode),
+    #[kind(kind::CHARACTER_LITERAL_PLAIN)]
+    CharacterLiteralPlain(CharacterLiteralPlainNode),
+    #[kind(kind::CHARACTER_LITERAL_ESCAPED_SIMPLE)]
+    CharacterLiteralEscapedSimple(CharacterLiteralEscapedSimpleNode),
+    #[kind(kind::CHARACTER_LITERAL_ESCAPED_HEX)]
+    CharacterLiteralEscapedHex(CharacterLiteralEscapedHexNode),
+    #[kind(kind::CHARACTER_LITERAL_ESCAPED_UNICODE_FIXED)]
+    CharacterLiteralEscapedUnicodeFixed(CharacterLiteralEscapedUnicodeFixedNode),
+    #[kind(kind::CHARACTER_LITERAL_ESCAPED_UNICODE_WIDE)]
+    CharacterLiteralEscapedUnicodeWide(CharacterLiteralEscapedUnicodeWideNode),
+    #[kind(kind::INTEGER_LITERAL_DECIMAL)]
+    IntegerLiteralDecimal(IntegerLiteralDecimalNode),
+    #[kind(kind::INTEGER_LITERAL_HEX)]
+    IntegerLiteralHex(IntegerLiteralHexNode),
+    #[kind(kind::INTEGER_LITERAL_BINARY)]
+    IntegerLiteralBinary(IntegerLiteralBinaryNode),
+    #[kind(kind::REAL_LITERAL_POINT)]
+    RealLiteralPoint(RealLiteralPointNode),
+    #[kind(kind::REAL_LITERAL_LEADING_POINT)]
+    RealLiteralLeadingPoint(RealLiteralLeadingPointNode),
+    #[kind(kind::REAL_LITERAL_SCIENTIFIC)]
+    RealLiteralScientific(RealLiteralScientificNode),
+    #[kind(kind::REAL_LITERAL_SUFFIXED)]
+    RealLiteralSuffixed(RealLiteralSuffixedNode),
+    #[kind(kind::BOOLEAN_LITERAL, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
+    BooleanLiteral(BooleanLiteralEnum),
+    #[kind(kind::STRING_LITERAL)]
+    StringLiteral(StringLiteralNode),
+    #[kind(kind::VERBATIM_STRING_LITERAL_TEXT)]
+    VerbatimStringLiteralText(VerbatimStringLiteralTextNode),
+    #[kind(kind::VERBATIM_STRING_LITERAL_BYTES)]
+    VerbatimStringLiteralBytes(VerbatimStringLiteralBytesNode),
+    #[kind(kind::RAW_STRING_LITERAL)]
+    RawStringLiteral(RawStringLiteralNode),
+    #[kind(kind::ASSIGNMENT_EXPRESSION)]
+    AssignmentExpression(AssignmentExpressionNode),
+    #[kind(kind::INVOCATION_EXPRESSION)]
+    InvocationExpression(InvocationExpressionNode),
+    #[kind(kind::POSTFIX_UNARY_EXPRESSION_UPDATE)]
+    PostfixUnaryExpressionUpdate(PostfixUnaryExpressionUpdateNode),
+    #[kind(kind::POSTFIX_UNARY_EXPRESSION_NON_NULL)]
+    PostfixUnaryExpressionNonNull(PostfixUnaryExpressionNonNullNode),
+    #[kind(kind::PREFIX_UNARY_EXPRESSION_OPERATOR)]
+    PrefixUnaryExpressionOperator(PrefixUnaryExpressionOperatorNode),
+    #[kind(kind::PREFIX_UNARY_EXPRESSION_UPDATE)]
+    PrefixUnaryExpressionUpdate(PrefixUnaryExpressionUpdateNode),
+    #[kind(kind::PREFIX_UNARY_EXPRESSION_REFERENCE)]
+    PrefixUnaryExpressionReference(PrefixUnaryExpressionReferenceNode),
+    #[kind(kind::AWAIT_EXPRESSION)]
+    AwaitExpression(AwaitExpressionNode),
+    #[kind(kind::OBJECT_CREATION_EXPRESSION)]
+    ObjectCreationExpression(Box<ObjectCreationExpressionNode>),
+    #[kind(kind::PARENTHESIZED_EXPRESSION)]
+    ParenthesizedExpression(ParenthesizedExpressionNode),
+    #[kind(kind::IS_EXPRESSION)]
+    IsExpression(IsExpressionNode),
+    #[kind(kind::AS_EXPRESSION)]
+    AsExpression(AsExpressionNode),
+    #[kind(kind::CAST_EXPRESSION)]
+    CastExpression(CastExpressionNode),
+    #[kind(kind::CHECKED_EXPRESSION)]
+    CheckedExpression(CheckedExpressionNode),
+    #[kind(kind::COLLECTION_EXPRESSION)]
+    CollectionExpression(CollectionExpressionNode),
+    #[kind(kind::SWITCH_EXPRESSION)]
+    SwitchExpression(SwitchExpressionNode),
+    #[kind(kind::THROW_EXPRESSION)]
+    ThrowExpression(ThrowExpressionNode),
+    #[kind(kind::DEFAULT_EXPRESSION)]
+    DefaultExpression(DefaultExpressionNode),
+    #[kind(kind::LAMBDA_EXPRESSION)]
+    LambdaExpression(Box<LambdaExpressionNode>),
+    #[kind(kind::WITH_EXPRESSION)]
+    WithExpression(WithExpressionNode),
+    #[kind(kind::SIZEOF_EXPRESSION)]
+    SizeofExpression(SizeofExpressionNode),
+    #[kind(kind::TYPEOF_EXPRESSION)]
+    TypeofExpression(TypeofExpressionNode),
+    #[kind(kind::MAKEREF_EXPRESSION)]
+    MakerefExpression(MakerefExpressionNode),
+    #[kind(kind::REF_EXPRESSION)]
+    RefExpression(RefExpressionNode),
+    #[kind(kind::REFTYPE_EXPRESSION)]
+    ReftypeExpression(ReftypeExpressionNode),
+    #[kind(kind::REFVALUE_EXPRESSION)]
+    RefvalueExpression(RefvalueExpressionNode),
+    #[kind(kind::STACKALLOC_EXPRESSION)]
+    StackallocExpression(StackallocExpressionNode),
+    #[kind(kind::RANGE_EXPRESSION)]
+    RangeExpression(RangeExpressionNode),
+    #[kind(kind::ARRAY_CREATION_EXPRESSION)]
+    ArrayCreationExpression(ArrayCreationExpressionNode),
+    #[kind(kind::ANONYMOUS_METHOD_EXPRESSION)]
+    AnonymousMethodExpression(AnonymousMethodExpressionNode),
+    #[kind(kind::ANONYMOUS_OBJECT_CREATION_EXPRESSION)]
+    AnonymousObjectCreationExpression(AnonymousObjectCreationExpressionNode),
+    #[kind(kind::IMPLICIT_ARRAY_CREATION_EXPRESSION)]
+    ImplicitArrayCreationExpression(ImplicitArrayCreationExpressionNode),
+    #[kind(kind::IMPLICIT_OBJECT_CREATION_EXPRESSION)]
+    ImplicitObjectCreationExpression(ImplicitObjectCreationExpressionNode),
+    #[kind(kind::IMPLICIT_STACKALLOC_EXPRESSION)]
+    ImplicitStackallocExpression(ImplicitStackallocExpressionNode),
+    #[kind(kind::INITIALIZER_EXPRESSION)]
+    InitializerExpression(InitializerExpressionNode),
+    #[kind(kind::QUERY_EXPRESSION)]
+    QueryExpression(QueryExpressionNode),
+    #[kind(kind::PREPROC_IF_IN_EXPRESSION)]
+    PreprocIfInExpression(Box<PreprocIfInExpressionNode>),
+    #[kind(kind::MEMBER_ACCESS_EXPRESSION)]
+    MemberAccessExpression(MemberAccessExpressionNode),
+    #[kind(kind::TUPLE_EXPRESSION)]
+    TupleExpression(TupleExpressionNode),
+    #[kind(kind::IDENTIFIER)]
+    Identifier(IdentifierNode),
+    #[kind(kind::GENERIC_NAME)]
+    GenericName(GenericNameNode),
+    #[kind(kind::ELEMENT_ACCESS_EXPRESSION)]
+    ElementAccessExpression(ElementAccessExpressionNode),
+    #[kind(kind::_POINTER_INDIRECTION_EXPRESSION)]
+    PointerIndirectionExpression(PointerIndirectionExpressionNode),
+    #[kind(kind::_PARENTHESIZED_LVALUE_EXPRESSION)]
+    ParenthesizedLvalueExpression(ParenthesizedLvalueExpressionNode),
+    #[kind(kind::BASE_KEYWORD)]
+    BaseKeyword,
+    #[kind(kind::NULL_LITERAL)]
+    #[node(edged)]
+    NullLiteral(::sittir_core::options::Edges),
+    #[kind(kind::THIS_KEYWORD)]
+    ThisKeyword,
+    #[node(verbatim)]
+    Verbatim(VerbatimNode),
+}
+
+impl ::sittir_core::prepare::Prepare for SubpatternMemberNodeSlot {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        match self {
+            SubpatternMemberNodeSlot::BinaryExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRegular(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRaw(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionMember(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionSubscript(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CharacterLiteralPlain(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedSimple(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedHex(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::IntegerLiteralDecimal(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::IntegerLiteralHex(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::IntegerLiteralBinary(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RealLiteralPoint(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RealLiteralLeadingPoint(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RealLiteralScientific(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RealLiteralSuffixed(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::BooleanLiteral(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::StringLiteral(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralText(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralBytes(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::AssignmentExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::InvocationExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionUpdate(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionNonNull(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionOperator(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionUpdate(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionReference(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::AwaitExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ObjectCreationExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::IsExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::AsExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CastExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CheckedExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::CollectionExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::SwitchExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ThrowExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::DefaultExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::LambdaExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::WithExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::SizeofExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::TypeofExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::MakerefExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RefExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ReftypeExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RefvalueExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::StackallocExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::RangeExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ArrayCreationExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::AnonymousMethodExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::AnonymousObjectCreationExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ImplicitArrayCreationExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ImplicitObjectCreationExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ImplicitStackallocExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::InitializerExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::QueryExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PreprocIfInExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::MemberAccessExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::TupleExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::Identifier(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::GenericName(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ElementAccessExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::PointerIndirectionExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::ParenthesizedLvalueExpression(t) => t.prepare(ctx),
+            SubpatternMemberNodeSlot::BaseKeyword => Ok(()),
+            SubpatternMemberNodeSlot::NullLiteral(_) => Ok(()),
+            SubpatternMemberNodeSlot::ThisKeyword => Ok(()),
+            SubpatternMemberNodeSlot::Verbatim(t) => t.prepare(ctx),
+        }
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        match self {
+            SubpatternMemberNodeSlot::BinaryExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRegular(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRaw(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ConditionalExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionMember(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionSubscript(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CharacterLiteralPlain(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedSimple(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedHex(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::IntegerLiteralDecimal(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::IntegerLiteralHex(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::IntegerLiteralBinary(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RealLiteralPoint(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RealLiteralLeadingPoint(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RealLiteralScientific(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RealLiteralSuffixed(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::BooleanLiteral(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::StringLiteral(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralText(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralBytes(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RawStringLiteral(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::AssignmentExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::InvocationExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionUpdate(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionNonNull(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionOperator(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionUpdate(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionReference(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::AwaitExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ObjectCreationExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::IsExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::AsExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CastExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CheckedExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::CollectionExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::SwitchExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ThrowExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::DefaultExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::LambdaExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::WithExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::SizeofExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::TypeofExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::MakerefExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RefExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ReftypeExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RefvalueExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::StackallocExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::RangeExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ArrayCreationExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::AnonymousMethodExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::AnonymousObjectCreationExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ImplicitArrayCreationExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ImplicitObjectCreationExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ImplicitStackallocExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::InitializerExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::QueryExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PreprocIfInExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::MemberAccessExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::TupleExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::Identifier(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::GenericName(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ElementAccessExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::PointerIndirectionExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::ParenthesizedLvalueExpression(t) => t.gap_edges(),
+            SubpatternMemberNodeSlot::BaseKeyword => None,
+            SubpatternMemberNodeSlot::NullLiteral(edges) => Some(edges),
+            SubpatternMemberNodeSlot::ThisKeyword => None,
+            SubpatternMemberNodeSlot::Verbatim(t) => t.gap_edges(),
+        }
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        match self {
+            SubpatternMemberNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRegular(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRaw(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionMember(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionSubscript(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CharacterLiteralPlain(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedSimple(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedHex(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RealLiteralPoint(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RealLiteralLeadingPoint(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RealLiteralScientific(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RealLiteralSuffixed(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::StringLiteral(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralText(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralBytes(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::InvocationExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionUpdate(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionNonNull(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionOperator(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionUpdate(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionReference(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ObjectCreationExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::IsExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::AsExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CastExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CheckedExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::CollectionExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::SwitchExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ThrowExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::DefaultExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::LambdaExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::WithExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::SizeofExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::TypeofExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::MakerefExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RefExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ReftypeExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RefvalueExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::StackallocExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::RangeExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ArrayCreationExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::AnonymousMethodExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::AnonymousObjectCreationExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ImplicitArrayCreationExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ImplicitObjectCreationExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ImplicitStackallocExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::InitializerExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::QueryExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PreprocIfInExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::MemberAccessExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::TupleExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::Identifier(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::GenericName(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ElementAccessExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::PointerIndirectionExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::ParenthesizedLvalueExpression(t) => t.snapshot_edge(),
+            SubpatternMemberNodeSlot::BaseKeyword => None,
+            SubpatternMemberNodeSlot::NullLiteral(_) => None,
+            SubpatternMemberNodeSlot::ThisKeyword => None,
+            SubpatternMemberNodeSlot::Verbatim(t) => t.snapshot_edge(),
+        }
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        match self {
+            SubpatternMemberNodeSlot::BinaryExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRegular(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRaw(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionMember(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionSubscript(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CharacterLiteralPlain(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedSimple(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedHex(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::IntegerLiteralDecimal(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::IntegerLiteralHex(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::IntegerLiteralBinary(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RealLiteralPoint(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RealLiteralLeadingPoint(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RealLiteralScientific(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RealLiteralSuffixed(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::BooleanLiteral(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::StringLiteral(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralText(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralBytes(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::AssignmentExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::InvocationExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionUpdate(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionNonNull(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionOperator(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionUpdate(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionReference(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::AwaitExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ObjectCreationExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::IsExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::AsExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CastExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CheckedExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::CollectionExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::SwitchExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ThrowExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::DefaultExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::LambdaExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::WithExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::SizeofExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::TypeofExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::MakerefExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RefExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ReftypeExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RefvalueExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::StackallocExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::RangeExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ArrayCreationExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::AnonymousMethodExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::AnonymousObjectCreationExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ImplicitArrayCreationExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ImplicitObjectCreationExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ImplicitStackallocExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::InitializerExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::QueryExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PreprocIfInExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::MemberAccessExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::TupleExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::Identifier(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::GenericName(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ElementAccessExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::PointerIndirectionExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::ParenthesizedLvalueExpression(t) => t.source_coordinate(),
+            SubpatternMemberNodeSlot::BaseKeyword => None,
+            SubpatternMemberNodeSlot::NullLiteral(_) => None,
+            SubpatternMemberNodeSlot::ThisKeyword => None,
+            SubpatternMemberNodeSlot::Verbatim(t) => t.source_coordinate(),
+        }
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+impl ::sittir_core::view::KindOf for SubpatternMemberNodeSlot {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::BinaryExpression(inner) => inner.kind_in(kinds),
+            Self::InterpolatedStringExpressionRegular(inner) => inner.kind_in(kinds),
+            Self::InterpolatedStringExpressionVerbatim(inner) => inner.kind_in(kinds),
+            Self::InterpolatedStringExpressionRaw(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalAccessExpressionMember(inner) => inner.kind_in(kinds),
+            Self::ConditionalAccessExpressionSubscript(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralPlain(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedSimple(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedHex(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedUnicodeFixed(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedUnicodeWide(inner) => inner.kind_in(kinds),
+            Self::IntegerLiteralDecimal(inner) => inner.kind_in(kinds),
+            Self::IntegerLiteralHex(inner) => inner.kind_in(kinds),
+            Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
+            Self::RealLiteralPoint(inner) => inner.kind_in(kinds),
+            Self::RealLiteralLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::RealLiteralScientific(inner) => inner.kind_in(kinds),
+            Self::RealLiteralSuffixed(inner) => inner.kind_in(kinds),
+            Self::BooleanLiteral(inner) => inner.kind_in(kinds),
+            Self::StringLiteral(inner) => inner.kind_in(kinds),
+            Self::VerbatimStringLiteralText(inner) => inner.kind_in(kinds),
+            Self::VerbatimStringLiteralBytes(inner) => inner.kind_in(kinds),
+            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
+            Self::AssignmentExpression(inner) => inner.kind_in(kinds),
+            Self::InvocationExpression(inner) => inner.kind_in(kinds),
+            Self::PostfixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
+            Self::PostfixUnaryExpressionNonNull(inner) => inner.kind_in(kinds),
+            Self::PrefixUnaryExpressionOperator(inner) => inner.kind_in(kinds),
+            Self::PrefixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
+            Self::PrefixUnaryExpressionReference(inner) => inner.kind_in(kinds),
+            Self::AwaitExpression(inner) => inner.kind_in(kinds),
+            Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::IsExpression(inner) => inner.kind_in(kinds),
+            Self::AsExpression(inner) => inner.kind_in(kinds),
+            Self::CastExpression(inner) => inner.kind_in(kinds),
+            Self::CheckedExpression(inner) => inner.kind_in(kinds),
+            Self::CollectionExpression(inner) => inner.kind_in(kinds),
+            Self::SwitchExpression(inner) => inner.kind_in(kinds),
+            Self::ThrowExpression(inner) => inner.kind_in(kinds),
+            Self::DefaultExpression(inner) => inner.kind_in(kinds),
+            Self::LambdaExpression(inner) => inner.kind_in(kinds),
+            Self::WithExpression(inner) => inner.kind_in(kinds),
+            Self::SizeofExpression(inner) => inner.kind_in(kinds),
+            Self::TypeofExpression(inner) => inner.kind_in(kinds),
+            Self::MakerefExpression(inner) => inner.kind_in(kinds),
+            Self::RefExpression(inner) => inner.kind_in(kinds),
+            Self::ReftypeExpression(inner) => inner.kind_in(kinds),
+            Self::RefvalueExpression(inner) => inner.kind_in(kinds),
+            Self::StackallocExpression(inner) => inner.kind_in(kinds),
+            Self::RangeExpression(inner) => inner.kind_in(kinds),
+            Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
+            Self::AnonymousMethodExpression(inner) => inner.kind_in(kinds),
+            Self::AnonymousObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ImplicitArrayCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ImplicitObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ImplicitStackallocExpression(inner) => inner.kind_in(kinds),
+            Self::InitializerExpression(inner) => inner.kind_in(kinds),
+            Self::QueryExpression(inner) => inner.kind_in(kinds),
+            Self::PreprocIfInExpression(inner) => inner.kind_in(kinds),
+            Self::MemberAccessExpression(inner) => inner.kind_in(kinds),
+            Self::TupleExpression(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericName(inner) => inner.kind_in(kinds),
+            Self::ElementAccessExpression(inner) => inner.kind_in(kinds),
+            Self::PointerIndirectionExpression(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedLvalueExpression(inner) => inner.kind_in(kinds),
+            Self::BaseKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
+            Self::NullLiteral(_) => [::sittir_core::types::KindId(135)].iter().any(|k| kinds.contains(k)),
+            Self::ThisKeyword => [::sittir_core::types::KindId(37)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for SubpatternMemberNodeSlot {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            SubpatternMemberNodeSlot::BinaryExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRegular(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionVerbatim(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::InterpolatedStringExpressionRaw(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ConditionalExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionMember(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ConditionalAccessExpressionSubscript(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CharacterLiteralPlain(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedSimple(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedHex(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeFixed(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CharacterLiteralEscapedUnicodeWide(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::IntegerLiteralDecimal(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::IntegerLiteralHex(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::IntegerLiteralBinary(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RealLiteralPoint(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RealLiteralLeadingPoint(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RealLiteralScientific(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RealLiteralSuffixed(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::BooleanLiteral(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::StringLiteral(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralText(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::VerbatimStringLiteralBytes(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RawStringLiteral(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::AssignmentExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::InvocationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionUpdate(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PostfixUnaryExpressionNonNull(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionOperator(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionUpdate(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PrefixUnaryExpressionReference(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::AwaitExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ObjectCreationExpression(inner) => inner.as_ref().render(w),
+            SubpatternMemberNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::IsExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::AsExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CastExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CheckedExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::CollectionExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::SwitchExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ThrowExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::DefaultExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::LambdaExpression(inner) => inner.as_ref().render(w),
+            SubpatternMemberNodeSlot::WithExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::SizeofExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::TypeofExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::MakerefExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RefExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ReftypeExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RefvalueExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::StackallocExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::RangeExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ArrayCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::AnonymousMethodExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::AnonymousObjectCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ImplicitArrayCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ImplicitObjectCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ImplicitStackallocExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::InitializerExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::QueryExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PreprocIfInExpression(inner) => inner.as_ref().render(w),
+            SubpatternMemberNodeSlot::MemberAccessExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::TupleExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::Identifier(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::GenericName(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ElementAccessExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::PointerIndirectionExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::ParenthesizedLvalueExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlot::BaseKeyword => render_base_keyword(w),
+            SubpatternMemberNodeSlot::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(135), edges, w, render_null_literal),
+            SubpatternMemberNodeSlot::ThisKeyword => render_this_keyword(w),
+            SubpatternMemberNodeSlot::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for SubpatternMemberNodeSlotRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        match self {
+            Self::BinaryExpression(inner) => inner.kind_in(kinds),
+            Self::InterpolatedStringExpressionRegular(inner) => inner.kind_in(kinds),
+            Self::InterpolatedStringExpressionVerbatim(inner) => inner.kind_in(kinds),
+            Self::InterpolatedStringExpressionRaw(inner) => inner.kind_in(kinds),
+            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
+            Self::ConditionalAccessExpressionMember(inner) => inner.kind_in(kinds),
+            Self::ConditionalAccessExpressionSubscript(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralPlain(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedSimple(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedHex(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedUnicodeFixed(inner) => inner.kind_in(kinds),
+            Self::CharacterLiteralEscapedUnicodeWide(inner) => inner.kind_in(kinds),
+            Self::IntegerLiteralDecimal(inner) => inner.kind_in(kinds),
+            Self::IntegerLiteralHex(inner) => inner.kind_in(kinds),
+            Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
+            Self::RealLiteralPoint(inner) => inner.kind_in(kinds),
+            Self::RealLiteralLeadingPoint(inner) => inner.kind_in(kinds),
+            Self::RealLiteralScientific(inner) => inner.kind_in(kinds),
+            Self::RealLiteralSuffixed(inner) => inner.kind_in(kinds),
+            Self::BooleanLiteral(inner) => inner.kind_in(kinds),
+            Self::StringLiteral(inner) => inner.kind_in(kinds),
+            Self::VerbatimStringLiteralText(inner) => inner.kind_in(kinds),
+            Self::VerbatimStringLiteralBytes(inner) => inner.kind_in(kinds),
+            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
+            Self::AssignmentExpression(inner) => inner.kind_in(kinds),
+            Self::InvocationExpression(inner) => inner.kind_in(kinds),
+            Self::PostfixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
+            Self::PostfixUnaryExpressionNonNull(inner) => inner.kind_in(kinds),
+            Self::PrefixUnaryExpressionOperator(inner) => inner.kind_in(kinds),
+            Self::PrefixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
+            Self::PrefixUnaryExpressionReference(inner) => inner.kind_in(kinds),
+            Self::AwaitExpression(inner) => inner.kind_in(kinds),
+            Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
+            Self::IsExpression(inner) => inner.kind_in(kinds),
+            Self::AsExpression(inner) => inner.kind_in(kinds),
+            Self::CastExpression(inner) => inner.kind_in(kinds),
+            Self::CheckedExpression(inner) => inner.kind_in(kinds),
+            Self::CollectionExpression(inner) => inner.kind_in(kinds),
+            Self::SwitchExpression(inner) => inner.kind_in(kinds),
+            Self::ThrowExpression(inner) => inner.kind_in(kinds),
+            Self::DefaultExpression(inner) => inner.kind_in(kinds),
+            Self::LambdaExpression(inner) => inner.kind_in(kinds),
+            Self::WithExpression(inner) => inner.kind_in(kinds),
+            Self::SizeofExpression(inner) => inner.kind_in(kinds),
+            Self::TypeofExpression(inner) => inner.kind_in(kinds),
+            Self::MakerefExpression(inner) => inner.kind_in(kinds),
+            Self::RefExpression(inner) => inner.kind_in(kinds),
+            Self::ReftypeExpression(inner) => inner.kind_in(kinds),
+            Self::RefvalueExpression(inner) => inner.kind_in(kinds),
+            Self::StackallocExpression(inner) => inner.kind_in(kinds),
+            Self::RangeExpression(inner) => inner.kind_in(kinds),
+            Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
+            Self::AnonymousMethodExpression(inner) => inner.kind_in(kinds),
+            Self::AnonymousObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ImplicitArrayCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ImplicitObjectCreationExpression(inner) => inner.kind_in(kinds),
+            Self::ImplicitStackallocExpression(inner) => inner.kind_in(kinds),
+            Self::InitializerExpression(inner) => inner.kind_in(kinds),
+            Self::QueryExpression(inner) => inner.kind_in(kinds),
+            Self::PreprocIfInExpression(inner) => inner.kind_in(kinds),
+            Self::MemberAccessExpression(inner) => inner.kind_in(kinds),
+            Self::TupleExpression(inner) => inner.kind_in(kinds),
+            Self::Identifier(inner) => inner.kind_in(kinds),
+            Self::GenericName(inner) => inner.kind_in(kinds),
+            Self::ElementAccessExpression(inner) => inner.kind_in(kinds),
+            Self::PointerIndirectionExpression(inner) => inner.kind_in(kinds),
+            Self::ParenthesizedLvalueExpression(inner) => inner.kind_in(kinds),
+            Self::BaseKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
+            Self::NullLiteral(_) => [::sittir_core::types::KindId(135)].iter().any(|k| kinds.contains(k)),
+            Self::ThisKeyword => [::sittir_core::types::KindId(37)].iter().any(|k| kinds.contains(k)),
+            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
+        }
+    }
+}
+
+impl ::sittir_core::render::Render for SubpatternMemberNodeSlotRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        match self {
+            SubpatternMemberNodeSlotRecord::BinaryExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::InterpolatedStringExpressionRegular(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::InterpolatedStringExpressionVerbatim(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::InterpolatedStringExpressionRaw(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ConditionalAccessExpressionMember(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ConditionalAccessExpressionSubscript(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CharacterLiteralPlain(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CharacterLiteralEscapedSimple(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CharacterLiteralEscapedHex(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CharacterLiteralEscapedUnicodeFixed(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CharacterLiteralEscapedUnicodeWide(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::IntegerLiteralDecimal(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::IntegerLiteralHex(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::IntegerLiteralBinary(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RealLiteralPoint(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RealLiteralLeadingPoint(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RealLiteralScientific(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RealLiteralSuffixed(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::BooleanLiteral(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::StringLiteral(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::VerbatimStringLiteralText(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::VerbatimStringLiteralBytes(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::AssignmentExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::InvocationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PostfixUnaryExpressionUpdate(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PostfixUnaryExpressionNonNull(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PrefixUnaryExpressionOperator(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PrefixUnaryExpressionUpdate(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PrefixUnaryExpressionReference(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::AwaitExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ObjectCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::IsExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::AsExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CastExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CheckedExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::CollectionExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::SwitchExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ThrowExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::DefaultExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::LambdaExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::WithExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::SizeofExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::TypeofExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::MakerefExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RefExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ReftypeExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RefvalueExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::StackallocExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::RangeExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ArrayCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::AnonymousMethodExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::AnonymousObjectCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ImplicitArrayCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ImplicitObjectCreationExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ImplicitStackallocExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::InitializerExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::QueryExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PreprocIfInExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::MemberAccessExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::TupleExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::Identifier(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::GenericName(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ElementAccessExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::PointerIndirectionExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::ParenthesizedLvalueExpression(inner) => inner.render(w),
+            SubpatternMemberNodeSlotRecord::BaseKeyword => render_base_keyword(w),
+            SubpatternMemberNodeSlotRecord::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(135), edges, w, render_null_literal),
+            SubpatternMemberNodeSlotRecord::ThisKeyword => render_this_keyword(w),
+            SubpatternMemberNodeSlotRecord::Verbatim(inner) => inner.render(w),
+        }
+    }
+}
+}
+
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(choice, stamp = kind::decided_kind)]
 pub enum RelationalPatternOperatorNodeSlot {
     #[kind(kind::LT)]
@@ -13273,787 +14048,6 @@ impl ::sittir_core::render::Render for IsExpressionRightNodeSlotRecord<'_> {
             IsExpressionRightNodeSlotRecord::ImplicitType(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(331), edges, w, render_implicit_type),
             IsExpressionRightNodeSlotRecord::Discard(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(87), edges, w, render_discard),
             IsExpressionRightNodeSlotRecord::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-}
-
-#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(choice, stamp = kind::decided_kind, view = CastExpressionExpressionNodeSlotRecord)]
-pub enum CastExpressionExpressionNodeSlot {
-    #[kind(kind::BINARY_EXPRESSION)]
-    BinaryExpression(BinaryExpressionNode),
-    #[kind(kind::INTERPOLATED_STRING_EXPRESSION_REGULAR)]
-    InterpolatedStringExpressionRegular(InterpolatedStringExpressionRegularNode),
-    #[kind(kind::INTERPOLATED_STRING_EXPRESSION_VERBATIM)]
-    InterpolatedStringExpressionVerbatim(InterpolatedStringExpressionVerbatimNode),
-    #[kind(kind::INTERPOLATED_STRING_EXPRESSION_RAW)]
-    InterpolatedStringExpressionRaw(InterpolatedStringExpressionRawNode),
-    #[kind(kind::CONDITIONAL_EXPRESSION)]
-    ConditionalExpression(ConditionalExpressionNode),
-    #[kind(kind::CONDITIONAL_ACCESS_EXPRESSION_MEMBER)]
-    ConditionalAccessExpressionMember(ConditionalAccessExpressionMemberNode),
-    #[kind(kind::CONDITIONAL_ACCESS_EXPRESSION_SUBSCRIPT)]
-    ConditionalAccessExpressionSubscript(ConditionalAccessExpressionSubscriptNode),
-    #[kind(kind::CHARACTER_LITERAL_PLAIN)]
-    CharacterLiteralPlain(CharacterLiteralPlainNode),
-    #[kind(kind::CHARACTER_LITERAL_ESCAPED_SIMPLE)]
-    CharacterLiteralEscapedSimple(CharacterLiteralEscapedSimpleNode),
-    #[kind(kind::CHARACTER_LITERAL_ESCAPED_HEX)]
-    CharacterLiteralEscapedHex(CharacterLiteralEscapedHexNode),
-    #[kind(kind::CHARACTER_LITERAL_ESCAPED_UNICODE_FIXED)]
-    CharacterLiteralEscapedUnicodeFixed(CharacterLiteralEscapedUnicodeFixedNode),
-    #[kind(kind::CHARACTER_LITERAL_ESCAPED_UNICODE_WIDE)]
-    CharacterLiteralEscapedUnicodeWide(CharacterLiteralEscapedUnicodeWideNode),
-    #[kind(kind::INTEGER_LITERAL_DECIMAL)]
-    IntegerLiteralDecimal(IntegerLiteralDecimalNode),
-    #[kind(kind::INTEGER_LITERAL_HEX)]
-    IntegerLiteralHex(IntegerLiteralHexNode),
-    #[kind(kind::INTEGER_LITERAL_BINARY)]
-    IntegerLiteralBinary(IntegerLiteralBinaryNode),
-    #[kind(kind::REAL_LITERAL_POINT)]
-    RealLiteralPoint(RealLiteralPointNode),
-    #[kind(kind::REAL_LITERAL_LEADING_POINT)]
-    RealLiteralLeadingPoint(RealLiteralLeadingPointNode),
-    #[kind(kind::REAL_LITERAL_SCIENTIFIC)]
-    RealLiteralScientific(RealLiteralScientificNode),
-    #[kind(kind::REAL_LITERAL_SUFFIXED)]
-    RealLiteralSuffixed(RealLiteralSuffixedNode),
-    #[kind(kind::BOOLEAN_LITERAL, kind::TRUE_KEYWORD, kind::FALSE_KEYWORD)]
-    BooleanLiteral(BooleanLiteralEnum),
-    #[kind(kind::STRING_LITERAL)]
-    StringLiteral(StringLiteralNode),
-    #[kind(kind::VERBATIM_STRING_LITERAL_TEXT)]
-    VerbatimStringLiteralText(VerbatimStringLiteralTextNode),
-    #[kind(kind::VERBATIM_STRING_LITERAL_BYTES)]
-    VerbatimStringLiteralBytes(VerbatimStringLiteralBytesNode),
-    #[kind(kind::RAW_STRING_LITERAL)]
-    RawStringLiteral(RawStringLiteralNode),
-    #[kind(kind::ASSIGNMENT_EXPRESSION)]
-    AssignmentExpression(AssignmentExpressionNode),
-    #[kind(kind::INVOCATION_EXPRESSION)]
-    InvocationExpression(InvocationExpressionNode),
-    #[kind(kind::POSTFIX_UNARY_EXPRESSION_UPDATE)]
-    PostfixUnaryExpressionUpdate(PostfixUnaryExpressionUpdateNode),
-    #[kind(kind::POSTFIX_UNARY_EXPRESSION_NON_NULL)]
-    PostfixUnaryExpressionNonNull(PostfixUnaryExpressionNonNullNode),
-    #[kind(kind::PREFIX_UNARY_EXPRESSION_OPERATOR)]
-    PrefixUnaryExpressionOperator(PrefixUnaryExpressionOperatorNode),
-    #[kind(kind::PREFIX_UNARY_EXPRESSION_UPDATE)]
-    PrefixUnaryExpressionUpdate(PrefixUnaryExpressionUpdateNode),
-    #[kind(kind::PREFIX_UNARY_EXPRESSION_REFERENCE)]
-    PrefixUnaryExpressionReference(PrefixUnaryExpressionReferenceNode),
-    #[kind(kind::AWAIT_EXPRESSION)]
-    AwaitExpression(AwaitExpressionNode),
-    #[kind(kind::OBJECT_CREATION_EXPRESSION)]
-    ObjectCreationExpression(Box<ObjectCreationExpressionNode>),
-    #[kind(kind::PARENTHESIZED_EXPRESSION)]
-    ParenthesizedExpression(ParenthesizedExpressionNode),
-    #[kind(kind::IS_EXPRESSION)]
-    IsExpression(IsExpressionNode),
-    #[kind(kind::AS_EXPRESSION)]
-    AsExpression(AsExpressionNode),
-    #[kind(kind::CAST_EXPRESSION)]
-    CastExpression(CastExpressionNode),
-    #[kind(kind::CHECKED_EXPRESSION)]
-    CheckedExpression(CheckedExpressionNode),
-    #[kind(kind::COLLECTION_EXPRESSION)]
-    CollectionExpression(CollectionExpressionNode),
-    #[kind(kind::SWITCH_EXPRESSION)]
-    SwitchExpression(SwitchExpressionNode),
-    #[kind(kind::THROW_EXPRESSION)]
-    ThrowExpression(ThrowExpressionNode),
-    #[kind(kind::DEFAULT_EXPRESSION)]
-    DefaultExpression(DefaultExpressionNode),
-    #[kind(kind::LAMBDA_EXPRESSION)]
-    LambdaExpression(Box<LambdaExpressionNode>),
-    #[kind(kind::WITH_EXPRESSION)]
-    WithExpression(WithExpressionNode),
-    #[kind(kind::SIZEOF_EXPRESSION)]
-    SizeofExpression(SizeofExpressionNode),
-    #[kind(kind::TYPEOF_EXPRESSION)]
-    TypeofExpression(TypeofExpressionNode),
-    #[kind(kind::MAKEREF_EXPRESSION)]
-    MakerefExpression(MakerefExpressionNode),
-    #[kind(kind::REF_EXPRESSION)]
-    RefExpression(RefExpressionNode),
-    #[kind(kind::REFTYPE_EXPRESSION)]
-    ReftypeExpression(ReftypeExpressionNode),
-    #[kind(kind::REFVALUE_EXPRESSION)]
-    RefvalueExpression(RefvalueExpressionNode),
-    #[kind(kind::STACKALLOC_EXPRESSION)]
-    StackallocExpression(StackallocExpressionNode),
-    #[kind(kind::RANGE_EXPRESSION)]
-    RangeExpression(RangeExpressionNode),
-    #[kind(kind::ARRAY_CREATION_EXPRESSION)]
-    ArrayCreationExpression(ArrayCreationExpressionNode),
-    #[kind(kind::ANONYMOUS_METHOD_EXPRESSION)]
-    AnonymousMethodExpression(AnonymousMethodExpressionNode),
-    #[kind(kind::ANONYMOUS_OBJECT_CREATION_EXPRESSION)]
-    AnonymousObjectCreationExpression(AnonymousObjectCreationExpressionNode),
-    #[kind(kind::IMPLICIT_ARRAY_CREATION_EXPRESSION)]
-    ImplicitArrayCreationExpression(ImplicitArrayCreationExpressionNode),
-    #[kind(kind::IMPLICIT_OBJECT_CREATION_EXPRESSION)]
-    ImplicitObjectCreationExpression(ImplicitObjectCreationExpressionNode),
-    #[kind(kind::IMPLICIT_STACKALLOC_EXPRESSION)]
-    ImplicitStackallocExpression(ImplicitStackallocExpressionNode),
-    #[kind(kind::INITIALIZER_EXPRESSION)]
-    InitializerExpression(InitializerExpressionNode),
-    #[kind(kind::QUERY_EXPRESSION)]
-    QueryExpression(QueryExpressionNode),
-    #[kind(kind::PREPROC_IF_IN_EXPRESSION)]
-    PreprocIfInExpression(Box<PreprocIfInExpressionNode>),
-    #[kind(kind::MEMBER_ACCESS_EXPRESSION)]
-    MemberAccessExpression(MemberAccessExpressionNode),
-    #[kind(kind::TUPLE_EXPRESSION)]
-    TupleExpression(TupleExpressionNode),
-    #[kind(kind::IDENTIFIER)]
-    Identifier(IdentifierNode),
-    #[kind(kind::GENERIC_NAME)]
-    GenericName(GenericNameNode),
-    #[kind(kind::ELEMENT_ACCESS_EXPRESSION)]
-    ElementAccessExpression(ElementAccessExpressionNode),
-    #[kind(kind::_POINTER_INDIRECTION_EXPRESSION)]
-    PointerIndirectionExpression(PointerIndirectionExpressionNode),
-    #[kind(kind::_PARENTHESIZED_LVALUE_EXPRESSION)]
-    ParenthesizedLvalueExpression(ParenthesizedLvalueExpressionNode),
-    #[kind(kind::BASE_KEYWORD)]
-    BaseKeyword,
-    #[kind(kind::NULL_LITERAL)]
-    #[node(edged)]
-    NullLiteral(::sittir_core::options::Edges),
-    #[kind(kind::THIS_KEYWORD)]
-    ThisKeyword,
-    #[node(verbatim)]
-    Verbatim(VerbatimNode),
-}
-
-impl ::sittir_core::prepare::Prepare for CastExpressionExpressionNodeSlot {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        match self {
-            CastExpressionExpressionNodeSlot::BinaryExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRegular(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRaw(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ConditionalExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionMember(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionSubscript(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CharacterLiteralPlain(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedSimple(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedHex(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::IntegerLiteralDecimal(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::IntegerLiteralHex(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::IntegerLiteralBinary(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RealLiteralPoint(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RealLiteralLeadingPoint(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RealLiteralScientific(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RealLiteralSuffixed(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::BooleanLiteral(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::StringLiteral(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralText(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralBytes(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RawStringLiteral(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::AssignmentExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::InvocationExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionUpdate(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionNonNull(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionOperator(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionUpdate(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionReference(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::AwaitExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ObjectCreationExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ParenthesizedExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::IsExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::AsExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CastExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CheckedExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::CollectionExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::SwitchExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ThrowExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::DefaultExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::LambdaExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::WithExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::SizeofExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::TypeofExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::MakerefExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RefExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ReftypeExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RefvalueExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::StackallocExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::RangeExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ArrayCreationExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::AnonymousMethodExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::AnonymousObjectCreationExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ImplicitArrayCreationExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ImplicitObjectCreationExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ImplicitStackallocExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::InitializerExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::QueryExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PreprocIfInExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::MemberAccessExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::TupleExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::Identifier(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::GenericName(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ElementAccessExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::PointerIndirectionExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::ParenthesizedLvalueExpression(t) => t.prepare(ctx),
-            CastExpressionExpressionNodeSlot::BaseKeyword => Ok(()),
-            CastExpressionExpressionNodeSlot::NullLiteral(_) => Ok(()),
-            CastExpressionExpressionNodeSlot::ThisKeyword => Ok(()),
-            CastExpressionExpressionNodeSlot::Verbatim(t) => t.prepare(ctx),
-        }
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        match self {
-            CastExpressionExpressionNodeSlot::BinaryExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRegular(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRaw(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ConditionalExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionMember(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionSubscript(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralPlain(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedSimple(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedHex(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralDecimal(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralHex(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralBinary(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RealLiteralPoint(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RealLiteralLeadingPoint(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RealLiteralScientific(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RealLiteralSuffixed(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::BooleanLiteral(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::StringLiteral(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralText(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralBytes(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RawStringLiteral(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::AssignmentExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::InvocationExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionUpdate(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionNonNull(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionOperator(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionUpdate(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionReference(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::AwaitExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ObjectCreationExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ParenthesizedExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::IsExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::AsExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CastExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CheckedExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::CollectionExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::SwitchExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ThrowExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::DefaultExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::LambdaExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::WithExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::SizeofExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::TypeofExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::MakerefExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RefExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ReftypeExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RefvalueExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::StackallocExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::RangeExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ArrayCreationExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::AnonymousMethodExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::AnonymousObjectCreationExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ImplicitArrayCreationExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ImplicitObjectCreationExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ImplicitStackallocExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::InitializerExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::QueryExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PreprocIfInExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::MemberAccessExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::TupleExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::Identifier(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::GenericName(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ElementAccessExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::PointerIndirectionExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::ParenthesizedLvalueExpression(t) => t.gap_edges(),
-            CastExpressionExpressionNodeSlot::BaseKeyword => None,
-            CastExpressionExpressionNodeSlot::NullLiteral(edges) => Some(edges),
-            CastExpressionExpressionNodeSlot::ThisKeyword => None,
-            CastExpressionExpressionNodeSlot::Verbatim(t) => t.gap_edges(),
-        }
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        match self {
-            CastExpressionExpressionNodeSlot::BinaryExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRegular(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRaw(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ConditionalExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionMember(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionSubscript(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralPlain(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedSimple(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedHex(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralDecimal(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralHex(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralBinary(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RealLiteralPoint(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RealLiteralLeadingPoint(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RealLiteralScientific(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RealLiteralSuffixed(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::BooleanLiteral(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::StringLiteral(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralText(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralBytes(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RawStringLiteral(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::AssignmentExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::InvocationExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionUpdate(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionNonNull(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionOperator(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionUpdate(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionReference(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::AwaitExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ObjectCreationExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ParenthesizedExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::IsExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::AsExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CastExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CheckedExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::CollectionExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::SwitchExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ThrowExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::DefaultExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::LambdaExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::WithExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::SizeofExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::TypeofExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::MakerefExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RefExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ReftypeExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RefvalueExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::StackallocExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::RangeExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ArrayCreationExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::AnonymousMethodExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::AnonymousObjectCreationExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ImplicitArrayCreationExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ImplicitObjectCreationExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ImplicitStackallocExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::InitializerExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::QueryExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PreprocIfInExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::MemberAccessExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::TupleExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::Identifier(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::GenericName(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ElementAccessExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::PointerIndirectionExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::ParenthesizedLvalueExpression(t) => t.snapshot_edge(),
-            CastExpressionExpressionNodeSlot::BaseKeyword => None,
-            CastExpressionExpressionNodeSlot::NullLiteral(_) => None,
-            CastExpressionExpressionNodeSlot::ThisKeyword => None,
-            CastExpressionExpressionNodeSlot::Verbatim(t) => t.snapshot_edge(),
-        }
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        match self {
-            CastExpressionExpressionNodeSlot::BinaryExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRegular(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionVerbatim(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRaw(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ConditionalExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionMember(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionSubscript(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralPlain(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedSimple(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedHex(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeFixed(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeWide(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralDecimal(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralHex(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::IntegerLiteralBinary(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RealLiteralPoint(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RealLiteralLeadingPoint(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RealLiteralScientific(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RealLiteralSuffixed(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::BooleanLiteral(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::StringLiteral(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralText(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralBytes(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RawStringLiteral(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::AssignmentExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::InvocationExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionUpdate(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionNonNull(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionOperator(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionUpdate(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionReference(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::AwaitExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ObjectCreationExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ParenthesizedExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::IsExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::AsExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CastExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CheckedExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::CollectionExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::SwitchExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ThrowExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::DefaultExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::LambdaExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::WithExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::SizeofExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::TypeofExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::MakerefExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RefExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ReftypeExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RefvalueExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::StackallocExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::RangeExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ArrayCreationExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::AnonymousMethodExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::AnonymousObjectCreationExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ImplicitArrayCreationExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ImplicitObjectCreationExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ImplicitStackallocExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::InitializerExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::QueryExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PreprocIfInExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::MemberAccessExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::TupleExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::Identifier(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::GenericName(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ElementAccessExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::PointerIndirectionExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::ParenthesizedLvalueExpression(t) => t.source_coordinate(),
-            CastExpressionExpressionNodeSlot::BaseKeyword => None,
-            CastExpressionExpressionNodeSlot::NullLiteral(_) => None,
-            CastExpressionExpressionNodeSlot::ThisKeyword => None,
-            CastExpressionExpressionNodeSlot::Verbatim(t) => t.source_coordinate(),
-        }
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-impl ::sittir_core::view::KindOf for CastExpressionExpressionNodeSlot {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::BinaryExpression(inner) => inner.kind_in(kinds),
-            Self::InterpolatedStringExpressionRegular(inner) => inner.kind_in(kinds),
-            Self::InterpolatedStringExpressionVerbatim(inner) => inner.kind_in(kinds),
-            Self::InterpolatedStringExpressionRaw(inner) => inner.kind_in(kinds),
-            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::ConditionalAccessExpressionMember(inner) => inner.kind_in(kinds),
-            Self::ConditionalAccessExpressionSubscript(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralPlain(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedSimple(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedHex(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedUnicodeFixed(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedUnicodeWide(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralDecimal(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralHex(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
-            Self::RealLiteralPoint(inner) => inner.kind_in(kinds),
-            Self::RealLiteralLeadingPoint(inner) => inner.kind_in(kinds),
-            Self::RealLiteralScientific(inner) => inner.kind_in(kinds),
-            Self::RealLiteralSuffixed(inner) => inner.kind_in(kinds),
-            Self::BooleanLiteral(inner) => inner.kind_in(kinds),
-            Self::StringLiteral(inner) => inner.kind_in(kinds),
-            Self::VerbatimStringLiteralText(inner) => inner.kind_in(kinds),
-            Self::VerbatimStringLiteralBytes(inner) => inner.kind_in(kinds),
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
-            Self::AssignmentExpression(inner) => inner.kind_in(kinds),
-            Self::InvocationExpression(inner) => inner.kind_in(kinds),
-            Self::PostfixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
-            Self::PostfixUnaryExpressionNonNull(inner) => inner.kind_in(kinds),
-            Self::PrefixUnaryExpressionOperator(inner) => inner.kind_in(kinds),
-            Self::PrefixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
-            Self::PrefixUnaryExpressionReference(inner) => inner.kind_in(kinds),
-            Self::AwaitExpression(inner) => inner.kind_in(kinds),
-            Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
-            Self::IsExpression(inner) => inner.kind_in(kinds),
-            Self::AsExpression(inner) => inner.kind_in(kinds),
-            Self::CastExpression(inner) => inner.kind_in(kinds),
-            Self::CheckedExpression(inner) => inner.kind_in(kinds),
-            Self::CollectionExpression(inner) => inner.kind_in(kinds),
-            Self::SwitchExpression(inner) => inner.kind_in(kinds),
-            Self::ThrowExpression(inner) => inner.kind_in(kinds),
-            Self::DefaultExpression(inner) => inner.kind_in(kinds),
-            Self::LambdaExpression(inner) => inner.kind_in(kinds),
-            Self::WithExpression(inner) => inner.kind_in(kinds),
-            Self::SizeofExpression(inner) => inner.kind_in(kinds),
-            Self::TypeofExpression(inner) => inner.kind_in(kinds),
-            Self::MakerefExpression(inner) => inner.kind_in(kinds),
-            Self::RefExpression(inner) => inner.kind_in(kinds),
-            Self::ReftypeExpression(inner) => inner.kind_in(kinds),
-            Self::RefvalueExpression(inner) => inner.kind_in(kinds),
-            Self::StackallocExpression(inner) => inner.kind_in(kinds),
-            Self::RangeExpression(inner) => inner.kind_in(kinds),
-            Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
-            Self::AnonymousMethodExpression(inner) => inner.kind_in(kinds),
-            Self::AnonymousObjectCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ImplicitArrayCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ImplicitObjectCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ImplicitStackallocExpression(inner) => inner.kind_in(kinds),
-            Self::InitializerExpression(inner) => inner.kind_in(kinds),
-            Self::QueryExpression(inner) => inner.kind_in(kinds),
-            Self::PreprocIfInExpression(inner) => inner.kind_in(kinds),
-            Self::MemberAccessExpression(inner) => inner.kind_in(kinds),
-            Self::TupleExpression(inner) => inner.kind_in(kinds),
-            Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::GenericName(inner) => inner.kind_in(kinds),
-            Self::ElementAccessExpression(inner) => inner.kind_in(kinds),
-            Self::PointerIndirectionExpression(inner) => inner.kind_in(kinds),
-            Self::ParenthesizedLvalueExpression(inner) => inner.kind_in(kinds),
-            Self::BaseKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
-            Self::NullLiteral(_) => [::sittir_core::types::KindId(135)].iter().any(|k| kinds.contains(k)),
-            Self::ThisKeyword => [::sittir_core::types::KindId(37)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for CastExpressionExpressionNodeSlot {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            CastExpressionExpressionNodeSlot::BinaryExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRegular(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionVerbatim(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::InterpolatedStringExpressionRaw(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ConditionalExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionMember(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ConditionalAccessExpressionSubscript(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CharacterLiteralPlain(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedSimple(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedHex(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeFixed(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CharacterLiteralEscapedUnicodeWide(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::IntegerLiteralDecimal(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::IntegerLiteralHex(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::IntegerLiteralBinary(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RealLiteralPoint(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RealLiteralLeadingPoint(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RealLiteralScientific(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RealLiteralSuffixed(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::BooleanLiteral(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::StringLiteral(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralText(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::VerbatimStringLiteralBytes(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RawStringLiteral(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::AssignmentExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::InvocationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionUpdate(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PostfixUnaryExpressionNonNull(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionOperator(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionUpdate(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PrefixUnaryExpressionReference(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::AwaitExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ObjectCreationExpression(inner) => inner.as_ref().render(w),
-            CastExpressionExpressionNodeSlot::ParenthesizedExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::IsExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::AsExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CastExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CheckedExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::CollectionExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::SwitchExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ThrowExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::DefaultExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::LambdaExpression(inner) => inner.as_ref().render(w),
-            CastExpressionExpressionNodeSlot::WithExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::SizeofExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::TypeofExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::MakerefExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RefExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ReftypeExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RefvalueExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::StackallocExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::RangeExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ArrayCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::AnonymousMethodExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::AnonymousObjectCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ImplicitArrayCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ImplicitObjectCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ImplicitStackallocExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::InitializerExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::QueryExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PreprocIfInExpression(inner) => inner.as_ref().render(w),
-            CastExpressionExpressionNodeSlot::MemberAccessExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::TupleExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::Identifier(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::GenericName(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ElementAccessExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::PointerIndirectionExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::ParenthesizedLvalueExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlot::BaseKeyword => render_base_keyword(w),
-            CastExpressionExpressionNodeSlot::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(135), edges, w, render_null_literal),
-            CastExpressionExpressionNodeSlot::ThisKeyword => render_this_keyword(w),
-            CastExpressionExpressionNodeSlot::Verbatim(inner) => inner.render(w),
-        }
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for CastExpressionExpressionNodeSlotRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        match self {
-            Self::BinaryExpression(inner) => inner.kind_in(kinds),
-            Self::InterpolatedStringExpressionRegular(inner) => inner.kind_in(kinds),
-            Self::InterpolatedStringExpressionVerbatim(inner) => inner.kind_in(kinds),
-            Self::InterpolatedStringExpressionRaw(inner) => inner.kind_in(kinds),
-            Self::ConditionalExpression(inner) => inner.kind_in(kinds),
-            Self::ConditionalAccessExpressionMember(inner) => inner.kind_in(kinds),
-            Self::ConditionalAccessExpressionSubscript(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralPlain(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedSimple(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedHex(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedUnicodeFixed(inner) => inner.kind_in(kinds),
-            Self::CharacterLiteralEscapedUnicodeWide(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralDecimal(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralHex(inner) => inner.kind_in(kinds),
-            Self::IntegerLiteralBinary(inner) => inner.kind_in(kinds),
-            Self::RealLiteralPoint(inner) => inner.kind_in(kinds),
-            Self::RealLiteralLeadingPoint(inner) => inner.kind_in(kinds),
-            Self::RealLiteralScientific(inner) => inner.kind_in(kinds),
-            Self::RealLiteralSuffixed(inner) => inner.kind_in(kinds),
-            Self::BooleanLiteral(inner) => inner.kind_in(kinds),
-            Self::StringLiteral(inner) => inner.kind_in(kinds),
-            Self::VerbatimStringLiteralText(inner) => inner.kind_in(kinds),
-            Self::VerbatimStringLiteralBytes(inner) => inner.kind_in(kinds),
-            Self::RawStringLiteral(inner) => inner.kind_in(kinds),
-            Self::AssignmentExpression(inner) => inner.kind_in(kinds),
-            Self::InvocationExpression(inner) => inner.kind_in(kinds),
-            Self::PostfixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
-            Self::PostfixUnaryExpressionNonNull(inner) => inner.kind_in(kinds),
-            Self::PrefixUnaryExpressionOperator(inner) => inner.kind_in(kinds),
-            Self::PrefixUnaryExpressionUpdate(inner) => inner.kind_in(kinds),
-            Self::PrefixUnaryExpressionReference(inner) => inner.kind_in(kinds),
-            Self::AwaitExpression(inner) => inner.kind_in(kinds),
-            Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ParenthesizedExpression(inner) => inner.kind_in(kinds),
-            Self::IsExpression(inner) => inner.kind_in(kinds),
-            Self::AsExpression(inner) => inner.kind_in(kinds),
-            Self::CastExpression(inner) => inner.kind_in(kinds),
-            Self::CheckedExpression(inner) => inner.kind_in(kinds),
-            Self::CollectionExpression(inner) => inner.kind_in(kinds),
-            Self::SwitchExpression(inner) => inner.kind_in(kinds),
-            Self::ThrowExpression(inner) => inner.kind_in(kinds),
-            Self::DefaultExpression(inner) => inner.kind_in(kinds),
-            Self::LambdaExpression(inner) => inner.kind_in(kinds),
-            Self::WithExpression(inner) => inner.kind_in(kinds),
-            Self::SizeofExpression(inner) => inner.kind_in(kinds),
-            Self::TypeofExpression(inner) => inner.kind_in(kinds),
-            Self::MakerefExpression(inner) => inner.kind_in(kinds),
-            Self::RefExpression(inner) => inner.kind_in(kinds),
-            Self::ReftypeExpression(inner) => inner.kind_in(kinds),
-            Self::RefvalueExpression(inner) => inner.kind_in(kinds),
-            Self::StackallocExpression(inner) => inner.kind_in(kinds),
-            Self::RangeExpression(inner) => inner.kind_in(kinds),
-            Self::ArrayCreationExpression(inner) => inner.kind_in(kinds),
-            Self::AnonymousMethodExpression(inner) => inner.kind_in(kinds),
-            Self::AnonymousObjectCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ImplicitArrayCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ImplicitObjectCreationExpression(inner) => inner.kind_in(kinds),
-            Self::ImplicitStackallocExpression(inner) => inner.kind_in(kinds),
-            Self::InitializerExpression(inner) => inner.kind_in(kinds),
-            Self::QueryExpression(inner) => inner.kind_in(kinds),
-            Self::PreprocIfInExpression(inner) => inner.kind_in(kinds),
-            Self::MemberAccessExpression(inner) => inner.kind_in(kinds),
-            Self::TupleExpression(inner) => inner.kind_in(kinds),
-            Self::Identifier(inner) => inner.kind_in(kinds),
-            Self::GenericName(inner) => inner.kind_in(kinds),
-            Self::ElementAccessExpression(inner) => inner.kind_in(kinds),
-            Self::PointerIndirectionExpression(inner) => inner.kind_in(kinds),
-            Self::ParenthesizedLvalueExpression(inner) => inner.kind_in(kinds),
-            Self::BaseKeyword => [::sittir_core::types::KindId(44)].iter().any(|k| kinds.contains(k)),
-            Self::NullLiteral(_) => [::sittir_core::types::KindId(135)].iter().any(|k| kinds.contains(k)),
-            Self::ThisKeyword => [::sittir_core::types::KindId(37)].iter().any(|k| kinds.contains(k)),
-            Self::Verbatim(_) => [::sittir_core::types::KindId(1)].iter().any(|k| kinds.contains(k)),
-        }
-    }
-}
-
-impl ::sittir_core::render::Render for CastExpressionExpressionNodeSlotRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        match self {
-            CastExpressionExpressionNodeSlotRecord::BinaryExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::InterpolatedStringExpressionRegular(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::InterpolatedStringExpressionVerbatim(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::InterpolatedStringExpressionRaw(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ConditionalExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ConditionalAccessExpressionMember(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ConditionalAccessExpressionSubscript(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CharacterLiteralPlain(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CharacterLiteralEscapedSimple(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CharacterLiteralEscapedHex(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CharacterLiteralEscapedUnicodeFixed(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CharacterLiteralEscapedUnicodeWide(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::IntegerLiteralDecimal(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::IntegerLiteralHex(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::IntegerLiteralBinary(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RealLiteralPoint(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RealLiteralLeadingPoint(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RealLiteralScientific(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RealLiteralSuffixed(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::BooleanLiteral(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::StringLiteral(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::VerbatimStringLiteralText(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::VerbatimStringLiteralBytes(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RawStringLiteral(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::AssignmentExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::InvocationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PostfixUnaryExpressionUpdate(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PostfixUnaryExpressionNonNull(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PrefixUnaryExpressionOperator(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PrefixUnaryExpressionUpdate(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PrefixUnaryExpressionReference(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::AwaitExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ObjectCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ParenthesizedExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::IsExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::AsExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CastExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CheckedExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::CollectionExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::SwitchExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ThrowExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::DefaultExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::LambdaExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::WithExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::SizeofExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::TypeofExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::MakerefExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RefExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ReftypeExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RefvalueExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::StackallocExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::RangeExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ArrayCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::AnonymousMethodExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::AnonymousObjectCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ImplicitArrayCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ImplicitObjectCreationExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ImplicitStackallocExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::InitializerExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::QueryExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PreprocIfInExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::MemberAccessExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::TupleExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::Identifier(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::GenericName(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ElementAccessExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::PointerIndirectionExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::ParenthesizedLvalueExpression(inner) => inner.render(w),
-            CastExpressionExpressionNodeSlotRecord::BaseKeyword => render_base_keyword(w),
-            CastExpressionExpressionNodeSlotRecord::NullLiteral(edges) => ::sittir_core::render::render_edged(::sittir_core::types::KindId(135), edges, w, render_null_literal),
-            CastExpressionExpressionNodeSlotRecord::ThisKeyword => render_this_keyword(w),
-            CastExpressionExpressionNodeSlotRecord::Verbatim(inner) => inner.render(w),
         }
     }
 }
@@ -31483,16 +31477,16 @@ fn prepare_property_pattern_clause<N: PropertyPatternClausePrepare + ?Sized>(nod
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::SUBPATTERN, words = 4, order = [label, pattern], edges =([slot(label), slot(pattern)], [slot(pattern)]), fields = SubpatternFields, prepare = SubpatternPrepare, view = SubpatternNodeRecord, prepare_fn = prepare_subpattern)]
+#[node(kind = kind::SUBPATTERN, layout = [kind::COLON], words = 4, order = [member, pattern], edges =([slot(member), slot(pattern)], [slot(pattern)]), fields = SubpatternFields, prepare = SubpatternPrepare, view = SubpatternNodeRecord, prepare_fn = prepare_subpattern)]
 pub struct SubpatternNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
     #[height]
     height: u16,
-    #[wire(key = "_label")]
-    #[slot(field = field::LABEL, word = 2)]
-    pub label: Option<::sittir_core::SlotValue<SubpatternArmNode>>,
+    #[wire(key = "_member")]
+    #[slot(field = field::MEMBER, word = 2)]
+    pub member: Option<::sittir_core::SlotValue<SubpatternMemberNodeSlot>>,
     #[wire(key = "_pattern")]
     #[slot(field = field::PATTERN, word = 3)]
     pub pattern: ::sittir_core::SlotValue<PatternNode>,
@@ -31561,7 +31555,7 @@ fn prepare_subpattern<N: SubpatternPrepare + ?Sized>(node: &mut N, overlay: &mut
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(391), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.label, overlay, ctx)?;
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.member, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.pattern, overlay, ctx)?;
     Ok(())
 }
@@ -33485,7 +33479,7 @@ pub struct CastExpressionNode {
     pub type_: ::sittir_core::SlotValue<TypeNode>,
     #[wire(key = "_expression")]
     #[slot(field = field::EXPRESSION, word = 3)]
-    pub expression: ::sittir_core::SlotValue<Box<CastExpressionExpressionNodeSlot>>,
+    pub expression: ::sittir_core::SlotValue<Box<SubpatternMemberNodeSlot>>,
 }
 
 impl ::sittir_core::view::KindOf for CastExpressionNode {
@@ -41851,86 +41845,6 @@ fn prepare_calling_convention_arm<N: CallingConventionArmPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::SUBPATTERN_ARM, layout = [kind::COLON], words = 3, order = [member], edges =([slot(member)], [token(kind::COLON)]), fields = SubpatternArmFields, prepare = SubpatternArmPrepare, view = SubpatternArmNodeRecord, prepare_fn = prepare_subpattern_arm)]
-pub struct SubpatternArmNode {
-    #[wire(key = "$_layout")]
-    #[layout]
-    pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_member")]
-    #[slot(field = field::MEMBER, word = 2)]
-    pub member: ::sittir_core::SlotValue<CastExpressionExpressionNodeSlot>,
-}
-
-impl ::sittir_core::view::KindOf for SubpatternArmNode {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(529)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::options::Edged for SubpatternArmNode {
-    fn kind_id(&self) -> ::sittir_core::types::KindId {
-        ::sittir_core::types::KindId(529)
-    }
-    fn edges(&self) -> &::sittir_core::options::Edges {
-        self.layout.edges()
-    }
-    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
-        self.layout.edges_mut()
-    }
-}
-
-impl ::sittir_core::render::Render for SubpatternArmNode {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(529)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_subpattern_arm(self, w))
-    }
-}
-
-::sittir_core::records_codec! {
-impl ::sittir_core::view::KindOf for SubpatternArmNodeRecord<'_> {
-    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(529)].iter().any(|k| kinds.contains(k))
-    }
-}
-
-impl ::sittir_core::render::Render for SubpatternArmNodeRecord<'_> {
-    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(SubpatternArmFields::layout(self), Some(::sittir_core::types::KindId(529)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_subpattern_arm(self, w))
-    }
-}
-}
-
-impl ::sittir_core::prepare::Prepare for SubpatternArmNode {
-    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-        prepare_subpattern_arm(self, &mut (), ctx)
-    }
-    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
-        Some(self.layout.edges_mut())
-    }
-    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
-        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
-    }
-    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
-        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
-    }
-    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
-        Some(::sittir_core::read::read_coordinate(cursor, ctx))
-    }
-    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
-        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
-    }
-}
-
-fn prepare_subpattern_arm<N: SubpatternArmPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
-    let mut parts = node.prepare_parts();
-    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(529), (None, None), ctx);
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.member, overlay, ctx)?;
-    Ok(())
-}
-
-#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
 #[node(kind = kind::ANONYMOUS_OBJECT_MEMBER_DECLARATOR_ARM, layout = [kind::EQ], words = 4, order = [key, value], edges =([slot(key)], [slot(value)]), fields = AnonymousObjectMemberDeclaratorArmFields, prepare = AnonymousObjectMemberDeclaratorArmPrepare, view = AnonymousObjectMemberDeclaratorArmNodeRecord, prepare_fn = prepare_anonymous_object_member_declarator_arm)]
 pub struct AnonymousObjectMemberDeclaratorArmNode {
     #[wire(key = "$_layout")]
@@ -41948,13 +41862,13 @@ pub struct AnonymousObjectMemberDeclaratorArmNode {
 
 impl ::sittir_core::view::KindOf for AnonymousObjectMemberDeclaratorArmNode {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(530)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(529)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::sittir_core::options::Edged for AnonymousObjectMemberDeclaratorArmNode {
     fn kind_id(&self) -> ::sittir_core::types::KindId {
-        ::sittir_core::types::KindId(530)
+        ::sittir_core::types::KindId(529)
     }
     fn edges(&self) -> &::sittir_core::options::Edges {
         self.layout.edges()
@@ -41966,20 +41880,20 @@ impl ::sittir_core::options::Edged for AnonymousObjectMemberDeclaratorArmNode {
 
 impl ::sittir_core::render::Render for AnonymousObjectMemberDeclaratorArmNode {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(530)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_anonymous_object_member_declarator_arm(self, w))
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(529)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_anonymous_object_member_declarator_arm(self, w))
     }
 }
 
 ::sittir_core::records_codec! {
 impl ::sittir_core::view::KindOf for AnonymousObjectMemberDeclaratorArmNodeRecord<'_> {
     fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
-        [::sittir_core::types::KindId(530)].iter().any(|k| kinds.contains(k))
+        [::sittir_core::types::KindId(529)].iter().any(|k| kinds.contains(k))
     }
 }
 
 impl ::sittir_core::render::Render for AnonymousObjectMemberDeclaratorArmNodeRecord<'_> {
     fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-        ::sittir_core::arena::RecordLayout::render(AnonymousObjectMemberDeclaratorArmFields::layout(self), Some(::sittir_core::types::KindId(530)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_anonymous_object_member_declarator_arm(self, w))
+        ::sittir_core::arena::RecordLayout::render(AnonymousObjectMemberDeclaratorArmFields::layout(self), Some(::sittir_core::types::KindId(529)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_anonymous_object_member_declarator_arm(self, w))
     }
 }
 }
@@ -42008,7 +41922,7 @@ impl ::sittir_core::prepare::Prepare for AnonymousObjectMemberDeclaratorArmNode 
 fn prepare_anonymous_object_member_declarator_arm<N: AnonymousObjectMemberDeclaratorArmPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(530), (None, None), ctx);
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(529), (None, None), ctx);
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.key, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.value, overlay, ctx)?;
     Ok(())
@@ -56121,7 +56035,7 @@ impl ::sittir_core::prepare::SeatTarget for PreprocIfInAttributeListNode {
 
 impl ::sittir_core::prepare::SeatTarget for AnonymousObjectMemberDeclaratorArmNode {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], _ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(530)) {
+        if let Some(site) = ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(529)) {
             return Some((self.layout.edges_mut(), site));
         }
         None
@@ -57179,6 +57093,86 @@ impl ::sittir_core::prepare::SeatTarget for RecursivePatternTypeNodeSlot {
     }
 }
 
+impl ::sittir_core::prepare::SeatTarget for SubpatternMemberNodeSlot {
+    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
+        match self {
+            Self::BinaryExpression(t) => t.seat_target(table, ctx),
+            Self::InterpolatedStringExpressionRegular(t) => t.seat_target(table, ctx),
+            Self::InterpolatedStringExpressionVerbatim(t) => t.seat_target(table, ctx),
+            Self::InterpolatedStringExpressionRaw(t) => t.seat_target(table, ctx),
+            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
+            Self::ConditionalAccessExpressionMember(t) => t.seat_target(table, ctx),
+            Self::ConditionalAccessExpressionSubscript(t) => t.seat_target(table, ctx),
+            Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(135)).map(|site| (edges, site)),
+            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
+            Self::AssignmentExpression(t) => t.seat_target(table, ctx),
+            Self::InvocationExpression(t) => t.seat_target(table, ctx),
+            Self::PostfixUnaryExpressionUpdate(t) => t.seat_target(table, ctx),
+            Self::PostfixUnaryExpressionNonNull(t) => t.seat_target(table, ctx),
+            Self::PrefixUnaryExpressionOperator(t) => t.seat_target(table, ctx),
+            Self::PrefixUnaryExpressionUpdate(t) => t.seat_target(table, ctx),
+            Self::PrefixUnaryExpressionReference(t) => t.seat_target(table, ctx),
+            Self::AwaitExpression(t) => t.seat_target(table, ctx),
+            Self::ObjectCreationExpression(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
+            Self::IsExpression(t) => t.seat_target(table, ctx),
+            Self::AsExpression(t) => t.seat_target(table, ctx),
+            Self::CastExpression(t) => t.seat_target(table, ctx),
+            Self::CheckedExpression(t) => t.seat_target(table, ctx),
+            Self::CollectionExpression(t) => t.seat_target(table, ctx),
+            Self::SwitchExpression(t) => t.seat_target(table, ctx),
+            Self::ThrowExpression(t) => t.seat_target(table, ctx),
+            Self::DefaultExpression(t) => t.seat_target(table, ctx),
+            Self::LambdaExpression(t) => t.seat_target(table, ctx),
+            Self::WithExpression(t) => t.seat_target(table, ctx),
+            Self::SizeofExpression(t) => t.seat_target(table, ctx),
+            Self::TypeofExpression(t) => t.seat_target(table, ctx),
+            Self::MakerefExpression(t) => t.seat_target(table, ctx),
+            Self::RefExpression(t) => t.seat_target(table, ctx),
+            Self::ReftypeExpression(t) => t.seat_target(table, ctx),
+            Self::RefvalueExpression(t) => t.seat_target(table, ctx),
+            Self::StackallocExpression(t) => t.seat_target(table, ctx),
+            Self::RangeExpression(t) => t.seat_target(table, ctx),
+            Self::ArrayCreationExpression(t) => t.seat_target(table, ctx),
+            Self::AnonymousMethodExpression(t) => t.seat_target(table, ctx),
+            Self::AnonymousObjectCreationExpression(t) => t.seat_target(table, ctx),
+            Self::ImplicitArrayCreationExpression(t) => t.seat_target(table, ctx),
+            Self::ImplicitObjectCreationExpression(t) => t.seat_target(table, ctx),
+            Self::ImplicitStackallocExpression(t) => t.seat_target(table, ctx),
+            Self::InitializerExpression(t) => t.seat_target(table, ctx),
+            Self::QueryExpression(t) => t.seat_target(table, ctx),
+            Self::PreprocIfInExpression(t) => t.seat_target(table, ctx),
+            Self::MemberAccessExpression(t) => t.seat_target(table, ctx),
+            Self::TupleExpression(t) => t.seat_target(table, ctx),
+            Self::GenericName(t) => t.seat_target(table, ctx),
+            Self::ElementAccessExpression(t) => t.seat_target(table, ctx),
+            Self::PointerIndirectionExpression(t) => t.seat_target(table, ctx),
+            Self::ParenthesizedLvalueExpression(t) => t.seat_target(table, ctx),
+                Self::CharacterLiteralPlain { .. } |
+                Self::CharacterLiteralEscapedSimple { .. } |
+                Self::CharacterLiteralEscapedHex { .. } |
+                Self::CharacterLiteralEscapedUnicodeFixed { .. } |
+                Self::CharacterLiteralEscapedUnicodeWide { .. } |
+                Self::IntegerLiteralDecimal { .. } |
+                Self::IntegerLiteralHex { .. } |
+                Self::IntegerLiteralBinary { .. } |
+                Self::RealLiteralPoint { .. } |
+                Self::RealLiteralLeadingPoint { .. } |
+                Self::RealLiteralScientific { .. } |
+                Self::RealLiteralSuffixed { .. } |
+                Self::BooleanLiteral { .. } |
+                Self::StringLiteral { .. } |
+                Self::VerbatimStringLiteralText { .. } |
+                Self::VerbatimStringLiteralBytes { .. } |
+                Self::Identifier { .. } |
+                Self::BaseKeyword { .. } |
+                Self::ThisKeyword { .. } |
+                Self::Verbatim { .. }
+            => None,
+        }
+    }
+}
+
 impl ::sittir_core::prepare::SeatTarget for DeclarationPatternTypeNodeSlot {
     fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
         match self {
@@ -57385,86 +57379,6 @@ impl ::sittir_core::prepare::SeatTarget for IsExpressionRightNodeSlot {
                 Self::ConstantPattern { .. } |
                 Self::RecursivePattern { .. } |
                 Self::TypePattern { .. } |
-                Self::Verbatim { .. }
-            => None,
-        }
-    }
-}
-
-impl ::sittir_core::prepare::SeatTarget for CastExpressionExpressionNodeSlot {
-    fn seat_target(&mut self, table: &[Option<::sittir_core::types::SiteId>], ctx: &::sittir_core::prepare::RenderContext<'_>) -> Option<(&mut ::sittir_core::options::Edges, ::sittir_core::types::SiteId)> {
-        match self {
-            Self::BinaryExpression(t) => t.seat_target(table, ctx),
-            Self::InterpolatedStringExpressionRegular(t) => t.seat_target(table, ctx),
-            Self::InterpolatedStringExpressionVerbatim(t) => t.seat_target(table, ctx),
-            Self::InterpolatedStringExpressionRaw(t) => t.seat_target(table, ctx),
-            Self::ConditionalExpression(t) => t.seat_target(table, ctx),
-            Self::ConditionalAccessExpressionMember(t) => t.seat_target(table, ctx),
-            Self::ConditionalAccessExpressionSubscript(t) => t.seat_target(table, ctx),
-            Self::NullLiteral(edges) => ::sittir_core::prepare::seat_site(table, ::sittir_core::types::KindId(135)).map(|site| (edges, site)),
-            Self::RawStringLiteral(t) => t.seat_target(table, ctx),
-            Self::AssignmentExpression(t) => t.seat_target(table, ctx),
-            Self::InvocationExpression(t) => t.seat_target(table, ctx),
-            Self::PostfixUnaryExpressionUpdate(t) => t.seat_target(table, ctx),
-            Self::PostfixUnaryExpressionNonNull(t) => t.seat_target(table, ctx),
-            Self::PrefixUnaryExpressionOperator(t) => t.seat_target(table, ctx),
-            Self::PrefixUnaryExpressionUpdate(t) => t.seat_target(table, ctx),
-            Self::PrefixUnaryExpressionReference(t) => t.seat_target(table, ctx),
-            Self::AwaitExpression(t) => t.seat_target(table, ctx),
-            Self::ObjectCreationExpression(t) => t.seat_target(table, ctx),
-            Self::ParenthesizedExpression(t) => t.seat_target(table, ctx),
-            Self::IsExpression(t) => t.seat_target(table, ctx),
-            Self::AsExpression(t) => t.seat_target(table, ctx),
-            Self::CastExpression(t) => t.seat_target(table, ctx),
-            Self::CheckedExpression(t) => t.seat_target(table, ctx),
-            Self::CollectionExpression(t) => t.seat_target(table, ctx),
-            Self::SwitchExpression(t) => t.seat_target(table, ctx),
-            Self::ThrowExpression(t) => t.seat_target(table, ctx),
-            Self::DefaultExpression(t) => t.seat_target(table, ctx),
-            Self::LambdaExpression(t) => t.seat_target(table, ctx),
-            Self::WithExpression(t) => t.seat_target(table, ctx),
-            Self::SizeofExpression(t) => t.seat_target(table, ctx),
-            Self::TypeofExpression(t) => t.seat_target(table, ctx),
-            Self::MakerefExpression(t) => t.seat_target(table, ctx),
-            Self::RefExpression(t) => t.seat_target(table, ctx),
-            Self::ReftypeExpression(t) => t.seat_target(table, ctx),
-            Self::RefvalueExpression(t) => t.seat_target(table, ctx),
-            Self::StackallocExpression(t) => t.seat_target(table, ctx),
-            Self::RangeExpression(t) => t.seat_target(table, ctx),
-            Self::ArrayCreationExpression(t) => t.seat_target(table, ctx),
-            Self::AnonymousMethodExpression(t) => t.seat_target(table, ctx),
-            Self::AnonymousObjectCreationExpression(t) => t.seat_target(table, ctx),
-            Self::ImplicitArrayCreationExpression(t) => t.seat_target(table, ctx),
-            Self::ImplicitObjectCreationExpression(t) => t.seat_target(table, ctx),
-            Self::ImplicitStackallocExpression(t) => t.seat_target(table, ctx),
-            Self::InitializerExpression(t) => t.seat_target(table, ctx),
-            Self::QueryExpression(t) => t.seat_target(table, ctx),
-            Self::PreprocIfInExpression(t) => t.seat_target(table, ctx),
-            Self::MemberAccessExpression(t) => t.seat_target(table, ctx),
-            Self::TupleExpression(t) => t.seat_target(table, ctx),
-            Self::GenericName(t) => t.seat_target(table, ctx),
-            Self::ElementAccessExpression(t) => t.seat_target(table, ctx),
-            Self::PointerIndirectionExpression(t) => t.seat_target(table, ctx),
-            Self::ParenthesizedLvalueExpression(t) => t.seat_target(table, ctx),
-                Self::CharacterLiteralPlain { .. } |
-                Self::CharacterLiteralEscapedSimple { .. } |
-                Self::CharacterLiteralEscapedHex { .. } |
-                Self::CharacterLiteralEscapedUnicodeFixed { .. } |
-                Self::CharacterLiteralEscapedUnicodeWide { .. } |
-                Self::IntegerLiteralDecimal { .. } |
-                Self::IntegerLiteralHex { .. } |
-                Self::IntegerLiteralBinary { .. } |
-                Self::RealLiteralPoint { .. } |
-                Self::RealLiteralLeadingPoint { .. } |
-                Self::RealLiteralScientific { .. } |
-                Self::RealLiteralSuffixed { .. } |
-                Self::BooleanLiteral { .. } |
-                Self::StringLiteral { .. } |
-                Self::VerbatimStringLiteralText { .. } |
-                Self::VerbatimStringLiteralBytes { .. } |
-                Self::Identifier { .. } |
-                Self::BaseKeyword { .. } |
-                Self::ThisKeyword { .. } |
                 Self::Verbatim { .. }
             => None,
         }
@@ -58386,7 +58300,6 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
                 Self::PreprocPragmaArm2 { .. } |
                 Self::PropertyDeclarationArm { .. } |
                 Self::CallingConventionArm { .. } |
-                Self::SubpatternArm { .. } |
                 Self::Modifiers { .. } |
                 Self::ForeachVariableDeclaration { .. } |
                 Self::UsingDirectiveAlias { .. } |
@@ -60904,10 +60817,15 @@ fn render_property_pattern_clause<N: PropertyPatternClauseFields + ?Sized>(node:
 }
 
 fn render_subpattern<N: SubpatternFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let label = View::new(node.label(), "{}");
+    let member = View::new(node.member(), "{}");
     let pattern = node.pattern();
     w.edge(::sittir_core::types::KindId(391), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_label", ::sittir_core::types::ItemIndex(0), w, |w| label.render(w))?;
+    if member.is_present() {
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_member", ::sittir_core::types::ItemIndex(0), w, |w| member.render(w))?;
+        w.site_at(options::SITE_SUBPATTERN_COLON_BEFORE);
+        w.text(":")?;
+        w.site_at(options::SITE_SUBPATTERN_COLON_AFTER);
+    }
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_pattern", ::sittir_core::types::ItemIndex(0), w, |w| pattern.render(w))?;
     w.edge(::sittir_core::types::KindId(391), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
@@ -62834,27 +62752,17 @@ fn render_calling_convention_arm<N: CallingConventionArmFields + ?Sized>(node: &
     Ok(())
 }
 
-fn render_subpattern_arm<N: SubpatternArmFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let member = node.member();
-    w.edge(::sittir_core::types::KindId(529), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_member", ::sittir_core::types::ItemIndex(0), w, |w| member.render(w))?;
-    w.site_at(options::SITE_SUBPATTERN_ARM_COLON_BEFORE);
-    w.text(":")?;
-    w.edge(::sittir_core::types::KindId(529), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
-    Ok(())
-}
-
 fn render_anonymous_object_member_declarator_arm<N: AnonymousObjectMemberDeclaratorArmFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let key = node.key();
     let value = node.value();
-    w.edge(::sittir_core::types::KindId(530), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.edge(::sittir_core::types::KindId(529), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_key", ::sittir_core::types::ItemIndex(0), w, |w| key.render(w))?;
     w.site_at(options::SITE_ANONYMOUS_OBJECT_MEMBER_DECLARATOR_ARM_EQ_BEFORE);
     w.text("=")?;
     w.site_at(options::SITE_ANONYMOUS_OBJECT_MEMBER_DECLARATOR_ARM_EQ_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
-    w.edge(::sittir_core::types::KindId(530), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    w.edge(::sittir_core::types::KindId(529), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -63059,6 +62967,7 @@ fn render_type_parameter_constraint_class<N: TypeParameterConstraintClassFields 
     w.edge(::sittir_core::types::KindId(553), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     w.text("class")?;
     w.site_at(options::SITE_TYPE_PARAMETER_CONSTRAINT_CLASS_CLASS_KEYWORD_AFTER);
+    ::sittir_core::layout::BodyLayout::render_inner(node.layout(), w)?;
     if nullable.is_present() {
         w.site_at(options::SITE_TYPE_PARAMETER_CONSTRAINT_CLASS_NULLABLE_BEFORE);
         ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_nullable", ::sittir_core::types::ItemIndex(0), w, |w| nullable.render(w))?;
@@ -66076,7 +65985,6 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::PreprocPragmaArm2(inner) => inner.kind_in(kinds),
             Self::PropertyDeclarationArm(inner) => inner.kind_in(kinds),
             Self::CallingConventionArm(inner) => inner.kind_in(kinds),
-            Self::SubpatternArm(inner) => inner.kind_in(kinds),
             Self::AnonymousObjectMemberDeclaratorArm(inner) => inner.kind_in(kinds),
             Self::SlicePattern(inner) => inner.kind_in(kinds),
             Self::NamedArgument(inner) => inner.kind_in(kinds),
@@ -66593,7 +66501,6 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::PreprocPragmaArm2(t) => t.render(w),
             AnyNode::PropertyDeclarationArm(t) => t.render(w),
             AnyNode::CallingConventionArm(t) => t.render(w),
-            AnyNode::SubpatternArm(t) => t.render(w),
             AnyNode::AnonymousObjectMemberDeclaratorArm(t) => t.render(w),
             AnyNode::SlicePattern(t) => t.render(w),
             AnyNode::NamedArgument(t) => t.render(w),
@@ -67111,7 +67018,6 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::PreprocPragmaArm2(inner) => inner.kind_in(kinds),
             Self::PropertyDeclarationArm(inner) => inner.kind_in(kinds),
             Self::CallingConventionArm(inner) => inner.kind_in(kinds),
-            Self::SubpatternArm(inner) => inner.kind_in(kinds),
             Self::AnonymousObjectMemberDeclaratorArm(inner) => inner.kind_in(kinds),
             Self::SlicePattern(inner) => inner.kind_in(kinds),
             Self::NamedArgument(inner) => inner.kind_in(kinds),
@@ -67628,7 +67534,6 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::PreprocPragmaArm2(t) => t.render(w),
             AnyNodeRecord::PropertyDeclarationArm(t) => t.render(w),
             AnyNodeRecord::CallingConventionArm(t) => t.render(w),
-            AnyNodeRecord::SubpatternArm(t) => t.render(w),
             AnyNodeRecord::AnonymousObjectMemberDeclaratorArm(t) => t.render(w),
             AnyNodeRecord::SlicePattern(t) => t.render(w),
             AnyNodeRecord::NamedArgument(t) => t.render(w),
@@ -68195,7 +68100,6 @@ const _: () = assert!(::core::mem::size_of::<StringLiteralContentNode>() <= 256,
 const _: () = assert!(::core::mem::size_of::<StringLiteralEncodingNode>() <= 256, "StringLiteralEncodingNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<StringLiteralNode>() <= 256, "StringLiteralNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<StructDeclarationNode>()> 256, "StructDeclarationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
-const _: () = assert!(::core::mem::size_of::<SubpatternArmNode>() <= 256, "SubpatternArmNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SubpatternNode>()> 256, "SubpatternNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<SubpatternsNode>() <= 256, "SubpatternsNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<SwitchBodyNode>() <= 256, "SwitchBodyNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -68246,7 +68150,7 @@ const _: () = assert!(::core::mem::size_of::<WithInitializersNode>() <= 256, "Wi
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementReturnNode>() <= 256, "YieldStatementReturnNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, AttributeArgumentNode, AttributeListNode, EnumDeclarationNode, RecordDeclarationNode, DeclarationListBodyNode, TypeParameterConstraintNode, DeclarationNode, ArgumentNode, TypeNode, StatementNode, YieldStatementNode, SwitchStatementNode, SwitchSectionNode, GotoStatementNode, PatternNode, ExpressionNode, NonLvalueExpressionNode, LvalueExpressionNode, PostfixUnaryExpressionNode, PrefixUnaryExpressionNode, ConditionalAccessExpressionNode, InterpolatedStringExpressionNode, CharacterLiteralNode, IntegerLiteralNode, RealLiteralNode, VerbatimStringLiteralNode, TuplePatternElementNode, CharacterLiteralEscapedNode, CompilationUnitStatementsNodeSlot, UsingDirectiveArgumentNodeSlot, AttributePathNodeSlot, NamespaceDeclarationTerminatorNodeSlot, ClassDeclarationAttributesNodeSlot, BaseListTypeNodeSlot, OperatorDeclarationOperatorNodeSlot, OperatorDeclarationBodyNodeSlot, ConversionOperatorDeclarationOperatorNodeSlot, AccessorDeclarationNameNodeSlot, BracketedParameterListElementNodeSlot, PropertyDeclarationContentNodeSlot, ParameterModeNodeSlot, ConstructorInitializerOperatorNodeSlot, VariableDeclaratorContentNodeSlot, AliasQualifiedNameNameNodeSlot, ArrayTypeElementNodeSlot, NullableTypeTypeNodeSlot, CallingConventionConventionNodeSlot, FunctionPointerParameterTypeNodeSlot, FunctionPointerParameterOperatorNodeSlot, ScopedTypeTypeNodeSlot, CheckedStatementOperatorNodeSlot, ExpressionStatementExpressionStatementExpressionNodeSlot, ForStatementInitializersNodeSlot, UsingStatementResourcesNodeSlot, ForeachStatementTargetNodeSlot, ParenthesizedPatternWithDesignationVariableDesignationNodeSlot, RecursivePatternTypeNodeSlot, RelationalPatternOperatorNodeSlot, DeclarationPatternTypeNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, PointerIndirectionExpressionExpressionNodeSlot, QueryExpressionClausesNodeSlot, QueryExpressionBodyNodeSlot, IsExpressionRightNodeSlot, CastExpressionExpressionNodeSlot, InvocationExpressionFunctionNodeSlot, MemberAccessExpressionObjectNodeSlot, MemberAccessExpressionOperatorNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, CollectionElementContentNodeSlot, TupleExpressionElementsNodeSlot, StringLiteralElementsNodeSlot, PreprocIfConditionNodeSlot, PreprocIfAlternativeNodeSlot, PreprocIfInTopLevelElementsNodeSlot, PreprocIfInTopLevelAlternativeNodeSlot, PreprocIfInExpressionAlternativeNodeSlot, PreprocIfInEnumMemberDeclarationAlternativeNodeSlot, PreprocIfInAttributeListAlternativeNodeSlot, PreprocBinaryExpressionOperatorNodeSlot, PreprocLineContentNodeSlot, PreprocPragmaContentNodeSlot, PreprocNullableSettingNodeSlot, PreprocNullableTargetNodeSlot, EnumMemberDeclarationListElementsItemNodeSlot, ListPatternElementsItemNodeSlot, AnonymousObjectMemberDeclaratorsItemNodeSlot, PreprocPragmaArm1ElementNodeSlot, PreprocPragmaArm1OperatorNodeSlot, CallingConventionArmElementNodeSlot, NamedArgumentValueNodeSlot, ReferenceArgumentValueNodeSlot, ModifiersElementsNodeSlot, ForeachVariableDeclarationNameNodeSlot, OrderingDirectionNodeSlot, TypeParameterConstraintDefaultContentNodeSlot, InterpolatedStringExpressionRegularElementsNodeSlot, InterpolatedStringExpressionVerbatimElementsNodeSlot, PostfixUnaryExpressionUpdateOperatorNodeSlot, PrefixUnaryExpressionOperatorOperatorNodeSlot, AttributeListPlainTrailingCommaNodeSlot, ListAttributeTargetNodeSlot, InterpolationQuoteContentNodeSlot, CompilationUnitNode, GlobalStatementNode, ExternAliasDirectiveNode, UsingDirectiveNode, AttributeNode, AttributeArgumentListNode, NamespaceDeclarationNode, FileScopedNamespaceDeclarationNode, ClassDeclarationNode, StructDeclarationNode, EnumMemberDeclarationListNode, EnumMemberDeclarationNode, InterfaceDeclarationNode, DelegateDeclarationNode, PrimaryConstructorBaseTypeNode, TypeParameterListNode, TypeParameterNode, BaseListNode, TypeParameterConstraintsClauseNode, ConstructorConstraintNode, OperatorDeclarationNode, ConversionOperatorDeclarationNode, DeclarationListNode, FieldDeclarationNode, ConstructorDeclarationNode, DestructorDeclarationNode, MethodDeclarationNode, EventDeclarationNode, EventFieldDeclarationNode, AccessorListNode, AccessorDeclarationNode, IndexerDeclarationNode, BracketedParameterListNode, PropertyDeclarationNode, ExplicitInterfaceSpecifierNode, ParameterListNode, ParameterNode, ParameterArrayNode, ConstructorInitializerNode, ArgumentListNode, TuplePatternNode, BlockNode, ArrowExpressionClauseNode, VariableDeclarationNode, UsingVariableDeclarationNode, VariableDeclaratorNode, UsingVariableDeclaratorNode, BracketedArgumentListNode, AliasQualifiedNameNode, QualifiedNameNode, GenericNameNode, TypeArgumentListNode, ImplicitTypeNode, ArrayTypeNode, ArrayRankSpecifierNode, NullableTypeNode, PointerTypeNode, FunctionPointerTypeNode, CallingConventionNode, FunctionPointerParameterNode, PredefinedTypeEnum, RefTypeNode, ScopedTypeNode, TupleTypeNode, TupleElementNode, BreakStatementNode, CheckedStatementNode, ContinueStatementNode, DoStatementNode, EmptyStatementNode, ExpressionStatementNode, FixedStatementNode, ForStatementNode, ReturnStatementNode, LockStatementNode, SwitchBodyNode, ThrowStatementNode, TryStatementNode, CatchClauseNode, CatchDeclarationNode, CatchFilterClauseNode, FinallyClauseNode, UnsafeStatementNode, UsingStatementNode, ForeachStatementNode, LabeledStatementNode, IfStatementNode, WhileStatementNode, LocalDeclarationStatementNode, LocalFunctionStatementNode, ParenthesizedPatternWithDesignationNode, ConstantPatternNode, DiscardNode, ParenthesizedPatternNode, VarPatternNode, TypePatternNode, ListPatternNode, RecursivePatternNode, PositionalPatternClauseNode, PropertyPatternClauseNode, SubpatternNode, RelationalPatternNode, NegatedPatternNode, AndPatternNode, OrPatternNode, DeclarationPatternNode, VariableDesignationNode, ParenthesizedVariableDesignationNode, AssignmentExpressionNode, BinaryExpressionNode, PointerIndirectionExpressionNode, QueryExpressionNode, FromClauseNode, JoinClauseNode, JoinIntoClauseNode, LetClauseNode, OrderByClauseNode, WhereClauseNode, GroupClauseNode, SelectClauseNode, ConditionalExpressionNode, AsExpressionNode, IsExpressionNode, CastExpressionNode, CheckedExpressionNode, InvocationExpressionNode, SwitchExpressionNode, SwitchExpressionArmNode, WhenClauseNode, AwaitExpressionNode, ThrowExpressionNode, ElementAccessExpressionNode, InterpolationNode, InterpolationAlignmentClauseNode, InterpolationFormatClauseNode, InterpolationFormatClauseTextNode, MemberAccessExpressionNode, MemberBindingExpressionNode, ObjectCreationExpressionNode, ParenthesizedExpressionNode, ParenthesizedLvalueExpressionNode, LambdaExpressionNode, ArrayCreationExpressionNode, AnonymousMethodExpressionNode, AnonymousObjectCreationExpressionNode, ImplicitArrayCreationExpressionNode, ImplicitObjectCreationExpressionNode, ImplicitStackallocExpressionNode, CollectionExpressionNode, CollectionElementNode, ExpressionElementNode, SpreadElementNode, InitializerExpressionNode, DeclarationExpressionNode, DefaultExpressionNode, WithExpressionNode, WithInitializerNode, SizeofExpressionNode, TypeofExpressionNode, MakerefExpressionNode, RefExpressionNode, ReftypeExpressionNode, RefvalueExpressionNode, StackallocExpressionNode, RangeExpressionNode, TupleExpressionNode, NullLiteralNode, StringLiteralNode, StringLiteralContentNode, StringLiteralEncodingNode, RawStringLiteralNode, RawStringLiteralTextNode, BooleanLiteralEnum, IdentifierNode, PreprocIfNode, PreprocIfText2Node, PreprocElseNode, PreprocElifNode, PreprocIfInTopLevelNode, PreprocElseInTopLevelNode, PreprocElifInTopLevelNode, PreprocIfInExpressionNode, PreprocElseInExpressionNode, PreprocElifInExpressionNode, PreprocIfInEnumMemberDeclarationNode, PreprocElseInEnumMemberDeclarationNode, PreprocElifInEnumMemberDeclarationNode, PreprocIfInAttributeListNode, PreprocElseInAttributeListNode, PreprocElifInAttributeListNode, PreprocArgNode, PreprocParenthesizedExpressionNode, UnaryExpressionNode, PreprocBinaryExpressionNode, PreprocRegionNode, PreprocEndregionNode, PreprocLineNode, PreprocPragmaNode, PreprocNullableNode, PreprocErrorNode, PreprocWarningNode, PreprocDefineNode, PreprocUndefNode, ShebangDirectiveNode, CommentArm1Node, CommentArm2Node, EnumMemberDeclarationListElementsNode, ArgumentsNode, ListPatternElementsNode, SubpatternsNode, SwitchExpressionArmsNode, AnonymousObjectMemberDeclaratorsNode, CollectionElementsNode, ExpressionsNode, WithInitializersNode, PreprocLineArm1Node, PreprocLineArm2Node, PreprocPragmaArm1Node, PreprocPragmaArm2Node, PropertyDeclarationArmNode, CallingConventionArmNode, SubpatternArmNode, AnonymousObjectMemberDeclaratorArmNode, DefaultSwitchLabelNode, SlicePatternNode, NamedArgumentNode, ReferenceArgumentNode, NamedAttributeArgumentNode, PositionalAttributeArgumentNode, ModifiersNode, QueryContinuationNode, ForeachVariableDeclarationNode, UsingDirectiveAliasNode, UsingDirectiveNamespaceNode, RefReadonlyNode, OrderingNode, SwitchStatementParenthesizedNode, SwitchStatementTupleNode, TypeParameterConstraintClassNode, TypeParameterConstraintStructNode, TypeParameterConstraintNotnullNode, TypeParameterConstraintUnmanagedNode, TypeParameterConstraintDefaultNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, RealLiteralPointNode, RealLiteralLeadingPointNode, RealLiteralScientificNode, RealLiteralSuffixedNode, InterpolatedStringExpressionRegularNode, InterpolatedStringExpressionVerbatimNode, InterpolatedStringExpressionRawNode, PostfixUnaryExpressionUpdateNode, PostfixUnaryExpressionNonNullNode, PrefixUnaryExpressionOperatorNode, PrefixUnaryExpressionUpdateNode, PrefixUnaryExpressionReferenceNode, AttributeListPlainNode, YieldStatementReturnNode, YieldStatementBreakNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedHexNode, CharacterLiteralEscapedUnicodeFixedNode, CharacterLiteralEscapedUnicodeWideNode, EscapeSequenceSimpleNode, EscapeSequenceHexNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, VerbatimStringLiteralTextNode, VerbatimStringLiteralBytesNode, EnumDeclarationWithBodyNode, EnumDeclarationWithoutBodyNode, DeclarationListBodyWithBodyNode, DeclarationListBodyWithoutBodyNode, RecordDeclarationClassNode, RecordDeclarationStructNode, ConditionalAccessExpressionMemberNode, ConditionalAccessExpressionSubscriptNode, SwitchSectionCaseNode, SwitchSectionDefaultNode, GotoStatementLabelNode, GotoStatementCaseNode, GotoStatementDefaultNode, InterpolationRegularStartNode, InterpolationVerbatimStartNode, InterpolationRawStartNode, InterpolationStartQuoteNode, InterpolationEndQuoteNode, InterpolationOpenBraceNode, InterpolationCloseBraceNode, StringContentNode, RawStringStartNode, RawStringEndNode, RawStringContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ListAttributeNode, InterpolationQuoteNode, ExternKeywordNode, AliasKeywordNode, SemiNode, GlobalKeywordNode, UsingKeywordNode, StaticKeywordNode, UnsafeKeywordNode, LbrackNode, AssemblyKeywordNode, ModuleKeywordNode, ColonNode, CommaNode, RbrackNode, LparenNode, RparenNode, NamespaceKeywordNode, ClassKeywordNode, RefKeywordNode, StructKeywordNode, LbraceNode, RbraceNode, EqNode, InterfaceKeywordNode, DelegateKeywordNode, LtNode, GtNode, InKeywordNode, OutKeywordNode, WhereKeywordNode, NewKeywordNode, OperatorKeywordNode, CheckedKeywordNode, BangNode, TildeNode, PlusPlusNode, DashDashNode, TrueKeywordNode, FalseKeywordNode, PlusNode, DashNode, StarNode, SlashNode, PercentNode, CaretNode, PipeNode, AmpNode, LtLtNode, GtGtNode, GtGtGtNode, EqEqNode, BangEqNode, GtEqNode, LtEqNode, ImplicitKeywordNode, ExplicitKeywordNode, EventKeywordNode, GetKeywordNode, SetKeywordNode, InitKeywordNode, AddKeywordNode, RemoveKeywordNode, ThisKeywordNode, DotNode, ScopedKeywordNode, ParamsKeywordNode, BaseKeywordNode, EqGtNode, ColonColonNode, VarKeywordNode, QmarkNode, ManagedKeywordNode, BoolKeywordNode, ByteKeywordNode, CharKeywordNode, DecimalKeywordNode, DoubleKeywordNode, FloatKeywordNode, IntKeywordNode, LongKeywordNode, ObjectKeywordNode, SbyteKeywordNode, ShortKeywordNode, StringKeywordNode, UintKeywordNode, UlongKeywordNode, UshortKeywordNode, NintKeywordNode, NuintKeywordNode, VoidKeywordNode, ReadonlyKeywordNode, BreakKeywordNode, UncheckedKeywordNode, ContinueKeywordNode, DoKeywordNode, WhileKeywordNode, FixedKeywordNode, ForKeywordNode, ReturnKeywordNode, LockKeywordNode, ThrowKeywordNode, TryKeywordNode, CatchKeywordNode, WhenKeywordNode, FinallyKeywordNode, AwaitKeywordNode, ForeachKeywordNode, IfKeywordNode, ElseKeywordNode, ConstKeywordNode, NotKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, CaretEqNode, PipeEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, QmarkQmarkEqNode, AmpAmpNode, PipePipeNode, QmarkQmarkNode, FromKeywordNode, JoinKeywordNode, OnKeywordNode, EqualsKeywordNode, IntoKeywordNode, LetKeywordNode, OrderbyKeywordNode, GroupKeywordNode, ByKeywordNode, SelectKeywordNode, AsKeywordNode, IsKeywordNode, SwitchKeywordNode, DashGtNode, AsyncKeywordNode, StackallocKeywordNode, DotDotNode, DefaultKeywordNode, WithKeywordNode, SizeofKeywordNode, TypeofKeywordNode, MakerefKeywordNode, ReftypeKeywordNode, RefvalueKeywordNode, DquoteNode, PreprocIfText1Node, PreprocIfText3Node, PreprocElseTextNode, PreprocElifTextNode, PreprocRegionTextNode, PreprocEndregionTextNode, PreprocLineTextNode, HiddenKeywordNode, PreprocPragmaTextNode, PreprocNullableTextNode, EnableKeywordNode, DisableKeywordNode, RestoreKeywordNode, AnnotationsKeywordNode, WarningsKeywordNode, PreprocErrorTextNode, PreprocWarningTextNode, PreprocDefineTextNode, PreprocUndefTextNode, WarningKeywordNode, ChecksumKeywordNode, UnmanagedKeywordNode, CdeclKeywordNode, StdcallKeywordNode, ThiscallKeywordNode, FastcallKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, InternalKeywordNode, FileKeywordNode, VirtualKeywordNode, AbstractKeywordNode, SealedKeywordNode, OverrideKeywordNode, RequiredKeywordNode, VolatileKeywordNode, PartialKeywordNode, AscendingKeywordNode, DescendingKeywordNode, NotnullKeywordNode, FieldKeywordNode, MethodKeywordNode, ParamKeywordNode, PropertyKeywordNode, TypeKeywordNode, TypevarKeywordNode, YieldKeywordNode, EnumKeywordNode, RecordKeywordNode, CaseKeywordNode, GotoKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, AttributeArgumentNode, AttributeListNode, EnumDeclarationNode, RecordDeclarationNode, DeclarationListBodyNode, TypeParameterConstraintNode, DeclarationNode, ArgumentNode, TypeNode, StatementNode, YieldStatementNode, SwitchStatementNode, SwitchSectionNode, GotoStatementNode, PatternNode, ExpressionNode, NonLvalueExpressionNode, LvalueExpressionNode, PostfixUnaryExpressionNode, PrefixUnaryExpressionNode, ConditionalAccessExpressionNode, InterpolatedStringExpressionNode, CharacterLiteralNode, IntegerLiteralNode, RealLiteralNode, VerbatimStringLiteralNode, TuplePatternElementNode, CharacterLiteralEscapedNode, CompilationUnitStatementsNodeSlot, UsingDirectiveArgumentNodeSlot, AttributePathNodeSlot, NamespaceDeclarationTerminatorNodeSlot, ClassDeclarationAttributesNodeSlot, BaseListTypeNodeSlot, OperatorDeclarationOperatorNodeSlot, OperatorDeclarationBodyNodeSlot, ConversionOperatorDeclarationOperatorNodeSlot, AccessorDeclarationNameNodeSlot, BracketedParameterListElementNodeSlot, PropertyDeclarationContentNodeSlot, ParameterModeNodeSlot, ConstructorInitializerOperatorNodeSlot, VariableDeclaratorContentNodeSlot, AliasQualifiedNameNameNodeSlot, ArrayTypeElementNodeSlot, NullableTypeTypeNodeSlot, CallingConventionConventionNodeSlot, FunctionPointerParameterTypeNodeSlot, FunctionPointerParameterOperatorNodeSlot, ScopedTypeTypeNodeSlot, CheckedStatementOperatorNodeSlot, ExpressionStatementExpressionStatementExpressionNodeSlot, ForStatementInitializersNodeSlot, UsingStatementResourcesNodeSlot, ForeachStatementTargetNodeSlot, ParenthesizedPatternWithDesignationVariableDesignationNodeSlot, RecursivePatternTypeNodeSlot, SubpatternMemberNodeSlot, RelationalPatternOperatorNodeSlot, DeclarationPatternTypeNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, PointerIndirectionExpressionExpressionNodeSlot, QueryExpressionClausesNodeSlot, QueryExpressionBodyNodeSlot, IsExpressionRightNodeSlot, InvocationExpressionFunctionNodeSlot, MemberAccessExpressionObjectNodeSlot, MemberAccessExpressionOperatorNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, CollectionElementContentNodeSlot, TupleExpressionElementsNodeSlot, StringLiteralElementsNodeSlot, PreprocIfConditionNodeSlot, PreprocIfAlternativeNodeSlot, PreprocIfInTopLevelElementsNodeSlot, PreprocIfInTopLevelAlternativeNodeSlot, PreprocIfInExpressionAlternativeNodeSlot, PreprocIfInEnumMemberDeclarationAlternativeNodeSlot, PreprocIfInAttributeListAlternativeNodeSlot, PreprocBinaryExpressionOperatorNodeSlot, PreprocLineContentNodeSlot, PreprocPragmaContentNodeSlot, PreprocNullableSettingNodeSlot, PreprocNullableTargetNodeSlot, EnumMemberDeclarationListElementsItemNodeSlot, ListPatternElementsItemNodeSlot, AnonymousObjectMemberDeclaratorsItemNodeSlot, PreprocPragmaArm1ElementNodeSlot, PreprocPragmaArm1OperatorNodeSlot, CallingConventionArmElementNodeSlot, NamedArgumentValueNodeSlot, ReferenceArgumentValueNodeSlot, ModifiersElementsNodeSlot, ForeachVariableDeclarationNameNodeSlot, OrderingDirectionNodeSlot, TypeParameterConstraintDefaultContentNodeSlot, InterpolatedStringExpressionRegularElementsNodeSlot, InterpolatedStringExpressionVerbatimElementsNodeSlot, PostfixUnaryExpressionUpdateOperatorNodeSlot, PrefixUnaryExpressionOperatorOperatorNodeSlot, AttributeListPlainTrailingCommaNodeSlot, ListAttributeTargetNodeSlot, InterpolationQuoteContentNodeSlot, CompilationUnitNode, GlobalStatementNode, ExternAliasDirectiveNode, UsingDirectiveNode, AttributeNode, AttributeArgumentListNode, NamespaceDeclarationNode, FileScopedNamespaceDeclarationNode, ClassDeclarationNode, StructDeclarationNode, EnumMemberDeclarationListNode, EnumMemberDeclarationNode, InterfaceDeclarationNode, DelegateDeclarationNode, PrimaryConstructorBaseTypeNode, TypeParameterListNode, TypeParameterNode, BaseListNode, TypeParameterConstraintsClauseNode, ConstructorConstraintNode, OperatorDeclarationNode, ConversionOperatorDeclarationNode, DeclarationListNode, FieldDeclarationNode, ConstructorDeclarationNode, DestructorDeclarationNode, MethodDeclarationNode, EventDeclarationNode, EventFieldDeclarationNode, AccessorListNode, AccessorDeclarationNode, IndexerDeclarationNode, BracketedParameterListNode, PropertyDeclarationNode, ExplicitInterfaceSpecifierNode, ParameterListNode, ParameterNode, ParameterArrayNode, ConstructorInitializerNode, ArgumentListNode, TuplePatternNode, BlockNode, ArrowExpressionClauseNode, VariableDeclarationNode, UsingVariableDeclarationNode, VariableDeclaratorNode, UsingVariableDeclaratorNode, BracketedArgumentListNode, AliasQualifiedNameNode, QualifiedNameNode, GenericNameNode, TypeArgumentListNode, ImplicitTypeNode, ArrayTypeNode, ArrayRankSpecifierNode, NullableTypeNode, PointerTypeNode, FunctionPointerTypeNode, CallingConventionNode, FunctionPointerParameterNode, PredefinedTypeEnum, RefTypeNode, ScopedTypeNode, TupleTypeNode, TupleElementNode, BreakStatementNode, CheckedStatementNode, ContinueStatementNode, DoStatementNode, EmptyStatementNode, ExpressionStatementNode, FixedStatementNode, ForStatementNode, ReturnStatementNode, LockStatementNode, SwitchBodyNode, ThrowStatementNode, TryStatementNode, CatchClauseNode, CatchDeclarationNode, CatchFilterClauseNode, FinallyClauseNode, UnsafeStatementNode, UsingStatementNode, ForeachStatementNode, LabeledStatementNode, IfStatementNode, WhileStatementNode, LocalDeclarationStatementNode, LocalFunctionStatementNode, ParenthesizedPatternWithDesignationNode, ConstantPatternNode, DiscardNode, ParenthesizedPatternNode, VarPatternNode, TypePatternNode, ListPatternNode, RecursivePatternNode, PositionalPatternClauseNode, PropertyPatternClauseNode, SubpatternNode, RelationalPatternNode, NegatedPatternNode, AndPatternNode, OrPatternNode, DeclarationPatternNode, VariableDesignationNode, ParenthesizedVariableDesignationNode, AssignmentExpressionNode, BinaryExpressionNode, PointerIndirectionExpressionNode, QueryExpressionNode, FromClauseNode, JoinClauseNode, JoinIntoClauseNode, LetClauseNode, OrderByClauseNode, WhereClauseNode, GroupClauseNode, SelectClauseNode, ConditionalExpressionNode, AsExpressionNode, IsExpressionNode, CastExpressionNode, CheckedExpressionNode, InvocationExpressionNode, SwitchExpressionNode, SwitchExpressionArmNode, WhenClauseNode, AwaitExpressionNode, ThrowExpressionNode, ElementAccessExpressionNode, InterpolationNode, InterpolationAlignmentClauseNode, InterpolationFormatClauseNode, InterpolationFormatClauseTextNode, MemberAccessExpressionNode, MemberBindingExpressionNode, ObjectCreationExpressionNode, ParenthesizedExpressionNode, ParenthesizedLvalueExpressionNode, LambdaExpressionNode, ArrayCreationExpressionNode, AnonymousMethodExpressionNode, AnonymousObjectCreationExpressionNode, ImplicitArrayCreationExpressionNode, ImplicitObjectCreationExpressionNode, ImplicitStackallocExpressionNode, CollectionExpressionNode, CollectionElementNode, ExpressionElementNode, SpreadElementNode, InitializerExpressionNode, DeclarationExpressionNode, DefaultExpressionNode, WithExpressionNode, WithInitializerNode, SizeofExpressionNode, TypeofExpressionNode, MakerefExpressionNode, RefExpressionNode, ReftypeExpressionNode, RefvalueExpressionNode, StackallocExpressionNode, RangeExpressionNode, TupleExpressionNode, NullLiteralNode, StringLiteralNode, StringLiteralContentNode, StringLiteralEncodingNode, RawStringLiteralNode, RawStringLiteralTextNode, BooleanLiteralEnum, IdentifierNode, PreprocIfNode, PreprocIfText2Node, PreprocElseNode, PreprocElifNode, PreprocIfInTopLevelNode, PreprocElseInTopLevelNode, PreprocElifInTopLevelNode, PreprocIfInExpressionNode, PreprocElseInExpressionNode, PreprocElifInExpressionNode, PreprocIfInEnumMemberDeclarationNode, PreprocElseInEnumMemberDeclarationNode, PreprocElifInEnumMemberDeclarationNode, PreprocIfInAttributeListNode, PreprocElseInAttributeListNode, PreprocElifInAttributeListNode, PreprocArgNode, PreprocParenthesizedExpressionNode, UnaryExpressionNode, PreprocBinaryExpressionNode, PreprocRegionNode, PreprocEndregionNode, PreprocLineNode, PreprocPragmaNode, PreprocNullableNode, PreprocErrorNode, PreprocWarningNode, PreprocDefineNode, PreprocUndefNode, ShebangDirectiveNode, CommentArm1Node, CommentArm2Node, EnumMemberDeclarationListElementsNode, ArgumentsNode, ListPatternElementsNode, SubpatternsNode, SwitchExpressionArmsNode, AnonymousObjectMemberDeclaratorsNode, CollectionElementsNode, ExpressionsNode, WithInitializersNode, PreprocLineArm1Node, PreprocLineArm2Node, PreprocPragmaArm1Node, PreprocPragmaArm2Node, PropertyDeclarationArmNode, CallingConventionArmNode, AnonymousObjectMemberDeclaratorArmNode, DefaultSwitchLabelNode, SlicePatternNode, NamedArgumentNode, ReferenceArgumentNode, NamedAttributeArgumentNode, PositionalAttributeArgumentNode, ModifiersNode, QueryContinuationNode, ForeachVariableDeclarationNode, UsingDirectiveAliasNode, UsingDirectiveNamespaceNode, RefReadonlyNode, OrderingNode, SwitchStatementParenthesizedNode, SwitchStatementTupleNode, TypeParameterConstraintClassNode, TypeParameterConstraintStructNode, TypeParameterConstraintNotnullNode, TypeParameterConstraintUnmanagedNode, TypeParameterConstraintDefaultNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, RealLiteralPointNode, RealLiteralLeadingPointNode, RealLiteralScientificNode, RealLiteralSuffixedNode, InterpolatedStringExpressionRegularNode, InterpolatedStringExpressionVerbatimNode, InterpolatedStringExpressionRawNode, PostfixUnaryExpressionUpdateNode, PostfixUnaryExpressionNonNullNode, PrefixUnaryExpressionOperatorNode, PrefixUnaryExpressionUpdateNode, PrefixUnaryExpressionReferenceNode, AttributeListPlainNode, YieldStatementReturnNode, YieldStatementBreakNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedHexNode, CharacterLiteralEscapedUnicodeFixedNode, CharacterLiteralEscapedUnicodeWideNode, EscapeSequenceSimpleNode, EscapeSequenceHexNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, VerbatimStringLiteralTextNode, VerbatimStringLiteralBytesNode, EnumDeclarationWithBodyNode, EnumDeclarationWithoutBodyNode, DeclarationListBodyWithBodyNode, DeclarationListBodyWithoutBodyNode, RecordDeclarationClassNode, RecordDeclarationStructNode, ConditionalAccessExpressionMemberNode, ConditionalAccessExpressionSubscriptNode, SwitchSectionCaseNode, SwitchSectionDefaultNode, GotoStatementLabelNode, GotoStatementCaseNode, GotoStatementDefaultNode, InterpolationRegularStartNode, InterpolationVerbatimStartNode, InterpolationRawStartNode, InterpolationStartQuoteNode, InterpolationEndQuoteNode, InterpolationOpenBraceNode, InterpolationCloseBraceNode, StringContentNode, RawStringStartNode, RawStringEndNode, RawStringContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ListAttributeNode, InterpolationQuoteNode, ExternKeywordNode, AliasKeywordNode, SemiNode, GlobalKeywordNode, UsingKeywordNode, StaticKeywordNode, UnsafeKeywordNode, LbrackNode, AssemblyKeywordNode, ModuleKeywordNode, ColonNode, CommaNode, RbrackNode, LparenNode, RparenNode, NamespaceKeywordNode, ClassKeywordNode, RefKeywordNode, StructKeywordNode, LbraceNode, RbraceNode, EqNode, InterfaceKeywordNode, DelegateKeywordNode, LtNode, GtNode, InKeywordNode, OutKeywordNode, WhereKeywordNode, NewKeywordNode, OperatorKeywordNode, CheckedKeywordNode, BangNode, TildeNode, PlusPlusNode, DashDashNode, TrueKeywordNode, FalseKeywordNode, PlusNode, DashNode, StarNode, SlashNode, PercentNode, CaretNode, PipeNode, AmpNode, LtLtNode, GtGtNode, GtGtGtNode, EqEqNode, BangEqNode, GtEqNode, LtEqNode, ImplicitKeywordNode, ExplicitKeywordNode, EventKeywordNode, GetKeywordNode, SetKeywordNode, InitKeywordNode, AddKeywordNode, RemoveKeywordNode, ThisKeywordNode, DotNode, ScopedKeywordNode, ParamsKeywordNode, BaseKeywordNode, EqGtNode, ColonColonNode, VarKeywordNode, QmarkNode, ManagedKeywordNode, BoolKeywordNode, ByteKeywordNode, CharKeywordNode, DecimalKeywordNode, DoubleKeywordNode, FloatKeywordNode, IntKeywordNode, LongKeywordNode, ObjectKeywordNode, SbyteKeywordNode, ShortKeywordNode, StringKeywordNode, UintKeywordNode, UlongKeywordNode, UshortKeywordNode, NintKeywordNode, NuintKeywordNode, VoidKeywordNode, ReadonlyKeywordNode, BreakKeywordNode, UncheckedKeywordNode, ContinueKeywordNode, DoKeywordNode, WhileKeywordNode, FixedKeywordNode, ForKeywordNode, ReturnKeywordNode, LockKeywordNode, ThrowKeywordNode, TryKeywordNode, CatchKeywordNode, WhenKeywordNode, FinallyKeywordNode, AwaitKeywordNode, ForeachKeywordNode, IfKeywordNode, ElseKeywordNode, ConstKeywordNode, NotKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, CaretEqNode, PipeEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, QmarkQmarkEqNode, AmpAmpNode, PipePipeNode, QmarkQmarkNode, FromKeywordNode, JoinKeywordNode, OnKeywordNode, EqualsKeywordNode, IntoKeywordNode, LetKeywordNode, OrderbyKeywordNode, GroupKeywordNode, ByKeywordNode, SelectKeywordNode, AsKeywordNode, IsKeywordNode, SwitchKeywordNode, DashGtNode, AsyncKeywordNode, StackallocKeywordNode, DotDotNode, DefaultKeywordNode, WithKeywordNode, SizeofKeywordNode, TypeofKeywordNode, MakerefKeywordNode, ReftypeKeywordNode, RefvalueKeywordNode, DquoteNode, PreprocIfText1Node, PreprocIfText3Node, PreprocElseTextNode, PreprocElifTextNode, PreprocRegionTextNode, PreprocEndregionTextNode, PreprocLineTextNode, HiddenKeywordNode, PreprocPragmaTextNode, PreprocNullableTextNode, EnableKeywordNode, DisableKeywordNode, RestoreKeywordNode, AnnotationsKeywordNode, WarningsKeywordNode, PreprocErrorTextNode, PreprocWarningTextNode, PreprocDefineTextNode, PreprocUndefTextNode, WarningKeywordNode, ChecksumKeywordNode, UnmanagedKeywordNode, CdeclKeywordNode, StdcallKeywordNode, ThiscallKeywordNode, FastcallKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, InternalKeywordNode, FileKeywordNode, VirtualKeywordNode, AbstractKeywordNode, SealedKeywordNode, OverrideKeywordNode, RequiredKeywordNode, VolatileKeywordNode, PartialKeywordNode, AscendingKeywordNode, DescendingKeywordNode, NotnullKeywordNode, FieldKeywordNode, MethodKeywordNode, ParamKeywordNode, PropertyKeywordNode, TypeKeywordNode, TypevarKeywordNode, YieldKeywordNode, EnumKeywordNode, RecordKeywordNode, CaseKeywordNode, GotoKeywordNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -68386,8 +68290,6 @@ const _: () = assert!(::core::mem::size_of::<CaretEqNode>() == 0, "CaretEqNode i
 const _: () = assert!(::core::mem::size_of::<CaretNode>() == 0, "CaretNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CaseKeywordNode>() == 0, "CaseKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
-#[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<CastExpressionExpressionNodeSlot>() == 232, "CastExpressionExpressionNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<CastExpressionNode>() == 224, "CastExpressionNode is not the 224 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -69293,9 +69195,9 @@ const _: () = assert!(::core::mem::size_of::<StructDeclarationNode>() == 408, "S
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<StructKeywordNode>() == 0, "StructKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SubpatternArmNode>() == 248, "SubpatternArmNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SubpatternMemberNodeSlot>() == 232, "SubpatternMemberNodeSlot is not the 232 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SubpatternNode>() == 496, "SubpatternNode is not the 496 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SubpatternNode>() == 480, "SubpatternNode is not the 480 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SubpatternsNode>() == 48, "SubpatternsNode is not the 48 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

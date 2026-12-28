@@ -16,7 +16,7 @@ import { requireGrammarModule } from '../src/grammar-internals.ts';
 import { languageByName } from '../src/languages.ts';
 import { loadCorpusEntries, loadLanguageForGrammar, treeParser, type TSNode } from '../src/validate/common.ts';
 
-const LISTED_APART: Readonly<Record<string, readonly string[]>> = { csharp: ['InterpolatedStringExpression'] };
+const LISTED_APART: Readonly<Record<string, readonly string[]>> = {};
 
 type Item = object | number;
 type Span = { readonly start: number; readonly end: number };

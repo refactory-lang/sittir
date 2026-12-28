@@ -76,6 +76,13 @@ interface Replaced {
 
 const textOf = (items: readonly Node[]): string => items.map((item) => written(String(item))).join(' ');
 
+/** The items `value` holds, where they read `text`, or else those of its one item: a default kind that writes text of its own wraps what it was given. */
+function givenWithin(value: unknown, text: string): readonly Node[] {
+	const items = itemsWithin(value) ?? [];
+	const inner = items.length === 1 && textOf(items) !== text ? itemsWithin(items[0]) : undefined;
+	return inner === undefined ? items : givenWithin(items[0], text);
+}
+
 /** Every slot that holds a list, set to the items the same slot holds in a second parse of the source. */
 function replacedIn(grammar: string, engine: Engine): ReadonlyMap<string, Replaced> {
 	const names = new Map(Object.entries(engine.kinds as Record<string, number>).map(([name, kind]) => [kind, name]));
@@ -93,7 +100,7 @@ function replacedIn(grammar: string, engine: Engine): ReadonlyMap<string, Replac
 				cases.set(what, {
 					setter: { what, text: `(null as never as T.${name}.Bound).$with.${key}([${items.map((item) => `null as never as T.${names.get(item.$type)}.Bound`).join(', ')}]);`, build: () => (holder.$with![key] as Builder)(items) },
 					items: textOf(items),
-					held: () => outcomeOf(() => textOf(itemsWithin(heldAt((holder.$with![key] as Builder)(items), key)) ?? []))
+					held: () => outcomeOf(() => textOf(givenWithin(heldAt((holder.$with![key] as Builder)(items), key), textOf(items))))
 				});
 			}
 		}
@@ -165,7 +172,7 @@ interface AloneCase {
 const ALONE: readonly AloneCase[] = [
 	{ grammar: 'python', source: 'try:\n  a\nexcept b:\n  c\nd\n', holder: 'ExceptClause', slot: 'exception', given: 'Identifier', holds: 'ExceptClauseExceptionNamed', writes: 'except d: c' },
 	{ grammar: 'typescript', source: "type A = import('a', { with: { b: 'c' } });\ntype B = import('a', { with: { d: 'e' } });", holder: 'ImportType', slot: 'attributes', given: 'ImportAttributeElements', holds: 'ImportTypeAttributes', writes: "import('a', { with: { d: 'e' } })" },
-	{ grammar: 'csharp', source: 'class A { int a; }\nclass B { int b; }', holder: 'ClassDeclaration', slot: 'declarationListBody', given: 'DeclarationList', holds: 'DeclarationListBodyWithBody', writes: 'class A { int b; }' }
+	{ grammar: 'csharp', source: 'class A { int a; }\nclass B { int b; }', holder: 'ClassDeclaration', slot: 'members', given: 'DeclarationList', holds: 'DeclarationListBodyWithBody', writes: 'class A { int b; }' }
 ];
 
 describe.each(ALONE)('the $slot of $holder ($grammar), given a $given', ({ grammar, source, holder, slot, given, holds, writes }) => {

@@ -287,7 +287,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly parenthesizedVariableDesignation: Overlay.Routes<Builders>['recursivePattern$parenthesizedVariableDesignation'];
 		readonly identifier: Overlay.Routes<Builders>['recursivePattern$identifier'];
 	};
-	readonly subpattern: Builders['subpattern$seated'];
 	readonly declarationPattern$discard: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildDeclarationPattern']>[0], 'variableDesignation'>, 'type'>
 	>(
@@ -1991,23 +1990,6 @@ export const recursivePattern$identifier =
 			{ ...rest, variableDesignation: _c(child)(...seated) } as never,
 			options as never
 		);
-	};
-
-export const subpattern$flatten$label =
-	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (typeof config !== 'object' || Array.isArray(config) || isNodeValue(config))
-			return _fwd<ReturnType<PF>>(parent, config, options);
-		const rest: Record<string, unknown> = {};
-		const inner: Record<string, unknown> = {};
-		let seated = false;
-		for (const [key, value] of Object.entries(_o(config))) {
-			if (key === 'member') {
-				inner[key] = value;
-				seated = seated || value !== undefined;
-			} else rest[key] = value;
-		}
-		return _fwd<ReturnType<PF>>(parent, seated ? { ...rest, label: _c(child)(inner['member']) } : rest, options);
 	};
 
 export const declarationPattern$discard =

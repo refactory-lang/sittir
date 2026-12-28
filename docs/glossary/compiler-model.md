@@ -4328,6 +4328,18 @@ Where an inner comment can sit in an empty node of this kind: one `InnerGap` per
 
 Slotless leaves carry no gaps. A merged literal such as rust `unit_expression` `()` no longer records its token split, so an inner comment there is a read diagnostic and a count in the trivia validation row.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::flagGap`
+
+The slot before which the inner trivia renders in a node whose only children are its flags' keywords (C#'s `class ?` constraint, rust's variadic `mut ...`). Such a node has no child that holds sides, so the parser gives it the comment between its tokens as inner trivia, though the kind with its flags unset has no gap of its own. A flag's keyword counts as a token here: the gap is the first slot with a token or a flag before it and a flag or a token after it that admits more than a tight join. A kind with a named token of its own (rust's `self`) has none, since that token holds the comment.
+
+### `packages/codegen/src/compiler/model/node-map.ts::FlagGapCtx`
+
+The context of `flagGap`: that of `innerGaps`, and whether a slot is a flag, which only the node map's storage answers (`keywordPresenceKind`).
+
+### `packages/codegen/src/compiler/model/node-map.ts::GapWalk`
+
+What the one walk that `innerGaps` and `flagGap` read finds in a kind that can realize empty and is not lexically one unit: the kind's rule and its slots by rule id, its slot occurrences, and its unconditional tokens, each marked tight when it admits no extra before it. A token is `named` when the parser names it in its tree.
+
 ### `packages/codegen/src/compiler/model/node-map.ts::InnerGap`
 
 One inner-comment position of a kind: the empty slot that keys it (or `interior`), the number of the kind's unconditional literal tokens before it, and `slots`, the storage keys of every slot that shares its span between the tokens that flank it. A built node of the kind is empty when nothing that owns sides is stored in those slots (`innerRegions`).
@@ -4874,6 +4886,10 @@ content and is never one.
 ### `packages/codegen/src/compiler/model/trivia.ts::continuationTriviaKinds`
 
 The trivia kinds that are a line continuation. A kind is one when its default arm is a pattern whose every text ends at a line break (`endsWithLineBreak`) and cannot be all space (`requiresNonSpace`), and then every arm of that kind is one: python's `line_continuation` is layout in both arms, `newline` (`\` then a line break) and `nul` (`\` then NUL). Both facts are read off the pattern's automaton, so no kind name or text is matched. Whitespace trivia is merged into its gap as a seam; a continuation is the same kind of fact (layout the source carried between two tokens) with a backslash in it, so the render module answers its text as a seam too; the writer then extends the held trivia seam with it (several continuations in a row, or one after a space entry, keep all of their text), and a root edge leaves a held continuation standing since it already ends the line. Without that, an own-line trailing entry was joined by a line break written before its backslash, which ended the statement.
+
+### `packages/codegen/src/compiler/model/trivia.ts::renderedInnerGap`
+
+The slot before which a kind's render function writes its inner trivia: its `innerSite`, or else its `flagGap`. A kind with only a `flagGap` is not among `innerKinds`: without its flags it has no place for a comment, so it has no empty form and a builder gives it no inner side.
 
 ### `packages/codegen/src/compiler/model/trivia.ts::innerRegions`
 
@@ -7569,7 +7585,11 @@ The hops after `from` whose node can stand for the whole value given to a chain:
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::hoistedCardinality`
 
-The required, multiple and non-empty facts of a hoisted slot: required when the holder slot and every wrapper slot are, multiple when the slot or any hop holds a list, non-empty by the slot itself when it is a list, else by the chain's last slot.
+The required, multiple and non-empty facts of a hoisted slot: required when the holder slot and every wrapper slot are (`alwaysHeld`), multiple when the slot or any hop holds a list, non-empty when it is required and the list, which is the slot itself or the chain's last slot, is. An optional wrapper around a list that is never empty is a list that may be empty, as `combineMultiplicity` folds an optional over a non-empty repeat inside one rule.
+
+### `packages/codegen/src/compiler/model/wrapper-chain.ts::alwaysHeld`
+
+Whether the holder slot and every wrapper slot on the chain is required, so that the chain's list stands in every node of the holder. Where it is not, a list the chain holds reads as the empty list, its read type and its input type admit an empty array, and a strict builder that forwards to it takes one.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::isListHop`
 

@@ -252,7 +252,31 @@ What `mergedAt` answers for plans that differ in more than their slot numbers.
 
 ### `packages/common/src/query.ts::recorder`
 
-What a `where` callback receives: a Proxy whose members are the accessors of a kind, each recording the slot's number in the kind's `querySlots` row, keyed by the kind (`SlotSubject`): a slot whose row names a keyword gets a presence member (`presenceRef`), any other slot a text member with `eq`, `match` and `is` (`slotFlagRef`, reading the kind's row of `querySlotFlags` for the slot). Each member of a known kind is named `<kind>.<slot>`, so a slot compared in the wrong form (a text on a boolean slot, a boolean on a text slot) is refused naming both, whether at the `where` call or when a view whose kinds were not known runs. The key `is` is the flag test (`flagRef`). Any other key, an assignment and a call are refused. A view whose element kinds are not yet known checks the callback at the `where` call against every accessor of the grammar (`everyAccessor`, each a `shapeRef`), recording no slot (`NO_SLOT`), so its shape is refused early and each kind's slots, and whether each takes a text or a boolean, when it runs. A pattern crosses as its source; a flag has no native equivalent and is refused rather than dropped.
+What a `where` callback receives: a Proxy whose members are the accessors of a kind, each recording the slot's number in the kind's `querySlots` row, keyed by the kind (`SlotSubject`): a slot whose row names a keyword gets a presence member (`presenceRef`), any other slot a text member with `eq`, `match` and `is` (`slotFlagRef`, reading the kind's row of `querySlotFlags` for the slot). Each member of a known kind is named `<kind>.<slot>`, so a slot compared in the wrong form (a text on a boolean slot, a boolean on a text slot) is refused naming both, whether at the `where` call or when a view whose kinds were not known runs. The key `is` is the flag test (`flagRef`). Any other key, an assignment and a call are refused. A view whose element kinds are not yet known checks the callback at the `where` call against every accessor of the grammar (`everyAccessor`, each an `shapeRef`), recording no slot (`NO_SLOT`), so its shape is refused early and each kind's slots, and whether each takes a text or a boolean, when it runs. A pattern crosses as its source; a flag has no native equivalent and is refused rather than dropped. The callback of a slot's `some` gets the recorder of one kind its item can be, with the names of every kind the item can be (`among`): a name another of them has gives a condition that is not about this kind (`SKIPPED_REF`), and a name none has is refused, naming the slot that holds them.
+
+### `packages/common/src/query.ts::itemsMeeting`
+
+What `some` of a slot records. Without a callback it is a `present` over the values the accessor returns. With one, the callback runs once for each kind the slot can hold (`querySlotKinds`), a kind the condition is not about is left out, the other plans are merged into as few arms as they allow (`mergedArms`), and one `child` step asks for an item one arm holds on. A single arm over every kind needs no kind test, since a slot number is keyed by its kind; otherwise each arm is guarded by the kinds it was recorded for, or a `not` would hold on a kind left out. A slot that holds only texts is refused, because a text has no slots, and so is a condition about no kind at all, which asks one item for slots no one kind has together and could never match.
+
+### `packages/common/src/query.ts::shapeSome`
+
+`some` where the view's kinds are not yet known: the callback runs once against every accessor of the grammar, so its shape is refused early, and records nothing.
+
+### `packages/common/src/query.ts::mergedArms`
+
+The plans of several kinds as arms, each with the kinds it stands for: a kind joins the first arm its plan merges with (`mergedAt`), and starts one of its own otherwise, as when its accessor reads through more nodes than the others'.
+
+### `packages/common/src/query.ts::NEVER`
+
+A plan that holds on nothing: what a condition records for a kind it is not about.
+
+### `packages/common/src/query.ts::SKIPS`
+
+Whether a condition, recorded for one kind, is not about that kind, because it reads a slot or a modifier only other kinds have. `and` is about a kind when both sides are, `or` when either is, and `not` when its condition is, so an alternative still tests the side that applies.
+
+### `packages/common/src/query.ts::SKIPPED_REF`
+
+The slot of a kind that doesn't have it, inside `some`: every test on it gives a condition that is not about the kind. The arguments are checked by the kinds that have the slot.
 
 ### `packages/common/src/query.ts::slotsOf`
 
@@ -276,7 +300,7 @@ Every accessor of the grammar, for the check a `where` runs before its view's ki
 
 ### `packages/common/src/query.ts::flagRef`
 
-A recorder's `is`: for a known kind, the plan `queryModifiers` gives the flag; a flag the kind does not declare is refused naming the kind, and a flag whose plan is `null`, one that depends on the node's context, is refused naming both. Before the view's kinds are known it checks only that some kind of the grammar declares the flag (`queryModifiers.isDeclared`), recording no plan (`ALWAYS`), and each kind's compilation decides when the view runs, as the slot members' shape check does.
+A recorder's `is`: for a known kind, the plan `queryModifiers` gives the flag; a flag the kind does not declare is refused naming the kind, and a flag whose plan is `null`, one that depends on the node's context, is refused naming both. Before the view's kinds are known it checks only that some kind of the grammar declares the flag (`queryModifiers.isDeclared`), recording no plan (`ALWAYS`), and each kind's compilation decides when the view runs, as the slot members' shape check does. Inside `some`, a flag this kind lacks and another kind the item can be declares gives a condition that is not about this kind (`SKIPS`).
 
 ### `packages/common/src/query.ts::slotFlagRef`
 
@@ -304,7 +328,7 @@ The path of a slot recorded before its view's kinds are known: it numbers no kin
 
 ### `packages/common/src/query.ts::shapeRef`
 
-An accessor's member in the check a `where` runs before its view's kinds are known: it takes `eq` of a text or a boolean, `match`, and `is` (`shapeFlagRef`), and refuses any other argument. Whether the slot takes a text or a boolean is left to each kind's compilation when the view runs. A view narrowed by a type-guard `filter` has a static element type the recorder's type already checks, but no run-time kinds, and one accessor can be a boolean slot in one kind and a text slot in another (typescript's `type`), so a grammar-wide choice would refuse a query its type accepts.
+An accessor's member in the check a `where` runs before its view's kinds are known: it takes `eq` of a text or a boolean, `match`, `is` (`shapeFlagRef`) and `some` (`shapeSome`), and refuses any other argument. Whether the slot takes a text or a boolean is left to each kind's compilation when the view runs. A view narrowed by a type-guard `filter` has a static element type the recorder's type already checks, but no run-time kinds, and one accessor can be a boolean slot in one kind and a text slot in another (typescript's `type`), so a grammar-wide choice would refuse a query its type accepts.
 
 ### `packages/common/src/query.ts::presenceRef`
 
@@ -1905,7 +1929,7 @@ The end of a hoisted read at a list view: a frozen copy of the list's stored ele
 
 ### `packages/common/src/hoist-read.ts::hoistRead`
 
-The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A present holder whose list chain reads nothing reads as empty. The result is cached by the stored wrapper, so repeated reads return one value.
+The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A chain that reads as a list (`list`) reads as the empty list where it holds nothing, whether a wrapper on it is empty or the first one is absent. The result is cached by the stored wrapper, so repeated reads return one value.
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
@@ -2273,7 +2297,7 @@ A node a read leaves as the node, with the reason it did, told to the carried ca
 
 ### `packages/common/src/portable/project-values.ts::keptWhole`
 
-Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it. The container is also kept, as unread at the slot that holds it, when something it holds does not reach the structure: the element reads as plain text, or as a path that states no such slot.
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it. The container is also kept, as unread at the slot that holds it, when something it holds does not reach the structure: the element reads as plain text, or as a path that states no such slot. A list with no items is nothing held.
 
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
@@ -2331,9 +2355,13 @@ Records a node handed to a reader, by kind id and span, and returns it: the read
 
 The result of reading a node, or the node itself, kept with reason `error`, when its parse has errors and it used one up: walking its stored slots, stopping at the nodes `handed` recorded, finds an erred node. This is the one place the reader looks for an error in what a node consumed without keeping: a list node replaced by its items, a wrapper, a modifier list, a decorator's holder, the trivia on any of them. `readThrough` is the generated reader's test for the slots an arm reads inside (a preset's or a modifier's child step), by kind and accessor, and is left out where a grammar has none; such a slot holding one value is checked even when that value was also handed on, since its contents went into `$modifiers` or the path, and keeping the value alone would build them twice. A parse with no errors is not walked.
 
+### `packages/common/src/portable/project-values.ts::heldItems`
+
+The items of a list a container holds for its element, each read, with the positions a placed fact took left out; `[]` where the container holds none or there is no container. The generated reader writes it into the structure itself, so a list costs no copy of the structure.
+
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
-A structure with the slots a container holds for its element added: each value in the shape it was held in, a list read item by item with the positions a placed fact took left out, a single value read as itself.
+A structure with the slots a container holds for its element added, for the paths with a held slot that is no list, such as typescript's `label` of a loop: a missing one adds nothing. Each value keeps the shape it was held in.
 
 ### `packages/common/src/portable/project-values.ts::blockedBy`
 

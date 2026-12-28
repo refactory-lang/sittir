@@ -632,7 +632,7 @@ const kinds13 = (kind: number): any => {
 		case 289:
 		case 460:
 		case 466:
-		case 530:
+		case 529:
 		case 550:
 			return true;
 		default:
@@ -4328,7 +4328,7 @@ const tree = (path: any, namespace: any) => ({
 			ascending: path('element.ordering.ascending', reads342),
 			descending: path('element.ordering.descending', reads343)
 		}),
-		pair: path('element.pair', (kind: number) => kind === 530),
+		pair: path('element.pair', (kind: number) => kind === 529),
 		predicate: path('element.predicate', (kind: number) => kind === 289),
 		spread: path('element.spread', (kind: number) => kind === 460),
 		struct: path('element.struct', (kind: number) => kind === 466, {

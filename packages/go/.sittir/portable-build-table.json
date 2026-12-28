@@ -35446,6 +35446,7 @@
 		"ExplicitFallthrough",
 		"ExplicitReceivers",
 		"FieldsAndModifiers",
+		"FunctionExpressionParameters",
 		"FunctionExpressions",
 		"FunctionSignatures",
 		"FunctionTypes",

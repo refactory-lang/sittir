@@ -47,7 +47,7 @@ The maintainer's rulings this spec carries, quoted. A proposal starts from them 
   - **Java's `yield v;` is `statement.break{expression: v}`**, a break that leaves its switch expression with a value, as rust's `break v`. C#'s `yield return` is a generator's `expression.yield`.
 - **C#'s base list and combined levels** (2026-12-28).
   - A class's list is `bases`, as python's, behind a feature the two share: "bases - but let's put this behavior behind a feature common to Python and C#, so we can eventually implement a lowering targeting this". The syntax doesn't say which entry is the class. The feature is `base-lists` (§4.1, §4.3).
-  - A level that combines two is nested: `protected.internal`, `private.protected` and `private.file` (§4.3, Visibility's values).
+  - A level that combines two is nested: `protected.internal`, `private.protected` and `private.file` (§4.3, Visibility's values). Another language's word for a level's segment is a synonym of that segment (§4.2): `file` has `fileprivate`, Swift's word, so `private.fileprivate` is `private.file`.
 - **"B: a name wherever there is one"** (2026-12-07). This answers the user's 2026-12-05 question: "Decorators are expressions? Attributes/annotations all should be one shared concept."
   - Attributes, annotations and decorators are one path, `attribute`. Every declaration that carries them holds them in one slot, `attributes`.
   - An attribute whose content is a name, or a call of a name, reads `attribute{path, arguments?}` in every language. So `@Override`, `@property`, `#[test]` and `[Obsolete]` all read `{path}`.
@@ -519,9 +519,9 @@ Nothing in the vocabulary is language-specific; it is feature-specific. A langua
 | base-lists | `bases: T[]`: one list whose entries the syntax doesn't tell apart, a class or an interface | ✓ | | | ✓ | | ✓ | |
 | interface-conformance | `implements: T[]` at the type | | ✓ | | | | | ✓ |
 | struct-conformance | `implements: T[]` on a struct, which has no base class; extends `structs` | | | | ✓ | | | ✓ |
-| structural-conformance | conformance with no declaration; index and call signatures | | ✓ | | | ✓ | | |
+| structural-conformance | conformance with no declaration; index and call signatures | | ✓ | | | | | |
 | typeclasses | conformance declared away from the type (`impl`, `extension`) | | | ✓ | | | | ✓ |
-| open-type-extension | methods added away from the type | | | ✓ | † | ✓ | | ✓ |
+| open-type-extension | methods added away from the type | | | ✓ | † | † | | ✓ |
 | overloading | several signatures, one name | | ✓ | | ✓ | | ✓ | ✓ |
 | operator-overloading | user-defined operators | † | | † | ✓ | | ✓ | ✓ |
 | parametric-polymorphism | type parameters, type arguments | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -555,7 +555,7 @@ Nothing in the vocabulary is language-specific; it is feature-specific. A langua
 | primitive-sized-number-types | the built-in numbers of a stated size: `type.primitive.floating.float32` and `.integral` with its 8 to 64-bit refinements; extends `primitive-types` | | | ✓ | ✓ | ✓ | ✓ | |
 | primitive-pointer-sized-integer-types | the built-in integers as wide as a pointer, `type.primitive.integral.size`; extends `primitive-sized-number-types` | | | ✓ | ✓ | ✓ | | |
 | primitive-wide-integer-types | the built-in 128-bit integers, `type.primitive.integral.int128`; extends `primitive-sized-number-types` | | | ✓ | | | | |
-| manifest-typing | an annotation required where the language requires one, restated (§4.4); extends `type-annotations` | | | ✓ | ✓ | ✓ | ✓ | ✓ |
+| manifest-typing | an annotation required where the language requires one, restated (§4.4); extends `type-annotations` | | | ✓ | ✓ | | ✓ | ✓ |
 | syntactic-metaprogramming | macros | | | ✓ | | | ✓ | ✓ |
 | attributes | attributes, annotations and decorators on a declaration: `attribute{path}` and the `attributes` slot | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ |
 | attribute-arguments | an attribute's `arguments`, what a call of its name passes; extends `attributes` | ✓ | ✓ | | ✓ | | ✓ | ✓ |
@@ -625,7 +625,7 @@ What stays in the base: operators and keyword leaves, since a language never cla
 | `protected.internal` | the types derived from its type, and its compilation unit | | | | `protected internal` | | | |
 | `protected` | its type and the types derived from it | † `_name` | `protected` | | `protected` | | `protected` | |
 | `private.protected` | the types derived from its type within its compilation unit | | | | `private protected` | | | |
-| `private.file` | its file | | | | `file` | | † unnamed namespace | `fileprivate` |
+| `private.file` | its file | | | | `file` | | † unnamed namespace | `fileprivate`, a synonym of `file` |
 | `private` | its declaring scope: its type, or its module in rust | † `__name` | `private` | `pub(self)` | `private` | | `private` | `private` |
 
 - **The level is the source's.** A node has a level where its source spells one, in a keyword or, at a †, in its name, and it reads as its kind's path for that level. A level the language assumes when nothing is spelled (rust's private, Swift's `internal`, typescript's `public` on a class member and, on a module-level declaration, visibility within its module) is a fact about the language, not about the node, which reads with no level in its path.

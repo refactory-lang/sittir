@@ -326,7 +326,7 @@ The arrays a slot's builder takes, with only the nodes and kind ids of their ite
 
 ### `packages/types/src/node-surface.ts::OpenItemsSetter`
 
-A list slot's setter for an array that may turn out empty, `names.map(…)` say, where an empty one leaves the slot out: the slot of the result then reads as the list or `undefined`. A list literal and an array known to hold an item go to the setter's own rows, whose result says that the slot is set.
+A list slot's setter for an array that may turn out empty, `names.map(…)` say, where an empty one leaves the slot out. It takes the array, or its items spread. A list literal and an array known to hold an item go to the setter's own rows, whose result says that the slot is set.
 
 ### `packages/types/src/node-surface.ts::PlacedList`
 
@@ -384,9 +384,17 @@ The type of `$with` on a node: its slot setters. A node passes itself in (`WithO
 
 ### `packages/types/src/node-surface.ts::WithSlot`
 
-The node after `$with.<slot>(v)` (the accessor reads the slot's input resolved through the `.Bound` map, so the replaced slot reads as its kind's `.Bound` surface): the node with the slot's accessor and `$with` removed by key-remapping and re-added, the accessor reading the slot's input type and `$with` pointing back at this type, so a chain accumulates. A plain intersection would leave each an overload pair in which the original signature wins. A resolved node that is itself a `ReadonlyArray` (a list view) is kept as it is, not read as a plain array. On a kind that is a required choice of arms, the slots the setter clears (the kind's `$clears` hint) are re-added reading `undefined`, so a refinement an earlier setter in the chain gave a cleared slot does not outlive the switch.
+The node after `$with.<slot>(v)` (the accessor reads the slot's input resolved through the `.Bound` map, so the replaced slot reads as its kind's `.Bound` surface): the node with the slot's accessor and `$with` removed by key-remapping and re-added, the accessor reading the slot's input type and `$with` pointing back at this type, so a chain accumulates. A plain intersection would leave each an overload pair in which the original signature wins. A resolved node that is itself a `ReadonlyArray` (a list view) is kept as it is, not read as a plain array. On a kind that is a required choice of arms, the slots the setter clears (the kind's `$clears` hint) are re-added reading what an unset slot reads (`LeftOutRead`), so a refinement an earlier setter in the chain gave a cleared slot does not outlive the switch.
 
 An edited node keeps its parsed shape, so a child the edit left alone still reads as the parsed node it is. Its `$trivia` is retyped too (`DraftTrivia`): the setters return the kind's `.Bound` rather than the parsed node. An edited node is no longer the parsed node it was built from, and typing it this way is what lets the checker compare an edited node with the kind's `.Bound` and finish. With a parsed `$trivia`, that comparison asked again whether the parsed node is a `.Bound`, through `$with`, and each turn built a new edited type (`WithSlot<WithSlot<…>>`). The cycle never met a pair it had already seen, so the check ran out of stack depth (TS2321), or failed, depending on which files the program had checked first. An edited node is therefore not assignable to the parsed type; a slot takes it as an admitted input.
+
+### `packages/types/src/node-surface.ts::LeftOutRead`
+
+What the accessor of a slot `K` reads once the slot is left out: the empty list where the kind's own read is a list that is never `undefined`, else `undefined`.
+
+### `packages/types/src/node-surface.ts::SetRead`
+
+What an accessor reads after its setter was given a `V`: the input resolved to bound nodes, and `LeftOutRead` where `V` admits `undefined`.
 
 ### `packages/types/src/node-surface.ts::DraftTrivia`
 
@@ -630,7 +638,7 @@ A slot by its number in each kind that has it, keyed by stamped kind id. The num
 
 ### `packages/types/src/query.ts::SlotRefOf`
 
-The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword` or the slot counts a repeated keyword (`CountedHintOf`), else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
+The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword` or the slot counts a repeated keyword (`CountedHintOf`), else a `SlotRef`. Over a union the kinds that hold a text share one `SlotRef` (`HoldersOf`), which takes the modifiers they all list and whose items are any of theirs. A slot that is boolean in one kind and text in another is the union of both members, so its `eq` takes `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members. `ItemSlotRefOf`, for a slot of an item inside `some`, takes a modifier any of them lists.
 
 ### `packages/types/src/query-plan.ts::QueryPlan::delimiter`
 
@@ -2984,6 +2992,18 @@ The `queryPaths` hook, a generated `switch` on the path. `undefined` stands for 
 
 The `querySlotPaths` hook, a generated `switch` on the kind and the slot's accessor. A query asks it once for each slot of a kind it meets, and no node asks it.
 
+### `packages/types/src/query.ts::QuerySlotKinds`
+
+The `querySlotKinds` hook, a generated `switch` on the kind and the slot's accessor. It gives what the accessor returns the items of, so what a slot reads through is not among them. Only the callback of a slot's `some` asks it, once per recorded condition. Two kinds that share an id get the kinds either holds.
+
+### `packages/types/src/query.ts::ItemRecorder`
+
+What the callback of a slot's `some` receives. It has every slot some kind of item has, where `Recorder` has only the shared ones, because `some` is asked of slots that hold many kinds, and an item without the slot is not one the condition is about.
+
+### `packages/types/src/query.ts::HoldersOf`
+
+The members of a node union that have the slot `S`, as a keyword's presence or not. A recorder member is one `SlotRef` over all of them, not a union of one per kind: a union of `some` methods could not type its callback's parameter.
+
 ### `packages/types/src/vocabulary/features/valued-blocks/statement.ts::Statement::Loop`
 
 The loop's slot under valued blocks: an optional `trailingExpression`, the expression a loop's statements end with that is no statement of its own, read through the loop's block where the loop holds one (rust's `loop`, `while` and `for` bodies). The loop's other contents are its `statements`. Rust only.
@@ -4223,6 +4243,14 @@ Variable declarations under ambient declarations: the `ambient` flag says a vari
 ### `packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts::Expression`
 
 The annotated-function-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/function-expressions/function-expression-parameters/expression.ts::Expression::Function`
+
+The `expression.function` members under function expression parameters: `parameters`, required.
+
+### `packages/types/src/vocabulary/features/function-expressions/function-expression-parameters/index.ts::FunctionExpressionParameters`
+
+The function-expression-parameters feature: a function expression always writes its parameter list, empty or not. JavaScript and Go compose it. C# doesn't: `delegate { }` leaves the list out and converts to a delegate of any parameters, while `delegate() { }` takes none, so its `parameters` read `undefined` for the first and an empty list for the second.
 
 ### `packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts::Expression::Function`
 

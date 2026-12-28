@@ -1298,7 +1298,7 @@ function wrapMethodDeclaration$receiver$native(this: object) {
 	const tree = (this as Held)[READ_TREE]!;
 	return hydrateSlot<{
 		readonly $type: TSKindId.ParameterList;
-		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		readonly elements: () => readonly T.ParameterDeclaration[];
 	}>(this, '_receiver', tree);
 }
 
@@ -13444,10 +13444,7 @@ function viewFunctionDeclaration$parameters(this: RecordHandle) {
 }
 function viewFunctionDeclaration$results(this: RecordHandle) {
 	return viewSlot<
-		| {
-				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-		  }
+		| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
 				readonly names: () => readonly [];
@@ -13503,10 +13500,10 @@ function viewFunctionDeclaration(data: RecordPosition, tree: TreeHandle): T.Func
 
 function viewMethodDeclaration$receiver(this: RecordHandle) {
 	return hoistRead(
-		viewSlot<{
-			readonly $type: TSKindId.ParameterList;
-			readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-		}>(this, 2),
+		viewSlot<{ readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }>(
+			this,
+			2
+		),
 		function (this: RecordHandle): unknown {
 			return hoistElements(ownerElements((this as unknown as Record<string, () => unknown>)['elements']!(), 'items'));
 		},
@@ -13538,10 +13535,7 @@ function viewMethodDeclaration$parameters(this: RecordHandle) {
 }
 function viewMethodDeclaration$results(this: RecordHandle) {
 	return viewSlot<
-		| {
-				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-		  }
+		| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
 				readonly names: () => readonly [];
@@ -13556,7 +13550,7 @@ function viewMethodDeclaration$body(this: RecordHandle) {
 function viewMethodDeclaration$receiver$native(this: RecordHandle) {
 	return viewSlot<{
 		readonly $type: TSKindId.ParameterList;
-		readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
+		readonly elements: () => readonly T.ParameterDeclaration[];
 	}>(this, 2);
 }
 function viewMethodDeclaration$typeParameters$native(this: RecordHandle) {
@@ -14523,10 +14517,7 @@ function viewMethodElem$parameters(this: RecordHandle) {
 }
 function viewMethodElem$results(this: RecordHandle) {
 	return viewSlot<
-		| {
-				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-		  }
+		| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
 				readonly names: () => readonly [];
@@ -14636,10 +14627,7 @@ function viewFunctionType$parameters(this: RecordHandle) {
 }
 function viewFunctionType$results(this: RecordHandle) {
 	return viewSlot<
-		| {
-				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-		  }
+		| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
 				readonly names: () => readonly [];
@@ -16243,10 +16231,7 @@ function viewFuncLiteral$parameters(this: RecordHandle) {
 }
 function viewFuncLiteral$results(this: RecordHandle) {
 	return viewSlot<
-		| {
-				readonly $type: TSKindId.ParameterList;
-				readonly elements: () => NonEmptyArray<T.ParameterDeclaration> | undefined;
-		  }
+		| { readonly $type: TSKindId.ParameterList; readonly elements: () => readonly T.ParameterDeclaration[] }
 		| {
 				readonly $type: TSKindId.ParameterDeclaration;
 				readonly names: () => readonly [];
