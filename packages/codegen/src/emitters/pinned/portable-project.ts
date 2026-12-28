@@ -1,4 +1,4 @@
-import { foldedKindsOf, keptApart, leftOutWhenEmpty, type PortableSlotRoute, type PortableTemplate } from '@sittir/model/portable-table';
+import { foldedKindsOf, keptApart, leftOutWhenEmpty, readsList, type PortableSlotRoute, type PortableTemplate } from '@sittir/model/portable-table';
 import { armReadsSlots, containerSeatsOf, directSeatsOf, onlyPathOf, pendingSeatsOf, seatKeysOf, seatReadsOf, type PendingSeat, type UnreadCase, type UnreadCheck } from '@sittir/model/portable-unread';
 import type { PortableDecimalParts, QueryPlan, QuerySubject } from '@sittir/types/query-plan';
 import type { ProjectionArm, ProjectionEmitInput } from '../inputs/portable-project.ts';
@@ -21,8 +21,6 @@ interface RouteMember {
 }
 
 const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): numeric is PortableDecimalParts => !Array.isArray(numeric);
-
-const readsList = (route: PortableSlotRoute): boolean => (route.list ?? route.multiple) === true && !keptApart([route]);
 
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const {

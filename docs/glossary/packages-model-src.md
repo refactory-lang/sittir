@@ -2841,9 +2841,13 @@ Whether a slot route seats a list that takes holes, given the grammar's holed se
 
 Every seat of every slot in a build table, of slots a read alone fills too.
 
+### `packages/model/src/portable-table.ts::readsList`
+
+Whether a slot that is absent reads as the empty list by this route alone: the route reads as a list, by its declared arity (`list`) or else by its own shape (`multiple`), and doesn't keep a missing container apart (`keptApart`). The reader asks it of what a container holds, and `containerLists` gives the build and the map the same answer.
+
 ### `packages/model/src/portable-table.ts::containerLists`
 
-For each kind, the lists a container holds for a node of that kind: rust's `attributes`, python's decorators. The build and the grammar map ask it over all the kinds of a path, since a list the path declares reads `[]` also at a kind no container ever holds, such as rust's closure parameter without a type. There the build counts `[]` as left out when it picks a form, and the map types the slot as an empty list.
+For each kind, the lists (`readsList`) a container holds for a node of that kind: rust's `attributes`, python's decorators. The build and the grammar map ask it over all the kinds of a path, since a list the path declares reads `[]` also at a kind no container ever holds, such as rust's closure parameter without a type. There the build counts `[]` as left out when it picks a form, and the map types the slot as an empty list.
 
 ### `packages/model/src/portable-table.ts::containerSetModifiers`
 

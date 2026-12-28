@@ -888,7 +888,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		return (row?.heldSlots ?? []).filter((name) => row!.arms.some((arm) => listsByKind.get(arm.kind)?.has(name) === true));
 	};
 	const holdsIn = (arm: PortableBuildArm, name: string, value: Primary, none: '===' | '!=='): Operand =>
-		ownedBy(arm.kind, name).some(isListed) ? holdsItems(dot(value, name), none) : binary(dot(value, name), none, id('undefined'));
+		listsByKind.get(arm.kind)?.has(name) === true ? holdsItems(dot(value, name), none) : binary(dot(value, name), none, id('undefined'));
 	const unstatedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | false | undefined => {
 		const facts = factsIn(arm, name);
 		if (facts.some((fact) => fact.modifier === undefined)) return false;
