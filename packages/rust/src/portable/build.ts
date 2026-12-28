@@ -147703,7 +147703,8 @@ const expression_lambda$381_parameters = (value: expression_lambda$Slots['parame
 			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
 				return b.closureParameters(b.closureParametersElements(declaration_parameter$496(value)));
 			{
-				if ((value.attributes ?? []).length !== 0) return unrouted('declaration.parameter', 'attributes');
+				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
+					return unrouted('declaration.parameter', 'attributes');
 				return b.closureParameters(b.closureParametersElements(declaration_parameter$235(value)));
 			}
 		default:
@@ -147735,7 +147736,8 @@ const expression_lambda$381_parameters$item = (value: expression_lambda$Slots['p
 			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
 				return declaration_parameter$496(value);
 			{
-				if ((value.attributes ?? []).length !== 0) return unrouted('declaration.parameter', 'attributes');
+				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
+					return unrouted('declaration.parameter', 'attributes');
 				return declaration_parameter$235(value);
 			}
 		default:
@@ -149333,7 +149335,8 @@ const expression_lambda$382_parameters = (value: expression_lambda$Slots['parame
 			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
 				return b.closureParameters(b.closureParametersElements(declaration_parameter$496(value)));
 			{
-				if ((value.attributes ?? []).length !== 0) return unrouted('declaration.parameter', 'attributes');
+				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
+					return unrouted('declaration.parameter', 'attributes');
 				return b.closureParameters(b.closureParametersElements(declaration_parameter$235(value)));
 			}
 		default:
@@ -149365,7 +149368,8 @@ const expression_lambda$382_parameters$item = (value: expression_lambda$Slots['p
 			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
 				return declaration_parameter$496(value);
 			{
-				if ((value.attributes ?? []).length !== 0) return unrouted('declaration.parameter', 'attributes');
+				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
+					return unrouted('declaration.parameter', 'attributes');
 				return declaration_parameter$235(value);
 			}
 		default:
@@ -209320,7 +209324,8 @@ const declaration_member_enum_member = (
 	input: ArmInput<PathInput<RustMap, 'declaration.member.enum_member'>, declaration_member_enum_member$Slots>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.member.enum_member', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.member.enum_member', 'attributes');
 	return declaration_member_enum_member$203(input);
 };
 const declaration_member_enum_member_private = (
@@ -209330,7 +209335,8 @@ const declaration_member_enum_member_private = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.private', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.member.enum_member.private', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.member.enum_member.private', 'attributes');
 	return declaration_member_enum_member_private$203(input);
 };
 const declaration_member_enum_member_public = (
@@ -209340,7 +209346,8 @@ const declaration_member_enum_member_public = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.public', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.member.enum_member.public', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.member.enum_member.public', 'attributes');
 	return declaration_member_enum_member_public$203(input);
 };
 const declaration_member_enum_member_public_internal = (
@@ -209350,7 +209357,7 @@ const declaration_member_enum_member_public_internal = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.public.internal', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.public.internal', 'attributes');
 	return declaration_member_enum_member_public_internal$203(input);
 };
@@ -209361,7 +209368,7 @@ const declaration_member_enum_member_public_restricted = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.public.restricted', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.public.restricted', 'attributes');
 	return declaration_member_enum_member_public_restricted$203(input);
 };
@@ -209372,7 +209379,8 @@ const declaration_member_enum_member_struct = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.member.enum_member.struct', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.member.enum_member.struct', 'attributes');
 	return declaration_member_enum_member_struct$203(input);
 };
 const declaration_member_enum_member_struct_private = (
@@ -209382,7 +209390,7 @@ const declaration_member_enum_member_struct_private = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.private', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.private', 'attributes');
 	return declaration_member_enum_member_struct_private$203(input);
 };
@@ -209393,7 +209401,7 @@ const declaration_member_enum_member_struct_public = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.public', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.public', 'attributes');
 	return declaration_member_enum_member_struct_public$203(input);
 };
@@ -209404,7 +209412,7 @@ const declaration_member_enum_member_struct_public_internal = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.public.internal', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.public.internal', 'attributes');
 	return declaration_member_enum_member_struct_public_internal$203(input);
 };
@@ -209415,7 +209423,7 @@ const declaration_member_enum_member_struct_public_restricted = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.struct.public.restricted', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.struct.public.restricted', 'attributes');
 	return declaration_member_enum_member_struct_public_restricted$203(input);
 };
@@ -209426,7 +209434,8 @@ const declaration_member_enum_member_tuple = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.member.enum_member.tuple', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.member.enum_member.tuple', 'attributes');
 	return declaration_member_enum_member_tuple$203(input);
 };
 const declaration_member_enum_member_tuple_private = (
@@ -209436,7 +209445,7 @@ const declaration_member_enum_member_tuple_private = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.private', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.private', 'attributes');
 	return declaration_member_enum_member_tuple_private$203(input);
 };
@@ -209447,7 +209456,7 @@ const declaration_member_enum_member_tuple_public = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.public', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.public', 'attributes');
 	return declaration_member_enum_member_tuple_public$203(input);
 };
@@ -209458,7 +209467,7 @@ const declaration_member_enum_member_tuple_public_internal = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.public.internal', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.public.internal', 'attributes');
 	return declaration_member_enum_member_tuple_public_internal$203(input);
 };
@@ -209469,7 +209478,7 @@ const declaration_member_enum_member_tuple_public_restricted = (
 	>
 ): ReturnType<typeof b.enumVariant> => {
 	refuseOtherPath('declaration.member.enum_member.tuple.public.restricted', input);
-	if ((input.attributes ?? []).length !== 0)
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
 		return unrouted('declaration.member.enum_member.tuple.public.restricted', 'attributes');
 	return declaration_member_enum_member_tuple_public_restricted$203(input);
 };
@@ -209886,17 +209895,20 @@ const declaration_parameter_receiver = (
 ): ReturnType<typeof b.receiverParameterDeclaration> | ReturnType<typeof b.selfParameter> => {
 	refuseOtherPath('declaration.parameter.receiver', input);
 	if (input.type !== undefined && input.lifetime === undefined) {
-		if ((input.attributes ?? []).length !== 0) return unrouted('declaration.parameter.receiver', 'attributes');
+		if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+			return unrouted('declaration.parameter.receiver', 'attributes');
 		return declaration_parameter_receiver$458(input);
 	}
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.parameter.receiver', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.parameter.receiver', 'attributes');
 	return declaration_parameter_receiver$233(input);
 };
 const declaration_parameter_variadic = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter.variadic'>, declaration_parameter_variadic$Slots>
 ): ReturnType<typeof b.variadicParameter> => {
 	refuseOtherPath('declaration.parameter.variadic', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.parameter.variadic', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.parameter.variadic', 'attributes');
 	return declaration_parameter_variadic$234(input);
 };
 const declaration_type_enum = (
@@ -210203,21 +210215,24 @@ const declaration_type_parameter = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter'>, declaration_type_parameter$Slots>
 ): ReturnType<typeof b.typeParameter> => {
 	refuseOtherPath('declaration.type_parameter', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.type_parameter', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.type_parameter', 'attributes');
 	return declaration_type_parameter$223(input);
 };
 const declaration_type_parameter_lifetime = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter.lifetime'>, declaration_type_parameter_lifetime$Slots>
 ): ReturnType<typeof b.lifetimeParameter> => {
 	refuseOtherPath('declaration.type_parameter.lifetime', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.type_parameter.lifetime', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.type_parameter.lifetime', 'attributes');
 	return declaration_type_parameter_lifetime$224(input);
 };
 const declaration_type_parameter_value = (
 	input: ArmInput<PathInput<RustMap, 'declaration.type_parameter.value'>, declaration_type_parameter_value$Slots>
 ): ReturnType<typeof b.constParameter> => {
 	refuseOtherPath('declaration.type_parameter.value', input);
-	if ((input.attributes ?? []).length !== 0) return unrouted('declaration.type_parameter.value', 'attributes');
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.type_parameter.value', 'attributes');
 	return declaration_type_parameter_value$222(input);
 };
 const declaration_variable = (

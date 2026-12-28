@@ -31665,7 +31665,18 @@ export namespace ImportTypeAttributes {
 	}
 	export type Loose = LooseFor<TSKindId.ImportTypeAttributes>;
 	export type LooseConfig = LooseConfigFor<TSKindId.ImportTypeAttributes>;
-	export type BuildArgs = [value?: Admit<T.ImportAttributeElements>, options?: T.ImportTypeAttributes.Options];
+	export type BuildArgs =
+		| [value?: Admit<T.ImportAttributeElements>, options?: T.ImportTypeAttributes.Options]
+		| [
+				elements: ListItems<
+					NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+				>,
+				options?: T.ImportTypeAttributes.Options
+		  ]
+		| [
+				elements: ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>,
+				options?: T.ImportTypeAttributes.Options
+		  ];
 	export type LooseArgs = [value?: T.ImportTypeAttributes.Loose, options?: T.ImportTypeAttributes.Options];
 	export type Kind = TSKindId.ImportTypeAttributes;
 }

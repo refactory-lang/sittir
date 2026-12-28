@@ -21047,6 +21047,20 @@ export function buildImportTypeAttributes(): T.EmptyImportTypeAttributes;
 export function buildImportTypeAttributes<V extends Admit<T.ImportAttributeElements>>(
 	...value: [value?: V, options?: T.ImportTypeAttributes.Options] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildImportTypeAttributes>;
+export function buildImportTypeAttributes<
+	V extends ListItems<
+		NonEmptyArgs<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>>
+	>
+>(
+	elements: V & RefuseUndeclared<V>,
+	options?: T.ImportTypeAttributes.Options
+): ReturnType<typeof _buildImportTypeAttributes>;
+export function buildImportTypeAttributes<
+	V extends ListItems<Admit<{ readonly $type: TSKindId.Pair; readonly key: () => T.Identifier | T.String }>[]>
+>(
+	elements: V & RefuseUndeclared<V>,
+	options?: T.ImportTypeAttributes.Options
+): ReturnType<typeof _buildImportTypeAttributes>;
 export function buildImportTypeAttributes(...args: unknown[]) {
 	if (args[0] === undefined || (Array.isArray(args[0]) && args[0].length === 0)) {
 		return _buildImportTypeAttributes(

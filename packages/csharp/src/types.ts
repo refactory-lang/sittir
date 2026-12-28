@@ -38434,7 +38434,9 @@ export namespace DeclarationListBodyWithBody {
 	}
 	export type Loose = LooseFor<TSKindId.DeclarationListBodyWithBody>;
 	export type LooseConfig = LooseConfigFor<TSKindId.DeclarationListBodyWithBody>;
-	export type BuildArgs = [value?: Admit<T.DeclarationList>, options?: T.DeclarationListBodyWithBody.Options];
+	export type BuildArgs =
+		| [value?: Admit<T.DeclarationList>, options?: T.DeclarationListBodyWithBody.Options]
+		| [children: ListItems<Admit<T.Declaration[]>>, options?: T.DeclarationListBodyWithBody.Options];
 	export type LooseArgs = [
 		value?: T.DeclarationListBodyWithBody.Loose,
 		options?: T.DeclarationListBodyWithBody.Options

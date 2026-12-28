@@ -128,6 +128,7 @@ describe('the portable read', () => {
 		expect(String(runtime.engine.render(runtime.build(variant as never) as never))).toBe('X');
 		const attributed = (readFirst('enum E { #[a] X }').members as readonly Read[])[0]!;
 		expect(() => runtime.build(attributed as never)).toThrow('declaration.member.enum_member has no slot attributes');
+		for (const malformed of ['', { length: 0, name: 'lost' }]) expect(() => runtime.build({ ...variant, attributes: malformed } as never)).toThrow('declaration.member.enum_member has no slot attributes');
 	});
 
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {

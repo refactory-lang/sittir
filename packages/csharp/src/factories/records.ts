@@ -32170,6 +32170,10 @@ function withEnumDeclarationWithoutBody(node: object, setter: string, args: read
 export function buildDeclarationListBodyWithBody<V extends Admit<T.DeclarationList>>(
 	...value: [value?: V, options?: T.DeclarationListBodyWithBody.Options] & RefuseUndeclared<V>
 ): ReturnType<typeof _buildDeclarationListBodyWithBody>;
+export function buildDeclarationListBodyWithBody<V extends ListItems<Admit<T.Declaration[]>>>(
+	children: V & RefuseUndeclared<V>,
+	options?: T.DeclarationListBodyWithBody.Options
+): ReturnType<typeof _buildDeclarationListBodyWithBody>;
 export function buildDeclarationListBodyWithBody(...args: unknown[]) {
 	if (args.length === 0 || args[0] === undefined) {
 		return _buildDeclarationListBodyWithBody(

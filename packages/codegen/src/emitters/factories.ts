@@ -1841,8 +1841,10 @@ function forwardedConstruction(
 			const extra = trailing?.(entry);
 			return extra === undefined ? entry.params : [...entry.params, extra];
 		});
+	const inOneArray = (entry: OverloadParams): boolean => entry.optionsParam !== true && entry.params.length === 1 && entry.params[0]!.rest !== true;
+	const arrays = !withheld || !leftOut ? [] : targets.flatMap(({ chained }) => chained.flatMap((end) => (end === undefined || end.paramsOverloads === undefined ? [] : [end])));
 	const targetOverloads = withheld
-		? []
+		? arrays.flatMap((end) => surfaceOverloads({ ...end, paramsOverloads: end.paramsOverloads!.filter(inOneArray) }, trailingFor))
 		: !built
 			? undefined
 			: [...new Map(targets.flatMap(({ surface: held, chained }) => [...surfaceOverloads(held), ...chained.flatMap((end) => surfaceOverloads(end, trailingFor))]).map((list) => [parameterListText(list), list])).values()];
@@ -1851,7 +1853,7 @@ function forwardedConstruction(
 		return extra === undefined ? entry : withTrailingParam(entry, extra);
 	};
 	const targetDeclarations = withheld
-		? []
+		? arrays.flatMap((end) => end.declarations.filter(inOneArray).map(withTrailing))
 		: !built
 			? undefined
 			: [

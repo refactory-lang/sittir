@@ -877,8 +877,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
 	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]));
-	const holdsIn = (arm: PortableBuildArm, name: string, value: Primary, none: '===' | '!=='): Operand =>
-		ownedBy(arm.kind, name).some(isListed) ? binary(dot(listOf(dot(value, name)), 'length'), none, num(0)) : binary(dot(value, name), none, id('undefined'));
+	const holdsIn = (arm: PortableBuildArm, name: string, value: Primary, none: '===' | '!=='): Operand => {
+		const [held, absent] = [dot(value, name), binary(dot(value, name), none, id('undefined'))];
+		return ownedBy(arm.kind, name).some(isListed) ? paren(ternary(call(dot(id('Array'), 'isArray'), held), binary(dot(held, 'length'), none, num(0)), absent)) : absent;
+	};
 	const unstatedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | false | undefined => {
 		const facts = factsIn(arm, name);
 		if (facts.some((fact) => fact.modifier === undefined)) return false;
