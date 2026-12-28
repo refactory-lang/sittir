@@ -147,7 +147,7 @@ for (const nodeStorage of ['object', 'arena'] as const) {
 			const start = new WeakRef(root.$link);
 			rename(root, 'z');
 			if (n % 2 === 0) root[Symbol.dispose]();
-			else holders.push(engine.build.block({ statements: [root] }));
+			else holders.push(engine.build.block({ statements: [root as rust.FunctionItem.Bound] }));
 			return { alive: () => start.deref() !== undefined };
 		});
 		for (let n = 0; n < UNRELATED; n++) built()[Symbol.dispose]();

@@ -669,11 +669,11 @@ describe.each(['object', 'arena'] as const)('a root built for a create or a rend
 		const engine = await engineOf();
 		const start = live(engine);
 		const { build } = engine;
-		let outer: unknown;
+		let outer: rust.SourceFile.Bound | undefined;
 		{
 			using _scope = engine.scope();
 			outer = build.sourceFile({ statements: [build.functionItem({ name: build.identifier('a'), parameters: build.parameters(), body: build.block() })] });
-			expect(failing(verb, engine, (inner) => inner.sourceFile({ statements: (outer as any).statements() }))).toThrow('callback failed');
+			expect(failing(verb, engine, (inner) => inner.sourceFile({ statements: outer!.statements() }))).toThrow('callback failed');
 			changed(outer);
 			expect(text(engine, outer)).toBe('\n');
 		}
