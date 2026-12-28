@@ -17,7 +17,6 @@ import {
 	refuseOtherValue,
 	refuseUnheld,
 	spelledValueIs,
-	statedTextOf,
 	statesOnly,
 	unbuilt
 } from '@sittir/common/portable/utils';
@@ -10415,7 +10414,6 @@ type _I43 =
 	| ArmInput<PathInput<CsharpMap, 'clause.comprehension.into'>, clause_comprehension_into$Slots>
 	| CsharpMap['nodes']['clause.comprehension.into'];
 type _I44 =
-	| Text<CsharpMap, 'expression.interpolation.format'>
 	| PathInput<CsharpMap, 'expression.interpolation.format'>
 	| CsharpMap['nodes']['expression.interpolation.format'];
 type _I45 =
@@ -15119,6 +15117,86 @@ type _I76 =
 	  >
 	| CsharpMap['nodes']['declaration.parameter.output'];
 type _I77 =
+	| null
+	| 'bool'
+	| 'byte'
+	| 'char'
+	| 'decimal'
+	| 'double'
+	| 'float'
+	| 'int'
+	| 'long'
+	| 'nint'
+	| 'nuint'
+	| 'object'
+	| 'sbyte'
+	| 'short'
+	| 'string'
+	| 'uint'
+	| 'ulong'
+	| 'ushort'
+	| 'var'
+	| 'void'
+	| Text<CsharpMap, 'identifier'>
+	| Text<CsharpMap, 'type.inferred'>
+	| Text<CsharpMap, 'type.primitive.boolean'>
+	| Text<CsharpMap, 'type.primitive.character'>
+	| Text<CsharpMap, 'type.primitive.decimal'>
+	| Text<CsharpMap, 'type.primitive.floating.float32'>
+	| Text<CsharpMap, 'type.primitive.floating.float64'>
+	| Text<CsharpMap, 'type.primitive.integral.int16'>
+	| Text<CsharpMap, 'type.primitive.integral.int32'>
+	| Text<CsharpMap, 'type.primitive.integral.int64'>
+	| Text<CsharpMap, 'type.primitive.integral.int8'>
+	| Text<CsharpMap, 'type.primitive.integral.size'>
+	| Text<CsharpMap, 'type.primitive.object'>
+	| Text<CsharpMap, 'type.primitive.string'>
+	| Text<CsharpMap, 'type.primitive.void'>
+	| BuildInput<CsharpMap, 'identifier'>
+	| CsharpMap['nodes']['identifier']
+	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified'>, identifier_qualified$Slots>
+	| ArmInput<TailInput<CsharpMap, 'identifier.qualified', 'qualified'>, identifier_qualified$Slots>
+	| CsharpMap['nodes']['identifier.qualified']
+	| ArmInput<BuildInput<CsharpMap, 'identifier.qualified.alias'>, identifier_qualified_alias$Slots>
+	| ArmInput<TailInput<CsharpMap, 'identifier.qualified.alias', 'alias'>, identifier_qualified_alias$Slots>
+	| CsharpMap['nodes']['identifier.qualified.alias']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.collection.list'>, type_expression_collection_list$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.collection.list', 'list'>, type_expression_collection_list$Slots>
+	| CsharpMap['nodes']['type.expression.collection.list']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.collection.tuple'>, type_expression_collection_tuple$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.collection.tuple', 'tuple'>, type_expression_collection_tuple$Slots>
+	| CsharpMap['nodes']['type.expression.collection.tuple']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.function.pointer'>, type_expression_function_pointer$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.function.pointer', 'pointer'>,
+			type_expression_function_pointer$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.function.pointer']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation', 'instantiation'>,
+			type_expression_instantiation$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation']
+	| ArmInput<
+			BuildInput<CsharpMap, 'type.expression.instantiation.nullable'>,
+			type_expression_instantiation_nullable$Slots
+	  >
+	| ArmInput<
+			TailInput<CsharpMap, 'type.expression.instantiation.nullable', 'nullable'>,
+			type_expression_instantiation_nullable$Slots
+	  >
+	| CsharpMap['nodes']['type.expression.instantiation.nullable']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.reference'>, type_expression_reference$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
+	| CsharpMap['nodes']['type.expression.reference']
+	| ArmInput<BuildInput<CsharpMap, 'type.expression.reference.raw'>, type_expression_reference_raw$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.expression.reference.raw', 'raw'>, type_expression_reference_raw$Slots>
+	| CsharpMap['nodes']['type.expression.reference.raw']
+	| ArmInput<BuildInput<CsharpMap, 'type.scoped'>, type_scoped$Slots>
+	| ArmInput<TailInput<CsharpMap, 'type.scoped', 'scoped'>, type_scoped$Slots>
+	| CsharpMap['nodes']['type.scoped'];
+type _I78 =
 	| 'bool'
 	| 'byte'
 	| 'char'
@@ -15171,7 +15249,7 @@ type _I77 =
 			type_expression_instantiation$Slots
 	  >
 	| CsharpMap['nodes']['type.expression.instantiation'];
-type _I78 =
+type _I79 =
 	| Text<CsharpMap, 'identifier'>
 	| BuildInput<CsharpMap, 'identifier'>
 	| CsharpMap['nodes']['identifier']
@@ -290603,8 +290681,7 @@ const expression_interpolation$439_expression = (value: expression_interpolation
 type expression_interpolation$439_formatSpec$Item = _I44;
 const expression_interpolation$439_formatSpec = (value: expression_interpolation$439_formatSpec$Item) => {
 	if (typeof value === 'string') {
-		if (/^(?::(?:[^}"]+))$/u.test(value)) return b.interpolationFormatClause(value);
-		return b.interpolationFormatClause(value);
+		return untexted('expression.interpolation.formatSpec', value);
 	}
 	if (typeof value === 'number') {
 		return unnumbered('expression.interpolation.formatSpec', Number.isSafeInteger(value) ? 'integer' : 'float');
@@ -290622,6 +290699,30 @@ const expression_interpolation$439_formatSpec = (value: expression_interpolation
 		default:
 			return unbuilt('expression.interpolation.formatSpec', value);
 	}
+};
+type expression_interpolation_format$441_elements$Item = string;
+const expression_interpolation_format$441_elements = (value: expression_interpolation_format$441_elements$Item) => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[^}"]+))$/u.test(value)) return b.interpolationFormatClauseText(value);
+		return b.interpolationFormatClauseText(value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('expression.interpolation.format.elements', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [124])) return value;
+		return unseated('expression.interpolation.format.elements', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('expression.interpolation.format.elements', value);
+	throw new Error('expression.interpolation.format.elements takes no structure');
+};
+const expression_interpolation_format$441_elements$only = (
+	value: PathInput<CsharpMap, 'expression.interpolation.format'>['elements']
+) => {
+	if (!listed(value) || value.length !== 1) return undefined;
+	const item = value[0];
+	if (item === undefined) return undefined;
+	return expression_interpolation_format$441_elements(item);
 };
 type expression_lambda$447_attributes$Item =
 	| _I15
@@ -322534,7 +322635,7 @@ const statement_try$365_statements = (value: statement_try$Slots['statements']) 
 			return unbuilt('statement.try.statements', value);
 	}
 };
-type type_element_dimension$334_lengths$Item = _I3;
+type type_element_dimension$334_lengths$Item = _I39;
 const type_element_dimension$334_lengths = (value: type_element_dimension$Slots['lengths']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -323254,7 +323355,7 @@ const type_expression_collection_list$332_element = (value: type_expression_coll
 			return unbuilt('type.expression.collection.list.element', value);
 	}
 };
-type type_expression_collection_list$332_lengths$Item = _I3;
+type type_expression_collection_list$332_lengths$Item = _I39;
 const type_expression_collection_list$332_lengths = (value: type_expression_collection_list$Slots['lengths']) => {
 	if (value === null) return null;
 	if (typeof value === 'string') {
@@ -324057,7 +324158,7 @@ const type_expression_instantiation$328_type = (value: type_expression_instantia
 			return unbuilt('type.expression.instantiation.type', value);
 	}
 };
-type type_expression_instantiation$328_typeArguments$item$Item = _I11;
+type type_expression_instantiation$328_typeArguments$item$Item = _I77;
 const type_expression_instantiation$328_typeArguments$item = (
 	value: type_expression_instantiation$Slots['typeArguments']
 ) => {
@@ -324166,7 +324267,7 @@ const type_expression_instantiation$328_typeArguments$item = (
 			return unbuilt('type.expression.instantiation.typeArguments', value);
 	}
 };
-type type_expression_instantiation_nullable$335_type$Item = _I77;
+type type_expression_instantiation_nullable$335_type$Item = _I78;
 const type_expression_instantiation_nullable$335_type = (
 	value: type_expression_instantiation_nullable$Slots['type']
 ) => {
@@ -324601,7 +324702,7 @@ const type_expression_reference_raw$336_type = (value: type_expression_reference
 			return unbuilt('type.expression.reference.raw.type', value);
 	}
 };
-type type_scoped$344_type$Item = _I78;
+type type_scoped$344_type$Item = _I79;
 const type_scoped$344_type = (value: type_scoped$Slots['type']) => {
 	if (typeof value === 'string') {
 		if (
@@ -348041,10 +348142,13 @@ const expression_interpolation$439 = (
 const expression_interpolation_format$441 = (
 	input: PathInput<CsharpMap, 'expression.interpolation.format'>
 ): ReturnType<typeof b.interpolationFormatClause> => {
-	refuseUnheld('expression.interpolation.format', input, ['$value']);
-	const text = statedTextOf(input);
-	if (typeof text !== 'string') return missing('expression.interpolation.format.$value');
-	return b.interpolationFormatClause(text);
+	refuseUnheld('expression.interpolation.format', input, ['elements']);
+	if (input.elements === undefined) return missing('expression.interpolation.format.elements');
+	const elements$only = expression_interpolation_format$441_elements$only(input.elements);
+	if (elements$only !== undefined) return b.interpolationFormatClause(elements$only);
+	if ((input.elements ?? []).length > 1)
+		throw new Error('expression.interpolation.format.elements holds one value, not ' + (input.elements ?? []).length);
+	throw noFormBuildsError('csharp', 'expression.interpolation.format', input, []);
 };
 const expression_lambda$447 = (
 	input: ArmInput<PathInput<CsharpMap, 'expression.lambda', 'lambda'>, expression_lambda$Slots>
@@ -353174,7 +353278,7 @@ const expression_interpolation = (
 const expression_interpolation_format = (
 	input: PathInput<CsharpMap, 'expression.interpolation.format'>
 ): ReturnType<typeof b.interpolationFormatClause> => {
-	refuseOtherPath('expression.interpolation.format', input, true);
+	refuseOtherPath('expression.interpolation.format', input);
 	return expression_interpolation_format$441(input);
 };
 const expression_lambda = (

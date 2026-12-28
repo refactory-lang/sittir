@@ -91007,9 +91007,10 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 		readonly 'expression.interpolation.format': {
 			readonly alignment: never;
+			readonly elements: string;
 			readonly expression: never;
 			readonly formatSpec: never;
-			readonly $forms: V.Form<'$value'>;
+			readonly $forms: V.Form<never, never, {}, 'elements', never, 'elements'>;
 		};
 		readonly 'expression.lambda': {
 			readonly attributes:
@@ -100456,6 +100457,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'false'
 				| 'this'
 				| 'true'
+				| null
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
@@ -100667,6 +100669,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'false'
 				| 'this'
 				| 'true'
+				| null
 				| V.Unmapped<'csharp:preproc_if_in_expression'>
 				| T.ConditionalAccessExpressionSubscript.Parsed
 				| T.ElementAccessExpression.Parsed
@@ -100839,6 +100842,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'ushort'
 				| 'var'
 				| 'void'
+				| null
 				| T.FunctionPointerType.Parsed;
 			readonly $forms: V.Form<'type' | 'typeArguments'>;
 		};
@@ -101032,7 +101036,6 @@ export interface CsharpMap extends V.GrammarMap {
 		};
 	};
 	readonly inputs: {
-		readonly 'expression.interpolation.format': string;
 		readonly identifier: string;
 		readonly 'literal.boolean.false': false;
 		readonly 'literal.boolean.true': true;

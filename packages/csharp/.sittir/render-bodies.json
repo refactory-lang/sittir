@@ -4414,6 +4414,32 @@
 			"name": "quotes"
 		}
 	],
+	"interpolation_format_clause": [
+		{
+			"kind": "seam",
+			"field": "interpolation_format_clause_before"
+		},
+		{
+			"kind": "text",
+			"text": ":"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "elements",
+			"join": {
+				"previous": true,
+				"next": false
+			}
+		},
+		{
+			"kind": "seam",
+			"field": "interpolation_format_clause_after"
+		}
+	],
 	"interpolation_open_brace": [
 		{
 			"kind": "text",

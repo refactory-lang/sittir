@@ -10684,8 +10684,15 @@
           "value": ":"
         },
         {
-          "type": "SYMBOL",
-          "name": "interpolation_format_clause_text"
+          "type": "FIELD",
+          "name": "elements",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_format_clause_text"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         }
       ]
     },

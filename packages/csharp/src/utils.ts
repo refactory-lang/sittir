@@ -618,6 +618,7 @@ export const querySlots: QuerySlots = Object.freeze({
 		['interpolationCloseBrace', 4, undefined, '_interpolation_close_brace']
 	],
 	440: [['expression', 0, undefined, '_expression']],
+	441: [['elements', 0, undefined, '_elements']],
 	442: [
 		['object', 0, undefined, '_object'],
 		['operator', 1, undefined, '_operator'],
@@ -3742,7 +3743,7 @@ export const structure: StructureTable = Object.freeze({
 				'a built InterpolationAlignmentClause',
 				[440]
 			],
-			['_format_spec', 'Interpolation.formatSpec', 'buildInterpolationFormatClause(\u2026)', [441]],
+			['_format_spec', 'Interpolation.formatSpec', 'a built InterpolationFormatClause', [441]],
 			['_interpolation_close_brace', 'Interpolation.interpolationCloseBrace', 'a built InterpolationCloseBrace', [243]]
 		],
 		hoisted: [
@@ -3767,6 +3768,15 @@ export const structure: StructureTable = Object.freeze({
 		single: [['_expression', 'InterpolationAlignmentClause.expression']],
 		nodeOnly: [['_expression', 'InterpolationAlignmentClause.expression', 'a built Expression', [399]]],
 		config: ['expression']
+	},
+	441: {
+		kind: 'interpolation_format_clause',
+		required: [['_elements', 'elements']],
+		single: [['_elements', 'InterpolationFormatClause.elements']],
+		nodeOnly: [
+			['_elements', 'InterpolationFormatClause.elements', 'buildInterpolationFormatClauseText(\u2026)', [124]]
+		],
+		config: ['elements']
 	},
 	442: {
 		kind: 'member_access_expression',

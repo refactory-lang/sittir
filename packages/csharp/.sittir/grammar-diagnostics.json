@@ -3866,6 +3866,42 @@
     "code": "accessor-class-clash",
     "severity": "warning",
     "canProceed": true,
+    "message": "accessor 'elements' holds single (enum_member_declaration_list, list_pattern, interpolation_format_clause); list (bracketed_parameter_list, parameter_list, tuple_pattern, tuple_type, parenthesized_variable_designation, tuple_expression, string_literal, preproc_if_in_top_level, preproc_else_in_top_level, preproc_elif_in_top_level, preproc_pragma_arm1, calling_convention_arm, modifiers, interpolated_string_expression_regular, interpolated_string_expression_verbatim, interpolated_string_expression_raw); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "elements",
+      "classes": {
+        "single": [
+          "enum_member_declaration_list",
+          "list_pattern",
+          "interpolation_format_clause"
+        ],
+        "list": [
+          "bracketed_parameter_list",
+          "parameter_list",
+          "tuple_pattern",
+          "tuple_type",
+          "parenthesized_variable_designation",
+          "tuple_expression",
+          "string_literal",
+          "preproc_if_in_top_level",
+          "preproc_else_in_top_level",
+          "preproc_elif_in_top_level",
+          "preproc_pragma_arm1",
+          "calling_convention_arm",
+          "modifiers",
+          "interpolated_string_expression_regular",
+          "interpolated_string_expression_verbatim",
+          "interpolated_string_expression_raw"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "csharp",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
     "message": "accessor 'target' holds single (foreach_statement, from_clause, join_clause, query_continuation); choice (preproc_nullable, list_attribute); rename the choice side, or name the slot for what it holds",
     "details": {
       "name": "target",

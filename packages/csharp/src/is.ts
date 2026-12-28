@@ -2603,6 +2603,22 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.InterpolationAlignmentClause;
 	};
+	interpolationFormatClause<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.InterpolationFormatClause;
+	};
 	memberAccessExpression<
 		T extends
 			| {
@@ -7145,7 +7161,7 @@ export interface IsGuards {
 	>(
 		v: T
 	): v is NarrowTo<T, TSKindId.Discard>;
-	interpolationFormatClause<
+	interpolationFormatClauseText<
 		T extends
 			| {
 					readonly $type: number;
@@ -7159,7 +7175,7 @@ export interface IsGuards {
 			readonly $type: number;
 		}
 	> & {
-		readonly $type: TSKindId.InterpolationFormatClause;
+		readonly $type: TSKindId.InterpolationFormatClauseText;
 	};
 	nullLiteral<
 		T extends
@@ -7998,6 +8014,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ElementAccessExpression_guard = _g(TSKindId.ElementAccessExpression);
 	const _kind_Interpolation_guard = _g(TSKindId.Interpolation);
 	const _kind_InterpolationAlignmentClause_guard = _g(TSKindId.InterpolationAlignmentClause);
+	const _kind_InterpolationFormatClause_guard = _g(TSKindId.InterpolationFormatClause);
 	const _kind_MemberAccessExpression_guard = _g(TSKindId.MemberAccessExpression);
 	const _kind_MemberBindingExpression_guard = _g(TSKindId.MemberBindingExpression);
 	const _kind_ObjectCreationExpression_guard = _g(TSKindId.ObjectCreationExpression);
@@ -8099,7 +8116,7 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_ConstructorConstraint_guard = _mg(TSKindId.ConstructorConstraint);
 	const _kind_ImplicitType_guard = _mg(TSKindId.ImplicitType);
 	const _kind_PredefinedType_guard = _sg(_holds_predefinedType);
-	const _kind_InterpolationFormatClause_guard = _g(TSKindId.InterpolationFormatClause);
+	const _kind_InterpolationFormatClauseText_guard = _g(TSKindId.InterpolationFormatClauseText);
 	const _kind_NullLiteral_guard = _mg(TSKindId.NullLiteral);
 	const _kind_StringLiteralContent_guard = _g(TSKindId.StringLiteralContent);
 	const _kind_BooleanLiteral_guard = _sg(_holds_booleanLiteral);
@@ -8437,6 +8454,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		elementAccessExpression: _kind_ElementAccessExpression_guard,
 		interpolation: _kind_Interpolation_guard,
 		interpolationAlignmentClause: _kind_InterpolationAlignmentClause_guard,
+		interpolationFormatClause: _kind_InterpolationFormatClause_guard,
 		memberAccessExpression: _kind_MemberAccessExpression_guard,
 		memberBindingExpression: _kind_MemberBindingExpression_guard,
 		objectCreationExpression: _kind_ObjectCreationExpression_guard,
@@ -8630,7 +8648,7 @@ export function guardsWith(test: KindTest): IsGuards {
 		continueStatement: _kind_ContinueStatement_guard,
 		emptyStatement: _kind_EmptyStatement_guard,
 		discard: _kind_Discard_guard,
-		interpolationFormatClause: _kind_InterpolationFormatClause_guard,
+		interpolationFormatClauseText: _kind_InterpolationFormatClauseText_guard,
 		nullLiteral: _kind_NullLiteral_guard,
 		stringLiteralContent: _kind_StringLiteralContent_guard,
 		booleanLiteral: _kind_BooleanLiteral_guard,

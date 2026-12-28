@@ -281,6 +281,8 @@ pub enum AnyNode {
     InterpolationAlignmentClause(InterpolationAlignmentClauseNode),
     #[kind(kind::INTERPOLATION_FORMAT_CLAUSE)]
     InterpolationFormatClause(InterpolationFormatClauseNode),
+    #[kind(kind::INTERPOLATION_FORMAT_CLAUSE_TEXT)]
+    InterpolationFormatClauseText(InterpolationFormatClauseTextNode),
     #[kind(kind::MEMBER_ACCESS_EXPRESSION)]
     MemberAccessExpression(MemberAccessExpressionNode),
     #[kind(kind::MEMBER_BINDING_EXPRESSION)]
@@ -1186,6 +1188,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Interpolation(t) => t.prepare(ctx),
             AnyNode::InterpolationAlignmentClause(t) => t.prepare(ctx),
             AnyNode::InterpolationFormatClause(t) => t.prepare(ctx),
+            AnyNode::InterpolationFormatClauseText(t) => t.prepare(ctx),
             AnyNode::MemberAccessExpression(t) => t.prepare(ctx),
             AnyNode::MemberBindingExpression(t) => t.prepare(ctx),
             AnyNode::ObjectCreationExpression(t) => t.prepare(ctx),
@@ -1699,6 +1702,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Interpolation(t) => t.gap_edges(),
             AnyNode::InterpolationAlignmentClause(t) => t.gap_edges(),
             AnyNode::InterpolationFormatClause(t) => t.gap_edges(),
+            AnyNode::InterpolationFormatClauseText(t) => t.gap_edges(),
             AnyNode::MemberAccessExpression(t) => t.gap_edges(),
             AnyNode::MemberBindingExpression(t) => t.gap_edges(),
             AnyNode::ObjectCreationExpression(t) => t.gap_edges(),
@@ -2212,6 +2216,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Interpolation(t) => t.snapshot_edge(),
             AnyNode::InterpolationAlignmentClause(t) => t.snapshot_edge(),
             AnyNode::InterpolationFormatClause(t) => t.snapshot_edge(),
+            AnyNode::InterpolationFormatClauseText(t) => t.snapshot_edge(),
             AnyNode::MemberAccessExpression(t) => t.snapshot_edge(),
             AnyNode::MemberBindingExpression(t) => t.snapshot_edge(),
             AnyNode::ObjectCreationExpression(t) => t.snapshot_edge(),
@@ -2725,6 +2730,7 @@ impl ::sittir_core::prepare::Prepare for AnyNode {
             AnyNode::Interpolation(t) => t.source_coordinate(),
             AnyNode::InterpolationAlignmentClause(t) => t.source_coordinate(),
             AnyNode::InterpolationFormatClause(t) => t.source_coordinate(),
+            AnyNode::InterpolationFormatClauseText(t) => t.source_coordinate(),
             AnyNode::MemberAccessExpression(t) => t.source_coordinate(),
             AnyNode::MemberBindingExpression(t) => t.source_coordinate(),
             AnyNode::ObjectCreationExpression(t) => t.source_coordinate(),
@@ -34406,14 +34412,16 @@ fn prepare_interpolation_alignment_clause<N: InterpolationAlignmentClausePrepare
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATION_FORMAT_CLAUSE, text, words = 2, fields = InterpolationFormatClauseFields, prepare = InterpolationFormatClausePrepare, view = InterpolationFormatClauseNodeRecord, prepare_fn = prepare_interpolation_format_clause)]
+#[node(kind = kind::INTERPOLATION_FORMAT_CLAUSE, layout = [kind::COLON], words = 3, order = [elements], edges =([token(kind::COLON)], [slot(elements)]), fields = InterpolationFormatClauseFields, prepare = InterpolationFormatClausePrepare, view = InterpolationFormatClauseNodeRecord, prepare_fn = prepare_interpolation_format_clause)]
 pub struct InterpolationFormatClauseNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
-    #[wire(key = "$text")]
-    #[text]
-    pub text: String,
+    #[height]
+    height: u16,
+    #[wire(key = "_elements")]
+    #[slot(field = field::ELEMENTS, word = 2)]
+    pub elements: ::sittir_core::SlotValue<InterpolationFormatClauseTextNode>,
 }
 
 impl ::sittir_core::view::KindOf for InterpolationFormatClauseNode {
@@ -34476,6 +34484,84 @@ impl ::sittir_core::prepare::Prepare for InterpolationFormatClauseNode {
 }
 
 fn prepare_interpolation_format_clause<N: InterpolationFormatClausePrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+    let mut parts = node.prepare_parts();
+    ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
+    ::sittir_core::prepare::prepare_edges(::sittir_core::prepare::LayoutTarget::edges_mut(&mut parts.layout, overlay), ::sittir_core::types::KindId(441), (None, None), ctx);
+    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.elements, overlay, ctx)?;
+    Ok(())
+}
+
+#[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
+#[node(kind = kind::INTERPOLATION_FORMAT_CLAUSE_TEXT, text, words = 2, fields = InterpolationFormatClauseTextFields, prepare = InterpolationFormatClauseTextPrepare, view = InterpolationFormatClauseTextNodeRecord, prepare_fn = prepare_interpolation_format_clause_text)]
+pub struct InterpolationFormatClauseTextNode {
+    #[wire(key = "$_layout")]
+    #[layout]
+    pub layout: Option<Box<NodeLayout>>,
+    #[wire(key = "$text")]
+    #[text]
+    pub text: String,
+}
+
+impl ::sittir_core::view::KindOf for InterpolationFormatClauseTextNode {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(124)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::options::Edged for InterpolationFormatClauseTextNode {
+    fn kind_id(&self) -> ::sittir_core::types::KindId {
+        ::sittir_core::types::KindId(124)
+    }
+    fn edges(&self) -> &::sittir_core::options::Edges {
+        self.layout.edges()
+    }
+    fn edges_mut(&mut self) -> &mut ::sittir_core::options::Edges {
+        self.layout.edges_mut()
+    }
+}
+
+impl ::sittir_core::render::Render for InterpolationFormatClauseTextNode {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        NodeLayout::render(self.layout.as_deref(), Some(::sittir_core::types::KindId(124)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_interpolation_format_clause_text(self, w))
+    }
+}
+
+::sittir_core::records_codec! {
+impl ::sittir_core::view::KindOf for InterpolationFormatClauseTextNodeRecord<'_> {
+    fn kind_in(&self, kinds: &[::sittir_core::types::KindId]) -> bool {
+        [::sittir_core::types::KindId(124)].iter().any(|k| kinds.contains(k))
+    }
+}
+
+impl ::sittir_core::render::Render for InterpolationFormatClauseTextNodeRecord<'_> {
+    fn render(&self, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+        ::sittir_core::arena::RecordLayout::render(InterpolationFormatClauseTextFields::layout(self), Some(::sittir_core::types::KindId(124)), ::sittir_core::layout::TriviaRole::Owner, w, |w| render_interpolation_format_clause_text(self, w))
+    }
+}
+}
+
+impl ::sittir_core::prepare::Prepare for InterpolationFormatClauseTextNode {
+    fn prepare(&mut self, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
+        prepare_interpolation_format_clause_text(self, &mut (), ctx)
+    }
+    fn gap_edges(&mut self) -> Option<&mut ::sittir_core::options::Edges> {
+        Some(self.layout.edges_mut())
+    }
+    fn snapshot_edge(&self) -> Option<::sittir_core::prepare::SnapshotEdge> {
+        ::sittir_core::layout::Layout::snapshot_edge(&self.layout)
+    }
+    fn source_coordinate(&self) -> Option<&::sittir_core::slot::NodeCoordinate> {
+        ::sittir_core::layout::Layout::source_coordinate(&self.layout)
+    }
+    fn read_coordinate(cursor: &mut ::sittir_core::tree_sitter::TreeCursor<'_>, ctx: &mut ::sittir_core::read::ReadCtx<'_>) -> Option<Result<Self, ::sittir_core::read::ReadError>> {
+        Some(::sittir_core::read::read_coordinate(cursor, ctx))
+    }
+    fn reads_record(grammar: ::sittir_core::types::KindId, display: ::sittir_core::types::KindId) -> bool {
+        <Self as ::sittir_core::read::ReadNode>::router(grammar, display).is_some()
+    }
+}
+
+fn prepare_interpolation_format_clause_text<N: InterpolationFormatClauseTextPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
     Ok(())
@@ -58249,6 +58335,7 @@ impl ::sittir_core::prepare::SeatTarget for AnyNode {
                 Self::Interpolation { .. } |
                 Self::InterpolationAlignmentClause { .. } |
                 Self::InterpolationFormatClause { .. } |
+                Self::InterpolationFormatClauseText { .. } |
                 Self::MemberBindingExpression { .. } |
                 Self::ExpressionElement { .. } |
                 Self::StringLiteral { .. } |
@@ -61409,8 +61496,19 @@ fn render_interpolation_alignment_clause<N: InterpolationAlignmentClauseFields +
     Ok(())
 }
 
-fn render_interpolation_format_clause<N: InterpolationFormatClauseFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.leaf_kind(::sittir_core::types::KindId(441));
+fn render_interpolation_format_clause<N: InterpolationFormatClauseFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    let elements = node.elements();
+    w.edge(::sittir_core::types::KindId(441), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
+    w.text(":")?;
+    w.site_at(options::SITE_INTERPOLATION_FORMAT_CLAUSE_COLON_AFTER);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::sittir_core::types::ItemIndex(0), w, |w| elements.render(w))?;
+    w.edge(::sittir_core::types::KindId(441), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
+    Ok(())
+}
+
+fn render_interpolation_format_clause_text<N: InterpolationFormatClauseTextFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
+    w.leaf_kind(::sittir_core::types::KindId(124));
     w.text(t.text())
 }
 
@@ -65893,6 +65991,7 @@ impl ::sittir_core::view::KindOf for AnyNode {
             Self::Interpolation(inner) => inner.kind_in(kinds),
             Self::InterpolationAlignmentClause(inner) => inner.kind_in(kinds),
             Self::InterpolationFormatClause(inner) => inner.kind_in(kinds),
+            Self::InterpolationFormatClauseText(inner) => inner.kind_in(kinds),
             Self::MemberAccessExpression(inner) => inner.kind_in(kinds),
             Self::MemberBindingExpression(inner) => inner.kind_in(kinds),
             Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
@@ -66409,6 +66508,7 @@ impl ::sittir_core::render::Render for AnyNode {
             AnyNode::Interpolation(t) => t.render(w),
             AnyNode::InterpolationAlignmentClause(t) => t.render(w),
             AnyNode::InterpolationFormatClause(t) => t.render(w),
+            AnyNode::InterpolationFormatClauseText(t) => t.render(w),
             AnyNode::MemberAccessExpression(t) => t.render(w),
             AnyNode::MemberBindingExpression(t) => t.render(w),
             AnyNode::ObjectCreationExpression(t) => t.render(w),
@@ -66926,6 +67026,7 @@ impl ::sittir_core::view::KindOf for AnyNodeRecord<'_> {
             Self::Interpolation(inner) => inner.kind_in(kinds),
             Self::InterpolationAlignmentClause(inner) => inner.kind_in(kinds),
             Self::InterpolationFormatClause(inner) => inner.kind_in(kinds),
+            Self::InterpolationFormatClauseText(inner) => inner.kind_in(kinds),
             Self::MemberAccessExpression(inner) => inner.kind_in(kinds),
             Self::MemberBindingExpression(inner) => inner.kind_in(kinds),
             Self::ObjectCreationExpression(inner) => inner.kind_in(kinds),
@@ -67442,6 +67543,7 @@ impl ::sittir_core::render::Render for AnyNodeRecord<'_> {
             AnyNodeRecord::Interpolation(t) => t.render(w),
             AnyNodeRecord::InterpolationAlignmentClause(t) => t.render(w),
             AnyNodeRecord::InterpolationFormatClause(t) => t.render(w),
+            AnyNodeRecord::InterpolationFormatClauseText(t) => t.render(w),
             AnyNodeRecord::MemberAccessExpression(t) => t.render(w),
             AnyNodeRecord::MemberBindingExpression(t) => t.render(w),
             AnyNodeRecord::ObjectCreationExpression(t) => t.render(w),
@@ -67963,6 +68065,7 @@ const _: () = assert!(::core::mem::size_of::<InterpolationAlignmentClauseNode>()
 const _: () = assert!(::core::mem::size_of::<InterpolationCloseBraceNode>() <= 256, "InterpolationCloseBraceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpolationEndQuoteNode>() <= 256, "InterpolationEndQuoteNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseNode>() <= 256, "InterpolationFormatClauseNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
+const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseTextNode>() <= 256, "InterpolationFormatClauseTextNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpolationNode>()> 256, "InterpolationNode is within the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it over");
 const _: () = assert!(::core::mem::size_of::<InterpolationOpenBraceNode>() <= 256, "InterpolationOpenBraceNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<InterpolationQuoteNode>() <= 256, "InterpolationQuoteNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
@@ -68143,7 +68246,7 @@ const _: () = assert!(::core::mem::size_of::<WithInitializersNode>() <= 256, "Wi
 const _: () = assert!(::core::mem::size_of::<YieldStatementNode>() <= 256, "YieldStatementNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 const _: () = assert!(::core::mem::size_of::<YieldStatementReturnNode>() <= 256, "YieldStatementReturnNode is over the 256-byte payload ceiling, but the byte rule in boxed-payloads.ts sizes it within");
 
-::sittir_core::grammar_nodes!(TriviaNode; AnyNode, AttributeArgumentNode, AttributeListNode, EnumDeclarationNode, RecordDeclarationNode, DeclarationListBodyNode, TypeParameterConstraintNode, DeclarationNode, ArgumentNode, TypeNode, StatementNode, YieldStatementNode, SwitchStatementNode, SwitchSectionNode, GotoStatementNode, PatternNode, ExpressionNode, NonLvalueExpressionNode, LvalueExpressionNode, PostfixUnaryExpressionNode, PrefixUnaryExpressionNode, ConditionalAccessExpressionNode, InterpolatedStringExpressionNode, CharacterLiteralNode, IntegerLiteralNode, RealLiteralNode, VerbatimStringLiteralNode, TuplePatternElementNode, CharacterLiteralEscapedNode, CompilationUnitStatementsNodeSlot, UsingDirectiveArgumentNodeSlot, AttributePathNodeSlot, NamespaceDeclarationTerminatorNodeSlot, ClassDeclarationAttributesNodeSlot, BaseListTypeNodeSlot, OperatorDeclarationOperatorNodeSlot, OperatorDeclarationBodyNodeSlot, ConversionOperatorDeclarationOperatorNodeSlot, AccessorDeclarationNameNodeSlot, BracketedParameterListElementNodeSlot, PropertyDeclarationContentNodeSlot, ParameterModeNodeSlot, ConstructorInitializerOperatorNodeSlot, VariableDeclaratorContentNodeSlot, AliasQualifiedNameNameNodeSlot, ArrayTypeElementNodeSlot, NullableTypeTypeNodeSlot, CallingConventionConventionNodeSlot, FunctionPointerParameterTypeNodeSlot, FunctionPointerParameterOperatorNodeSlot, ScopedTypeTypeNodeSlot, CheckedStatementOperatorNodeSlot, ExpressionStatementExpressionStatementExpressionNodeSlot, ForStatementInitializersNodeSlot, UsingStatementResourcesNodeSlot, ForeachStatementTargetNodeSlot, ParenthesizedPatternWithDesignationVariableDesignationNodeSlot, RecursivePatternTypeNodeSlot, RelationalPatternOperatorNodeSlot, DeclarationPatternTypeNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, PointerIndirectionExpressionExpressionNodeSlot, QueryExpressionClausesNodeSlot, QueryExpressionBodyNodeSlot, IsExpressionRightNodeSlot, CastExpressionExpressionNodeSlot, InvocationExpressionFunctionNodeSlot, MemberAccessExpressionObjectNodeSlot, MemberAccessExpressionOperatorNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, CollectionElementContentNodeSlot, TupleExpressionElementsNodeSlot, StringLiteralElementsNodeSlot, PreprocIfConditionNodeSlot, PreprocIfAlternativeNodeSlot, PreprocIfInTopLevelElementsNodeSlot, PreprocIfInTopLevelAlternativeNodeSlot, PreprocIfInExpressionAlternativeNodeSlot, PreprocIfInEnumMemberDeclarationAlternativeNodeSlot, PreprocIfInAttributeListAlternativeNodeSlot, PreprocBinaryExpressionOperatorNodeSlot, PreprocLineContentNodeSlot, PreprocPragmaContentNodeSlot, PreprocNullableSettingNodeSlot, PreprocNullableTargetNodeSlot, EnumMemberDeclarationListElementsItemNodeSlot, ListPatternElementsItemNodeSlot, AnonymousObjectMemberDeclaratorsItemNodeSlot, PreprocPragmaArm1ElementNodeSlot, PreprocPragmaArm1OperatorNodeSlot, CallingConventionArmElementNodeSlot, NamedArgumentValueNodeSlot, ReferenceArgumentValueNodeSlot, ModifiersElementsNodeSlot, ForeachVariableDeclarationNameNodeSlot, OrderingDirectionNodeSlot, TypeParameterConstraintDefaultContentNodeSlot, InterpolatedStringExpressionRegularElementsNodeSlot, InterpolatedStringExpressionVerbatimElementsNodeSlot, PostfixUnaryExpressionUpdateOperatorNodeSlot, PrefixUnaryExpressionOperatorOperatorNodeSlot, AttributeListPlainTrailingCommaNodeSlot, ListAttributeTargetNodeSlot, InterpolationQuoteContentNodeSlot, CompilationUnitNode, GlobalStatementNode, ExternAliasDirectiveNode, UsingDirectiveNode, AttributeNode, AttributeArgumentListNode, NamespaceDeclarationNode, FileScopedNamespaceDeclarationNode, ClassDeclarationNode, StructDeclarationNode, EnumMemberDeclarationListNode, EnumMemberDeclarationNode, InterfaceDeclarationNode, DelegateDeclarationNode, PrimaryConstructorBaseTypeNode, TypeParameterListNode, TypeParameterNode, BaseListNode, TypeParameterConstraintsClauseNode, ConstructorConstraintNode, OperatorDeclarationNode, ConversionOperatorDeclarationNode, DeclarationListNode, FieldDeclarationNode, ConstructorDeclarationNode, DestructorDeclarationNode, MethodDeclarationNode, EventDeclarationNode, EventFieldDeclarationNode, AccessorListNode, AccessorDeclarationNode, IndexerDeclarationNode, BracketedParameterListNode, PropertyDeclarationNode, ExplicitInterfaceSpecifierNode, ParameterListNode, ParameterNode, ParameterArrayNode, ConstructorInitializerNode, ArgumentListNode, TuplePatternNode, BlockNode, ArrowExpressionClauseNode, VariableDeclarationNode, UsingVariableDeclarationNode, VariableDeclaratorNode, UsingVariableDeclaratorNode, BracketedArgumentListNode, AliasQualifiedNameNode, QualifiedNameNode, GenericNameNode, TypeArgumentListNode, ImplicitTypeNode, ArrayTypeNode, ArrayRankSpecifierNode, NullableTypeNode, PointerTypeNode, FunctionPointerTypeNode, CallingConventionNode, FunctionPointerParameterNode, PredefinedTypeEnum, RefTypeNode, ScopedTypeNode, TupleTypeNode, TupleElementNode, BreakStatementNode, CheckedStatementNode, ContinueStatementNode, DoStatementNode, EmptyStatementNode, ExpressionStatementNode, FixedStatementNode, ForStatementNode, ReturnStatementNode, LockStatementNode, SwitchBodyNode, ThrowStatementNode, TryStatementNode, CatchClauseNode, CatchDeclarationNode, CatchFilterClauseNode, FinallyClauseNode, UnsafeStatementNode, UsingStatementNode, ForeachStatementNode, LabeledStatementNode, IfStatementNode, WhileStatementNode, LocalDeclarationStatementNode, LocalFunctionStatementNode, ParenthesizedPatternWithDesignationNode, ConstantPatternNode, DiscardNode, ParenthesizedPatternNode, VarPatternNode, TypePatternNode, ListPatternNode, RecursivePatternNode, PositionalPatternClauseNode, PropertyPatternClauseNode, SubpatternNode, RelationalPatternNode, NegatedPatternNode, AndPatternNode, OrPatternNode, DeclarationPatternNode, VariableDesignationNode, ParenthesizedVariableDesignationNode, AssignmentExpressionNode, BinaryExpressionNode, PointerIndirectionExpressionNode, QueryExpressionNode, FromClauseNode, JoinClauseNode, JoinIntoClauseNode, LetClauseNode, OrderByClauseNode, WhereClauseNode, GroupClauseNode, SelectClauseNode, ConditionalExpressionNode, AsExpressionNode, IsExpressionNode, CastExpressionNode, CheckedExpressionNode, InvocationExpressionNode, SwitchExpressionNode, SwitchExpressionArmNode, WhenClauseNode, AwaitExpressionNode, ThrowExpressionNode, ElementAccessExpressionNode, InterpolationNode, InterpolationAlignmentClauseNode, InterpolationFormatClauseNode, MemberAccessExpressionNode, MemberBindingExpressionNode, ObjectCreationExpressionNode, ParenthesizedExpressionNode, ParenthesizedLvalueExpressionNode, LambdaExpressionNode, ArrayCreationExpressionNode, AnonymousMethodExpressionNode, AnonymousObjectCreationExpressionNode, ImplicitArrayCreationExpressionNode, ImplicitObjectCreationExpressionNode, ImplicitStackallocExpressionNode, CollectionExpressionNode, CollectionElementNode, ExpressionElementNode, SpreadElementNode, InitializerExpressionNode, DeclarationExpressionNode, DefaultExpressionNode, WithExpressionNode, WithInitializerNode, SizeofExpressionNode, TypeofExpressionNode, MakerefExpressionNode, RefExpressionNode, ReftypeExpressionNode, RefvalueExpressionNode, StackallocExpressionNode, RangeExpressionNode, TupleExpressionNode, NullLiteralNode, StringLiteralNode, StringLiteralContentNode, StringLiteralEncodingNode, RawStringLiteralNode, RawStringLiteralTextNode, BooleanLiteralEnum, IdentifierNode, PreprocIfNode, PreprocIfText2Node, PreprocElseNode, PreprocElifNode, PreprocIfInTopLevelNode, PreprocElseInTopLevelNode, PreprocElifInTopLevelNode, PreprocIfInExpressionNode, PreprocElseInExpressionNode, PreprocElifInExpressionNode, PreprocIfInEnumMemberDeclarationNode, PreprocElseInEnumMemberDeclarationNode, PreprocElifInEnumMemberDeclarationNode, PreprocIfInAttributeListNode, PreprocElseInAttributeListNode, PreprocElifInAttributeListNode, PreprocArgNode, PreprocParenthesizedExpressionNode, UnaryExpressionNode, PreprocBinaryExpressionNode, PreprocRegionNode, PreprocEndregionNode, PreprocLineNode, PreprocPragmaNode, PreprocNullableNode, PreprocErrorNode, PreprocWarningNode, PreprocDefineNode, PreprocUndefNode, ShebangDirectiveNode, CommentArm1Node, CommentArm2Node, EnumMemberDeclarationListElementsNode, ArgumentsNode, ListPatternElementsNode, SubpatternsNode, SwitchExpressionArmsNode, AnonymousObjectMemberDeclaratorsNode, CollectionElementsNode, ExpressionsNode, WithInitializersNode, PreprocLineArm1Node, PreprocLineArm2Node, PreprocPragmaArm1Node, PreprocPragmaArm2Node, PropertyDeclarationArmNode, CallingConventionArmNode, SubpatternArmNode, AnonymousObjectMemberDeclaratorArmNode, DefaultSwitchLabelNode, SlicePatternNode, NamedArgumentNode, ReferenceArgumentNode, NamedAttributeArgumentNode, PositionalAttributeArgumentNode, ModifiersNode, QueryContinuationNode, ForeachVariableDeclarationNode, UsingDirectiveAliasNode, UsingDirectiveNamespaceNode, RefReadonlyNode, OrderingNode, SwitchStatementParenthesizedNode, SwitchStatementTupleNode, TypeParameterConstraintClassNode, TypeParameterConstraintStructNode, TypeParameterConstraintNotnullNode, TypeParameterConstraintUnmanagedNode, TypeParameterConstraintDefaultNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, RealLiteralPointNode, RealLiteralLeadingPointNode, RealLiteralScientificNode, RealLiteralSuffixedNode, InterpolatedStringExpressionRegularNode, InterpolatedStringExpressionVerbatimNode, InterpolatedStringExpressionRawNode, PostfixUnaryExpressionUpdateNode, PostfixUnaryExpressionNonNullNode, PrefixUnaryExpressionOperatorNode, PrefixUnaryExpressionUpdateNode, PrefixUnaryExpressionReferenceNode, AttributeListPlainNode, YieldStatementReturnNode, YieldStatementBreakNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedHexNode, CharacterLiteralEscapedUnicodeFixedNode, CharacterLiteralEscapedUnicodeWideNode, EscapeSequenceSimpleNode, EscapeSequenceHexNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, VerbatimStringLiteralTextNode, VerbatimStringLiteralBytesNode, EnumDeclarationWithBodyNode, EnumDeclarationWithoutBodyNode, DeclarationListBodyWithBodyNode, DeclarationListBodyWithoutBodyNode, RecordDeclarationClassNode, RecordDeclarationStructNode, ConditionalAccessExpressionMemberNode, ConditionalAccessExpressionSubscriptNode, SwitchSectionCaseNode, SwitchSectionDefaultNode, GotoStatementLabelNode, GotoStatementCaseNode, GotoStatementDefaultNode, InterpolationRegularStartNode, InterpolationVerbatimStartNode, InterpolationRawStartNode, InterpolationStartQuoteNode, InterpolationEndQuoteNode, InterpolationOpenBraceNode, InterpolationCloseBraceNode, StringContentNode, RawStringStartNode, RawStringEndNode, RawStringContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ListAttributeNode, InterpolationQuoteNode, ExternKeywordNode, AliasKeywordNode, SemiNode, GlobalKeywordNode, UsingKeywordNode, StaticKeywordNode, UnsafeKeywordNode, LbrackNode, AssemblyKeywordNode, ModuleKeywordNode, ColonNode, CommaNode, RbrackNode, LparenNode, RparenNode, NamespaceKeywordNode, ClassKeywordNode, RefKeywordNode, StructKeywordNode, LbraceNode, RbraceNode, EqNode, InterfaceKeywordNode, DelegateKeywordNode, LtNode, GtNode, InKeywordNode, OutKeywordNode, WhereKeywordNode, NewKeywordNode, OperatorKeywordNode, CheckedKeywordNode, BangNode, TildeNode, PlusPlusNode, DashDashNode, TrueKeywordNode, FalseKeywordNode, PlusNode, DashNode, StarNode, SlashNode, PercentNode, CaretNode, PipeNode, AmpNode, LtLtNode, GtGtNode, GtGtGtNode, EqEqNode, BangEqNode, GtEqNode, LtEqNode, ImplicitKeywordNode, ExplicitKeywordNode, EventKeywordNode, GetKeywordNode, SetKeywordNode, InitKeywordNode, AddKeywordNode, RemoveKeywordNode, ThisKeywordNode, DotNode, ScopedKeywordNode, ParamsKeywordNode, BaseKeywordNode, EqGtNode, ColonColonNode, VarKeywordNode, QmarkNode, ManagedKeywordNode, BoolKeywordNode, ByteKeywordNode, CharKeywordNode, DecimalKeywordNode, DoubleKeywordNode, FloatKeywordNode, IntKeywordNode, LongKeywordNode, ObjectKeywordNode, SbyteKeywordNode, ShortKeywordNode, StringKeywordNode, UintKeywordNode, UlongKeywordNode, UshortKeywordNode, NintKeywordNode, NuintKeywordNode, VoidKeywordNode, ReadonlyKeywordNode, BreakKeywordNode, UncheckedKeywordNode, ContinueKeywordNode, DoKeywordNode, WhileKeywordNode, FixedKeywordNode, ForKeywordNode, ReturnKeywordNode, LockKeywordNode, ThrowKeywordNode, TryKeywordNode, CatchKeywordNode, WhenKeywordNode, FinallyKeywordNode, AwaitKeywordNode, ForeachKeywordNode, IfKeywordNode, ElseKeywordNode, ConstKeywordNode, NotKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, CaretEqNode, PipeEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, QmarkQmarkEqNode, AmpAmpNode, PipePipeNode, QmarkQmarkNode, FromKeywordNode, JoinKeywordNode, OnKeywordNode, EqualsKeywordNode, IntoKeywordNode, LetKeywordNode, OrderbyKeywordNode, GroupKeywordNode, ByKeywordNode, SelectKeywordNode, AsKeywordNode, IsKeywordNode, SwitchKeywordNode, DashGtNode, AsyncKeywordNode, StackallocKeywordNode, DotDotNode, DefaultKeywordNode, WithKeywordNode, SizeofKeywordNode, TypeofKeywordNode, MakerefKeywordNode, ReftypeKeywordNode, RefvalueKeywordNode, DquoteNode, PreprocIfText1Node, PreprocIfText3Node, PreprocElseTextNode, PreprocElifTextNode, PreprocRegionTextNode, PreprocEndregionTextNode, PreprocLineTextNode, HiddenKeywordNode, PreprocPragmaTextNode, PreprocNullableTextNode, EnableKeywordNode, DisableKeywordNode, RestoreKeywordNode, AnnotationsKeywordNode, WarningsKeywordNode, PreprocErrorTextNode, PreprocWarningTextNode, PreprocDefineTextNode, PreprocUndefTextNode, WarningKeywordNode, ChecksumKeywordNode, UnmanagedKeywordNode, CdeclKeywordNode, StdcallKeywordNode, ThiscallKeywordNode, FastcallKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, InternalKeywordNode, FileKeywordNode, VirtualKeywordNode, AbstractKeywordNode, SealedKeywordNode, OverrideKeywordNode, RequiredKeywordNode, VolatileKeywordNode, PartialKeywordNode, AscendingKeywordNode, DescendingKeywordNode, NotnullKeywordNode, FieldKeywordNode, MethodKeywordNode, ParamKeywordNode, PropertyKeywordNode, TypeKeywordNode, TypevarKeywordNode, YieldKeywordNode, EnumKeywordNode, RecordKeywordNode, CaseKeywordNode, GotoKeywordNode, TriviaNode);
+::sittir_core::grammar_nodes!(TriviaNode; AnyNode, AttributeArgumentNode, AttributeListNode, EnumDeclarationNode, RecordDeclarationNode, DeclarationListBodyNode, TypeParameterConstraintNode, DeclarationNode, ArgumentNode, TypeNode, StatementNode, YieldStatementNode, SwitchStatementNode, SwitchSectionNode, GotoStatementNode, PatternNode, ExpressionNode, NonLvalueExpressionNode, LvalueExpressionNode, PostfixUnaryExpressionNode, PrefixUnaryExpressionNode, ConditionalAccessExpressionNode, InterpolatedStringExpressionNode, CharacterLiteralNode, IntegerLiteralNode, RealLiteralNode, VerbatimStringLiteralNode, TuplePatternElementNode, CharacterLiteralEscapedNode, CompilationUnitStatementsNodeSlot, UsingDirectiveArgumentNodeSlot, AttributePathNodeSlot, NamespaceDeclarationTerminatorNodeSlot, ClassDeclarationAttributesNodeSlot, BaseListTypeNodeSlot, OperatorDeclarationOperatorNodeSlot, OperatorDeclarationBodyNodeSlot, ConversionOperatorDeclarationOperatorNodeSlot, AccessorDeclarationNameNodeSlot, BracketedParameterListElementNodeSlot, PropertyDeclarationContentNodeSlot, ParameterModeNodeSlot, ConstructorInitializerOperatorNodeSlot, VariableDeclaratorContentNodeSlot, AliasQualifiedNameNameNodeSlot, ArrayTypeElementNodeSlot, NullableTypeTypeNodeSlot, CallingConventionConventionNodeSlot, FunctionPointerParameterTypeNodeSlot, FunctionPointerParameterOperatorNodeSlot, ScopedTypeTypeNodeSlot, CheckedStatementOperatorNodeSlot, ExpressionStatementExpressionStatementExpressionNodeSlot, ForStatementInitializersNodeSlot, UsingStatementResourcesNodeSlot, ForeachStatementTargetNodeSlot, ParenthesizedPatternWithDesignationVariableDesignationNodeSlot, RecursivePatternTypeNodeSlot, RelationalPatternOperatorNodeSlot, DeclarationPatternTypeNodeSlot, AssignmentExpressionLeftNodeSlot, AssignmentExpressionOperatorNodeSlot, BinaryExpressionOperatorNodeSlot, PointerIndirectionExpressionExpressionNodeSlot, QueryExpressionClausesNodeSlot, QueryExpressionBodyNodeSlot, IsExpressionRightNodeSlot, CastExpressionExpressionNodeSlot, InvocationExpressionFunctionNodeSlot, MemberAccessExpressionObjectNodeSlot, MemberAccessExpressionOperatorNodeSlot, LambdaExpressionParametersNodeSlot, LambdaExpressionBodyNodeSlot, CollectionElementContentNodeSlot, TupleExpressionElementsNodeSlot, StringLiteralElementsNodeSlot, PreprocIfConditionNodeSlot, PreprocIfAlternativeNodeSlot, PreprocIfInTopLevelElementsNodeSlot, PreprocIfInTopLevelAlternativeNodeSlot, PreprocIfInExpressionAlternativeNodeSlot, PreprocIfInEnumMemberDeclarationAlternativeNodeSlot, PreprocIfInAttributeListAlternativeNodeSlot, PreprocBinaryExpressionOperatorNodeSlot, PreprocLineContentNodeSlot, PreprocPragmaContentNodeSlot, PreprocNullableSettingNodeSlot, PreprocNullableTargetNodeSlot, EnumMemberDeclarationListElementsItemNodeSlot, ListPatternElementsItemNodeSlot, AnonymousObjectMemberDeclaratorsItemNodeSlot, PreprocPragmaArm1ElementNodeSlot, PreprocPragmaArm1OperatorNodeSlot, CallingConventionArmElementNodeSlot, NamedArgumentValueNodeSlot, ReferenceArgumentValueNodeSlot, ModifiersElementsNodeSlot, ForeachVariableDeclarationNameNodeSlot, OrderingDirectionNodeSlot, TypeParameterConstraintDefaultContentNodeSlot, InterpolatedStringExpressionRegularElementsNodeSlot, InterpolatedStringExpressionVerbatimElementsNodeSlot, PostfixUnaryExpressionUpdateOperatorNodeSlot, PrefixUnaryExpressionOperatorOperatorNodeSlot, AttributeListPlainTrailingCommaNodeSlot, ListAttributeTargetNodeSlot, InterpolationQuoteContentNodeSlot, CompilationUnitNode, GlobalStatementNode, ExternAliasDirectiveNode, UsingDirectiveNode, AttributeNode, AttributeArgumentListNode, NamespaceDeclarationNode, FileScopedNamespaceDeclarationNode, ClassDeclarationNode, StructDeclarationNode, EnumMemberDeclarationListNode, EnumMemberDeclarationNode, InterfaceDeclarationNode, DelegateDeclarationNode, PrimaryConstructorBaseTypeNode, TypeParameterListNode, TypeParameterNode, BaseListNode, TypeParameterConstraintsClauseNode, ConstructorConstraintNode, OperatorDeclarationNode, ConversionOperatorDeclarationNode, DeclarationListNode, FieldDeclarationNode, ConstructorDeclarationNode, DestructorDeclarationNode, MethodDeclarationNode, EventDeclarationNode, EventFieldDeclarationNode, AccessorListNode, AccessorDeclarationNode, IndexerDeclarationNode, BracketedParameterListNode, PropertyDeclarationNode, ExplicitInterfaceSpecifierNode, ParameterListNode, ParameterNode, ParameterArrayNode, ConstructorInitializerNode, ArgumentListNode, TuplePatternNode, BlockNode, ArrowExpressionClauseNode, VariableDeclarationNode, UsingVariableDeclarationNode, VariableDeclaratorNode, UsingVariableDeclaratorNode, BracketedArgumentListNode, AliasQualifiedNameNode, QualifiedNameNode, GenericNameNode, TypeArgumentListNode, ImplicitTypeNode, ArrayTypeNode, ArrayRankSpecifierNode, NullableTypeNode, PointerTypeNode, FunctionPointerTypeNode, CallingConventionNode, FunctionPointerParameterNode, PredefinedTypeEnum, RefTypeNode, ScopedTypeNode, TupleTypeNode, TupleElementNode, BreakStatementNode, CheckedStatementNode, ContinueStatementNode, DoStatementNode, EmptyStatementNode, ExpressionStatementNode, FixedStatementNode, ForStatementNode, ReturnStatementNode, LockStatementNode, SwitchBodyNode, ThrowStatementNode, TryStatementNode, CatchClauseNode, CatchDeclarationNode, CatchFilterClauseNode, FinallyClauseNode, UnsafeStatementNode, UsingStatementNode, ForeachStatementNode, LabeledStatementNode, IfStatementNode, WhileStatementNode, LocalDeclarationStatementNode, LocalFunctionStatementNode, ParenthesizedPatternWithDesignationNode, ConstantPatternNode, DiscardNode, ParenthesizedPatternNode, VarPatternNode, TypePatternNode, ListPatternNode, RecursivePatternNode, PositionalPatternClauseNode, PropertyPatternClauseNode, SubpatternNode, RelationalPatternNode, NegatedPatternNode, AndPatternNode, OrPatternNode, DeclarationPatternNode, VariableDesignationNode, ParenthesizedVariableDesignationNode, AssignmentExpressionNode, BinaryExpressionNode, PointerIndirectionExpressionNode, QueryExpressionNode, FromClauseNode, JoinClauseNode, JoinIntoClauseNode, LetClauseNode, OrderByClauseNode, WhereClauseNode, GroupClauseNode, SelectClauseNode, ConditionalExpressionNode, AsExpressionNode, IsExpressionNode, CastExpressionNode, CheckedExpressionNode, InvocationExpressionNode, SwitchExpressionNode, SwitchExpressionArmNode, WhenClauseNode, AwaitExpressionNode, ThrowExpressionNode, ElementAccessExpressionNode, InterpolationNode, InterpolationAlignmentClauseNode, InterpolationFormatClauseNode, InterpolationFormatClauseTextNode, MemberAccessExpressionNode, MemberBindingExpressionNode, ObjectCreationExpressionNode, ParenthesizedExpressionNode, ParenthesizedLvalueExpressionNode, LambdaExpressionNode, ArrayCreationExpressionNode, AnonymousMethodExpressionNode, AnonymousObjectCreationExpressionNode, ImplicitArrayCreationExpressionNode, ImplicitObjectCreationExpressionNode, ImplicitStackallocExpressionNode, CollectionExpressionNode, CollectionElementNode, ExpressionElementNode, SpreadElementNode, InitializerExpressionNode, DeclarationExpressionNode, DefaultExpressionNode, WithExpressionNode, WithInitializerNode, SizeofExpressionNode, TypeofExpressionNode, MakerefExpressionNode, RefExpressionNode, ReftypeExpressionNode, RefvalueExpressionNode, StackallocExpressionNode, RangeExpressionNode, TupleExpressionNode, NullLiteralNode, StringLiteralNode, StringLiteralContentNode, StringLiteralEncodingNode, RawStringLiteralNode, RawStringLiteralTextNode, BooleanLiteralEnum, IdentifierNode, PreprocIfNode, PreprocIfText2Node, PreprocElseNode, PreprocElifNode, PreprocIfInTopLevelNode, PreprocElseInTopLevelNode, PreprocElifInTopLevelNode, PreprocIfInExpressionNode, PreprocElseInExpressionNode, PreprocElifInExpressionNode, PreprocIfInEnumMemberDeclarationNode, PreprocElseInEnumMemberDeclarationNode, PreprocElifInEnumMemberDeclarationNode, PreprocIfInAttributeListNode, PreprocElseInAttributeListNode, PreprocElifInAttributeListNode, PreprocArgNode, PreprocParenthesizedExpressionNode, UnaryExpressionNode, PreprocBinaryExpressionNode, PreprocRegionNode, PreprocEndregionNode, PreprocLineNode, PreprocPragmaNode, PreprocNullableNode, PreprocErrorNode, PreprocWarningNode, PreprocDefineNode, PreprocUndefNode, ShebangDirectiveNode, CommentArm1Node, CommentArm2Node, EnumMemberDeclarationListElementsNode, ArgumentsNode, ListPatternElementsNode, SubpatternsNode, SwitchExpressionArmsNode, AnonymousObjectMemberDeclaratorsNode, CollectionElementsNode, ExpressionsNode, WithInitializersNode, PreprocLineArm1Node, PreprocLineArm2Node, PreprocPragmaArm1Node, PreprocPragmaArm2Node, PropertyDeclarationArmNode, CallingConventionArmNode, SubpatternArmNode, AnonymousObjectMemberDeclaratorArmNode, DefaultSwitchLabelNode, SlicePatternNode, NamedArgumentNode, ReferenceArgumentNode, NamedAttributeArgumentNode, PositionalAttributeArgumentNode, ModifiersNode, QueryContinuationNode, ForeachVariableDeclarationNode, UsingDirectiveAliasNode, UsingDirectiveNamespaceNode, RefReadonlyNode, OrderingNode, SwitchStatementParenthesizedNode, SwitchStatementTupleNode, TypeParameterConstraintClassNode, TypeParameterConstraintStructNode, TypeParameterConstraintNotnullNode, TypeParameterConstraintUnmanagedNode, TypeParameterConstraintDefaultNode, IntegerLiteralDecimalNode, IntegerLiteralHexNode, IntegerLiteralBinaryNode, RealLiteralPointNode, RealLiteralLeadingPointNode, RealLiteralScientificNode, RealLiteralSuffixedNode, InterpolatedStringExpressionRegularNode, InterpolatedStringExpressionVerbatimNode, InterpolatedStringExpressionRawNode, PostfixUnaryExpressionUpdateNode, PostfixUnaryExpressionNonNullNode, PrefixUnaryExpressionOperatorNode, PrefixUnaryExpressionUpdateNode, PrefixUnaryExpressionReferenceNode, AttributeListPlainNode, YieldStatementReturnNode, YieldStatementBreakNode, CharacterLiteralPlainNode, CharacterLiteralEscapedSimpleNode, CharacterLiteralEscapedHexNode, CharacterLiteralEscapedUnicodeFixedNode, CharacterLiteralEscapedUnicodeWideNode, EscapeSequenceSimpleNode, EscapeSequenceHexNode, EscapeSequenceUnicodeFixedNode, EscapeSequenceUnicodeWideNode, VerbatimStringLiteralTextNode, VerbatimStringLiteralBytesNode, EnumDeclarationWithBodyNode, EnumDeclarationWithoutBodyNode, DeclarationListBodyWithBodyNode, DeclarationListBodyWithoutBodyNode, RecordDeclarationClassNode, RecordDeclarationStructNode, ConditionalAccessExpressionMemberNode, ConditionalAccessExpressionSubscriptNode, SwitchSectionCaseNode, SwitchSectionDefaultNode, GotoStatementLabelNode, GotoStatementCaseNode, GotoStatementDefaultNode, InterpolationRegularStartNode, InterpolationVerbatimStartNode, InterpolationRawStartNode, InterpolationStartQuoteNode, InterpolationEndQuoteNode, InterpolationOpenBraceNode, InterpolationCloseBraceNode, StringContentNode, RawStringStartNode, RawStringEndNode, RawStringContentNode, TightNode, SpaceNode, TabNode, NewlineNode, BlanklineNode, DoubleBlanklineNode, IndentNode, DedentNode, ListAttributeNode, InterpolationQuoteNode, ExternKeywordNode, AliasKeywordNode, SemiNode, GlobalKeywordNode, UsingKeywordNode, StaticKeywordNode, UnsafeKeywordNode, LbrackNode, AssemblyKeywordNode, ModuleKeywordNode, ColonNode, CommaNode, RbrackNode, LparenNode, RparenNode, NamespaceKeywordNode, ClassKeywordNode, RefKeywordNode, StructKeywordNode, LbraceNode, RbraceNode, EqNode, InterfaceKeywordNode, DelegateKeywordNode, LtNode, GtNode, InKeywordNode, OutKeywordNode, WhereKeywordNode, NewKeywordNode, OperatorKeywordNode, CheckedKeywordNode, BangNode, TildeNode, PlusPlusNode, DashDashNode, TrueKeywordNode, FalseKeywordNode, PlusNode, DashNode, StarNode, SlashNode, PercentNode, CaretNode, PipeNode, AmpNode, LtLtNode, GtGtNode, GtGtGtNode, EqEqNode, BangEqNode, GtEqNode, LtEqNode, ImplicitKeywordNode, ExplicitKeywordNode, EventKeywordNode, GetKeywordNode, SetKeywordNode, InitKeywordNode, AddKeywordNode, RemoveKeywordNode, ThisKeywordNode, DotNode, ScopedKeywordNode, ParamsKeywordNode, BaseKeywordNode, EqGtNode, ColonColonNode, VarKeywordNode, QmarkNode, ManagedKeywordNode, BoolKeywordNode, ByteKeywordNode, CharKeywordNode, DecimalKeywordNode, DoubleKeywordNode, FloatKeywordNode, IntKeywordNode, LongKeywordNode, ObjectKeywordNode, SbyteKeywordNode, ShortKeywordNode, StringKeywordNode, UintKeywordNode, UlongKeywordNode, UshortKeywordNode, NintKeywordNode, NuintKeywordNode, VoidKeywordNode, ReadonlyKeywordNode, BreakKeywordNode, UncheckedKeywordNode, ContinueKeywordNode, DoKeywordNode, WhileKeywordNode, FixedKeywordNode, ForKeywordNode, ReturnKeywordNode, LockKeywordNode, ThrowKeywordNode, TryKeywordNode, CatchKeywordNode, WhenKeywordNode, FinallyKeywordNode, AwaitKeywordNode, ForeachKeywordNode, IfKeywordNode, ElseKeywordNode, ConstKeywordNode, NotKeywordNode, PlusEqNode, DashEqNode, StarEqNode, SlashEqNode, PercentEqNode, AmpEqNode, CaretEqNode, PipeEqNode, LtLtEqNode, GtGtEqNode, GtGtGtEqNode, QmarkQmarkEqNode, AmpAmpNode, PipePipeNode, QmarkQmarkNode, FromKeywordNode, JoinKeywordNode, OnKeywordNode, EqualsKeywordNode, IntoKeywordNode, LetKeywordNode, OrderbyKeywordNode, GroupKeywordNode, ByKeywordNode, SelectKeywordNode, AsKeywordNode, IsKeywordNode, SwitchKeywordNode, DashGtNode, AsyncKeywordNode, StackallocKeywordNode, DotDotNode, DefaultKeywordNode, WithKeywordNode, SizeofKeywordNode, TypeofKeywordNode, MakerefKeywordNode, ReftypeKeywordNode, RefvalueKeywordNode, DquoteNode, PreprocIfText1Node, PreprocIfText3Node, PreprocElseTextNode, PreprocElifTextNode, PreprocRegionTextNode, PreprocEndregionTextNode, PreprocLineTextNode, HiddenKeywordNode, PreprocPragmaTextNode, PreprocNullableTextNode, EnableKeywordNode, DisableKeywordNode, RestoreKeywordNode, AnnotationsKeywordNode, WarningsKeywordNode, PreprocErrorTextNode, PreprocWarningTextNode, PreprocDefineTextNode, PreprocUndefTextNode, WarningKeywordNode, ChecksumKeywordNode, UnmanagedKeywordNode, CdeclKeywordNode, StdcallKeywordNode, ThiscallKeywordNode, FastcallKeywordNode, PublicKeywordNode, PrivateKeywordNode, ProtectedKeywordNode, InternalKeywordNode, FileKeywordNode, VirtualKeywordNode, AbstractKeywordNode, SealedKeywordNode, OverrideKeywordNode, RequiredKeywordNode, VolatileKeywordNode, PartialKeywordNode, AscendingKeywordNode, DescendingKeywordNode, NotnullKeywordNode, FieldKeywordNode, MethodKeywordNode, ParamKeywordNode, PropertyKeywordNode, TypeKeywordNode, TypevarKeywordNode, YieldKeywordNode, EnumKeywordNode, RecordKeywordNode, CaseKeywordNode, GotoKeywordNode, TriviaNode);
 
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<AbstractKeywordNode>() == 0, "AbstractKeywordNode is not the 0 bytes the byte rule in boxed-payloads.ts sizes it");
@@ -68650,9 +68753,11 @@ const _: () = assert!(::core::mem::size_of::<InterpolationCloseBraceNode>() == 5
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolationEndQuoteNode>() == 56, "InterpolationEndQuoteNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseNode>() == 32, "InterpolationFormatClauseNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseNode>() == 56, "InterpolationFormatClauseNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<InterpolationNode>() == 648, "InterpolationNode is not the 648 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseTextNode>() == 32, "InterpolationFormatClauseTextNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
+#[cfg(target_pointer_width = "64")]
+const _: () = assert!(::core::mem::size_of::<InterpolationNode>() == 664, "InterpolationNode is not the 664 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolationOpenBraceNode>() == 56, "InterpolationOpenBraceNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

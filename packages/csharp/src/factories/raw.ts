@@ -325,6 +325,9 @@ export const buildInterpolationAlignmentClause = /* @__PURE__ */ dispatched(
 export const buildInterpolationFormatClause = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpolationFormatClause ?? O.buildInterpolationFormatClause
 );
+export const buildInterpolationFormatClauseText = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpolationFormatClauseText ?? O.buildInterpolationFormatClauseText
+);
 export const buildMemberAccessExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildMemberAccessExpression ?? O.buildMemberAccessExpression
 );

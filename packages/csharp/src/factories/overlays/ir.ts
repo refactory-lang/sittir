@@ -133,6 +133,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly elementAccessExpression: Overlay.Routes<Builders>['elementAccessExpression'];
 	readonly interpolation: Overlay.Routes<Builders>['interpolation'];
 	readonly interpolationAlignmentClause: Builders['buildInterpolationAlignmentClause'];
+	readonly interpolationFormatClause: Builders['buildInterpolationFormatClause'];
 	readonly memberAccessExpression: Overlay.Routes<Builders>['memberAccessExpression'];
 	readonly memberBindingExpression: Builders['buildMemberBindingExpression'];
 	readonly objectCreationExpression: Builders['buildObjectCreationExpression'];
@@ -307,7 +308,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly escapeSequenceHex: typeof F.buildEscapeSequenceHex;
 	readonly escapeSequenceUnicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
 	readonly escapeSequenceUnicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
-	readonly interpolationFormatClause: typeof F.buildInterpolationFormatClause;
+	readonly interpolationFormatClauseText: typeof F.buildInterpolationFormatClauseText;
 	readonly stringLiteralContent: typeof F.buildStringLiteralContent;
 	readonly identifier: typeof F.buildIdentifier;
 	readonly preprocIfText2: typeof F.buildPreprocIfText2;
@@ -1784,6 +1785,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		elementAccessExpression: elementAccessExpression,
 		interpolation: interpolation,
 		interpolationAlignmentClause: $at('buildInterpolationAlignmentClause'),
+		interpolationFormatClause: $at('buildInterpolationFormatClause'),
 		memberAccessExpression: memberAccessExpression,
 		memberBindingExpression: $at('buildMemberBindingExpression'),
 		objectCreationExpression: $at('buildObjectCreationExpression'),
@@ -1958,7 +1960,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		escapeSequenceHex: F.buildEscapeSequenceHex,
 		escapeSequenceUnicodeFixed: F.buildEscapeSequenceUnicodeFixed,
 		escapeSequenceUnicodeWide: F.buildEscapeSequenceUnicodeWide,
-		interpolationFormatClause: F.buildInterpolationFormatClause,
+		interpolationFormatClauseText: F.buildInterpolationFormatClauseText,
 		stringLiteralContent: F.buildStringLiteralContent,
 		identifier: F.buildIdentifier,
 		preprocIfText2: F.buildPreprocIfText2,

@@ -12511,6 +12511,7 @@ export interface Interpolation {
 				_N5,
 				never
 			>;
+			readonly formatSpec: PlacedHint<T.Interpolation.LooseConfig['formatSpec'], never, never>;
 		};
 		readonly $flat:
 			| FlatHint<'interpolationOpenBrace', T.InterpolationOpenBrace, {}, false>
@@ -12554,6 +12555,18 @@ export interface InterpolationAlignmentClause {
 		readonly expression: SlotHint<NonNullable<T.Expression>>;
 	};
 	readonly expression: () => Expression;
+}
+
+export interface InterpolationFormatClause {
+	readonly $type: TSKindId.InterpolationFormatClause;
+	readonly _elements: InterpolationFormatClauseText;
+	readonly __slotNames__?: {
+		readonly _elements: 'elements';
+	};
+	readonly __slotHints__?: {
+		readonly elements: SlotHint<T.InterpolationFormatClauseText>;
+	};
+	readonly elements: () => InterpolationFormatClauseText;
 }
 
 export interface MemberAccessExpression {
@@ -21302,7 +21315,7 @@ export type EmptyStatement = TSKindId.EmptyStatement;
 
 export type Discard = TSKindId.Discard;
 
-export type InterpolationFormatClause = Terminal<TSKindId.InterpolationFormatClause, string>;
+export type InterpolationFormatClauseText = Terminal<TSKindId.InterpolationFormatClauseText, string>;
 
 export type NullLiteral = TSKindId.NullLiteral;
 
@@ -21898,6 +21911,7 @@ export interface OptionsHintMap {
 	throwExpression: ThrowExpression.Hints;
 	elementAccessExpression: ElementAccessExpression.Hints;
 	interpolationAlignmentClause: InterpolationAlignmentClause.Hints;
+	interpolationFormatClause: InterpolationFormatClause.Hints;
 	memberAccessExpression: MemberAccessExpression.Hints;
 	memberBindingExpression: MemberBindingExpression.Hints;
 	objectCreationExpression: ObjectCreationExpression.Hints;
@@ -25460,6 +25474,18 @@ export namespace InterpolationAlignmentClause {
 			readonly after?: LayoutKindId;
 			readonly before?: LayoutKindId;
 			readonly comma?: {
+				readonly after?: LayoutKindId;
+			};
+		};
+	}
+}
+
+export namespace InterpolationFormatClause {
+	export interface Hints {
+		readonly __optionsHint__?: {
+			readonly after?: LayoutKindId;
+			readonly before?: LayoutKindId;
+			readonly colon?: {
 				readonly after?: LayoutKindId;
 			};
 		};
@@ -30685,6 +30711,21 @@ export interface InterpolationAlignmentClauseNs extends NodeNs<
 	readonly LooseArgs: InterpolationAlignmentClause.LooseArgs;
 }
 
+export interface InterpolationFormatClauseNs extends NodeNs<
+	InterpolationFormatClause,
+	LeafScalarMap,
+	LeafStringMap,
+	NamespaceMap,
+	InterpolationFormatClause.Bound,
+	'elements',
+	TSKindId.InterpolationFormatClause,
+	InterpolationFormatClause.Parsed,
+	never
+> {
+	readonly BuildArgs: InterpolationFormatClause.BuildArgs;
+	readonly LooseArgs: InterpolationFormatClause.LooseArgs;
+}
+
 export interface MemberAccessExpressionNs extends NodeNs<
 	MemberAccessExpression,
 	LeafScalarMap,
@@ -32983,11 +33024,11 @@ export interface ThisKeywordNs extends KeywordNs<TSKindId.ThisKeyword, 'this', T
 
 export interface BaseKeywordNs extends KeywordNs<TSKindId.BaseKeyword, 'base', TSKindId.BaseKeyword> {}
 
-export interface InterpolationFormatClauseNs extends LeafNs<
-	InterpolationFormatClause,
+export interface InterpolationFormatClauseTextNs extends LeafNs<
+	InterpolationFormatClauseText,
 	string,
-	InterpolationFormatClause.Bound,
-	TSKindId.InterpolationFormatClause
+	InterpolationFormatClauseText.Bound,
+	TSKindId.InterpolationFormatClauseText
 > {}
 
 export interface StringLiteralContentNs extends LeafNs<
@@ -33145,6 +33186,7 @@ export interface NamespaceMap {
 	[TSKindId.ElementAccessExpression]: ElementAccessExpressionNs;
 	[TSKindId.Interpolation]: InterpolationNs;
 	[TSKindId.InterpolationAlignmentClause]: InterpolationAlignmentClauseNs;
+	[TSKindId.InterpolationFormatClause]: InterpolationFormatClauseNs;
 	[TSKindId.MemberAccessExpression]: MemberAccessExpressionNs;
 	[TSKindId.MemberBindingExpression]: MemberBindingExpressionNs;
 	[TSKindId.ObjectCreationExpression]: ObjectCreationExpressionNs;
@@ -33317,7 +33359,7 @@ export interface NamespaceMap {
 	[TSKindId.Dedent]: DedentNs;
 	[TSKindId.ThisKeyword]: ThisKeywordNs;
 	[TSKindId.BaseKeyword]: BaseKeywordNs;
-	[TSKindId.InterpolationFormatClause]: InterpolationFormatClauseNs;
+	[TSKindId.InterpolationFormatClauseText]: InterpolationFormatClauseTextNs;
 	[TSKindId.StringLiteralContent]: StringLiteralContentNs;
 	[TSKindId.Identifier]: IdentifierNs;
 	[TSKindId.PreprocIfText2]: PreprocIfText2Ns;
@@ -33454,6 +33496,7 @@ export interface BoundByKindId {
 	[TSKindId.ElementAccessExpression]: ElementAccessExpression.Bound;
 	[TSKindId.Interpolation]: Interpolation.Bound;
 	[TSKindId.InterpolationAlignmentClause]: InterpolationAlignmentClause.Bound;
+	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Bound;
 	[TSKindId.MemberAccessExpression]: MemberAccessExpression.Bound;
 	[TSKindId.MemberBindingExpression]: MemberBindingExpression.Bound;
 	[TSKindId.ObjectCreationExpression]: ObjectCreationExpression.Bound;
@@ -33600,7 +33643,7 @@ export interface BoundByKindId {
 	[TSKindId.ListAttribute]: ListAttribute.Bound;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpression.Bound;
 	[TSKindId.InterpolationQuote]: InterpolationQuote.Bound;
-	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Bound;
+	[TSKindId.InterpolationFormatClauseText]: InterpolationFormatClauseText.Bound;
 	[TSKindId.StringLiteralContent]: StringLiteralContent.Bound;
 	[TSKindId.Identifier]: Identifier.Bound;
 	[TSKindId.PreprocIfText2]: PreprocIfText2.Bound;
@@ -33737,6 +33780,7 @@ export interface ParsedByKindId {
 	[TSKindId.ElementAccessExpression]: ElementAccessExpression.Parsed;
 	[TSKindId.Interpolation]: Interpolation.Parsed;
 	[TSKindId.InterpolationAlignmentClause]: InterpolationAlignmentClause.Parsed;
+	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Parsed;
 	[TSKindId.MemberAccessExpression]: MemberAccessExpression.Parsed;
 	[TSKindId.MemberBindingExpression]: MemberBindingExpression.Parsed;
 	[TSKindId.ObjectCreationExpression]: ObjectCreationExpression.Parsed;
@@ -33883,7 +33927,7 @@ export interface ParsedByKindId {
 	[TSKindId.ListAttribute]: ListAttribute.Parsed;
 	[TSKindId.ElementBindingExpression]: ElementBindingExpression.Parsed;
 	[TSKindId.InterpolationQuote]: InterpolationQuote.Parsed;
-	[TSKindId.InterpolationFormatClause]: InterpolationFormatClause.Parsed;
+	[TSKindId.InterpolationFormatClauseText]: InterpolationFormatClauseText.Parsed;
 	[TSKindId.StringLiteralContent]: StringLiteralContent.Parsed;
 	[TSKindId.Identifier]: Identifier.Parsed;
 	[TSKindId.PreprocIfText2]: PreprocIfText2.Parsed;
@@ -34247,6 +34291,7 @@ export interface TypeKeyOf {
 	[TSKindId.ElementAccessExpression]: 'elementAccessExpression';
 	[TSKindId.Interpolation]: 'interpolation';
 	[TSKindId.InterpolationAlignmentClause]: 'interpolationAlignmentClause';
+	[TSKindId.InterpolationFormatClause]: 'interpolationFormatClause';
 	[TSKindId.MemberAccessExpression]: 'memberAccessExpression';
 	[TSKindId.MemberBindingExpression]: 'memberBindingExpression';
 	[TSKindId.ObjectCreationExpression]: 'objectCreationExpression';
@@ -34419,7 +34464,7 @@ export interface TypeKeyOf {
 	[TSKindId.Dedent]: 'dedent';
 	[TSKindId.ThisKeyword]: 'thisKeyword';
 	[TSKindId.BaseKeyword]: 'baseKeyword';
-	[TSKindId.InterpolationFormatClause]: 'interpolationFormatClause';
+	[TSKindId.InterpolationFormatClauseText]: 'interpolationFormatClauseText';
 	[TSKindId.StringLiteralContent]: 'stringLiteralContent';
 	[TSKindId.Identifier]: 'identifier';
 	[TSKindId.PreprocIfText2]: 'preprocIfText2';
@@ -37702,6 +37747,26 @@ export namespace InterpolationAlignmentClause {
 	export type BuildArgs = [value: Admit<T.Expression>];
 	export type LooseArgs = [value: T.InterpolationAlignmentClause.Loose];
 	export type Kind = TSKindId.InterpolationAlignmentClause;
+}
+
+export namespace InterpolationFormatClause {
+	export type Config = ConfigFor<TSKindId.InterpolationFormatClause>;
+	export interface Bound extends BoundOf<T.InterpolationFormatClause, BoundByKindId>, NodeMethodsOf, HoldsSource {
+		readonly $type: T.InterpolationFormatClause['$type'];
+		readonly $with: BoundWithNode<this, BoundByKindId>;
+	}
+	export interface Parsed
+		extends ParsedOf<T.InterpolationFormatClause, ParsedByKindId>, NodeMethodsOf, HoldsSource, HoldsTree {
+		readonly $type: T.InterpolationFormatClause['$type'];
+		readonly $with: WithNode<this, BoundByKindId>;
+		readonly $query: () => QueryFacet<this, ParsedByKindId, PortableReads, KindMembers, FixedTextKindId>;
+		readonly $snapshot: () => Snapshot<T.InterpolationFormatClause['$type']>;
+	}
+	export type Loose = LooseFor<TSKindId.InterpolationFormatClause>;
+	export type LooseConfig = LooseConfigFor<TSKindId.InterpolationFormatClause>;
+	export type BuildArgs = [value: Admit<T.InterpolationFormatClauseText>];
+	export type LooseArgs = [value: T.InterpolationFormatClause.Loose];
+	export type Kind = TSKindId.InterpolationFormatClause;
 }
 
 export namespace MemberAccessExpression {
@@ -42277,21 +42342,21 @@ export namespace BaseKeyword {
 	export type Kind = TSKindId.BaseKeyword;
 }
 
-export namespace InterpolationFormatClause {
-	export type Config = InterpolationFormatClauseNs['Config'];
+export namespace InterpolationFormatClauseText {
+	export type Config = InterpolationFormatClauseTextNs['Config'];
 	export interface Bound extends NodeMethodsOf, HoldsSource {
-		readonly $type: TSKindId.InterpolationFormatClause;
+		readonly $type: TSKindId.InterpolationFormatClauseText;
 		$text(): string;
 	}
 	export interface Parsed extends NodeMethodsOf, HoldsSource, HoldsTree {
-		readonly $type: TSKindId.InterpolationFormatClause;
+		readonly $type: TSKindId.InterpolationFormatClauseText;
 		$text(): string;
 	}
-	export type Loose = InterpolationFormatClauseNs['Loose'];
-	export type LooseConfig = InterpolationFormatClauseNs['LooseConfig'];
-	export type BuildArgs = InterpolationFormatClauseNs['BuildArgs'];
-	export type LooseArgs = InterpolationFormatClauseNs['LooseArgs'];
-	export type Kind = TSKindId.InterpolationFormatClause;
+	export type Loose = InterpolationFormatClauseTextNs['Loose'];
+	export type LooseConfig = InterpolationFormatClauseTextNs['LooseConfig'];
+	export type BuildArgs = InterpolationFormatClauseTextNs['BuildArgs'];
+	export type LooseArgs = InterpolationFormatClauseTextNs['LooseArgs'];
+	export type Kind = TSKindId.InterpolationFormatClauseText;
 }
 
 export namespace StringLiteralContent {

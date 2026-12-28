@@ -2812,10 +2812,30 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('interpolation_format_clause', () => {
 		it('factory produces correct type', () => {
-			const node = ir.interpolationFormatClause(':a');
+			const node = ir.interpolationFormatClause({
+				$type: TSKindId.InterpolationFormatClauseText,
+				text: 'test'
+			} as never);
 			expect(node.$type).toBe(TSKindId.InterpolationFormatClause);
 			expectBuiltNode(node);
-			expect(node.$text()).toBe(':a');
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.interpolationFormatClause({
+				$type: TSKindId.InterpolationFormatClauseText,
+				text: 'test'
+			} as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
+	describe('interpolation_format_clause_text', () => {
+		it('factory produces correct type', () => {
+			const node = ir.interpolationFormatClauseText('test');
+			expect(node.$type).toBe(TSKindId.InterpolationFormatClauseText);
+			expectBuiltNode(node);
+			expect(node.$text()).toBe('test');
 		});
 	});
 

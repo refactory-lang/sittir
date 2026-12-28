@@ -109,7 +109,8 @@
 		"interpolatedStringExpressionVerbatim": "config",
 		"interpolation": "config",
 		"interpolationAlignmentClause": "direct",
-		"interpolationFormatClause": "text",
+		"interpolationFormatClause": "forwarded",
+		"interpolationFormatClauseText": "text",
 		"invocationExpression": "config",
 		"isExpression": "config",
 		"joinClause": "config",
@@ -199879,15 +199880,7 @@
 									],
 									"kinds": [
 										441
-									],
-									"leaf": "interpolationFormatClause",
-									"texts": [
-										441
-									],
-									"pattern": {
-										"source": "^(?::(?:[^}\"]+))$",
-										"flags": "u"
-									}
+									]
 								}
 							]
 						},
@@ -200043,17 +200036,49 @@
 				{
 					"kind": 441,
 					"builder": "interpolationFormatClause",
-					"slots": [],
+					"slots": [
+						{
+							"name": "elements",
+							"steps": [
+								{
+									"key": "elements"
+								}
+							],
+							"multiple": false,
+							"minimum": 1,
+							"list": true,
+							"seats": [
+								{
+									"at": [
+										441,
+										"elements"
+									],
+									"kinds": [
+										124
+									],
+									"leaf": "interpolationFormatClauseText",
+									"texts": [
+										124
+									],
+									"pattern": {
+										"source": "^(?:(?:[^}\"]+))$",
+										"flags": "u"
+									}
+								}
+							]
+						}
+					],
 					"presets": [],
 					"modifiers": {},
 					"when": [
 						{
 							"absent": [],
 							"required": [
-								"$value"
+								"elements"
 							]
 						}
-					]
+					],
+					"valueless": true
 				}
 			]
 		},
@@ -218930,6 +218955,7 @@
 		"120": {},
 		"122": {},
 		"123": {},
+		"124": {},
 		"125": {},
 		"126": {},
 		"127": {},
@@ -226771,7 +226797,14 @@
 				]
 			}
 		},
-		"441": {},
+		"441": {
+			"elements": {
+				"number": 0,
+				"kinds": [
+					124
+				]
+			}
+		},
 		"442": {
 			"object": {
 				"number": 0,

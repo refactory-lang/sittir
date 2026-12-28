@@ -140,6 +140,7 @@ export {
 	coerceToInterpolation as buildInterpolation,
 	coerceToInterpolationAlignmentClause as buildInterpolationAlignmentClause,
 	coerceToInterpolationFormatClause as buildInterpolationFormatClause,
+	coerceToInterpolationFormatClauseText as buildInterpolationFormatClauseText,
 	coerceToMemberAccessExpression as buildMemberAccessExpression,
 	coerceToMemberBindingExpression as buildMemberBindingExpression,
 	coerceToObjectCreationExpression as buildObjectCreationExpression,

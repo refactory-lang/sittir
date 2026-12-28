@@ -73,7 +73,7 @@ describe.each(Object.entries(engines))("C#'s portable reading, in %s storage", (
 		expect(await valueOf('$"a{b}"')).toMatchObject({ $path: 'literal.string.interpolated' });
 		expect(await valueOf('$@"a{b}"')).toMatchObject({ $path: 'literal.string.interpolated.verbatim' });
 		expect(await valueOf('$"""a{b}"""')).toMatchObject({ $path: 'literal.string.interpolated.raw' });
-		expect(await valueOf('$"{a,3:N}"')).toMatchObject({ elements: [{ expression: 'a', alignment: integer(3), formatSpec: ':N' }] });
+		expect(await valueOf('$"{a,3:N}"')).toMatchObject({ elements: [{ expression: 'a', alignment: integer(3), formatSpec: { $path: 'expression.interpolation.format', elements: ['N'] } }] });
 	});
 
 	it('tells an empty property pattern from one without braces', async () => {

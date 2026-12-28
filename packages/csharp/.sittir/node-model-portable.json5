@@ -24400,7 +24400,27 @@
           "test": []
         }
       ],
-      "slots": []
+      "slots": [
+        {
+          "name": "elements",
+          "route": "slot",
+          "slot": "elements",
+          "path": [
+            {
+              "owner": "interpolation_format_clause",
+              "slot": "elements"
+            }
+          ]
+        }
+      ],
+      "container": {
+        "slot": "elements",
+        "kinds": [
+          "interpolation_format_clause_text"
+        ],
+        "terminals": [],
+        "list": false
+      }
     },
     "invocation_expression": {
       "vocab": "expression.call",

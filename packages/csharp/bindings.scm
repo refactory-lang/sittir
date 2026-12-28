@@ -1155,6 +1155,7 @@
 (interpolation interpolation_alignment_clause: (interpolation_alignment_clause expression: (_) @alignment))
 (interpolation interpolation_format_clause: (_) @formatSpec)
 (interpolation_format_clause) @expression.interpolation.format
+(interpolation_format_clause elements: (_) @elements)
 (typeof_expression) @literal.class
 (default_expression) @literal.default
 

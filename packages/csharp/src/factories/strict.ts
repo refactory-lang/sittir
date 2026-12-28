@@ -139,6 +139,7 @@ export {
 	buildInterpolation,
 	buildInterpolationAlignmentClause,
 	buildInterpolationFormatClause,
+	buildInterpolationFormatClauseText,
 	buildMemberAccessExpression,
 	buildMemberBindingExpression,
 	buildObjectCreationExpression,

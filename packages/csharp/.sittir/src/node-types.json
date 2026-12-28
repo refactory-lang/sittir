@@ -4559,16 +4559,17 @@
   {
     "type": "interpolation_format_clause",
     "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "interpolation_format_clause_text",
-          "named": true
-        }
-      ]
+    "fields": {
+      "elements": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "interpolation_format_clause_text",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
