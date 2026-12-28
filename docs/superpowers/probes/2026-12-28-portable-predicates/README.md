@@ -1,6 +1,6 @@
 # One portable query predicate across grammars
 
-**Audit and proposed read rules · 28 December 2026.** The first blocker is the transition from a portable kind to its slots. A predicate that spells `callee` should work even where the ordinary accessor is `function`. After that, a second question remains. Does “called f” include a qualified name or a member? Give that question a handwritten portable predicate. Keep the exact callee read intact.
+**Audit and proposed design · 28 December 2026.** Make `identifier` the portable family and `identifier.simple` and `identifier.qualified` its concrete name-bearing children. Keep the low-level API intact. The [second part](read-lowerings.md) specifies the path migration, compiler changes, first shipped predicates and feature contributions. [Current query examples](read-rules.mjs) and [measured refusals](#what-the-recorder-accepts) show where the compiler needs help.
 
 ## Coverage
 
@@ -22,6 +22,7 @@ Each cell below counts candidate kind IDs for a representative portable path. `g
 | Portable path | Python | TS | Go | Java | Rust | C# preview |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `identifier` | 7 | 11g | 3 | 5 | 10 | 7 |
+| `identifier.simple` | — | — | — | — | — | — |
 | `identifier.qualified` | 6 | 6g | 1 | 2 | 3 | 2 |
 | `expression.member` | 1 | 1 | 1 | 5 | 1 | 2g |
 | `expression.call` | 1 | 5 | 2 | 6 | 2 | 5 |
@@ -38,9 +39,52 @@ Each cell below counts candidate kind IDs for a representative portable path. `g
 
 The census also flags IDs present in a read table but omitted by a generated selector. Review these as possible refinements. TypeScript has partial differences for access-qualified parameters and primitive types, Java for integral types. Python’s seven empty paths cover accessors, class methods and static methods including private forms. For example, [decorator claims](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/python/bindings.scm#L32-L35) and read-table fact 380 in container 339 exist, but [the generated selector](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/python/src/portable/query.ts#L389-L400) gives static and class methods no candidates. A rule applied after that filter cannot recover them. Use the enclosing occurrence to test the declared fact before discarding candidates. Do not infer static from a missing parameter.
 
-## What can run today
+## What the recorder accepts
 
-The ordinary query engine accepts portable kinds. See the [query spec](../../specs/2026-12-25-queries-design.md#5-portable-paths) and [portable API](../../specs/2026-12-25-portable-api-design.md#1-the-engine). [ofTypeSteps](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/common/src/query.ts#L389-L397) selects candidate IDs and may invoke a JS guard. [View.ofType](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/query.ts#L253-L280) retains the narrowed grammar node type. [The recorder](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/common/src/query.ts#L959-L968) then consults the grammar’s slot table. A shared kind selector alone does not establish a portable predicate surface. The portable API’s eager structures remain a useful reference for comparisons. A live query should not project the entire file.
+[The five example functions](read-rules.mjs) use the current public query API. These two queries run through the same `ofType` and `where` methods as a grammar query. The first predicate can be reused unchanged wherever every selected kind supplies a text-comparable `name`. The second is specific to the Python parameter structure.
+
+```js
+import python from '@sittir/python';
+
+const py = await python.createEngine();
+const root = py.parse('from pkg.f import x\ndef yes(x: T): pass\ndef no(x: U, y: T): pass\n');
+const nodes = root.$query().$descendants;
+const named = name => node => node.name.eq(name);
+
+const qualified = nodes.ofType(py.kinds.portable.identifier.qualified).where(named('f'));
+const definitions = nodes.ofType(py.kinds.FunctionDefinition)
+  .where(f => f.parameters.some(p => p.name.eq('x').and(p.type.eq('T'))));
+
+const firstQualified = qualified.find();
+const matchingDefinitions = [...definitions];
+```
+
+The second query should return only `yes`. In `no`, the required name and type occur on different parameters. In the call example, the Python recorder reaches an argument list and then its entries through `c.arguments.some(list => list.arguments.count().eq(1))`. Counting the outer slot alone can count a wrapper.
+
+[The recorder check](recorder-check.mjs) ran the same three predicates against the generated selectors and slot tables from each grammar using the [common recorder](https://github.com/refactory-lang/sittir/blob/31a47689ac3e9adf31b4f61f9e4a5b431945fa56/packages/common/src/query.ts#L389-L415). **12 of 18 combinations recorded a plan.** Each number below is the first kind ID that refused that predicate. These are measured recording outcomes on an empty walk. Successful recording establishes neither native execution nor equivalent results.
+
+| Portable selection and predicate | Python | TS | Go | Java | Rust | C# preview |
+| --- | --- | --- | --- | --- | --- | --- |
+| `identifier.qualified` · `q => q.name.eq('f')` | Yes | 348 | Yes | Yes | Yes | Yes |
+| `expression.member` · `m => m.property.eq('f')` | Yes | Yes | Yes | 313 | Yes | 577 |
+| `expression.call` · `c => c.callee.eq('f')` | Yes | 199 | Yes | Yes | 276 | 312 |
+
+### Six recording failures
+
+The fix for each is to honor the portable claim at the selected occurrence. No grammar getter needs to be renamed. A path with a missing role and a binding with an unimplemented read need different outcomes.
+
+| Selection | First refusal | Concrete fix |
+| --- | --- | --- |
+| [TS qualified](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/typescript/bindings.scm#L540-L541) | `TypeQueryMemberExpression` 348 | Under the dot claim, project `object` to `qualifier` and `property` to `name`. Keep the guard. |
+| [Java member](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/java/bindings.scm#L322-L328) | `QualifiedSuperConstructor` 313 | Read the declared constructor token as `property`. Handle the `super` and `this` field captures for 320 and 321 too. Keep those token reads separate from ordinary method names. |
+| [C# member](https://github.com/refactory-lang/sittir/blob/897176e6316b254430e4028357494e7a1d649023/packages/csharp/bindings.scm#L867-L870) | `ConditionalAccessExpressionMember` 577 | Follow the nested member binding to its name for `property`. Preserve the optional chain and object. |
+| [TS call](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/typescript/bindings.scm#L462) | `Import` 199 | The import refinement has no ordinary callee. A positive callee test fails on that arm. Other arms remain searchable. |
+| [Rust call](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/rust/bindings.scm#L483-L489) | `CallExpression` 276 | Bind `function` to `callee` or take the inner function for the winning generic branch. Keep the separate type arguments. |
+| [C# call](https://github.com/refactory-lang/sittir/blob/897176e6316b254430e4028357494e7a1d649023/packages/csharp/bindings.scm#L290-L292) | `ConstructorInitializer` 312 | The initializer captures `operator` as callee. [Invocation 427](https://github.com/refactory-lang/sittir/blob/897176e6316b254430e4028357494e7a1d649023/packages/csharp/bindings.scm#L858-L862) captures `function`. Inferred construction 455 has no written callee. Exclude constructors from ordinary named calls. |
+
+### Where the path is lost
+
+The ordinary query engine accepts portable kinds. See the [query spec](../../specs/2026-12-25-queries-design.md#5-portable-paths) and [portable API](../../specs/2026-12-25-portable-api-design.md#1-the-engine). [ofTypeSteps](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/common/src/query.ts#L389-L397) selects candidate IDs and may invoke a JS guard. [View.ofType](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/query.ts#L253-L280) retains the narrowed grammar node type. [The recorder](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/common/src/query.ts#L959-L968) then consults the grammar’s slot table. A shared kind selector alone does not establish a portable predicate surface. The portable API’s eager structures remain a useful reference for comparisons. A live query can work directly on the matched occurrences.
 
 | Portable request | Binding evidence | Native slot evidence | Where to fix |
 | --- | --- | --- | --- |
@@ -101,51 +145,18 @@ For [generic instantiation](https://github.com/refactory-lang/sittir/blob/0ffdba
 
 ## Proposed shipped read lowerings
 
-**A read lowering is a handwritten function from a portable predicate to another portable predicate.** Author it against the [feature contract](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/map.ts) and register it with the vocabulary feature that supplies its facts. Keep the grammar, builder, renderer and live node handle out of its inputs. The initial set depends only on base vocabulary. A feature adds cases through its declared contract. A rule used by just one grammar still needs a structural feature or belongs in bindings.
-
-1. Record the predicate once against canonical portable roles with its required features. An ordinary grammar query keeps its existing accessor names. Preserve its concrete node results.
-2. Expand selected read rules before resolving grammar slots. Express each alternative with a path guard and its own slot tests. Retain the difference between an exact path and a family. Check the emitted plan against the feature contract, reject cycles and conflicting definitions, and share repeated subexpressions. Preserve OR grouping under negation and same-item scope under quantifiers.
-3. Specialize the resulting portable plan using generated binding facts for each grammar. A missing optional arm contributes no positive match. Reject an unknown role or unsatisfied required feature at the contract boundary. A known absent slot fails a positive test, unlike an available empty list with count zero. A necessary enclosing fact that cannot yet be evaluated is unsupported. Do not turn that into a false answer.
-4. Evaluate over the original occurrences. A predicate retains the input occurrence and its edit location. A projection can expose an actual destination only if there is a source occurrence. Compare derived scalars as values without inventing a node. Preserve the caller's existing navigation, ordering and window semantics.
-
-### Initial shipment
-
-| Proposed read | Expansion | Guardrail |
-| --- | --- | --- |
-| Terminal identifier equals f | A simple identifier's value, the terminal identifier in a qualified name's `name`, or the identifier in a member's `property` | Only on an identifier-bearing arm. Keep the full callee, receiver, qualifier and exact text unchanged. |
-| Ordinary call named f | Test the terminal identifier on the call's callee. Include ordinary member calls and qualified names in base callee position. | Do not use the broad call family alone. Constructor, macro, template, nested call or computed access needs its own contract. |
-| Parameter named x | Inside a parameter list, accept the bare identifier or an identifier-valued parameter name | Keep a paired type test inside the same `some`. Never add a global self-as-name slot. |
-
-These are opt-in questions. Existing `eq`, `ofType`, `count` and raw getters keep their current meanings. A qualified name with no qualifier can answer the terminal question. A query for qualification itself must still prove the qualifier exists.
-
-### Feature contributions and holds
-
-| Owner | Add when its portable facts exist | Keep separate |
-| --- | --- | --- |
-| Qualified calls, proposed | Opt in the exact `expression.call.qualified` refinement once it is owned by a structural feature. The terminal read already handles `identifier.qualified`. | [The refinement today](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/features/rust-expressions/expression.ts#L16-L20) lives under a language feature. Keep its name out of the base rule. |
-| Methods | A callable-definition predicate can union explicitly supported functions and methods, deduplicating by occurrence. Static and class predicates use the declared paths. | Resolving a decorator or classifying enclosing context stays with the binding and evaluator. |
-| [Generic signatures](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/features/parametric-polymorphism/generic-signatures/expression.ts) and type annotations | Extend terminal reads through a proven instantiation in member position. Add generic type name plus written argument count on the ordinary instantiation arm. | Preserve specialized nullable meanings, type arguments, holes and non-type entries. |
-| Grouped parameter declarations, proposed | Add `names.some(...)` inside the same parameter when that capability is declared. | Move the portable fact out of a language-specific feature before shipping. Logical arity and pattern bindings need distinct decisions. |
-| Modules and import subfeatures | Follow the exact [from-import](https://github.com/refactory-lang/sittir/blob/0ffdba7030c0a9e023c5c0dbcd306fbc78e2d686/packages/types/src/vocabulary/features/modules/from-imports/statement.ts) module, named source or namespace specifier. Offer a same-specifier alias test only when the feature declares that role. | Defer a unified import-source read until it specifies cardinality, relative paths, wildcards and normalization. |
-| Async, visibility, static methods | Use direct feature facts. No extra rule is needed for an exact modifier or existing refinement. | Never approximate access domains or conflate a modifier with a method path. |
-
-Builder lowerings remain independent. No registry sharing, automatic reversal, synthesized defaults, emitted syntax or change to round trips follows from a read rule. Resolution of which symbol an expression denotes remains a separate semantic query.
-
-### Vocabulary work in order
-
-1. **Keep** `identifier` and `identifier.qualified`. Synonyms already canonicalize. Avoid making `name` mandatory on all identifiers or treating expression members as qualified identifiers. First prove the terminal read without touching serialized shapes.
-2. **Narrow** the parameter name role, currently `unknown`. Separate bare names, grouped names, destructuring and unnamed entries. Decide if a distinct binding-count read is wanted.
-3. **Specify** import role and cardinality before unifying sources. Keep explicit aliases distinct from inferred names. Verify a separate feature for shared capabilities before adding any general rule.
+[Read the design](read-lowerings.md) for the identifier hierarchy, exact binding fixes, handwritten rules and acceptance criteria. Start with identifier names, ordinary callee names, written arguments and parameter names. Add structural features for qualified calls and grouped parameters. Keep generic, method, import and type-specific contributions with their features. Ordinary grammar queries and builder lowerings remain independent.
 
 ## Reproduction and limits
 
-Run the files in this directory with Node 24. Pass the two checkout roots as arguments. The second is optional and supplies only the C# preview. Use the pinned revisions above to reproduce the counts.
+Use Node 24. From this directory, run the census on the two pinned source checkouts. The second argument is optional. The recorder check uses the built workspace containing this probe and optionally a built C# preview checkout. It imports the generated grammar modules, the actual query recorder and the repository's plan evaluator. It does not require a parse.
 
 ```sh
 node audit.mjs /path/to/master /path/to/csharp-preview
-node read-rules.mjs
+node --experimental-transform-types recorder-check.mjs /path/to/csharp-preview
+pnpm exec tsc --noEmit --strict --exactOptionalPropertyTypes --module nodenext --target esnext --skipLibCheck identifier-contract.ts
 ```
 
-The census reads checked-in generated source and JSON. The [executable sketches](read-rules.mjs) test 29 synthetic cases against portable predicate trees without importing a grammar. They use explicit tags so an untyped string cannot masquerade as an identifier. A real recorder can also admit compact text where the slot proves its identifier role. The sketch implements only the illustrated arms. It does not parse source, run native queries or propose public method names.
+The check recorded five Python queries and evaluated 35 cases on fixture subjects, including forwarded item paths, argument counts, exact and member calls, and same-parameter correlation. It also pinned the 18 recording outcomes above. The [type check](identifier-contract.ts) tests the proposed sibling relationship and exact leaf inputs in isolation. The production vocabulary has not been changed.
 
-Before release, run the same typed predicate unchanged against each supporting grammar, in both storages. Compare the recorded portable plan, guarded native result and independently labelled expected occurrences. Check direct, negative, same-item, missing-feature, overlapping-claim, empty-slot and enclosing-context cases. Preserve source routes and compare typed narrowing. Reject a fallback that materializes every candidate or silently invokes a builder.
+Run `node read-rules.mjs` separately in a built workspace with the native Python engine. Its source-level assertions are acceptance expectations. The measurements here used the recorder and generated tables with fixture walks and subjects. They do not include a native parser run, storage parity, a generated builder type check or a benchmark.
