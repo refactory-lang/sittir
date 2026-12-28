@@ -1764,10 +1764,7 @@ export class Arena {
 	/** The live pool entry of `text` in a string chunk builders append to, interned by its text alone: its length in bytes, a word, then its UTF-8 bytes, padded to a word and to two words at least. A new entry is placed live and held by none. */
 	entry(text: string): number {
 		const known = this.#pool.get(text);
-		if (known !== undefined) {
-			if (this.#liveEntry(known)) return known;
-			this.#pool.delete(text);
-		}
+		if (known !== undefined && this.#liveEntry(known)) return known;
 		const head = this.format.sourceEntry.headBytes;
 		const tail = this.#bytes.tail();
 		const inPlace = tail === undefined || text.length === 0 ? undefined : encodedInto(text, tail.data, tail.word + head);
