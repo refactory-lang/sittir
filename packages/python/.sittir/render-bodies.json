@@ -4646,8 +4646,8 @@
 	],
 	"suite_empty": [
 		{
-			"kind": "slot",
-			"name": "newline"
+			"kind": "tokenSeam",
+			"text": "\n"
 		}
 	],
 	"suite_inline": [

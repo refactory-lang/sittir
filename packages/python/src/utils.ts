@@ -532,7 +532,6 @@ export const querySlots: QuerySlots = Object.freeze({
 	307: [['withItems', 0, undefined, '_with_items']],
 	308: [['statements', 0, undefined, '_statements']],
 	309: [['block', 0, undefined, '_block']],
-	310: [['newline', 0, undefined, '_newline']],
 	311: [
 		['module', 0, undefined, '_module'],
 		['name', 1, undefined, '_name']
@@ -1182,12 +1181,11 @@ const kinds76: readonly number[] = [
 	1, 63, 69, 70, 71, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 149, 187, 211, 212, 213, 214, 217,
 	218, 221, 223, 224, 225, 227, 236, 237, 238, 239, 241, 242, 243, 244, 245, 249, 250, 251, 260, 302, 303, 304
 ];
-const kinds77: readonly number[] = [122];
-const kinds78: readonly number[] = [25, 60, 114, 115, 116, 117, 118, 119, 120, 215, 216];
-const kinds79: readonly number[] = [1, 188];
-const kinds80: readonly number[] = [1, 202, 203, 224, 225, 334];
-const kinds81: readonly number[] = [136, 157, 160, 163, 164, 165, 168, 180, 335, 339, 380];
-const kinds82: readonly number[] = [180, 335, 380];
+const kinds77: readonly number[] = [25, 60, 114, 115, 116, 117, 118, 119, 120, 215, 216];
+const kinds78: readonly number[] = [1, 188];
+const kinds79: readonly number[] = [1, 202, 203, 224, 225, 334];
+const kinds80: readonly number[] = [136, 157, 160, 163, 164, 165, 168, 180, 335, 339, 380];
+const kinds81: readonly number[] = [180, 335, 380];
 export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 	switch (kind) {
 		case 134:
@@ -2210,13 +2208,6 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				default:
 					return [];
 			}
-		case 310:
-			switch (slot) {
-				case 'newline':
-					return kinds77;
-				default:
-					return [];
-			}
 		case 311:
 			switch (slot) {
 				case 'module':
@@ -2229,7 +2220,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 		case 312:
 			switch (slot) {
 				case 'operators':
-					return kinds78;
+					return kinds77;
 				case 'primaryExpression':
 					return kinds46;
 				default:
@@ -2266,14 +2257,14 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 		case 326:
 			switch (slot) {
 				case 'path':
-					return kinds79;
+					return kinds78;
 				default:
 					return [];
 			}
 		case 327:
 			switch (slot) {
 				case 'path':
-					return kinds79;
+					return kinds78;
 				case 'arguments':
 					return kinds30;
 				default:
@@ -2302,7 +2293,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 		case 334:
 			switch (slot) {
 				case 'pattern':
-					return kinds80;
+					return kinds79;
 				default:
 					return [];
 			}
@@ -2322,14 +2313,14 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 		case 337:
 			switch (slot) {
 				case 'statements':
-					return kinds81;
+					return kinds80;
 				default:
 					return [];
 			}
 		case 338:
 			switch (slot) {
 				case 'blockClassDeclaration':
-					return kinds81;
+					return kinds80;
 				default:
 					return [];
 			}
@@ -2338,7 +2329,7 @@ export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
 				case 'decorators':
 					return kinds31;
 				case 'definition':
-					return kinds82;
+					return kinds81;
 				default:
 					return [];
 			}
@@ -4437,13 +4428,7 @@ export const structure: StructureTable = Object.freeze({
 		],
 		config: ['block']
 	},
-	310: {
-		kind: 'suite_empty',
-		required: [['_newline', 'newline']],
-		single: [['_newline', 'SuiteEmpty.newline']],
-		kindIds: [['_newline', 'SuiteEmpty.newline', [122]]],
-		config: ['newline']
-	},
+	310: { kind: 'suite_empty', config: [] },
 	311: {
 		kind: 'namespace_import_declaration',
 		required: [

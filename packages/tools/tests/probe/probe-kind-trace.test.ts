@@ -4,7 +4,7 @@ import { probeTrace, resolveNativeTraceUntypedNode } from '../../src/probe/kind.
 
 afterAll(disposeNativeEngines);
 
-const accessorOf = slotAccessorOf({ 1: [['value', 0, undefined, '_value'], ['items', 1, undefined, '_items'], ['statements', 2, undefined, '_statements']] }, { listSeparators: {} }, (id) => (id === 1 ? 'node' : 'leaf'));
+const accessorOf = slotAccessorOf({ 1: [['value', 0, undefined, '_value'], ['items', 1, undefined, '_items'], ['statements', 2, undefined, '_statements']] }, { factoryShapes: {}, listSeparators: {} }, (id) => (id === 1 ? 'node' : 'leaf'));
 
 function leaf(kind: number, text: string): TypedNode {
 	return { $type: kind, $text: text };
@@ -98,5 +98,14 @@ describe('probe-kind native trace helpers', () => {
 			shallow: expect.objectContaining({ rendered: '(x for x in y)' }),
 			deep: expect.objectContaining({ rendered: '(x for x in y)' })
 		});
+	});
+
+	it("writes an empty body's line break from its template, in the copy of the kind and in that of the module", async () => {
+		const source = 'while a:\nb\n';
+		const { trace } = await probeTrace('python', source, { kind: 'suite_empty', engine: 'native' });
+		expect(trace.native).toMatchObject({ deep: expect.objectContaining({ rendered: '\n' }) });
+
+		const { trace: whole } = await probeTrace('python', source, { engine: 'native' });
+		expect(whole.native).toMatchObject({ deep: expect.objectContaining({ rendered: source }) });
 	});
 });

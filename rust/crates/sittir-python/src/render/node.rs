@@ -29767,16 +29767,11 @@ fn prepare_suite_block<N: SuiteBlockPrepare + ?Sized>(node: &mut N, overlay: &mu
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::SUITE_EMPTY, words = 3, order = [newline], edges =([slot(newline)], [slot(newline)]), fields = SuiteEmptyFields, prepare = SuiteEmptyPrepare, view = SuiteEmptyNodeRecord, prepare_fn = prepare_suite_empty)]
+#[node(kind = kind::SUITE_EMPTY, layout = [kind::_NEWLINE], words = 2, order = [], edges =([token(kind::_NEWLINE)], [token(kind::_NEWLINE)]), fields = SuiteEmptyFields, prepare = SuiteEmptyPrepare, view = SuiteEmptyNodeRecord, prepare_fn = prepare_suite_empty)]
 pub struct SuiteEmptyNode {
     #[wire(key = "$_layout")]
     #[layout]
     pub layout: Option<Box<NodeLayout>>,
-    #[height]
-    height: u16,
-    #[wire(key = "_newline")]
-    #[slot(word = 2)]
-    pub newline: ::sittir_core::SlotValue<NewlineNode>,
 }
 
 impl ::sittir_core::view::KindOf for SuiteEmptyNode {
@@ -29841,7 +29836,6 @@ impl ::sittir_core::prepare::Prepare for SuiteEmptyNode {
 fn prepare_suite_empty<N: SuiteEmptyPrepare + ?Sized>(node: &mut N, overlay: &mut N::Overlay, ctx: &::sittir_core::prepare::RenderContext<'_>) -> Result<(), ::sittir_core::render::RenderError> {
     let mut parts = node.prepare_parts();
     ::sittir_core::prepare::LayoutTarget::prepare(&mut parts.layout, overlay, ctx)?;
-    ::sittir_core::prepare::SlotTarget::prepare(&mut parts.newline, overlay, ctx)?;
     Ok(())
 }
 
@@ -40047,8 +40041,7 @@ fn render_suite_block<N: SuiteBlockFields + ?Sized>(node: &N, w: &mut dyn ::sitt
 }
 
 fn render_suite_empty<N: SuiteEmptyFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    let newline = node.newline();
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_newline", ::sittir_core::types::ItemIndex(0), w, |w| newline.render(w))?;
+    w.seam(::sittir_core::layout_kinds::LayoutKinds::NEWLINE);
     Ok(())
 }
 
@@ -43884,7 +43877,7 @@ const _: () = assert!(::core::mem::size_of::<SuiteBlockNode>() == 64, "SuiteBloc
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SuiteClassDefinitionNode>() == 72, "SuiteClassDefinitionNode is not the 72 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<SuiteEmptyNode>() == 56, "SuiteEmptyNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<SuiteEmptyNode>() == 8, "SuiteEmptyNode is not the 8 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<SuiteInlineNode>() == 64, "SuiteInlineNode is not the 64 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

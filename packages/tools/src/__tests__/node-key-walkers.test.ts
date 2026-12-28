@@ -3,7 +3,7 @@ import { materialize, slotAccessorOf } from '../validate/common.ts';
 import { collectChildren } from '../exercise/walk.ts';
 
 const LIST_ITEMS = Symbol('items');
-const accessorOf = slotAccessorOf({ 7: [['body', 0, undefined, '_body']] }, { listSeparators: {} }, (id) => (id === 7 ? 'owner' : id === 3 ? 'leaf' : undefined));
+const accessorOf = slotAccessorOf({ 7: [['body', 0, undefined, '_body']] }, { factoryShapes: {}, listSeparators: {} }, (id) => (id === 7 ? 'owner' : id === 3 ? 'leaf' : undefined));
 
 const leaf = (text: string) => ({
 	$type: 3,

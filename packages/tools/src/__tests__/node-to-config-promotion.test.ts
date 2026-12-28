@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { nodeToConfig, type SlotAccessorOf, disposeNativeEngines } from '../validate/common.ts';
 
-const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false });
+const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 import { validateFactoryStorage } from '../validate/factory-storage.ts';
 
 afterAll(disposeNativeEngines);
