@@ -104,12 +104,15 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | `n.slot.eq('x')`, `n.slot.match(/p/)` | some item of the slot has that text, or matches |
 | `n.slot.eq(true)`, `n.slot.eq(false)` | the keyword is there, or isn't |
 | `n.is('async')`, `n.slot.is('async')` | the node, or some item of the slot, has that modifier |
-| `n.slot.some()`, `n.slot.some(p => …)` | the slot has an item; it has one item for which all of this holds. *Not built* |
+| `n.slot.some()`, `n.slot.some(p => …)` | the slot has an item; it has one item for which all of this holds |
 | `n.slot.at(i).eq('x')`, `n.slot.at(i).match(/p/)` | the item at that place passes, counted as an array counts: `at(-1)` is the last. A place past either end fails |
 | `n.slot.count().eq(2)`, `.lt`, `.lte`, `.gt`, `.gte` | the slot has that many items |
 | `a.and(b)`, `a.or(b)`, `a.not()` | both, one, or not |
 
 - **Two tests can be met by two items.** `n.ps.some(a).and(n.ps.some(b))` holds when one parameter meets `a` and another `b`. `n.ps.some(p => a(p).and(b(p)))` asks for one that meets both. `not` turns the finished condition round.
+- **Inside `some`, `p` can be any kind the slot holds.** `p.name` is allowed when at least one of those kinds has a `name`, and an item of another kind doesn't match (the user, 2026-12-27: "Test fails on those kinds"). A python parameter can be nine kinds, and three have a `name`; without the rule the example above would be refused. A name none of them has is still an error, and so is asking one item for slots that no one kind has together, as in `some(p => p.name.eq('x').and(p.pattern.eq('x')))`. `where` over several kinds still takes only the slots they all have. `p.is('async')` follows the same rule, as `n.slot.is('async')` does.
+- **A condition inside `some` is about the kinds that have the slots it reads** (the user, 2026-12-27: "Skip it"). `p.name.eq('x')` is about the kinds with a `name`, `a.and(b)` about those of both sides, `a.or(b)` about those of either, and `a.not()` about the same ones as `a`. So `some(p => p.name.eq('x').not())` asks for a parameter that has a name other than `x`, and `def f(y)`, whose plain `y` has no `name`, doesn't match.
+- **`where` differs on purpose.** There a missing slot fails every test and `not` around it holds, as [below](#keywords-and-slots-a-form-doesnt-have). A `where` callback can only name slots that all its kinds have, so the difference shows only on a form without the slot. Letting `where` narrow its nodes the same way is a step of its own, because it would also narrow their type.
 - **A place and a count are whole numbers,** and a count is never negative. Anything else is refused when the view is made.
 - **The whole text** can be asked of a kind that has `$text()`. A text made of parts is asked by its parts, and the refusal names them: typescript's `#p` by `n.content.eq('p')`, rust's `'a` by `n.name.eq('a')`.
 - **Texts are compared as they are written.** Nothing is cut off, decoded or folded.

@@ -5,6 +5,8 @@ import { innerRegions, whitespaceTrivia, type InnerSideCtx } from '../compiler/m
 import { expandToConcreteParseKinds, type WireRoutes } from './shared.ts';
 import { AssembledSupertype, isMultiple, spelledReadOf, storageNodeOf, valueParseKindsOf, valueParseLabelsOf, type AssembledNode, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
+import { findKindEntry, type KindEnumEntry } from '../compiler/model/kind-discriminant.ts';
+import { membershipKindsOf } from './membership.ts';
 import { chainStepsOf } from '../compiler/model/wrapper-chain.ts';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import { grammarTypeMapName } from './engine.ts';
@@ -18,6 +20,7 @@ import { keywordPresenceKind, keywordPresenceStorage } from '../compiler/model/f
 
 export interface EmitClientUtilsConfig extends InnerSideCtx {
 	grammar: string;
+	kindEntries: readonly KindEnumEntry[];
 	triviaKinds?: string[];
 	structure?: ReadonlyMap<number, StructureRow>;
 }
@@ -35,7 +38,7 @@ export function utilsEmitInput(config: EmitClientUtilsConfig): UtilsEmitInput {
 			namedUnits: namedUnitKindIds(config.nodeMap),
 			...(whitespace === undefined ? {} : { whitespace: { run: { source: whitespace.run.source, flags: whitespace.run.flags }, kindIdByText: [...whitespace.kindIdByText] } })
 		},
-		querySlots: [...querySlotRows(config.nodeMap)],
+		querySlots: [...querySlotRows(config.nodeMap, config.kindEntries)],
 		structure: [...(config.structure ?? new Map())].sort(([a], [b]) => a - b)
 	};
 }
@@ -59,7 +62,24 @@ function throughOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: N
 	return { through: { steps, items: list < 0 ? steps.length : list } };
 }
 
-export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly QuerySlotInput[]> {
+export function heldTypesOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly number[] {
+	const held = membershipKindsOf(valueParseKindsOf(chainStepsOf(holder, slot, nodeMap).at(-1)?.slot ?? slot), nodeMap);
+	const idOf = (kind: string): number => {
+		const id = findKindEntry(kindEntries, kind)?.id;
+		if (id === undefined) throw new Error(`client-utils: ${kind}, which ${holder.kind}'s slot ${slot.name} holds, has no kind id, so a condition on the slot's items cannot test it`);
+		return id;
+	};
+	return [...new Set(held.map(idOf))].sort((a, b) => a - b);
+}
+
+const withoutHeld = ({ held: _, ...slot }: QuerySlotInput): QuerySlotInput => slot;
+
+function holdingBoth(slot: QuerySlotInput, other: QuerySlotInput): QuerySlotInput {
+	const held = [...new Set([...(slot.held ?? []), ...(other.held ?? [])])].sort((a, b) => a - b);
+	return held.length === 0 ? slot : { ...slot, held };
+}
+
+export function querySlotRows(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): ReadonlyMap<number, readonly QuerySlotInput[]> {
 	const rows = new Map<number, readonly QuerySlotInput[]>();
 	const collector = new EmitCollector('');
 	for (const node of nodeMap.nodes.values()) {
@@ -89,6 +109,7 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 						message: `${node.kind}'s slot ${slot.name} repeats ${JSON.stringify(keyword?.text)}, which has no kind id, so a query cannot give its keywords one by one`
 					});
 				const storageKey = storageKeyOf(slot.storageName);
+				const held = keyword === undefined ? heldTypesOf(node, slot, nodeMap, kindEntries) : [];
 				const spellings = spelledReadOf(slot)?.spellings;
 				return {
 					accessor: slot.propertyName,
@@ -98,14 +119,15 @@ export function querySlotRows(nodeMap: NodeMap): ReadonlyMap<number, readonly Qu
 					...(keywordKind === undefined ? {} : { keywordKind }),
 					...(hasBlankArm(slot) ? { blank: true as const } : {}),
 					...(spellings === undefined ? {} : { spellings }),
+					...(held.length === 0 ? {} : { held }),
 					...throughOf(node, slot, nodeMap)
 				};
 			});
 			const claimed = rows.get(kindId);
-			if (claimed !== undefined && JSON.stringify(claimed) !== JSON.stringify(row)) {
+			if (claimed !== undefined && JSON.stringify(claimed.map(withoutHeld)) !== JSON.stringify(row.map(withoutHeld))) {
 				throw new Error(`client-utils: kind id ${kindId} ('${node.kind}') has two slot tables`);
 			}
-			rows.set(kindId, row);
+			rows.set(kindId, claimed === undefined ? row : row.map((slot, i) => holdingBoth(slot, claimed[i]!)));
 		});
 	}
 	collector.assertClear();
