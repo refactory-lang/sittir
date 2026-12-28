@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { languageByName } from '../src/languages.ts';
-import { requireNodeModel } from '../src/validate/common.ts';
+import { loadNodeModel } from '../src/validate/common.ts';
 
 const GRAMMARS = ['rust', 'typescript', 'python', 'java', 'csharp', 'go', 'regex', 'scm'] as const;
 
@@ -21,8 +21,9 @@ const PRINTED_WITHOUT_SLOTS: { readonly [grammar: string]: readonly (readonly [k
 describe.each(GRAMMARS)('%s', (grammar) => {
 	it.each(['object', 'arena'] as const)('prints an opaque token of each kind with an interior, in %s storage', async (nodeStorage) => {
 		using engine = (await createEngine(await languageByName(grammar), { nodeStorage })) as any;
-		const { tokenInteriors } = await requireNodeModel(grammar);
+		const { tokenInteriors } = await loadNodeModel(grammar);
 		const kinds = Object.values(engine.kinds as Record<string, number>).filter((kind) => engine.trivia.kindName(kind) in tokenInteriors);
+		expect(kinds, 'the node model has the kinds with an interior').not.toHaveLength(0);
 		expect(kinds).toHaveLength(Object.keys(tokenInteriors).length);
 		const printed = kinds.map((kind) => [engine.trivia.kindName(kind), String(engine.render({ $type: kind, $verbatim: '~~' })).trimEnd()]);
 		expect(printed.filter(([, text]) => text !== '~~')).toEqual([]);
