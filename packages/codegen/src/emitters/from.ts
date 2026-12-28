@@ -9,7 +9,7 @@ import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import type { AuthoredCompound } from '../compiler/model/node-map.ts';
 import type { FullForm } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
-import { isBuilderTextLeaf } from '../compiler/model/node-map.ts';
+import { isNonEmpty, isBuilderTextLeaf } from '../compiler/model/node-map.ts';
 import { bareNumberShape, interiorSlotGuards, numberInputTest, numberInputType, numberTextArgs, looseRefusal, numericInputRefusal } from './interior.ts';
 import { bareInteriorText, numericLeafShape, numericSlotShape, type NumberShape } from '../compiler/model/interior.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
@@ -29,7 +29,7 @@ import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { fromBareInput, transparentWrapperContentSlot } from '../compiler/model/shared.ts';
 import { registeredSlots } from '../compiler/model/shared.ts';
 import { classifyFactoryShape, resolveSingleFieldFactorySlot, lexedContentSlot, classifyFromEmission } from '../compiler/model/shared.ts';
-import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf } from './factories.ts';
+import { admitStatement, heldArgumentsType, heldNodeCast, childElementType, foldBuiltType, listHasOptions, separatedListSurface, spellingTypeOf, listOptionKeys, spellingKeysOf, storedSlotType } from './factories.ts';
 import { hoistedListKind, holdsOwnKind, nestsInArray } from '../compiler/model/held-lists.ts';
 import { listSpreadTarget } from '../compiler/model/factories.ts';
 import { defaultFormOf, pinnedPropertiesOf } from '../compiler/model/refine-forms.ts';
@@ -41,7 +41,7 @@ import { keywordPresenceKind } from '../compiler/model/field-storage.ts';
 import { siblingLeads } from '../compiler/model/spelled-trivia.ts';
 import type { TriviaSibling } from '../compiler/model/spelled-trivia.ts';
 import { directSlotOf, slotResolverKinds } from '../compiler/model/from.ts';
-import { SlotFunctions, type Words } from './slot-functions.ts';
+import { SlotFunctions, storedSlotOf, type Words } from './slot-functions.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import type { CoerceEmitInput } from './inputs/coerce.ts';
 
@@ -542,10 +542,10 @@ function emitBranchFrom(
 				}
 				body.push(`  if (_child !== undefined && isNodeOfKind(_child, ${kindDiscriminantCheck(forwardedTarget.kind, kindEntries, nodeMap)}) && options[0] !== undefined) throw new TypeError('${typeName}: a built node carries its own options; pass them when the node is built');`);
 			}
-			const forwardedChild = forwardedTarget === undefined ? '' : `(options[0] === undefined ? ${slotValue('_child', soleField, slotLabel(node, soleField), functions)} : ${functions.withOptions(forwardedTarget.kind, '_child', 'options[0]')})`;
+			const forwardedChild = forwardedTarget === undefined ? '' : `(options[0] === undefined ? ${slotValue('_child', soleField, placeOf(node, soleField), functions)} : ${functions.withOptions(forwardedTarget.kind, '_child', 'options[0]')})`;
 			const resolved =
 				forwardedTarget === undefined
-					? slotValue(numeric ? '_value' : givenWhereOnlyTheListStands(inputExpr, hoistedListAt(node, soleField, nodeMap), nodeMap, kindEntries), soleField, slotLabel(node, soleField), functions)
+					? slotValue(numeric ? '_value' : givenWhereOnlyTheListStands(inputExpr, hoistedListAt(node, soleField, nodeMap), nodeMap, kindEntries), soleField, placeOf(node, soleField), functions)
 					: isRequired(soleField)
 						? forwardedChild
 						: `(_child === undefined ? undefined : ${forwardedChild})`;
@@ -944,27 +944,38 @@ function eachOf(value: string, one: string, where: string, takesList: string | u
 	return `_each(${[value, one, where, ...(takesList === undefined ? [] : [takesList])].join(', ')})`;
 }
 
-const slotLabel = (owner: { readonly typeName: string }, slot: AssembledNonterminal): string => asciiJson(`${owner.typeName}.${slot.propertyName}`);
+interface SlotPlace {
+	readonly owner: string;
+	readonly where: string;
+	readonly asserts: boolean;
+}
 
-function slotValue(value: string, slot: AssembledNonterminal, where: string, functions: SlotFunctions, { many = isMultiple(slot), presence = true, wrapsLone = false }: ResolvedAs = {}): string {
+const placeOf = (owner: { readonly typeName: string }, slot: AssembledNonterminal): SlotPlace => ({ owner: owner.typeName, where: asciiJson(`${owner.typeName}.${slot.propertyName}`), asserts: true });
+
+function slotValue(value: string, slot: AssembledNonterminal, { owner, where, asserts }: SlotPlace, functions: SlotFunctions, { many = isMultiple(slot), presence = true, wrapsLone = false }: ResolvedAs = {}): string {
 	const held = presence ? keywordPresenceKind(slot, functions.nodeMap) : null;
 	if (held !== null) return held === 'boolean' ? `(typeof ${value} === 'string' ? true : ${value})` : value;
-	const { name, absent } = functions.slot(slot, wrapsLone);
-	if (!many) return `${name}(${value}, ${where})`;
+	const { name, absent } = functions.slot(slot, owner, wrapsLone);
+	const stored = `Admit<${storedSlotType(slot, owner)}>`;
+	const stated = !asserts || functions.states(name, slot);
+	const asStored = (call: string, holds: boolean): string => (holds ? call : `(${call} as ${stored})`);
+	if (!many) return asStored(`${name}(${value}, ${where})`, stated);
 	const each = eachOf(value, name, where, functions.listTest(slot));
-	return absent === 'undefined' ? `listStorage<any>(${each})` : each;
+	if (absent !== 'undefined') return asStored(each, stated && !(asserts && isNonEmpty(slot)));
+	return asserts ? `listStorage<${stored}>(${asStored(each, false)})` : `listStorage(${each})`;
 }
 
 function soleInputSlot(node: FormChildForFrom | AssembledAlias<FormChildForFrom>, nodeMap: NodeMap): AssembledNonterminal | undefined {
 	return fromBareInput(node, nodeMap) === 'value' ? resolveSingleFieldFactorySlot(node, nodeMap) : undefined;
 }
 
-export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, where = slotLabel(owner, slot)): string {
+export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, place = placeOf(owner, slot)): string {
 	const { nodeMap } = functions;
+	const { asserts } = place;
 	const alone = slot === soleInputSlot(owner, nodeMap);
 	const chain = alone ? undefined : wrapperChainOfSlot(nodeMap, slot);
 	const listed = hoistedListAt(owner, slot, nodeMap);
-	const body = slotValue(givenWhereOnlyTheListStands(value, listed, nodeMap, kindEntries), slot, where, functions, { wrapsLone: !alone && listed !== undefined });
+	const body = slotValue(givenWhereOnlyTheListStands(value, listed, nodeMap, kindEntries), slot, place, functions, { wrapsLone: !alone && listed !== undefined });
 	const emptyDefault = hoistedSlotDefault(slot, nodeMap, kindEntries);
 	const orDefault = (built: string): string => (emptyDefault ? `${built} ?? ${emptyDefault}` : built);
 	if (chain !== undefined) {
@@ -973,14 +984,15 @@ export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChild
 		const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
 		const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
 		const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
-		return orDefault(`(_hasItems(${value}) ? ${items} : ${body})`);
+		const stored = !asserts || functions.storedText(slot) === (listed.wrappers[0] ?? listed.kind).typeName ? items : `(${items} as Admit<${storedSlotType(slot, owner.typeName)}>)`;
+		return orDefault(`(_hasItems(${value}) ? ${stored} : ${body})`);
 	}
 	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
 	return orDefault(shape === undefined ? body : `(${numberInputTest(value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);
 }
 
-function childFromInput(owner: { readonly typeName: string }, { slot, multiple }: Pick<SoleSlotFacts, 'slot' | 'multiple'>, value: string, functions: SlotFunctions, where = slotLabel(owner, slot)): string | undefined {
-	return resolvesLooseInput(slot, functions.nodeMap) ? slotValue(value, slot, where, functions, { many: multiple, presence: false }) : undefined;
+function childFromInput(owner: { readonly typeName: string }, { slot, multiple }: Pick<SoleSlotFacts, 'slot' | 'multiple'>, value: string, functions: SlotFunctions, place = placeOf(owner, slot)): string | undefined {
+	return resolvesLooseInput(slot, functions.nodeMap) ? slotValue(value, slot, place, functions, { many: multiple, presence: false }) : undefined;
 }
 
 function listItemSlot(owner: AssembledList | AssembledAlias<AssembledList>, kindEntries: readonly KindEnumEntry[], nodeMap: NodeMap): { readonly wrapper: string | undefined; readonly slot: AssembledNonterminal } {
@@ -989,20 +1001,24 @@ function listItemSlot(owner: AssembledList | AssembledAlias<AssembledList>, kind
 	return { wrapper, slot: (wrapper === undefined ? undefined : transparentWrapperContentSlot(wrapper, nodeMap)) ?? held };
 }
 
-function itemsFromInput(owner: AssembledList | AssembledAlias<AssembledList>, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, where = slotLabel(owner, canonicalSeparatedListField(storageNodeOf(owner)))): string | undefined {
+function itemsFromInput(owner: AssembledList | AssembledAlias<AssembledList>, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions, place = placeOf(owner, canonicalSeparatedListField(storageNodeOf(owner)))): string | undefined {
 	const { nodeMap } = functions;
 	const { wrapper, slot } = listItemSlot(owner, kindEntries, nodeMap);
-	const element = functions.element(owner.kind, wrapper, slot, resolvesLooseInput(slot, nodeMap));
-	return element === undefined ? undefined : eachOf(value, element, where, functions.listTest(slot));
+	const held = canonicalSeparatedListField(storageNodeOf(owner));
+	const element = functions.element(owner.kind, wrapper, slot, resolvesLooseInput(slot, nodeMap), storedSlotOf(held, owner.typeName));
+	if (element === undefined) return undefined;
+	const each = eachOf(value, element, place.where, functions.listTest(slot));
+	return place.asserts && storageNodeOf(owner).nonEmpty ? `(${each} as Admit<${storedSlotType(held, owner.typeName)}>)` : each;
 }
 
 function slotsFromInput(node: SlottedForFrom, value: string, where: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): readonly (readonly [slot: string, built: string])[] {
 	const { nodeMap } = functions;
+	const place: SlotPlace = { owner: node.typeName, where, asserts: false };
 	const answered = (slot: AssembledNonterminal, built: string | undefined): readonly (readonly [string, string])[] => (built === undefined ? [] : [[slot.propertyName, built]]);
-	if (isListForFrom(node)) return answered(canonicalSeparatedListField(storageNodeOf(node)), itemsFromInput(node, value, kindEntries, functions, where));
-	if (!fromEmitsChildrenCoercer(node, nodeMap)) return storageNodeOf(node).configSlots.flatMap((slot) => answered(slot, slotFromInput(node, slot, value, kindEntries, functions, where)));
+	if (isListForFrom(node)) return answered(canonicalSeparatedListField(storageNodeOf(node)), itemsFromInput(node, value, kindEntries, functions, place));
+	if (!fromEmitsChildrenCoercer(node, nodeMap)) return storageNodeOf(node).configSlots.flatMap((slot) => answered(slot, slotFromInput(node, slot, value, kindEntries, functions, place)));
 	const child = soleSlotFacts(node, nodeMap);
-	return child === null ? [] : answered(child.slot, childFromInput(node, child, value, functions, where));
+	return child === null ? [] : answered(child.slot, childFromInput(node, child, value, functions, place));
 }
 
 function slotResolver(nodes: readonly SlottedForFrom[], kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): FunctionItem {

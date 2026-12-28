@@ -76,13 +76,13 @@ export const numericKeys = rs.build.integerLiteralDecimal({ content: 1 });
 export const strictNumericKeys = rsStrict.build.integerLiteralDecimal({ content: 1 });
 export const pythonKeys = py.build.ifStatement({ condition: 'x', consequence: py.build.block() });
 
-// The two shapes whose keys stay unchecked, each admitted:
+// The one shape whose keys stay unchecked:
 // an untagged config where the place declares several untagged configs (a list's own and that of its one item kind) is
-// checked against the keys of both together, so `value`, a with item's key, passes in the list's config;
+// checked against the keys of both together, so `value`, a with item's key, passes in the list's config.
 export const uncheckedSeveralConfigs = py.build.withClauseBare({ items: ['a'], value: 'b' });
-// a value typed `any` proves nothing;
 declare const anything: any;
-export const uncheckedAny = rs.build.block({ trailingExpression: anything });
+// @ts-expect-error a value typed any is refused inside a config, by its key
+export const refusedAny = rs.build.block({ trailingExpression: anything });
 
 
 // A slot that refuses words (`function` refuses `self`) carries its refused words on its loose string; the string is no

@@ -111,8 +111,13 @@ export function anyInputABuilderTakesBuildsItsKind(input: PointerType.Loose, str
 	void wide;
 }
 
-export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
-	engine.build.fieldDeclaration.embedded({ type: engine.build.pointerType({ type: unchecked }) });
+export function aValueTypedAnyIsRefusedInsideAConfig(unchecked: any): void {
+	// @ts-expect-error a value typed any is refused inside a config
+	engine.build.pointerType({ type: unchecked });
+	// @ts-expect-error a value typed any is refused inside a config
+	engine.build.fieldDeclaration.embedded({ type: unchecked });
+	engine.build.pointerType(unchecked);
+	// @ts-expect-error a builder whose whole argument is typed any returns any, which is refused inside a config
 	engine.build.fieldDeclaration.embedded({ type: engine.build.pointerType(unchecked) });
 	strict.build.fieldDeclaration.embedded({ type: strict.build.pointerType(unchecked) });
 }

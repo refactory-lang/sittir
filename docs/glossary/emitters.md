@@ -6259,6 +6259,10 @@ After the namespaces, one `Empty<TypeName>` interface per empty form. It extends
 // ---------------------------------------------------------------------------
 ```
 
+### `packages/codegen/src/emitters/types.ts::storedElementType`
+
+The type of what a slot stores: of one element for a slot stored as a list, of the whole value otherwise. The interface emitter writes it, and the loose builders compare it (`SlotFunctions.states`).
+
 ### `packages/codegen/src/emitters/types.ts::emitInterface`
 
 A storage key is optional exactly when its slot is a single optional value: a list's key never is, a possibly-empty list storing `readonly (X)[]` (`[]` when empty) and a `repeat1` list `NonEmptyArray<X>`. A builder input still omits a possibly-empty list: `ConfigOf` and `LooseConfigOf` take input optionality from `RequiredKeys`, which leaves such a list out, and the factory stores `[]`.
@@ -8534,7 +8538,7 @@ The code for a slot's value where the slot holds the wrapper in a copy that take
 
 ### `packages/codegen/src/emitters/from.ts::slotFromInput`
 
-The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access.
+The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access. `place` says whose slot it is, how an error names it, and whether the code states the slot's stored type: a builder's config needs that, and the slot resolver, which returns `unknown`, does not.
 
 ### `packages/codegen/src/emitters/from.ts::childFromInput`
 
@@ -8550,7 +8554,7 @@ The slots of one kind with the code that makes each one's stored value from an i
 
 ### `packages/codegen/src/emitters/from.ts::slotResolver`
 
-The module's `resolveSlot(kind, slot, value)`: a `switch` on the kind and in it on the slot, whose cases are the code the kind's builder has for that slot (`slotsFromInput`). A draft calls it with a value its slot can't hold as it is, so what a draft takes and what a config takes is one piece of code. A slot without a case, such as an option of a list, gives the value back.
+The module's `resolveSlot(kind, slot, value)`: a `switch` on the kind and in it on the slot, whose cases are the code the kind's builder has for that slot (`slotsFromInput`). A draft calls it with a value its slot can't hold as it is, so what a draft takes and what a config takes is one piece of code. That code states no stored types here, so slots that are built alike share a case. A slot without a case, such as an option of a list, gives the value back.
 
 ### `packages/codegen/src/emitters/from.ts::importsOf`
 
@@ -8630,6 +8634,18 @@ A pattern that splits a text into its opening delimiter, its content and its clo
 
 The function that refuses a text starting like one of the kind's siblings, and names the builder that takes it.
 
+### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::states`
+
+Whether the type a shared function's signature states is the one a slot stores. Slots that take the same input share a function, but one may take fewer kinds at a position, or leave an element empty, so their stored types can differ. Where they do, the call asserts the slot's own type.
+
+### `packages/codegen/src/emitters/slot-functions.ts::SlotFunctions::storedText`
+
+A slot's stored type as text, for comparing two slots, or a slot with the kind a builder returns.
+
+### `packages/codegen/src/emitters/slot-functions.ts::storedSlotOf`
+
+The `StoredSlot` of a slot in its owner.
+
 ### `packages/codegen/src/emitters/slot-functions.ts::Words`
 
 One list of refused words: each word with the reason it is refused.
@@ -8637,6 +8653,8 @@ One list of refused words: each word with the reason it is refused.
 ### `packages/codegen/src/emitters/pinned/coerce.ts::emitCoerce`
 
 Writes a loose-builder module through the pinned TypeScript builders. Each `CoerceItem` becomes a declaration. A slot's function is one `switch` over `typeof v`; types with the same statements share a case, and a type nothing takes falls through to the refusal at the end.
+
+A function whose result fills a slot is declared twice: a signature that states what the slot stores (`StoredSlot`, written `Admit<NonNullable<T.<Kind>['_<slot>']>>`), which callers see, over a body that returns `any`. A strict builder refuses an `any` inside its config, and an `any` in one branch of an expression hides the other branch from the check. The signature adds nothing at run time. It claims more than the code guarantees: it says the value is present, and with the run-time structure check off a required slot's missing value still comes back as `undefined`. The check refuses it. The functions only these call (a tagged config, a lexed text, a number) return `any` as their bodies do.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceEmitInput`
 
@@ -8735,6 +8753,10 @@ The function that refuses a text that starts like a sibling kind, with each sibl
 ### `packages/codegen/src/emitters/inputs/coerce.ts::ItemFunctionInput`
 
 The function for a list's item: `wrapper` is the kind the list wraps each item in, `coercer` its loose builder, `key` the slot that tells an untagged config as that kind's, and `slot` the function any other value goes through.
+
+### `packages/codegen/src/emitters/inputs/coerce.ts::StoredSlot`
+
+The slot a function's signature states the type of: the owner's type name, the slot's storage key, and whether the function answers one element of a list. A function several slots share states the first one's.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceHelper`
 
