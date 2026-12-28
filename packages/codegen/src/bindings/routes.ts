@@ -294,12 +294,26 @@ export function partsOf(routes: GrammarRoutes): ReadonlyMap<string, string> {
 	return new Map([...routes.readEntries].flatMap(([kind, entries]) => entries.flatMap(({ claim }) => (claim.part === undefined ? [] : [[kind, claim.part] as const]))));
 }
 
+const shownNodes = new WeakMap<SlotModel, ReadonlyMap<string, readonly ModelNode[]>>();
+
+function nodesShownAs(model: SlotModel, kind: string): readonly ModelNode[] {
+	const known = shownNodes.get(model);
+	if (known !== undefined) return known.get(kind) ?? [];
+	const byName = Map.groupBy([...model.values()].flatMap((node) => node.shownAs.map((name) => ({ name, node }))), ({ name }) => name);
+	shownNodes.set(model, new Map([...byName].map(([name, shown]) => [name, shown.map(({ node }) => node)])));
+	return nodesShownAs(model, kind);
+}
+
 export function modelNode(model: SlotModel, kind: string): ModelNode | undefined {
-	return model.get(kind) ?? model.get(`_${kind}`);
+	const own = model.get(kind);
+	if (own !== undefined) return own;
+	const shown = nodesShownAs(model, kind);
+	const [node, ...others] = shown.filter(({ foldedInto }) => !shown.some((into) => into.kind === foldedInto));
+	return others.length === 0 ? node : undefined;
 }
 
 function shownNameOnly(model: SlotModel, kind: string): boolean {
-	return !model.has(kind) && [...model.values()].some((node) => node.shownAs.includes(kind));
+	return !model.has(kind) && nodesShownAs(model, kind).length > 0;
 }
 
 export function aliasContentSlot(node: ModelNode | undefined): ModelSlot | undefined {
@@ -359,7 +373,7 @@ export const heldPath = (held: readonly HeldStep[], anchor: Anchor | null): Slot
 
 export type SlotNames = ReadonlyMap<string, string | null>;
 
-const shownSlotName = (name: string | null | undefined, propertyName: string): string => camel(name ?? propertyName.replace(/_$/, '').replace(/Modifier$/, ''));
+const shownSlotName = (name: string | null | undefined, propertyName: string): string => camel(name ?? propertyName);
 
 export function slotNameOf(renames: SlotNames, slotName: string, propertyName: string): string {
 	return shownSlotName(renames.get(slotName), propertyName);

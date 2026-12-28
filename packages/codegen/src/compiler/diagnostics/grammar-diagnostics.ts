@@ -137,7 +137,7 @@ export function fromStaleParser(grammar: string, wasmPath: string, reason: strin
 		code: 'stale-parser',
 		severity: 'error',
 		grammar,
-		message: `the parser at ${wasmPath} cannot be read: ${reason}. Run \`sittir gen --grammar ${grammar} --compile-parser\` (or a full \`gen --all\` without --skip-ts-chain) to build it from the grammar`,
+		message: `the parser at ${wasmPath} cannot be read: ${reason}. Run a full \`sittir gen --grammar ${grammar} --all\`, without --skip-ts-chain, to build it from the grammar`,
 		canProceed: false,
 		details: { wasmPath, reason }
 	};

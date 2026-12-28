@@ -11,7 +11,7 @@ import { portableModuleInputsOf } from './emitters/projection-input.ts';
 import { surfaceCompilation, surfaceDiagnosis } from './emitters/surface/diagnostics.ts';
 import { JOIN_SEAMS_FILE } from './compiler/model/join-seams/file.ts';
 import type { Compilation } from './compiler/compile.ts';
-import { GrammarDiagnosticError, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping } from './compiler/diagnostics/grammar-diagnostics.ts';
+import { GrammarDiagnosticError, writeDiagnostics, writeGrammarDiagnosticsJson, fromDroppedTokens, fromHelperSlotRead, fromSlotGrouping, fromStaleParser } from './compiler/diagnostics/grammar-diagnostics.ts';
 import { blockedRecords, formatGrammarDiagnostics } from '@sittir/model/grammar-diagnostics';
 import type { GrammarDiagnostic } from '@sittir/model/diagnostics';
 import { EmitHaltedError } from './types/diagnostics.ts';
@@ -87,8 +87,14 @@ export async function portableBuildTypeDiagnostics(grammar: string, sittirDir: s
 		.map((d): GrammarDiagnostic => ({ scope: 'grammar', grammar, code: 'portable-emit-type', severity: 'warning', canProceed: true, message: `${d.file === undefined ? '' : `${PORTABLE_BUILD_FILE}:${d.line}: `}${d.code} ${d.message}` }));
 }
 
+function transpile(pkg: GrammarPackage): void {
+	console.log(`Transpiling ${pkg.name} overrides...`);
+	console.log(`  → ${transpileOverrides({ package: pkg }).outputPath}`);
+}
+
 export async function runTreeSitterGenerate(pkg: GrammarPackage): Promise<void> {
 	assertGrammarRuntime();
+	transpile(pkg);
 	const sittirDir = sittirDirOf(pkg);
 	console.log(`Running 'tree-sitter generate' in ${sittirDir}, deriving conflicts...`);
 	await generateWithDerivedConflicts(pkg);
@@ -98,13 +104,8 @@ export async function runTreeSitterGenerate(pkg: GrammarPackage): Promise<void> 
 export async function runStandaloneSteps(opts: CodegenOptions): Promise<void> {
 	const { grammar } = opts;
 	const pkg = grammarPackage(grammar);
-	if (opts.transpile) {
-		console.log(`Transpiling ${grammar} overrides...`);
-		console.log(`  → ${transpileOverrides({ package: pkg }).outputPath}`);
-	}
-	if (opts.tsGenerate) {
-		await runTreeSitterGenerate(pkg);
-	}
+	if (opts.tsGenerate) await runTreeSitterGenerate(pkg);
+	else if (opts.transpile) transpile(pkg);
 	if (opts.compileParser) await compileParsers(grammar, pkg);
 }
 
@@ -539,18 +540,24 @@ export async function runFullRegen(opts: CodegenOptions): Promise<NodeMap> {
 	return withInternalCodegenRun(() => runFullRegenInternal(opts));
 }
 
+async function refuseParserOfAnotherGrammar(grammar: string): Promise<void> {
+	const { generatedFromCurrentGrammar } = await import('./transpile/compile-parser.ts');
+	const pkg = grammarPackage(grammar);
+	if (generatedFromCurrentGrammar(pkg)) return;
+	const stale = fromStaleParser(grammar, relative(REPO_ROOT, join(sittirDirOf(pkg), 'parser.wasm')), 'the grammar, its bindings or its scanner have changed since it was generated');
+	throw new GrammarDiagnosticError([stale], [stale]);
+}
+
 async function runFullRegenInternal(opts: CodegenOptions): Promise<NodeMap> {
-	const { grammar, skipTsChain, transpile, tsGenerate } = opts;
+	const { grammar, skipTsChain, tsGenerate } = opts;
 	const read = sourceFingerprint(grammar);
 
-	if (!skipTsChain && !transpile && !tsGenerate) {
+	if (!skipTsChain && !opts.transpile && !tsGenerate) {
 		console.log(`Full regenerate for ${grammar}: transpile + tree-sitter generate + compile-parser + sittir codegen`);
 		const pkg = grammarPackage(grammar);
-		console.log(`Transpiling ${grammar} overrides...`);
-		console.log(`  → ${transpileOverrides({ package: pkg }).outputPath}`);
 		await runTreeSitterGenerate(pkg);
 		await compileParsers(grammar, pkg);
-	}
+	} else if (!tsGenerate) await refuseParserOfAnotherGrammar(grammar);
 
 	return runCodegenInternal(opts, read);
 }

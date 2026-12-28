@@ -132,6 +132,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 	const copyBase = copyBaseOf(Object.fromEntries(nodesOf(record).flatMap((n) => (n.splitFrom === undefined ? [] : [[n.kind, n.splitFrom] as const]))));
 	const copiesIn = (n: ResolvedModelNode): readonly string[] => (n.foldedKinds ?? []).filter((kind) => copyBase(kind) !== kind && n.foldedKinds!.includes(copyBase(kind)));
 	const shownByFold = new Set(nodesOf(record).flatMap(copiesIn));
+	const foldedInto = new Map(nodesOf(record).flatMap((n) => (n.foldedKinds ?? []).filter((kind) => kind !== n.kind).map((kind) => [kind, n.kind] as const)));
 	for (const n of nodesOf(record)) {
 		out.set(n.kind, {
 			kind: n.kind,
@@ -170,6 +171,7 @@ export function slotModelOf(record: NodeModelRecord, grammar: Pick<EvaluatedGram
 			aliasStorage: n.storageNode ?? null,
 			interiorPart: 'interiorPart' in n ? (n.interiorPart ?? null) : null,
 			textLeavesThrough: n.textLeavesThrough ?? [],
+			...(foldedInto.has(n.kind) ? { foldedInto: foldedInto.get(n.kind)! } : {}),
 			shownAs: [...new Set([...(n.shownAs ?? []), ...(shownByFold.has(n.kind) ? [n.splitFrom!] : [])])],
 			spells: spells(n.kind),
 			...('templateLayout' in n && n.templateLayout !== undefined ? { templateLayout: n.templateLayout } : {}),
