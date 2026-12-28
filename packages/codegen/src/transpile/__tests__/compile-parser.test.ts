@@ -1,11 +1,11 @@
 import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
-import { join, posix, win32 } from 'node:path';
+import { dirname, join, posix, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
 import { runTreeSitterCli, treeSitterToolchain } from '../tree-sitter-cli.ts';
-import { transpileOverrides } from '../transpile-overrides.ts';
+import { stubScannerSource, transpileOverrides } from '../transpile-overrides.ts';
 import { grammarPackage, sittirDirOf } from '../../grammars.ts';
 import { sha256 } from '../../util/content-hash.ts';
 import { languageAt, treeParser } from '../../engine-loader.ts';
@@ -77,6 +77,26 @@ describe('generatedFromCurrentGrammar', () => {
 		writeFileSync(join(upstream, 'src', 'scanner.c'), '// changed\n');
 		expect(generatedFromCurrentGrammar(pkg)).toBe(false);
 	}, 60_000);
+});
+
+describe('buildParserWasm', () => {
+	it("puts the header a transpiled scanner includes in place, in a new package whose upstream holds several grammars", () => {
+		const pkg = grammarPackage('probe', join(tmpRoot, 'new-dialect', 'probe'));
+		const upstream = join(pkg.dir, 'node_modules', 'tree-sitter-probe');
+		const at = (path: string, text: string): void => {
+			mkdirSync(dirname(join(upstream, path)), { recursive: true });
+			writeFileSync(join(upstream, path), text);
+		};
+		at('package.json', '{"name":"tree-sitter-probe","version":"0.0.0"}');
+		at('tree-sitter.json', '{"grammars":[{"name":"probe","file-types":["probe"]}]}');
+		at('probe/src/scanner.c', `#include "../../common/scanner.h"\n${stubScannerSource('probe')}`);
+		at('common/scanner.h', 'enum { PROBE };\n');
+		writeFileSync(join(pkg.dir, 'grammar.sittir.ts'), `export default grammar({ name: 'probe', externals: ($: any) => [$.mark], rules: { source: ($: any) => $.word, word: () => /[a-z]+/ } } as never);\n`);
+		transpileOverrides({ package: pkg });
+		runTreeSitterCli(['generate'], sittirDirOf(pkg), 'pipe');
+		expect(existsSync(buildParserWasm(pkg.dir))).toBe(true);
+		expect(readFileSync(join(pkg.dir, 'common', 'scanner.h'), 'utf8')).toBe('enum { PROBE };\n');
+	}, 120_000);
 });
 
 describe('ensureParserWasm', () => {
