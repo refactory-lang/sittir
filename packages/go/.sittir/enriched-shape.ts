@@ -6237,10 +6237,6 @@ export const goEnrichedShape = {
 											{
 												type: 'STRING',
 												value: "'"
-											},
-											{
-												type: 'STRING',
-												value: '"'
 											}
 										]
 									}

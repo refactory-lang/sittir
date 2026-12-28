@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, enrich, field, merge, lead, match, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '4b2e0700782985713cc56145169a6d41417749bc2ee373a9521efb4e3b6069cc';
+export const hash = '61daaf81fcc83b8fcaf719730b1ba69827f9c1069cda1e26839fdc6d3160234b';
 
 export const renames = {
 	source_file: 'file',
@@ -95,6 +95,7 @@ export const renames = {
 	never_type: 'never_primitive_type',
 	function_type_trait: 'function_type_expression',
 	bounded_type: 'bare_dynamic_type',
+	bracketed_type: 'member_type_expression',
 	char_literal: 'character_literal',
 	escape_sequence: 'escape_string_literal',
 	string_content: 'text_string_literal',
@@ -108,7 +109,6 @@ export const renames = {
 	lifetime: 'lifetime_identifier',
 	label: 'label_identifier',
 	self: 'receiver_identifier',
-	visibility_modifier_public: 'public_visibility_modifier',
 	line_comment_regular: 'text_comment'
 };
 
@@ -117,7 +117,9 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
+			_function_type_parameter: { '0': field('attributes') },
 			attributed_element: { '0': field('attributes') },
+			attributed_parameter: { '0': field('attributes') },
 			const_parameter: { '4/0/1': field('default') },
 			delim_token_tree_brace: { '1': field('tokens') },
 			delim_token_tree_bracket: { '1': field('tokens') },
@@ -125,8 +127,8 @@ export default grammar(
 			extern_crate_declaration: { '3': field('module'), '4/0/1': field('name') },
 			field_expression: { '0': field('object'), '2': field('property') },
 			field_initializer: { '0': field('attributes'), '1': field('name') },
-			field_pattern_named: { '0/0': field('by_reference'), '2/0': field('member') },
-			field_pattern_shorthand: { '0/0': field('by_reference'), '2': field('member') },
+			field_pattern_named: { '0': field('attributes'), '1/0': field('by_reference'), '3/0': field('member') },
+			field_pattern_shorthand: { '0': field('attributes'), '1/0': field('by_reference'), '3': field('member') },
 			for_expression: { '2': field('target'), '4': field('iterable') },
 			generic_pattern: { '0': field('type') },
 			last_match_arm: { '3': field('body') },
@@ -162,7 +164,7 @@ export default grammar(
 			scoped_type_identifier: { '0': field('qualifier') },
 			scoped_type_identifier_in_expression_position: { '0': field('qualifier') },
 			slice_pattern: { '1/0': field('elements') },
-			static_item: { '1': field('static'), '2/0': field('by_reference') },
+			static_item: { '2': field('static'), '3/0': field('by_reference') },
 			struct_expression: { '0': field('type') },
 			token_repetition_pattern: { '2': field('tokens') },
 			token_tree_pattern_brace: { '1': field('tokens') },
@@ -200,10 +202,12 @@ export default grammar(
 				'.': lead(
 					'attributed_parameter',
 					'receiver',
-					match('attributed_parameter', [
-						match('self_parameter'),
-						match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
-					])
+					match('attributed_parameter', {
+						content: [
+							match('self_parameter'),
+							match('parameter', { name: [match('self')] }, 'receiver_parameter_declaration')
+						]
+					})
 				)
 			},
 			trait_item: {

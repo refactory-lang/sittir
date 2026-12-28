@@ -40,7 +40,7 @@ describe.each(['off', 'runtime'] as const)('a build refuses what its path does n
 		['typescript', "a class member's modifier", classOf({ ...TS_METHOD, $modifiers: ['asynch'] }), 'declaration.member.method builds no modifier asynch'],
 		['rust', 'a modifier no path has', { $path: 'declaration.function', name: 'f', parameters: [], statements: [], $modifiers: ['asynch'] }, 'declaration.function builds no modifier asynch'],
 		['python', 'a modifier on a value', { $path: 'literal.number.integer', $value: 1, $modifiers: ['nope'] }, 'literal.number.integer builds no modifier nope'],
-		['python', 'a fact no path has', { ...PY_FUNCTION, $at: { nope: { in: 'decorators', index: 0 } } }, 'declaration.function: $at names nope, which it does not set'],
+		['python', 'a fact no path has', { ...PY_FUNCTION, $at: { nope: { in: 'attributes', index: 0 } } }, 'declaration.function: $at names nope, which it does not set'],
 		['python', 'a misspelled key', { ...PY_FUNCTION, $modifers: ['async'] }, 'declaration.function has no slot $modifers']
 	])('%s: %s', async (grammar, _named, structure, message) => {
 		using engine = await portable(grammar);
@@ -80,7 +80,7 @@ describe.each(['off', 'runtime'] as const)('a slot refuses what it does not take
 		['rust', { $path: 'statement.break', label: { $path: 'declaration.module', name: 'm' } }, 'statement.break.label takes no declaration.module'],
 		['go', { $path: 'clause.import.wildcard', module: true }, 'clause.import.wildcard.module takes no boolean'],
 		['typescript', { $path: 'statement.import', module: [] }, 'statement.import.module takes no list'],
-		['rust', { $path: 'declaration.function', name: 'f', parameters: [], statements: [], extern: [] }, 'declaration.function.extern takes no list'],
+		['rust', { $path: 'declaration.function.extern', name: 'f', parameters: [], statements: [], abi: [] }, 'declaration.function.extern.abi takes no list'],
 		['rust', { $path: 'declaration.member.method', name: 'walk', receiver: 'a', parameters: [], statements: [] }, 'declaration.member.method.receiver has no route that seats the text "a"'],
 		['python', { $path: 'literal.string.interpolated', elements: ['a b'] }, 'literal.string.interpolated.elements has no route that seats the text "a b"']
 	])('%s: %o', async (grammar, structure, message) => {

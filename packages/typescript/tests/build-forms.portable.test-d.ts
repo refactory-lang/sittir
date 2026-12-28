@@ -43,8 +43,10 @@ export const parameterless: Own<'expression.lambda'> = { body: 'b' };
 // @ts-expect-error a lambda has a body or statements, never both
 export const twoBodies: Own<'expression.lambda'> = { parameters: [], body: 'b', statements: ['c'] };
 
-// @ts-expect-error a default export holds a declaration or a value
+// @ts-expect-error a default export holds a declaration
 export const emptyDefault: Own<'statement.export.default'> = { $path: 'statement.export.default' };
+// @ts-expect-error an assignment exports a value
+export const emptyAssignment: Own<'statement.export.assignment'> = { $path: 'statement.export.assignment' };
 
 export const bounded: Own<'declaration.type_parameter'> = { name: 'T', bounds: ['A'] };
 // @ts-expect-error a type parameter extends one type
@@ -62,6 +64,16 @@ export const caughtMany: Own<'clause.catch'> = { name: 'e', type: names, stateme
 // @ts-expect-error a catch clause names one type
 export const caughtTwo: Own<'clause.catch'> = { name: 'e', type: ['E', 'F'], statements: [] };
 export const metaRead: At<'expression.meta'> = 'import.meta';
-export const visibilityRead: At<'modifier.visibility'> = 'private';
 // @ts-expect-error a try has one catch
 export const twoHandlers: Own<'statement.try'> = { statements: [], handlers: [{ statements: [] }, { statements: [] }] };
+
+export const privateField: Own<'declaration.member.field.private_name'> = { name: 'x', $modifiers: ['readonly'] };
+// @ts-expect-error a private name is never computed
+export const computedPrivate: Own<'declaration.member.field.private_name'> = { name: 'x', $modifiers: ['computed'] };
+// @ts-expect-error a private name is stated in the path, never as a flag of the member
+export const flaggedPrivate: Own<'declaration.member.field'> = { name: 'x', $modifiers: ['privateName'] };
+export const privateMethods: readonly Path[] = ['declaration.member.method.private_name', 'declaration.member.method.static.private_name'];
+// @ts-expect-error a private member is never abstract
+export const abstractPrivate: Path = 'declaration.member.method.signature.abstract.private_name';
+// @ts-expect-error a constructor takes no private name
+export const privateConstructor: Path = 'declaration.member.constructor.private_name';

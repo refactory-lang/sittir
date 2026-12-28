@@ -316,12 +316,19 @@ function dropDefault(rule: RuntimeRule): RuntimeRule {
 }
 
 function assertChoiceArmPath(rule: RuntimeRule, key: string, segments: readonly PathSegment[]): void {
-	applyPath(rule, segments.slice(0, -1), (parent) => {
-		if (!isChoiceType(parent.type)) {
-			throw new Error(`arm.default: path '${key}' is not a choice arm — its parent is '${parent.type}'`);
-		}
-		return parent;
-	});
+	const parents: RuntimeRule[] = [];
+	for (let depth = segments.length - 1; depth >= 0; depth--) {
+		applyPath(rule, segments.slice(0, depth), (parent) => {
+			parents.push(parent);
+			return parent;
+		});
+		const { type } = parents.at(-1)!;
+		if (isChoiceType(type)) break;
+		if (!isSeqType(type) && !isFieldLike(parents.at(-1))) break;
+	}
+	const choice = parents.at(-1);
+	const arms = choice !== undefined && isChoiceType(choice.type) ? (choice as unknown as { members: readonly RuntimeRule[] }).members.filter((arm) => !isBlank(arm)) : [];
+	if (arms.length === 0 || (parents.length > 1 && arms.length === 1)) throw new Error(`arm.default: path '${key}' is not a choice arm — its parent is '${parents[0]?.type}'`);
 }
 
 function descendantsFirst<T>(entries: ReadonlyArray<readonly [string, T]>): Array<readonly [string, T]> {

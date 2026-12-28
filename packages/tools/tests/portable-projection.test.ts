@@ -62,7 +62,6 @@ const member = (text: string): string => `class C:\n${text}`;
 
 const ERROR_SOURCES: Readonly<Record<string, readonly string[]>> = {
 	rust: [
-		'fn f(#[a] #[b] x: i32) { }\n',
 		'fn f() { g(1, $); }\n',
 		'enum E { A, $ }\n',
 		'struct S(u8, $);\n',

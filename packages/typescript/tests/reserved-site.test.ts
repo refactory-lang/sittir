@@ -20,8 +20,8 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 	const { ts, strict } = engines[nodeStorage]!;
 
 	it('builds a node value whose word the slot reserves, since the leaf was checked where it was built', () => {
-		expect(strict.build.importSpecifierName({ name: strict.build.identifier('class') } as never).$render!()).toBe('class');
-		expect(ts.build.importSpecifierName({ name: ts.build.identifier('class') } as never).$render!()).toBe('class');
+		expect(strict.build.importSpecifier({ name: strict.build.identifier('class') } as never).$render!()).toBe('class');
+		expect(ts.build.importSpecifier({ name: ts.build.identifier('class') } as never).$render!()).toBe('class');
 		expect(strict.build.throwStatement(strict.build.identifier('for') as never).$render!()).toBe('throw for;');
 	});
 
@@ -30,8 +30,8 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 	});
 
 	it('refuses text the slot reserves, naming the slot', () => {
-		expect(() => ts.build.importSpecifierName({ name: 'class' } as never)).toThrow("ImportSpecifierName.name: 'class' is a reserved word");
-		expect(() => ts.build.importSpecifierName({ name: { $type: ts.kinds.Identifier, text: 'class' } } as never)).toThrow("ImportSpecifierName.name: 'class' is a reserved word");
+		expect(() => ts.build.importSpecifier({ name: 'class' } as never)).toThrow("ImportSpecifier.name: 'class' is a reserved word");
+		expect(() => ts.build.importSpecifier({ name: { $type: ts.kinds.Identifier, text: 'class' } } as never)).toThrow("ImportSpecifier.name: 'class' is a reserved word");
 		expect(() => ts.build.throwStatement('for' as never)).toThrow("ThrowStatement.expression: 'for' is a reserved word");
 		expect(() => ts.build.qualifiedIdentifier({ qualifier: 'for', name: 'a' } as never)).toThrow("QualifiedIdentifier.qualifier: 'for' is a reserved word");
 		expect(() => ts.build.variableDeclaratorPlain({ name: 'for' } as never)).toThrow("VariableDeclaratorPlain.name: 'for' is a reserved word");
@@ -52,7 +52,7 @@ describe.each(storages)('a word is checked where its text becomes a leaf (%s sto
 	});
 
 	it('builds text the slot admits', () => {
-		expect(ts.build.exportSpecifier({ name: 'class', alias: 'enum' }).$render!()).toBe('class as enum');
+		expect(ts.build.exportSpecifier({ local: 'class', name: 'enum' }).$render!()).toBe('class as enum');
 		expect(ts.build.exportSpecifiers('a', 'class').$render!()).toBe('a, class');
 		expect(ts.build.memberExpression({ object: 'a', operator: '.', property: 'class' } as never).$render!()).toBe('a.class');
 		expect(ts.build.qualifiedIdentifier({ qualifier: 'a', name: 'for' } as never).$render!()).toBe('a.for');

@@ -335,6 +335,7 @@ export function link(evaluated: RawGrammar, ctx: LinkOptions): LinkedGrammar {
 		wordMatcher: wordMatcherRegex,
 		reserved: raw.reserved,
 		fixedNameLiterals: raw.fixedNameLiterals,
+		reparseHosts: raw.reparseHosts,
 		fileTypes: raw.fileTypes,
 		provenance: { renamedFrom: raw.renamedFrom, splitFrom: raw.splitFrom, clones: raw.clones, collapsedFrom: raw.collapsedFrom },
 		references,
@@ -1470,7 +1471,7 @@ function collectHiddenNamedArmChoices(rawRules: Record<string, Rule<'evaluate'>>
 
 function collectAliasedByParents(
 	rawRules: Record<string, Rule<'evaluate'>>,
-	ctx: KindCatalogCtx
+	ctx: Pick<LinkCtx, 'kindEntries' | 'copyBase'>
 ): {
 	parentAliasedKinds: ReadonlySet<string>;
 	visibleAliasTargets: ReadonlyMap<string, readonly string[]>;
@@ -1483,7 +1484,7 @@ function collectAliasedByParents(
 				const source = rule.content.name;
 				if (isParserHiddenKind(source, ctx.kindEntries)) {
 					parentAliasedKinds.add(source);
-				} else if (typeof rule.value === 'string' && !isParserHiddenKind(rule.value, ctx.kindEntries)) {
+				} else if (typeof rule.value === 'string' && ctx.copyBase(source) !== rule.value && !isParserHiddenKind(rule.value, ctx.kindEntries)) {
 					const arr = visibleAliasTargets.get(rule.value);
 					if (arr) {
 						if (!arr.includes(source)) arr.push(source);

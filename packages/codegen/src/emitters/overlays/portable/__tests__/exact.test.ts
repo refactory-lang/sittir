@@ -76,7 +76,7 @@ describe('exactSetsOf', () => {
 	});
 
 	it('makes a kind raw as unread where a node its routes pass can hold what no slot takes, and leaves it out where a claim takes that node whole', () => {
-		expect(reasonsAt(exact, 'argument', 'value', 'if_expression')).toEqual(['unread']);
+		expect(reasonsAt(exact, 'argument', 'value', 'string_literal')).toEqual(['unread']);
 		expect(setAt('argument', 'value').raw.map((arm) => arm.kind)).not.toContain('call_expression');
 	});
 
@@ -99,8 +99,7 @@ describe('exactSetsOf', () => {
 
 	it("keeps a capture to the kinds it names where the claim's test finds another kind in the same list: a native method's annotations", async () => {
 		const java = await exactOf('java');
-		expect(setIn(java, 'declaration.member.method', 'attributes').kinds).toEqual(['attribute']);
-		expect(setIn(java, 'declaration.member.method', 'extern').kinds).toEqual(['modifier.extern']);
+		expect(setIn(java, 'declaration.member.method.signature.extern', 'attributes').kinds).toEqual(['attribute']);
 	}, FULL_PIPELINE_TIMEOUT);
 
 	it("takes no route its claim's own tests rule out on the way: a member call's callee is a member, a qualified call's a qualified name", () => {
@@ -191,11 +190,12 @@ describe('exactSetsOf, typescript', () => {
 	it('gives no preset reason to a keyword its read entry pins: let or const, export default', () => {
 		const kinds = setIn(typescript, 'clause.case.switch', 'statements').raw.map((arm) => arm.kind);
 		expect(kinds).not.toContain('lexical_declaration');
-		expect(kinds).not.toContain('export_statement_default_declaration');
+		expect(kinds).not.toContain('exported_declaration_default');
 	});
 
-	it('makes an arrow function raw as unread, since its parameters can hold a receiver the lambda has no slot for', () => {
-		expect(reasonsAt(typescript, 'declaration.variable', 'value', 'arrow_function')).toEqual(['unread']);
+	it('never makes an arrow function raw, since its parameters hold no receiver, though a function takes the same kind of list with one', () => {
+		const kinds = setIn(typescript, 'declaration.variable', 'value').raw.map((arm) => arm.kind);
+		expect(kinds).not.toContain('arrow_function');
 	});
 
 	it('puts an unclaimed kind in unmapped and never in raw', () => {

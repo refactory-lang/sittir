@@ -179,9 +179,9 @@ describe('the portable read', () => {
 	});
 
 	it('reads the `default` keyword as an identifier where a specifier names it, and builds it back as the keyword', () => {
-		const exported = (source: string) => ((firstOf(source) as Read).exportClause as Read).specifiers;
-		expect(exported('export { x as default };')).toEqual([{ $path: 'clause.export.specifier', name: 'x', alias: 'default' }]);
-		expect(exported('export { default } from "y";')).toEqual([{ $path: 'clause.export.specifier', name: 'default' }]);
+		const exported = (source: string) => (firstOf(source) as Read).names;
+		expect(exported('export { x as default };')).toEqual([{ $path: 'declaration.export.specifier', local: 'x', name: 'default' }]);
+		expect(exported('export { default } from "y";')).toEqual([{ $path: 'declaration.export.specifier', name: 'default' }]);
 		expect(((firstOf('import { default as z } from "y";') as Read).importClause as Read).specifiers).toEqual([{ $path: 'declaration.import.specifier', export: 'default', name: 'z' }]);
 		for (const source of ['export { x as default };', 'export { default } from "y";', 'import { default as z } from "y";']) expect(roundTrip(source)).toBe(`${source}\n`);
 		expect(typescript.is.portable.identifier('default')).toBe(true);
@@ -218,6 +218,22 @@ describe('the portable read', () => {
 			expect(carried, source).toEqual([{ reason: 'error' }]);
 			expect(roundTrip(source)).toBe(rendered);
 		}
+	});
+
+	it.each([
+		['abstract', 'declaration.member.property.signature.abstract'],
+		['private abstract', 'declaration.member.property.signature.abstract.private'],
+		['protected abstract', 'declaration.member.property.signature.abstract.protected'],
+		['public abstract', 'declaration.member.property.signature.abstract.public']
+	])('reads an auto-accessor marked `%s` with both words in its path, and builds it back', (words, path) => {
+		const source = `abstract class A {\n  ${words} accessor x: number;\n}\n`;
+		expect((firstOf(source) as { readonly members: readonly unknown[] }).members[0]).toEqual({ $path: path, attributes: [], name: 'x', type: 'number' });
+		expect(roundTrip(source)).toBe(source);
+	});
+
+	it.each(['private #x', 'abstract #x', 'private accessor #x', 'abstract accessor #x', 'private abstract accessor #x'])('keeps every word of `%s`, which the parser takes and typescript refuses', (member) => {
+		const source = `abstract class A {\n  ${member}: number;\n}\n`;
+		expect(roundTrip(source)).toBe(source);
 	});
 
 	it('keeps a private name whole where no modifier of its holder writes its #, and reads it as the modifier where one does', () => {

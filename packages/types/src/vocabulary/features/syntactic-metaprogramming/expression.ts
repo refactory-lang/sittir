@@ -1,5 +1,5 @@
 import type { GrammarMap, Slot } from '../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../utils.ts';
 import type * as V from '../../index.ts';
 export namespace Expression {
 	export namespace Call {
@@ -16,7 +16,7 @@ export namespace Expression {
 				| V.Macro.Group.Paren<G>
 			>;
 			readonly callee: Slot<G, K, 'callee', V.Identifier.Any<G>>;
-			readonly terminated?: Flag;
+			readonly terminated?: Modifier;
 		}
 	}
 }

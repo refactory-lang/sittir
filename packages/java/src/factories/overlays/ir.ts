@@ -126,6 +126,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly variableInitializers: Builders['buildVariableInitializers'];
 	readonly switchExpressionRule: Builders['buildSwitchExpressionRule'];
 	readonly switchStatementRule: Builders['buildSwitchStatementRule'];
+	readonly moduleImportDeclaration: Builders['buildModuleImportDeclaration'];
 	readonly wildcardBound: Overlay.Routes<Builders>['wildcardBound'];
 	readonly qualifiedSuperConstructor: Builders['buildQualifiedSuperConstructor'];
 	readonly formalParametersElements: Builders['buildFormalParametersElements'];
@@ -183,7 +184,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly super: typeof F.buildSuper;
 	readonly emptyStatement: typeof F.buildEmptyStatement;
 	readonly defaultCaseLabel: typeof F.buildDefaultCaseLabel;
-	readonly nativeModifier: typeof F.buildNativeModifier;
 	readonly lineComment: typeof F.buildLineComment;
 	readonly blockComment: typeof F.buildBlockComment;
 	readonly characterLiteralPlain: typeof F.buildCharacterLiteralPlain;
@@ -389,7 +389,8 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		record: $at('buildRecordDeclaration'),
 		interface: $at('buildInterfaceDeclaration'),
 		annotationType: $at('buildAnnotationTypeDeclaration'),
-		enum: $at('buildEnumDeclaration')
+		enum: $at('buildEnumDeclaration'),
+		moduleImport: $at('buildModuleImportDeclaration')
 	} as const);
 	const moduleDirective: Overlay.Routes<Builders>['moduleDirective'] = Object.freeze({
 		requires: $at('buildRequiresModuleDirective'),
@@ -469,6 +470,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 					case TSKindId.InterfaceDeclaration:
 					case TSKindId.AnnotationTypeDeclaration:
 					case TSKindId.EnumDeclaration:
+					case TSKindId.ModuleImportDeclaration:
 					case TSKindId.LabeledStatement:
 					case TSKindId.IfStatement:
 					case TSKindId.WhileStatement:
@@ -784,6 +786,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		variableInitializers: $at('buildVariableInitializers'),
 		switchExpressionRule: $at('buildSwitchExpressionRule'),
 		switchStatementRule: $at('buildSwitchStatementRule'),
+		moduleImportDeclaration: $at('buildModuleImportDeclaration'),
 		wildcardBound: wildcardBound,
 		qualifiedSuperConstructor: $at('buildQualifiedSuperConstructor'),
 		formalParametersElements: $at('buildFormalParametersElements'),
@@ -841,7 +844,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		super: F.buildSuper,
 		emptyStatement: F.buildEmptyStatement,
 		defaultCaseLabel: F.buildDefaultCaseLabel,
-		nativeModifier: F.buildNativeModifier,
 		lineComment: F.buildLineComment,
 		blockComment: F.buildBlockComment,
 		characterLiteralPlain: F.buildCharacterLiteralPlain,

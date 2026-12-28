@@ -182,26 +182,26 @@ describe('the portable build table', () => {
 			kinds: [typescript.kinds.ImportClauseDefaultImport]
 		});
 		expect(tables.typescript.table.builders['importClause.defaultImport']).toBe('config');
-		const clause = armsOf('typescript', 'statement.export')
+		const clause = armsOf('typescript', 'statement.import')
 			.flatMap((arm) => arm.slots)
-			.find((slot) => slot.name === 'exportClause' && slot.steps[0]?.builder === 'exportStatementDefaultFrom.named');
+			.find((slot) => slot.name === 'importClause');
 		expect(clause!.steps[0]).toEqual({
-			key: 'content',
-			builder: 'exportStatementDefaultFrom.named',
-			mounted: { call: 'merge', key: 'content' },
-			kinds: [typescript.kinds.ExportStatementDefaultFromNamed]
+			key: 'moduleSpecifier',
+			builder: 'importStatement.clause',
+			mounted: { call: 'merge', key: 'moduleSpecifier' },
+			kinds: [typescript.kinds.ImportStatementClause]
 		});
 	});
 
 	it("states a nested mount's call at the holder its holder is seated in, and registers the nested builder by that call", () => {
-		const value = armsOf('typescript', 'statement.export.default')[0]!.slots.find((slot) => slot.name === 'value')!;
-		expect(value.steps[1]).toEqual({
+		const name = armsOf('python', 'clause.catch').flatMap((arm) => arm.slots).find((slot) => slot.steps[1]?.mounted?.outer !== undefined)!;
+		expect(name.steps[1]).toMatchObject({
 			key: 'content',
-			builder: 'exportStatementDefaultDeclaration.default.value',
-			mounted: { call: 'child', key: 'content', outer: { call: 'keyedArgs', key: 'content', seats: 'direct' } },
-			kinds: [typescript.kinds.ExportStatementDefaultDeclarationDefaultValue]
+			builder: 'exceptClause.exception.named',
+			mounted: { call: 'child', key: 'content', outer: { call: 'keyedArgs', key: 'exception', seats: 'config' } },
+			kinds: [python.kinds.ExceptClauseExceptionNamed]
 		});
-		expect(tables.typescript.table.builders['exportStatementDefaultDeclaration.default.value']).toBe('config');
+		expect(tables.python.table.builders['exceptClause.exception.named']).toBe('config');
 		const list = armsOf('python', 'clause.catch')[0]!.slots.flatMap((slot) => slot.seats.flatMap((seat) => seat.within ?? []));
 		expect(list).toContainEqual({
 			builder: 'exceptClause.exception.list',
@@ -212,10 +212,10 @@ describe('the portable build table', () => {
 	});
 
 	it("keys an arm built through its holder's mount by its own kind, and names the holder", () => {
-		const pub = armsOf('rust', 'modifier.visibility.public')[0]!;
-		expect(pub.kind).toBe(rust.kinds.VisibilityModifierPublic);
-		expect(pub.builder).toBe('visibilityModifier.public');
-		expect(pub.mounted).toEqual({ call: 'child', key: 'content', holder: rust.kinds.VisibilityModifier });
+		const negative = armsOf('typescript', 'literal.number.negative')[0]!;
+		expect(negative.kind).toBe(typescript.kinds.LiteralTypeNegativeNumber);
+		expect(negative.builder).toBe('literalType.negativeNumber');
+		expect(negative.mounted).toEqual({ call: 'child', key: 'content', holder: typescript.kinds.LiteralType });
 	});
 
 	it('builds a kind mounted in several holders once per mount a seat reaches, and never at the root', () => {
@@ -268,7 +268,7 @@ describe('the portable build table', () => {
 		const [traitForm, fnForm] = armsOf('rust', 'type.expression.function');
 		expect([traitForm!.kind, fnForm!.kind]).toEqual([rust.kinds.FunctionTypeTrait, rust.kinds.FunctionTypePointer]);
 		expect([traitForm!.presets, fnForm!.presets]).toEqual([[], []]);
-		expect(traitForm!.when).toEqual([{ absent: ['extern', 'typeParameters'], required: ['trait'] }]);
+		expect(traitForm!.when).toEqual([{ absent: ['typeParameters'], required: ['trait'] }]);
 		expect(fnForm!.when).toEqual([{ absent: ['trait'], required: [] }]);
 	});
 

@@ -4,7 +4,7 @@ import { featureGuard, guardRows, heldBy, holdsSlot, UNHELD_SLOTS } from '../src
 import type { GrammarName } from '@sittir/model/grammars';
 import { plan, type Plan } from '../src/vocabulary/plan.ts';
 
-const CEILINGS: Readonly<Record<string, number>> = { go: 179, java: 233, python: 0, rust: 0, typescript: 0 };
+const CEILINGS: Readonly<Record<string, number>> = { go: 0, java: 0, python: 0, rust: 0, typescript: 0 };
 
 describe('feature guard', () => {
 	let p: Plan;
@@ -28,7 +28,7 @@ describe('feature guard', () => {
 
 	it('holds a feature with no paths or slots of its own trivially', () => {
 		const contentless = [...p.features.keys()].filter(
-			(name) => ![...p.kinds.values()].some((kind) => kind.feature?.name === name) && !p.aliases.some((alias) => alias.feature === name) && ![...p.owned.values()].some((slots) => [...slots.values()].some((o) => o.feature.name === name))
+			(name) => ![...p.kinds.values()].some((kind) => kind.feature?.name === name) && !p.aliases.some((alias) => alias.feature === name) && !p.facts.values.some((value) => value.feature === name) && !p.facts.lines.some((line) => line.feature === name) && ![...p.owned.values()].some((slots) => [...slots.values()].some((o) => o.feature.name === name))
 		);
 		const rows = guardRows(p, vocabulary, new Set(contentless), { paths: new Set(), slots: new Set() });
 		expect(contentless.length).toBeGreaterThan(0);
@@ -40,7 +40,6 @@ describe('feature guard', () => {
 		const pathsMissing = (slot: string) => rows.filter((row) => row.slot === slot && row.path.startsWith('type.expression.reference')).map(({ path }) => path);
 		expect(pathsMissing('exclusive')).toEqual(['type.expression.reference']);
 		expect(pathsMissing('lifetime')).toEqual(['type.expression.reference']);
-		expect(pathsMissing('writable')).toEqual(['type.expression.reference.raw']);
 	});
 
 	it("asks no claim for a slot on a path the grammar does not compose: python's accessor annotations type a getter, and it has no auto-accessor", () => {
@@ -50,12 +49,32 @@ describe('feature guard', () => {
 		expect(annotated).not.toContain('declaration.member.property');
 	});
 
+	it('asks no claim for a refinement whose parent the grammar does not compose, and gives a claim of one a row for the missing feature', () => {
+		const java = vocabulary.featuresOf('JavaFeatures');
+		const path = 'declaration.member.property.private';
+		expect(p.kinds.get(path)!.gates.map(({ name }) => name)).toEqual(['AutoAccessors', 'ClassVisibility']);
+		expect([java.has('AutoAccessors'), java.has('ClassVisibility')]).toEqual([false, true]);
+		const rowsAt = (paths: readonly string[]) => guardRows(p, vocabulary, java, { paths: new Set(paths), slots: new Set() }).filter((row) => row.path === path && row.slot === undefined);
+		expect(rowsAt([])).toEqual([]);
+		expect(rowsAt([path])).toEqual([{ feature: 'AutoAccessors', path, side: 'claimed-not-composed' }]);
+	});
+
 	it("holds the split count a path's reads divide a list by, and not where no read counts one", async () => {
 		const splits = async (grammar: 'python' | 'rust') => [...(await heldBy(grammar)).slots].filter((key) => key.endsWith('.split')).sort();
 		expect(await splits('rust')).toContain('declaration.type.type_alias.split');
 		expect(await splits('python')).toEqual([]);
 		const missing = guardRows(p, vocabulary, rust, { paths: new Set(['declaration.type.type_alias']), slots: new Set(['declaration.type.type_alias.bounds']) });
 		expect(missing.filter(({ path, slot }) => path === 'declaration.type.type_alias' && slot === 'split')).toHaveLength(1);
+	}, 600_000);
+
+	it('asks for a path that each line gave, not for any path with a value of its fact', async () => {
+		const held = await heldBy('typescript');
+		const composed = vocabulary.featuresOf('TypeScriptFeatures');
+		const paths = new Set([...held.paths].filter((path) => !(path.startsWith('declaration.member.method.') && path.endsWith('.private_name'))));
+		expect([...paths]).toEqual(expect.arrayContaining(['declaration.member.method.private', 'declaration.member.field.private_name']));
+		const lines = (at: ReadonlySet<string>) => guardRows(p, vocabulary, composed, { ...held, paths: at }).filter(({ slot }) => slot === 'accessLevel');
+		expect(lines(held.paths)).toEqual([]);
+		expect(lines(paths)).toEqual([{ feature: 'Encapsulation', path: 'declaration.member.method', slot: 'accessLevel', side: 'composed-not-claimed' }]);
 	}, 600_000);
 
 	it('exempts only owned slots that no grammar holds', async () => {

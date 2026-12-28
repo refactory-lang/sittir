@@ -162,11 +162,16 @@ describe('emitGrammarMap, python', () => {
 	});
 
 	it("reads a path at a slot as the arms the slot's place holds, by their kinds, and states each arm's form once at the path", () => {
-		expect(armsAt(map, 'identifier.qualified', 'qualifier')).toContain('V.Read<PythonMap, "identifier.qualified", "dotted_name"');
+		expect(armsAt(map, 'identifier.qualified', 'qualifier').join()).toMatch(/V\.Read<PythonMap, "identifier\.qualified", [^>]*"dotted_name"/);
 		const arms = typeAt(map, 'identifier.qualified', '$arms');
 		expect(arms).toContain('readonly "dotted_name": V.Form<"name", never, { readonly qualifier?: V.Read<PythonMap, "identifier.qualified", "dotted_name"> }>;');
 		expect(arms).toContain('readonly "member_type": V.Form<"name", never, { readonly qualifier: V.Read<PythonMap, "identifier.qualified", "member_type"> |');
 		expect(armsAt(map, 'declaration.constant', 'name')).toEqual(['V.Read<PythonMap, "identifier">']);
+	});
+
+	it("reads a path by its arms at a slot that holds them all where a holder picks one of them, since the slot's builder takes them apart", () => {
+		expect(typeAt(map, 'pattern.expression.parenthesized', 'pattern')).toContain('V.Read<PythonMap, "pattern.expression.collection.list", "case_list_pattern" | "list_pattern">');
+		expect(typeAt(map, 'file', 'statements')).toContain('V.Read<PythonMap, "statement.print">');
 	});
 
 	it('names the arm a folded copy reads by after the kind it is folded into, never by the hidden rule it copies', () => {

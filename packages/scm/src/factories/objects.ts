@@ -100,10 +100,6 @@ export function place0<T>(value: T): T {
 
 export function place1<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ImmediateIdentifier:
-			return (recordBuilders<{ readonly buildCapture: typeof buildCapture }>()?.buildCapture ?? buildCapture)(
-				value as never
-			) as T;
 		case TSKindId.StringContent:
 			return (recordBuilders<{ readonly buildString: typeof buildString }>()?.buildString ?? buildString)(
 				value as never
@@ -118,10 +114,6 @@ export function placeListElement<T>(value: T): T {
 		case TSKindId.Capture:
 		case TSKindId.ListElementQuantifier:
 			return value;
-		case TSKindId.ImmediateIdentifier:
-			return (recordBuilders<{ readonly buildCapture: typeof buildCapture }>()?.buildCapture ?? buildCapture)(
-				value as never
-			) as T;
 		case TSKindId.Star:
 		case TSKindId.Plus:
 		case TSKindId.Qmark:
@@ -193,7 +185,6 @@ export function place5<T>(value: T): T {
 		case TSKindId.Parameters:
 			return value;
 		case TSKindId.Identifier:
-		case TSKindId.ImmediateIdentifier:
 		case TSKindId.Capture:
 		case TSKindId.String:
 		case TSKindId.StringContent:
@@ -224,11 +215,6 @@ export function place7<T>(value: T): T {
 				recordBuilders<{ readonly buildAnonymousNode: typeof buildAnonymousNode }>()?.buildAnonymousNode ??
 				buildAnonymousNode
 			)({ name: value } as never) as T;
-		case TSKindId.Identifier:
-			return (
-				recordBuilders<{ readonly buildNegatedField: typeof buildNegatedField }>()?.buildNegatedField ??
-				buildNegatedField
-			)(value as never) as T;
 		default:
 			return value;
 	}
@@ -2179,42 +2165,3 @@ export type FluentKindMap = {
 	_indent: T.Indent;
 	_dedent: T.Dedent;
 };
-
-export const _factoryMap = {
-	program: buildProgram,
-	escape_sequence: buildEscapeSequence,
-	identifier: buildIdentifier,
-	_immediate_identifier: buildImmediateIdentifier,
-	capture: buildCapture,
-	string: buildString,
-	immediate_string: buildImmediateString,
-	string_content: buildStringContent,
-	string_content_text: buildStringContentText,
-	parameters: buildParameters,
-	comment: buildComment,
-	list: buildList,
-	grouping: buildGrouping,
-	missing_node: buildMissingNode,
-	anonymous_node: buildAnonymousNode,
-	field_definition: buildFieldDefinition,
-	negated_field: buildNegatedField,
-	predicate: buildPredicate,
-	list_element_quantifier: buildListElementQuantifier,
-	group_expression_arm: buildGroupExpressionArm,
-	named_node_expression_arm: buildNamedNodeExpressionArm,
-	grouping_group: buildGroupingGroup,
-	anchor: buildAnchor,
-	named_node_plain: buildNamedNodePlain,
-	named_node_supertyped: buildNamedNodeSupertyped,
-	named_node_group_children: buildNamedNodeGroupChildren,
-	named_node_group_anchored_last: buildNamedNodeGroupAnchoredLast,
-	_tight: buildTight,
-	_space: buildSpace,
-	_tab: buildTab,
-	_newline: buildNewline,
-	_blankline: buildBlankline,
-	_double_blankline: buildDoubleBlankline,
-	_indent: buildIndent,
-	_dedent: buildDedent
-} as const;
-export type _FactoryMap = typeof _factoryMap;

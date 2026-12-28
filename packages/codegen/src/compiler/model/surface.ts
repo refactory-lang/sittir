@@ -14,7 +14,7 @@ import { reservedWordset } from '../../dsl/symbol-table.ts';
 import { layoutTokenKindsOf } from './layout-kinds.ts';
 import { admitsOnlyWhitespace, lineEndingsOf } from './line-endings.ts';
 import { spelledTriviaTable } from './spelled-trivia.ts';
-import { bareAcceptClosure, transparentEnvelopeTextLeaves } from './from.ts';
+import { bareAcceptClosure, transparentEnvelopeTextLeaves, kindsRefusingBareNodes } from './from.ts';
 import { stampBareRoutes } from './bare-text.ts';
 import { collectKindEntries, findKindEntry, hasCatalogEntry } from './kind-discriminant.ts';
 import { classifyFromEmission } from './shared.ts';
@@ -139,11 +139,13 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		spelledSeat(parent.kind, seatOf(parent, slot, value, nodeMap, wires.byKind.get(parent.kind)), wires);
 	stampValueSeats(nodeMap.nodes.values(), seatAt);
 	for (const [kind, node] of nodeMap.nodes) {
-		const parts = isAuthoredCompound(node) ? (interiorOf(node)?.slots ?? []) : [];
+		const interior = interiorOf(node);
+		const parts = isAuthoredCompound(node) ? (interior?.slots ?? []) : [];
 		node.stampRecordFacts({
 			bareAccepts: bareAccepts.get(kind),
 			textLeavesThrough: transparentEnvelopeTextLeaves(node, nodeMap),
 			interiorPart: parts.length === 1 && parts[0]!.flag !== true ? parts[0]!.name : undefined,
+			tokenInterior: interior === undefined ? undefined : { regex: interior.regex, slots: interior.slots },
 			factoryShape: factory.factoryShapes[kind],
 			coercer: hasCatalogEntry(kindEntries, kind) && classifyFromEmission(kind, node, { nodeMap, kindEntries }) === 'emit' ? node.fromFunctionName : undefined,
 			forwardsTo: factory.forwardsTo[kind],
@@ -173,4 +175,5 @@ export function deriveSurface({ nodeMap, generatedIdTables }: { readonly nodeMap
 		slot.stampChain(chain === undefined ? undefined : { storage: chain.storage, slots: chain.slots.map((inner) => inner.name), ...(chainReadsAsList(nodeMap, chain, slot) ? { list: true as const } : {}) });
 	}
 	stampBareRoutes(new Set([...slots, ...chainSlots]), nodeMap, kindEntries);
+	for (const slot of slots) slot.stampRefusesBare(() => kindsRefusingBareNodes(slot, nodeMap));
 }

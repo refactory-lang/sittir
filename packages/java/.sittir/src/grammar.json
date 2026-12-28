@@ -968,6 +968,10 @@
                 {
                   "type": "SYMBOL",
                   "name": "array_access"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "parenthesized_expression"
                 }
               ]
             }
@@ -4499,6 +4503,15 @@
               "variantOf": "declaration",
               "definedBy": "enrich"
             }
+          },
+          {
+            "type": "SYMBOL",
+            "name": "module_import_declaration",
+            "annotations": {
+              "variant": "module_import",
+              "variantOf": "declaration",
+              "definedBy": "enrich"
+            }
           }
         ]
       }
@@ -4660,8 +4673,22 @@
           "type": "FIELD",
           "name": "module",
           "content": {
-            "type": "SYMBOL",
-            "name": "_name"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_name"
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "STRING",
+                  "value": "transitive"
+                },
+                "named": true,
+                "value": "identifier"
+              }
+            ]
           }
         },
         {
@@ -5327,7 +5354,7 @@
             },
             {
               "type": "SYMBOL",
-              "name": "native_modifier"
+              "name": "_kw_native"
             },
             {
               "type": "SYMBOL",
@@ -8289,6 +8316,10 @@
       "type": "STRING",
       "value": "synchronized"
     },
+    "_kw_native": {
+      "type": "STRING",
+      "value": "native"
+    },
     "_kw_transient": {
       "type": "STRING",
       "value": "transient"
@@ -8514,6 +8545,34 @@
       "type": "STRING",
       "value": "default"
     },
+    "module_import_declaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "import"
+        },
+        {
+          "type": "STRING",
+          "value": "module"
+        },
+        {
+          "type": "FIELD",
+          "name": "argument",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_name"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ]
+    },
     "_wildcard_bound": {
       "type": "CHOICE",
       "members": [
@@ -8566,10 +8625,6 @@
           }
         }
       ]
-    },
-    "native_modifier": {
-      "type": "STRING",
-      "value": "native"
     },
     "qualified_super_constructor": {
       "type": "SEQ",
@@ -11038,6 +11093,7 @@
     "_kw_strictfp",
     "_kw_default",
     "_kw_synchronized",
+    "_kw_native",
     "_kw_transient",
     "_kw_volatile",
     "_kw_sealed",

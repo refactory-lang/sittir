@@ -18,7 +18,7 @@ it('types every site by kind id at its address and rejects a wrong member at com
 		},
 		block: { statements: { separator: py.kinds.Newline } },
 		module: { statements: { separator: py.kinds.Newline } },
-		decoratedDefinition: { decorator: { separator: py.kinds.Newline, decorator: { after: py.kinds.Newline } } },
+		decoratedDefinition: { decorators: { separator: py.kinds.Newline, decoratorPlain: { after: py.kinds.Newline } } },
 		layout: { indent: '    ' }
 	};
 	const bad: Options = {

@@ -1,6 +1,5 @@
 import { spanOf } from '@sittir/common/utils';
 import type { FactoryEntry, ReadNodeLike, SlotAccessorOf } from '../validate/common.ts';
-import { requireGrammarModule } from '../grammar-internals.ts';
 
 import { assertGrammar } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
@@ -78,11 +77,10 @@ async function loadCommon(): Promise<CommonModule> {
 }
 
 export async function loadFactoryArtifacts(grammar: GrammarName): Promise<FactoryArtifacts> {
-	const factoryModule = await requireGrammarModule(grammar, 'factories/raw.ts');
 	const common = await loadCommon();
 	const model = await common.loadNodeModel(grammar);
 	return {
-		factoryMap: await common.loadScopedFactoryMap(grammar, factoryModule._factoryMap),
+		factoryMap: await common.loadScopedBuilders(grammar),
 		factoryShapes: model.factoryShapes,
 		fieldAliasMap: model.fieldAliasMap,
 		factoryFields: model.factoryFields,

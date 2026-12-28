@@ -418,7 +418,7 @@ const reparseHostsCache = new Map<string, ReparseHosts>();
 export async function loadReparseHosts(grammar: string): Promise<ReparseHosts> {
 	const cached = reparseHostsCache.get(grammar);
 	if (cached !== undefined) return cached;
-	const loaded = (await importGrammarModule(grammar, 'reparse-hosts.ts'))?.REPARSE_HOSTS ?? NO_REPARSE_HOSTS;
+	const { reparseHosts: loaded } = await requireNodeModel(grammar);
 	reparseHostsCache.set(grammar, loaded);
 	return loaded;
 }
@@ -484,7 +484,10 @@ export interface LoadedNodeModel {
 	readonly slotAccessors: Record<string, Record<string, string>>;
 	readonly derivedSlots: Record<string, ReadonlySet<string>>;
 	readonly factoryShapes: Record<string, FactoryShape>;
+	readonly rawFactoryNames: Record<string, string>;
 	readonly coercers: Record<string, string>;
+	readonly tokenInteriors: Readonly<Record<string, TokenInterior>>;
+	readonly reparseHosts: ReparseHosts;
 	readonly factoryFields: Record<string, readonly string[]>;
 	readonly factorySlots: Record<string, Record<string, FactorySlotMeta>>;
 	readonly fieldAliasMap: Record<string, Record<string, string>>;
@@ -495,6 +498,7 @@ export interface LoadedNodeModel {
 	readonly slotRequired: Record<string, Record<string, boolean>>;
 	readonly slotMultiple: Record<string, Record<string, boolean>>;
 	readonly slotDefaults: Record<string, Record<string, string>>;
+	readonly slotsRefusingBare: Record<string, Record<string, readonly string[]>>;
 	readonly bareAccepts: Record<string, readonly string[]>;
 	readonly textLeavesThrough: Record<string, readonly string[]>;
 	readonly forwardsTo: Record<string, string>;
@@ -548,7 +552,10 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	slotAccessors: {},
 	derivedSlots: {},
 	factoryShapes: {},
+	rawFactoryNames: {},
 	coercers: {},
+	tokenInteriors: {},
+	reparseHosts: NO_REPARSE_HOSTS,
 	factoryFields: {},
 	factorySlots: {},
 	fieldAliasMap: {},
@@ -559,6 +566,7 @@ const EMPTY_NODE_MODEL: LoadedNodeModel = {
 	slotRequired: {},
 	slotMultiple: {},
 	slotDefaults: {},
+	slotsRefusingBare: {},
 	bareAccepts: {},
 	textLeavesThrough: {},
 	forwardsTo: {},
@@ -612,8 +620,7 @@ export async function loadPathReader(grammar: string): Promise<((node: { readonl
 }
 
 export async function loadDelimiterSpellings(grammar: string): Promise<Readonly<Record<string, DelimiterSpelling>>> {
-	const { delimiterFacets } = await loadNodeModel(grammar);
-	const interiors = (await requireGrammarModule(grammar, 'consts.ts')).TOKEN_INTERIORS as Readonly<Record<string, TokenInterior>>;
+	const { delimiterFacets, tokenInteriors: interiors } = await requireNodeModel(grammar);
 	const table = readPortableTable(grammar);
 	const kindIdFromName = await loadKindIdFromName(grammar);
 	const spelled = (kind: string, facets: Readonly<Record<string, DelimiterFacet>>): Readonly<Record<string, DelimiterFacet>> => {
@@ -647,6 +654,23 @@ export function sameSpelledMeaning(left: string, right: string, kind: string, sp
 export async function loadNodeModel(grammar: string): Promise<LoadedNodeModel> {
 	const raw = readNodeModelFile(grammar);
 	return raw === undefined ? EMPTY_NODE_MODEL : parseNodeModel(raw);
+}
+
+async function requireNodeModel(grammar: string): Promise<LoadedNodeModel> {
+	if (readNodeModelFile(grammar) === undefined) throw new Error(`grammar '${grammar}' has no node model at ${nodeModelPath(grammar, NODE_MODEL_FILE)}`);
+	return loadNodeModel(grammar);
+}
+
+export async function loadBuilders(grammar: string): Promise<Readonly<Record<string, FactoryEntry>>> {
+	const module = await requireGrammarModule(grammar, 'factories/raw.ts');
+	const { rawFactoryNames } = await requireNodeModel(grammar);
+	return Object.fromEntries(
+		Object.entries(rawFactoryNames).map(([kind, name]) => {
+			const builder = module[name];
+			if (builder === undefined) throw new Error(`grammar '${grammar}' src/factories/raw.ts has no export '${name}', the builder of '${kind}'`);
+			return [kind, builder as FactoryEntry];
+		})
+	);
 }
 
 export async function loadCoercers(grammar: string): Promise<Readonly<Record<string, (...args: any[]) => unknown>>> {
@@ -692,12 +716,15 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 	const slotAccessors: Record<string, Record<string, string>> = {};
 	const derivedSlots: Record<string, ReadonlySet<string>> = {};
 	const factoryShapes: Record<string, FactoryShape> = {};
+	const rawFactoryNames: Record<string, string> = {};
 	const coercers: Record<string, string> = {};
+	const tokenInteriors: Record<string, TokenInterior> = {};
 	const factoryFields: Record<string, readonly string[]> = {};
 	const subtypes: Record<string, readonly string[]> = {};
 	const slotRequired: Record<string, Record<string, boolean>> = {};
 	const slotMultiple: Record<string, Record<string, boolean>> = {};
 	const slotDefaults: Record<string, Record<string, string>> = {};
+	const slotsRefusingBare: Record<string, Record<string, readonly string[]>> = {};
 	const bareAccepts: Record<string, readonly string[]> = {};
 	const textLeavesThrough: Record<string, readonly string[]> = {};
 	const forwardsTo: Record<string, string> = {};
@@ -755,10 +782,13 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 			}
 			slotRequired[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.required]));
 			slotMultiple[node.kind] = Object.fromEntries(slots.map((slot) => [slot.propertyName, slot.multiple]));
+			slotsRefusingBare[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.refusesBare === undefined ? [] : [[slot.propertyName, slot.refusesBare]])));
 			slotStorage[node.kind] = Object.fromEntries(slots.flatMap((slot) => (slot.storageInfo === undefined ? [] : [[slot.propertyName, slot.storageInfo]])));
 		}
 		if (node.factoryShape !== undefined) factoryShapes[node.kind] = node.factoryShape;
+		if (node.rawFactoryName !== undefined) rawFactoryNames[node.kind] = node.rawFactoryName;
 		if (node.coercer !== undefined) coercers[node.kind] = node.coercer;
+		if (node.tokenInterior !== undefined) tokenInteriors[node.kind] = node.tokenInterior;
 		if (node.factoryFields !== undefined) factoryFields[node.kind] = node.factoryFields;
 		if ('subtypes' in node) subtypes[node.kind] = node.subtypes;
 		if (node.bareAccepts !== undefined) bareAccepts[node.kind] = node.bareAccepts;
@@ -797,7 +827,10 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		slotAccessors,
 		derivedSlots,
 		factoryShapes,
+		rawFactoryNames,
 		coercers,
+		tokenInteriors,
+		reparseHosts: model.reparseHosts ?? NO_REPARSE_HOSTS,
 		factoryFields,
 		factorySlots,
 		fieldAliasMap: model.fieldAliasMap,
@@ -808,6 +841,7 @@ export function parseNodeModel(text: string): LoadedNodeModel {
 		slotRequired,
 		slotMultiple,
 		slotDefaults,
+		slotsRefusingBare,
 		bareAccepts,
 		textLeavesThrough,
 		forwardsTo,
@@ -983,8 +1017,10 @@ function materializeValue(
 		if (key.startsWith('_') && accessors[key] !== undefined) continue;
 		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, isStorageKey(key) ? detaches : undefined);
 	}
-	for (const [storageKey, resolved] of slotValuesOf(value, accessorOf, onAccessorThrow)) {
-		if (resolved !== undefined) materialized[storageKey] = slotValue(resolved);
+	const read = slotValuesOf(value, accessorOf, onAccessorThrow);
+	const empty = materialized.$text === undefined && read.every(([, resolved]) => resolved === undefined);
+	for (const [storageKey, resolved] of read) {
+		if (resolved !== undefined || empty) materialized[storageKey] = slotValue(resolved);
 	}
 	carryPlace(value, materialized);
 	const source = sourceOf(value);
@@ -1018,7 +1054,6 @@ export interface KindSlots {
 	readonly slots: readonly QuerySlotEntry[];
 	readonly accessors: Readonly<Record<string, string>>;
 	readonly separator: boolean;
-	/** Whether the kind is written by its template alone: it has no slot, and is no leaf that holds a text. */
 	readonly nullary: boolean;
 }
 
@@ -1075,8 +1110,9 @@ export interface IrSurface {
 	readonly unitKinds: ReadonlySet<string>;
 }
 
-export async function loadScopedFactoryMap<T extends Record<string, unknown>>(grammar: string, map: T): Promise<T> {
-	return scopeBuilders(await loadNativeEngine(grammar), map);
+export async function loadScopedBuilders(grammar: string): Promise<Readonly<Record<string, FactoryEntry>>> {
+	const builders = await loadBuilders(grammar);
+	return scopeBuilders(await loadNativeEngine(grammar), builders);
 }
 
 export async function loadIrSurface(grammar: string): Promise<IrSurface | undefined> {

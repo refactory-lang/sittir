@@ -496,16 +496,100 @@
 			"class": "whitespace",
 			"live": "impl<K: Debug + Ord> Display for OccupiedError<K> {}",
 			"snapshot": ""
+		},
+		{
+			"entry": "Unsafe extern blocks",
+			"line": 2,
+			"class": "whitespace",
+			"live": "  safe fn f();",
+			"snapshot": "    safe fn f();"
+		},
+		{
+			"entry": "The word safe as a name",
+			"line": 2,
+			"class": "whitespace",
+			"live": "mod safe { pub struct safe; }",
+			"snapshot": "mod safe {"
+		},
+		{
+			"entry": "Closures with a comma after the last parameter",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f() { let _ = |a: u8, b: u8,| a; }",
+			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "Unit structs with a where clause",
+			"line": 5,
+			"class": "whitespace",
+			"live": "struct S<T> where T: Copy { a: T }",
+			"snapshot": "struct S<T> where T: Copy {"
+		},
+		{
+			"entry": "Attributes on the fields of a struct pattern",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f() { let S { #[cfg(all())] x, .. } = s; }",
+			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "Tildes in token trees",
+			"line": 1,
+			"class": "whitespace",
+			"live": "macro_rules! m { (~) => {}; }",
+			"snapshot": "macro_rules! m {"
+		},
+		{
+			"entry": "Empty lists of type arguments",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f() { g::<>(); }",
+			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "Labelled blocks",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f() { 'a: { break 'a; } }",
+			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "Several attributes on a parameter",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f(#[cfg(all())] #[allow(unused)] x: u8) {}",
+			"snapshot": "fn f(#[cfg(all())]"
+		},
+		{
+			"entry": "Weak keywords as names",
+			"line": 2,
+			"class": "whitespace",
+			"live": "fn f(a: raw) -> union { raw { x: 1 } }",
+			"snapshot": "fn f(a: raw) -> union {"
+		},
+		{
+			"entry": "Assignments group to the right",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f() { a = b = c; a += b = c; a = b -= c; a += b -= c; }",
+			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "A comparison after a cast",
+			"line": 1,
+			"class": "whitespace",
+			"live": "fn f() { a as T <= b; a as m::T <= b; a as Foo<u8> <= b; a as usize <= b; }",
+			"snapshot": "fn f() {"
+		},
+		{
+			"entry": "Functions with an ABI, at every access level",
+			"line": 2,
+			"class": "whitespace",
+			"live": "pub extern fn b() {}",
+			"snapshot": ""
 		}
 	],
 	"typescript": [
-		{
-			"entry": "Ambient declarations",
-			"line": 12,
-			"class": "whitespace",
-			"live": "    function makeGreeting(s: string): string;",
-			"snapshot": "  function makeGreeting(s: string): string;"
-		},
 		{
 			"entry": "Ambient exports",
 			"line": 2,
@@ -533,6 +617,13 @@
 			"class": "whitespace",
 			"live": "    var on: {}",
 			"snapshot": "  var on: {}"
+		},
+		{
+			"entry": "Ambient export function declarations",
+			"line": 2,
+			"class": "text",
+			"live": "  export function OrderedMap<K, V>(iter: Iterable.Keyed<K, V>): OrderedMap<K, V>;",
+			"snapshot": "  export"
 		},
 		{
 			"entry": "Ambient type alias declarations in namespaces",
@@ -787,6 +878,13 @@
 			"snapshot": "class A<B, C,> {}"
 		},
 		{
+			"entry": "Flow exact object types",
+			"line": 1,
+			"class": "text",
+			"live": "type BrowserStats = {|",
+			"snapshot": "type BrowserStats = {"
+		},
+		{
 			"entry": "Mapped types",
 			"line": 1,
 			"class": "whitespace",
@@ -876,6 +974,83 @@
 			"class": "whitespace",
 			"live": "type T<X> = T extends { x: infer X } ? X : never;",
 			"snapshot": "type T<X> = T extends {"
+		},
+		{
+			"entry": "Type members on their own lines",
+			"line": 5,
+			"class": "whitespace",
+			"live": "type T = {",
+			"snapshot": ""
+		},
+		{
+			"entry": "`bigint` as a built-in type and as a name",
+			"line": 1,
+			"class": "whitespace",
+			"live": "function f(bigint: bigint): bigint { return bigint; }",
+			"snapshot": "function f(bigint: bigint): bigint {"
+		},
+		{
+			"entry": "Variance annotations on type parameters",
+			"line": 2,
+			"class": "text",
+			"live": "class C<const in T extends A, out U = B> {}",
+			"snapshot": ""
+		},
+		{
+			"entry": "`global` in a declared module",
+			"line": 1,
+			"class": "whitespace",
+			"live": "declare module \"m\" { global { let x: number; } }",
+			"snapshot": "declare module \"m\" {"
+		},
+		{
+			"entry": "Type arguments before an operator",
+			"line": 3,
+			"class": "whitespace",
+			"live": "a<T> + b;",
+			"snapshot": "a < T > +b;"
+		},
+		{
+			"entry": "Receivers of functions",
+			"line": 2,
+			"class": "whitespace",
+			"live": "let g = function (this: string) {};",
+			"snapshot": ""
+		},
+		{
+			"entry": "Constructors of classes",
+			"line": 1,
+			"class": "whitespace",
+			"live": "class C { constructor(private a: string, readonly b?: number) {} }",
+			"snapshot": "class C {"
+		},
+		{
+			"entry": "Line breaks before in, instanceof and after return",
+			"line": 7,
+			"class": "whitespace",
+			"live": "interface I {",
+			"snapshot": ""
+		},
+		{
+			"entry": "Exports and constructions with a line break inside",
+			"line": 1,
+			"class": "whitespace",
+			"live": "export",
+			"snapshot": "export function f() {}"
+		},
+		{
+			"entry": "A conditional whose value starts with a point",
+			"line": 1,
+			"class": "whitespace",
+			"live": "x = a?.5:b;",
+			"snapshot": "x = a ? .5 : b;"
+		},
+		{
+			"entry": "Decorated constructors",
+			"line": 1,
+			"class": "whitespace",
+			"live": "class A { @d constructor() {} }",
+			"snapshot": "class A {"
 		}
 	],
 	"python": [
@@ -1004,13 +1179,6 @@
 			"class": "text",
 			"live": "tr\"Path: {path}\\n\"",
 			"snapshot": "rt\"Path: {path}\\n\""
-		},
-		{
-			"entry": "List comprehensions",
-			"line": 3,
-			"class": "whitespace",
-			"live": "[(x,y) for x in [1,2,3] for y in [1,2,3] if True]",
-			"snapshot": "[(x, y) for x in [1, 2, 3] for y in [1, 2, 3] if True]"
 		},
 		{
 			"entry": "Adding a wild card",
@@ -1207,6 +1375,20 @@
 			"class": "whitespace",
 			"live": "a = f\"{ {1} }\"",
 			"snapshot": "a = f\"{ {1}}\""
+		},
+		{
+			"entry": "Type parameters with defaults",
+			"line": 3,
+			"class": "whitespace",
+			"live": "class C[*Ts = *tuple[int], **P = [int, str]]: pass",
+			"snapshot": ""
+		},
+		{
+			"entry": "List comprehensions over one iterable",
+			"line": 3,
+			"class": "whitespace",
+			"live": "[(x,y) for x in [1,2,3] for y in [1,2,3] if True]",
+			"snapshot": "[(x, y) for x in [1, 2, 3] for y in [1, 2, 3] if True]"
 		}
 	],
 	"scm": [

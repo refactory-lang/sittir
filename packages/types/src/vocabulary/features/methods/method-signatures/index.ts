@@ -1,5 +1,4 @@
 export type * from './declaration.ts';
-export type * from './identifier.ts';
 
 import type { Methods } from '../index.ts';
 

@@ -222,6 +222,7 @@
 					"declaration.variable.name builds no integer number"
 				],
 				"declaration.variable.type, left out": [
+					"declaration.variable builds no modifier safe",
 					"declaration.variable builds no modifier static"
 				],
 				"pattern.declaration.variable.$modifiers, left out": [
@@ -237,6 +238,12 @@
 				],
 				"declaration.member.enum_member.tuple, a read": [
 					"declaration.member.enum_member.tuple has no slot attributes"
+				],
+				"declaration.parameter.receiver, a read": [
+					"declaration.parameter.receiver has no slot attributes"
+				],
+				"declaration.parameter.variadic, a read": [
+					"declaration.parameter.variadic has no slot attributes"
 				],
 				"declaration.type_parameter, a read": [
 					"declaration.type_parameter has no slot attributes"
@@ -337,94 +344,84 @@
 			"comment.line.doc.inner",
 			"declaration.constant.private",
 			"declaration.constant.public",
-			"declaration.constant.public.parent",
 			"declaration.constant.public.restricted",
-			"declaration.function.signature",
+			"declaration.function.signature.extern",
+			"declaration.function.signature.extern.private",
+			"declaration.function.signature.extern.public",
+			"declaration.function.signature.extern.public.internal",
+			"declaration.function.signature.extern.public.restricted",
 			"declaration.function.signature.private",
 			"declaration.function.signature.public.internal",
-			"declaration.function.signature.public.parent",
 			"declaration.function.signature.public.restricted",
 			"declaration.import.package.private",
 			"declaration.import.package.public.internal",
-			"declaration.import.package.public.parent",
 			"declaration.import.package.public.restricted",
 			"declaration.macro",
 			"declaration.macro.paren",
 			"declaration.member.enum_member.private",
 			"declaration.member.enum_member.public",
 			"declaration.member.enum_member.public.internal",
-			"declaration.member.enum_member.public.parent",
 			"declaration.member.enum_member.public.restricted",
 			"declaration.member.enum_member.struct.private",
 			"declaration.member.enum_member.struct.public",
 			"declaration.member.enum_member.struct.public.internal",
-			"declaration.member.enum_member.struct.public.parent",
 			"declaration.member.enum_member.struct.public.restricted",
 			"declaration.member.enum_member.tuple.private",
 			"declaration.member.enum_member.tuple.public",
 			"declaration.member.enum_member.tuple.public.internal",
-			"declaration.member.enum_member.tuple.public.parent",
 			"declaration.member.enum_member.tuple.public.restricted",
 			"declaration.member.method.private",
 			"declaration.member.method.public",
 			"declaration.member.method.public.internal",
-			"declaration.member.method.public.parent",
 			"declaration.member.method.public.restricted",
+			"declaration.member.method.signature.extern.private",
+			"declaration.member.method.signature.extern.public",
+			"declaration.member.method.signature.extern.public.internal",
+			"declaration.member.method.signature.extern.public.restricted",
 			"declaration.member.method.signature.private",
 			"declaration.member.method.signature.public",
 			"declaration.member.method.signature.public.internal",
-			"declaration.member.method.signature.public.parent",
 			"declaration.member.method.signature.public.restricted",
 			"declaration.member.method.signature.static",
+			"declaration.member.method.signature.static.extern.private",
+			"declaration.member.method.signature.static.extern.public",
+			"declaration.member.method.signature.static.extern.public.internal",
+			"declaration.member.method.signature.static.extern.public.restricted",
 			"declaration.member.method.signature.static.private",
 			"declaration.member.method.signature.static.public",
 			"declaration.member.method.signature.static.public.internal",
-			"declaration.member.method.signature.static.public.parent",
 			"declaration.member.method.signature.static.public.restricted",
 			"declaration.member.method.static.private",
 			"declaration.member.method.static.public",
 			"declaration.member.method.static.public.internal",
-			"declaration.member.method.static.public.parent",
 			"declaration.member.method.static.public.restricted",
 			"declaration.module.private",
-			"declaration.module.public.parent",
 			"declaration.module.public.restricted",
-			"declaration.type.enum",
 			"declaration.type.enum.private",
 			"declaration.type.enum.public.internal",
-			"declaration.type.enum.public.parent",
 			"declaration.type.enum.public.restricted",
 			"declaration.type.interface.trait.private",
 			"declaration.type.interface.trait.public.internal",
-			"declaration.type.interface.trait.public.parent",
 			"declaration.type.interface.trait.public.restricted",
 			"declaration.type.struct.private",
 			"declaration.type.struct.public",
 			"declaration.type.struct.public.internal",
-			"declaration.type.struct.public.parent",
 			"declaration.type.struct.public.restricted",
 			"declaration.type.struct.tuple.private",
-			"declaration.type.struct.tuple.public.parent",
 			"declaration.type.struct.tuple.public.restricted",
 			"declaration.type.struct.unit.private",
-			"declaration.type.struct.unit.public",
 			"declaration.type.struct.unit.public.internal",
-			"declaration.type.struct.unit.public.parent",
 			"declaration.type.struct.unit.public.restricted",
 			"declaration.type.type_alias.private",
 			"declaration.type.type_alias.public",
 			"declaration.type.type_alias.public.internal",
-			"declaration.type.type_alias.public.parent",
 			"declaration.type.type_alias.public.restricted",
 			"declaration.type.union",
 			"declaration.type.union.private",
 			"declaration.type.union.public.internal",
-			"declaration.type.union.public.parent",
 			"declaration.type.union.public.restricted",
 			"declaration.variable.private",
-			"declaration.variable.public",
 			"declaration.variable.public.internal",
-			"declaration.variable.public.parent",
 			"declaration.variable.public.restricted",
 			"expression.assignment.compound.bitwise_and",
 			"expression.assignment.compound.bitwise_or",
@@ -434,13 +431,9 @@
 			"expression.assignment.compound.multiply",
 			"expression.assignment.compound.shift_left",
 			"expression.assignment.compound.shift_right",
-			"expression.assignment.compound.subtract",
 			"expression.binary.bitwise.and",
 			"expression.binary.bitwise.or",
 			"expression.binary.bitwise.xor",
-			"expression.binary.comparison.greater",
-			"expression.binary.comparison.greater_equal",
-			"expression.binary.comparison.not_equal",
 			"expression.range",
 			"expression.range.inclusive.legacy",
 			"expression.unit",
@@ -450,7 +443,6 @@
 			"macro.group",
 			"macro.identifier.metavariable.block",
 			"macro.identifier.metavariable.expression.edition_2021",
-			"macro.identifier.metavariable.identifier",
 			"macro.identifier.metavariable.item",
 			"macro.identifier.metavariable.lifetime",
 			"macro.identifier.metavariable.literal",
@@ -468,7 +460,6 @@
 			"statement.empty",
 			"statement.import.private",
 			"statement.import.public.internal",
-			"statement.import.public.parent",
 			"statement.import.public.restricted",
 			"type.expression.unit",
 			"type.primitive",
@@ -512,12 +503,6 @@
 				]
 			},
 			"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
-				"declaration.module.global, a read": [
-					"portable build: declaration.module.global needs ambient in its $modifiers"
-				],
-				"declaration.module.global, only the path": [
-					"portable build: declaration.module.global needs ambient in its $modifiers"
-				],
 				"type.predicate.$modifiers, left out": [
 					"type.predicate.type is required"
 				],
@@ -533,17 +518,24 @@
 					"expression.lambda.parameters has no route that seats the text \"a\""
 				],
 				"expression.lambda.parameters, one item, no list": [
+					"expression.lambda.parameters takes no declaration.parameter",
 					"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters, returnType)"
 				],
 				"statement.export.module, left out": [
-					"portable build: no typescript form of statement.export builds this structure (slots exportClause, modifiers typeOnly)"
+					"statement.export.names takes no declaration.export.namespace"
 				]
 			}
 		},
 		"onlyBuild": {
 			"a number builds from its text, and a bigint from a whole number": {
+				"literal.number.float.leading_point.$value, its value as text": [
+					".5"
+				],
 				"literal.number.integer.$value, its value as text": [
 					"1"
+				],
+				"literal.number.integer.big.$value, its value as text": [
+					"1n"
 				],
 				"literal.number.integer.big.$value, only a number": [
 					"1n"
@@ -589,6 +581,9 @@
 				"type.primitive.floating.float64, only the path": [
 					"number"
 				],
+				"type.primitive.integral.big, only the path": [
+					"bigint"
+				],
 				"type.primitive.never, only the path": [
 					"never"
 				],
@@ -620,6 +615,77 @@
 				"the path's modifiers decide which slots it takes, and a type that said so would make every read of the path a union": {
 					"clause.case.switch.statements, declaration.import.alias": [
 						"portable build: declaration.import.alias needs ambient in its $modifiers"
+					],
+					"clause.case.switch.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"clause.catch.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.function.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.constructor.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.private.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.public.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.method.static.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.member.static_block.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.module.global.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"declaration.module.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"expression.function.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"file.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.block.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.export.declaration, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.if.alternative, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.if.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.counted.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.do_while.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.loop.for_each.enumerate.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.try.finalizer, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					],
+					"statement.try.statements, declaration.module.global": [
+						"portable build: declaration.module.global needs ambient in its $modifiers"
+					]
+				},
+				"the type names a path whose kind the slot's build has no route for": {
+					"expression.lambda.parameters, declaration.parameter.private": [
+						"expression.lambda.parameters takes no declaration.parameter.private"
 					]
 				},
 				"what one slot holds decides what another takes": {
@@ -633,9 +699,6 @@
 						"portable build: no typescript form of expression.lambda builds this structure (slots body, parameters, typeParameters)"
 					],
 					"statement.loop.for_each.enumerate.target, declaration.variable.constant": [
-						"declaration.variable has no slot type"
-					],
-					"statement.loop.for_each.enumerate.target, declaration.variable.reassignable": [
 						"declaration.variable has no slot type"
 					]
 				}
@@ -659,6 +722,7 @@
 			"declaration.member.accessor.getter.signature.abstract.protected",
 			"declaration.member.accessor.getter.signature.abstract.public",
 			"declaration.member.accessor.getter.signature.private",
+			"declaration.member.accessor.getter.signature.private_name",
 			"declaration.member.accessor.getter.signature.protected",
 			"declaration.member.accessor.getter.signature.public",
 			"declaration.member.accessor.setter",
@@ -671,6 +735,7 @@
 			"declaration.member.accessor.setter.signature.abstract.protected",
 			"declaration.member.accessor.setter.signature.abstract.public",
 			"declaration.member.accessor.setter.signature.private",
+			"declaration.member.accessor.setter.signature.private_name",
 			"declaration.member.accessor.setter.signature.protected",
 			"declaration.member.accessor.setter.signature.public",
 			"declaration.member.constructor.private",
@@ -684,6 +749,7 @@
 			"declaration.member.field.private",
 			"declaration.member.field.protected",
 			"declaration.member.field.signature.private",
+			"declaration.member.field.signature.private_name",
 			"declaration.member.field.signature.protected",
 			"declaration.member.method.protected",
 			"declaration.member.method.signature.abstract.private",
@@ -704,8 +770,6 @@
 			"declaration.member.property.private",
 			"declaration.member.property.protected",
 			"declaration.member.property.public",
-			"declaration.member.property.signature.abstract",
-			"declaration.member.signature.construct",
 			"declaration.variable.pattern",
 			"element.spread",
 			"expression.assignment.compound.and",
@@ -729,28 +793,17 @@
 			"expression.binary.bitwise.and",
 			"expression.binary.bitwise.xor",
 			"expression.binary.coalesce",
-			"expression.binary.comparison.greater",
 			"expression.binary.comparison.greater_equal",
-			"expression.binary.comparison.less_equal",
-			"expression.binary.comparison.loose_equal",
 			"expression.binary.comparison.loose_not_equal",
 			"expression.binary.comparison.not_equal",
 			"expression.binary.logical.or",
-			"expression.binary.membership.in",
-			"expression.binary.membership.instanceof",
-			"expression.binary.shift.left",
-			"expression.binary.shift.right",
-			"expression.binary.shift.right_unsigned",
-			"expression.call.construct.bare",
 			"expression.call.import",
 			"expression.call.template",
 			"expression.meta",
 			"expression.sequence",
 			"expression.unary.bitwise_not",
 			"expression.unary.delete",
-			"expression.unary.negation",
 			"expression.unary.not",
-			"expression.unary.plus",
 			"expression.unary.void",
 			"expression.update.decrement",
 			"expression.yield.delegate",
@@ -759,37 +812,30 @@
 			"literal.boolean",
 			"literal.number",
 			"literal.number.float",
-			"literal.number.float.leading_point",
 			"literal.number.float.scientific",
-			"literal.number.integer.big",
 			"literal.number.integer.big.binary",
 			"literal.number.integer.big.hex",
 			"literal.number.integer.big.octal",
 			"literal.number.integer.binary",
 			"literal.number.integer.hex",
 			"literal.number.integer.octal",
-			"literal.regex",
 			"literal.regex.flags",
-			"literal.regex.pattern",
-			"modifier.visibility",
-			"modifier.visibility.private",
-			"modifier.visibility.protected",
-			"modifier.visibility.public",
 			"pattern.element.pair",
 			"pattern.expression.collection.list",
 			"statement.empty",
 			"statement.loop.for_each",
 			"statement.loop.while",
 			"statement.scope",
+			"type.expression.comprehension.map.mutable.optional",
+			"type.expression.comprehension.map.mutable.required",
+			"type.expression.comprehension.map.readonly",
+			"type.expression.comprehension.map.readonly.optional",
+			"type.expression.comprehension.map.readonly.required",
 			"type.expression.unary.unique",
-			"type.mapped.mutable.optional",
-			"type.mapped.mutable.required",
-			"type.mapped.readonly",
-			"type.mapped.readonly.optional",
-			"type.mapped.readonly.required",
 			"type.primitive",
 			"type.primitive.boolean",
 			"type.primitive.floating.float64",
+			"type.primitive.integral.big",
 			"type.primitive.never",
 			"type.primitive.object",
 			"type.primitive.string",
@@ -953,6 +999,9 @@
 					"expression.update.increment.argument, expression.assignment": [
 						"expression.update.increment.argument takes no expression.assignment"
 					],
+					"expression.update.increment.argument, expression.assignment.compound.add": [
+						"expression.update.increment.argument takes no expression.assignment.compound.add"
+					],
 					"expression.update.increment.argument, expression.binary.arithmetic.add": [
 						"expression.update.increment.argument takes no expression.binary.arithmetic.add"
 					],
@@ -1068,7 +1117,6 @@
 			"declaration.type.interface.private",
 			"declaration.type.interface.protected",
 			"declaration.type.interface.public",
-			"expression.assignment.compound.add",
 			"expression.assignment.compound.bitwise_and",
 			"expression.assignment.compound.bitwise_or",
 			"expression.assignment.compound.bitwise_xor",
@@ -1079,7 +1127,6 @@
 			"expression.assignment.compound.shift_right",
 			"expression.assignment.compound.shift_right_unsigned",
 			"expression.assignment.compound.subtract",
-			"expression.subscript",
 			"expression.unary.bitwise_not",
 			"expression.unary.negation",
 			"expression.unary.not",
@@ -1089,7 +1136,6 @@
 			"identifier.super",
 			"literal.boolean",
 			"literal.number",
-			"modifier.extern",
 			"pattern.wildcard",
 			"statement.assert",
 			"statement.continue",
@@ -1350,6 +1396,9 @@
 					"statement.loop.for_each.key, literal.character": [
 						"statement.loop.for_each.key takes no literal.character"
 					],
+					"statement.loop.for_each.key, literal.null": [
+						"statement.loop.for_each.key takes no literal.null"
+					],
 					"statement.loop.for_each.key, literal.number.float": [
 						"statement.loop.for_each.key takes no literal.number.float"
 					],
@@ -1443,6 +1492,9 @@
 					"statement.loop.for_each.value, literal.character": [
 						"statement.loop.for_each.value takes no literal.character"
 					],
+					"statement.loop.for_each.value, literal.null": [
+						"statement.loop.for_each.value takes no literal.null"
+					],
 					"statement.loop.for_each.value, literal.number.float": [
 						"statement.loop.for_each.value takes no literal.number.float"
 					],
@@ -1526,7 +1578,6 @@
 			"declaration.function.signature.public",
 			"declaration.member.field.public",
 			"declaration.member.method",
-			"declaration.member.method.private",
 			"declaration.type.definition",
 			"declaration.type.definition.public",
 			"declaration.type.interface",
@@ -1557,7 +1608,6 @@
 			"expression.unary.plus",
 			"literal.boolean",
 			"literal.boolean.false",
-			"literal.null",
 			"literal.number",
 			"literal.number.integer.binary",
 			"literal.number.integer.imaginary.binary",

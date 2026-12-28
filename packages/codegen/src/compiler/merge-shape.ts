@@ -178,6 +178,12 @@ interface SlotLayout {
 
 export const isSlotLayout = (layout: unknown): layout is SlotLayout => typeof (layout as Partial<SlotLayout> | null)?.slot === 'string';
 
+interface SymbolLayout {
+	readonly SYMBOL: string;
+}
+
+export const isSymbolLayout = (layout: unknown): layout is SymbolLayout => typeof (layout as Partial<SymbolLayout> | null)?.SYMBOL === 'string';
+
 function oneSlotOf(arms: readonly unknown[]): SlotLayout | undefined {
 	if (arms.length === 0 || !arms.every(isSlotLayout)) return undefined;
 	const lists = arms.filter((arm) => isRepeatedMultiplicity(arm.multiplicity));

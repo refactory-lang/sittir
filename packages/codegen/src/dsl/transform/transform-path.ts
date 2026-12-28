@@ -208,10 +208,26 @@ function descendThroughPrecWrapper(
 	patch: RuntimeRule | ((member: RuntimeRule, enclosing?: readonly RuntimeRule[]) => RuntimeRule),
 	enclosing: readonly RuntimeRule[] | undefined
 ): RuntimeRule {
+	if (segments.length === 0) return patchedUnderPrec(rule, patch, enclosing ?? []);
 	const newStack = enclosing ? [...enclosing, rule] : [rule];
 	const newContent = applyPath(contentOf(rule), segments, patch, newStack);
 	return reconstructPrec(rule, newContent);
 }
+
+function patchedUnderPrec(
+	rule: RuntimeRule,
+	patch: RuntimeRule | ((member: RuntimeRule, enclosing?: readonly RuntimeRule[]) => RuntimeRule),
+	enclosing: readonly RuntimeRule[]
+): RuntimeRule {
+	const wrappers = precWrappersOf(rule);
+	const patched = applyPath(contentOf(wrappers.at(-1)!), [], patch, [...enclosing, ...wrappers]);
+	const stated = new Set(precWrappersOf(patched).map(precedenceOf));
+	return wrapInPrecStack(patched, wrappers.filter((wrapper) => !stated.has(precedenceOf(wrapper))), reconstructPrec);
+}
+
+const precWrappersOf = (rule: RuntimeRule): readonly RuntimeRule[] => (isPrecWrapperShape(rule) ? [rule, ...precWrappersOf(contentOf(rule))] : []);
+
+const precedenceOf = ({ type }: RuntimeRule): string => (type === 'PREC_LEFT' || type === 'PREC_RIGHT' ? 'PREC' : type);
 
 export function isEnrichGroupLiftSymbol(rule: object): boolean {
 	return 'type' in rule && rule.type === 'SYMBOL' && readAnnotations(rule)?.symbolSource === 'group-lift';

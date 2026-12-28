@@ -82,7 +82,6 @@ export const metaNumber: V.PathInput<TypeScriptMap, 'expression.meta'> = 12345;
 // @ts-expect-error a path whose structure has no members takes no primitive at the root
 export const debuggerText: V.PathInput<TypeScriptMap, 'statement.debugger'> = 'debugger';
 export const metaText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'new.target';
-export const visibilityText: V.PathInput<TypeScriptMap, 'modifier.visibility'> = 'private';
 export const primitiveText: V.PathInput<TypeScriptMap, 'type.primitive'> = 'unique symbol';
 // @ts-expect-error a path read as text takes only its own texts at the root
 export const metaOtherText: V.PathInput<TypeScriptMap, 'expression.meta'> = 'super';
@@ -96,3 +95,8 @@ export const importedPath: ImportSpecifier = { $path: 'declaration.import.specif
 export const namespaceModule: V.BuildInput<TypeScriptMap, 'declaration.import.namespace'> = { $path: 'declaration.import.namespace', module: 'm', name: 'ns' };
 // @ts-expect-error a template's interpolation has no format specifier
 export const interpolationFormat: V.BuildInput<TypeScriptMap, 'expression.interpolation'>['formatSpec'] = { $path: 'expression.interpolation.format' };
+
+// @ts-expect-error a docstring is Python's: no other method holds its documentation
+export const methodDoc: V.BuildInput<TypeScriptMap, 'declaration.member.method'>['doc'] = 'x';
+// @ts-expect-error a docstring is Python's: no other class holds its documentation
+export const classDoc: V.BuildInput<TypeScriptMap, 'declaration.type.class'>['doc'] = 'x';

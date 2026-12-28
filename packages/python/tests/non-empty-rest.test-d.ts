@@ -16,3 +16,12 @@ export function nonEmptySlotTakesAtLeastOneChild(): void {
 	// @ts-expect-error the setter of a non-empty slot takes at least one child too
 	strictIr.globalStatement(ir.identifier('a')).$with.names();
 }
+
+export function unionTakesAtLeastTwoMembers(): void {
+	const member = ir.type(ir.identifier('a'));
+	void ir.unionType({ types: [member, 'b'] });
+	// @ts-expect-error a union needs two members, and one wrapped member is no list
+	void ir.unionType({ types: member });
+	// @ts-expect-error a bare member is no list either
+	void ir.unionType({ types: ir.identifier('a') });
+}

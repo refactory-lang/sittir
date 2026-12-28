@@ -1,6 +1,4 @@
-export type * from './declaration.ts';
-export type * from './modifier.ts';
-export type * from './statement.ts';
+export type * from './access-level.ts';
 
 import type { Visibility } from '../index.ts';
 

@@ -31,7 +31,7 @@ const UPSTREAM = {
 };
 
 async function demo() {
-	const raw = await evaluateTempGrammar(UPSTREAM, '');
+	const raw = await evaluateTempGrammar(UPSTREAM, "edits: { _statement: { '(expression_statement)': arm.default } }");
 	const { nodeMap, generatedIdTables } = assemblePredicted(raw, withFixtureLexicalRanks(rawIdTablesOf(raw)));
 	const slotAt = (kind: string, name: string) => storageNodeOf(nodeMap.nodes.get(kind)!).slots.find((slot) => slot.name === name)!;
 	return { nodeMap, slotAt, functions: placerTexts(nodeMap, collectKindEntries(nodeMap, generatedIdTables)) };

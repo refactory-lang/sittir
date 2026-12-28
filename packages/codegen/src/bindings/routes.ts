@@ -5,8 +5,9 @@ import { type EnumMember } from '@sittir/model/node-model-members';
 import { Delimiter } from '@sittir/model/delimiter';
 import { boundKindName, camel, snake } from './names.ts';
 import { isParserHiddenName } from '@sittir/model/rule-patterns';
-import { takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
+import { leavesOut, takesLists, type BoundNaming, textValued, type Vocabulary } from './vocabulary.ts';
 import type { Pin, SlotStep } from '@sittir/model/node-model-portable';
+import { isSymbolLayout } from '../compiler/merge-shape.ts';
 import type { ContainerUnwrap, ContainerDataSlot } from '@sittir/model/node-model-portable';
 
 export interface LayoutSlot {
@@ -1205,8 +1206,12 @@ function slotsOf(
 	const deep = shaping.filter((m) => attaches(m, inherited));
 	const paths = new Map(shaping.flatMap((m) => (isDeep(m) ? [[m, deepRoutes(m)] as const] : [])));
 	const counted = new Set([...paths.values()].flat().flatMap((route) => route.path?.filter((step) => step.owner === holder && step.anchor === 'only').map((step) => step.slot) ?? []));
+	const modelled = (at: string | null): boolean => at === null || at === WILDCARD || modelNode(input.model, at) !== undefined;
+	const unplaced = (route: SlotRoute): boolean => route.route === 'nested' && route.path === undefined && modelled(route.parent) && route.via.every((step) => modelled(step.kind));
+	const leftOutOfCopy = (m: DeepSlot, route: SlotRoute): boolean =>
+		node.splitFrom !== null && unplaced(route) && formsOf(input.model, m.owner).some((form) => form !== kind && deepRoutesOf(input.model, form, m).some((source) => source.path !== undefined));
 	const reached = new Map([...paths].flatMap(([m, routes]) => {
-		const held = routes.filter((route) => guaranteed.holds(route.path));
+		const held = routes.filter((route) => guaranteed.holds(route.path) && !leftOutOfCopy(m, route));
 		return held.length === 0 ? [] : [[m, held] as const];
 	}));
 	const via = new Set(
@@ -1348,7 +1353,9 @@ function slotsOf(
 			continue;
 		}
 		const path = pathTo(slot);
-		const part = interiorPartOf(input.model, read, claimed);
+		const pinnedHere = (other: ReadEntry): readonly string[] => concreteKinds(input.model, guaranteedBy(input.model, other).present(pathTo(slot)) ?? []);
+		const tellsKind = captured && present.length === 1 && entries.every((other) => other.vocab !== entry.vocab || pinnedHere(other).join() === present[0]);
+		const part = tellsKind ? interiorPartOf(input.model, { ...read, kinds: present }, () => false) : interiorPartOf(input.model, read, claimed);
 		if (part !== undefined) {
 			routes.push({ route: 'slot', name, slot: part.slot, path: [...path, part.step], ...flag });
 			continue;
@@ -1384,8 +1391,7 @@ function slotsOf(
 		const known = new Set(routes.map((route) => JSON.stringify(route)));
 		const own = slot.claims?.includes(entry.index) === true;
 		const held = reached.get(slot) ?? [];
-		const modelled = (at: string | null): boolean => at === null || at === WILDCARD || modelNode(input.model, at) !== undefined;
-		if (held.some((route) => route.route === 'nested' && route.path === undefined && modelled(route.parent) && route.via.every((step) => modelled(step.kind))))
+		if (held.some(unplaced))
 			throw reachesNoSlot(
 				kind,
 				slot.name,
@@ -1406,7 +1412,7 @@ function slotsOf(
 	}
 	const built = oneBuildPerSlot(input.model, excludingSiblings(input.model, splittingHolds(joined)), (route) => declaredArity(input, entry.vocab, route).list !== false, (route) => namedKinds.get(route) ?? []);
 	refuseUnwrittenFirst(kind, entry.vocab, built, guaranteed);
-	return inStatedOrder(kind, built, deep);
+	return inStatedOrder(kind, built.filter((route) => route.modifier !== true || !leavesOut(input.vocabulary, entry.vocab, route.name)), deep);
 }
 
 function refuseUnwrittenFirst(kind: string, vocab: string, routes: readonly SlotRoute[], guaranteed: Guaranteed): void {
@@ -1475,7 +1481,18 @@ function oneBuildPerSlot(model: SlotModel, routes: readonly SlotRoute[], listed:
 		const forms = group.map(formOf);
 		if (forms.some((form, i) => forms.some((other, j) => j > i && form.some((k) => other.includes(k))))) continue;
 		const listedMany = (route: SlotRoute): boolean => listed(route) && holdsList(route);
-		if (!group.some(listedMany)) continue;
+		if (!group.some(listedMany)) {
+			const within = (path: readonly SlotStep[]): string => JSON.stringify([path.slice(0, shared), path[shared]?.owner]);
+			const forms = new Set(paths.filter((path) => path.length > shared).map(within));
+			if (routes.some((other) => !group.includes(other) && other.path !== undefined && forms.has(within(other.path)))) continue;
+			const stated = new Set(group.flatMap((route) => concreteKinds(model, route.route === 'slot' ? named(route) : route.route === 'nested' && !capturesAny(route) ? landedKinds(model, route) : [])));
+			for (const route of group) {
+				if (route.route !== 'nested' || !capturesAny(route)) continue;
+				const kinds = concreteKinds(model, landedKinds(model, route)).filter((kind) => stated.has(kind));
+				if (kinds.length > 0) split.set(route, [{ ...route, except: [...(route.except ?? []), ...kinds].sort() }, { ...route, kinds, readOnly: true as const }]);
+			}
+			continue;
+		}
 		for (const route of group) {
 			if (listedMany(route)) continue;
 			if (route.route === 'nested') {
@@ -2472,11 +2489,10 @@ function holdsLayoutAlone(input: GrammarInput, kind: string): boolean {
 	const node = modelNode(input.model, kind);
 	const slots = shownSlots(input.model, kind);
 	if (node?.layout === true) return true;
-	return slots.length > 0 ? slots.every((slot) => isLayout(input, kind, slot)) : writesOneLayout(input, node?.templateLayout);
+	return slots.length > 0 ? slots.every((slot) => isLayout(input, kind, slot)) : isLayoutSymbol(input, node?.templateLayout);
 }
 
-const writesOneLayout = (input: GrammarInput, template: unknown): boolean =>
-	typeof template === 'object' && template !== null && 'SYMBOL' in template && typeof template.SYMBOL === 'string' && modelNode(input.model, template.SYMBOL)?.layout === true;
+const isLayoutSymbol = (input: GrammarInput, template: unknown): boolean => isSymbolLayout(template) && modelNode(input.model, template.SYMBOL)?.layout === true;
 
 const SHOWN_KINDS = 8;
 

@@ -24,6 +24,21 @@ describe('the portable read', () => {
 		expect(python.is.portable.pattern.wildcard('_')).toBe(true);
 	});
 
+	it('tells str, int, float and bool as the members of a union too', () => {
+		const source = 'def f(a: int | None, b: list[int] | str | A) -> float | bool:\n    pass\n';
+		expect(roundTrip(source)).toBe(source);
+		const { string, integral, floating, boolean } = python.is.portable.type.primitive;
+		const told = (given: Parameters<typeof string>[0]): string | undefined => (string(given) ? 'string' : integral(given) ? 'integral' : floating(given) ? 'floating' : boolean(given) ? 'boolean' : undefined);
+		const types = [...runtime.engine.parse(source).$query().$descendants.ofType(python.kinds.Type)];
+		expect(types.flatMap((type) => (told(type) === undefined ? [] : [[String(type), told(type)]]))).toEqual([
+			['int', 'integral'],
+			['int', 'integral'],
+			['str', 'string'],
+			['float', 'floating'],
+			['bool', 'boolean']
+		]);
+	});
+
 	it('reads str, int, float and bool in an annotation as their text, tells them from another name there, and builds them back', () => {
 		const source = 'def f(a: str, b: list[int], c: Any) -> bool:\n    x: float = str(1)\n';
 		const { returnType, parameters, statements } = firstOf(source) as { returnType: unknown; parameters: readonly Read[]; statements: readonly Read[] };
@@ -212,9 +227,9 @@ describe('the portable read', () => {
 	});
 
 	it('reads the decorators of a decorated definition onto the definition, and builds them back around it', () => {
-		const decorators = ['d'];
-		expect(firstOf('@d\ndef f():\n    pass\n')).toMatchObject({ $path: 'declaration.function', name: 'f', decorators });
-		expect(firstOf('@d\nclass C:\n    pass\n')).toMatchObject({ $path: 'declaration.type.class', name: 'C', decorators });
+		const attributes = [{ $path: 'attribute', path: 'd' }];
+		expect(firstOf('@d\ndef f():\n    pass\n')).toMatchObject({ $path: 'declaration.function', name: 'f', attributes });
+		expect(firstOf('@d\nclass C:\n    pass\n')).toMatchObject({ $path: 'declaration.type.class', name: 'C', attributes });
 		for (const source of ['@d\ndef f():\n    pass\n', '@d\nclass C:\n    pass\n', 'class C:\n    @staticmethod\n    def m():\n        pass\n']) expect(roundTrip(source)).toBe(source);
 	});
 
@@ -240,7 +255,7 @@ describe('the portable read', () => {
 
 	it('reads an unpacked generic type argument as the rest type of the generic, and an unpacked name as the rest type of the name', () => {
 		const typeOf = (source: string) => (firstOf(source) as Read).type;
-		const unpacked = (type: unknown) => ({ $path: 'type.rest', type });
+		const unpacked = (type: unknown) => ({ $path: 'type.element.spread', type });
 		expect(typeOf('x: tuple[int, *tuple[str, ...]]')).toEqual({
 			$path: 'type.expression.instantiation',
 			type: 'tuple',
@@ -257,10 +272,10 @@ describe('the portable read', () => {
 		['__x', 'x'],
 		['__x_', 'x_'],
 		['___x', '_x']
-	])('reads the mangled name %s as privateName with its stem as the name, and spells __ back', (name, stem) => {
+	])('reads the mangled name %s as private with its stem as the name, and spells __ back', (name, stem) => {
 		const method = `class C:\n    def ${name}(self):\n        pass\n`;
 		const member = `self.${name}\n`;
-		expect(((firstOf(method) as Read).members as readonly Read[])[0]).toMatchObject({ $path: 'declaration.member.method', $modifiers: ['privateName'], name: stem });
+		expect(((firstOf(method) as Read).members as readonly Read[])[0]).toMatchObject({ $path: 'declaration.member.method.private_name', name: stem });
 		expect(firstOf(member)).toEqual({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: stem });
 		for (const source of [method, member]) expect(roundTrip(source)).toBe(source);
 		expect(String(runtime.engine.render(runtime.build({ $path: 'expression.member', $modifiers: ['privateName'], object: 'self', property: stem }) as never))).toBe(`self.${name}`);

@@ -59,3 +59,107 @@ it("refuses the grammar's reserved words as a `let` binding, and no others", () 
 	const grammar: { reserved: { global: { value: string }[] } } = JSON.parse(readFileSync(new URL('.sittir/src/grammar.json', typescript), 'utf8'));
 	expect([...list.matchAll(/"(\w+)"/g)].map((match) => match[1]).sort()).toEqual(grammar.reserved.global.map((word) => word.value).sort());
 });
+
+describe('a NUL character is template text like any other', () => {
+	it.each(['x = `a\0b`;', 'x = `\0`;', 'x = `${a}\0${b}\0`;', 'x = f`\0`;', 'type T = `a\0`;'])('reads %j, which upstream refuses', (text) => {
+		expect(read(upstream, text).hasError).toBe(true);
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(string_fragment');
+	});
+
+	it.each(['x = `a', 'x = `a${b}', 'x = `\0'])('ends the template of %j at the end of the file', (text) => {
+		expect(read(ours, text).hasError).toBe(true);
+	});
+});
+
+describe('a line break in a type ends a member, except after its name', () => {
+	it.each([
+		['type T = {\n  <A>(x: A): A\n  <B>(y: B): B\n};', '(call_signature'],
+		['type T = {\n  x: A\n  <B>(y: B): B\n};', '(property_signature'],
+		['type T = {\n  x: A\n  (y: B): B\n};', '(property_signature']
+	])('starts a member at the `<` or `(` of %j', (text, first) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain(first);
+		expect(branch.tree).toContain('(call_signature');
+	});
+
+	it.each(['type T = {\n  m\n  (x: A): B\n};', 'type T = {\n  m\n  <B>(x: B): B\n};', 'type T = {\n  m?\n  (x: A): B\n};'])('reads %j as one method signature', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(method_signature');
+		expect(branch.tree).not.toContain('(call_signature');
+	});
+
+	it.each(['x = a\n<b;', 'x = a\n<b>(c);', 'x = a\n(b);'])('leaves the expression of %j as upstream reads it', (text) => {
+		expect(read(upstream, text).hasError).toBe(false);
+		expect(read(ours, text).hasError).toBe(false);
+		expect(read(ours, text).tree.match(/\(expression_statement/g)).toHaveLength(1);
+	});
+});
+
+describe('`out` is a variance modifier only before a name', () => {
+	it.each(['interface I<out T> {}', 'interface I<in out T> {}', 'interface I<out out> {}', 'class C<const out T extends A> {}', 'interface I</* a */ out /* b */ T> {}'])('reads the modifier of %j', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(out_modifier');
+	});
+
+	it.each(['interface I<out> {}', 'interface I<out, T> {}', 'interface I<out = A> {}', 'type A<out> = out;', 'x = f<out>(a);', 'let out = 1;', 'x = <out extends A ? B : C>d;'])('reads the name of %j', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).not.toContain('(out_modifier');
+	});
+});
+
+describe('a line break and the words `in` and `instanceof`', () => {
+	it.each(['x = a\nin b;', 'x = a\ninstanceof b;', 'x = a as T\nin b;'])('reads %j as one statement', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree.match(/\(expression_statement/g)).toHaveLength(1);
+	});
+
+	it.each(['a\nin1;', 'a\nin_x;', 'a\ninstanceofx;', 'a\nin\u00e9;', 'a\nin$;'])('reads %j as two', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree.match(/\(expression_statement/g)).toHaveLength(2);
+	});
+});
+
+describe('a line break after `return` ends the statement', () => {
+	it.each(['+x;', '-x;', '`x`;', '/x/;', '.5;', '(x);', '[x];', '<T>x;'])('before %j', (next) => {
+		const text = `function f() {\n  return\n  ${next}\n}`;
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(return_statement terminator: (automatic_semicolon)) statements: (expression_statement');
+	});
+});
+
+describe('a line break after `export` or `new`', () => {
+	it.each([
+		['export\nfunction f() {}', '(exported_declaration_plain'],
+		['export /*\n*/ const x = 1;', '(exported_declaration_plain'],
+		['x = new\nA();', '(new_expression']
+	])('leaves %j one statement', (text, read_as) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain(read_as);
+		expect(branch.tree).not.toContain('(automatic_semicolon) statements');
+	});
+});
+
+describe('a `?` before a number that starts with its point', () => {
+	it.each(['x = a?.5:b;', 'x = a ?.5 : b;', 'x = a? .5:b;', 'x = a\n?.5\n: b;'])('starts the conditional of %j', (text) => {
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree).toContain('(ternary_expression');
+	});
+
+	it.each(['x = a?.b;', 'x = a?.[0];', 'x = a?.(5);', 'x = a?.b ? c : d;', 'function f(a?, b?: c) {}'])('leaves %j as upstream reads it', (text) => {
+		expect(read(upstream, text).hasError).toBe(false);
+		const branch = read(ours, text);
+		expect(branch.hasError).toBe(false);
+		expect(branch.tree.includes('(ternary_expression')).toBe(read(upstream, text).tree.includes('(ternary_expression'));
+	});
+});

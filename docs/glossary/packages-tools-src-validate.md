@@ -265,8 +265,8 @@ so a kind both sources list keeps the parser's order.
 // An alias-source occurrence sits in its alias TARGET's grammar
 // position, so the target's supertype context is an equally valid
 // reparse context — reach it when the source kind has no supertype
-// edges of its own (e.g. python's `lambda_within_for_in_clause`,
-// whose display `lambda` is the name the supertype graph knows).
+// edges of its own, and its display is the name the supertype graph
+// knows.
 ```
 
 The wrapper is chosen by the kind being rendered when it is visible, else by the parse kind the fixture targets —
@@ -652,6 +652,8 @@ One child of a node as the config takes it. A scalar passes through. Given no tr
 A wrapped tree as plain data with no coordinates: `materialize` resolves every accessor, then `detachCoordinates` drops what would tie the data to the tree it was read from. It is the input for a render that must not slice that tree: the probe's trace, read-render-parse's deep mode and the detached-render tests.
 
 `detaches` says which nodes lose their place in the source: by default those that hold slots, as `detachCoordinates` does it.
+
+A node whose kind has slots is detached also where none of them holds anything, as an empty interface body `{ }`: it is a structure, and renders its template. Its copy keeps the keys of its slots with nothing in them, so the one test of a structure (`holdsSlots`) holds for it too. A node that states its text is its text, and so by default is a node of a kind without slots; `writtenByTemplate` detaches those of a kind its template alone writes.
 
 Detaching removes the hold on the tree with the coordinates, and a leaf whose slots are projected from its text keeps a text-only coordinate that a render still slices. The result is therefore given the tree of the root it was made from (`holdingTreeOf`), so it renders for as long as it is held.
 
@@ -1144,13 +1146,17 @@ A node's named slots are read through `storedSlotValues`: a record view's, or it
 
 A read leaf that carries `$text`, whose shown kind has a token interior and whose stored slots do not yet hold it, is projected through `projectInterior`, the one projection the wrap and the coercer share, and read under the shown kind. A leaf already wrapped as its own kind has its slots and takes the unchanged path.
 
-### `packages/tools/src/validate/common.ts::loadScopedFactoryMap`
+### `packages/tools/src/validate/common.ts::loadBuilders`
 
-The grammar's raw factory map with every builder run through the validators' native engine (`scopeBuilders`), so a composite that checks its content parses it back the way a user's build would. The engine is constructed with `verifyStructure: 'runtime'`, so every node a validator builds is checked against its kind's structure row. `loadIrSurface` scopes the ir entries the same way.
+A grammar's strict builders by kind, read from its `factories/raw.ts` by the names the node model gives (`rawFactoryName`). A name the module doesn't export is an error that says which kind it belongs to, so a builder the generator lost fails the run instead of leaving its kind unchecked. A grammar without a node model is an error too (`requireNodeModel`), here and in `loadReparseHosts` and `loadDelimiterSpellings`: taken for empty, it would leave everything unchecked.
+
+### `packages/tools/src/validate/common.ts::loadScopedBuilders`
+
+The grammar's strict builders (`loadBuilders`), each run through the validators' native engine (`scopeBuilders`), so a composite that checks its content parses it back the way a user's build would. The engine is constructed with `verifyStructure: 'runtime'`, so every node a validator builds is checked against its kind's structure row. `loadIrSurface` scopes the ir entries the same way.
 
 ### `packages/tools/src/validate/common.ts::loadReparseHosts`
 
-Loads the grammar's generated `reparse-hosts.ts` once; `wrapForReparse` reads it.
+Reads the grammar's reparse hosts from its node model once; `wrapForReparse` reads it.
 
 ### `packages/tools/src/validate/factory-storage.ts::loadFactoryModuleForGrammar`
 
@@ -2002,7 +2008,7 @@ One grammar's raw-node arms, by group. `kind` and `value` count the claimed kind
 
 ### `packages/tools/src/portable/feature-guard.ts::guardRows`
 
-The rows where a grammar's bindings and its composition disagree: a path or slot the bindings hold from a feature the grammar doesn't compose, and one a composed feature owns that the bindings hold nowhere. A slot counts only at the paths that take it (`Vocabulary.slots`), so a refinement that declares an inherited slot `never`, as a raw pointer does a reference's `lifetime`, asks for no claim there, and the path above it still does. Nor does a slot on a path the grammar doesn't compose: accessor annotations give a `type` to a getter and to an auto-accessor, and python has only the getter.
+The rows where a grammar's bindings and its composition disagree: a path or slot the bindings hold from a feature the grammar doesn't compose, and one a composed feature owns that the bindings hold nowhere. Of the paths a fact gives (`path-facts.ts::pathFacts`) it asks for each value once, at any kind, and for each line for one path that this line gave, never for every pair of the two. A path that another line gave at the same kind doesn't answer for it: a method's `private` doesn't show that the line for its private name is held. A slot counts only at the paths that take it (`Vocabulary.slots`), so a refinement that declares an inherited slot `never`, as a raw pointer does a reference's `lifetime`, asks for no claim there, and the path above it still does. Nor does a slot on a path the grammar doesn't compose: accessor annotations give a `type` to a getter and to an auto-accessor, and python has only the getter. A path here means all of a kind's `gates`: a refinement of a kind the grammar doesn't compose asks for no claim either.
 
 ### `packages/tools/src/portable/feature-guard.ts::heldBy`
 

@@ -1,13 +1,13 @@
 import type { GrammarMap, Slot } from '../../../map.ts';
-import type { Flag, SubKindOf, Under } from '../../../utils.ts';
+import type { Modifier, SubKindOf, Under } from '../../../utils.ts';
 import type * as V from '../../../index.ts';
 export namespace Clause {
 	export namespace Module {
 		export interface Requires<G extends GrammarMap, K extends Under<'clause.module.requires'> = 'clause.module.requires'> extends SubKindOf<V.Clause<G, K>> {
 			readonly $path: K;
 			readonly module: Slot<G, K, 'module', V.Identifier.Any<G>>;
-			readonly static?: Flag;
-			readonly transitive?: Flag;
+			readonly static?: Modifier;
+			readonly transitive?: Modifier;
 		}
 		export interface Exports<G extends GrammarMap, K extends Under<'clause.module.exports'> = 'clause.module.exports'> extends SubKindOf<V.Clause<G, K>> {
 			readonly $path: K;

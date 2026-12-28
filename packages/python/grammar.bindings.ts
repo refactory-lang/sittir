@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { alias, copy, edit, enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '35edc5c84089873effd16144404ac16bb4507038d9fcf7e19d367fa1ef4f65e2';
+export const hash = '8e685066d44a551d9401772ebfb364b06c11eb7feabe7ac769dac3ec1c68404e';
 
 export const renames = {
 	module: 'file',
@@ -43,6 +43,7 @@ export const renames = {
 	attribute: 'member_expression',
 	subscript: 'subscript_expression',
 	slice: 'slice_expression',
+	lambda: 'lambda_expression',
 	await: 'await_expression',
 	yield: 'yield_expression',
 	interpolation: 'interpolation_expression',
@@ -65,7 +66,7 @@ export const renames = {
 	complex_pattern: 'arithmetic_pattern',
 	generic_type: 'instantiation_type_expression',
 	union_type: 'or_type_expression',
-	splat_type: 'rest_type',
+	splat_type: 'spread_type',
 	string: 'string_literal',
 	escape_sequence: 'escape_string_literal',
 	concatenated_string: 'concatenated_string_literal',
@@ -85,6 +86,7 @@ export const renames = {
 	true: 'true_boolean_literal',
 	false: 'false_boolean_literal',
 	none: 'null_literal',
+	decorator_plain: 'attribute',
 	comment: 'line_comment'
 };
 
@@ -138,10 +140,10 @@ export default grammar(
 			],
 			expression_list: { '0': field('elements'), '1/1/0/0/1': field('elements') },
 			expression_statement_tuple: { '0': field('elements'), '1/0/1': field('elements') },
-			for_in_clause: { '2': field('target'), '4': field('iterables') },
+			for_in_clause: { '2': field('target'), '4': field('iterable') },
 			for_statement: { '2': field('target'), '4': field('iterable') },
 			generic_type: { '0': field('type') },
-			import_from_statement: { '1': field('module') },
+			import_from_statement: { '2': field('module') },
 			interpolation: { '3/0': field('conversion'), '4/0': field('format_spec') },
 			keyword_argument: { '0': field('parameter') },
 			keyword_pattern: { '0': field('member'), '2': field('pattern') },
@@ -179,10 +181,7 @@ export default grammar(
 			typed_default_parameter: { '4': field('default') },
 			union_pattern: { '0': field('patterns'), '1/0/1': field('patterns') },
 			union_type: { '0': field('types'), '1/0/1': field('types') },
-			with_statement: { '2': field('resources') },
-			lambda_within_for_in_clause: {
-				'.': merge('lambda_expression', ['lambda_within_for_in_clause', 'lambda'], { lambda: 'ExpressionBody' })
-			}
+			with_statement: { '2': field('resources') }
 		}
 	})
 );

@@ -5800,9 +5800,9 @@ What `deriveJoinSeams` reads, built by `joinSeamInputOf`: the built parser, the 
 
 ### `packages/codegen/src/compiler/model/join-seams/index.ts::joinSeamInputOf`
 
-Builds a grammar's `JoinSeamInput` from its node map, evaluated rules and id tables. It throws when the id tables hold no built parser. What it collects:
+Builds a grammar's `JoinSeamInput` from its node map, evaluated grammar and id tables. It throws when the id tables hold no built parser. What it collects:
 
-- the external roles, from the nodes that declare one;
+- the external roles, those the grammar declares and those of its nodes. A `sentinel` the scanner emits without text has no node, and only its role says that it writes nothing;
 - the evaluated bodies of the parser's symbol externals;
 - the model's word matcher, whitespace and line-terminated kinds;
 - the corpus sources: none, with a warning, when the grammar has no corpus;
@@ -5818,7 +5818,7 @@ Where a seam witness came from: `built`, an instance the builder made from the g
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::JoinSeamRecord`
 
-One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
+One marked member, by its seam key. `previous` says that its first token can join the token before it into a third one. `next` says that the first token written for it can join the token after that one. The mark is on the member and not on the token, since it is the place that decides: a member is marked where a token it can start with is read in a state in which a check joined it with what follows. Rust's `&` can start both the value after `return` and the value of a `let`, but `&&` is a token only after `return`, so only that value has the mark. A rule's own first token has no place of its own to go by, since its rule can stand anywhere. It has `next` only where every state the rule is entered in needs the space, as for the minus of a unary operator before another minus, so that a node written alone keeps the space too. `ends` goes with `next`: the last characters of the tokens a check joined with what follows. A member that can hold more than one thing may end in a token no check joined, and the writer puts no space after that one. Rust's `f(..)` needs one before a `=`, while the `&` that starts `&&a` in the same place must stay beside the next. A mark is `proven` where a check's tight and spaced texts parsed differently, and `unproven` where no check of it could be built.
 
 ### `packages/codegen/src/compiler/model/join-seams/file.ts::TightSeamRecord`
 
@@ -5891,6 +5891,12 @@ Whether a built instance's tight text parsed as it was built: no error, and the 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::lexStatesOf`
 
 The parse states the log shows a token lexed in: those of the events ending at `end`, narrowed to the ones that began at `offset` and to `symbol` when either is given.
+
+### `packages/codegen/src/compiler/model/join-seams/oracle.ts::readsToken`
+
+Whether the log shows a token read that starts at or before `offset` and ends at `end`, in a state that is not the one of error recovery. A check that reached its state and finds no such token for `next` is `unread`: the parser takes another token there whatever stands around it, so the two texts never meet and need no space. Rust's `..` followed by `...` is one, since the dots take whatever follows them as the range's end.
+
+A check is `unread` too when every text built for it that reached its state was refused at the seam: TypeScript's `readonly` takes a `-` for a negative number, and no second one after it. Such an answer holds for the seam's other states, when no text built for the same two tokens reads the second one.
 
 ### `packages/codegen/src/compiler/model/join-seams/oracle.ts::spaceIsPadding`
 
@@ -6472,7 +6478,7 @@ The nodes and their `RenderTable` together, which the delimiter, delimited-conte
 
 ### `packages/codegen/src/compiler/model/node-map.ts::taggedLiteralsOf`
 
-The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `,` in python's `for_in_clause.right`, the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
+The literals a compound's render rule places directly under each field, keyed by field name: a `STRING` reached through `CHOICE`/`SEQ` inside `field(name, …)`, each with its text and its stamped kind id (the aliased id when the site aliases it). Tree-sitter tags such a token with the field (the `;` in typescript's `for_statement.condition`), so the reader puts it in the field's storage beside the field's real content. The token is punctuation the render template already emits, so `slotDropKindIds` adds these literals' kind ids to the slot's drop set, and the generated reader leaves them out of the field's storage, for singular slots as well as `many` ones. Lexed-interior compounds are skipped: their interior is one token, not fields.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::TaggedLiteral`
 
@@ -6881,7 +6887,7 @@ Whether `parent` is the one containing referrer of `child`.
 
 ### `packages/codegen/src/compiler/model/ir-surface.ts::deriveFlattenedVariantParents`
 
-The supertypes that stand in for a flattened polymorph parent, each with its variant routes, so `ir.<parent>.<variant>` survives the parent losing its own node. A supertype qualifies when the grammar declares it (an undeclared hidden choice gets no ir namespace; see `ir.ts::module`), it has at least two subtypes, every subtype ref carries the `variant` / `variantOf` arm facts naming this supertype, and its ir key is a valid identifier not already taken. Each subtype must resolve to a kind with a raw factory, to another qualifying flattened parent (a nested parent routes to that parent's own route object, `ir.exportStatement.default.from`), or — when it has no factory at all — to a kind-id-stored leaf (a keyword/punctuation kind, not an enum), which gets `leaf: true` instead of a `child`-factory route. A subtype that resolves to none of these (and isn't a pending flattened parent) disqualifies the whole parent. Parents are accepted in rounds until nothing changes, so a nested parent is always listed, and emitted, before the parent that routes to it. The route name is the stamped `variant`, never a suffix recovered from the subtype's name. A route also carries `default` when the arm was declared with `arm.default` — at most one per parent, checked here (a second throws). A nested parent's default only propagates when the nested parent itself resolved a default; an undeclared default at any hop in the chain simply leaves the outer parent with none.
+The supertypes that stand in for a flattened polymorph parent, each with its variant routes, so `ir.<parent>.<variant>` survives the parent losing its own node. A supertype qualifies when the grammar declares it (an undeclared hidden choice gets no ir namespace; see `ir.ts::module`), it has at least two subtypes, every subtype ref carries the `variant` / `variantOf` arm facts naming this supertype, and its ir key is a valid identifier not already taken. Each subtype must resolve to a kind with a raw factory, to another qualifying flattened parent (a nested parent routes to that parent's own route object, `ir.exportStatement.declaration.from`), or — when it has no factory at all — to a kind-id-stored leaf (a keyword/punctuation kind, not an enum), which gets `leaf: true` instead of a `child`-factory route. A subtype that resolves to none of these (and isn't a pending flattened parent) disqualifies the whole parent. Parents are accepted in rounds until nothing changes, so a nested parent is always listed, and emitted, before the parent that routes to it. The route name is the stamped `variant`, never a suffix recovered from the subtype's name. A route also carries `default` when the arm was declared with `arm.default` — at most one per parent, checked here (a second throws). A nested parent's default only propagates when the nested parent itself resolved a default; an undeclared default at any hop in the chain simply leaves the outer parent with none.
 
 Every route is the child's declared route (`ownerRoutesOf`): the subtype's stamped `variantOf` names this parent, the same fact that admits the parent.
 
@@ -6995,7 +7001,10 @@ Whether a mounted child can be a node arm. A supertype qualifies when it is vari
 
 ### `packages/codegen/src/compiler/model/sub-factories.ts::armValuesOf`
 
-The values `derive` walks for one slot. A value mounts one of two ways: a
+The values `derive` walks for one slot. A flag slot (`storageInfo` of kind
+`boolean`) has none: a flag is a modifier of the node, not a form of it, even
+where it is one of several words a choice names (rust's `safe` and `unsafe`
+before a `static`). In any other slot a value mounts one of two ways: a
 labelled value (`isLabelled`) mounts unless it is a node-backed member of the
 supertype its label names (`isInlinedMember` — an inlined supertype member
 is that supertype's own arm, not a second arm of the slot holding the
@@ -7596,7 +7605,7 @@ The list a chain ends at and its item slot, where the chain's last slot holds on
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::readThroughSlots`
 
-The slots a read passes through, from the slot itself to the one whose values the accessor returns: the chain's slots as that slot holds them (`chainHeldBy`), then the item slot of a list the chain ends at (`heldListItems`). The read is present only when every one of them is required, and at most one of them is a list.
+The slots a read passes through, from the slot itself to the one whose values the accessor returns: the chain's slots as that slot holds them (`chainHeldBy`), then the item slot of a list the chain ends at (`heldListItems`), where the chain the accessor was made for ends at a list too: a slot that holds a narrower copy is read by the same accessor, which gives the list node where the kind may hold another node there. The read is present only when every one of them is required, and at most one of them is a list.
 
 ### `packages/codegen/src/compiler/model/surface.ts::SurfaceFacts`
 
@@ -7798,9 +7807,6 @@ one, else from the prefix convention — so this is a projection into the
  * `polymorphVariants`/`factorySlots`/`fieldAliasMap`). The validators read it
  * back via `validate/common.ts`'s `loadNodeModel`. This module is therefore a
  * pure derivation library — it produces no on-disk artifact of its own.
- *
- * The function-valued `_factoryMap` stays in `factories.ts` — it can't
- * round-trip through JSON.
  */
 ```
 
@@ -7824,7 +7830,7 @@ native options table's allowed and default ids, and the factory map's
 ```text
 The slot structure of a lexed kind, derived once from its render rule and its slots: an ordered list of
 literal, flag, enum and slot entries, the anchored regex with one named group per slot, and the config key of
-each slot. `node-model.json5`, `TOKEN_INTERIORS`, the wrap projection, the leaf registry and the per-slot
+each slot. `node-model.json5`, the wrap projection, the leaf registry and the per-slot
 guards all read this; nothing re-derives it. Slots are matched left to right, each greedy (the regex's own
 semantics, the lexer's longest match over the whole token). A lexed kind whose render rule is not a sequence, or
 whose member is neither template text nor a slot, is a compile-time error naming the kind and the member. An
@@ -8046,7 +8052,7 @@ The node kinds a slot of several kinds takes besides those it holds: the kinds o
 The node kinds a slot takes besides those it holds, each with the one of the slot's kinds it is put into (`taker`). It is the one answer to where a node goes: the types, the routes and the generated placement functions (`emitters/place.ts`) all read it, so a builder, a setter and a parsed node's setter put a node into the same kind. At a slot that holds one kind, that kind takes the node. At a slot of several, the kind is chosen in this order:
 
 1. the only kind that takes the node and writes nothing of its own (`kindsTakenAlone`);
-2. the only kind that takes it bare (`kindsTakenBare`), unless that one gives way to the slot's default (`givesWay`): then no kind takes the node;
+2. the only kind that takes it bare (`kindsTakenBare`), if it takes it by the text it writes around it (`takesNodeBare`); if not, no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
 
@@ -8108,15 +8114,27 @@ For each kind, the node kinds it takes without writing anything of its own: what
 
 The model asks it to choose a slot's kind for a node or a text. The coercer has the same answer as code for a text (`_takesAlone`); for a node it calls the slot's placement function.
 
-### `packages/codegen/src/compiler/model/from.ts::givesWay`
+### `packages/codegen/src/compiler/model/from.ts::takesNodeBare`
 
-Whether a kind gives way to a slot's declared default: it writes text of its own, and its content slot holds some of the kinds the default's holds. Where both take expressions, the default says which expressions stand in the slot. A node that the default refuses is then refused, though the other kind could hold it: java's `throw` holds every expression, but a sum given as the arm of a switch that runs statements is no `throw`. A default that takes other nodes than its neighbour says nothing about the neighbour's, so a computed key beside a quoted one still takes an expression. Nothing gives way to a default that holds a list, because that default only says which kind an array builds.
+Whether a kind of a slot takes a node nobody named that kind for, by the text it writes around the node. It does where that text is
 
-The model asks it when it chooses a slot's kind for a lone node (`takerOf`), and the slot's placement function is generated from that choice.
+- nothing else a caller could have meant, because the slot holds one kind, or the grammar declares the kind the slot's default;
+- marks on both sides, none of them a word (`( … )`, `${ … }`);
+- text that every other kind of the slot starts, or ends, with as well: the `:` of a typescript return type. Where the text is a mark, a kind that is only a fixed word is left out of the comparison, since no node goes into it: java's modifiers hold `native` beside the annotations.
+
+Everything is read from the kinds' normalized rules (`writtenBy`); no slot or kind is listed. It is asked of the one kind that can hold the node, after that kind is chosen (`takerOf`), so a node that several kinds can hold stays refused: leaving out the kinds that refuse it first would put C#'s `b` in `a?…` into `[b]`, because `.b` is out.
+
+### `packages/codegen/src/compiler/model/from.ts::writtenBy`
+
+What a kind always writes, in order: its fixed texts as strings, and each slot it writes as that slot. An optional part gives its slots and no text; a choice gives the arm that writes text, where one does. A layout token is no text.
+
+### `packages/codegen/src/compiler/model/from.ts::kindsRefusingBareNodes`
+
+The kinds of a slot that could hold a node but take it only where the caller names them (`takesNodeBare`). Stamped on the slot as `refusesBare`.
 
 ### `packages/codegen/src/compiler/model/from.ts::addsNoText`
 
-Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it never gives way to a slot's default (`givesWay`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
+Whether a kind writes nothing but what it holds: a compound with one content slot, every other slot optional, whose rule writes no fixed text, or a separated list that writes one item without a separator. Such a kind can't be told from its content by its text, so it takes a node bare wherever it alone can hold it (`takesNodeBare`), an array at a slot reaches the list inside it (`shared.ts::defaultArrayKind`), and a claim that fixes its content's text fixes its own (`overlays/portable/build.ts::portableBuildTable`).
 
 ### `packages/codegen/src/compiler/model/from.ts::kindsTakenByDefault`
 
@@ -8845,6 +8863,14 @@ The slot a kind's items stand in, and the kind that has that slot: a list's elem
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampBareRoutes`
 
 Stamps how a slot derives its bare routes, once. A second stamp throws.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::refusesBare`
+
+The kinds of the slot a caller has to name to put a node into them (`from.ts::kindsRefusingBareNodes`). The node model writes it, and the loose printer reads it there: it keeps the builder call of such a kind where it drops the others'.
+
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::stampRefusesBare`
+
+Gives the slot the derivation of `refusesBare`, read when the node model is written.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledNonterminal::bareRoutes`
 

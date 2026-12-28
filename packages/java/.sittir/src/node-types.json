@@ -244,6 +244,10 @@
         "named": true
       },
       {
+        "type": "module_import_declaration",
+        "named": true
+      },
+      {
         "type": "record_declaration",
         "named": true
       }
@@ -1074,6 +1078,10 @@
           },
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "parenthesized_expression",
             "named": true
           }
         ]
@@ -3371,8 +3379,8 @@
             "named": true
           },
           {
-            "type": "native_modifier",
-            "named": true
+            "type": "native",
+            "named": false
           },
           {
             "type": "non-sealed",
@@ -3483,6 +3491,26 @@
           {
             "type": "open",
             "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "module_import_declaration",
+    "named": true,
+    "fields": {
+      "argument": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "scoped_identifier",
+            "named": true
           }
         ]
       }
@@ -5842,8 +5870,8 @@
     "named": true
   },
   {
-    "type": "native_modifier",
-    "named": true
+    "type": "native",
+    "named": false
   },
   {
     "type": "new",

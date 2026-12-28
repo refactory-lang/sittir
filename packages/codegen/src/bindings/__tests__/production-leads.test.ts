@@ -25,7 +25,7 @@ beforeAll(() => Promise.all(['rust', 'python', 'typescript'].map(topLayerOf)), F
 describe('the production leads, on the lead verb', () => {
 	it.each([
 		['rust', ['_parameter_receiver', '_attributed_parameter_receiver', '_parameters_elements_receiver', 'parameters_elements_receiver_group']],
-		['typescript', ['_parameter_name_receiver', '_required_parameter_receiver', '_parameter_name_formal_parameter', '_formal_parameters_elements_receiver', 'formal_parameters_elements_receiver_group']]
+		['typescript', ['_parameter_name_receiver', '_required_parameter_receiver', '_formal_parameters_elements_receiver', 'formal_parameters_elements_receiver_group']]
 	])("%s ends with its lead's copies and then its group, and projects the recorded provenance", async (grammar, last) => {
 		const raw = await topLayerOf(grammar);
 		expect(Object.keys(raw.rules).slice(-last.length)).toEqual(last);

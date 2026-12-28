@@ -23,6 +23,7 @@ function makeNodeMap(nodes: [string, any][]): NodeMap {
 		root: null,
 		displayUnions: new Map(),
 		fixedNameLiterals: {},
+		reparseHosts: null,
 		fileTypes: [],
 		irSurface: undefined!,
 		layout: new Set(),

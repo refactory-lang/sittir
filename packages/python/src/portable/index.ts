@@ -7,6 +7,7 @@ import type { PythonNode } from '../types.js';
 export interface PortableIds {
 	argument: TSKindId.KeywordArgument;
 	'argument.named': TSKindId.KeywordArgument;
+	attribute: TSKindId.DecoratorCall | TSKindId.DecoratorExpression | TSKindId.DecoratorPlain;
 	clause:
 		| TSKindId.CaseClause
 		| TSKindId.ExceptClause
@@ -26,7 +27,10 @@ export interface PortableIds {
 	comment: TSKindId.Comment;
 	'comment.line': TSKindId.Comment;
 	declaration:
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -73,11 +77,17 @@ export interface PortableIds {
 	'declaration.member.constructor': TSKindId.ConstructorDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method': TSKindId.MethodDeclaration;
 	'declaration.member.method.class': TSKindId.MethodDeclaration;
+	'declaration.member.method.class.private_name': TSKindId.MethodDeclaration;
+	'declaration.member.method.private_name': TSKindId.MethodDeclaration;
 	'declaration.member.method.special': TSKindId.MethodDeclaration;
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
+	'declaration.member.method.static.private_name': TSKindId.MethodDeclaration;
 	'declaration.member.type': TSKindId.ClassDefinition | TSKindId.TypeAliasStatement;
 	'declaration.parameter':
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.DefaultParameter
 		| TSKindId.MapSpreadPattern
 		| TSKindId.DottedName
@@ -88,7 +98,14 @@ export interface PortableIds {
 		| TSKindId.SplatPatternList
 		| TSKindId.TypedDefaultParameter
 		| TSKindId.TypedParameter;
-	'declaration.parameter.identifier': 319 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'declaration.parameter.identifier':
+		| 314
+		| 316
+		| 315
+		| 325
+		| TSKindId.DottedName
+		| TSKindId.Identifier
+		| TSKindId.MemberType;
 	'declaration.parameter.spread':
 		| TSKindId.MapSpreadPattern
 		| TSKindId.SpreadPattern
@@ -132,7 +149,10 @@ export interface PortableIds {
 	'element.spread.map': TSKindId.DictionarySplat;
 	'element.spread.parenthesized': TSKindId.ParenthesizedListSplat;
 	expression:
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -176,8 +196,7 @@ export interface PortableIds {
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
 		| TSKindId.Interpolation
-		| TSKindId.LambdaExpression
-		| TSKindId.LambdaWithinForInClause
+		| TSKindId.Lambda
 		| TSKindId.List
 		| TSKindId.ListComprehension
 		| TSKindId.MemberType
@@ -278,7 +297,7 @@ export interface PortableIds {
 	'expression.comprehension.map': TSKindId.DictionaryComprehension;
 	'expression.comprehension.set': TSKindId.SetComprehension;
 	'expression.conditional': TSKindId.ConditionalExpression;
-	'expression.identifier': 319 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'expression.identifier': 314 | 316 | 315 | 325 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'expression.interpolation':
 		| TSKindId.FormatExpression
 		| TSKindId.FormatSpecifier
@@ -286,7 +305,7 @@ export interface PortableIds {
 		| TSKindId.TypeConversion;
 	'expression.interpolation.conversion': TSKindId.TypeConversion;
 	'expression.interpolation.format': TSKindId.FormatSpecifier;
-	'expression.lambda': TSKindId.LambdaExpression | TSKindId.LambdaWithinForInClause;
+	'expression.lambda': TSKindId.Lambda;
 	'expression.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -330,8 +349,8 @@ export interface PortableIds {
 	'expression.yield': TSKindId.Yield;
 	'expression.yield.delegate': TSKindId.Yield;
 	file: TSKindId.Module;
-	identifier: 319 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
-	'identifier.qualified': 319 | TSKindId.DottedName | TSKindId.MemberType;
+	identifier: 314 | 316 | 315 | 325 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'identifier.qualified': 314 | 316 | 315 | 325 | TSKindId.DottedName | TSKindId.MemberType;
 	literal:
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -457,7 +476,10 @@ export interface PortableIds {
 	'literal.string.text': TSKindId.StringFragment;
 	'literal.string.unicode': TSKindId.String;
 	pattern:
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.CaseAsPattern
 		| TSKindId.CaseListPattern
 		| TSKindId.CaseParenthesizedPattern
@@ -567,7 +589,7 @@ export interface PortableIds {
 		| TSKindId.TuplePattern;
 	'pattern.expression.collection.tuple.bare': TSKindId.CasePatternList | TSKindId.BareTuplePattern;
 	'pattern.expression.parenthesized': TSKindId.CaseParenthesizedPattern | TSKindId.ParenthesizedPattern;
-	'pattern.identifier': 319 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'pattern.identifier': 314 | 316 | 315 | 325 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'pattern.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -602,7 +624,10 @@ export interface PortableIds {
 	'pattern.or': TSKindId.UnionPattern;
 	'pattern.wildcard': TSKindId.WildcardPattern;
 	statement:
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.AliasedImport
 		| TSKindId.AssertStatement
 		| TSKindId.AssignmentTyped
@@ -669,8 +694,7 @@ export interface PortableIds {
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
 		| TSKindId.Interpolation
-		| TSKindId.LambdaExpression
-		| TSKindId.LambdaWithinForInClause
+		| TSKindId.Lambda
 		| TSKindId.List
 		| TSKindId.ListComprehension
 		| TSKindId.SpreadPattern
@@ -719,7 +743,10 @@ export interface PortableIds {
 	'statement.break': TSKindId.BreakStatement;
 	'statement.continue': TSKindId.ContinueStatement;
 	'statement.declaration':
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.AliasedImport
 		| TSKindId.AssignmentTyped
 		| TSKindId.AssignmentUninitialized
@@ -747,7 +774,10 @@ export interface PortableIds {
 	'statement.empty': TSKindId.PassStatement;
 	'statement.exec': TSKindId.ExecStatement;
 	'statement.expression':
-		| 319
+		| 314
+		| 316
+		| 315
+		| 325
 		| TSKindId.Attribute
 		| TSKindId.AugmentedAssignment
 		| TSKindId.Await
@@ -791,8 +821,7 @@ export interface PortableIds {
 		| TSKindId.IntegerOctalLong
 		| TSKindId.IntegerOctalPlain
 		| TSKindId.Interpolation
-		| TSKindId.LambdaExpression
-		| TSKindId.LambdaWithinForInClause
+		| TSKindId.Lambda
 		| TSKindId.List
 		| TSKindId.ListComprehension
 		| TSKindId.MemberType
@@ -829,6 +858,10 @@ export interface PortableIds {
 	'statement.throw': TSKindId.RaiseStatement;
 	'statement.try': TSKindId.TryStatement;
 	type:
+		| 314
+		| 316
+		| 315
+		| 325
 		| 319
 		| TSKindId.ConcatenatedString
 		| TSKindId.ConstrainedType
@@ -869,13 +902,15 @@ export interface PortableIds {
 		| TSKindId.Type
 		| TSKindId.UnionType;
 	'type.constrained': TSKindId.ConstrainedType;
+	'type.element': TSKindId.SplatType;
+	'type.element.spread': TSKindId.SplatType;
 	'type.expression': TSKindId.GenericType | TSKindId.UnionType;
 	'type.expression.binary': TSKindId.UnionType;
 	'type.expression.binary.logical': TSKindId.UnionType;
 	'type.expression.binary.logical.or': TSKindId.UnionType;
 	'type.expression.instantiation': TSKindId.GenericType;
 	'type.expression.instantiation.nullable': TSKindId.GenericType;
-	'type.identifier': 319 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
+	'type.identifier': 314 | 316 | 315 | 325 | TSKindId.DottedName | TSKindId.Identifier | TSKindId.MemberType;
 	'type.literal':
 		| TSKindId.ConcatenatedString
 		| TSKindId.Ellipsis
@@ -907,19 +942,19 @@ export interface PortableIds {
 		| TSKindId.String
 		| TSKindId.StringFragment
 		| TSKindId.True;
-	'type.primitive': TSKindId.Type;
-	'type.primitive.boolean': TSKindId.Type;
-	'type.primitive.floating': TSKindId.Type;
-	'type.primitive.floating.float64': TSKindId.Type;
-	'type.primitive.integral': TSKindId.Type;
-	'type.primitive.string': TSKindId.Type;
-	'type.rest': TSKindId.SplatType;
+	'type.primitive': 319 | TSKindId.Type;
+	'type.primitive.boolean': 319 | TSKindId.Type;
+	'type.primitive.floating': 319 | TSKindId.Type;
+	'type.primitive.floating.float64': 319 | TSKindId.Type;
+	'type.primitive.integral': 319 | TSKindId.Type;
+	'type.primitive.string': 319 | TSKindId.Type;
 	'type.union': TSKindId.UnionType;
 }
 
 export interface PortableTexts {
 	argument: never;
 	'argument.named': never;
+	attribute: never;
 	clause: '*';
 	'clause.case': never;
 	'clause.case.match': never;
@@ -946,8 +981,11 @@ export interface PortableTexts {
 	'declaration.member.constructor': never;
 	'declaration.member.method': never;
 	'declaration.member.method.class': never;
+	'declaration.member.method.class.private_name': never;
+	'declaration.member.method.private_name': never;
 	'declaration.member.method.special': never;
 	'declaration.member.method.static': never;
+	'declaration.member.method.static.private_name': never;
 	'declaration.member.type': never;
 	'declaration.parameter': never;
 	'declaration.parameter.identifier': never;
@@ -1161,6 +1199,8 @@ export interface PortableTexts {
 	'statement.try': never;
 	type: 'bool' | 'float' | 'int' | 'str';
 	'type.constrained': never;
+	'type.element': never;
+	'type.element.spread': never;
 	'type.expression': never;
 	'type.expression.binary': never;
 	'type.expression.binary.logical': never;
@@ -1175,13 +1215,13 @@ export interface PortableTexts {
 	'type.primitive.floating.float64': 'float';
 	'type.primitive.integral': 'int';
 	'type.primitive.string': 'str';
-	'type.rest': never;
 	'type.union': never;
 }
 
 export interface PortableKindsAt {
 	argument: { readonly $path: 'argument'; readonly named: PortableKindsAt['argument.named'] };
 	'argument.named': { readonly $path: 'argument.named' };
+	attribute: { readonly $path: 'attribute' };
 	clause: {
 		readonly $path: 'clause';
 		readonly case: PortableKindsAt['clause.case'];
@@ -1248,12 +1288,22 @@ export interface PortableKindsAt {
 	'declaration.member.method': {
 		readonly $path: 'declaration.member.method';
 		readonly class: PortableKindsAt['declaration.member.method.class'];
+		readonly private_name: PortableKindsAt['declaration.member.method.private_name'];
 		readonly special: PortableKindsAt['declaration.member.method.special'];
 		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
-	'declaration.member.method.class': { readonly $path: 'declaration.member.method.class' };
+	'declaration.member.method.class': {
+		readonly $path: 'declaration.member.method.class';
+		readonly private_name: PortableKindsAt['declaration.member.method.class.private_name'];
+	};
+	'declaration.member.method.class.private_name': { readonly $path: 'declaration.member.method.class.private_name' };
+	'declaration.member.method.private_name': { readonly $path: 'declaration.member.method.private_name' };
 	'declaration.member.method.special': { readonly $path: 'declaration.member.method.special' };
-	'declaration.member.method.static': { readonly $path: 'declaration.member.method.static' };
+	'declaration.member.method.static': {
+		readonly $path: 'declaration.member.method.static';
+		readonly private_name: PortableKindsAt['declaration.member.method.static.private_name'];
+	};
+	'declaration.member.method.static.private_name': { readonly $path: 'declaration.member.method.static.private_name' };
 	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
@@ -1787,14 +1837,16 @@ export interface PortableKindsAt {
 	type: {
 		readonly $path: 'type';
 		readonly constrained: PortableKindsAt['type.constrained'];
+		readonly element: PortableKindsAt['type.element'];
 		readonly expression: PortableKindsAt['type.expression'];
 		readonly identifier: PortableKindsAt['type.identifier'];
 		readonly literal: PortableKindsAt['type.literal'];
 		readonly primitive: PortableKindsAt['type.primitive'];
-		readonly rest: PortableKindsAt['type.rest'];
 		readonly union: PortableKindsAt['type.union'];
 	};
 	'type.constrained': { readonly $path: 'type.constrained' };
+	'type.element': { readonly $namespace: 'type.element'; readonly spread: PortableKindsAt['type.element.spread'] };
+	'type.element.spread': { readonly $path: 'type.element.spread' };
 	'type.expression': {
 		readonly $path: 'type.expression';
 		readonly binary: PortableKindsAt['type.expression.binary'];
@@ -1831,7 +1883,6 @@ export interface PortableKindsAt {
 	'type.primitive.floating.float64': { readonly $path: 'type.primitive.floating.float64' };
 	'type.primitive.integral': { readonly $path: 'type.primitive.integral' };
 	'type.primitive.string': { readonly $path: 'type.primitive.string' };
-	'type.rest': { readonly $path: 'type.rest' };
 	'type.union': { readonly $namespace: 'type.union' };
 }
 
@@ -1845,6 +1896,7 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['argument.named']
 	> & {};
+	attribute: PortableGuard<PortableIds['attribute'], PythonNode, TSKindId, PortableTexts['attribute']> & {};
 	clause: PortableGuard<PortableIds['clause'], PythonNode, TSKindId, PortableTexts['clause']> & {
 		readonly case: PortableIsAt['clause.case'];
 		readonly catch: PortableIsAt['clause.catch'];
@@ -1994,6 +2046,7 @@ export interface PortableIsAt {
 		PortableTexts['declaration.member.method']
 	> & {
 		readonly class: PortableIsAt['declaration.member.method.class'];
+		readonly private_name: PortableIsAt['declaration.member.method.private_name'];
 		readonly special: PortableIsAt['declaration.member.method.special'];
 		readonly static: PortableIsAt['declaration.member.method.static'];
 	};
@@ -2002,6 +2055,18 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.class']
+	> & { readonly private_name: PortableIsAt['declaration.member.method.class.private_name'] };
+	'declaration.member.method.class.private_name': PortableGuard<
+		PortableIds['declaration.member.method.class.private_name'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.class.private_name']
+	> & {};
+	'declaration.member.method.private_name': PortableGuard<
+		PortableIds['declaration.member.method.private_name'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.private_name']
 	> & {};
 	'declaration.member.method.special': PortableGuard<
 		PortableIds['declaration.member.method.special'],
@@ -2014,6 +2079,12 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.static']
+	> & { readonly private_name: PortableIsAt['declaration.member.method.static.private_name'] };
+	'declaration.member.method.static.private_name': PortableGuard<
+		PortableIds['declaration.member.method.static.private_name'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.private_name']
 	> & {};
 	'declaration.member.type': PortableGuard<
 		PortableIds['declaration.member.type'],
@@ -3451,11 +3522,11 @@ export interface PortableIsAt {
 	> & {};
 	type: PortableGuard<PortableIds['type'], PythonNode, TSKindId, PortableTexts['type']> & {
 		readonly constrained: PortableIsAt['type.constrained'];
+		readonly element: PortableIsAt['type.element'];
 		readonly expression: PortableIsAt['type.expression'];
 		readonly identifier: PortableIsAt['type.identifier'];
 		readonly literal: PortableIsAt['type.literal'];
 		readonly primitive: PortableIsAt['type.primitive'];
-		readonly rest: PortableIsAt['type.rest'];
 		readonly union: PortableIsAt['type.union'];
 	};
 	'type.constrained': PortableGuard<
@@ -3463,6 +3534,15 @@ export interface PortableIsAt {
 		PythonNode,
 		TSKindId,
 		PortableTexts['type.constrained']
+	> & {};
+	'type.element': PortableGuard<PortableIds['type.element'], PythonNode, TSKindId, PortableTexts['type.element']> & {
+		readonly spread: PortableIsAt['type.element.spread'];
+	};
+	'type.element.spread': PortableGuard<
+		PortableIds['type.element.spread'],
+		PythonNode,
+		TSKindId,
+		PortableTexts['type.element.spread']
 	> & {};
 	'type.expression': PortableGuard<
 		PortableIds['type.expression'],
@@ -3551,12 +3631,12 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['type.primitive.string']
 	> & {};
-	'type.rest': PortableGuard<PortableIds['type.rest'], PythonNode, TSKindId, PortableTexts['type.rest']> & {};
 	'type.union': PortableGuard<PortableIds['type.union'], PythonNode, TSKindId, PortableTexts['type.union']> & {};
 }
 
 export interface PortableKinds {
 	readonly argument: PortableKindsAt['argument'];
+	readonly attribute: PortableKindsAt['attribute'];
 	readonly clause: PortableKindsAt['clause'];
 	readonly comment: PortableKindsAt['comment'];
 	readonly declaration: PortableKindsAt['declaration'];
@@ -3572,6 +3652,7 @@ export interface PortableKinds {
 
 export interface PortableIs {
 	readonly argument: PortableIsAt['argument'];
+	readonly attribute: PortableIsAt['attribute'];
 	readonly clause: PortableIsAt['clause'];
 	readonly comment: PortableIsAt['comment'];
 	readonly declaration: PortableIsAt['declaration'];
@@ -3618,7 +3699,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'imaginary';
 	}
 	interface ForInClause {
-		readonly __modifiers__?: 'async' | 'trailingComma';
+		readonly __modifiers__?: 'async';
 	}
 	interface ForStatement {
 		readonly __modifiers__?: 'async';
@@ -3629,11 +3710,17 @@ declare module '../types.js' {
 	interface FunctionDefinition {
 		readonly __modifiers__?: 'async';
 	}
+	interface ImportFromStatement {
+		readonly __modifiers__?: 'lazy';
+	}
+	interface ImportStatement {
+		readonly __modifiers__?: 'lazy';
+	}
 	interface Interpolation {
 		readonly __modifiers__?: 'debug';
 	}
 	interface MethodDeclaration {
-		readonly __modifiers__?: 'async' | 'privateName';
+		readonly __modifiers__?: 'async';
 	}
 	interface PrintStatementChevron {
 		readonly __modifiers__?: 'suppressNewline';
@@ -3719,9 +3806,6 @@ declare module '../types.js' {
 	interface DecoratedDefinition {
 		readonly __slotModifiers__?: { readonly definition: 'async' };
 	}
-	interface Decorator {
-		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
-	}
 	interface Block {
 		readonly __slotModifiers__?: { readonly statements: 'async' };
 	}
@@ -3782,7 +3866,7 @@ declare module '../types.js' {
 	interface ComparisonOperator {
 		readonly __slotModifiers__?: { readonly left: 'imaginary' | 'privateName' };
 	}
-	interface LambdaExpression {
+	interface Lambda {
 		readonly __slotModifiers__?: { readonly body: 'imaginary' | 'privateName' };
 	}
 	interface AugmentedAssignment {
@@ -3818,9 +3902,6 @@ declare module '../types.js' {
 	interface SplatType {
 		readonly __slotModifiers__?: { readonly type: 'imaginary' | 'privateName' };
 	}
-	interface UnionType {
-		readonly __slotModifiers__?: { readonly types: 'imaginary' | 'privateName' };
-	}
 	interface KeywordArgument {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' | 'privateName' };
 	}
@@ -3846,7 +3927,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface ForInClause {
-		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterables: 'imaginary' | 'privateName' };
+		readonly __slotModifiers__?: { readonly target: 'privateName'; readonly iterable: 'imaginary' | 'privateName' };
 	}
 	interface IfClause {
 		readonly __slotModifiers__?: { readonly condition: 'imaginary' | 'privateName' };
@@ -3870,6 +3951,9 @@ declare module '../types.js' {
 	interface Await {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
+	interface SimpleStatementsElements {
+		readonly __slotModifiers__?: { readonly items: 'lazy' };
+	}
 	interface ArgumentListElements {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
@@ -3892,7 +3976,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly items: 'imaginary' | 'privateName' };
 	}
 	interface ComprehensionClauses {
-		readonly __slotModifiers__?: { readonly contents: 'async' | 'trailingComma' };
+		readonly __slotModifiers__?: { readonly contents: 'async' };
 	}
 	interface SimplePatternNegative {
 		readonly __slotModifiers__?: { readonly value: 'imaginary' };
@@ -3930,14 +4014,17 @@ declare module '../types.js' {
 	interface YieldFromClause {
 		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
 	}
+	interface DecoratorExpression {
+		readonly __slotModifiers__?: { readonly expression: 'imaginary' | 'privateName' };
+	}
 	interface ParenthesizedPattern {
 		readonly __slotModifiers__?: { readonly pattern: 'privateName' };
 	}
 	interface BlockClassDeclaration {
-		readonly __slotModifiers__?: { readonly statements: 'async' | 'privateName' };
+		readonly __slotModifiers__?: { readonly statements: 'async' };
 	}
 	interface DecoratedDefinitionClassDeclaration {
-		readonly __slotModifiers__?: { readonly definition: 'async' | 'privateName' };
+		readonly __slotModifiers__?: { readonly definition: 'async' };
 	}
 	interface AsPatternTarget {
 		readonly __slotModifiers__?: { readonly content: 'imaginary' | 'privateName' };

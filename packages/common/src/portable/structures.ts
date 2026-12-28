@@ -30,18 +30,22 @@ function spellSlot(path: string, structure: object, template: SlotTemplate): str
 	return text;
 }
 
+export function spelledFrom<T extends object>(path: string, input: T, template: SlotTemplate): T {
+	const out: Record<string, unknown> = { ...(input as Readonly<Record<string, unknown>>) };
+	for (const hole of template.holes) delete out[hole];
+	out[template.slot] = spellSlot(path, input, template);
+	return out as T;
+}
+
 export function respelled<T extends object>(path: string, input: T, templates: Readonly<Record<string, SlotTemplate>>): T {
 	const given = input as Readonly<Record<string, unknown>> & { readonly $modifiers?: readonly string[] };
-	const out: Record<string, unknown> = { ...given };
-	for (const [flag, template] of Object.entries(templates)) {
+	return Object.entries(templates).reduce<T>((out, [flag, template]) => {
+		if (given.$modifiers?.includes(flag) === true) return spelledFrom(path, out, template);
 		const text = statedTextOf(given[template.slot]);
-		if (given.$modifiers?.includes(flag) === true) {
-			for (const hole of template.holes) delete out[hole];
-			out[template.slot] = spellSlot(path, given, template);
-		} else if (typeof text === 'string' && new RegExp(template.match, 'u').test(text))
+		if (typeof text === 'string' && new RegExp(template.match, 'u').test(text))
 			throw new Error(`portable build: ${path}: ${template.slot} ${JSON.stringify(text)} reads as ${flag}; set ${flag} and state ${template.holes.join(', ')}`);
-	}
-	return out as T;
+		return out;
+	}, input);
 }
 
 export const noFormBuildsError = (language: string, path: string, given: object | string, presences: readonly { readonly absent: readonly string[]; readonly required: readonly string[] }[]): Error => {

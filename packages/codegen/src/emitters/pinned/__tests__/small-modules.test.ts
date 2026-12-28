@@ -34,16 +34,6 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the small modules through the 
 		expect(await written('src/index.ts', {})).toBe(`${HEADER}\nexport * as default from './descriptor.js';\nexport type * from './descriptor.js';\n`);
 	});
 
-	it('writes the reparse hosts, their priority and the gated kinds', async () => {
-		expect(await written('src/reparse-hosts.ts', { hosts: { block: 'fn f() $0', 'a-b': "x 'y'" }, priority: ['block'], gated: ['match_arm'] })).toBe(
-			`${HEADER}\nexport const REPARSE_HOSTS = {\n\thosts: { block: 'fn f() $0', 'a-b': "x 'y'" },\n\tpriority: ['block'],\n\tgated: ['match_arm']\n} as const;\n`
-		);
-	});
-
-	it('writes empty reparse hosts', async () => {
-		expect(await written('src/reparse-hosts.ts', { hosts: {}, priority: [], gated: [] })).toBe(`${HEADER}\nexport const REPARSE_HOSTS = { hosts: {}, priority: [], gated: [] } as const;\n`);
-	});
-
 	it("writes a bound grammar's descriptor, with its portable surface", async () => {
 		const text = await written('src/descriptor.ts', { grammar: 'rust', api: 'RustAPI', fileTypes: ['rs'], portable: { surface: './portable/index.js', is: './portable/is.js', map: { module: './portable/map.js', name: 'RustMap' } } });
 		for (const line of [

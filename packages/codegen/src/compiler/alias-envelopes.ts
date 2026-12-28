@@ -382,7 +382,12 @@ const wholeOfCopies = (whole: ReadonlySet<string>, shown: ReadonlyMap<string, Sh
 
 function wholeCopiesOf({ facts, shown }: CopyFoldInput): ReadonlySet<string> {
 	const whole = new Set(shown.keys());
-	const ctx: FoldCtx = { ...facts, wholeOf: wholeOfCopies(whole, shown), foldOf: (kind) => kind, heldWithin: (kind, held) => held.has(kind) };
+	const plain: FoldCtx = { ...facts, wholeOf: wholeOfCopies(whole, shown), foldOf: (kind) => kind, heldWithin: (kind, held) => held.has(kind) };
+	const narrows = (pair: ShownCopy): boolean => {
+		const shapes = comparedShapes(pair, facts);
+		return copyDifference(shapes.source, asSourceHolds(shapes)) === undefined && wideningBetween(pair, plain) === undefined;
+	};
+	const ctx: FoldCtx = { ...plain, foldOf: (kind) => (shown.has(kind) && !whole.has(kind) && narrows(shown.get(kind)!) ? shown.get(kind)!.source.kind : kind) };
 	const admitsWhole = ({ copy, source }: ShownCopy): boolean => {
 		if (compoundOf(copy) === undefined || compoundOf(source) === undefined) return false;
 		const shapes = comparedShapes({ copy, source }, facts);

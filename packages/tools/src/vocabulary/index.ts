@@ -61,7 +61,7 @@ function restatedSources(dir: string, p: Plan): Map<string, string> {
 		out.set(file, rewritten.text);
 	}
 	for (const kind of p.kinds.values())
-		if (kind.restated.length > 0 && !seen.has(kind.path)) throw new Error(`vocabulary: ${kind.path} restates ${kind.restated.join(', ')}, and no SubKindOf heritage declares it`);
+		if (kind.value === undefined && kind.restated.length > 0 && !seen.has(kind.path)) throw new Error(`vocabulary: ${kind.path} restates ${kind.restated.join(', ')}, and no SubKindOf heritage declares it`);
 	return out;
 }
 

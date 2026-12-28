@@ -273,73 +273,73 @@ x = '\\' + 'a';
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_plain)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_plain)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_unicode_fixed)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_unicode_fixed)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_unicode_fixed)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_octal)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_octal)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_plain)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
-      (character_literal)))
+      (character_literal_escaped_simple)))
   (expression_statement
     (assignment_expression
       (identifier)
       (binary_expression
-        (character_literal)
-        (character_literal)))))
+        (character_literal_escaped_simple)
+        (character_literal_plain)))))
 
 ================================================================================
 String literals and their escapes
@@ -945,7 +945,7 @@ public class Switches {
               (identifier))
             (switch_statement_block
               (switch_block_statement_group
-                (case_label
+                (case_label_pattern
                   (pattern
                     (type_pattern
                       (identifier)
@@ -957,7 +957,7 @@ public class Switches {
               (identifier))
             (switch_statement_block
               (switch_statement_rule
-                (case_label
+                (case_label_pattern
                   (pattern
                     (record_pattern
                       (identifier)
@@ -998,7 +998,7 @@ public class Switches {
                 (identifier))
               (switch_expression_block
                 (switch_expression_rule
-                  (case_label
+                  (case_label_pattern
                     (pattern
                       (type_pattern
                         (identifier)
@@ -1042,7 +1042,7 @@ class C {
               (identifier))
             (switch_statement_block
               (switch_block_statement_group
-                (case_label
+                (case_label_pattern
                   (pattern
                     (type_pattern
                       (identifier)
@@ -1060,7 +1060,7 @@ class C {
                     (identifier)
                     (argument_list))))
               (switch_block_statement_group
-                (case_label
+                (case_label_constant
                   (null_literal)
                   (default_case_label)))))
           (return_statement
@@ -1069,7 +1069,7 @@ class C {
                 (identifier))
               (switch_expression_block
                 (switch_expression_rule
-                  (case_label
+                  (case_label_pattern
                     (pattern
                       (record_pattern
                         (identifier)
@@ -1087,7 +1087,7 @@ class C {
                               (identifier)))))))
                   (identifier))
                 (switch_expression_rule
-                  (case_label
+                  (case_label_constant
                     (null_literal)
                     (default_case_label))
                   (decimal_integer_literal))))))))))
@@ -1436,3 +1436,162 @@ x = a.new <A> B<C>();
             (type_arguments
               (identifier)))
           (argument_list))))))
+
+================================================================================
+Module imports
+================================================================================
+
+import module java.base;
+import module m;
+import java.util.List;
+
+--------------------------------------------------------------------------------
+
+(program
+  (module_import_declaration
+    (scoped_identifier
+      (identifier)
+      (identifier)))
+  (module_import_declaration
+    (identifier))
+  (import_declaration
+    (scoped_identifier
+      (scoped_identifier
+        (identifier)
+        (identifier))
+      (identifier))))
+
+================================================================================
+Assignments to a variable in parentheses
+================================================================================
+
+(x) = 1;
+((x)) += 1;
+(this.a) = null;
+(a[0]) = 1;
+
+--------------------------------------------------------------------------------
+
+(program
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (identifier))
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (parenthesized_expression
+          (identifier)))
+      (decimal_integer_literal)))
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (field_access
+          (this)
+          (identifier)))
+      (null_literal)))
+  (expression_statement
+    (assignment_expression
+      (parenthesized_expression
+        (array_access
+          (identifier)
+          (decimal_integer_literal)))
+      (decimal_integer_literal))))
+
+================================================================================
+A module named transitive
+================================================================================
+
+module m {
+  requires transitive;
+  requires transitive transitive;
+  requires static transitive;
+  requires transitive a.b;
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (module_declaration
+    (identifier)
+    (module_body
+      (requires_module_directive
+        (identifier))
+      (requires_module_directive
+        (requires_modifier)
+        (identifier))
+      (requires_module_directive
+        (requires_modifier)
+        (identifier))
+      (requires_module_directive
+        (requires_modifier)
+        (scoped_identifier
+          (identifier)
+          (identifier))))))
+
+================================================================================
+Native methods, at every access level
+================================================================================
+
+class A {
+  native void a();
+  public native int b(int x);
+  protected native void c();
+  private native void d();
+  static native void e();
+  public static native void f();
+  protected static native void g();
+  private static native void h();
+}
+
+--------------------------------------------------------------------------------
+
+(program
+  (class_declaration
+    (identifier)
+    (class_body
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (integral_type)
+        (identifier)
+        (formal_parameters
+          (formal_parameters_elements
+            (formal_parameter
+              (integral_type)
+              (identifier)))))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters))
+      (method_declaration
+        (modifiers)
+        (void_type)
+        (identifier)
+        (formal_parameters)))))

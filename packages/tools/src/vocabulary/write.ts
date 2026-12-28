@@ -1,5 +1,5 @@
-import { type Owned, type Plan, stubAlias, under } from './plan.ts';
-import { AUGMENTATION, FEATURES, SUB_KIND_OF, type Feature, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
+import { composes, type Owned, type Plan, stubAlias, under } from './plan.ts';
+import { AUGMENTATION, FEATURES, REFINED_BY, SUB_KIND_OF, type FactValue, type Feature, type VocabularySource, byCodepoint } from '@sittir/codegen/bindings';
 
 export const FEATURES_INDEX = `${FEATURES}/index.ts`;
 export const GENERATED_FILES: readonly string[] = [AUGMENTATION, FEATURES_INDEX];
@@ -64,7 +64,7 @@ export function restatedChecks(p: Plan, composed: ReadonlySet<string>): Readonly
 	const present = (feature: Feature | undefined): boolean => feature === undefined || composed.has(feature.name);
 	return new Map(
 		[...p.kinds.values()]
-			.filter((kind) => kind.restated.length > 0 && present(kind.feature))
+			.filter((kind) => kind.restated.length > 0 && composes(composed, kind))
 			.map((kind) => [kind.path, kind.restated.filter((name) => present(p.owned.get(kind.path)?.get(name)?.feature))] as const)
 			.filter(([, names]) => names.length > 0)
 			.sort(([a], [b]) => byCodepoint(a, b))
@@ -156,6 +156,17 @@ export function augmentation(source: VocabularySource, p: Plan): string {
 	let gated = false;
 	let headed = false;
 	for (const kind of p.kinds.values()) {
+		if (kind.value !== undefined) {
+			const owner = p.kinds.get(kind.parent ?? '');
+			if (owner === undefined) throw new Error(`${kind.path}: derived beneath no kind`);
+			headed = true;
+			add(kind.qname, [
+				`interface ${lastSegment(kind.qname)}<G extends GrammarMap, K extends gate.Under<'${kind.path}'> = '${kind.path}'> extends gate.${REFINED_BY}<V.${owner.qname}<G, K>, V.${kind.value}<G, K>> {`,
+				'readonly $path: K;',
+				'}'
+			]);
+			continue;
+		}
 		if (kind.text) {
 			if (kind.feature !== undefined) add(kind.qname, [`type ${lastSegment(kind.qname)}<G extends GrammarMap> = ${alias(kind.feature)}.${kind.qname}<G>;`]);
 			continue;
@@ -181,8 +192,8 @@ export function augmentation(source: VocabularySource, p: Plan): string {
 	const pathOf = new Map([...p.kinds.values()].map((kind) => [kind.qname, kind.path]));
 	const byName = new Map([...p.kinds.values()].map((kind) => [kind.qname, kind]));
 	const gatedBy = (qname: string, type: string): string => {
-		const feature = byName.get(qname)?.feature;
-		return feature === undefined ? type : `gate.In<G, features.${feature.name}, ${type}>`;
+		const gates = byName.get(qname)?.gates ?? [];
+		return gates.length === 0 ? type : `gate.In<G, ${gates.map(({ name }) => `features.${name}`).join(' & ')}, ${type}>`;
 	};
 	const flagged = [...p.modifiers].filter(([, flags]) => flags.size > 0).sort(([a], [b]) => byCodepoint(a, b));
 	const flagRow = ([path, flags]: readonly [string, ReadonlyMap<string, Feature | undefined>]): string =>
@@ -199,6 +210,8 @@ export function augmentation(source: VocabularySource, p: Plan): string {
 		const texts = path === undefined ? [] : mixed.filter((key) => under(key, path)).map((key) => `Text<G, '${key}'>`);
 		add(`${ns}.Any`, [`type Any<G extends GrammarMap> = ${[...arms.map((q) => `V.${q}<G>`), ...texts].join(' | ')};`]);
 	}
+	const factValues = factModule(source.facts.values, (name) => alias(p.features.get(name)!));
+	headed ||= factValues.length > 0;
 	return [
 		HEADER,
 		`import type { GrammarMap${mixed.length > 0 ? ', Text' : ''} } from './${MAP}';`,
@@ -209,15 +222,31 @@ export function augmentation(source: VocabularySource, p: Plan): string {
 			.sort((a, b) => byCodepoint(stubAlias(a), stubAlias(b)))
 			.map((f) => `import type * as ${stubAlias(f)} from './${FEATURES}/${f.dir}/index.ts';`),
 		'',
+		...factValues,
 		...[...byModule].sort(([a], [b]) => byCodepoint(a, b)).flatMap(([file, entries]) => [`declare module './${file}' {`, ...nest(entries, '\t'), '}', '']),
 		`declare module './${MAP}' {`,
 		'\tinterface Paths<G extends GrammarMap> {',
 		...[...p.kinds.values()].sort((a, b) => byCodepoint(a.path, b.path)).map((kind) => `\t\treadonly '${kind.path}': ${gatedBy(kind.qname, `V.${kind.qname}<G>`)};`),
 		'\t}',
 		'}',
-		...(flagged.length === 0 ? [] : ['', "declare module './utils.ts' {", '\tinterface FlagFeatures {', ...flagged.map(flagRow), '\t}', '}']),
+		...(flagged.length === 0 ? [] : ['', "declare module './utils.ts' {", '\tinterface ModifierFeatures {', ...flagged.map(flagRow), '\t}', '}']),
 		''
 	].join('\n');
+}
+
+function factModule(values: readonly FactValue[], alias: (feature: string) => string): string[] {
+	if (values.length === 0) return [];
+	const bound = ({ within }: FactValue): string => (within.length === 0 ? 'string = string' : `${within.map((path) => `gate.Under<'${path}'>`).join(' | ')} = never`);
+	const entries = values.map((value): Entry => {
+		if (value.feature === undefined) throw new Error(`${value.qname}: a value of ${value.fact} belongs to a feature`);
+		return { qname: value.qname, lines: [`interface ${lastSegment(value.qname)}<G extends GrammarMap, K extends ${bound(value)}> extends ${alias(value.feature)}.${value.qname}<G, K> {}`] };
+	});
+	const spaces = [...new Set(values.filter(({ qname }) => qname.includes('.')).map(({ qname }) => qname.replace(/\..*$/, '')))];
+	const unions = spaces.map((space): Entry => ({
+		qname: `${space}.Any`,
+		lines: [`type Any<G extends GrammarMap> = ${values.filter(({ qname }) => qname.startsWith(`${space}.`)).map(({ qname }) => `V.${qname}<G>`).sort(byCodepoint).join(' | ')};`]
+	}));
+	return [`declare module './${MAP}' {`, ...nest([...entries, ...unions], '\t'), '}', ''];
 }
 
 export function featuresIndex(p: Plan): string {

@@ -7,7 +7,6 @@ describe.each(['python', 'rust', 'typescript'])('corpus validation — generator
 		'generate emits all files + sane NodeMap',
 		async () => {
 			const { generated } = await portableMapOf(grammar);
-			expect(generated.factoriesHoldFactoryMap).toBe(true);
 			expect(generated.fromHoldsCoercers).toBe(true);
 			expect(generated.nodeCount).toBeGreaterThan(0);
 		},

@@ -85,6 +85,7 @@ export interface PortablePreset {
 	readonly presence?: true;
 	readonly text?: string;
 	readonly among?: readonly string[];
+	readonly amongKinds?: readonly number[];
 	readonly builder?: string;
 }
 
@@ -223,6 +224,7 @@ export interface PortableHeldSlot {
 	readonly number: number;
 	readonly kinds: readonly number[];
 	readonly many?: true;
+	readonly shows?: Readonly<Record<number, number>>;
 }
 
 export interface FoldedKinds {

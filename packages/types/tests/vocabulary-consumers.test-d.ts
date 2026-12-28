@@ -18,6 +18,7 @@ import type {
 	Declaration,
 	Elisions,
 	Expression,
+	FieldsAndModifiers,
 	ForEachTargets,
 	File,
 	Assert,
@@ -36,7 +37,7 @@ import type {
 	Unmapped,
 	WhereClauses
 } from '../src/vocabulary/index.ts';
-import type { Flag } from '../src/vocabulary/utils.ts';
+import type { Modifier } from '../src/vocabulary/utils.ts';
 import type { Paths } from '../src/vocabulary/map.ts';
 
 // The core contract: no features and no overrides, so each slot takes its default.
@@ -77,11 +78,16 @@ export function getterWithAccessor(name: Declaration.Member.Accessor.Getter<Comp
 	};
 }
 
-// A field's `?` is its path, which `optional-members` owns, and a contract without the feature has no such path.
-type Optional = Contract<OptionalMembers>;
+// A field's `?` is its path, which `optional-members` owns beneath the field of `fields-and-modifiers`: a contract has it only with both features.
+type Optional = Contract<FieldsAndModifiers & OptionalMembers>;
 export function optionalField(name: Declaration.Member.Field<Optional>['name']): Paths<Optional>['declaration.member.field.optional'] {
 	return { $path: 'declaration.member.field.optional', name };
 }
+export const optionalWithoutField: Paths<Contract<OptionalMembers>>['declaration.member.field.optional'] = {
+	// @ts-expect-error a contract without fields has no optional field
+	$path: 'declaration.member.field.optional',
+	name: { $path: 'identifier', $value: 'x' }
+};
 export const bareOptional: Paths<Bare>['declaration.member.field.optional'] = {
 	// @ts-expect-error a context without optional members has no optional field
 	$path: 'declaration.member.field.optional',
@@ -106,9 +112,13 @@ export function privateFn(name: Identifier.Any<Composed>): Declaration.Function.
 export function superFn(name: Identifier.Any<Composed>, path: Identifier.Any<Composed>): Declaration.Function.Public.Restricted<Composed> {
 	return { $path: 'declaration.function.public.restricted', name, parameters: [], path };
 }
-export const bareRestricted: Paths<Bare>['modifier.visibility.public.restricted'] = {
+// @ts-expect-error a restricted level names where it reaches
+export const pathless: Declaration.Function.Public.Restricted<Composed> = { $path: 'declaration.function.public.restricted', name: { $path: 'identifier', $value: 'f' }, parameters: [] };
+export const bareRestricted: Paths<Bare>['declaration.function.public.restricted'] = {
 	// @ts-expect-error a context without scoped visibility has no restricted level
-	$path: 'modifier.visibility.public.restricted',
+	$path: 'declaration.function.public.restricted',
+	name: { $path: 'identifier', $value: 'f' },
+	parameters: [],
 	path: { $path: 'identifier', $value: 'crate' }
 };
 
@@ -117,7 +127,7 @@ export const bareRestricted: Paths<Bare>['modifier.visibility.public.restricted'
 export function asyncOf(f: Declaration.Function<Core>): Missing<AsyncAwait> | undefined {
 	return f.async;
 }
-declare const asyncFlag: Flag;
+declare const asyncFlag: Modifier;
 export const bareAsync: Declaration.Function<Bare> = {
 	$path: 'declaration.function',
 	name: { $path: 'identifier', $value: 'f' },

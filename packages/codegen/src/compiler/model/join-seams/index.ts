@@ -10,7 +10,7 @@ import type { SeamRole } from '@sittir/model/spacing';
 import { ownRuleIds, ruleIdsWithin } from '../../../dsl/rule-attrs.ts';
 import { sha256 } from '../../../util/content-hash.ts';
 import { compareOrdinal } from '../../../util/ordinal.ts';
-import type { NodeMap } from '../../types.ts';
+import type { NodeMap, RawGrammar } from '../../types.ts';
 import { lineEndingsOf } from '../line-endings.ts';
 import type { CharSet } from '@sittir/model/pattern-automaton';
 import { lineTerminated } from '../trivia.ts';
@@ -40,6 +40,7 @@ import {
 	memberBefore,
 	ParseOracle,
 	parsesAsBuilt,
+	readsToken,
 	sameTree,
 	SEAM_SPACE,
 	SPACE_IN_HIDDEN_TOKEN,
@@ -50,10 +51,10 @@ import { readParserTables } from './parser-tables.ts';
 import { isRuleIdUnder } from '../../rule-catalog.ts';
 import { alignRuleIds, rebasedIdsOf } from './rule-ids.ts';
 import { SeamWalk } from './walk.ts';
-import type { JoinArm } from '@sittir/model/render-body';
+import { armOf, bothArms, type JoinArm } from '@sittir/model/render-body';
 import type { JoinFacts } from '@sittir/model/join-seams';
 
-type JoinVerdict = 'differs' | 'same' | 'unbuildable' | 'tight-only' | 'inseparable';
+type JoinVerdict = 'differs' | 'same' | 'unbuildable' | 'tight-only' | 'inseparable' | 'unread';
 
 
 interface JoinCheck {
@@ -120,14 +121,9 @@ export function joinsOutsideLists(joins: JoinFacts, lists: ReadonlySet<RuleId> |
 }
 
 export function joinArmOf(joins: JoinFacts, ids: Iterable<RuleId | undefined>): JoinArm {
-	let previous = false;
-	let next = false;
-	for (const id of ids) {
-		if (id === undefined) continue;
-		previous ||= joins.joinsPrevious.has(id);
-		next ||= joins.joinsNext.has(id);
-	}
-	return { previous, next };
+	let arm: JoinArm | undefined;
+	for (const id of ids) if (id !== undefined) arm = bothArms(arm, armOf(joins.joinsPrevious.has(id), joins.joinsNext.has(id), joins.nextEnds.get(id)));
+	return arm ?? { previous: false, next: false };
 }
 
 export function ruleJoinArm(
@@ -142,7 +138,7 @@ export function slotJoinArm(joins: JoinFacts, rule: AnyRule): JoinArm {
 }
 
 interface SeamArms {
-	readonly joinsNext: ReadonlySet<string>;
+	readonly joinsNext: ReadonlyMap<string, string>;
 	readonly joinsPrevious: ReadonlySet<string>;
 	readonly pairs: ReadonlySet<string>;
 }
@@ -151,7 +147,11 @@ const PRINTABLE_FIRST = 0x21;
 const PRINTABLE_LAST = 0x7e;
 const MAX_RESPELLINGS = 16;
 const MAX_SIGHTINGS = 16;
+const REFUSED_AT_SEAM = 'spaced text has a parse error at the seam';
+const REFUSED_IN_STATE = 'the state takes the previous token and refuses the next one';
+const LEXED_ELSEWHERE = 'the instance lexed the token in another state';
 const FORK_REASON = 'the target is a fork state; the instance lexed the token in another state';
+const NEVER_IN_STATE: ReadonlySet<string | undefined> = new Set([REFUSED_AT_SEAM, LEXED_ELSEWHERE, FORK_REASON]);
 
 function kindsJoiningNext(view: GrammarView, joining: ReadonlySet<number>, entries: readonly GeneratedKindEntry[]): Set<string> {
 	const joins = (rule: GrammarRule): boolean =>
@@ -174,13 +174,13 @@ function kindsJoiningNext(view: GrammarView, joining: ReadonlySet<number>, entri
 
 export function joinSeamInputOf(
 	nodeMap: NodeMap,
-	evaluated: Readonly<Record<string, Rule<'evaluate'>>>,
+	{ rules: evaluated, externalRoles: roles = new Map() }: Pick<RawGrammar, 'rules' | 'externalRoles'>,
 	idTables: GeneratedIdTables,
 	grammar: string
 ): JoinSeamInput {
 	const parser = idTables.parser;
 	if (parser === null) throw new Error(`join seams: ${grammar} has no built parser to read its join seams from`);
-	const externalRoles = new Map<string, ExternalRole['role']>();
+	const externalRoles = new Map([...roles].map(([name, { role }]) => [name, role]));
 	for (const [kind, node] of nodeMap.nodes)
 		if (node.externalRole !== undefined) externalRoles.set(kind, node.externalRole);
 	const externalBodies = new Map<string, ViewRule>();
@@ -410,7 +410,14 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		}
 		if (spacedTree.root.hasError) {
 			if (!errorNear(spacedTree.root, spaced.seam, spaced.seam + 1)) return fail(check, 'spaced text has a parse error away from the seam');
-			if (!asBuilt) return fail(check, 'spaced text has a parse error at the seam');
+			if (!asBuilt) {
+				const events = oracle.lexEvents(spaced.text);
+				const nextAt = spaced.seam + SEAM_SPACE.length;
+				const reached = lexStatesOf(events, spaced.seam, undefined, tables.names[check.symbol]!).has(check.state);
+				if (!reached || readsToken(events, nextAt, nextAt + check.next.length)) return fail(check, reached ? REFUSED_IN_STATE : REFUSED_AT_SEAM);
+				check.verdict = 'unread';
+				return;
+			}
 			check.verdict = 'inseparable';
 			check.reason = SPACE_IS_PARSE_ERROR;
 			check.after = memberAt(tightTree.root, tight.seam, check.seam);
@@ -445,7 +452,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		if (hits.has(check.state)) check.after = memberBefore(rules, check.seam, before, after);
 		if (hits.has(check.state) || own !== undefined)
 			check.verdict = hits.has(check.state) ? (same ? 'same' : 'differs') : own!;
-		else fail(check, walk.forkStates.has(check.state) ? FORK_REASON : 'the instance lexed the token in another state');
+		else fail(check, walk.forkStates.has(check.state) ? FORK_REASON : LEXED_ELSEWHERE);
 	};
 	for (const check of checks) {
 		const prior = resolved.get(checkKey(check.seam, check.state, check.symbol, check.next));
@@ -462,9 +469,11 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		attempt(check, sighting);
 		if (check.verdict !== 'unbuildable' || check.reason === FORK_REASON) continue;
 		const first = check.reason;
+		const reasons = new Set([first]);
 		for (const context of builder.alternativeContexts(sighting)) {
 			attempt(check, sighting, context);
 			if (check.verdict !== 'unbuildable') break;
+			reasons.add(check.reason);
 		}
 		if (check.verdict === 'unbuildable') {
 			const base = builder.build(sighting, seam.node, check.next);
@@ -481,6 +490,7 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 				for (const spelling of base.tokens[k]!.spellings) {
 					tries++;
 					attempt(check, sighting, undefined, [k, spelling]);
+					reasons.add(check.reason);
 					if (check.verdict !== 'unbuildable' || tries >= MAX_RESPELLINGS) break;
 				}
 			}
@@ -488,9 +498,15 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 		for (const other of others.slice(0, MAX_SIGHTINGS)) {
 			if (check.verdict !== 'unbuildable') break;
 			attempt(check, other);
+			reasons.add(check.reason);
 		}
-		if (check.verdict === 'unbuildable') check.reason = first;
+		if (check.verdict !== 'unbuildable') continue;
+		check.reason = first;
+		if (reasons.delete(REFUSED_IN_STATE) && [...reasons].every((reason) => NEVER_IN_STATE.has(reason))) check.verdict = 'unread';
 	}
+	for (const [, list] of Map.groupBy(checks, ({ seam, symbol, next }) => `${seam}|${symbol}|${next}`))
+		if (list.some(({ verdict }) => verdict === 'unread') && list.every(({ verdict, reason }) => verdict === 'unread' || reason === REFUSED_AT_SEAM || reason === REFUSED_IN_STATE))
+			for (const check of list) check.verdict = 'unread';
 	const leafNames = (leaf: GrammarRule): readonly string[] =>
 		leaf.type === 'SYMBOL'
 			? view.nodeTypesOf(leaf.name)
@@ -524,52 +540,55 @@ export function deriveJoinSeams(input: JoinSeamInput): JoinSeamsFile {
 	);
 	const pairKeys = (list: readonly JoinCheck[]): Set<string> =>
 		new Set(list.map((check) => `${check.state}|${check.symbol}`));
-	const joinsNextOf = (pairs: ReadonlySet<string>): Set<string> => {
-		const out = new Set<string>();
+	const joinsNextOf = (pairs: ReadonlySet<string>): (readonly [seam: string, end: string])[] => {
+		const out: (readonly [string, string])[] = [];
 		for (const seam of seams) {
 			const symbols = view
 				.firstLiterals(seam.node)
 				.filter((literal) => view.isPunct(literal))
 				.flatMap((literal) => view.literalIds(literal));
 			if (symbols.length === 0) continue;
-			for (const state of seam.lexed) {
-				if (!symbols.some((symbol) => pairs.has(`${state}|${symbol}`))) continue;
-				out.add(seam.key);
-				break;
-			}
+			for (const symbol of symbols) if ([...seam.lexed].some((state) => pairs.has(`${state}|${symbol}`))) out.push([seam.key, textOf(symbol).at(-1)!]);
 		}
 		return out;
 	};
 	const statesOf = new Map(seams.map(({ key, pairs }) => [key, Map.groupBy(pairs, (pair) => walk.symbolOfPair(pair))]));
 	const anyStateKey = ({ seam, symbol, next }: JoinCheck): string => `${seam}|${symbol}|${next}`;
+	const unreadIn = new Set(joinChecks.filter(({ verdict }) => verdict === 'unread').map((check) => `${anyStateKey(check)}|${check.state}`));
 	const inEveryState = new Set(
 		[...Map.groupBy(kept, anyStateKey)].flatMap(([key, checks]) => {
 			const joining = new Set(checks.map((check) => check.state));
 			const { seam, symbol } = checks[0]!;
-			return statesOf.get(seam)!.get(symbol)!.every((pair) => joining.has(walk.sourceOfPair(pair))) ? [key] : [];
+			return statesOf.get(seam)!.get(symbol)!.every((pair) => joining.has(walk.sourceOfPair(pair)) || unreadIn.has(`${key}|${walk.sourceOfPair(pair)}`)) ? [key] : [];
 		})
 	);
-	const firstsOf = (list: readonly JoinCheck[]): string[] => {
+	const firstsOf = (list: readonly JoinCheck[]): (readonly [seam: string, end: string])[] => {
 		const always = new Map<string, boolean>();
+		const ends = new Map<string, Set<string>>();
 		for (const check of list) {
 			const joined = inEveryState.has(anyStateKey(check));
-			for (const first of closure.firstsBefore(check.seam, check.state, check.symbol)) always.set(first, always.get(first) !== false && joined);
+			for (const first of closure.firstsBefore(check.seam, check.state, check.symbol)) {
+				always.set(first, always.get(first) !== false && joined);
+				(ends.get(first) ?? ends.set(first, new Set()).get(first)!).add(check.previous.at(-1)!);
+			}
 		}
-		return [...always].flatMap(([first, joined]) => (joined ? [first] : []));
+		return [...always].flatMap(([first, joined]) => (joined ? [...ends.get(first)!].map((end) => [first, end] as const) : []));
 	};
+	const endsPerSeam = (found: readonly (readonly [seam: string, end: string])[]): ReadonlyMap<string, string> =>
+		new Map([...Map.groupBy(found, ([seam]) => seam)].map(([seam, ends]) => [seam, [...new Set(ends.map(([, end]) => end))].sort().join('')]));
 	const armsOf = (list: readonly JoinCheck[]): SeamArms => ({
-		joinsNext: new Set([...joinsNextOf(pairKeys(list)), ...list.flatMap((check) => (check.after === undefined ? [] : [check.after])), ...firstsOf(list)]),
+		joinsNext: endsPerSeam([...joinsNextOf(pairKeys(list)), ...list.flatMap((check) => (check.after === undefined ? [] : [[check.after, check.previous.at(-1)!] as const])), ...firstsOf(list)]),
 		joinsPrevious: new Set(list.map((check) => check.seam)),
 		pairs: new Set(list.map(pairOf))
 	});
 	const keptArms = armsOf(kept);
 	const provenArms = armsOf(joinChecks.filter((check) => check.verdict === 'differs'));
 	const proofOf = (arm: keyof SeamArms, key: string): JoinProof => (provenArms[arm].has(key) ? 'proven' : 'unproven');
-	const armed = [...new Set([...keptArms.joinsPrevious, ...keptArms.joinsNext])].map(
+	const armed = [...new Set([...keptArms.joinsPrevious, ...keptArms.joinsNext.keys()])].map(
 		(seam): JoinSeamRecord => ({
 			seam,
 			...(keptArms.joinsPrevious.has(seam) ? { previous: proofOf('joinsPrevious', seam) } : {}),
-			...(keptArms.joinsNext.has(seam) ? { next: proofOf('joinsNext', seam) } : {})
+			...(keptArms.joinsNext.has(seam) ? { next: proofOf('joinsNext', seam), ends: keptArms.joinsNext.get(seam)! } : {})
 		})
 	);
 	const pairs = [...keptArms.pairs].map((pair): JoinPairRecord => ({ pair, proof: proofOf('pairs', pair) }));
@@ -683,6 +702,8 @@ export function joinFactsOf(facts: JoinSeamFacts, input: Pick<JoinSeamInput, 'pa
 		return out;
 	};
 	const joinsNext = idsOf(facts.seams.filter((record) => record.next !== undefined).map((record) => record.seam), seamIds);
+	const nextEnds = new Map<RuleId, string>();
+	for (const { seam, ends } of facts.seams) if (ends !== undefined) for (const id of seamIds.get(seam) ?? []) nextEnds.set(id, [...new Set([...(nextEnds.get(id) ?? ''), ...ends])].sort().join(''));
 	const joinsPrevious = idsOf(
 		facts.seams.filter((record) => record.previous !== undefined).map((record) => record.seam),
 		seamIds
@@ -711,6 +732,7 @@ export function joinFactsOf(facts: JoinSeamFacts, input: Pick<JoinSeamInput, 'pa
 	}
 	return {
 		joinsNext,
+		nextEnds,
 		joinsPrevious,
 		joinsNextKinds: new Set(facts.joinsNextKinds),
 		pairs: facts.pairs.map((record) => record.pair),

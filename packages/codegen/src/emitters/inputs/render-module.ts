@@ -1,18 +1,10 @@
 import type { DelimiterMode } from '@sittir/model/rule';
 import type { LayoutKindsRef } from '../../compiler/model/layout-kinds.ts';
-import type { RecordPlace } from '../record-layout.ts';
 
 export interface RenderHashEmitInput {
 	readonly grammar: string;
 	readonly renderDir: string;
 	readonly hash: string;
-}
-
-export interface RecordsEmitInput {
-	readonly grammar: string;
-	readonly renderDir: string;
-	readonly headerWords: number;
-	readonly records: readonly { readonly name: string; readonly words: number; readonly places: readonly RecordPlace[] }[];
 }
 
 export interface RustTypeInput {
@@ -59,7 +51,10 @@ export interface SizeAssertionInput {
 	readonly bytes: number;
 }
 
-export type JoinArmMember = 'BOTH' | 'PREVIOUS' | 'NEXT' | 'NONE';
+export interface JoinArmInput {
+	readonly arm: 'BOTH' | 'PREVIOUS' | 'NEXT' | 'NONE';
+	readonly ends?: string;
+}
 
 export type RenderTestInput =
 	| { readonly tag: 'present'; readonly fields: readonly string[]; readonly inner?: true }
@@ -67,7 +62,7 @@ export type RenderTestInput =
 
 export type RenderStatementInput =
 	| { readonly tag: 'text'; readonly text: string }
-	| { readonly tag: 'joinArm'; readonly arm: JoinArmMember }
+	| ({ readonly tag: 'joinArm' } & JoinArmInput)
 	| { readonly tag: 'seam'; readonly kinds: LayoutKindsRef; readonly lexeme?: true }
 	| { readonly tag: 'site'; readonly site: string }
 	| { readonly tag: 'edge'; readonly kindId: number; readonly side: 'before' | 'after'; readonly flank?: boolean }
@@ -99,7 +94,7 @@ export interface RenderListInput {
 	readonly trailing: { readonly mode: DelimiterMode | 'none'; readonly singleElement?: { readonly exceptKindIds: readonly number[] }; readonly exceptLastKindIds?: readonly number[] };
 	readonly head?: string;
 	readonly tail?: string;
-	readonly join: JoinArmMember;
+	readonly join: JoinArmInput;
 }
 
 export type RenderViewInput = { readonly field: string } & (

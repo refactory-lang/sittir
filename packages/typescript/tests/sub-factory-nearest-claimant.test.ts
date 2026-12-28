@@ -9,7 +9,7 @@ describe('arms follow the slot', () => {
 		expect((ts.build.tupleParameter as unknown as Record<string, unknown>).restPattern).toBeUndefined();
 	});
 
-	it("mounts the default export's from form on the export statement", () => {
-		expect(typeof ts.build.exportStatement.default.from).toBe('function');
+	it("mounts a re-export's form on the export statement", () => {
+		expect(typeof ts.build.exportStatement.declaration.from).toBe('function');
 	});
 });

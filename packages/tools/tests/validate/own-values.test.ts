@@ -4,7 +4,7 @@ import { loadCorpusEntries, loadLanguageForGrammar, treeParser } from '../../src
 import { calleeOf, GRAMMARS, outcomeOf, slotsOf, written, type Builder, type Root } from './typed-calls.ts';
 
 /** The record of a list holds one separator, so where a source mixes them, the first one is written throughout: here a line break in place of the last `;`. */
-const MIXED_SEPARATORS = new Set(['typescript InterfaceBody.members']);
+const MIXED_SEPARATORS = new Set(['typescript InterfaceBody.members', 'typescript InterfaceDeclaration.body']);
 
 describe.each(GRAMMARS.flatMap((grammar) => (['object', 'arena'] as const).map((nodeStorage) => ({ grammar, nodeStorage }))))('a list slot set to its own value ($grammar, $nodeStorage storage)', ({ grammar, nodeStorage }) => {
 	it('prints what the node prints, or what its builder makes of all its values', async () => {

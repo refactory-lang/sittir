@@ -91,7 +91,7 @@ describe('emitRule — arms whose text before the slot differs, gated on the kin
 
 	it('writes the shared slot with the join arms of every arm, whichever arm its text comes from', () => {
 		const joined = (name: string, id: string) => ({ ...(v(name) as object), absorbedIds: [id] }) as unknown as RenderRule;
-		const joins = { joinsNext: new Set(['own-next']), joinsPrevious: new Set(['lifted-previous']) } as unknown as EmitCtx['joins'];
+		const joins = { joinsNext: new Set(['own-next']), nextEnds: new Map(), joinsPrevious: new Set(['lifted-previous']) } as unknown as EmitCtx['joins'];
 		const nodes = { arm_kind: branch('arm_kind'), expr_list: branch('expr_list'), no: keyword('no') };
 		const written = (rule: RenderRule) => emitRule(rule, { ...ctxWithKinds(nodes), joins }).find((n) => n.kind === 'slot');
 		const both = { kind: 'slot', name: 'v', join: { previous: true, next: true } };

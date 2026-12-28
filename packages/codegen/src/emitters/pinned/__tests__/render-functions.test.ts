@@ -14,7 +14,7 @@ const list: { readonly tag: 'list' } & RenderListInput = {
 	after: {},
 	leading: { mode: 'none' },
 	trailing: { mode: 'none' },
-	join: 'NONE'
+	join: { arm: 'NONE' }
 };
 
 const views: readonly RenderViewInput[] = [
@@ -24,7 +24,7 @@ const views: readonly RenderViewInput[] = [
 	{ field: 'gone', tag: 'template', template: '{}' },
 	{ field: 'mut_', tag: 'presence', read: 'mut_', type: 'MutNode', variant: 'Mut', template: '{}' },
 	{ field: 'end', tag: 'presence', read: 'end', type: 'EndNode', variant: 'End', edged: true, template: '{}' },
-	{ field: 'items', ...list, before: { stamped: 'before', site: 'SITE_BEFORE' }, head: 'SITE_HEAD', tail: 'SITE_TAIL', join: 'BOTH' },
+	{ field: 'items', ...list, before: { stamped: 'before', site: 'SITE_BEFORE' }, head: 'SITE_HEAD', tail: 'SITE_TAIL', join: { arm: 'BOTH', ends: '&.' } },
 	{ field: 'none', ...list, items: undefined },
 	{ field: 'kinds', ...list, separator: ';', candidates: [{ kindId: 3, text: ',' }, { kindId: 4, text: ';' }], leading: { mode: 'optional' }, trailing: { mode: 'optional' } },
 	{ field: 'one', ...list, leading: { mode: 'optional', opensItems: true }, trailing: { mode: 'mandatory', singleElement: { exceptKindIds: [] } } },
@@ -100,7 +100,7 @@ describe.skipIf(!isBootstrapped(bootstrapDir()))('the render functions through t
 		expect(bodyOf('render_x')).toContain(
 			`letitems=ListView{items:node.items(),template:"({})",token:",",before:SeparatorSpacing{stamped:node.before(),site:Some(options::SITE_BEFORE)},after:SeparatorSpacing{stamped:None,site:None},` +
 				`leading:::sittir_core::view::Leading::No,trailing:::sittir_core::view::Trailing::No,head:Some(options::SITE_HEAD),tail:Some(options::SITE_TAIL),` +
-				`units:::sittir_core::layout::BodyLayout::list_units(node.layout(),"_items"),join:::sittir_core::render::JoinArm::BOTH`
+				`units:::sittir_core::layout::BodyLayout::list_units(node.layout(),"_items"),join:::sittir_core::render::JoinArm::BOTH.ending("&.")`
 		);
 		expect(bodyOf('render_x')).toContain('letnone=ListView{items:::sittir_core::view::NO_ITEMS,');
 		expect(bodyOf('render_x')).toMatch(/letnone=[^;]*units:None,/);

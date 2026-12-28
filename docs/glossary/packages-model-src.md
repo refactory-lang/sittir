@@ -314,7 +314,7 @@ What a slot's value holds that the record writes: its multiplicity, the storage 
 
 ### `packages/model/src/node-model.ts::SlotShape`
 
-What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, the fewest items it takes, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain and its spellings. The slot class implements it. The class always gives `minimum`; the record writes it only where it is two, since `multiple` and `nonEmpty` tell none from one.
+What a slot holds that the record writes: its name and property name, whether it is required, multiple or non-empty, the fewest items it takes, its storage, registered fact, value source, blank arm and option default arm, its delimiter role, its values, its wrapper chain, its spellings, and the kinds that refuse a bare node (`refusesBare`). The slot class implements it. The class always gives `minimum`; the record writes it only where it is two, since `multiple` and `nonEmpty` tell none from one.
 
 ### `packages/model/src/node-model.ts::NodeShape`
 
@@ -654,7 +654,7 @@ What the analysis of unread content asks of a grammar: its folds, its build arms
 
 ### `packages/model/src/portable-unread.ts::slotFactsOf`
 
-The slot questions of `SeatFacts`, answered from the build table's `slots`.
+The slot questions of `SeatFacts`, answered from the build table's `slots`. `shownIn` gives the copy a public kind stands for in a slot (`PortableHeldSlot.shows`), or the kind itself: what a node there can hold beside what a route reads is what that copy can hold.
 
 ### `packages/model/src/portable-unread.ts::PendingSeat`
 
@@ -694,7 +694,7 @@ What to test on a passed node of one kind. A case without `checks` is a kind no 
 
 ### `packages/model/src/portable-unread.ts::SeatReads`
 
-What `seatReadsOf` answers: whether a kind is held at a seat as it is, which accessors open it, the seats entered through one, whether a container is passed whole, the kinds steps can reach, and the unread checks of an arm, of a container read on its own, and of a container read whole beside its element.
+What `seatReadsOf` answers: whether a kind is held at a seat as it is, which accessors open it, the seats entered through one, whether a container is passed whole, the kinds steps can reach, and the unread checks of an arm, of a container read on its own, and of a container read whole beside its element. A kind a seat both holds and opens (`PortableSeat.refined`) is held only where a claim reads it. The kind a copy is shown as answers as the copy does: it is held as it is only where the seat names one of its kinds that it does not open.
 
 ### `packages/model/src/portable-unread.ts::seatReadsOf`
 
@@ -2111,6 +2111,14 @@ core constant.
 The literal text of the `dedent` whitespace kind: the DEDENT mark (U+FDD1)
 and a newline. `dedent()` is `string(DEDENT_TEXT)`.
 
+### `packages/model/src/node-model.ts::TokenInteriorShape`
+
+The structure of a token's text: its anchored regular expression and the slots its groups fill, each with its property and whether it is a flag. It stands on each kind whose text carries fixed parts, flags or enums around its content, and the tools read it to compare two spellings of one token.
+
+### `packages/model/src/node-model.ts::ReparseHostsShape`
+
+A grammar's `reparseHosts` block with its defaults resolved: the host templates, the order in which supertypes are tried and the gated kinds. A grammar without the block has `null`. A python expression host is written `_ = (…)`, because python allows a line break inside an expression only within brackets: a fragment read inside brackets, such as a `concatenated_string` whose strings sit on separate lines, is valid only in a bracketed context, and the parentheses supply it while the reparsed node at the fragment's offset is still the fragment.
+
 ### `packages/model/src/reparse-hosts.ts::ReparseHostsConfig`
 
 The grammar's `reparseHosts` block: a template per supertype or kind whose `$r` hole takes rendered text so it parses as a whole file, the priority order between reachable supertype hosts, and the kinds whose own host applies only when a variant is adopted. It passes through wire, evaluate and generate untouched and is emitted as data; the validator and the delimiter check both read it.
@@ -2463,7 +2471,11 @@ The prefix of every rule id. The owner kind follows it, URI-encoded, up to the n
 
 ### `packages/model/src/render-body.ts::armOf`
 
-The join arm of a body node: `undefined` when neither side joins, so a node with no join carries no `join` key.
+The join arm of a body node: `undefined` when neither side joins, so a node with no join carries no `join` key. `ends` are the last characters after which the `next` side applies. An arm without them applies after every token, and an arm without `next` drops them.
+
+### `packages/model/src/render-body.ts::bothArms`
+
+Two join arms as one: the sides of both and the `ends` of both. When one of them has `next` for every token, so has the result.
 
 ### `packages/model/src/pattern-automaton.ts::lowestCode`
 
@@ -2627,7 +2639,7 @@ One test on the text a slot holds, or on the text of its first item (`first`): e
 
 ### `packages/model/src/portable-table.ts::PortableReadTexts`
 
-The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the build tests the texts and refuses. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold.
+The slot texts that decide whether a node an arm builds reads as the arm's path. The bindings tell some paths of one kind apart only by a text: a Python assignment is `declaration.constant` when its name is in capitals and `declaration.variable` when it is not, and a method whose first parameter is `self` is no `declaration.function`. No type states that, so the build tests the texts and refuses. `own` holds the patterns of the arm's own claim; a text it compares whole picks the arm or is a preset, so it is not repeated here. `others` holds, for each claim that would be read before the arm's, the tests that must not all hold. A test that the arm's own claim makes too is left out, since its build always meets it. A claim of a path beneath the arm's is no other reading, unless that path spells a slot by a template: the text `__a` as the name of a Python method would read back as the name `a` of `declaration.member.method.private_name`.
 
 ### `packages/model/src/portable-table.ts::PortableSlotRoute`
 
@@ -2863,7 +2875,7 @@ Set on a path some arm of which reads its `$value` as a number (`PortableBuildAr
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::heldSlots`
 
-The path's slots that a container of its node holds, not the node itself: rust's `attributes`, held by the node that wraps an attributed item, or python's `decorators`. A read adds what the container holds only to a path that states its slots (`withHeld`); any other path in such a container keeps the container whole when it holds something (`keptWhole`), so nothing written there is dropped without a report.
+The path's slots that a container of its node holds, not the node itself: rust's `attributes`, held by the node that wraps an attributed item, or python's decorators, read as `attributes`. A read adds what the container holds only to a path that states its slots (`withHeld`); any other path in such a container keeps the container whole when it holds something (`keptWhole`), so nothing written there is dropped without a report.
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::root`
 
@@ -3033,6 +3045,10 @@ A pick test that holds when every listed slot is empty.
 
 The kinds a preset is chosen among, when the preset names a set of kinds rather than one.
 
+### `packages/model/src/portable-table.ts::PortablePreset::amongKinds`
+
+The other kinds a read finds in the place of the kind a preset builds, where the path has two spellings and a build writes one. Rust's `pub(crate)` and `pub(in crate)` are both `declaration.function.public.internal`: the build writes the first, and a read of either is that path's own node.
+
 ### `packages/model/src/portable-table.ts::PortableSeat::contents`
 
 The text of each content index of a seat that is read as text, keyed by its index.
@@ -3119,7 +3135,7 @@ The optional branch of each builder whose config holds one (`PortableBranch`), b
 
 ### `packages/model/src/portable-table.ts::PortableHeldSlot`
 
-What one slot of a kind can hold: its number among the kind's slots (`SlotSubject`), the kinds of its values as they are stored, and `many` where it can hold more than one.
+What one slot of a kind can hold: its number among the kind's slots (`SlotSubject`), the kinds of its values as they are stored, and `many` where it can hold more than one. `shows` maps a public kind that stands in `kinds` only as the name of one folded copy to that copy: typescript's constructor type holds `formal_parameters` there, but only the copy without a receiver. A kind the slot holds itself, or that names two of its copies, is not in it.
 
 ### `packages/model/src/portable-table.ts::PortableBuildTable::slots`
 

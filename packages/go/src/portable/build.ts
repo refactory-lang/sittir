@@ -1465,10 +1465,22 @@ type _I12 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.parenthesized'>, type_expression_parenthesized$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.parenthesized', 'parenthesized'>, type_expression_parenthesized$Slots>
 	| GoMap['nodes']['type.expression.parenthesized']
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$Slots>
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$303$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303$Slots>
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >
 	| ArmInput<BuildInput<GoMap, 'type.expression.unary.underlying'>, type_expression_unary_underlying$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.unary.underlying', 'underlying'>, type_expression_unary_underlying$Slots>
 	| GoMap['nodes']['type.expression.unary.underlying'];
@@ -1509,10 +1521,22 @@ type _I13 =
 	| ArmInput<BuildInput<GoMap, 'type.expression.instantiation'>, type_expression_instantiation$Slots>
 	| ArmInput<TailInput<GoMap, 'type.expression.instantiation', 'instantiation'>, type_expression_instantiation$Slots>
 	| GoMap['nodes']['type.expression.instantiation']
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$Slots>
-	| ArmInput<BuildInput<GoMap, 'type.expression.reference'>, type_expression_reference$303$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$Slots>
-	| ArmInput<TailInput<GoMap, 'type.expression.reference', 'reference'>, type_expression_reference$303$Slots>;
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			BuildInput<GoMap, 'type.expression.reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$Slots
+	  >
+	| ArmInput<
+			TailInput<GoMap, 'type.expression.reference', 'reference', 'pointer_type$303' | 'pointer_type'>,
+			type_expression_reference$303$Slots
+	  >;
 type _I14 =
 	| ArmInput<PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration'>, declaration_parameter$Slots>
 	| GoMap['nodes']['declaration.parameter'];
@@ -3906,7 +3930,6 @@ type _I36 =
 			readonly $path: 'literal.string.escape';
 			readonly $value: string;
 	  }
-	| '"'
 	| "'"
 	| '\\'
 	| 'a'
@@ -4831,6 +4854,9 @@ type declaration_member_method$Slots = {
 	readonly statements:
 		| declaration_member_method$158_statements$Item
 		| declaration_member_method$158_statements$last$Item;
+	readonly typeParameters:
+		| declaration_member_method$158_typeParameters$Item
+		| declaration_member_method$158_typeParameters$item$Item;
 };
 type declaration_member_method_private$Slots = {
 	readonly parameters:
@@ -4841,6 +4867,9 @@ type declaration_member_method_private$Slots = {
 	readonly statements:
 		| declaration_member_method_private$158_statements$Item
 		| declaration_member_method_private$158_statements$last$Item;
+	readonly typeParameters:
+		| declaration_member_method_private$158_typeParameters$Item
+		| declaration_member_method_private$158_typeParameters$item$Item;
 };
 type declaration_member_method_public$Slots = {
 	readonly parameters:
@@ -4851,6 +4880,9 @@ type declaration_member_method_public$Slots = {
 	readonly statements:
 		| declaration_member_method_public$158_statements$Item
 		| declaration_member_method_public$158_statements$last$Item;
+	readonly typeParameters:
+		| declaration_member_method_public$158_typeParameters$Item
+		| declaration_member_method_public$158_typeParameters$item$Item;
 };
 type declaration_member_method_signature$158$Slots = {
 	readonly parameters:
@@ -4858,6 +4890,7 @@ type declaration_member_method_signature$158$Slots = {
 		| declaration_member_method_signature$158_parameters$last$Item;
 	readonly receiver: declaration_member_method_signature$158_receiver$Item;
 	readonly results: declaration_member_method_signature$158_results$1$Item;
+	readonly typeParameters: declaration_member_method_signature$158_typeParameters$item$Item;
 };
 type declaration_member_method_signature$181$Slots = {
 	readonly parameters:
@@ -4871,6 +4904,7 @@ type declaration_member_method_signature_private$158$Slots = {
 		| declaration_member_method_signature_private$158_parameters$last$Item;
 	readonly receiver: declaration_member_method_signature_private$158_receiver$Item;
 	readonly results: declaration_member_method_signature_private$158_results$1$Item;
+	readonly typeParameters: declaration_member_method_signature_private$158_typeParameters$item$Item;
 };
 type declaration_member_method_signature_private$181$Slots = {
 	readonly parameters:
@@ -4884,6 +4918,7 @@ type declaration_member_method_signature_public$158$Slots = {
 		| declaration_member_method_signature_public$158_parameters$last$Item;
 	readonly receiver: declaration_member_method_signature_public$158_receiver$Item;
 	readonly results: declaration_member_method_signature_public$158_results$1$Item;
+	readonly typeParameters: declaration_member_method_signature_public$158_typeParameters$item$Item;
 };
 type declaration_member_method_signature_public$181$Slots = {
 	readonly parameters:
@@ -5612,7 +5647,7 @@ const clause_case_select$218_communication = (value: clause_case_select$Slots['c
 				return b.receiveStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.receiveStatement(literal_character$134(value));
@@ -6030,7 +6065,7 @@ const clause_case_select$218_statements$item = (value: clause_case_select$Slots[
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -6496,7 +6531,7 @@ const clause_case_select$218_statements$last = (value: clause_case_select$Slots[
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -6963,7 +6998,7 @@ const clause_case_select$301_statements$item = (value: clause_case_select$Slots[
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -7429,7 +7464,7 @@ const clause_case_select$301_statements$last = (value: clause_case_select$Slots[
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -7796,7 +7831,7 @@ const clause_case_switch$212_labels$item = (value: clause_case_switch$213_212_21
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -8208,7 +8243,7 @@ const clause_case_switch$212_statements$item = (value: clause_case_switch$213_21
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -8674,7 +8709,7 @@ const clause_case_switch$212_statements$last = (value: clause_case_switch$213_21
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -9141,7 +9176,7 @@ const clause_case_switch$213_statements$item = (value: clause_case_switch$213_21
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -9607,7 +9642,7 @@ const clause_case_switch$213_statements$last = (value: clause_case_switch$213_21
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -10179,7 +10214,7 @@ const clause_case_switch$216_statements$item = (value: clause_case_switch$213_21
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -10645,7 +10680,7 @@ const clause_case_switch$216_statements$last = (value: clause_case_switch$213_21
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -11397,7 +11432,7 @@ const declaration_constant$278_values = (value: declaration_constant$277_278$Slo
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -11867,7 +11902,7 @@ const declaration_constant_private$278_values = (value: declaration_constant_pri
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -12337,7 +12372,7 @@ const declaration_constant_public$278_values = (value: declaration_constant_publ
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -12472,8 +12507,14 @@ const declaration_function$157_parameters$last = (value: declaration_function$Sl
 	}
 };
 type declaration_function$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function']['results']['declaration.parameter'];
 const declaration_function$157_results$1 = (value: declaration_function$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -12873,7 +12914,7 @@ const declaration_function$157_statements = (value: declaration_function$Slots['
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -13339,7 +13380,7 @@ const declaration_function$157_statements$last = (value: declaration_function$Sl
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -13573,8 +13614,14 @@ const declaration_function_private$157_parameters$last = (value: declaration_fun
 	}
 };
 type declaration_function_private$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.private']['results']['declaration.parameter'];
 const declaration_function_private$157_results$1 = (value: declaration_function_private$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -13977,7 +14024,7 @@ const declaration_function_private$157_statements = (value: declaration_function
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -14443,7 +14490,7 @@ const declaration_function_private$157_statements$last = (value: declaration_fun
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -14681,8 +14728,14 @@ const declaration_function_public$157_parameters$last = (value: declaration_func
 	}
 };
 type declaration_function_public$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.public']['results']['declaration.parameter'];
 const declaration_function_public$157_results$1 = (value: declaration_function_public$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -15085,7 +15138,7 @@ const declaration_function_public$157_statements = (value: declaration_function_
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -15551,7 +15604,7 @@ const declaration_function_public$157_statements$last = (value: declaration_func
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -15789,8 +15842,14 @@ const declaration_function_signature$157_parameters$last = (
 	}
 };
 type declaration_function_signature$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.signature']['results']['declaration.parameter'];
 const declaration_function_signature$157_results$1 = (value: declaration_function_signature$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -15958,8 +16017,14 @@ const declaration_function_signature_private$157_parameters$last = (
 	}
 };
 type declaration_function_signature_private$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.signature.private']['results']['declaration.parameter'];
 const declaration_function_signature_private$157_results$1 = (
 	value: declaration_function_signature_private$Slots['results']
@@ -16131,8 +16196,14 @@ const declaration_function_signature_public$157_parameters$last = (
 	}
 };
 type declaration_function_signature_public$157_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.function.signature.public']['results']['declaration.parameter'];
 const declaration_function_signature_public$157_results$1 = (
 	value: declaration_function_signature_public$Slots['results']
@@ -17099,8 +17170,14 @@ const declaration_member_method$158_receiver = (value: declaration_member_method
 	}
 };
 type declaration_member_method$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method']['results']['declaration.parameter'];
 const declaration_member_method$158_results$1 = (value: declaration_member_method$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -17500,7 +17577,7 @@ const declaration_member_method$158_statements = (value: declaration_member_meth
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -17966,7 +18043,7 @@ const declaration_member_method$158_statements$last = (value: declaration_member
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -18085,6 +18162,52 @@ const declaration_member_method$158_statements$last = (value: declaration_member
 			return unbuilt('declaration.member.method.statements', value);
 	}
 };
+type declaration_member_method$158_typeParameters$Item = _I10;
+const declaration_member_method$158_typeParameters = (value: declaration_member_method$Slots['typeParameters']) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return b.typeParameterList(b.typeParameterDeclarations(value));
+		return unseated('declaration.member.method.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.typeParameters', value);
+		case 'declaration.type_parameter':
+			return b.typeParameterList(b.typeParameterDeclarations(declaration_type_parameter$160(value)));
+		default:
+			return unbuilt('declaration.member.method.typeParameters', value);
+	}
+};
+type declaration_member_method$158_typeParameters$item$Item = _I10;
+const declaration_member_method$158_typeParameters$item = (
+	value: declaration_member_method$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered('declaration.member.method.typeParameters', Number.isSafeInteger(value) ? 'integer' : 'float');
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return value;
+		return unseated('declaration.member.method.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object') return unbuilt('declaration.member.method.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$160(value);
+		default:
+			return unbuilt('declaration.member.method.typeParameters', value);
+	}
+};
 type declaration_member_method_private$158_name$Item = _I6;
 const declaration_member_method_private$158_name = (value: declaration_member_method_private$158_name$Item) => {
 	if (typeof value === 'string') {
@@ -18190,8 +18313,14 @@ const declaration_member_method_private$158_receiver = (value: declaration_membe
 	}
 };
 type declaration_member_method_private$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.private']['results']['declaration.parameter'];
 const declaration_member_method_private$158_results$1 = (value: declaration_member_method_private$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -18597,7 +18726,7 @@ const declaration_member_method_private$158_statements = (
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -19066,7 +19195,7 @@ const declaration_member_method_private$158_statements$last = (
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -19185,6 +19314,62 @@ const declaration_member_method_private$158_statements$last = (
 			return unbuilt('declaration.member.method.private.statements', value);
 	}
 };
+type declaration_member_method_private$158_typeParameters$Item = _I10;
+const declaration_member_method_private$158_typeParameters = (
+	value: declaration_member_method_private$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.private.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.private.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return b.typeParameterList(b.typeParameterDeclarations(value));
+		return unseated('declaration.member.method.private.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.typeParameters', value);
+		case 'declaration.type_parameter':
+			return b.typeParameterList(b.typeParameterDeclarations(declaration_type_parameter$160(value)));
+		default:
+			return unbuilt('declaration.member.method.private.typeParameters', value);
+	}
+};
+type declaration_member_method_private$158_typeParameters$item$Item = _I10;
+const declaration_member_method_private$158_typeParameters$item = (
+	value: declaration_member_method_private$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.private.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.private.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return value;
+		return unseated('declaration.member.method.private.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.private.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.private.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$160(value);
+		default:
+			return unbuilt('declaration.member.method.private.typeParameters', value);
+	}
+};
 type declaration_member_method_public$158_name$Item = _I6;
 const declaration_member_method_public$158_name = (value: declaration_member_method_public$158_name$Item) => {
 	if (typeof value === 'string') {
@@ -19282,8 +19467,14 @@ const declaration_member_method_public$158_receiver = (value: declaration_member
 	}
 };
 type declaration_member_method_public$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.public']['results']['declaration.parameter'];
 const declaration_member_method_public$158_results$1 = (value: declaration_member_method_public$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -19688,7 +19879,7 @@ const declaration_member_method_public$158_statements = (
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -20156,7 +20347,7 @@ const declaration_member_method_public$158_statements$last = (
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -20275,6 +20466,62 @@ const declaration_member_method_public$158_statements$last = (
 			return unbuilt('declaration.member.method.public.statements', value);
 	}
 };
+type declaration_member_method_public$158_typeParameters$Item = _I10;
+const declaration_member_method_public$158_typeParameters = (
+	value: declaration_member_method_public$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.public.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.public.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return b.typeParameterList(b.typeParameterDeclarations(value));
+		return unseated('declaration.member.method.public.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.typeParameters', value);
+		case 'declaration.type_parameter':
+			return b.typeParameterList(b.typeParameterDeclarations(declaration_type_parameter$160(value)));
+		default:
+			return unbuilt('declaration.member.method.public.typeParameters', value);
+	}
+};
+type declaration_member_method_public$158_typeParameters$item$Item = _I10;
+const declaration_member_method_public$158_typeParameters$item = (
+	value: declaration_member_method_public$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.public.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.public.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return value;
+		return unseated('declaration.member.method.public.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.public.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.public.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$160(value);
+		default:
+			return unbuilt('declaration.member.method.public.typeParameters', value);
+	}
+};
 type declaration_member_method_signature$158_name$Item = _I6;
 const declaration_member_method_signature$158_name = (value: declaration_member_method_signature$158_name$Item) => {
 	if (typeof value === 'string') {
@@ -20386,8 +20633,14 @@ const declaration_member_method_signature$158_receiver = (
 	}
 };
 type declaration_member_method_signature$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature']['results']['declaration.parameter'];
 const declaration_member_method_signature$158_results$1 = (
 	value: declaration_member_method_signature$158$Slots['results']
@@ -20442,6 +20695,34 @@ const declaration_member_method_signature$158_results$only = (
 			return undefined;
 		default:
 			return undefined;
+	}
+};
+type declaration_member_method_signature$158_typeParameters$item$Item = _I10;
+const declaration_member_method_signature$158_typeParameters$item = (
+	value: declaration_member_method_signature$158$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return value;
+		return unseated('declaration.member.method.signature.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$160(value);
+		default:
+			return unbuilt('declaration.member.method.signature.typeParameters', value);
 	}
 };
 type declaration_member_method_signature$181_name$Item = _I6;
@@ -20527,8 +20808,14 @@ const declaration_member_method_signature$181_parameters$last = (
 	}
 };
 type declaration_member_method_signature$181_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature']['results']['declaration.parameter'];
 const declaration_member_method_signature$181_results$1 = (
 	value: declaration_member_method_signature$181$Slots['results']
@@ -20702,8 +20989,14 @@ const declaration_member_method_signature_private$158_receiver = (
 	}
 };
 type declaration_member_method_signature_private$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.private']['results']['declaration.parameter'];
 const declaration_member_method_signature_private$158_results$1 = (
 	value: declaration_member_method_signature_private$158$Slots['results']
@@ -20762,6 +21055,34 @@ const declaration_member_method_signature_private$158_results$only = (
 			return undefined;
 		default:
 			return undefined;
+	}
+};
+type declaration_member_method_signature_private$158_typeParameters$item$Item = _I10;
+const declaration_member_method_signature_private$158_typeParameters$item = (
+	value: declaration_member_method_signature_private$158$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.private.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.private.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return value;
+		return unseated('declaration.member.method.signature.private.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.private.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.private.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$160(value);
+		default:
+			return unbuilt('declaration.member.method.signature.private.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_private$181_name$Item = _I6;
@@ -20853,8 +21174,14 @@ const declaration_member_method_signature_private$181_parameters$last = (
 	}
 };
 type declaration_member_method_signature_private$181_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.private']['results']['declaration.parameter'];
 const declaration_member_method_signature_private$181_results$1 = (
 	value: declaration_member_method_signature_private$181$Slots['results']
@@ -21032,8 +21359,14 @@ const declaration_member_method_signature_public$158_receiver = (
 	}
 };
 type declaration_member_method_signature_public$158_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.public']['results']['declaration.parameter'];
 const declaration_member_method_signature_public$158_results$1 = (
 	value: declaration_member_method_signature_public$158$Slots['results']
@@ -21092,6 +21425,34 @@ const declaration_member_method_signature_public$158_results$only = (
 			return undefined;
 		default:
 			return undefined;
+	}
+};
+type declaration_member_method_signature_public$158_typeParameters$item$Item = _I10;
+const declaration_member_method_signature_public$158_typeParameters$item = (
+	value: declaration_member_method_signature_public$158$Slots['typeParameters']
+) => {
+	if (typeof value === 'string') {
+		return untexted('declaration.member.method.signature.public.typeParameters', value);
+	}
+	if (typeof value === 'number') {
+		return unnumbered(
+			'declaration.member.method.signature.public.typeParameters',
+			Number.isSafeInteger(value) ? 'integer' : 'float'
+		);
+	}
+	if (isNode(value)) {
+		if (seated(value, [160])) return value;
+		return unseated('declaration.member.method.signature.public.typeParameters', value);
+	}
+	if (value === null || typeof value !== 'object')
+		return unbuilt('declaration.member.method.signature.public.typeParameters', value);
+	switch (value.$path) {
+		case undefined:
+			if (Array.isArray(value)) return unbuilt('declaration.member.method.signature.public.typeParameters', value);
+		case 'declaration.type_parameter':
+			return declaration_type_parameter$160(value);
+		default:
+			return unbuilt('declaration.member.method.signature.public.typeParameters', value);
 	}
 };
 type declaration_member_method_signature_public$181_name$Item = _I6;
@@ -21183,8 +21544,14 @@ const declaration_member_method_signature_public$181_parameters$last = (
 	}
 };
 type declaration_member_method_signature_public$181_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['declaration.member.method.signature.public']['results']['declaration.parameter'];
 const declaration_member_method_signature_public$181_results$1 = (
 	value: declaration_member_method_signature_public$181$Slots['results']
@@ -24239,7 +24606,7 @@ const declaration_variable$197_values$item = (value: declaration_variable$154_19
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -24687,7 +25054,7 @@ const declaration_variable$293_values = (value: declaration_variable$294_293$Slo
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -25027,7 +25394,7 @@ const declaration_variable$294_values = (value: declaration_variable$294_293$Slo
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -25367,7 +25734,7 @@ const declaration_variable$300$193_values = (value: declaration_variable$300$193
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -25823,7 +26190,7 @@ const declaration_variable_private$293_values = (value: declaration_variable_pri
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -26163,7 +26530,7 @@ const declaration_variable_private$294_values = (value: declaration_variable_pri
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -26611,7 +26978,7 @@ const declaration_variable_public$293_values = (value: declaration_variable_publ
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -26951,7 +27318,7 @@ const declaration_variable_public$294_values = (value: declaration_variable_publ
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -27274,7 +27641,7 @@ const element_pair$234_key = (value: element_pair$Slots['key']) => {
 				return b.literalElement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.literalElement(literal_character$134(value));
@@ -27599,7 +27966,7 @@ const element_pair$234_value = (value: element_pair$Slots['value']) => {
 				return b.literalElement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.literalElement(literal_character$134(value));
@@ -27919,7 +28286,7 @@ const element_spread$222_expression = (value: element_spread$Slots['expression']
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -28237,7 +28604,7 @@ const expression_assignment$270_targets$item = (value: expression_assignment$Slo
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -28555,7 +28922,7 @@ const expression_assignment$270_values$item = (value: expression_assignment$Slot
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -28873,7 +29240,7 @@ const expression_assignment$299$193_targets$item = (value: expression_assignment
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -29191,7 +29558,7 @@ const expression_assignment$299$193_values = (value: expression_assignment$299$1
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -29520,7 +29887,7 @@ const expression_assignment_compound_add$271_left = (value: expression_assignmen
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -29838,7 +30205,7 @@ const expression_assignment_compound_add$271_right = (value: expression_assignme
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -30159,7 +30526,7 @@ const expression_assignment_compound_bitwise_and$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -30480,7 +30847,7 @@ const expression_assignment_compound_bitwise_and$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -30801,7 +31168,7 @@ const expression_assignment_compound_bitwise_and_not$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -31122,7 +31489,7 @@ const expression_assignment_compound_bitwise_and_not$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -31443,7 +31810,7 @@ const expression_assignment_compound_bitwise_or$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -31764,7 +32131,7 @@ const expression_assignment_compound_bitwise_or$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -32085,7 +32452,7 @@ const expression_assignment_compound_bitwise_xor$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -32406,7 +32773,7 @@ const expression_assignment_compound_bitwise_xor$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -32724,7 +33091,7 @@ const expression_assignment_compound_divide$271_left = (value: expression_assign
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -33044,7 +33411,7 @@ const expression_assignment_compound_divide$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -33362,7 +33729,7 @@ const expression_assignment_compound_modulo$271_left = (value: expression_assign
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -33682,7 +34049,7 @@ const expression_assignment_compound_modulo$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -34003,7 +34370,7 @@ const expression_assignment_compound_multiply$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -34324,7 +34691,7 @@ const expression_assignment_compound_multiply$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -34645,7 +35012,7 @@ const expression_assignment_compound_shift_left$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -34966,7 +35333,7 @@ const expression_assignment_compound_shift_left$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -35287,7 +35654,7 @@ const expression_assignment_compound_shift_right$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -35608,7 +35975,7 @@ const expression_assignment_compound_shift_right$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -35929,7 +36296,7 @@ const expression_assignment_compound_subtract$271_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -36250,7 +36617,7 @@ const expression_assignment_compound_subtract$271_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -36568,7 +36935,7 @@ const expression_binary_arithmetic_add$237_left = (value: expression_binary_arit
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -36886,7 +37253,7 @@ const expression_binary_arithmetic_add$237_right = (value: expression_binary_ari
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -37204,7 +37571,7 @@ const expression_binary_arithmetic_divide$237_left = (value: expression_binary_a
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -37522,7 +37889,7 @@ const expression_binary_arithmetic_divide$237_right = (value: expression_binary_
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -37840,7 +38207,7 @@ const expression_binary_arithmetic_modulo$237_left = (value: expression_binary_a
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -38158,7 +38525,7 @@ const expression_binary_arithmetic_modulo$237_right = (value: expression_binary_
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -38476,7 +38843,7 @@ const expression_binary_arithmetic_multiply$237_left = (value: expression_binary
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -38796,7 +39163,7 @@ const expression_binary_arithmetic_multiply$237_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -39114,7 +39481,7 @@ const expression_binary_arithmetic_subtract$237_left = (value: expression_binary
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -39434,7 +39801,7 @@ const expression_binary_arithmetic_subtract$237_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -39752,7 +40119,7 @@ const expression_binary_bitwise_and$237_left = (value: expression_binary_bitwise
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -40070,7 +40437,7 @@ const expression_binary_bitwise_and$237_right = (value: expression_binary_bitwis
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -40388,7 +40755,7 @@ const expression_binary_bitwise_and_not$237_left = (value: expression_binary_bit
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -40706,7 +41073,7 @@ const expression_binary_bitwise_and_not$237_right = (value: expression_binary_bi
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -41024,7 +41391,7 @@ const expression_binary_bitwise_or$237_left = (value: expression_binary_bitwise_
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -41342,7 +41709,7 @@ const expression_binary_bitwise_or$237_right = (value: expression_binary_bitwise
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -41660,7 +42027,7 @@ const expression_binary_bitwise_xor$237_left = (value: expression_binary_bitwise
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -41978,7 +42345,7 @@ const expression_binary_bitwise_xor$237_right = (value: expression_binary_bitwis
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -42296,7 +42663,7 @@ const expression_binary_comparison_equal$237_left = (value: expression_binary_co
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -42614,7 +42981,7 @@ const expression_binary_comparison_equal$237_right = (value: expression_binary_c
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -42932,7 +43299,7 @@ const expression_binary_comparison_greater$237_left = (value: expression_binary_
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -43250,7 +43617,7 @@ const expression_binary_comparison_greater$237_right = (value: expression_binary
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -43571,7 +43938,7 @@ const expression_binary_comparison_greater_equal$237_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -43892,7 +44259,7 @@ const expression_binary_comparison_greater_equal$237_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -44210,7 +44577,7 @@ const expression_binary_comparison_less$237_left = (value: expression_binary_com
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -44528,7 +44895,7 @@ const expression_binary_comparison_less$237_right = (value: expression_binary_co
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -44849,7 +45216,7 @@ const expression_binary_comparison_less_equal$237_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -45170,7 +45537,7 @@ const expression_binary_comparison_less_equal$237_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -45490,7 +45857,7 @@ const expression_binary_comparison_not_equal$237_left = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -45811,7 +46178,7 @@ const expression_binary_comparison_not_equal$237_right = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -46129,7 +46496,7 @@ const expression_binary_logical_and$237_left = (value: expression_binary_logical
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -46447,7 +46814,7 @@ const expression_binary_logical_and$237_right = (value: expression_binary_logica
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -46765,7 +47132,7 @@ const expression_binary_logical_or$237_left = (value: expression_binary_logical_
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -47083,7 +47450,7 @@ const expression_binary_logical_or$237_right = (value: expression_binary_logical
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -47401,7 +47768,7 @@ const expression_binary_shift_left$237_count = (value: expression_binary_shift_l
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -47719,7 +48086,7 @@ const expression_binary_shift_left$237_operand = (value: expression_binary_shift
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -48037,7 +48404,7 @@ const expression_binary_shift_right$237_count = (value: expression_binary_shift_
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -48355,7 +48722,7 @@ const expression_binary_shift_right$237_operand = (value: expression_binary_shif
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -48939,7 +49306,7 @@ const expression_call$272_arguments$1 = (value: expression_call$Slots['arguments
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -49298,7 +49665,7 @@ const expression_call$273_arguments$kind = (value: expression_call$Slots['argume
 				return 131;
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return 134;
@@ -49613,7 +49980,7 @@ const expression_call$273_arguments$list = (value: expression_call$Slots['argume
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -49929,7 +50296,7 @@ const expression_call$273_callee = (value: expression_call$Slots['callee']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -50361,7 +50728,7 @@ const expression_call_member$273_arguments$list = (value: expression_call_member
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -50812,7 +51179,7 @@ const expression_cast_assertion$228_expression = (value: expression_cast_asserti
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -51238,7 +51605,7 @@ const expression_cast_conversion$229_expression = (value: expression_cast_conver
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -51623,7 +51990,7 @@ const expression_collection_elided$298_elements = (value: expression_collection_
 				return b.literalElement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.literalElement(literal_character$134(value));
@@ -51952,7 +52319,7 @@ const expression_collection_list$231_elements = (value: expression_collection_li
 				return b.literalElement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.literalElement(literal_character$134(value));
@@ -52307,7 +52674,7 @@ const expression_collection_map$231_elements = (value: expression_collection_map
 				return b.literalElement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.literalElement(literal_character$134(value));
@@ -52658,7 +53025,7 @@ const expression_collection_struct$231_fields = (value: expression_collection_st
 				return b.literalElement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.literalElement(literal_character$134(value));
@@ -52804,8 +53171,14 @@ const expression_function$235_parameters$last = (value: expression_function$Slot
 	}
 };
 type expression_function$235_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['expression.function']['results']['declaration.parameter'];
 const expression_function$235_results$1 = (value: expression_function$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -53205,7 +53578,7 @@ const expression_function$235_statements = (value: expression_function$Slots['st
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -53671,7 +54044,7 @@ const expression_function$235_statements$last = (value: expression_function$Slot
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -54260,7 +54633,7 @@ const expression_member$225_object = (value: expression_member$Slots['object']) 
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -54600,7 +54973,7 @@ const expression_parenthesized$220_expression = (value: expression_parenthesized
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -54918,7 +55291,7 @@ const expression_reference$236_argument = (value: expression_reference$Slots['ar
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -55236,7 +55609,7 @@ const expression_slice$291_object = (value: expression_slice$Slots['object']) =>
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -55554,7 +55927,7 @@ const expression_slice$291_start = (value: expression_slice$Slots['start']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -55872,7 +56245,7 @@ const expression_slice$291_stop = (value: expression_slice$Slots['stop']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -56190,7 +56563,7 @@ const expression_slice$292_capacity = (value: expression_slice$Slots['capacity']
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -56508,7 +56881,7 @@ const expression_slice$292_object = (value: expression_slice$Slots['object']) =>
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -56826,7 +57199,7 @@ const expression_slice$292_start = (value: expression_slice$Slots['start']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -57144,7 +57517,7 @@ const expression_slice$292_stop = (value: expression_slice$Slots['stop']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -57462,7 +57835,7 @@ const expression_subscript$226_index = (value: expression_subscript$Slots['index
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -57780,7 +58153,7 @@ const expression_subscript$226_object = (value: expression_subscript$Slots['obje
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -58098,7 +58471,7 @@ const expression_unary_bitwise_not$236_argument = (value: expression_unary_bitwi
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -58416,7 +58789,7 @@ const expression_unary_deref$236_argument = (value: expression_unary_deref$Slots
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -58734,7 +59107,7 @@ const expression_unary_negation$236_argument = (value: expression_unary_negation
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -59052,7 +59425,7 @@ const expression_unary_not$236_argument = (value: expression_unary_not$Slots['ar
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -59370,7 +59743,7 @@ const expression_unary_plus$236_argument = (value: expression_unary_plus$Slots['
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -59688,7 +60061,7 @@ const expression_unary_receive$236_argument = (value: expression_unary_receive$S
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -60006,7 +60379,7 @@ const expression_update_decrement$195_argument = (value: expression_update_decre
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -60324,7 +60697,7 @@ const expression_update_increment$194_argument = (value: expression_update_incre
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -60792,7 +61165,7 @@ const file$145_statements$item = (value: file$Slots['statements']) => {
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -61046,7 +61419,6 @@ const literal_character$134_content = (value: literal_character$134_content$Item
 			case 'v':
 			case '\\':
 			case "'":
-			case '"':
 				return value.$value;
 			default:
 				return untexted('literal.character.content', value.$value);
@@ -61451,7 +61823,7 @@ const statement_block$186_statements$item = (value: statement_block$Slots['state
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -61917,7 +62289,7 @@ const statement_block$186_statements$last = (value: statement_block$Slots['state
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -62334,7 +62706,7 @@ const statement_defer$206_call = (value: statement_defer$Slots['call']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -62652,7 +63024,7 @@ const statement_go$205_call = (value: statement_go$Slots['call']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -63086,7 +63458,7 @@ const statement_if$207_alternative$1 = (value: statement_if$Slots['alternative']
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -63552,7 +63924,7 @@ const statement_if$207_alternative$1$last = (value: statement_if$Slots['alternat
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -63943,7 +64315,7 @@ const statement_if$207_condition = (value: statement_if$Slots['condition']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -64322,7 +64694,7 @@ const statement_if$207_initializer = (value: statement_if$Slots['initializer']) 
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -64740,7 +65112,7 @@ const statement_if$207_statements = (value: statement_if$Slots['statements']) =>
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -65206,7 +65578,7 @@ const statement_if$207_statements$last = (value: statement_if$Slots['statements'
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -65716,7 +66088,7 @@ const statement_labeled$198_body = (value: statement_labeled$Slots['body']) => {
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -66226,7 +66598,7 @@ const statement_loop$282_statements = (value: statement_loop$Slots['statements']
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -66692,7 +67064,7 @@ const statement_loop$282_statements$last = (value: statement_loop$Slots['stateme
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -67065,7 +67437,7 @@ const statement_loop_counted$284_condition = (value: statement_loop_counted$Slot
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -67444,7 +67816,7 @@ const statement_loop_counted$284_increment = (value: statement_loop_counted$Slot
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -67829,7 +68201,7 @@ const statement_loop_counted$284_initializer = (value: statement_loop_counted$Sl
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -68247,7 +68619,7 @@ const statement_loop_counted$284_statements = (value: statement_loop_counted$Slo
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -68713,7 +69085,7 @@ const statement_loop_counted$284_statements$last = (value: statement_loop_counte
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -69086,7 +69458,7 @@ const statement_loop_for_each$285_iterable = (value: statement_loop_for_each$Slo
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -69404,7 +69776,7 @@ const statement_loop_for_each$285_iterable$1 = (value: statement_loop_for_each$S
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -69722,7 +70094,7 @@ const statement_loop_for_each$285_iterable$2 = (value: statement_loop_for_each$S
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -70040,7 +70412,7 @@ const statement_loop_for_each$285_key = (value: statement_loop_for_each$Slots['k
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -70647,7 +71019,7 @@ const statement_loop_for_each$285_statements = (value: statement_loop_for_each$S
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -71113,7 +71485,7 @@ const statement_loop_for_each$285_statements$last = (value: statement_loop_for_e
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -71486,7 +71858,7 @@ const statement_loop_for_each$285_value = (value: statement_loop_for_each$Slots[
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -71999,7 +72371,7 @@ const statement_loop_while$283_condition = (value: statement_loop_while$Slots['c
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -72411,7 +72783,7 @@ const statement_loop_while$283_statements = (value: statement_loop_while$Slots['
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -72877,7 +73249,7 @@ const statement_loop_while$283_statements$last = (value: statement_loop_while$Sl
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -73250,7 +73622,7 @@ const statement_return$204_values$item = (value: statement_return$Slots['values'
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -73591,7 +73963,7 @@ const statement_send$192_channel = (value: statement_send$Slots['channel']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -73909,7 +74281,7 @@ const statement_send$192_value = (value: statement_send$Slots['value']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -74311,7 +74683,7 @@ const statement_switch$211_initializer = (value: statement_switch$Slots['initial
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -74635,7 +75007,7 @@ const statement_switch$211_value = (value: statement_switch$Slots['value']) => {
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -75037,7 +75409,7 @@ const statement_switch_type$214_initializer = (value: statement_switch_type$Slot
 				return b.expressionStatement(literal_character$131(value));
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return b.expressionStatement(literal_character$134(value));
@@ -75383,7 +75755,7 @@ const statement_switch_type$214_value = (value: statement_switch_type$Slots['val
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -76608,7 +76980,7 @@ const type_expression_collection_list_sized$173_length = (
 				return literal_character$131(value);
 			if (
 				partIs(value.content, 'literal.string.escape') &&
-				/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(value.content.$value) &&
+				/^(?:a|b|f|n|r|t|v|\\|')$/u.test(value.content.$value) &&
 				value.content !== undefined
 			)
 				return literal_character$134(value);
@@ -77112,8 +77484,14 @@ const type_expression_function$185_parameters$last = (value: type_expression_fun
 	}
 };
 type type_expression_function$185_results$1$Item =
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$Slots>
-	| ArmInput<PathInput<GoMap, 'declaration.parameter'>, declaration_parameter$297$Slots>
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$Slots
+	  >
+	| ArmInput<
+			PathInput<GoMap, 'declaration.parameter', never, 'parameter_declaration$297' | 'parameter_declaration'>,
+			declaration_parameter$297$Slots
+	  >
 	| GoMap['narrowings']['type.expression.function']['results']['declaration.parameter'];
 const type_expression_function$185_results$1 = (value: type_expression_function$Slots['results']) => {
 	if (typeof value === 'string') {
@@ -78655,8 +79033,17 @@ const declaration_member_field_public$280 = (
 const declaration_member_method$158 = (
 	input: ArmInput<PathInput<GoMap, 'declaration.member.method', 'method'>, declaration_member_method$Slots>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld('declaration.member.method', input, ['name', 'parameters', 'receiver', 'results', 'statements']);
+	refuseUnheld('declaration.member.method', input, [
+		'name',
+		'parameters',
+		'receiver',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.parameters');
+	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
+	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
 	const statements$last = (input.statements ?? []).at(-1);
@@ -78668,6 +79055,22 @@ const declaration_member_method$158 = (
 		if (results$only !== undefined)
 			return b.methodDeclaration({
 				name: declaration_member_method$158_name(input.name),
+				typeParameters: listed(input.typeParameters)
+					? holdsNone(
+							'declaration.member.method.typeParameters',
+							typeParameters$first,
+							listed(input.typeParameters) ? input.typeParameters : []
+						)
+						? undefined
+						: b.typeParameterList(
+								b.typeParameterDeclarations(
+									declaration_member_method$158_typeParameters$item(typeParameters$first),
+									...typeParameters$rest.map(declaration_member_method$158_typeParameters$item)
+								)
+							)
+					: input.typeParameters === undefined
+						? undefined
+						: declaration_member_method$158_typeParameters(input.typeParameters),
 				results: results$only,
 				receiver: b.parameterList(
 					input.receiver === undefined
@@ -78694,6 +79097,22 @@ const declaration_member_method$158 = (
 	}
 	return b.methodDeclaration({
 		name: declaration_member_method$158_name(input.name),
+		typeParameters: listed(input.typeParameters)
+			? holdsNone(
+					'declaration.member.method.typeParameters',
+					typeParameters$first,
+					listed(input.typeParameters) ? input.typeParameters : []
+				)
+				? undefined
+				: b.typeParameterList(
+						b.typeParameterDeclarations(
+							declaration_member_method$158_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method$158_typeParameters$item)
+						)
+					)
+			: input.typeParameters === undefined
+				? undefined
+				: declaration_member_method$158_typeParameters(input.typeParameters),
 		receiver: b.parameterList(
 			input.receiver === undefined
 				? undefined
@@ -78731,8 +79150,17 @@ const declaration_member_method_private$158 = (
 		declaration_member_method_private$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld('declaration.member.method.private', input, ['name', 'parameters', 'receiver', 'results', 'statements']);
+	refuseUnheld('declaration.member.method.private', input, [
+		'name',
+		'parameters',
+		'receiver',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.private.parameters');
+	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
+	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
 	const statements$last = (input.statements ?? []).at(-1);
@@ -78753,6 +79181,22 @@ const declaration_member_method_private$158 = (
 		if (results$only !== undefined)
 			return b.methodDeclaration({
 				name: declaration_member_method_private$158_name(input.name),
+				typeParameters: listed(input.typeParameters)
+					? holdsNone(
+							'declaration.member.method.private.typeParameters',
+							typeParameters$first,
+							listed(input.typeParameters) ? input.typeParameters : []
+						)
+						? undefined
+						: b.typeParameterList(
+								b.typeParameterDeclarations(
+									declaration_member_method_private$158_typeParameters$item(typeParameters$first),
+									...typeParameters$rest.map(declaration_member_method_private$158_typeParameters$item)
+								)
+							)
+					: input.typeParameters === undefined
+						? undefined
+						: declaration_member_method_private$158_typeParameters(input.typeParameters),
 				results: results$only,
 				receiver: b.parameterList(
 					input.receiver === undefined
@@ -78779,6 +79223,22 @@ const declaration_member_method_private$158 = (
 	}
 	return b.methodDeclaration({
 		name: declaration_member_method_private$158_name(input.name),
+		typeParameters: listed(input.typeParameters)
+			? holdsNone(
+					'declaration.member.method.private.typeParameters',
+					typeParameters$first,
+					listed(input.typeParameters) ? input.typeParameters : []
+				)
+				? undefined
+				: b.typeParameterList(
+						b.typeParameterDeclarations(
+							declaration_member_method_private$158_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_private$158_typeParameters$item)
+						)
+					)
+			: input.typeParameters === undefined
+				? undefined
+				: declaration_member_method_private$158_typeParameters(input.typeParameters),
 		receiver: b.parameterList(
 			input.receiver === undefined
 				? undefined
@@ -78816,8 +79276,17 @@ const declaration_member_method_public$158 = (
 		declaration_member_method_public$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld('declaration.member.method.public', input, ['name', 'parameters', 'receiver', 'results', 'statements']);
+	refuseUnheld('declaration.member.method.public', input, [
+		'name',
+		'parameters',
+		'receiver',
+		'results',
+		'statements',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.public.parameters');
+	const typeParameters$first = (listed(input.typeParameters) ? input.typeParameters : [])[0];
+	const typeParameters$rest = (listed(input.typeParameters) ? input.typeParameters : []).slice(1);
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
 	const statements$last = (input.statements ?? []).at(-1);
@@ -78834,6 +79303,22 @@ const declaration_member_method_public$158 = (
 		if (results$only !== undefined)
 			return b.methodDeclaration({
 				name: declaration_member_method_public$158_name(input.name),
+				typeParameters: listed(input.typeParameters)
+					? holdsNone(
+							'declaration.member.method.public.typeParameters',
+							typeParameters$first,
+							listed(input.typeParameters) ? input.typeParameters : []
+						)
+						? undefined
+						: b.typeParameterList(
+								b.typeParameterDeclarations(
+									declaration_member_method_public$158_typeParameters$item(typeParameters$first),
+									...typeParameters$rest.map(declaration_member_method_public$158_typeParameters$item)
+								)
+							)
+					: input.typeParameters === undefined
+						? undefined
+						: declaration_member_method_public$158_typeParameters(input.typeParameters),
 				results: results$only,
 				receiver: b.parameterList(
 					input.receiver === undefined
@@ -78860,6 +79345,22 @@ const declaration_member_method_public$158 = (
 	}
 	return b.methodDeclaration({
 		name: declaration_member_method_public$158_name(input.name),
+		typeParameters: listed(input.typeParameters)
+			? holdsNone(
+					'declaration.member.method.public.typeParameters',
+					typeParameters$first,
+					listed(input.typeParameters) ? input.typeParameters : []
+				)
+				? undefined
+				: b.typeParameterList(
+						b.typeParameterDeclarations(
+							declaration_member_method_public$158_typeParameters$item(typeParameters$first),
+							...typeParameters$rest.map(declaration_member_method_public$158_typeParameters$item)
+						)
+					)
+			: input.typeParameters === undefined
+				? undefined
+				: declaration_member_method_public$158_typeParameters(input.typeParameters),
 		receiver: b.parameterList(
 			input.receiver === undefined
 				? undefined
@@ -78897,8 +79398,16 @@ const declaration_member_method_signature$158 = (
 		declaration_member_method_signature$158$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld('declaration.member.method.signature', input, ['name', 'parameters', 'receiver', 'results']);
+	refuseUnheld('declaration.member.method.signature', input, [
+		'name',
+		'parameters',
+		'receiver',
+		'results',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.parameters');
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
 	const results$first = (input.results ?? [])[0];
@@ -78916,6 +79425,18 @@ const declaration_member_method_signature$158 = (
 		if (results$only !== undefined)
 			return b.methodDeclaration({
 				name: declaration_member_method_signature$158_name(input.name),
+				typeParameters: holdsNone(
+					'declaration.member.method.signature.typeParameters',
+					typeParameters$first,
+					input.typeParameters ?? []
+				)
+					? undefined
+					: b.typeParameterList(
+							b.typeParameterDeclarations(
+								declaration_member_method_signature$158_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_method_signature$158_typeParameters$item)
+							)
+						),
 				results: results$only,
 				receiver: b.parameterList(
 					input.receiver === undefined
@@ -78934,6 +79455,18 @@ const declaration_member_method_signature$158 = (
 	}
 	return b.methodDeclaration({
 		name: declaration_member_method_signature$158_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.member.method.signature.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameterList(
+					b.typeParameterDeclarations(
+						declaration_member_method_signature$158_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_signature$158_typeParameters$item)
+					)
+				),
 		receiver: b.parameterList(
 			input.receiver === undefined
 				? undefined
@@ -79011,8 +79544,16 @@ const declaration_member_method_signature_private$158 = (
 		declaration_member_method_signature_private$158$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld('declaration.member.method.signature.private', input, ['name', 'parameters', 'receiver', 'results']);
+	refuseUnheld('declaration.member.method.signature.private', input, [
+		'name',
+		'parameters',
+		'receiver',
+		'results',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.private.parameters');
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
 	const results$first = (input.results ?? [])[0];
@@ -79031,6 +79572,18 @@ const declaration_member_method_signature_private$158 = (
 		if (results$only !== undefined)
 			return b.methodDeclaration({
 				name: declaration_member_method_signature_private$158_name(input.name),
+				typeParameters: holdsNone(
+					'declaration.member.method.signature.private.typeParameters',
+					typeParameters$first,
+					input.typeParameters ?? []
+				)
+					? undefined
+					: b.typeParameterList(
+							b.typeParameterDeclarations(
+								declaration_member_method_signature_private$158_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_method_signature_private$158_typeParameters$item)
+							)
+						),
 				results: results$only,
 				receiver: b.parameterList(
 					input.receiver === undefined
@@ -79049,6 +79602,18 @@ const declaration_member_method_signature_private$158 = (
 	}
 	return b.methodDeclaration({
 		name: declaration_member_method_signature_private$158_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.member.method.signature.private.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameterList(
+					b.typeParameterDeclarations(
+						declaration_member_method_signature_private$158_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_signature_private$158_typeParameters$item)
+					)
+				),
 		receiver: b.parameterList(
 			input.receiver === undefined
 				? undefined
@@ -79135,8 +79700,16 @@ const declaration_member_method_signature_public$158 = (
 		declaration_member_method_signature_public$158$Slots
 	>
 ): ReturnType<typeof b.methodDeclaration> => {
-	refuseUnheld('declaration.member.method.signature.public', input, ['name', 'parameters', 'receiver', 'results']);
+	refuseUnheld('declaration.member.method.signature.public', input, [
+		'name',
+		'parameters',
+		'receiver',
+		'results',
+		'typeParameters'
+	]);
 	if (input.parameters === undefined) return missing('declaration.member.method.signature.public.parameters');
+	const typeParameters$first = (input.typeParameters ?? [])[0];
+	const typeParameters$rest = (input.typeParameters ?? []).slice(1);
 	const parameters$last = (input.parameters ?? []).at(-1);
 	const parameters$before = (input.parameters ?? []).slice(0, -1);
 	const results$first = (input.results ?? [])[0];
@@ -79151,6 +79724,18 @@ const declaration_member_method_signature_public$158 = (
 		if (results$only !== undefined)
 			return b.methodDeclaration({
 				name: declaration_member_method_signature_public$158_name(input.name),
+				typeParameters: holdsNone(
+					'declaration.member.method.signature.public.typeParameters',
+					typeParameters$first,
+					input.typeParameters ?? []
+				)
+					? undefined
+					: b.typeParameterList(
+							b.typeParameterDeclarations(
+								declaration_member_method_signature_public$158_typeParameters$item(typeParameters$first),
+								...typeParameters$rest.map(declaration_member_method_signature_public$158_typeParameters$item)
+							)
+						),
 				results: results$only,
 				receiver: b.parameterList(
 					input.receiver === undefined
@@ -79169,6 +79754,18 @@ const declaration_member_method_signature_public$158 = (
 	}
 	return b.methodDeclaration({
 		name: declaration_member_method_signature_public$158_name(input.name),
+		typeParameters: holdsNone(
+			'declaration.member.method.signature.public.typeParameters',
+			typeParameters$first,
+			input.typeParameters ?? []
+		)
+			? undefined
+			: b.typeParameterList(
+					b.typeParameterDeclarations(
+						declaration_member_method_signature_public$158_typeParameters$item(typeParameters$first),
+						...typeParameters$rest.map(declaration_member_method_signature_public$158_typeParameters$item)
+					)
+				),
 		receiver: b.parameterList(
 			input.receiver === undefined
 				? undefined
@@ -82856,7 +83453,7 @@ const literal_character = (
 		return literal_character$131(input);
 	if (
 		partIs(input.content, 'literal.string.escape') &&
-		/^(?:a|b|f|n|r|t|v|\\|'|")$/u.test(input.content.$value) &&
+		/^(?:a|b|f|n|r|t|v|\\|')$/u.test(input.content.$value) &&
 		input.content !== undefined
 	)
 		return literal_character$134(input);

@@ -524,7 +524,7 @@ The printing counterpart of a grammar's `ir` bindings: every kind's `strict`, pl
 
 ### `packages/tools/src/emit/factory-source.ts::PrintContext::builderPathOf`
 
-Where a kind's builder sits under the engine's `build`, member by member, from the model's `builderPaths`; `undefined` for a kind with no builder of its own. A variant of a flattened parent has the parent's path and its form's name after it (`exportStatement`, `default`, `from`). A kind with a path of one member stands on `build` itself, and only such a kind is written as a nested config (`isFlatKind`).
+Where a kind's builder sits under the engine's `build`, member by member, from the model's `builderPaths`; `undefined` for a kind with no builder of its own. A variant of a flattened parent has the parent's path and its form's name after it (`exportStatement`, `declaration`, `from`). A kind with a path of one member stands on `build` itself, and only such a kind is written as a nested config (`isFlatKind`).
 
 ### `packages/tools/src/emit/factory-source.ts::seatFormTree`
 

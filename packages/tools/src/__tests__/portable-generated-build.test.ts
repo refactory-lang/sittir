@@ -457,13 +457,21 @@ describe('a fixed-text arm builds as its kind id', () => {
 		expect(await builtText(grammar, structure)).toBe(rendered);
 	});
 
+	it('typescript: a namespace export builds at the root', async () => {
+		expect(await builtText('typescript', { $path: 'declaration.export.namespace', name: { $path: 'identifier', $value: 'x' } })).toBe('* as x');
+	});
+
 	it.each([
-		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'x' } }, 'x'],
-		[{ $path: 'clause.export.specifier', name: { $path: 'identifier', $value: 'default' } }, 'default'],
-		[{ $path: 'clause.export.specifier', name: 'x', alias: { $path: 'identifier', $value: 'y' } }, 'x as y'],
-		[{ $path: 'clause.export.namespace', name: { $path: 'identifier', $value: 'x' } }, '* as x']
-	] as const)('typescript: %j builds where a fixed-text arm shares its path', async (structure, rendered) => {
-		expect(await builtText('typescript', structure)).toBe(rendered);
+		[{ name: { $path: 'identifier', $value: 'x' } }, 'x'],
+		[{ name: { $path: 'identifier', $value: 'default' } }, 'default'],
+		[{ local: 'x', name: { $path: 'identifier', $value: 'y' } }, 'x as y']
+	] as const)('typescript: the specifier %j builds in its export, where a fixed-text arm shares its path', async (slots, rendered) => {
+		const names = [{ $path: 'declaration.export.specifier', ...slots }];
+		expect(await builtText('typescript', { $path: 'statement.export', names })).toBe(`export { ${rendered} };`);
+	});
+
+	it('typescript: a specifier has no root build, since a local export and a re-export each have one', async () => {
+		await expect(builtText('typescript', { $path: 'declaration.export.specifier', name: 'x' })).rejects.toThrow('typescript builds no declaration.export.specifier');
 	});
 
 	it.each([
@@ -474,7 +482,6 @@ describe('a fixed-text arm builds as its kind id', () => {
 		['typescript', 'type.primitive', 'number'],
 		['typescript', 'expression.meta', 'import.meta'],
 		['typescript', 'expression.meta', 'new.target'],
-		['typescript', 'modifier.visibility', 'private'],
 		['java', 'type.primitive.integral', 'long'],
 		['java', 'type.primitive.floating', 'float']
 	] as const)('%s: %s picks its arm by the text %j its read gives', async (grammar, path, text) => {
@@ -485,7 +492,6 @@ describe('a fixed-text arm builds as its kind id', () => {
 	it.each([
 		['rust', 'type.primitive'],
 		['typescript', 'expression.meta'],
-		['typescript', 'modifier.visibility'],
 		['java', 'type.primitive.integral']
 	] as const)('%s: %s picks its last arm by its text too, so a structure that states none of its texts is refused', async (grammar, path) => {
 		await expect(builtText(grammar, { $path: path })).rejects.toThrow();
@@ -495,10 +501,7 @@ describe('a fixed-text arm builds as its kind id', () => {
 		['python', 'statement.break', 'break'],
 		['python', 'statement.continue', 'continue'],
 		['python', 'clause.import.wildcard', '*'],
-		['typescript', 'clause.case.label.default', 'default'],
-		['typescript', 'modifier.visibility.private', 'private'],
-		['typescript', 'modifier.visibility.protected', 'protected'],
-		['typescript', 'modifier.visibility.public', 'public']
+		['typescript', 'clause.case.label.default', 'default']
 	] as const)('%s: %s takes the text %j its read gives at the root, and builds what its structure builds', async (grammar, path, text) => {
 		using engine = await createEngine(await languageByName(grammar), { api: 'strict' });
 		expect([engine.render((await textInputAt(engine, path))(text) as never).toString(), await builtText(grammar, { $path: path })]).toEqual([text, text]);
@@ -650,7 +653,7 @@ describe('the portable build, through a builder that takes options', () => {
 		['typescript', 'break;\n', 'statement.break', 'break;'],
 		['typescript', 'let x = 1;\n', 'declaration.variable.reassignable', 'let x = 1;'],
 		['python', '"x"\n', 'literal.string', '"x"'],
-		['python', '[x for x in a, b,]\n', 'clause.comprehension.for', 'for x in a, b,']
+		['python', 'a, b,\n', 'expression.collection.tuple.bare', 'a, b,']
 	] as const)('%s: %j builds its options from their preference or its modifiers', async (grammar, source, path, rendered) => {
 		expect(await builtText(grammar, await readAt(grammar, source, path))).toBe(rendered);
 	});
@@ -720,7 +723,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 		['pub(crate) A', 'public.internal', { name: 'A' }, 'pub(crate) A,'],
 		['crate A', 'public.internal', { name: 'A' }, 'pub(crate) A,'],
 		['pub(self) A', 'private', { name: 'A' }, 'pub(self) A,'],
-		['pub(super) A', 'public.parent', { name: 'A' }, 'pub(super) A,'],
+		['pub(super) A', 'public.restricted', { name: 'A', path: 'super' }, 'pub(super) A,'],
 		['pub A = 1', 'public', { name: 'A', value: { $path: 'literal.number.integer', $value: 1 } }, 'pub A = 1,'],
 		['pub A()', 'tuple.public', { name: 'A', fields: [] }, 'pub A(),'],
 		['pub A {}', 'struct.public', { name: 'A', fields: [] }, 'pub A {},'],
@@ -741,7 +744,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 		expect(engine.render(runtime.build(read as Structure) as never).toString().replace(/\s+/g, ' ').trim()).toBe(`enum E { ${variant}, }`);
 	});
 
-	it.each(['public', 'private', 'public.internal', 'public.parent'])('%s refuses a body in its input, as the plain path does', async (path) => {
+	it.each(['public', 'private', 'public.internal'])('%s refuses a body in its input, as the plain path does', async (path) => {
 		using engine = await createEngine(await languageByName('rust'), { api: 'strict', nodeStorage });
 		const runtime = await portableOn(engine);
 		const field = { $path: 'declaration.member.field', name: 'x', type: 'u8' };
@@ -751,7 +754,7 @@ describe.each(STORAGES)('rust: an enum variant whose path names its body, in %s 
 
 const REFUSED: Readonly<Record<(typeof GRAMMARS)[number], readonly string[]>> = {
 	python: ['expression.collection.tuple.bare.elements takes no expression.slice'],
-	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.type_parameter has no slot attributes'],
+	rust: ['declaration.member.enum_member.struct has no slot attributes', 'declaration.member.enum_member.tuple has no slot attributes', 'declaration.parameter.receiver has no slot attributes', 'declaration.parameter.variadic has no slot attributes', 'declaration.type_parameter has no slot attributes'],
 	typescript: []
 };
 
@@ -1164,7 +1167,7 @@ describe.each(STORAGES)('a word a build reads before it places it, in %s storage
 
 	it('names the slot a reserved lambda body is stated in', async () => {
 		using engine = await engineOf('python');
-		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("LambdaExpression.body: 'class' is a reserved word");
+		expect(await buildOf(engine, 'python', 'lambda: zz\n', 'class')).toThrow("Lambda.body: 'class' is a reserved word");
 	});
 });
 

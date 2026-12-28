@@ -192,7 +192,7 @@ describe('portable is: python', async () => {
 		expect(at('pattern.element.spread')(rest)).toBe(true);
 		expect(at('pattern.element.spread.map')(rest)).toBe(false);
 		expect(at('pattern.element.spread.map')(map)).toBe(true);
-		expect(at('type.rest')(restType)).toBe(true);
+		expect(at('type.element.spread')(restType)).toBe(true);
 	});
 
 	it('reads a renamed import as a namespace import in an import statement and as a specifier in a from-import, and each as an import binding, which a wildcard is not', () => {
@@ -340,10 +340,9 @@ describe('portable is: rust', async () => {
 		expect(at('declaration.variable.public')(local)).toBe(false);
 	});
 
-	it('reads a bare `crate` visibility as internal by its own kind, and the item it marks as internal, as `pub(crate)` is', () => {
+	it('reads the item a bare `crate` marks as internal, as `pub(crate)` is', () => {
 		const SOURCE = 'crate fn f() {}\npub(crate) fn g() {}\n';
 		const items = [0, 1].map((nth) => find(SOURCE, 'function_item', undefined, nth));
-		expect(at('modifier.visibility.public.internal')(find(SOURCE, 'crate_visibility_modifier'))).toBe(true);
 		expect(items.map((n) => at('declaration.function.public.internal')(n))).toEqual([true, true]);
 	});
 
@@ -505,7 +504,7 @@ describe('portable is: typescript', async () => {
 		const restType = find(SOURCE, 'rest_type');
 		expect(at('pattern.expression.collection.list')(list)).toBe(true);
 		expect(at('pattern.element.spread')(rest)).toBe(true);
-		expect(at('type.rest')(restType)).toBe(true);
+		expect(at('type.element.spread')(restType)).toBe(true);
 	});
 
 	it('reads both assertions as the assertion, the angle-bracket one by its refinement, and import-equals as the import alias declaration', () => {
@@ -544,8 +543,8 @@ describe('portable is: typescript', async () => {
 		}
 	});
 
-	it('reads a constructor as the constructor, and a method, field or overload named constructor as what it is', () => {
-		const SOURCE = 'class A {\n  private constructor(a: number) {}\n  static constructor() {}\n}\ndeclare class B {\n  constructor: Function;\n  constructor(a: string);\n}\n';
+	it('reads a constructor with and without a body as the constructor, and a method or field named constructor as what it is', () => {
+		const SOURCE = 'class A {\n  private constructor(a: number) {}\n  static constructor() {}\n}\ndeclare class B {\n  "constructor": Function;\n  constructor(a: string);\n}\n';
 		const declared = find(SOURCE, 'constructor_declaration');
 		expect(at('declaration.member.constructor')(declared)).toBe(true);
 		expect(at('declaration.member.constructor.private')(declared)).toBe(true);
@@ -554,7 +553,10 @@ describe('portable is: typescript', async () => {
 		expect(at('declaration.member.method')(method)).toBe(true);
 		expect(at('declaration.member.constructor')(method)).toBe(false);
 		expect(at('declaration.member.constructor')(find(SOURCE, 'public_field_definition_plain'))).toBe(false);
-		expect(at('declaration.member.constructor')(find(SOURCE, 'method_signature_plain'))).toBe(false);
+		const signature = find(SOURCE, 'constructor_signature');
+		expect(at('declaration.member.constructor.signature')(signature)).toBe(true);
+		expect(at('declaration.member.constructor')(signature)).toBe(true);
+		expect(at('declaration.member.constructor.signature')(declared)).toBe(false);
 	});
 
 	it('reads a catch clause as the one catch kind, with or without its binding', () => {
@@ -624,53 +626,50 @@ describe('portable is: typescript', async () => {
 
 	it('reads a type-only export as an export, an export of all one included', () => {
 		const SOURCE = 'export type { A } from "a";\nexport type * from "b";\nexport { C } from "c";\n';
-		const froms = [0, 1, 2].map((nth) => find(SOURCE, 'export_statement_default_from', undefined, nth));
+		const froms = [find(SOURCE, 'export_declaration_from'), find(SOURCE, 'export_declaration_all'), find(SOURCE, 'export_declaration_from', undefined, 1)];
 		expect(froms.map((n) => at('statement.export')(n))).toEqual([true, true, true]);
-		expect(froms.map((n) => at('statement.export.all')(n))).toEqual([false, true, false]);
 	});
 
 	it.skip('reads a type-only export by its keyword (pending: `typeOnly` is a flag of statement.export, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
 		const SOURCE = 'export type { A } from "a";\nexport type * from "b";\nexport { C } from "c";\n';
-		const froms = [0, 1, 2].map((nth) => find(SOURCE, 'export_statement_default_from', undefined, nth));
+		const froms = [find(SOURCE, 'export_declaration_from'), find(SOURCE, 'export_declaration_all'), find(SOURCE, 'export_declaration_from', undefined, 1)];
 		expect(froms.map((n) => at('statement.export.typeOnly')(n))).toEqual([true, true, false]);
 	});
 
 	it('reads a type-only specifier as a specifier', () => {
 		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
-		for (const form of ['import_specifier_name', 'import_specifier_renamed']) {
-			const type = find(SOURCE, form);
-			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('declaration.import.specifier')(type), form).toBe(true);
-			expect(at('declaration.import.specifier')(plain), form).toBe(true);
+		for (const first of [0, 2]) {
+			const type = find(SOURCE, 'import_specifier', undefined, first);
+			const plain = find(SOURCE, 'import_specifier', undefined, first + 1);
+			expect(at('declaration.import.specifier')(type), `specifier ${first}`).toBe(true);
+			expect(at('declaration.import.specifier')(plain), `specifier ${first + 1}`).toBe(true);
 		}
-		const typeExport = find(SOURCE, 'export_specifier');
-		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);
-		expect(at('clause.export.specifier')(typeExport)).toBe(true);
-		expect(at('clause.export.specifier')(plainExport)).toBe(true);
+		const typeExport = find(SOURCE, 'reexport_specifier');
+		const plainExport = find(SOURCE, 'reexport_specifier', undefined, 1);
+		expect(at('declaration.export.specifier')(typeExport)).toBe(true);
+		expect(at('declaration.export.specifier')(plainExport)).toBe(true);
 	});
 
 	it.skip('reads a type-only specifier by its keyword (pending: `typeOnly` is a flag of the specifiers, and the runtime flag is-guards come with the runtime-bindings stage)', () => {
 		const SOURCE = 'import { type A, C, type D as E, H as I } from "a";\nexport { type J, L } from "b";\n';
-		for (const form of ['import_specifier_name', 'import_specifier_renamed']) {
-			const type = find(SOURCE, form);
-			const plain = find(SOURCE, form, undefined, 1);
-			expect(at('declaration.import.specifier.typeOnly')(type), form).toBe(true);
-			expect(at('declaration.import.specifier.typeOnly')(plain), form).toBe(false);
+		for (const first of [0, 2]) {
+			const type = find(SOURCE, 'import_specifier', undefined, first);
+			const plain = find(SOURCE, 'import_specifier', undefined, first + 1);
+			expect(at('declaration.import.specifier.typeOnly')(type), `specifier ${first}`).toBe(true);
+			expect(at('declaration.import.specifier.typeOnly')(plain), `specifier ${first + 1}`).toBe(false);
 		}
-		const typeExport = find(SOURCE, 'export_specifier');
-		const plainExport = find(SOURCE, 'export_specifier', undefined, 1);
-		expect(at('clause.export.specifier.typeOnly')(typeExport)).toBe(true);
-		expect(at('clause.export.specifier.typeOnly')(plainExport)).toBe(false);
+		const typeExport = find(SOURCE, 'reexport_specifier');
+		const plainExport = find(SOURCE, 'reexport_specifier', undefined, 1);
+		expect(at('declaration.export.specifier.typeOnly')(typeExport)).toBe(true);
+		expect(at('declaration.export.specifier.typeOnly')(plainExport)).toBe(false);
 	});
 
-	it('reads a default export and an export of all by their forms, as tree-sitter matches the claims', () => {
+	it('reads each export by its form, as tree-sitter matches the claims', () => {
 		const SOURCE = "export default x;\nexport * from 's';\nexport { a } from 's';\nexport * as n from 's';\nexport default function f() {}\nexport const c = 1;\n";
-		const declarations = [0, 1, 2].map((nth) => find(SOURCE, 'export_statement_default_declaration', undefined, nth));
-		const froms = [0, 1, 2].map((nth) => find(SOURCE, 'export_statement_default_from', undefined, nth));
-		expect(declarations.map((n) => at('statement.export.default')(n))).toEqual([true, true, false]);
-		expect(declarations.map((n) => at('statement.export')(n))).toEqual([true, true, true]);
-		expect(froms.map((n) => at('statement.export.all')(n))).toEqual([true, false, false]);
-		expect(froms.map((n) => at('statement.export')(n))).toEqual([true, true, true]);
+		const exports = ['export_assignment_default', 'export_declaration_all', 'export_declaration_from', 'export_declaration_namespace', 'exported_declaration_default', 'exported_declaration_plain'].map((kind) => find(SOURCE, kind));
+		expect(exports.map((n) => at('statement.export')(n))).toEqual([true, true, true, true, true, true]);
+		expect(exports.map((n) => at('statement.export.assignment')(n))).toEqual([true, false, false, false, false, false]);
+		expect(exports.map((n) => at('statement.export.default')(n))).toEqual([false, false, false, false, true, false]);
 	});
 
 	it('reads a getter and a setter as accessors, an auto-accessor as a property, and a plain method or field as neither', () => {

@@ -36,7 +36,7 @@ describe('the kinds whose last token can join what is written after them', () =>
 
 	it("python: the brace opening an interpolation joins what follows it at its own member, so `f\"{ {1} }\"` keeps the space a following brace needs", () => {
 		const file = readJoinSeams(sittirDirOf(grammarPackage('python')));
-		expect(file?.seams).toContainEqual({ seam: 'interpolation:members.0', next: 'proven' });
+		expect(file?.seams).toContainEqual({ seam: 'interpolation:members.0', next: 'proven', ends: '{' });
 	});
 
 	it("marks a rule's own first token only where every place the rule can stand needs the space: java's minus, not rust's `&`, which joins after `return` and not after `=`", () => {
@@ -44,6 +44,11 @@ describe('the kinds whose last token can join what is written after them', () =>
 		expect(nextOf('java', 'unary_expression:members.1/members.0')).toBe('proven');
 		expect(nextOf('rust', 'reference_expression_bare:members.0')).toBeUndefined();
 		expect(nextOf('rust', 'return_expression:members.0/members.1')).toBe('proven');
+	});
+
+	it('rust: what stands before an `==` joins it after a `..` only, not after the `&` that opens `&&a`', () => {
+		const file = readJoinSeams(sittirDirOf(grammarPackage('rust')));
+		expect(file?.seams.find(({ seam }) => seam === 'range_expression_lower_bounded:members.1')?.ends).toBe('.');
 	});
 
 	it('rust: a range pattern open on the right ends in a `..` that joins a following `=`', () => {

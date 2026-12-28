@@ -27,10 +27,12 @@ import type * as attributeArguments from './features/attributes/attribute-argume
 import type * as attributedTypes from './features/attributed-types/index.ts';
 import type * as attributes from './features/attributes/index.ts';
 import type * as autoAccessors from './features/methods/accessors/auto-accessors/index.ts';
+import type * as bareNewExpressions from './features/methods/classes/new-expressions/bare-new-expressions/index.ts';
 import type * as bareTraitObjects from './features/type-annotations/systems-types/bare-trait-objects/index.ts';
 import type * as bareTuples from './features/tuples/bare-tuples/index.ts';
 import type * as bigIntegerRadixes from './features/arbitrary-precision-integers/big-integer-radixes/index.ts';
 import type * as blockComments from './features/block-comments/index.ts';
+import type * as bottomTypes from './features/type-annotations/bottom-types/index.ts';
 import type * as boundClauses from './features/parametric-polymorphism/bounded-quantification/bound-clauses/index.ts';
 import type * as boundedQuantification from './features/parametric-polymorphism/bounded-quantification/index.ts';
 import type * as byteStrings from './features/byte-strings/index.ts';
@@ -41,6 +43,7 @@ import type * as classAttributes from './features/attributes/class-attributes/in
 import type * as classLiterals from './features/methods/classes/class-literals/index.ts';
 import type * as classVisibility from './features/visibility/class-visibility/index.ts';
 import type * as classes from './features/methods/classes/index.ts';
+import type * as coalescingAssignment from './features/nullish-coalescing/coalescing-assignment/index.ts';
 import type * as coerciveEquality from './features/coercive-equality/index.ts';
 import type * as compileTimeEvaluation from './features/compile-time-evaluation/index.ts';
 import type * as complexNumbers from './features/complex-numbers/index.ts';
@@ -49,11 +52,15 @@ import type * as comprehensions from './features/comprehensions/index.ts';
 import type * as computedKeys from './features/computed-keys/index.ts';
 import type * as conditionalExpressions from './features/conditional-expressions/index.ts';
 import type * as constGenerics from './features/parametric-polymorphism/const-generics/index.ts';
+import type * as constantBindings from './features/declarator-lists/constant-bindings/index.ts';
 import type * as constantDeclaratorLists from './features/declarator-lists/constant-declarator-lists/index.ts';
 import type * as constantParameters from './features/constant-parameters/index.ts';
 import type * as constants from './features/constants/index.ts';
 import type * as constrainedTypeParameters from './features/parametric-polymorphism/bounded-quantification/constrained-type-parameters/index.ts';
 import type * as constructorNames from './features/constructor-names/index.ts';
+import type * as constructorPatterns from './features/constructor-patterns/index.ts';
+import type * as constructorSignatures from './features/methods/classes/constructor-signatures/index.ts';
+import type * as conversionExpressions from './features/conversion-expressions/index.ts';
 import type * as coroutines from './features/coroutines/index.ts';
 import type * as countedLoopLists from './features/counted-loops/counted-loop-lists/index.ts';
 import type * as countedLoops from './features/counted-loops/index.ts';
@@ -84,22 +91,28 @@ import type * as exponentiationAndMembership from './features/exponentiation-and
 import type * as externalModules from './features/modules/module-declarations/external-modules/index.ts';
 import type * as fieldAttributes from './features/attributes/field-attributes/index.ts';
 import type * as fieldDeclaratorLists from './features/declarator-lists/field-declarator-lists/index.ts';
-import type * as fieldEncapsulation from './features/encapsulation/field-encapsulation/index.ts';
 import type * as fieldSignatures from './features/interfaces/field-signatures/index.ts';
 import type * as fieldsAndModifiers from './features/fields-and-modifiers/index.ts';
 import type * as fileAttributes from './features/attributes/file-attributes/index.ts';
 import type * as finalClasses from './features/methods/classes/final-classes/index.ts';
 import type * as forEachTargets from './features/for-each-targets/index.ts';
 import type * as foreignFunctionInterface from './features/foreign-function-interface/index.ts';
+import type * as foreignFunctions from './features/foreign-function-interface/foreign-functions/index.ts';
 import type * as formatStrings from './features/string-interpolation/format-strings/index.ts';
 import type * as fromImports from './features/modules/from-imports/index.ts';
+import type * as functionExpressions from './features/function-expressions/index.ts';
+import type * as functionReceivers from './features/explicit-receivers/function-receivers/index.ts';
+import type * as functionReturnTypes from './features/type-annotations/function-return-types/index.ts';
 import type * as functionSignatures from './features/function-signatures/index.ts';
+import type * as functionTypes from './features/type-annotations/function-types/index.ts';
 import type * as generatorBlocks from './features/coroutines/generator-blocks/index.ts';
 import type * as generatorFunctions from './features/coroutines/generators/generator-functions/index.ts';
 import type * as generators from './features/coroutines/generators/index.ts';
 import type * as genericClasses from './features/parametric-polymorphism/generic-classes/index.ts';
 import type * as genericConstructors from './features/parametric-polymorphism/generic-constructors/index.ts';
 import type * as genericExpressions from './features/parametric-polymorphism/generic-expressions/index.ts';
+import type * as genericFunctionTypes from './features/parametric-polymorphism/generic-function-types/index.ts';
+import type * as genericFunctions from './features/parametric-polymorphism/generic-functions/index.ts';
 import type * as genericItems from './features/parametric-polymorphism/generic-items/index.ts';
 import type * as genericLambdas from './features/parametric-polymorphism/generic-lambdas/index.ts';
 import type * as genericSignatures from './features/parametric-polymorphism/generic-signatures/index.ts';
@@ -116,13 +129,19 @@ import type * as ifAlternative from './features/if-alternative/index.ts';
 import type * as imaginaryIntegerRadixes from './features/complex-numbers/imaginary-integer-radixes/index.ts';
 import type * as implicitConcatenation from './features/implicit-concatenation/index.ts';
 import type * as importAliases from './features/modules/import-aliases/index.ts';
+import type * as importBindings from './features/modules/import-bindings/index.ts';
 import type * as importLists from './features/modules/namespace-imports/import-lists/index.ts';
+import type * as importPaths from './features/modules/import-paths/index.ts';
 import type * as importTrees from './features/modules/import-trees/index.ts';
+import type * as incrementDecrement from './features/increment-decrement/index.ts';
 import type * as innerDocComments from './features/inner-doc-comments/index.ts';
+import type * as instantiationExpressions from './features/parametric-polymorphism/instantiation-expressions/index.ts';
 import type * as interfaceConformance from './features/interface-conformance/index.ts';
 import type * as interfaceExtends from './features/interfaces/interface-extends/index.ts';
-import type * as interfaceVisibility from './features/visibility/interface-visibility/index.ts';
 import type * as interfaces from './features/interfaces/index.ts';
+import type * as internalVisibility from './features/visibility/internal-visibility/index.ts';
+import type * as interpolatedStrings from './features/string-interpolation/interpolated-strings/index.ts';
+import type * as intersectionTypes from './features/type-annotations/intersection-types/index.ts';
 import type * as javaDeclarations from './features/java-declarations/index.ts';
 import type * as javaExpressions from './features/java-expressions/index.ts';
 import type * as javaModules from './features/modules/java-modules/index.ts';
@@ -135,8 +154,10 @@ import type * as javascriptModules from './features/modules/javascript-modules/i
 import type * as javascriptOperators from './features/javascript-operators/index.ts';
 import type * as javascriptStatements from './features/javascript-statements/index.ts';
 import type * as keyValuePairs from './features/key-value-pairs/index.ts';
+import type * as keyValuePatterns from './features/key-value-patterns/index.ts';
 import type * as labeledControlFlow from './features/labeled-control-flow/index.ts';
 import type * as labeledStatements from './features/labeled-control-flow/labeled-statements/index.ts';
+import type * as lazyImports from './features/modules/lazy-imports/index.ts';
 import type * as letPatterns from './features/match-expressions/let-patterns/index.ts';
 import type * as lifetimes from './features/parametric-polymorphism/lifetimes/index.ts';
 import type * as lineDocComments from './features/line-doc-comments/index.ts';
@@ -146,14 +167,15 @@ import type * as lockStatements from './features/lock-statements/index.ts';
 import type * as loopLabels from './features/labeled-control-flow/loop-labels/index.ts';
 import type * as mapLiterals from './features/map-literals/index.ts';
 import type * as mapTypes from './features/map-types/index.ts';
+import type * as mappedTypes from './features/type-annotations/type-algebra/mapped-types/index.ts';
 import type * as mappingPatterns from './features/match-expressions/mapping-patterns/index.ts';
 import type * as matchExpressions from './features/match-expressions/index.ts';
 import type * as memberOverrides from './features/methods/classes/explicit-overrides/member-overrides/index.ts';
 import type * as memberReferences from './features/methods/member-references/index.ts';
+import type * as methodReturnTypes from './features/type-annotations/method-return-types/index.ts';
 import type * as methodSignatures from './features/methods/method-signatures/index.ts';
 import type * as methods from './features/methods/index.ts';
 import type * as moduleDeclarations from './features/modules/module-declarations/index.ts';
-import type * as moduleVisibility from './features/visibility/module-visibility/index.ts';
 import type * as modules from './features/modules/index.ts';
 import type * as multilineByteStrings from './features/byte-strings/multiline-byte-strings/index.ts';
 import type * as multilineStrings from './features/multiline-strings/index.ts';
@@ -162,9 +184,13 @@ import type * as multiwayBranch from './features/multiway-branch/index.ts';
 import type * as namedArguments from './features/named-arguments/index.ts';
 import type * as namedImports from './features/modules/import-aliases/named-imports/index.ts';
 import type * as namespaceImports from './features/modules/namespace-imports/index.ts';
+import type * as newExpressions from './features/methods/classes/new-expressions/index.ts';
 import type * as nonNullAssertions from './features/type-annotations/non-null-assertions/index.ts';
 import type * as nullableTypes from './features/type-annotations/nullable-types/index.ts';
+import type * as nullishCoalescing from './features/nullish-coalescing/index.ts';
+import type * as objectLiterals from './features/object-literals/index.ts';
 import type * as objectPatterns from './features/destructuring/object-patterns/index.ts';
+import type * as objectTypes from './features/type-annotations/object-types/index.ts';
 import type * as openModules from './features/modules/module-declarations/open-modules/index.ts';
 import type * as openTypeExtension from './features/open-type-extension/index.ts';
 import type * as optionalChaining from './features/optional-chaining/index.ts';
@@ -172,7 +198,10 @@ import type * as optionalMembers from './features/type-annotations/optional-memb
 import type * as packageClauses from './features/package-clauses/index.ts';
 import type * as paramSpecs from './features/parametric-polymorphism/param-specs/index.ts';
 import type * as parametricPolymorphism from './features/parametric-polymorphism/index.ts';
+import type * as parenthesizedTypes from './features/type-annotations/parenthesized-types/index.ts';
+import type * as patternDeclarations from './features/pattern-declarations/index.ts';
 import type * as patternMatching from './features/pattern-matching/index.ts';
+import type * as patternVariables from './features/pattern-variables/index.ts';
 import type * as postTestLoops from './features/post-test-loops/index.ts';
 import type * as primitiveCharacterTypes from './features/type-annotations/primitive-character-types/index.ts';
 import type * as primitiveIntegerTypes from './features/type-annotations/primitive-types/primitive-integer-types/index.ts';
@@ -180,6 +209,7 @@ import type * as primitivePointerSizedIntegerTypes from './features/type-annotat
 import type * as primitiveSizedNumberTypes from './features/type-annotations/primitive-types/primitive-sized-number-types/index.ts';
 import type * as primitiveStringTypes from './features/type-annotations/primitive-string-types/index.ts';
 import type * as primitiveTypes from './features/type-annotations/primitive-types/index.ts';
+import type * as primitiveVoidTypes from './features/type-annotations/primitive-void-types/index.ts';
 import type * as primitiveWideIntegerTypes from './features/type-annotations/primitive-types/primitive-sized-number-types/primitive-wide-integer-types/index.ts';
 import type * as printStatements from './features/print-statements/index.ts';
 import type * as pythonDeclarations from './features/python-declarations/index.ts';
@@ -191,7 +221,12 @@ import type * as rangeExpressions from './features/range-expressions/index.ts';
 import type * as rawStringForms from './features/raw-strings/raw-string-forms/index.ts';
 import type * as rawStrings from './features/raw-strings/index.ts';
 import type * as readonlyMembers from './features/readonly-members/index.ts';
+import type * as readonlyMethods from './features/readonly-members/readonly-methods/index.ts';
+import type * as reassignableBindings from './features/declarator-lists/reassignable-bindings/index.ts';
+import type * as receiverParameters from './features/explicit-receivers/receiver-parameters/index.ts';
+import type * as receiverReferences from './features/methods/receiver-references/index.ts';
 import type * as records from './features/methods/classes/records/index.ts';
+import type * as referenceTypes from './features/type-annotations/reference-types/index.ts';
 import type * as references from './features/references/index.ts';
 import type * as regularExpressions from './features/regular-expressions/index.ts';
 import type * as resourceStatements from './features/resource-management/resource-statements/index.ts';
@@ -201,20 +236,29 @@ import type * as rustExpressions from './features/rust-expressions/index.ts';
 import type * as scopeDeclarations from './features/scope-declarations/index.ts';
 import type * as scopedVisibility from './features/visibility/scoped-visibility/index.ts';
 import type * as selectionInitializers from './features/selection-initializers/index.ts';
+import type * as sequenceExpressions from './features/sequence-expressions/index.ts';
 import type * as setLiterals from './features/set-literals/index.ts';
 import type * as singleInheritance from './features/methods/classes/single-inheritance/index.ts';
+import type * as sizedArrayTypes from './features/type-annotations/sized-array-types/index.ts';
 import type * as sliceExpressions from './features/slice-expressions/index.ts';
 import type * as specialMethods from './features/methods/special-methods/index.ts';
 import type * as specialization from './features/methods/specialization/index.ts';
+import type * as spreadTypes from './features/type-annotations/spread-types/index.ts';
 import type * as spreads from './features/spreads/index.ts';
 import type * as staticImports from './features/modules/static-imports/index.ts';
+import type * as staticInitializers from './features/methods/classes/static-initializers/index.ts';
+import type * as staticMembers from './features/methods/classes/static-members/index.ts';
+import type * as staticMethods from './features/methods/static-methods/index.ts';
+import type * as staticProperties from './features/methods/classes/static-members/static-properties/index.ts';
 import type * as staticStorage from './features/static-storage/index.ts';
 import type * as staticTypes from './features/type-annotations/static-types/index.ts';
 import type * as stringInterpolation from './features/string-interpolation/index.ts';
-import type * as structLiterals from './features/struct-patterns/structs/struct-literals/index.ts';
+import type * as structFieldInitializers from './features/structs/struct-literals/struct-field-initializers/index.ts';
+import type * as structLiterals from './features/structs/struct-literals/index.ts';
 import type * as structPatterns from './features/struct-patterns/index.ts';
-import type * as structs from './features/struct-patterns/structs/index.ts';
+import type * as structs from './features/structs/index.ts';
 import type * as structuralConformance from './features/type-annotations/structural-conformance/index.ts';
+import type * as superclassReferences from './features/methods/classes/superclass-references/index.ts';
 import type * as switchExpressions from './features/switch-expressions/index.ts';
 import type * as switchPatterns from './features/switch-patterns/index.ts';
 import type * as syntacticMetaprogramming from './features/syntactic-metaprogramming/index.ts';
@@ -222,32 +266,81 @@ import type * as systemsTypes from './features/type-annotations/systems-types/in
 import type * as taggedTemplates from './features/string-interpolation/tagged-templates/index.ts';
 import type * as traits from './features/interfaces/traits/index.ts';
 import type * as tuplePatterns from './features/destructuring/tuple-patterns/index.ts';
-import type * as tupleStructs from './features/struct-patterns/structs/tuple-structs/index.ts';
+import type * as tupleStructs from './features/structs/tuple-structs/index.ts';
+import type * as tupleTypes from './features/type-annotations/tuple-types/index.ts';
 import type * as tuples from './features/tuples/index.ts';
 import type * as typeAlgebra from './features/type-annotations/type-algebra/index.ts';
 import type * as typeAliases from './features/type-aliases/index.ts';
 import type * as typeAnnotations from './features/type-annotations/index.ts';
+import type * as typeAssertions from './features/type-annotations/type-assertions/index.ts';
 import type * as typeAttributes from './features/attributes/type-attributes/index.ts';
 import type * as typeOnlyImports from './features/modules/type-only-imports/index.ts';
-import type * as typeVisibility from './features/visibility/type-visibility/index.ts';
+import type * as typeOperators from './features/type-annotations/type-operators/index.ts';
+import type * as typeTests from './features/type-tests/index.ts';
 import type * as typeclasses from './features/open-type-extension/typeclasses/index.ts';
 import type * as typedReceivers from './features/explicit-receivers/typed-receivers/index.ts';
+import type * as typescriptDeclarations from './features/typescript-declarations/index.ts';
 import type * as typescriptTypes from './features/typescript-types/index.ts';
 import type * as undefinedValue from './features/undefined-value/index.ts';
 import type * as unicodeStrings from './features/unicode-strings/index.ts';
 import type * as unionTypes from './features/type-annotations/union-types/index.ts';
 import type * as unitValues from './features/tuples/unit-values/index.ts';
 import type * as unsafeCode from './features/unsafe-code/index.ts';
+import type * as unsignedShift from './features/unsigned-shift/index.ts';
 import type * as untaggedUnions from './features/untagged-unions/index.ts';
 import type * as valuedBlocks from './features/valued-blocks/index.ts';
 import type * as valuedBreaks from './features/valued-breaks/index.ts';
+import type * as variadicParameters from './features/variadic-parameters/index.ts';
 import type * as variadicTypeParameters from './features/parametric-polymorphism/variadic-type-parameters/index.ts';
+import type * as varianceAnnotations from './features/parametric-polymorphism/variance-annotations/index.ts';
 import type * as visibility from './features/visibility/index.ts';
 import type * as volatileFields from './features/volatile-fields/index.ts';
 import type * as whereClauses from './features/parametric-polymorphism/bounded-quantification/where-clauses/index.ts';
 import type * as wildcardImports from './features/modules/wildcard-imports/index.ts';
-import type * as wildcardPatterns from './features/destructuring/wildcard-patterns/index.ts';
+import type * as wildcardPatterns from './features/wildcard-patterns/index.ts';
 import type * as wildcardTypes from './features/parametric-polymorphism/wildcard-types/index.ts';
+
+declare module './map.ts' {
+	namespace AccessLevel {
+		interface Private<G extends GrammarMap, K extends string = string> extends visibility.AccessLevel.Private<G, K> {}
+		interface PrivateName<
+			G extends GrammarMap,
+			K extends
+				| gate.Under<'declaration.member.accessor'>
+				| gate.Under<'declaration.member.field'>
+				| gate.Under<'declaration.member.method'>
+				| gate.Under<'declaration.member.property'> = never
+		> extends encapsulation.AccessLevel.PrivateName<G, K> {}
+		interface Protected<
+			G extends GrammarMap,
+			K extends
+				| gate.Under<'declaration.member.accessor'>
+				| gate.Under<'declaration.member.constructor'>
+				| gate.Under<'declaration.member.field'>
+				| gate.Under<'declaration.member.method'>
+				| gate.Under<'declaration.member.property'>
+				| gate.Under<'declaration.parameter'>
+				| gate.Under<'declaration.type.class'>
+				| gate.Under<'declaration.type.enum'>
+				| gate.Under<'declaration.type.interface'> = never
+		> extends classVisibility.AccessLevel.Protected<G, K> {}
+		interface Public<G extends GrammarMap, K extends string = string> extends visibility.AccessLevel.Public<G, K> {}
+		namespace Public {
+			interface Internal<G extends GrammarMap, K extends string = string> extends internalVisibility.AccessLevel.Public
+				.Internal<G, K> {}
+			interface Restricted<G extends GrammarMap, K extends string = string> extends scopedVisibility.AccessLevel.Public
+				.Restricted<G, K> {}
+		}
+		type Any<G extends GrammarMap> =
+			| V.AccessLevel.Private<G>
+			| V.AccessLevel.PrivateName<G>
+			| V.AccessLevel.Protected<G>
+			| V.AccessLevel.Public.Internal<G>
+			| V.AccessLevel.Public.Restricted<G>
+			| V.AccessLevel.Public<G>;
+	}
+	interface Extern<G extends GrammarMap, K extends string = string> extends foreignFunctionInterface.Extern<G, K> {}
+}
 
 declare module './argument.ts' {
 	interface Argument<G extends GrammarMap, K extends gate.Under<'argument'> = 'argument'> {
@@ -375,31 +468,10 @@ declare module './clause.ts' {
 				| V.Clause.Comprehension.For<G>
 				| V.Clause.Comprehension.If<G>;
 		}
-		interface Export<
-			G extends GrammarMap,
-			K extends gate.Under<'clause.export'> = 'clause.export'
-		> extends javascriptModules.Clause.Export<G, K> {}
-		namespace Export {
-			interface Namespace<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.export.namespace'> = 'clause.export.namespace'
-			> extends javascriptModules.Clause.Export.Namespace<G, K> {}
-			interface Specifier<
-				G extends GrammarMap,
-				K extends gate.Under<'clause.export.specifier'> = 'clause.export.specifier'
-			> extends javascriptModules.Clause.Export.Specifier<G, K> {
-				readonly typeOnly?: gate.In<
-					G,
-					features.TypeOnlyImports,
-					typeOnlyImports.Clause.Export.Specifier<G, K>['typeOnly']
-				>;
-			}
-			type Any<G extends GrammarMap> = V.Clause.Export<G> | V.Clause.Export.Namespace<G> | V.Clause.Export.Specifier<G>;
-		}
 		interface Extends<
 			G extends GrammarMap,
 			K extends gate.Under<'clause.extends'> = 'clause.extends'
-		> extends singleInheritance.Clause.Extends<G, K> {}
+		> extends javascriptClasses.Clause.Extends<G, K> {}
 		namespace Extends {
 			interface Type<
 				G extends GrammarMap,
@@ -410,7 +482,7 @@ declare module './clause.ts' {
 		interface Implements<
 			G extends GrammarMap,
 			K extends gate.Under<'clause.implements'> = 'clause.implements'
-		> extends interfaceConformance.Clause.Implements<G, K> {}
+		> extends typescriptDeclarations.Clause.Implements<G, K> {}
 		interface Import<G extends GrammarMap, K extends gate.Under<'clause.import'> = 'clause.import'> extends modules
 			.Clause.Import<G, K> {}
 		namespace Import {
@@ -445,7 +517,7 @@ declare module './clause.ts' {
 				K extends gate.Under<'clause.import.wildcard'> = 'clause.import.wildcard'
 			> extends wildcardImports.Clause.Import.Wildcard<G, K> {
 				readonly module?: gate.In<G, features.GoDeclarations, goDeclarations.Clause.Import.Wildcard<G, K>['module']>;
-				readonly path?: gate.In<G, features.ImportTrees, importTrees.Clause.Import.Wildcard<G, K>['path']>;
+				readonly path?: gate.In<G, features.ImportPaths, importPaths.Clause.Import.Wildcard<G, K>['path']>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Clause.Import<G>
@@ -510,9 +582,6 @@ declare module './clause.ts' {
 			| V.Clause.Comprehension<G>
 			| V.Clause.Comprehension.For<G>
 			| V.Clause.Comprehension.If<G>
-			| V.Clause.Export<G>
-			| V.Clause.Export.Namespace<G>
-			| V.Clause.Export.Specifier<G>
 			| V.Clause.Extends<G>
 			| V.Clause.Extends.Type<G>
 			| V.Clause.Implements<G>
@@ -609,28 +678,31 @@ declare module './declaration.ts' {
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.constant.private'> = 'declaration.constant.private'
-			> extends moduleVisibility.Declaration.Constant.Private<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Constant<G, K>, V.AccessLevel.Private<G, K>> {
+				readonly $path: K;
+			}
 			interface Public<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.constant.public'> = 'declaration.constant.public'
-			> extends moduleVisibility.Declaration.Constant.Public<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Constant<G, K>, V.AccessLevel.Public<G, K>> {
+				readonly $path: K;
+			}
 			namespace Public {
 				interface Internal<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.constant.public.internal'> = 'declaration.constant.public.internal'
-				> extends moduleVisibility.Declaration.Constant.Public.Internal<G, K> {}
-				interface Parent<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.constant.public.parent'> = 'declaration.constant.public.parent'
-				> extends moduleVisibility.Declaration.Constant.Public.Parent<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Constant.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+					readonly $path: K;
+				}
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.constant.public.restricted'> = 'declaration.constant.public.restricted'
-				> extends scopedVisibility.Declaration.Constant.Public.Restricted<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Constant.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+					readonly $path: K;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Constant.Public<G>
 					| V.Declaration.Constant.Public.Internal<G>
-					| V.Declaration.Constant.Public.Parent<G>
 					| V.Declaration.Constant.Public.Restricted<G>;
 			}
 			type Any<G extends GrammarMap> =
@@ -638,8 +710,31 @@ declare module './declaration.ts' {
 				| V.Declaration.Constant.Private<G>
 				| V.Declaration.Constant.Public<G>
 				| V.Declaration.Constant.Public.Internal<G>
-				| V.Declaration.Constant.Public.Parent<G>
 				| V.Declaration.Constant.Public.Restricted<G>;
+		}
+		interface Export<
+			G extends GrammarMap,
+			K extends gate.Under<'declaration.export'> = 'declaration.export'
+		> extends javascriptModules.Declaration.Export<G, K> {}
+		namespace Export {
+			interface Namespace<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.export.namespace'> = 'declaration.export.namespace'
+			> extends javascriptModules.Declaration.Export.Namespace<G, K> {}
+			interface Specifier<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.export.specifier'> = 'declaration.export.specifier'
+			> extends javascriptModules.Declaration.Export.Specifier<G, K> {
+				readonly typeOnly?: gate.In<
+					G,
+					features.TypeOnlyImports,
+					typeOnlyImports.Declaration.Export.Specifier<G, K>['typeOnly']
+				>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Declaration.Export<G>
+				| V.Declaration.Export.Namespace<G>
+				| V.Declaration.Export.Specifier<G>;
 		}
 		interface Extension<
 			G extends GrammarMap,
@@ -661,24 +756,18 @@ declare module './declaration.ts' {
 				ambientDeclarations.Declaration.Function<G, K>['ambient']
 			>;
 			readonly async?: gate.In<G, features.AsyncAwait, asyncAwait.Declaration.Function<G, K>['async']>;
+			readonly attributes?: gate.In<
+				G,
+				features.PythonDeclarations,
+				pythonDeclarations.Declaration.Function<G, K>['attributes']
+			>;
 			readonly bounds?: gate.In<G, features.WhereClauses, whereClauses.Declaration.Function<G, K>['bounds']>;
 			readonly const?: gate.In<
 				G,
 				features.CompileTimeEvaluation,
 				compileTimeEvaluation.Declaration.Function<G, K>['const']
 			>;
-			readonly decorators?: gate.In<
-				G,
-				features.PythonDeclarations,
-				pythonDeclarations.Declaration.Function<G, K>['decorators']
-			>;
-			readonly default?: gate.In<G, features.Specialization, specialization.Declaration.Function<G, K>['default']>;
 			readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Function<G, K>['doc']>;
-			readonly extern?: gate.In<
-				G,
-				features.ForeignFunctionInterface,
-				foreignFunctionInterface.Declaration.Function<G, K>['extern']
-			>;
 			readonly generator?: gate.In<
 				G,
 				features.GeneratorFunctions,
@@ -686,14 +775,14 @@ declare module './declaration.ts' {
 			>;
 			readonly receiver?: gate.In<
 				G,
-				features.ExplicitReceivers,
-				explicitReceivers.Declaration.Function<G, K>['receiver']
+				features.FunctionReceivers,
+				functionReceivers.Declaration.Function<G, K>['receiver']
 			>;
 			readonly results?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Function<G, K>['results']>;
 			readonly returnType?: gate.In<
 				G,
-				features.TypeAnnotations,
-				typeAnnotations.Declaration.Function<G, K>['returnType']
+				features.FunctionReturnTypes,
+				functionReturnTypes.Declaration.Function<G, K>['returnType']
 			>;
 			readonly trailingExpression?: gate.In<
 				G,
@@ -702,37 +791,86 @@ declare module './declaration.ts' {
 			>;
 			readonly typeParameters?: gate.In<
 				G,
-				features.ParametricPolymorphism,
-				parametricPolymorphism.Declaration.Function<G, K>['typeParameters']
+				features.GenericFunctions,
+				genericFunctions.Declaration.Function<G, K>['typeParameters']
 			>;
 			readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Function<G, K>['unsafe']>;
 		}
 		namespace Function {
+			interface Extern<
+				G extends GrammarMap,
+				K extends gate.Under<'declaration.function.extern'> = 'declaration.function.extern'
+			> extends gate.RefinedBy<V.Declaration.Function<G, K>, V.Extern<G, K>> {
+				readonly $path: K;
+			}
+			namespace Extern {
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.function.extern.private'> = 'declaration.function.extern.private'
+				> extends gate.RefinedBy<V.Declaration.Function.Extern<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.function.extern.public'> = 'declaration.function.extern.public'
+				> extends gate.RefinedBy<V.Declaration.Function.Extern<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.function.extern.public.internal'> =
+							'declaration.function.extern.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Function.Extern.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.function.extern.public.restricted'> =
+							'declaration.function.extern.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Function.Extern.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Function.Extern.Public<G>
+						| V.Declaration.Function.Extern.Public.Internal<G>
+						| V.Declaration.Function.Extern.Public.Restricted<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Function.Extern<G>
+					| V.Declaration.Function.Extern.Private<G>
+					| V.Declaration.Function.Extern.Public<G>
+					| V.Declaration.Function.Extern.Public.Internal<G>
+					| V.Declaration.Function.Extern.Public.Restricted<G>;
+			}
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.function.private'> = 'declaration.function.private'
-			> extends moduleVisibility.Declaration.Function.Private<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Function<G, K>, V.AccessLevel.Private<G, K>> {
+				readonly $path: K;
+			}
 			interface Public<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.function.public'> = 'declaration.function.public'
-			> extends moduleVisibility.Declaration.Function.Public<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Function<G, K>, V.AccessLevel.Public<G, K>> {
+				readonly $path: K;
+			}
 			namespace Public {
 				interface Internal<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.function.public.internal'> = 'declaration.function.public.internal'
-				> extends moduleVisibility.Declaration.Function.Public.Internal<G, K> {}
-				interface Parent<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.function.public.parent'> = 'declaration.function.public.parent'
-				> extends moduleVisibility.Declaration.Function.Public.Parent<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Function.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+					readonly $path: K;
+				}
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.function.public.restricted'> = 'declaration.function.public.restricted'
-				> extends scopedVisibility.Declaration.Function.Public.Restricted<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Function.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+					readonly $path: K;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Function.Public<G>
 					| V.Declaration.Function.Public.Internal<G>
-					| V.Declaration.Function.Public.Parent<G>
 					| V.Declaration.Function.Public.Restricted<G>;
 			}
 			interface Signature<
@@ -751,82 +889,150 @@ declare module './declaration.ts' {
 				>;
 				readonly receiver?: gate.In<
 					G,
-					features.ExplicitReceivers,
-					explicitReceivers.Declaration.Function.Signature<G, K>['receiver']
+					features.FunctionReceivers,
+					functionReceivers.Declaration.Function.Signature<G, K>['receiver']
 				>;
 				readonly returnType?: gate.In<
 					G,
-					features.StaticTypes,
-					staticTypes.Declaration.Function.Signature<G, K>['returnType']
+					features.FunctionReturnTypes,
+					functionReturnTypes.Declaration.Function.Signature<G, K>['returnType']
 				>;
+				readonly safe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Function.Signature<G, K>['safe']>;
 				readonly typeParameters?: gate.In<
 					G,
-					features.GenericSignatures,
-					genericSignatures.Declaration.Function.Signature<G, K>['typeParameters']
+					features.GenericFunctions,
+					genericFunctions.Declaration.Function.Signature<G, K>['typeParameters']
 				>;
 			}
 			namespace Signature {
+				interface Extern<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.function.signature.extern'> = 'declaration.function.signature.extern'
+				> extends gate.RefinedBy<V.Declaration.Function.Signature<G, K>, V.Extern<G, K>> {
+					readonly $path: K;
+				}
+				namespace Extern {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.function.signature.extern.private'> =
+							'declaration.function.signature.extern.private'
+					> extends gate.RefinedBy<V.Declaration.Function.Signature.Extern<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.function.signature.extern.public'> =
+							'declaration.function.signature.extern.public'
+					> extends gate.RefinedBy<V.Declaration.Function.Signature.Extern<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.function.signature.extern.public.internal'> =
+								'declaration.function.signature.extern.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Function.Signature.Extern.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.function.signature.extern.public.restricted'> =
+								'declaration.function.signature.extern.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Function.Signature.Extern.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Function.Signature.Extern.Public<G>
+							| V.Declaration.Function.Signature.Extern.Public.Internal<G>
+							| V.Declaration.Function.Signature.Extern.Public.Restricted<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Function.Signature.Extern<G>
+						| V.Declaration.Function.Signature.Extern.Private<G>
+						| V.Declaration.Function.Signature.Extern.Public<G>
+						| V.Declaration.Function.Signature.Extern.Public.Internal<G>
+						| V.Declaration.Function.Signature.Extern.Public.Restricted<G>;
+				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.function.signature.private'> = 'declaration.function.signature.private'
-				> extends moduleVisibility.Declaration.Function.Signature.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Function.Signature<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.function.signature.public'> = 'declaration.function.signature.public'
-				> extends moduleVisibility.Declaration.Function.Signature.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Function.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.function.signature.public.internal'> =
 							'declaration.function.signature.public.internal'
-					> extends moduleVisibility.Declaration.Function.Signature.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.function.signature.public.parent'> =
-							'declaration.function.signature.public.parent'
-					> extends moduleVisibility.Declaration.Function.Signature.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Function.Signature.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.function.signature.public.restricted'> =
 							'declaration.function.signature.public.restricted'
-					> extends scopedVisibility.Declaration.Function.Signature.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<
+						V.Declaration.Function.Signature.Public<G, K>,
+						V.AccessLevel.Public.Restricted<G, K>
+					> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Function.Signature.Public<G>
 						| V.Declaration.Function.Signature.Public.Internal<G>
-						| V.Declaration.Function.Signature.Public.Parent<G>
 						| V.Declaration.Function.Signature.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Function.Signature<G>
+					| V.Declaration.Function.Signature.Extern<G>
+					| V.Declaration.Function.Signature.Extern.Private<G>
+					| V.Declaration.Function.Signature.Extern.Public<G>
+					| V.Declaration.Function.Signature.Extern.Public.Internal<G>
+					| V.Declaration.Function.Signature.Extern.Public.Restricted<G>
 					| V.Declaration.Function.Signature.Private<G>
 					| V.Declaration.Function.Signature.Public<G>
 					| V.Declaration.Function.Signature.Public.Internal<G>
-					| V.Declaration.Function.Signature.Public.Parent<G>
 					| V.Declaration.Function.Signature.Public.Restricted<G>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Declaration.Function<G>
+				| V.Declaration.Function.Extern<G>
+				| V.Declaration.Function.Extern.Private<G>
+				| V.Declaration.Function.Extern.Public<G>
+				| V.Declaration.Function.Extern.Public.Internal<G>
+				| V.Declaration.Function.Extern.Public.Restricted<G>
 				| V.Declaration.Function.Private<G>
 				| V.Declaration.Function.Public<G>
 				| V.Declaration.Function.Public.Internal<G>
-				| V.Declaration.Function.Public.Parent<G>
 				| V.Declaration.Function.Public.Restricted<G>
 				| V.Declaration.Function.Signature<G>
+				| V.Declaration.Function.Signature.Extern<G>
+				| V.Declaration.Function.Signature.Extern.Private<G>
+				| V.Declaration.Function.Signature.Extern.Public<G>
+				| V.Declaration.Function.Signature.Extern.Public.Internal<G>
+				| V.Declaration.Function.Signature.Extern.Public.Restricted<G>
 				| V.Declaration.Function.Signature.Private<G>
 				| V.Declaration.Function.Signature.Public<G>
 				| V.Declaration.Function.Signature.Public.Internal<G>
-				| V.Declaration.Function.Signature.Public.Parent<G>
 				| V.Declaration.Function.Signature.Public.Restricted<G>;
 		}
-		type FunctionExpression<G extends GrammarMap> = gate.In<
-			G,
-			features.JavaScriptExpressions,
-			V.Expression.Function<G>
-		>;
+		type FunctionExpression<G extends GrammarMap> = gate.In<G, features.FunctionExpressions, V.Expression.Function<G>>;
 		interface Import<
 			G extends GrammarMap,
 			K extends gate.Under<'declaration.import'> = 'declaration.import'
-		> extends modules.Declaration.Import<G, K> {}
+		> extends importBindings.Declaration.Import<G, K> {}
 		namespace Import {
 			interface Alias<
 				G extends GrammarMap,
@@ -861,31 +1067,33 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.import.package.private'> = 'declaration.import.package.private'
-				> extends moduleVisibility.Declaration.Import.Package.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Import.Package<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.import.package.public'> = 'declaration.import.package.public'
-				> extends moduleVisibility.Declaration.Import.Package.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Import.Package<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.import.package.public.internal'> =
 							'declaration.import.package.public.internal'
-					> extends moduleVisibility.Declaration.Import.Package.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.import.package.public.parent'> =
-							'declaration.import.package.public.parent'
-					> extends moduleVisibility.Declaration.Import.Package.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Import.Package.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.import.package.public.restricted'> =
 							'declaration.import.package.public.restricted'
-					> extends scopedVisibility.Declaration.Import.Package.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Import.Package.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Import.Package.Public<G>
 						| V.Declaration.Import.Package.Public.Internal<G>
-						| V.Declaration.Import.Package.Public.Parent<G>
 						| V.Declaration.Import.Package.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -893,7 +1101,6 @@ declare module './declaration.ts' {
 					| V.Declaration.Import.Package.Private<G>
 					| V.Declaration.Import.Package.Public<G>
 					| V.Declaration.Import.Package.Public.Internal<G>
-					| V.Declaration.Import.Package.Public.Parent<G>
 					| V.Declaration.Import.Package.Public.Restricted<G>;
 			}
 			interface Specifier<
@@ -917,7 +1124,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Import.Package.Private<G>
 				| V.Declaration.Import.Package.Public<G>
 				| V.Declaration.Import.Package.Public.Internal<G>
-				| V.Declaration.Import.Package.Public.Parent<G>
 				| V.Declaration.Import.Package.Public.Restricted<G>
 				| V.Declaration.Import.Specifier<G>;
 		}
@@ -960,11 +1166,6 @@ declare module './declaration.ts' {
 						features.ComputedKeys,
 						computedKeys.Declaration.Member.Accessor.Getter<G, K>['computed']
 					>;
-					readonly decorators?: gate.In<
-						G,
-						features.PythonDeclarations,
-						pythonDeclarations.Declaration.Member.Accessor.Getter<G, K>['decorators']
-					>;
 					readonly doc?: gate.In<
 						G,
 						features.PythonDeclarations,
@@ -975,15 +1176,10 @@ declare module './declaration.ts' {
 						features.ExplicitOverrides,
 						explicitOverrides.Declaration.Member.Accessor.Getter<G, K>['override']
 					>;
-					readonly privateName?: gate.In<
-						G,
-						features.FieldEncapsulation,
-						fieldEncapsulation.Declaration.Member.Accessor.Getter<G, K>['privateName']
-					>;
 					readonly static?: gate.In<
 						G,
-						features.JavaScriptClasses,
-						javascriptClasses.Declaration.Member.Accessor.Getter<G, K>['static']
+						features.StaticProperties,
+						staticProperties.Declaration.Member.Accessor.Getter<G, K>['static']
 					>;
 					readonly type?: gate.In<
 						G,
@@ -1001,17 +1197,56 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.getter.private'> =
 							'declaration.member.accessor.getter.private'
-					> extends classVisibility.Declaration.Member.Accessor.Getter.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Getter<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.getter.private_name'> =
+							'declaration.member.accessor.getter.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Getter<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.getter.protected'> =
 							'declaration.member.accessor.getter.protected'
-					> extends classVisibility.Declaration.Member.Accessor.Getter.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Getter<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.getter.public'> =
 							'declaration.member.accessor.getter.public'
-					> extends classVisibility.Declaration.Member.Accessor.Getter.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Getter<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.public.internal'> =
+								'declaration.member.accessor.getter.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Getter.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.public.restricted'> =
+								'declaration.member.accessor.getter.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Getter.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Accessor.Getter.Public<G>
+							| V.Declaration.Member.Accessor.Getter.Public.Internal<G>
+							| V.Declaration.Member.Accessor.Getter.Public.Restricted<G>;
+					}
 					interface Signature<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.getter.signature'> =
@@ -1028,61 +1263,165 @@ declare module './declaration.ts' {
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.private'> =
 									'declaration.member.accessor.getter.signature.abstract.private'
-							> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Getter.Signature.Abstract<G, K>,
+								V.AccessLevel.Private<G, K>
+							> {
+								readonly $path: K;
+							}
 							interface Protected<
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.protected'> =
 									'declaration.member.accessor.getter.signature.abstract.protected'
-							> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Getter.Signature.Abstract<G, K>,
+								V.AccessLevel.Protected<G, K>
+							> {
+								readonly $path: K;
+							}
 							interface Public<
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.public'> =
 									'declaration.member.accessor.getter.signature.abstract.public'
-							> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Getter.Signature.Abstract<G, K>,
+								V.AccessLevel.Public<G, K>
+							> {
+								readonly $path: K;
+							}
+							namespace Public {
+								interface Internal<
+									G extends GrammarMap,
+									K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.public.internal'> =
+										'declaration.member.accessor.getter.signature.abstract.public.internal'
+								> extends gate.RefinedBy<
+									V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G, K>,
+									V.AccessLevel.Public.Internal<G, K>
+								> {
+									readonly $path: K;
+								}
+								interface Restricted<
+									G extends GrammarMap,
+									K extends gate.Under<'declaration.member.accessor.getter.signature.abstract.public.restricted'> =
+										'declaration.member.accessor.getter.signature.abstract.public.restricted'
+								> extends gate.RefinedBy<
+									V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G, K>,
+									V.AccessLevel.Public.Restricted<G, K>
+								> {
+									readonly $path: K;
+								}
+								type Any<G extends GrammarMap> =
+									| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+									| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+									| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>;
+							}
 							type Any<G extends GrammarMap> =
 								| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
 								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
-								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>;
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>;
 						}
 						interface Private<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.accessor.getter.signature.private'> =
 								'declaration.member.accessor.getter.signature.private'
-						> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Private<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Getter.Signature<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface PrivateName<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.getter.signature.private_name'> =
+								'declaration.member.accessor.getter.signature.private_name'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Getter.Signature<G, K>,
+							V.AccessLevel.PrivateName<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Protected<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.accessor.getter.signature.protected'> =
 								'declaration.member.accessor.getter.signature.protected'
-						> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Protected<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Getter.Signature<G, K>,
+							V.AccessLevel.Protected<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Public<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.accessor.getter.signature.public'> =
 								'declaration.member.accessor.getter.signature.public'
-						> extends classVisibility.Declaration.Member.Accessor.Getter.Signature.Public<G, K> {}
+						> extends gate.RefinedBy<V.Declaration.Member.Accessor.Getter.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.getter.signature.public.internal'> =
+									'declaration.member.accessor.getter.signature.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Getter.Signature.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.getter.signature.public.restricted'> =
+									'declaration.member.accessor.getter.signature.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Getter.Signature.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+								| V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Accessor.Getter.Signature<G>
 							| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
 							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
 							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>
 							| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.PrivateName<G>
 							| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
-							| V.Declaration.Member.Accessor.Getter.Signature.Public<G>;
+							| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+							| V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Accessor.Getter<G>
 						| V.Declaration.Member.Accessor.Getter.Private<G>
+						| V.Declaration.Member.Accessor.Getter.PrivateName<G>
 						| V.Declaration.Member.Accessor.Getter.Protected<G>
 						| V.Declaration.Member.Accessor.Getter.Public<G>
+						| V.Declaration.Member.Accessor.Getter.Public.Internal<G>
+						| V.Declaration.Member.Accessor.Getter.Public.Restricted<G>
 						| V.Declaration.Member.Accessor.Getter.Signature<G>
 						| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
 						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
 						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>
 						| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.PrivateName<G>
 						| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
-						| V.Declaration.Member.Accessor.Getter.Signature.Public<G>;
+						| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+						| V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>;
 				}
 				interface Setter<
 					G extends GrammarMap,
@@ -1098,11 +1437,6 @@ declare module './declaration.ts' {
 						features.ComputedKeys,
 						computedKeys.Declaration.Member.Accessor.Setter<G, K>['computed']
 					>;
-					readonly decorators?: gate.In<
-						G,
-						features.PythonDeclarations,
-						pythonDeclarations.Declaration.Member.Accessor.Setter<G, K>['decorators']
-					>;
 					readonly doc?: gate.In<
 						G,
 						features.PythonDeclarations,
@@ -1113,11 +1447,6 @@ declare module './declaration.ts' {
 						features.ExplicitOverrides,
 						explicitOverrides.Declaration.Member.Accessor.Setter<G, K>['override']
 					>;
-					readonly privateName?: gate.In<
-						G,
-						features.FieldEncapsulation,
-						fieldEncapsulation.Declaration.Member.Accessor.Setter<G, K>['privateName']
-					>;
 					readonly returnType?: gate.In<
 						G,
 						features.PythonDeclarations,
@@ -1125,8 +1454,8 @@ declare module './declaration.ts' {
 					>;
 					readonly static?: gate.In<
 						G,
-						features.JavaScriptClasses,
-						javascriptClasses.Declaration.Member.Accessor.Setter<G, K>['static']
+						features.StaticProperties,
+						staticProperties.Declaration.Member.Accessor.Setter<G, K>['static']
 					>;
 					readonly typeParameters?: gate.In<
 						G,
@@ -1139,17 +1468,56 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.setter.private'> =
 							'declaration.member.accessor.setter.private'
-					> extends classVisibility.Declaration.Member.Accessor.Setter.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Setter<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.accessor.setter.private_name'> =
+							'declaration.member.accessor.setter.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Setter<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.setter.protected'> =
 							'declaration.member.accessor.setter.protected'
-					> extends classVisibility.Declaration.Member.Accessor.Setter.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Setter<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.setter.public'> =
 							'declaration.member.accessor.setter.public'
-					> extends classVisibility.Declaration.Member.Accessor.Setter.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Accessor.Setter<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.public.internal'> =
+								'declaration.member.accessor.setter.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Setter.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.public.restricted'> =
+								'declaration.member.accessor.setter.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Setter.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Accessor.Setter.Public<G>
+							| V.Declaration.Member.Accessor.Setter.Public.Internal<G>
+							| V.Declaration.Member.Accessor.Setter.Public.Restricted<G>;
+					}
 					interface Signature<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.accessor.setter.signature'> =
@@ -1166,87 +1534,207 @@ declare module './declaration.ts' {
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.private'> =
 									'declaration.member.accessor.setter.signature.abstract.private'
-							> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Setter.Signature.Abstract<G, K>,
+								V.AccessLevel.Private<G, K>
+							> {
+								readonly $path: K;
+							}
 							interface Protected<
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.protected'> =
 									'declaration.member.accessor.setter.signature.abstract.protected'
-							> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Setter.Signature.Abstract<G, K>,
+								V.AccessLevel.Protected<G, K>
+							> {
+								readonly $path: K;
+							}
 							interface Public<
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.public'> =
 									'declaration.member.accessor.setter.signature.abstract.public'
-							> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Setter.Signature.Abstract<G, K>,
+								V.AccessLevel.Public<G, K>
+							> {
+								readonly $path: K;
+							}
+							namespace Public {
+								interface Internal<
+									G extends GrammarMap,
+									K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.public.internal'> =
+										'declaration.member.accessor.setter.signature.abstract.public.internal'
+								> extends gate.RefinedBy<
+									V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G, K>,
+									V.AccessLevel.Public.Internal<G, K>
+								> {
+									readonly $path: K;
+								}
+								interface Restricted<
+									G extends GrammarMap,
+									K extends gate.Under<'declaration.member.accessor.setter.signature.abstract.public.restricted'> =
+										'declaration.member.accessor.setter.signature.abstract.public.restricted'
+								> extends gate.RefinedBy<
+									V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G, K>,
+									V.AccessLevel.Public.Restricted<G, K>
+								> {
+									readonly $path: K;
+								}
+								type Any<G extends GrammarMap> =
+									| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+									| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+									| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>;
+							}
 							type Any<G extends GrammarMap> =
 								| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
 								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
-								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>;
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>;
 						}
 						interface Private<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.accessor.setter.signature.private'> =
 								'declaration.member.accessor.setter.signature.private'
-						> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Private<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Setter.Signature<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface PrivateName<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.accessor.setter.signature.private_name'> =
+								'declaration.member.accessor.setter.signature.private_name'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Setter.Signature<G, K>,
+							V.AccessLevel.PrivateName<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Protected<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.accessor.setter.signature.protected'> =
 								'declaration.member.accessor.setter.signature.protected'
-						> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Protected<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Accessor.Setter.Signature<G, K>,
+							V.AccessLevel.Protected<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Public<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.accessor.setter.signature.public'> =
 								'declaration.member.accessor.setter.signature.public'
-						> extends classVisibility.Declaration.Member.Accessor.Setter.Signature.Public<G, K> {}
+						> extends gate.RefinedBy<V.Declaration.Member.Accessor.Setter.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.setter.signature.public.internal'> =
+									'declaration.member.accessor.setter.signature.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Setter.Signature.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.accessor.setter.signature.public.restricted'> =
+									'declaration.member.accessor.setter.signature.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Accessor.Setter.Signature.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+								| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Accessor.Setter.Signature<G>
 							| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
 							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
 							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>
 							| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.PrivateName<G>
 							| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
-							| V.Declaration.Member.Accessor.Setter.Signature.Public<G>;
+							| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+							| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Accessor.Setter<G>
 						| V.Declaration.Member.Accessor.Setter.Private<G>
+						| V.Declaration.Member.Accessor.Setter.PrivateName<G>
 						| V.Declaration.Member.Accessor.Setter.Protected<G>
 						| V.Declaration.Member.Accessor.Setter.Public<G>
+						| V.Declaration.Member.Accessor.Setter.Public.Internal<G>
+						| V.Declaration.Member.Accessor.Setter.Public.Restricted<G>
 						| V.Declaration.Member.Accessor.Setter.Signature<G>
 						| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
 						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
 						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>
 						| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.PrivateName<G>
 						| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
-						| V.Declaration.Member.Accessor.Setter.Signature.Public<G>;
+						| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+						| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Accessor.Getter<G>
 					| V.Declaration.Member.Accessor.Getter.Private<G>
+					| V.Declaration.Member.Accessor.Getter.PrivateName<G>
 					| V.Declaration.Member.Accessor.Getter.Protected<G>
 					| V.Declaration.Member.Accessor.Getter.Public<G>
+					| V.Declaration.Member.Accessor.Getter.Public.Internal<G>
+					| V.Declaration.Member.Accessor.Getter.Public.Restricted<G>
 					| V.Declaration.Member.Accessor.Getter.Signature<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.PrivateName<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
 					| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+					| V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>
 					| V.Declaration.Member.Accessor.Setter<G>
 					| V.Declaration.Member.Accessor.Setter.Private<G>
+					| V.Declaration.Member.Accessor.Setter.PrivateName<G>
 					| V.Declaration.Member.Accessor.Setter.Protected<G>
 					| V.Declaration.Member.Accessor.Setter.Public<G>
+					| V.Declaration.Member.Accessor.Setter.Public.Internal<G>
+					| V.Declaration.Member.Accessor.Setter.Public.Restricted<G>
 					| V.Declaration.Member.Accessor.Setter.Signature<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.PrivateName<G>
 					| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
-					| V.Declaration.Member.Accessor.Setter.Signature.Public<G>;
+					| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+					| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>;
 			}
 			type AnyWithStatement<G extends GrammarMap> = executableClassBodies.Declaration.Member.AnyWithStatement<G>;
 			type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute<G>>;
@@ -1264,11 +1752,6 @@ declare module './declaration.ts' {
 					G,
 					features.ClassAttributes,
 					classAttributes.Declaration.Member.Constructor<G, K>['attributes']
-				>;
-				readonly decorators?: gate.In<
-					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Member.Constructor<G, K>['decorators']
 				>;
 				readonly doc?: gate.In<
 					G,
@@ -1311,44 +1794,177 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.constructor.compact.private'> =
 							'declaration.member.constructor.compact.private'
-					> extends javaDeclarations.Declaration.Member.Constructor.Compact.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Compact<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.constructor.compact.protected'> =
 							'declaration.member.constructor.compact.protected'
-					> extends javaDeclarations.Declaration.Member.Constructor.Compact.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Compact<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.constructor.compact.public'> =
 							'declaration.member.constructor.compact.public'
-					> extends javaDeclarations.Declaration.Member.Constructor.Compact.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Compact<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.constructor.compact.public.internal'> =
+								'declaration.member.constructor.compact.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Constructor.Compact.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.constructor.compact.public.restricted'> =
+								'declaration.member.constructor.compact.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Constructor.Compact.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Constructor.Compact.Public<G>
+							| V.Declaration.Member.Constructor.Compact.Public.Internal<G>
+							| V.Declaration.Member.Constructor.Compact.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Constructor.Compact<G>
 						| V.Declaration.Member.Constructor.Compact.Private<G>
 						| V.Declaration.Member.Constructor.Compact.Protected<G>
-						| V.Declaration.Member.Constructor.Compact.Public<G>;
+						| V.Declaration.Member.Constructor.Compact.Public<G>
+						| V.Declaration.Member.Constructor.Compact.Public.Internal<G>
+						| V.Declaration.Member.Constructor.Compact.Public.Restricted<G>;
 				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.constructor.private'> = 'declaration.member.constructor.private'
-				> extends classVisibility.Declaration.Member.Constructor.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Constructor<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.constructor.protected'> = 'declaration.member.constructor.protected'
-				> extends classVisibility.Declaration.Member.Constructor.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Constructor<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.constructor.public'> = 'declaration.member.constructor.public'
-				> extends classVisibility.Declaration.Member.Constructor.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Constructor<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.public.internal'> =
+							'declaration.member.constructor.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.public.restricted'> =
+							'declaration.member.constructor.public.restricted'
+					> extends gate.RefinedBy<
+						V.Declaration.Member.Constructor.Public<G, K>,
+						V.AccessLevel.Public.Restricted<G, K>
+					> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Constructor.Public<G>
+						| V.Declaration.Member.Constructor.Public.Internal<G>
+						| V.Declaration.Member.Constructor.Public.Restricted<G>;
+				}
+				interface Signature<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.constructor.signature'> = 'declaration.member.constructor.signature'
+				> extends constructorSignatures.Declaration.Member.Constructor.Signature<G, K> {}
+				namespace Signature {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.signature.private'> =
+							'declaration.member.constructor.signature.private'
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Signature<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.signature.protected'> =
+							'declaration.member.constructor.signature.protected'
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Signature<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.constructor.signature.public'> =
+							'declaration.member.constructor.signature.public'
+					> extends gate.RefinedBy<V.Declaration.Member.Constructor.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.constructor.signature.public.internal'> =
+								'declaration.member.constructor.signature.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Constructor.Signature.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.constructor.signature.public.restricted'> =
+								'declaration.member.constructor.signature.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Constructor.Signature.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Constructor.Signature.Public<G>
+							| V.Declaration.Member.Constructor.Signature.Public.Internal<G>
+							| V.Declaration.Member.Constructor.Signature.Public.Restricted<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Constructor.Signature<G>
+						| V.Declaration.Member.Constructor.Signature.Private<G>
+						| V.Declaration.Member.Constructor.Signature.Protected<G>
+						| V.Declaration.Member.Constructor.Signature.Public<G>
+						| V.Declaration.Member.Constructor.Signature.Public.Internal<G>
+						| V.Declaration.Member.Constructor.Signature.Public.Restricted<G>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Constructor<G>
 					| V.Declaration.Member.Constructor.Compact<G>
 					| V.Declaration.Member.Constructor.Compact.Private<G>
 					| V.Declaration.Member.Constructor.Compact.Protected<G>
 					| V.Declaration.Member.Constructor.Compact.Public<G>
+					| V.Declaration.Member.Constructor.Compact.Public.Internal<G>
+					| V.Declaration.Member.Constructor.Compact.Public.Restricted<G>
 					| V.Declaration.Member.Constructor.Private<G>
 					| V.Declaration.Member.Constructor.Protected<G>
-					| V.Declaration.Member.Constructor.Public<G>;
+					| V.Declaration.Member.Constructor.Public<G>
+					| V.Declaration.Member.Constructor.Public.Internal<G>
+					| V.Declaration.Member.Constructor.Public.Restricted<G>
+					| V.Declaration.Member.Constructor.Signature<G>
+					| V.Declaration.Member.Constructor.Signature.Private<G>
+					| V.Declaration.Member.Constructor.Signature.Protected<G>
+					| V.Declaration.Member.Constructor.Signature.Public<G>
+					| V.Declaration.Member.Constructor.Signature.Public.Internal<G>
+					| V.Declaration.Member.Constructor.Signature.Public.Restricted<G>;
 			}
 			interface EnumMember<
 				G extends GrammarMap,
@@ -1374,31 +1990,36 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.enum_member.private'> = 'declaration.member.enum_member.private'
-				> extends moduleVisibility.Declaration.Member.EnumMember.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.EnumMember<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.enum_member.public'> = 'declaration.member.enum_member.public'
-				> extends moduleVisibility.Declaration.Member.EnumMember.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.EnumMember<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.public.internal'> =
 							'declaration.member.enum_member.public.internal'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.enum_member.public.parent'> =
-							'declaration.member.enum_member.public.parent'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.EnumMember.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.public.restricted'> =
 							'declaration.member.enum_member.public.restricted'
-					> extends scopedVisibility.Declaration.Member.EnumMember.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<
+						V.Declaration.Member.EnumMember.Public<G, K>,
+						V.AccessLevel.Public.Restricted<G, K>
+					> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.EnumMember.Public<G>
 						| V.Declaration.Member.EnumMember.Public.Internal<G>
-						| V.Declaration.Member.EnumMember.Public.Parent<G>
 						| V.Declaration.Member.EnumMember.Public.Restricted<G>;
 				}
 				interface Struct<
@@ -1410,32 +2031,40 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.struct.private'> =
 							'declaration.member.enum_member.struct.private'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Struct.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.EnumMember.Struct<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.struct.public'> =
 							'declaration.member.enum_member.struct.public'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Struct.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.EnumMember.Struct<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.enum_member.struct.public.internal'> =
 								'declaration.member.enum_member.struct.public.internal'
-						> extends moduleVisibility.Declaration.Member.EnumMember.Struct.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.enum_member.struct.public.parent'> =
-								'declaration.member.enum_member.struct.public.parent'
-						> extends moduleVisibility.Declaration.Member.EnumMember.Struct.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.EnumMember.Struct.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.enum_member.struct.public.restricted'> =
 								'declaration.member.enum_member.struct.public.restricted'
-						> extends scopedVisibility.Declaration.Member.EnumMember.Struct.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.EnumMember.Struct.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.EnumMember.Struct.Public<G>
 							| V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
-							| V.Declaration.Member.EnumMember.Struct.Public.Parent<G>
 							| V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
@@ -1443,7 +2072,6 @@ declare module './declaration.ts' {
 						| V.Declaration.Member.EnumMember.Struct.Private<G>
 						| V.Declaration.Member.EnumMember.Struct.Public<G>
 						| V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
-						| V.Declaration.Member.EnumMember.Struct.Public.Parent<G>
 						| V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>;
 				}
 				interface Tuple<
@@ -1455,32 +2083,40 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.tuple.private'> =
 							'declaration.member.enum_member.tuple.private'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Tuple.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.EnumMember.Tuple<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.enum_member.tuple.public'> =
 							'declaration.member.enum_member.tuple.public'
-					> extends moduleVisibility.Declaration.Member.EnumMember.Tuple.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.EnumMember.Tuple<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.enum_member.tuple.public.internal'> =
 								'declaration.member.enum_member.tuple.public.internal'
-						> extends moduleVisibility.Declaration.Member.EnumMember.Tuple.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.enum_member.tuple.public.parent'> =
-								'declaration.member.enum_member.tuple.public.parent'
-						> extends moduleVisibility.Declaration.Member.EnumMember.Tuple.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.EnumMember.Tuple.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.enum_member.tuple.public.restricted'> =
 								'declaration.member.enum_member.tuple.public.restricted'
-						> extends scopedVisibility.Declaration.Member.EnumMember.Tuple.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.EnumMember.Tuple.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.EnumMember.Tuple.Public<G>
 							| V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
-							| V.Declaration.Member.EnumMember.Tuple.Public.Parent<G>
 							| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
@@ -1488,7 +2124,6 @@ declare module './declaration.ts' {
 						| V.Declaration.Member.EnumMember.Tuple.Private<G>
 						| V.Declaration.Member.EnumMember.Tuple.Public<G>
 						| V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
-						| V.Declaration.Member.EnumMember.Tuple.Public.Parent<G>
 						| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -1496,19 +2131,16 @@ declare module './declaration.ts' {
 					| V.Declaration.Member.EnumMember.Private<G>
 					| V.Declaration.Member.EnumMember.Public<G>
 					| V.Declaration.Member.EnumMember.Public.Internal<G>
-					| V.Declaration.Member.EnumMember.Public.Parent<G>
 					| V.Declaration.Member.EnumMember.Public.Restricted<G>
 					| V.Declaration.Member.EnumMember.Struct<G>
 					| V.Declaration.Member.EnumMember.Struct.Private<G>
 					| V.Declaration.Member.EnumMember.Struct.Public<G>
 					| V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
-					| V.Declaration.Member.EnumMember.Struct.Public.Parent<G>
 					| V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>
 					| V.Declaration.Member.EnumMember.Tuple<G>
 					| V.Declaration.Member.EnumMember.Tuple.Private<G>
 					| V.Declaration.Member.EnumMember.Tuple.Public<G>
 					| V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
-					| V.Declaration.Member.EnumMember.Tuple.Public.Parent<G>
 					| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>;
 			}
 			interface Field<
@@ -1517,8 +2149,8 @@ declare module './declaration.ts' {
 			> extends fieldsAndModifiers.Declaration.Member.Field<G, K> {
 				readonly abstract?: gate.In<
 					G,
-					features.AbstractClasses,
-					abstractClasses.Declaration.Member.Field<G, K>['abstract']
+					features.TypeScriptDeclarations,
+					typescriptDeclarations.Declaration.Member.Field<G, K>['abstract']
 				>;
 				readonly ambient?: gate.In<
 					G,
@@ -1542,21 +2174,12 @@ declare module './declaration.ts' {
 					features.MemberOverrides,
 					memberOverrides.Declaration.Member.Field<G, K>['override']
 				>;
-				readonly privateName?: gate.In<
-					G,
-					features.FieldEncapsulation,
-					fieldEncapsulation.Declaration.Member.Field<G, K>['privateName']
-				>;
 				readonly readonly?: gate.In<
 					G,
 					features.ReadonlyMembers,
 					readonlyMembers.Declaration.Member.Field<G, K>['readonly']
 				>;
-				readonly static?: gate.In<
-					G,
-					features.JavaScriptClasses,
-					javascriptClasses.Declaration.Member.Field<G, K>['static']
-				>;
+				readonly static?: gate.In<G, features.StaticMembers, staticMembers.Declaration.Member.Field<G, K>['static']>;
 				readonly tag?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Member.Field<G, K>['tag']>;
 				readonly transient?: gate.In<
 					G,
@@ -1566,8 +2189,8 @@ declare module './declaration.ts' {
 				readonly type?: gate.In<G, features.StaticTypes, staticTypes.Declaration.Member.Field<G, K>['type']>;
 				readonly value?: gate.In<
 					G,
-					features.JavaScriptBindings,
-					javascriptBindings.Declaration.Member.Field<G, K>['value']
+					features.JavaScriptClasses,
+					javascriptClasses.Declaration.Member.Field<G, K>['value']
 				>;
 				readonly volatile?: gate.In<
 					G,
@@ -1585,22 +2208,64 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.definite.private'> =
 							'declaration.member.field.definite.private'
-					> extends classVisibility.Declaration.Member.Field.Definite.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.definite.private_name'> =
+							'declaration.member.field.definite.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.definite.protected'> =
 							'declaration.member.field.definite.protected'
-					> extends classVisibility.Declaration.Member.Field.Definite.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.definite.public'> =
 							'declaration.member.field.definite.public'
-					> extends classVisibility.Declaration.Member.Field.Definite.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Definite<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.field.definite.public.internal'> =
+								'declaration.member.field.definite.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Field.Definite.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.field.definite.public.restricted'> =
+								'declaration.member.field.definite.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Field.Definite.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Field.Definite.Public<G>
+							| V.Declaration.Member.Field.Definite.Public.Internal<G>
+							| V.Declaration.Member.Field.Definite.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Field.Definite<G>
 						| V.Declaration.Member.Field.Definite.Private<G>
+						| V.Declaration.Member.Field.Definite.PrivateName<G>
 						| V.Declaration.Member.Field.Definite.Protected<G>
-						| V.Declaration.Member.Field.Definite.Public<G>;
+						| V.Declaration.Member.Field.Definite.Public<G>
+						| V.Declaration.Member.Field.Definite.Public.Internal<G>
+						| V.Declaration.Member.Field.Definite.Public.Restricted<G>;
 				}
 				interface Optional<
 					G extends GrammarMap,
@@ -1611,54 +2276,107 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.optional.private'> =
 							'declaration.member.field.optional.private'
-					> extends classVisibility.Declaration.Member.Field.Optional.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.optional.private_name'> =
+							'declaration.member.field.optional.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.optional.protected'> =
 							'declaration.member.field.optional.protected'
-					> extends classVisibility.Declaration.Member.Field.Optional.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.optional.public'> =
 							'declaration.member.field.optional.public'
-					> extends classVisibility.Declaration.Member.Field.Optional.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Optional<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.field.optional.public.internal'> =
+								'declaration.member.field.optional.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Field.Optional.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.field.optional.public.restricted'> =
+								'declaration.member.field.optional.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Field.Optional.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Field.Optional.Public<G>
+							| V.Declaration.Member.Field.Optional.Public.Internal<G>
+							| V.Declaration.Member.Field.Optional.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Field.Optional<G>
 						| V.Declaration.Member.Field.Optional.Private<G>
+						| V.Declaration.Member.Field.Optional.PrivateName<G>
 						| V.Declaration.Member.Field.Optional.Protected<G>
-						| V.Declaration.Member.Field.Optional.Public<G>;
+						| V.Declaration.Member.Field.Optional.Public<G>
+						| V.Declaration.Member.Field.Optional.Public.Internal<G>
+						| V.Declaration.Member.Field.Optional.Public.Restricted<G>;
 				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.private'> = 'declaration.member.field.private'
-				> extends visibility.Declaration.Member.Field.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Field<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
+				interface PrivateName<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.field.private_name'> = 'declaration.member.field.private_name'
+				> extends gate.RefinedBy<V.Declaration.Member.Field<G, K>, V.AccessLevel.PrivateName<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.protected'> = 'declaration.member.field.protected'
-				> extends classVisibility.Declaration.Member.Field.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Field<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.field.public'> = 'declaration.member.field.public'
-				> extends visibility.Declaration.Member.Field.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Field<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.public.internal'> =
 							'declaration.member.field.public.internal'
-					> extends moduleVisibility.Declaration.Member.Field.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.field.public.parent'> = 'declaration.member.field.public.parent'
-					> extends moduleVisibility.Declaration.Member.Field.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.public.restricted'> =
 							'declaration.member.field.public.restricted'
-					> extends scopedVisibility.Declaration.Member.Field.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Field.Public<G>
 						| V.Declaration.Member.Field.Public.Internal<G>
-						| V.Declaration.Member.Field.Public.Parent<G>
 						| V.Declaration.Member.Field.Public.Restricted<G>;
 				}
 				interface Signature<
@@ -1682,8 +2400,8 @@ declare module './declaration.ts' {
 					>;
 					readonly static?: gate.In<
 						G,
-						features.JavaScriptClasses,
-						javascriptClasses.Declaration.Member.Field.Signature<G, K>['static']
+						features.StaticProperties,
+						staticProperties.Declaration.Member.Field.Signature<G, K>['static']
 					>;
 					readonly type?: gate.In<
 						G,
@@ -1696,43 +2414,94 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.signature.private'> =
 							'declaration.member.field.signature.private'
-					> extends classVisibility.Declaration.Member.Field.Signature.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Signature<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.field.signature.private_name'> =
+							'declaration.member.field.signature.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Signature<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.signature.protected'> =
 							'declaration.member.field.signature.protected'
-					> extends classVisibility.Declaration.Member.Field.Signature.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Signature<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.field.signature.public'> =
 							'declaration.member.field.signature.public'
-					> extends classVisibility.Declaration.Member.Field.Signature.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Field.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.field.signature.public.internal'> =
+								'declaration.member.field.signature.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Field.Signature.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.field.signature.public.restricted'> =
+								'declaration.member.field.signature.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Field.Signature.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Field.Signature.Public<G>
+							| V.Declaration.Member.Field.Signature.Public.Internal<G>
+							| V.Declaration.Member.Field.Signature.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Field.Signature<G>
 						| V.Declaration.Member.Field.Signature.Private<G>
+						| V.Declaration.Member.Field.Signature.PrivateName<G>
 						| V.Declaration.Member.Field.Signature.Protected<G>
-						| V.Declaration.Member.Field.Signature.Public<G>;
+						| V.Declaration.Member.Field.Signature.Public<G>
+						| V.Declaration.Member.Field.Signature.Public.Internal<G>
+						| V.Declaration.Member.Field.Signature.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Field<G>
 					| V.Declaration.Member.Field.Definite<G>
 					| V.Declaration.Member.Field.Definite.Private<G>
+					| V.Declaration.Member.Field.Definite.PrivateName<G>
 					| V.Declaration.Member.Field.Definite.Protected<G>
 					| V.Declaration.Member.Field.Definite.Public<G>
+					| V.Declaration.Member.Field.Definite.Public.Internal<G>
+					| V.Declaration.Member.Field.Definite.Public.Restricted<G>
 					| V.Declaration.Member.Field.Optional<G>
 					| V.Declaration.Member.Field.Optional.Private<G>
+					| V.Declaration.Member.Field.Optional.PrivateName<G>
 					| V.Declaration.Member.Field.Optional.Protected<G>
 					| V.Declaration.Member.Field.Optional.Public<G>
+					| V.Declaration.Member.Field.Optional.Public.Internal<G>
+					| V.Declaration.Member.Field.Optional.Public.Restricted<G>
 					| V.Declaration.Member.Field.Private<G>
+					| V.Declaration.Member.Field.PrivateName<G>
 					| V.Declaration.Member.Field.Protected<G>
 					| V.Declaration.Member.Field.Public<G>
 					| V.Declaration.Member.Field.Public.Internal<G>
-					| V.Declaration.Member.Field.Public.Parent<G>
 					| V.Declaration.Member.Field.Public.Restricted<G>
 					| V.Declaration.Member.Field.Signature<G>
 					| V.Declaration.Member.Field.Signature.Private<G>
+					| V.Declaration.Member.Field.Signature.PrivateName<G>
 					| V.Declaration.Member.Field.Signature.Protected<G>
-					| V.Declaration.Member.Field.Signature.Public<G>;
+					| V.Declaration.Member.Field.Signature.Public<G>
+					| V.Declaration.Member.Field.Signature.Public.Internal<G>
+					| V.Declaration.Member.Field.Signature.Public.Restricted<G>;
 			}
 			type Macro<G extends GrammarMap> = gate.In<G, features.SyntacticMetaprogramming, V.Expression.Call.Macro<G>>;
 			interface Method<
@@ -1752,20 +2521,20 @@ declare module './declaration.ts' {
 					features.CompileTimeEvaluation,
 					compileTimeEvaluation.Declaration.Member.Method<G, K>['const']
 				>;
-				readonly decorators?: gate.In<
+				readonly default?: gate.In<
 					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Member.Method<G, K>['decorators']
+					features.Specialization,
+					specialization.Declaration.Member.Method<G, K>['default']
 				>;
 				readonly dimensions?: gate.In<
 					G,
 					features.ArrayDimensions,
 					arrayDimensions.Declaration.Member.Method<G, K>['dimensions']
 				>;
-				readonly extern?: gate.In<
+				readonly doc?: gate.In<
 					G,
-					features.ForeignFunctionInterface,
-					foreignFunctionInterface.Declaration.Member.Method<G, K>['extern']
+					features.PythonDeclarations,
+					pythonDeclarations.Declaration.Member.Method<G, K>['doc']
 				>;
 				readonly final?: gate.In<G, features.FinalClasses, finalClasses.Declaration.Member.Method<G, K>['final']>;
 				readonly generator?: gate.In<
@@ -1783,15 +2552,10 @@ declare module './declaration.ts' {
 					features.ExplicitOverrides,
 					explicitOverrides.Declaration.Member.Method<G, K>['override']
 				>;
-				readonly privateName?: gate.In<
-					G,
-					features.Encapsulation,
-					encapsulation.Declaration.Member.Method<G, K>['privateName']
-				>;
 				readonly readonly?: gate.In<
 					G,
-					features.ReadonlyMembers,
-					readonlyMembers.Declaration.Member.Method<G, K>['readonly']
+					features.ReadonlyMethods,
+					readonlyMethods.Declaration.Member.Method<G, K>['readonly']
 				>;
 				readonly receiver?: gate.In<
 					G,
@@ -1805,8 +2569,8 @@ declare module './declaration.ts' {
 				>;
 				readonly returnType?: gate.In<
 					G,
-					features.TypeAnnotations,
-					typeAnnotations.Declaration.Member.Method<G, K>['returnType']
+					features.MethodReturnTypes,
+					methodReturnTypes.Declaration.Member.Method<G, K>['returnType']
 				>;
 				readonly split?: gate.In<
 					G,
@@ -1845,37 +2609,179 @@ declare module './declaration.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.class'> = 'declaration.member.method.class'
 				> extends pythonDeclarations.Declaration.Member.Method.Class<G, K> {}
+				namespace Class {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.class.private'> = 'declaration.member.method.class.private'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Class<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.class.private_name'> =
+							'declaration.member.method.class.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Class<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.class.protected'> =
+							'declaration.member.method.class.protected'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Class<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.class.public'> = 'declaration.member.method.class.public'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Class<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.class.public.internal'> =
+								'declaration.member.method.class.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Class.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.class.public.restricted'> =
+								'declaration.member.method.class.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Class.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Method.Class.Public<G>
+							| V.Declaration.Member.Method.Class.Public.Internal<G>
+							| V.Declaration.Member.Method.Class.Public.Restricted<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Method.Class<G>
+						| V.Declaration.Member.Method.Class.Private<G>
+						| V.Declaration.Member.Method.Class.PrivateName<G>
+						| V.Declaration.Member.Method.Class.Protected<G>
+						| V.Declaration.Member.Method.Class.Public<G>
+						| V.Declaration.Member.Method.Class.Public.Internal<G>
+						| V.Declaration.Member.Method.Class.Public.Restricted<G>;
+				}
+				interface Extern<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.method.extern'> = 'declaration.member.method.extern'
+				> extends gate.RefinedBy<V.Declaration.Member.Method<G, K>, V.Extern<G, K>> {
+					readonly $path: K;
+				}
+				namespace Extern {
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.extern.private'> =
+							'declaration.member.method.extern.private'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Extern<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.extern.private_name'> =
+							'declaration.member.method.extern.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Extern<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.extern.protected'> =
+							'declaration.member.method.extern.protected'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Extern<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.extern.public'> = 'declaration.member.method.extern.public'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Extern<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.extern.public.internal'> =
+								'declaration.member.method.extern.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Extern.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.extern.public.restricted'> =
+								'declaration.member.method.extern.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Extern.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Method.Extern.Public<G>
+							| V.Declaration.Member.Method.Extern.Public.Internal<G>
+							| V.Declaration.Member.Method.Extern.Public.Restricted<G>;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Method.Extern<G>
+						| V.Declaration.Member.Method.Extern.Private<G>
+						| V.Declaration.Member.Method.Extern.PrivateName<G>
+						| V.Declaration.Member.Method.Extern.Protected<G>
+						| V.Declaration.Member.Method.Extern.Public<G>
+						| V.Declaration.Member.Method.Extern.Public.Internal<G>
+						| V.Declaration.Member.Method.Extern.Public.Restricted<G>;
+				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.private'> = 'declaration.member.method.private'
-				> extends visibility.Declaration.Member.Method.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Method<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
+				interface PrivateName<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.method.private_name'> = 'declaration.member.method.private_name'
+				> extends gate.RefinedBy<V.Declaration.Member.Method<G, K>, V.AccessLevel.PrivateName<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.protected'> = 'declaration.member.method.protected'
-				> extends classVisibility.Declaration.Member.Method.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Method<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.public'> = 'declaration.member.method.public'
-				> extends visibility.Declaration.Member.Method.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Method<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.public.internal'> =
 							'declaration.member.method.public.internal'
-					> extends moduleVisibility.Declaration.Member.Method.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.member.method.public.parent'> = 'declaration.member.method.public.parent'
-					> extends moduleVisibility.Declaration.Member.Method.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.public.restricted'> =
 							'declaration.member.method.public.restricted'
-					> extends scopedVisibility.Declaration.Member.Method.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Method.Public<G>
 						| V.Declaration.Member.Method.Public.Internal<G>
-						| V.Declaration.Member.Method.Public.Parent<G>
 						| V.Declaration.Member.Method.Public.Restricted<G>;
 				}
 				interface Signature<
@@ -1909,8 +2815,8 @@ declare module './declaration.ts' {
 					>;
 					readonly readonly?: gate.In<
 						G,
-						features.ReadonlyMembers,
-						readonlyMembers.Declaration.Member.Method.Signature<G, K>['readonly']
+						features.ReadonlyMethods,
+						readonlyMethods.Declaration.Member.Method.Signature<G, K>['readonly']
 					>;
 					readonly receiver?: gate.In<
 						G,
@@ -1919,9 +2825,10 @@ declare module './declaration.ts' {
 					>;
 					readonly returnType?: gate.In<
 						G,
-						features.StaticTypes,
-						staticTypes.Declaration.Member.Method.Signature<G, K>['returnType']
+						features.MethodReturnTypes,
+						methodReturnTypes.Declaration.Member.Method.Signature<G, K>['returnType']
 					>;
+					readonly safe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Member.Method.Signature<G, K>['safe']>;
 					readonly typeParameters?: gate.In<
 						G,
 						features.GenericSignatures,
@@ -1946,13 +2853,13 @@ declare module './declaration.ts' {
 						>;
 						readonly returnType?: gate.In<
 							G,
-							features.TypeAlgebra,
-							typeAlgebra.Declaration.Member.Method.Signature.Abstract<G, K>['returnType']
+							features.MethodReturnTypes,
+							methodReturnTypes.Declaration.Member.Method.Signature.Abstract<G, K>['returnType']
 						>;
 						readonly typeParameters?: gate.In<
 							G,
-							features.GenericExpressions,
-							genericExpressions.Declaration.Member.Method.Signature.Abstract<G, K>['typeParameters']
+							features.GenericSignatures,
+							genericSignatures.Declaration.Member.Method.Signature.Abstract<G, K>['typeParameters']
 						>;
 					}
 					namespace Abstract {
@@ -1960,110 +2867,357 @@ declare module './declaration.ts' {
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.abstract.private'> =
 								'declaration.member.method.signature.abstract.private'
-						> extends classVisibility.Declaration.Member.Method.Signature.Abstract.Private<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Abstract<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Protected<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.abstract.protected'> =
 								'declaration.member.method.signature.abstract.protected'
-						> extends classVisibility.Declaration.Member.Method.Signature.Abstract.Protected<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Abstract<G, K>,
+							V.AccessLevel.Protected<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Public<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.abstract.public'> =
 								'declaration.member.method.signature.abstract.public'
-						> extends classVisibility.Declaration.Member.Method.Signature.Abstract.Public<G, K> {}
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Signature.Abstract<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.abstract.public.internal'> =
+									'declaration.member.method.signature.abstract.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Abstract.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.abstract.public.restricted'> =
+									'declaration.member.method.signature.abstract.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Abstract.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Method.Signature.Abstract.Public<G>
+								| V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+								| V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Method.Signature.Abstract<G>
 							| V.Declaration.Member.Method.Signature.Abstract.Private<G>
 							| V.Declaration.Member.Method.Signature.Abstract.Protected<G>
-							| V.Declaration.Member.Method.Signature.Abstract.Public<G>;
+							| V.Declaration.Member.Method.Signature.Abstract.Public<G>
+							| V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+							| V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>;
+					}
+					interface Extern<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.signature.extern'> =
+							'declaration.member.method.signature.extern'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Signature<G, K>, V.Extern<G, K>> {
+						readonly $path: K;
+					}
+					namespace Extern {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.extern.private'> =
+								'declaration.member.method.signature.extern.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Signature.Extern<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface PrivateName<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.extern.private_name'> =
+								'declaration.member.method.signature.extern.private_name'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Extern<G, K>,
+							V.AccessLevel.PrivateName<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Protected<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.extern.protected'> =
+								'declaration.member.method.signature.extern.protected'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Extern<G, K>,
+							V.AccessLevel.Protected<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.extern.public'> =
+								'declaration.member.method.signature.extern.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Signature.Extern<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.extern.public.internal'> =
+									'declaration.member.method.signature.extern.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Extern.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.extern.public.restricted'> =
+									'declaration.member.method.signature.extern.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Extern.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Method.Signature.Extern.Public<G>
+								| V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+								| V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Method.Signature.Extern<G>
+							| V.Declaration.Member.Method.Signature.Extern.Private<G>
+							| V.Declaration.Member.Method.Signature.Extern.PrivateName<G>
+							| V.Declaration.Member.Method.Signature.Extern.Protected<G>
+							| V.Declaration.Member.Method.Signature.Extern.Public<G>
+							| V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+							| V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>;
 					}
 					interface Private<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.signature.private'> =
 							'declaration.member.method.signature.private'
-					> extends visibility.Declaration.Member.Method.Signature.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Signature<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.signature.private_name'> =
+							'declaration.member.method.signature.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Signature<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.signature.protected'> =
 							'declaration.member.method.signature.protected'
-					> extends classVisibility.Declaration.Member.Method.Signature.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Signature<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.signature.public'> =
 							'declaration.member.method.signature.public'
-					> extends visibility.Declaration.Member.Method.Signature.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.public.internal'> =
 								'declaration.member.method.signature.public.internal'
-						> extends moduleVisibility.Declaration.Member.Method.Signature.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.method.signature.public.parent'> =
-								'declaration.member.method.signature.public.parent'
-						> extends moduleVisibility.Declaration.Member.Method.Signature.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.public.restricted'> =
 								'declaration.member.method.signature.public.restricted'
-						> extends scopedVisibility.Declaration.Member.Method.Signature.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Method.Signature.Public<G>
 							| V.Declaration.Member.Method.Signature.Public.Internal<G>
-							| V.Declaration.Member.Method.Signature.Public.Parent<G>
 							| V.Declaration.Member.Method.Signature.Public.Restricted<G>;
 					}
 					interface Static<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.signature.static'> =
 							'declaration.member.method.signature.static'
-					> extends methodSignatures.Declaration.Member.Method.Signature.Static<G, K> {}
+					> extends staticMethods.Declaration.Member.Method.Signature.Static<G, K> {}
 					namespace Static {
+						interface Extern<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.static.extern'> =
+								'declaration.member.method.signature.static.extern'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Signature.Static<G, K>, V.Extern<G, K>> {
+							readonly $path: K;
+						}
+						namespace Extern {
+							interface Private<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.extern.private'> =
+									'declaration.member.method.signature.static.extern.private'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Static.Extern<G, K>,
+								V.AccessLevel.Private<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface PrivateName<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.extern.private_name'> =
+									'declaration.member.method.signature.static.extern.private_name'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Static.Extern<G, K>,
+								V.AccessLevel.PrivateName<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Protected<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.extern.protected'> =
+									'declaration.member.method.signature.static.extern.protected'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Static.Extern<G, K>,
+								V.AccessLevel.Protected<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Public<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.signature.static.extern.public'> =
+									'declaration.member.method.signature.static.extern.public'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Static.Extern<G, K>,
+								V.AccessLevel.Public<G, K>
+							> {
+								readonly $path: K;
+							}
+							namespace Public {
+								interface Internal<
+									G extends GrammarMap,
+									K extends gate.Under<'declaration.member.method.signature.static.extern.public.internal'> =
+										'declaration.member.method.signature.static.extern.public.internal'
+								> extends gate.RefinedBy<
+									V.Declaration.Member.Method.Signature.Static.Extern.Public<G, K>,
+									V.AccessLevel.Public.Internal<G, K>
+								> {
+									readonly $path: K;
+								}
+								interface Restricted<
+									G extends GrammarMap,
+									K extends gate.Under<'declaration.member.method.signature.static.extern.public.restricted'> =
+										'declaration.member.method.signature.static.extern.public.restricted'
+								> extends gate.RefinedBy<
+									V.Declaration.Member.Method.Signature.Static.Extern.Public<G, K>,
+									V.AccessLevel.Public.Restricted<G, K>
+								> {
+									readonly $path: K;
+								}
+								type Any<G extends GrammarMap> =
+									| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+									| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+									| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Method.Signature.Static.Extern<G>
+								| V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+								| V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+								| V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+								| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+								| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+								| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>;
+						}
 						interface Private<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.static.private'> =
 								'declaration.member.method.signature.static.private'
-						> extends visibility.Declaration.Member.Method.Signature.Static.Private<G, K> {}
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Signature.Static<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface PrivateName<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.signature.static.private_name'> =
+								'declaration.member.method.signature.static.private_name'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Static<G, K>,
+							V.AccessLevel.PrivateName<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Protected<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.static.protected'> =
 								'declaration.member.method.signature.static.protected'
-						> extends classVisibility.Declaration.Member.Method.Signature.Static.Protected<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Signature.Static<G, K>,
+							V.AccessLevel.Protected<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Public<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.signature.static.public'> =
 								'declaration.member.method.signature.static.public'
-						> extends visibility.Declaration.Member.Method.Signature.Static.Public<G, K> {}
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Signature.Static<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
 						namespace Public {
 							interface Internal<
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.method.signature.static.public.internal'> =
 									'declaration.member.method.signature.static.public.internal'
-							> extends moduleVisibility.Declaration.Member.Method.Signature.Static.Public.Internal<G, K> {}
-							interface Parent<
-								G extends GrammarMap,
-								K extends gate.Under<'declaration.member.method.signature.static.public.parent'> =
-									'declaration.member.method.signature.static.public.parent'
-							> extends moduleVisibility.Declaration.Member.Method.Signature.Static.Public.Parent<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Static.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
 							interface Restricted<
 								G extends GrammarMap,
 								K extends gate.Under<'declaration.member.method.signature.static.public.restricted'> =
 									'declaration.member.method.signature.static.public.restricted'
-							> extends scopedVisibility.Declaration.Member.Method.Signature.Static.Public.Restricted<G, K> {}
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Signature.Static.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
 							type Any<G extends GrammarMap> =
 								| V.Declaration.Member.Method.Signature.Static.Public<G>
 								| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-								| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 								| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>;
 						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Method.Signature.Static<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+							| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>
 							| V.Declaration.Member.Method.Signature.Static.Private<G>
+							| V.Declaration.Member.Method.Signature.Static.PrivateName<G>
 							| V.Declaration.Member.Method.Signature.Static.Protected<G>
 							| V.Declaration.Member.Method.Signature.Static.Public<G>
 							| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-							| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 							| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
@@ -2072,18 +3226,34 @@ declare module './declaration.ts' {
 						| V.Declaration.Member.Method.Signature.Abstract.Private<G>
 						| V.Declaration.Member.Method.Signature.Abstract.Protected<G>
 						| V.Declaration.Member.Method.Signature.Abstract.Public<G>
+						| V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+						| V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>
+						| V.Declaration.Member.Method.Signature.Extern<G>
+						| V.Declaration.Member.Method.Signature.Extern.Private<G>
+						| V.Declaration.Member.Method.Signature.Extern.PrivateName<G>
+						| V.Declaration.Member.Method.Signature.Extern.Protected<G>
+						| V.Declaration.Member.Method.Signature.Extern.Public<G>
+						| V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+						| V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>
 						| V.Declaration.Member.Method.Signature.Private<G>
+						| V.Declaration.Member.Method.Signature.PrivateName<G>
 						| V.Declaration.Member.Method.Signature.Protected<G>
 						| V.Declaration.Member.Method.Signature.Public<G>
 						| V.Declaration.Member.Method.Signature.Public.Internal<G>
-						| V.Declaration.Member.Method.Signature.Public.Parent<G>
 						| V.Declaration.Member.Method.Signature.Public.Restricted<G>
 						| V.Declaration.Member.Method.Signature.Static<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+						| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>
 						| V.Declaration.Member.Method.Signature.Static.Private<G>
+						| V.Declaration.Member.Method.Signature.Static.PrivateName<G>
 						| V.Declaration.Member.Method.Signature.Static.Protected<G>
 						| V.Declaration.Member.Method.Signature.Static.Public<G>
 						| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-						| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 						| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>;
 				}
 				interface Special<
@@ -2093,87 +3263,217 @@ declare module './declaration.ts' {
 				interface Static<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.method.static'> = 'declaration.member.method.static'
-				> extends methods.Declaration.Member.Method.Static<G, K> {}
+				> extends staticMethods.Declaration.Member.Method.Static<G, K> {}
 				namespace Static {
+					interface Extern<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.static.extern'> = 'declaration.member.method.static.extern'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Static<G, K>, V.Extern<G, K>> {
+						readonly $path: K;
+					}
+					namespace Extern {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.extern.private'> =
+								'declaration.member.method.static.extern.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Static.Extern<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface PrivateName<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.extern.private_name'> =
+								'declaration.member.method.static.extern.private_name'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Static.Extern<G, K>, V.AccessLevel.PrivateName<G, K>> {
+							readonly $path: K;
+						}
+						interface Protected<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.extern.protected'> =
+								'declaration.member.method.static.extern.protected'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Static.Extern<G, K>, V.AccessLevel.Protected<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.method.static.extern.public'> =
+								'declaration.member.method.static.extern.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Method.Static.Extern<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.static.extern.public.internal'> =
+									'declaration.member.method.static.extern.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Static.Extern.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.method.static.extern.public.restricted'> =
+									'declaration.member.method.static.extern.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Method.Static.Extern.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Method.Static.Extern.Public<G>
+								| V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+								| V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Method.Static.Extern<G>
+							| V.Declaration.Member.Method.Static.Extern.Private<G>
+							| V.Declaration.Member.Method.Static.Extern.PrivateName<G>
+							| V.Declaration.Member.Method.Static.Extern.Protected<G>
+							| V.Declaration.Member.Method.Static.Extern.Public<G>
+							| V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+							| V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>;
+					}
 					interface Private<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.static.private'> =
 							'declaration.member.method.static.private'
-					> extends visibility.Declaration.Member.Method.Static.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Static<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.method.static.private_name'> =
+							'declaration.member.method.static.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Static<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.static.protected'> =
 							'declaration.member.method.static.protected'
-					> extends classVisibility.Declaration.Member.Method.Static.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Static<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.method.static.public'> = 'declaration.member.method.static.public'
-					> extends visibility.Declaration.Member.Method.Static.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Method.Static<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.static.public.internal'> =
 								'declaration.member.method.static.public.internal'
-						> extends moduleVisibility.Declaration.Member.Method.Static.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.member.method.static.public.parent'> =
-								'declaration.member.method.static.public.parent'
-						> extends moduleVisibility.Declaration.Member.Method.Static.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Static.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.member.method.static.public.restricted'> =
 								'declaration.member.method.static.public.restricted'
-						> extends scopedVisibility.Declaration.Member.Method.Static.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Method.Static.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Member.Method.Static.Public<G>
 							| V.Declaration.Member.Method.Static.Public.Internal<G>
-							| V.Declaration.Member.Method.Static.Public.Parent<G>
 							| V.Declaration.Member.Method.Static.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Method.Static<G>
+						| V.Declaration.Member.Method.Static.Extern<G>
+						| V.Declaration.Member.Method.Static.Extern.Private<G>
+						| V.Declaration.Member.Method.Static.Extern.PrivateName<G>
+						| V.Declaration.Member.Method.Static.Extern.Protected<G>
+						| V.Declaration.Member.Method.Static.Extern.Public<G>
+						| V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+						| V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>
 						| V.Declaration.Member.Method.Static.Private<G>
+						| V.Declaration.Member.Method.Static.PrivateName<G>
 						| V.Declaration.Member.Method.Static.Protected<G>
 						| V.Declaration.Member.Method.Static.Public<G>
 						| V.Declaration.Member.Method.Static.Public.Internal<G>
-						| V.Declaration.Member.Method.Static.Public.Parent<G>
 						| V.Declaration.Member.Method.Static.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Method<G>
 					| V.Declaration.Member.Method.Class<G>
+					| V.Declaration.Member.Method.Class.Private<G>
+					| V.Declaration.Member.Method.Class.PrivateName<G>
+					| V.Declaration.Member.Method.Class.Protected<G>
+					| V.Declaration.Member.Method.Class.Public<G>
+					| V.Declaration.Member.Method.Class.Public.Internal<G>
+					| V.Declaration.Member.Method.Class.Public.Restricted<G>
+					| V.Declaration.Member.Method.Extern<G>
+					| V.Declaration.Member.Method.Extern.Private<G>
+					| V.Declaration.Member.Method.Extern.PrivateName<G>
+					| V.Declaration.Member.Method.Extern.Protected<G>
+					| V.Declaration.Member.Method.Extern.Public<G>
+					| V.Declaration.Member.Method.Extern.Public.Internal<G>
+					| V.Declaration.Member.Method.Extern.Public.Restricted<G>
 					| V.Declaration.Member.Method.Private<G>
+					| V.Declaration.Member.Method.PrivateName<G>
 					| V.Declaration.Member.Method.Protected<G>
 					| V.Declaration.Member.Method.Public<G>
 					| V.Declaration.Member.Method.Public.Internal<G>
-					| V.Declaration.Member.Method.Public.Parent<G>
 					| V.Declaration.Member.Method.Public.Restricted<G>
 					| V.Declaration.Member.Method.Signature<G>
 					| V.Declaration.Member.Method.Signature.Abstract<G>
 					| V.Declaration.Member.Method.Signature.Abstract.Private<G>
 					| V.Declaration.Member.Method.Signature.Abstract.Protected<G>
 					| V.Declaration.Member.Method.Signature.Abstract.Public<G>
+					| V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+					| V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>
+					| V.Declaration.Member.Method.Signature.Extern<G>
+					| V.Declaration.Member.Method.Signature.Extern.Private<G>
+					| V.Declaration.Member.Method.Signature.Extern.PrivateName<G>
+					| V.Declaration.Member.Method.Signature.Extern.Protected<G>
+					| V.Declaration.Member.Method.Signature.Extern.Public<G>
+					| V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+					| V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>
 					| V.Declaration.Member.Method.Signature.Private<G>
+					| V.Declaration.Member.Method.Signature.PrivateName<G>
 					| V.Declaration.Member.Method.Signature.Protected<G>
 					| V.Declaration.Member.Method.Signature.Public<G>
 					| V.Declaration.Member.Method.Signature.Public.Internal<G>
-					| V.Declaration.Member.Method.Signature.Public.Parent<G>
 					| V.Declaration.Member.Method.Signature.Public.Restricted<G>
 					| V.Declaration.Member.Method.Signature.Static<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+					| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>
 					| V.Declaration.Member.Method.Signature.Static.Private<G>
+					| V.Declaration.Member.Method.Signature.Static.PrivateName<G>
 					| V.Declaration.Member.Method.Signature.Static.Protected<G>
 					| V.Declaration.Member.Method.Signature.Static.Public<G>
 					| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-					| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 					| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 					| V.Declaration.Member.Method.Special<G>
 					| V.Declaration.Member.Method.Static<G>
+					| V.Declaration.Member.Method.Static.Extern<G>
+					| V.Declaration.Member.Method.Static.Extern.Private<G>
+					| V.Declaration.Member.Method.Static.Extern.PrivateName<G>
+					| V.Declaration.Member.Method.Static.Extern.Protected<G>
+					| V.Declaration.Member.Method.Static.Extern.Public<G>
+					| V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+					| V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>
 					| V.Declaration.Member.Method.Static.Private<G>
+					| V.Declaration.Member.Method.Static.PrivateName<G>
 					| V.Declaration.Member.Method.Static.Protected<G>
 					| V.Declaration.Member.Method.Static.Public<G>
 					| V.Declaration.Member.Method.Static.Public.Internal<G>
-					| V.Declaration.Member.Method.Static.Public.Parent<G>
 					| V.Declaration.Member.Method.Static.Public.Restricted<G>;
 			}
 			interface Property<
@@ -2195,15 +3495,10 @@ declare module './declaration.ts' {
 					features.ExplicitOverrides,
 					explicitOverrides.Declaration.Member.Property<G, K>['override']
 				>;
-				readonly privateName?: gate.In<
-					G,
-					features.FieldEncapsulation,
-					fieldEncapsulation.Declaration.Member.Property<G, K>['privateName']
-				>;
 				readonly static?: gate.In<
 					G,
-					features.JavaScriptClasses,
-					javascriptClasses.Declaration.Member.Property<G, K>['static']
+					features.StaticProperties,
+					staticProperties.Declaration.Member.Property<G, K>['static']
 				>;
 				readonly type?: gate.In<
 					G,
@@ -2221,35 +3516,109 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.property.definite.private'> =
 							'declaration.member.property.definite.private'
-					> extends classVisibility.Declaration.Member.Property.Definite.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.definite.private_name'> =
+							'declaration.member.property.definite.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.property.definite.protected'> =
 							'declaration.member.property.definite.protected'
-					> extends classVisibility.Declaration.Member.Property.Definite.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.property.definite.public'> =
 							'declaration.member.property.definite.public'
-					> extends classVisibility.Declaration.Member.Property.Definite.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Definite<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.definite.public.internal'> =
+								'declaration.member.property.definite.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Definite.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.definite.public.restricted'> =
+								'declaration.member.property.definite.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Definite.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Property.Definite.Public<G>
+							| V.Declaration.Member.Property.Definite.Public.Internal<G>
+							| V.Declaration.Member.Property.Definite.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Property.Definite<G>
 						| V.Declaration.Member.Property.Definite.Private<G>
+						| V.Declaration.Member.Property.Definite.PrivateName<G>
 						| V.Declaration.Member.Property.Definite.Protected<G>
-						| V.Declaration.Member.Property.Definite.Public<G>;
+						| V.Declaration.Member.Property.Definite.Public<G>
+						| V.Declaration.Member.Property.Definite.Public.Internal<G>
+						| V.Declaration.Member.Property.Definite.Public.Restricted<G>;
 				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.private'> = 'declaration.member.property.private'
-				> extends classVisibility.Declaration.Member.Property.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Property<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
+				interface PrivateName<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.property.private_name'> = 'declaration.member.property.private_name'
+				> extends gate.RefinedBy<V.Declaration.Member.Property<G, K>, V.AccessLevel.PrivateName<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.protected'> = 'declaration.member.property.protected'
-				> extends classVisibility.Declaration.Member.Property.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Property<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.public'> = 'declaration.member.property.public'
-				> extends classVisibility.Declaration.Member.Property.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Member.Property<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.public.internal'> =
+							'declaration.member.property.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.public.restricted'> =
+							'declaration.member.property.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Property.Public<G>
+						| V.Declaration.Member.Property.Public.Internal<G>
+						| V.Declaration.Member.Property.Public.Restricted<G>;
+				}
 				interface Signature<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.member.property.signature'> = 'declaration.member.property.signature'
@@ -2260,21 +3629,168 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.property.signature.abstract'> =
 							'declaration.member.property.signature.abstract'
 					> extends accessorSignatures.Declaration.Member.Property.Signature.Abstract<G, K> {}
+					namespace Abstract {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.signature.abstract.private'> =
+								'declaration.member.property.signature.abstract.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Signature.Abstract<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Protected<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.signature.abstract.protected'> =
+								'declaration.member.property.signature.abstract.protected'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Signature.Abstract<G, K>,
+							V.AccessLevel.Protected<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.signature.abstract.public'> =
+								'declaration.member.property.signature.abstract.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Signature.Abstract<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.property.signature.abstract.public.internal'> =
+									'declaration.member.property.signature.abstract.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Property.Signature.Abstract.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.property.signature.abstract.public.restricted'> =
+									'declaration.member.property.signature.abstract.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Property.Signature.Abstract.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Property.Signature.Abstract.Public<G>
+								| V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+								| V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Property.Signature.Abstract<G>
+							| V.Declaration.Member.Property.Signature.Abstract.Private<G>
+							| V.Declaration.Member.Property.Signature.Abstract.Protected<G>
+							| V.Declaration.Member.Property.Signature.Abstract.Public<G>
+							| V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+							| V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>;
+					}
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.signature.private'> =
+							'declaration.member.property.signature.private'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Signature<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface PrivateName<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.signature.private_name'> =
+							'declaration.member.property.signature.private_name'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Signature<G, K>, V.AccessLevel.PrivateName<G, K>> {
+						readonly $path: K;
+					}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.signature.protected'> =
+							'declaration.member.property.signature.protected'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Signature<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.property.signature.public'> =
+							'declaration.member.property.signature.public'
+					> extends gate.RefinedBy<V.Declaration.Member.Property.Signature<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.signature.public.internal'> =
+								'declaration.member.property.signature.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Signature.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.property.signature.public.restricted'> =
+								'declaration.member.property.signature.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Property.Signature.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Property.Signature.Public<G>
+							| V.Declaration.Member.Property.Signature.Public.Internal<G>
+							| V.Declaration.Member.Property.Signature.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Property.Signature<G>
-						| V.Declaration.Member.Property.Signature.Abstract<G>;
+						| V.Declaration.Member.Property.Signature.Abstract<G>
+						| V.Declaration.Member.Property.Signature.Abstract.Private<G>
+						| V.Declaration.Member.Property.Signature.Abstract.Protected<G>
+						| V.Declaration.Member.Property.Signature.Abstract.Public<G>
+						| V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+						| V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>
+						| V.Declaration.Member.Property.Signature.Private<G>
+						| V.Declaration.Member.Property.Signature.PrivateName<G>
+						| V.Declaration.Member.Property.Signature.Protected<G>
+						| V.Declaration.Member.Property.Signature.Public<G>
+						| V.Declaration.Member.Property.Signature.Public.Internal<G>
+						| V.Declaration.Member.Property.Signature.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Property<G>
 					| V.Declaration.Member.Property.Definite<G>
 					| V.Declaration.Member.Property.Definite.Private<G>
+					| V.Declaration.Member.Property.Definite.PrivateName<G>
 					| V.Declaration.Member.Property.Definite.Protected<G>
 					| V.Declaration.Member.Property.Definite.Public<G>
+					| V.Declaration.Member.Property.Definite.Public.Internal<G>
+					| V.Declaration.Member.Property.Definite.Public.Restricted<G>
 					| V.Declaration.Member.Property.Private<G>
+					| V.Declaration.Member.Property.PrivateName<G>
 					| V.Declaration.Member.Property.Protected<G>
 					| V.Declaration.Member.Property.Public<G>
+					| V.Declaration.Member.Property.Public.Internal<G>
+					| V.Declaration.Member.Property.Public.Restricted<G>
 					| V.Declaration.Member.Property.Signature<G>
-					| V.Declaration.Member.Property.Signature.Abstract<G>;
+					| V.Declaration.Member.Property.Signature.Abstract<G>
+					| V.Declaration.Member.Property.Signature.Abstract.Private<G>
+					| V.Declaration.Member.Property.Signature.Abstract.Protected<G>
+					| V.Declaration.Member.Property.Signature.Abstract.Public<G>
+					| V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+					| V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>
+					| V.Declaration.Member.Property.Signature.Private<G>
+					| V.Declaration.Member.Property.Signature.PrivateName<G>
+					| V.Declaration.Member.Property.Signature.Protected<G>
+					| V.Declaration.Member.Property.Signature.Public<G>
+					| V.Declaration.Member.Property.Signature.Public.Internal<G>
+					| V.Declaration.Member.Property.Signature.Public.Restricted<G>;
 			}
 			interface Signature<
 				G extends GrammarMap,
@@ -2302,8 +3818,8 @@ declare module './declaration.ts' {
 				> extends structuralConformance.Declaration.Member.Signature.Construct<G, K> {
 					readonly abstract?: gate.In<
 						G,
-						features.AbstractClasses,
-						abstractClasses.Declaration.Member.Signature.Construct<G, K>['abstract']
+						features.TypeScriptDeclarations,
+						typescriptDeclarations.Declaration.Member.Signature.Construct<G, K>['abstract']
 					>;
 					readonly typeParameters?: gate.In<
 						G,
@@ -2324,34 +3840,50 @@ declare module './declaration.ts' {
 			interface StaticBlock<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.member.static_block'> = 'declaration.member.static_block'
-			> extends javascriptClasses.Declaration.Member.StaticBlock<G, K> {}
+			> extends staticInitializers.Declaration.Member.StaticBlock<G, K> {}
 			type Type<G extends GrammarMap> = gate.In<G, features.NestedTypes, V.Declaration.Type.Any<G>>;
 			type TypeAlias<G extends GrammarMap> = gate.In<G, features.AssociatedTypes, V.Declaration.Type.TypeAlias.Any<G>>;
 			type Any<G extends GrammarMap> =
 				| V.Declaration.Member.Accessor.Getter<G>
 				| V.Declaration.Member.Accessor.Getter.Private<G>
+				| V.Declaration.Member.Accessor.Getter.PrivateName<G>
 				| V.Declaration.Member.Accessor.Getter.Protected<G>
 				| V.Declaration.Member.Accessor.Getter.Public<G>
+				| V.Declaration.Member.Accessor.Getter.Public.Internal<G>
+				| V.Declaration.Member.Accessor.Getter.Public.Restricted<G>
 				| V.Declaration.Member.Accessor.Getter.Signature<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.PrivateName<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
 				| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+				| V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>
 				| V.Declaration.Member.Accessor.Setter<G>
 				| V.Declaration.Member.Accessor.Setter.Private<G>
+				| V.Declaration.Member.Accessor.Setter.PrivateName<G>
 				| V.Declaration.Member.Accessor.Setter.Protected<G>
 				| V.Declaration.Member.Accessor.Setter.Public<G>
+				| V.Declaration.Member.Accessor.Setter.Public.Internal<G>
+				| V.Declaration.Member.Accessor.Setter.Public.Restricted<G>
 				| V.Declaration.Member.Accessor.Setter.Signature<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.PrivateName<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
 				| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+				| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>
 				| V.Declaration.Member.Attribute<G>
 				| V.Declaration.Member.Constant<G>
 				| V.Declaration.Member.Constructor<G>
@@ -2359,91 +3891,160 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Constructor.Compact.Private<G>
 				| V.Declaration.Member.Constructor.Compact.Protected<G>
 				| V.Declaration.Member.Constructor.Compact.Public<G>
+				| V.Declaration.Member.Constructor.Compact.Public.Internal<G>
+				| V.Declaration.Member.Constructor.Compact.Public.Restricted<G>
 				| V.Declaration.Member.Constructor.Private<G>
 				| V.Declaration.Member.Constructor.Protected<G>
 				| V.Declaration.Member.Constructor.Public<G>
+				| V.Declaration.Member.Constructor.Public.Internal<G>
+				| V.Declaration.Member.Constructor.Public.Restricted<G>
+				| V.Declaration.Member.Constructor.Signature<G>
+				| V.Declaration.Member.Constructor.Signature.Private<G>
+				| V.Declaration.Member.Constructor.Signature.Protected<G>
+				| V.Declaration.Member.Constructor.Signature.Public<G>
+				| V.Declaration.Member.Constructor.Signature.Public.Internal<G>
+				| V.Declaration.Member.Constructor.Signature.Public.Restricted<G>
 				| V.Declaration.Member.EnumMember<G>
 				| V.Declaration.Member.EnumMember.Private<G>
 				| V.Declaration.Member.EnumMember.Public<G>
 				| V.Declaration.Member.EnumMember.Public.Internal<G>
-				| V.Declaration.Member.EnumMember.Public.Parent<G>
 				| V.Declaration.Member.EnumMember.Public.Restricted<G>
 				| V.Declaration.Member.EnumMember.Struct<G>
 				| V.Declaration.Member.EnumMember.Struct.Private<G>
 				| V.Declaration.Member.EnumMember.Struct.Public<G>
 				| V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
-				| V.Declaration.Member.EnumMember.Struct.Public.Parent<G>
 				| V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>
 				| V.Declaration.Member.EnumMember.Tuple<G>
 				| V.Declaration.Member.EnumMember.Tuple.Private<G>
 				| V.Declaration.Member.EnumMember.Tuple.Public<G>
 				| V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
-				| V.Declaration.Member.EnumMember.Tuple.Public.Parent<G>
 				| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>
 				| V.Declaration.Member.Field<G>
 				| V.Declaration.Member.Field.Definite<G>
 				| V.Declaration.Member.Field.Definite.Private<G>
+				| V.Declaration.Member.Field.Definite.PrivateName<G>
 				| V.Declaration.Member.Field.Definite.Protected<G>
 				| V.Declaration.Member.Field.Definite.Public<G>
+				| V.Declaration.Member.Field.Definite.Public.Internal<G>
+				| V.Declaration.Member.Field.Definite.Public.Restricted<G>
 				| V.Declaration.Member.Field.Optional<G>
 				| V.Declaration.Member.Field.Optional.Private<G>
+				| V.Declaration.Member.Field.Optional.PrivateName<G>
 				| V.Declaration.Member.Field.Optional.Protected<G>
 				| V.Declaration.Member.Field.Optional.Public<G>
+				| V.Declaration.Member.Field.Optional.Public.Internal<G>
+				| V.Declaration.Member.Field.Optional.Public.Restricted<G>
 				| V.Declaration.Member.Field.Private<G>
+				| V.Declaration.Member.Field.PrivateName<G>
 				| V.Declaration.Member.Field.Protected<G>
 				| V.Declaration.Member.Field.Public<G>
 				| V.Declaration.Member.Field.Public.Internal<G>
-				| V.Declaration.Member.Field.Public.Parent<G>
 				| V.Declaration.Member.Field.Public.Restricted<G>
 				| V.Declaration.Member.Field.Signature<G>
 				| V.Declaration.Member.Field.Signature.Private<G>
+				| V.Declaration.Member.Field.Signature.PrivateName<G>
 				| V.Declaration.Member.Field.Signature.Protected<G>
 				| V.Declaration.Member.Field.Signature.Public<G>
+				| V.Declaration.Member.Field.Signature.Public.Internal<G>
+				| V.Declaration.Member.Field.Signature.Public.Restricted<G>
 				| V.Declaration.Member.Macro<G>
 				| V.Declaration.Member.Method<G>
 				| V.Declaration.Member.Method.Class<G>
+				| V.Declaration.Member.Method.Class.Private<G>
+				| V.Declaration.Member.Method.Class.PrivateName<G>
+				| V.Declaration.Member.Method.Class.Protected<G>
+				| V.Declaration.Member.Method.Class.Public<G>
+				| V.Declaration.Member.Method.Class.Public.Internal<G>
+				| V.Declaration.Member.Method.Class.Public.Restricted<G>
+				| V.Declaration.Member.Method.Extern<G>
+				| V.Declaration.Member.Method.Extern.Private<G>
+				| V.Declaration.Member.Method.Extern.PrivateName<G>
+				| V.Declaration.Member.Method.Extern.Protected<G>
+				| V.Declaration.Member.Method.Extern.Public<G>
+				| V.Declaration.Member.Method.Extern.Public.Internal<G>
+				| V.Declaration.Member.Method.Extern.Public.Restricted<G>
 				| V.Declaration.Member.Method.Private<G>
+				| V.Declaration.Member.Method.PrivateName<G>
 				| V.Declaration.Member.Method.Protected<G>
 				| V.Declaration.Member.Method.Public<G>
 				| V.Declaration.Member.Method.Public.Internal<G>
-				| V.Declaration.Member.Method.Public.Parent<G>
 				| V.Declaration.Member.Method.Public.Restricted<G>
 				| V.Declaration.Member.Method.Signature<G>
 				| V.Declaration.Member.Method.Signature.Abstract<G>
 				| V.Declaration.Member.Method.Signature.Abstract.Private<G>
 				| V.Declaration.Member.Method.Signature.Abstract.Protected<G>
 				| V.Declaration.Member.Method.Signature.Abstract.Public<G>
+				| V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+				| V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>
+				| V.Declaration.Member.Method.Signature.Extern<G>
+				| V.Declaration.Member.Method.Signature.Extern.Private<G>
+				| V.Declaration.Member.Method.Signature.Extern.PrivateName<G>
+				| V.Declaration.Member.Method.Signature.Extern.Protected<G>
+				| V.Declaration.Member.Method.Signature.Extern.Public<G>
+				| V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+				| V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>
 				| V.Declaration.Member.Method.Signature.Private<G>
+				| V.Declaration.Member.Method.Signature.PrivateName<G>
 				| V.Declaration.Member.Method.Signature.Protected<G>
 				| V.Declaration.Member.Method.Signature.Public<G>
 				| V.Declaration.Member.Method.Signature.Public.Internal<G>
-				| V.Declaration.Member.Method.Signature.Public.Parent<G>
 				| V.Declaration.Member.Method.Signature.Public.Restricted<G>
 				| V.Declaration.Member.Method.Signature.Static<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+				| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>
 				| V.Declaration.Member.Method.Signature.Static.Private<G>
+				| V.Declaration.Member.Method.Signature.Static.PrivateName<G>
 				| V.Declaration.Member.Method.Signature.Static.Protected<G>
 				| V.Declaration.Member.Method.Signature.Static.Public<G>
 				| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-				| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 				| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 				| V.Declaration.Member.Method.Special<G>
 				| V.Declaration.Member.Method.Static<G>
+				| V.Declaration.Member.Method.Static.Extern<G>
+				| V.Declaration.Member.Method.Static.Extern.Private<G>
+				| V.Declaration.Member.Method.Static.Extern.PrivateName<G>
+				| V.Declaration.Member.Method.Static.Extern.Protected<G>
+				| V.Declaration.Member.Method.Static.Extern.Public<G>
+				| V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+				| V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>
 				| V.Declaration.Member.Method.Static.Private<G>
+				| V.Declaration.Member.Method.Static.PrivateName<G>
 				| V.Declaration.Member.Method.Static.Protected<G>
 				| V.Declaration.Member.Method.Static.Public<G>
 				| V.Declaration.Member.Method.Static.Public.Internal<G>
-				| V.Declaration.Member.Method.Static.Public.Parent<G>
 				| V.Declaration.Member.Method.Static.Public.Restricted<G>
 				| V.Declaration.Member.Property<G>
 				| V.Declaration.Member.Property.Definite<G>
 				| V.Declaration.Member.Property.Definite.Private<G>
+				| V.Declaration.Member.Property.Definite.PrivateName<G>
 				| V.Declaration.Member.Property.Definite.Protected<G>
 				| V.Declaration.Member.Property.Definite.Public<G>
+				| V.Declaration.Member.Property.Definite.Public.Internal<G>
+				| V.Declaration.Member.Property.Definite.Public.Restricted<G>
 				| V.Declaration.Member.Property.Private<G>
+				| V.Declaration.Member.Property.PrivateName<G>
 				| V.Declaration.Member.Property.Protected<G>
 				| V.Declaration.Member.Property.Public<G>
+				| V.Declaration.Member.Property.Public.Internal<G>
+				| V.Declaration.Member.Property.Public.Restricted<G>
 				| V.Declaration.Member.Property.Signature<G>
 				| V.Declaration.Member.Property.Signature.Abstract<G>
+				| V.Declaration.Member.Property.Signature.Abstract.Private<G>
+				| V.Declaration.Member.Property.Signature.Abstract.Protected<G>
+				| V.Declaration.Member.Property.Signature.Abstract.Public<G>
+				| V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+				| V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>
+				| V.Declaration.Member.Property.Signature.Private<G>
+				| V.Declaration.Member.Property.Signature.PrivateName<G>
+				| V.Declaration.Member.Property.Signature.Protected<G>
+				| V.Declaration.Member.Property.Signature.Public<G>
+				| V.Declaration.Member.Property.Signature.Public.Internal<G>
+				| V.Declaration.Member.Property.Signature.Public.Restricted<G>
 				| V.Declaration.Member.Signature<G>
 				| V.Declaration.Member.Signature.Call<G>
 				| V.Declaration.Member.Signature.Construct<G>
@@ -2476,7 +4077,7 @@ declare module './declaration.ts' {
 			interface Foreign<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.module.foreign'> = 'declaration.module.foreign'
-			> extends foreignFunctionInterface.Declaration.Module.Foreign<G, K> {
+			> extends foreignFunctions.Declaration.Module.Foreign<G, K> {
 				readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Module.Foreign<G, K>['unsafe']>;
 			}
 			interface Global<
@@ -2486,28 +4087,31 @@ declare module './declaration.ts' {
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.module.private'> = 'declaration.module.private'
-			> extends moduleVisibility.Declaration.Module.Private<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Module<G, K>, V.AccessLevel.Private<G, K>> {
+				readonly $path: K;
+			}
 			interface Public<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.module.public'> = 'declaration.module.public'
-			> extends moduleVisibility.Declaration.Module.Public<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Module<G, K>, V.AccessLevel.Public<G, K>> {
+				readonly $path: K;
+			}
 			namespace Public {
 				interface Internal<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.module.public.internal'> = 'declaration.module.public.internal'
-				> extends moduleVisibility.Declaration.Module.Public.Internal<G, K> {}
-				interface Parent<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.module.public.parent'> = 'declaration.module.public.parent'
-				> extends moduleVisibility.Declaration.Module.Public.Parent<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Module.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+					readonly $path: K;
+				}
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.module.public.restricted'> = 'declaration.module.public.restricted'
-				> extends scopedVisibility.Declaration.Module.Public.Restricted<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Module.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+					readonly $path: K;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Module.Public<G>
 					| V.Declaration.Module.Public.Internal<G>
-					| V.Declaration.Module.Public.Parent<G>
 					| V.Declaration.Module.Public.Restricted<G>;
 			}
 			type Any<G extends GrammarMap> =
@@ -2518,7 +4122,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Module.Private<G>
 				| V.Declaration.Module.Public<G>
 				| V.Declaration.Module.Public.Internal<G>
-				| V.Declaration.Module.Public.Parent<G>
 				| V.Declaration.Module.Public.Restricted<G>;
 		}
 		interface Parameter<G extends GrammarMap, K extends gate.Under<'declaration.parameter'> = 'declaration.parameter'> {
@@ -2537,7 +4140,11 @@ declare module './declaration.ts' {
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Parameter<G, K>['names']>;
 			readonly optional?: gate.In<G, features.OptionalMembers, optionalMembers.Declaration.Parameter<G, K>['optional']>;
 			readonly override?: gate.In<G, features.MemberOverrides, memberOverrides.Declaration.Parameter<G, K>['override']>;
-			readonly readonly?: gate.In<G, features.ReadonlyMembers, readonlyMembers.Declaration.Parameter<G, K>['readonly']>;
+			readonly readonly?: gate.In<
+				G,
+				features.TypeScriptDeclarations,
+				typescriptDeclarations.Declaration.Parameter<G, K>['readonly']
+			>;
 			readonly type?: gate.In<G, features.TypeAnnotations, typeAnnotations.Declaration.Parameter<G, K>['type']>;
 		}
 		namespace Parameter {
@@ -2550,19 +4157,43 @@ declare module './declaration.ts' {
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.private'> = 'declaration.parameter.private'
-			> extends classVisibility.Declaration.Parameter.Private<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Parameter<G, K>, V.AccessLevel.Private<G, K>> {
+				readonly $path: K;
+			}
 			interface Protected<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.protected'> = 'declaration.parameter.protected'
-			> extends classVisibility.Declaration.Parameter.Protected<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Parameter<G, K>, V.AccessLevel.Protected<G, K>> {
+				readonly $path: K;
+			}
 			interface Public<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.public'> = 'declaration.parameter.public'
-			> extends classVisibility.Declaration.Parameter.Public<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Parameter<G, K>, V.AccessLevel.Public<G, K>> {
+				readonly $path: K;
+			}
+			namespace Public {
+				interface Internal<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.parameter.public.internal'> = 'declaration.parameter.public.internal'
+				> extends gate.RefinedBy<V.Declaration.Parameter.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+					readonly $path: K;
+				}
+				interface Restricted<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.parameter.public.restricted'> = 'declaration.parameter.public.restricted'
+				> extends gate.RefinedBy<V.Declaration.Parameter.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+					readonly $path: K;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Declaration.Parameter.Public<G>
+					| V.Declaration.Parameter.Public.Internal<G>
+					| V.Declaration.Parameter.Public.Restricted<G>;
+			}
 			interface Receiver<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.receiver'> = 'declaration.parameter.receiver'
-			> extends explicitReceivers.Declaration.Parameter.Receiver<G, K> {
+			> extends receiverParameters.Declaration.Parameter.Receiver<G, K> {
 				readonly lifetime?: gate.In<G, features.Lifetimes, lifetimes.Declaration.Parameter.Receiver<G, K>['lifetime']>;
 				readonly mutable?: gate.In<
 					G,
@@ -2576,15 +4207,15 @@ declare module './declaration.ts' {
 				>;
 				readonly reference?: gate.In<
 					G,
-					features.References,
-					references.Declaration.Parameter.Receiver<G, K>['reference']
+					features.RustDeclarations,
+					rustDeclarations.Declaration.Parameter.Receiver<G, K>['reference']
 				>;
 			}
 			type Spread<G extends GrammarMap> = gate.In<G, features.PythonDeclarations, V.Pattern.Element.Spread.Any<G>>;
 			interface Variadic<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.parameter.variadic'> = 'declaration.parameter.variadic'
-			> extends foreignFunctionInterface.Declaration.Parameter.Variadic<G, K> {
+			> extends variadicParameters.Declaration.Parameter.Variadic<G, K> {
 				readonly mutable?: gate.In<
 					G,
 					features.RustDeclarations,
@@ -2612,6 +4243,8 @@ declare module './declaration.ts' {
 				| V.Declaration.Parameter.Private<G>
 				| V.Declaration.Parameter.Protected<G>
 				| V.Declaration.Parameter.Public<G>
+				| V.Declaration.Parameter.Public.Internal<G>
+				| V.Declaration.Parameter.Public.Restricted<G>
 				| V.Declaration.Parameter.Receiver<G>
 				| V.Declaration.Parameter.Spread<G>
 				| V.Declaration.Parameter.Variadic<G>
@@ -2642,11 +4275,7 @@ declare module './declaration.ts' {
 					features.MultipleInheritance,
 					multipleInheritance.Declaration.Type.Class<G, K>['bases']
 				>;
-				readonly decorators?: gate.In<
-					G,
-					features.PythonDeclarations,
-					pythonDeclarations.Declaration.Type.Class<G, K>['decorators']
-				>;
+				readonly doc?: gate.In<G, features.PythonDeclarations, pythonDeclarations.Declaration.Type.Class<G, K>['doc']>;
 				readonly extends?: gate.In<
 					G,
 					features.SingleInheritance,
@@ -2693,15 +4322,40 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.class.private'> = 'declaration.type.class.private'
-				> extends typeVisibility.Declaration.Type.Class.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Class<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.class.protected'> = 'declaration.type.class.protected'
-				> extends typeVisibility.Declaration.Type.Class.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Class<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.class.public'> = 'declaration.type.class.public'
-				> extends typeVisibility.Declaration.Type.Class.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Class<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.class.public.internal'> = 'declaration.type.class.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Type.Class.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.class.public.restricted'> =
+							'declaration.type.class.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Type.Class.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Type.Class.Public<G>
+						| V.Declaration.Type.Class.Public.Internal<G>
+						| V.Declaration.Type.Class.Public.Restricted<G>;
+				}
 				interface Record<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.class.record'> = 'declaration.type.class.record'
@@ -2710,30 +4364,68 @@ declare module './declaration.ts' {
 					interface Private<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.class.record.private'> = 'declaration.type.class.record.private'
-					> extends typeVisibility.Declaration.Type.Class.Record.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Class.Record<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.class.record.protected'> = 'declaration.type.class.record.protected'
-					> extends typeVisibility.Declaration.Type.Class.Record.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Class.Record<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.class.record.public'> = 'declaration.type.class.record.public'
-					> extends typeVisibility.Declaration.Type.Class.Record.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Class.Record<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.type.class.record.public.internal'> =
+								'declaration.type.class.record.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Class.Record.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.type.class.record.public.restricted'> =
+								'declaration.type.class.record.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Class.Record.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Type.Class.Record.Public<G>
+							| V.Declaration.Type.Class.Record.Public.Internal<G>
+							| V.Declaration.Type.Class.Record.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Class.Record<G>
 						| V.Declaration.Type.Class.Record.Private<G>
 						| V.Declaration.Type.Class.Record.Protected<G>
-						| V.Declaration.Type.Class.Record.Public<G>;
+						| V.Declaration.Type.Class.Record.Public<G>
+						| V.Declaration.Type.Class.Record.Public.Internal<G>
+						| V.Declaration.Type.Class.Record.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Type.Class<G>
 					| V.Declaration.Type.Class.Private<G>
 					| V.Declaration.Type.Class.Protected<G>
 					| V.Declaration.Type.Class.Public<G>
+					| V.Declaration.Type.Class.Public.Internal<G>
+					| V.Declaration.Type.Class.Public.Restricted<G>
 					| V.Declaration.Type.Class.Record<G>
 					| V.Declaration.Type.Class.Record.Private<G>
 					| V.Declaration.Type.Class.Record.Protected<G>
-					| V.Declaration.Type.Class.Record.Public<G>;
+					| V.Declaration.Type.Class.Record.Public<G>
+					| V.Declaration.Type.Class.Record.Public.Internal<G>
+					| V.Declaration.Type.Class.Record.Public.Restricted<G>;
 			}
 			interface Definition<
 				G extends GrammarMap,
@@ -2743,15 +4435,41 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.definition.private'> = 'declaration.type.definition.private'
-				> extends goDeclarations.Declaration.Type.Definition.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Definition<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.definition.public'> = 'declaration.type.definition.public'
-				> extends goDeclarations.Declaration.Type.Definition.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Definition<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.definition.public.internal'> =
+							'declaration.type.definition.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Type.Definition.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.definition.public.restricted'> =
+							'declaration.type.definition.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Type.Definition.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Type.Definition.Public<G>
+						| V.Declaration.Type.Definition.Public.Internal<G>
+						| V.Declaration.Type.Definition.Public.Restricted<G>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Type.Definition<G>
 					| V.Declaration.Type.Definition.Private<G>
-					| V.Declaration.Type.Definition.Public<G>;
+					| V.Declaration.Type.Definition.Public<G>
+					| V.Declaration.Type.Definition.Public.Internal<G>
+					| V.Declaration.Type.Definition.Public.Restricted<G>;
 			}
 			interface Enum<
 				G extends GrammarMap,
@@ -2788,32 +4506,37 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.enum.private'> = 'declaration.type.enum.private'
-				> extends moduleVisibility.Declaration.Type.Enum.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Enum<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.enum.protected'> = 'declaration.type.enum.protected'
-				> extends typeVisibility.Declaration.Type.Enum.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Enum<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.enum.public'> = 'declaration.type.enum.public'
-				> extends moduleVisibility.Declaration.Type.Enum.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Enum<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.enum.public.internal'> = 'declaration.type.enum.public.internal'
-					> extends moduleVisibility.Declaration.Type.Enum.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.type.enum.public.parent'> = 'declaration.type.enum.public.parent'
-					> extends moduleVisibility.Declaration.Type.Enum.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Enum.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.enum.public.restricted'> = 'declaration.type.enum.public.restricted'
-					> extends scopedVisibility.Declaration.Type.Enum.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Enum.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Enum.Public<G>
 						| V.Declaration.Type.Enum.Public.Internal<G>
-						| V.Declaration.Type.Enum.Public.Parent<G>
 						| V.Declaration.Type.Enum.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -2822,7 +4545,6 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.Enum.Protected<G>
 					| V.Declaration.Type.Enum.Public<G>
 					| V.Declaration.Type.Enum.Public.Internal<G>
-					| V.Declaration.Type.Enum.Public.Parent<G>
 					| V.Declaration.Type.Enum.Public.Restricted<G>;
 			}
 			interface Interface<
@@ -2875,35 +4597,95 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.interface.annotation.private'> =
 							'declaration.type.interface.annotation.private'
-					> extends javaDeclarations.Declaration.Type.Interface.Annotation.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Annotation<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Protected<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.interface.annotation.protected'> =
 							'declaration.type.interface.annotation.protected'
-					> extends javaDeclarations.Declaration.Type.Interface.Annotation.Protected<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Annotation<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.interface.annotation.public'> =
 							'declaration.type.interface.annotation.public'
-					> extends javaDeclarations.Declaration.Type.Interface.Annotation.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Annotation<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.type.interface.annotation.public.internal'> =
+								'declaration.type.interface.annotation.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Interface.Annotation.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.type.interface.annotation.public.restricted'> =
+								'declaration.type.interface.annotation.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Interface.Annotation.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Type.Interface.Annotation.Public<G>
+							| V.Declaration.Type.Interface.Annotation.Public.Internal<G>
+							| V.Declaration.Type.Interface.Annotation.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Interface.Annotation<G>
 						| V.Declaration.Type.Interface.Annotation.Private<G>
 						| V.Declaration.Type.Interface.Annotation.Protected<G>
-						| V.Declaration.Type.Interface.Annotation.Public<G>;
+						| V.Declaration.Type.Interface.Annotation.Public<G>
+						| V.Declaration.Type.Interface.Annotation.Public.Internal<G>
+						| V.Declaration.Type.Interface.Annotation.Public.Restricted<G>;
 				}
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.private'> = 'declaration.type.interface.private'
-				> extends interfaceVisibility.Declaration.Type.Interface.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Interface<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Protected<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.protected'> = 'declaration.type.interface.protected'
-				> extends typeVisibility.Declaration.Type.Interface.Protected<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Interface<G, K>, V.AccessLevel.Protected<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.public'> = 'declaration.type.interface.public'
-				> extends interfaceVisibility.Declaration.Type.Interface.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Interface<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.interface.public.internal'> =
+							'declaration.type.interface.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.interface.public.restricted'> =
+							'declaration.type.interface.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Type.Interface.Public<G>
+						| V.Declaration.Type.Interface.Public.Internal<G>
+						| V.Declaration.Type.Interface.Public.Restricted<G>;
+				}
 				interface Trait<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.interface.trait'> = 'declaration.type.interface.trait'
@@ -2929,39 +4711,54 @@ declare module './declaration.ts' {
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.interface.trait.private'> =
 							'declaration.type.interface.trait.private'
-					> extends moduleVisibility.Declaration.Type.Interface.Trait.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Trait<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface Protected<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.type.interface.trait.protected'> =
+							'declaration.type.interface.trait.protected'
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Trait<G, K>, V.AccessLevel.Protected<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.interface.trait.public'> = 'declaration.type.interface.trait.public'
-					> extends moduleVisibility.Declaration.Type.Interface.Trait.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Interface.Trait<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.interface.trait.public.internal'> =
 								'declaration.type.interface.trait.public.internal'
-						> extends moduleVisibility.Declaration.Type.Interface.Trait.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.type.interface.trait.public.parent'> =
-								'declaration.type.interface.trait.public.parent'
-						> extends moduleVisibility.Declaration.Type.Interface.Trait.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Interface.Trait.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.interface.trait.public.restricted'> =
 								'declaration.type.interface.trait.public.restricted'
-						> extends scopedVisibility.Declaration.Type.Interface.Trait.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Interface.Trait.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Type.Interface.Trait.Public<G>
 							| V.Declaration.Type.Interface.Trait.Public.Internal<G>
-							| V.Declaration.Type.Interface.Trait.Public.Parent<G>
 							| V.Declaration.Type.Interface.Trait.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Interface.Trait<G>
 						| V.Declaration.Type.Interface.Trait.Private<G>
+						| V.Declaration.Type.Interface.Trait.Protected<G>
 						| V.Declaration.Type.Interface.Trait.Public<G>
 						| V.Declaration.Type.Interface.Trait.Public.Internal<G>
-						| V.Declaration.Type.Interface.Trait.Public.Parent<G>
 						| V.Declaration.Type.Interface.Trait.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -2970,14 +4767,18 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.Interface.Annotation.Private<G>
 					| V.Declaration.Type.Interface.Annotation.Protected<G>
 					| V.Declaration.Type.Interface.Annotation.Public<G>
+					| V.Declaration.Type.Interface.Annotation.Public.Internal<G>
+					| V.Declaration.Type.Interface.Annotation.Public.Restricted<G>
 					| V.Declaration.Type.Interface.Private<G>
 					| V.Declaration.Type.Interface.Protected<G>
 					| V.Declaration.Type.Interface.Public<G>
+					| V.Declaration.Type.Interface.Public.Internal<G>
+					| V.Declaration.Type.Interface.Public.Restricted<G>
 					| V.Declaration.Type.Interface.Trait<G>
 					| V.Declaration.Type.Interface.Trait.Private<G>
+					| V.Declaration.Type.Interface.Trait.Protected<G>
 					| V.Declaration.Type.Interface.Trait.Public<G>
 					| V.Declaration.Type.Interface.Trait.Public.Internal<G>
-					| V.Declaration.Type.Interface.Trait.Public.Parent<G>
 					| V.Declaration.Type.Interface.Trait.Public.Restricted<G>;
 			}
 			interface List<
@@ -2994,29 +4795,32 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.struct.private'> = 'declaration.type.struct.private'
-				> extends moduleVisibility.Declaration.Type.Struct.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Struct<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.struct.public'> = 'declaration.type.struct.public'
-				> extends moduleVisibility.Declaration.Type.Struct.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Struct<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.public.internal'> = 'declaration.type.struct.public.internal'
-					> extends moduleVisibility.Declaration.Type.Struct.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.type.struct.public.parent'> = 'declaration.type.struct.public.parent'
-					> extends moduleVisibility.Declaration.Type.Struct.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Struct.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.public.restricted'> =
 							'declaration.type.struct.public.restricted'
-					> extends scopedVisibility.Declaration.Type.Struct.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Struct.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Struct.Public<G>
 						| V.Declaration.Type.Struct.Public.Internal<G>
-						| V.Declaration.Type.Struct.Public.Parent<G>
 						| V.Declaration.Type.Struct.Public.Restricted<G>;
 				}
 				interface Tuple<
@@ -3027,31 +4831,39 @@ declare module './declaration.ts' {
 					interface Private<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.tuple.private'> = 'declaration.type.struct.tuple.private'
-					> extends moduleVisibility.Declaration.Type.Struct.Tuple.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Struct.Tuple<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.tuple.public'> = 'declaration.type.struct.tuple.public'
-					> extends moduleVisibility.Declaration.Type.Struct.Tuple.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Struct.Tuple<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.struct.tuple.public.internal'> =
 								'declaration.type.struct.tuple.public.internal'
-						> extends moduleVisibility.Declaration.Type.Struct.Tuple.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.type.struct.tuple.public.parent'> =
-								'declaration.type.struct.tuple.public.parent'
-						> extends moduleVisibility.Declaration.Type.Struct.Tuple.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Struct.Tuple.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.struct.tuple.public.restricted'> =
 								'declaration.type.struct.tuple.public.restricted'
-						> extends scopedVisibility.Declaration.Type.Struct.Tuple.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Struct.Tuple.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Type.Struct.Tuple.Public<G>
 							| V.Declaration.Type.Struct.Tuple.Public.Internal<G>
-							| V.Declaration.Type.Struct.Tuple.Public.Parent<G>
 							| V.Declaration.Type.Struct.Tuple.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
@@ -3059,7 +4871,6 @@ declare module './declaration.ts' {
 						| V.Declaration.Type.Struct.Tuple.Private<G>
 						| V.Declaration.Type.Struct.Tuple.Public<G>
 						| V.Declaration.Type.Struct.Tuple.Public.Internal<G>
-						| V.Declaration.Type.Struct.Tuple.Public.Parent<G>
 						| V.Declaration.Type.Struct.Tuple.Public.Restricted<G>;
 				}
 				interface Unit<
@@ -3070,31 +4881,36 @@ declare module './declaration.ts' {
 					interface Private<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.unit.private'> = 'declaration.type.struct.unit.private'
-					> extends moduleVisibility.Declaration.Type.Struct.Unit.Private<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Struct.Unit<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
 					interface Public<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.struct.unit.public'> = 'declaration.type.struct.unit.public'
-					> extends moduleVisibility.Declaration.Type.Struct.Unit.Public<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Struct.Unit<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
 					namespace Public {
 						interface Internal<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.struct.unit.public.internal'> =
 								'declaration.type.struct.unit.public.internal'
-						> extends moduleVisibility.Declaration.Type.Struct.Unit.Public.Internal<G, K> {}
-						interface Parent<
-							G extends GrammarMap,
-							K extends gate.Under<'declaration.type.struct.unit.public.parent'> =
-								'declaration.type.struct.unit.public.parent'
-						> extends moduleVisibility.Declaration.Type.Struct.Unit.Public.Parent<G, K> {}
+						> extends gate.RefinedBy<V.Declaration.Type.Struct.Unit.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+							readonly $path: K;
+						}
 						interface Restricted<
 							G extends GrammarMap,
 							K extends gate.Under<'declaration.type.struct.unit.public.restricted'> =
 								'declaration.type.struct.unit.public.restricted'
-						> extends scopedVisibility.Declaration.Type.Struct.Unit.Public.Restricted<G, K> {}
+						> extends gate.RefinedBy<
+							V.Declaration.Type.Struct.Unit.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
 						type Any<G extends GrammarMap> =
 							| V.Declaration.Type.Struct.Unit.Public<G>
 							| V.Declaration.Type.Struct.Unit.Public.Internal<G>
-							| V.Declaration.Type.Struct.Unit.Public.Parent<G>
 							| V.Declaration.Type.Struct.Unit.Public.Restricted<G>;
 					}
 					type Any<G extends GrammarMap> =
@@ -3102,7 +4918,6 @@ declare module './declaration.ts' {
 						| V.Declaration.Type.Struct.Unit.Private<G>
 						| V.Declaration.Type.Struct.Unit.Public<G>
 						| V.Declaration.Type.Struct.Unit.Public.Internal<G>
-						| V.Declaration.Type.Struct.Unit.Public.Parent<G>
 						| V.Declaration.Type.Struct.Unit.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -3110,19 +4925,16 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.Struct.Private<G>
 					| V.Declaration.Type.Struct.Public<G>
 					| V.Declaration.Type.Struct.Public.Internal<G>
-					| V.Declaration.Type.Struct.Public.Parent<G>
 					| V.Declaration.Type.Struct.Public.Restricted<G>
 					| V.Declaration.Type.Struct.Tuple<G>
 					| V.Declaration.Type.Struct.Tuple.Private<G>
 					| V.Declaration.Type.Struct.Tuple.Public<G>
 					| V.Declaration.Type.Struct.Tuple.Public.Internal<G>
-					| V.Declaration.Type.Struct.Tuple.Public.Parent<G>
 					| V.Declaration.Type.Struct.Tuple.Public.Restricted<G>
 					| V.Declaration.Type.Struct.Unit<G>
 					| V.Declaration.Type.Struct.Unit.Private<G>
 					| V.Declaration.Type.Struct.Unit.Public<G>
 					| V.Declaration.Type.Struct.Unit.Public.Internal<G>
-					| V.Declaration.Type.Struct.Unit.Public.Parent<G>
 					| V.Declaration.Type.Struct.Unit.Public.Restricted<G>;
 			}
 			interface TypeAlias<
@@ -3156,31 +4968,33 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.type_alias.private'> = 'declaration.type.type_alias.private'
-				> extends moduleVisibility.Declaration.Type.TypeAlias.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.TypeAlias<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.type_alias.public'> = 'declaration.type.type_alias.public'
-				> extends moduleVisibility.Declaration.Type.TypeAlias.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.TypeAlias<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.type_alias.public.internal'> =
 							'declaration.type.type_alias.public.internal'
-					> extends moduleVisibility.Declaration.Type.TypeAlias.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.type.type_alias.public.parent'> =
-							'declaration.type.type_alias.public.parent'
-					> extends moduleVisibility.Declaration.Type.TypeAlias.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.TypeAlias.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.type_alias.public.restricted'> =
 							'declaration.type.type_alias.public.restricted'
-					> extends scopedVisibility.Declaration.Type.TypeAlias.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.TypeAlias.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.TypeAlias.Public<G>
 						| V.Declaration.Type.TypeAlias.Public.Internal<G>
-						| V.Declaration.Type.TypeAlias.Public.Parent<G>
 						| V.Declaration.Type.TypeAlias.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -3189,7 +5003,6 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.TypeAlias.Private<G>
 					| V.Declaration.Type.TypeAlias.Public<G>
 					| V.Declaration.Type.TypeAlias.Public.Internal<G>
-					| V.Declaration.Type.TypeAlias.Public.Parent<G>
 					| V.Declaration.Type.TypeAlias.Public.Restricted<G>;
 			}
 			interface Union<
@@ -3207,29 +5020,32 @@ declare module './declaration.ts' {
 				interface Private<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.union.private'> = 'declaration.type.union.private'
-				> extends moduleVisibility.Declaration.Type.Union.Private<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Union<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
 				interface Public<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.type.union.public'> = 'declaration.type.union.public'
-				> extends moduleVisibility.Declaration.Type.Union.Public<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Type.Union<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
 				namespace Public {
 					interface Internal<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.union.public.internal'> = 'declaration.type.union.public.internal'
-					> extends moduleVisibility.Declaration.Type.Union.Public.Internal<G, K> {}
-					interface Parent<
-						G extends GrammarMap,
-						K extends gate.Under<'declaration.type.union.public.parent'> = 'declaration.type.union.public.parent'
-					> extends moduleVisibility.Declaration.Type.Union.Public.Parent<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Union.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
 					interface Restricted<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.type.union.public.restricted'> =
 							'declaration.type.union.public.restricted'
-					> extends scopedVisibility.Declaration.Type.Union.Public.Restricted<G, K> {}
+					> extends gate.RefinedBy<V.Declaration.Type.Union.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Type.Union.Public<G>
 						| V.Declaration.Type.Union.Public.Internal<G>
-						| V.Declaration.Type.Union.Public.Parent<G>
 						| V.Declaration.Type.Union.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
@@ -3237,7 +5053,6 @@ declare module './declaration.ts' {
 					| V.Declaration.Type.Union.Private<G>
 					| V.Declaration.Type.Union.Public<G>
 					| V.Declaration.Type.Union.Public.Internal<G>
-					| V.Declaration.Type.Union.Public.Parent<G>
 					| V.Declaration.Type.Union.Public.Restricted<G>;
 			}
 			type Any<G extends GrammarMap> =
@@ -3245,65 +5060,69 @@ declare module './declaration.ts' {
 				| V.Declaration.Type.Class.Private<G>
 				| V.Declaration.Type.Class.Protected<G>
 				| V.Declaration.Type.Class.Public<G>
+				| V.Declaration.Type.Class.Public.Internal<G>
+				| V.Declaration.Type.Class.Public.Restricted<G>
 				| V.Declaration.Type.Class.Record<G>
 				| V.Declaration.Type.Class.Record.Private<G>
 				| V.Declaration.Type.Class.Record.Protected<G>
 				| V.Declaration.Type.Class.Record.Public<G>
+				| V.Declaration.Type.Class.Record.Public.Internal<G>
+				| V.Declaration.Type.Class.Record.Public.Restricted<G>
 				| V.Declaration.Type.Definition<G>
 				| V.Declaration.Type.Definition.Private<G>
 				| V.Declaration.Type.Definition.Public<G>
+				| V.Declaration.Type.Definition.Public.Internal<G>
+				| V.Declaration.Type.Definition.Public.Restricted<G>
 				| V.Declaration.Type.Enum<G>
 				| V.Declaration.Type.Enum.Private<G>
 				| V.Declaration.Type.Enum.Protected<G>
 				| V.Declaration.Type.Enum.Public<G>
 				| V.Declaration.Type.Enum.Public.Internal<G>
-				| V.Declaration.Type.Enum.Public.Parent<G>
 				| V.Declaration.Type.Enum.Public.Restricted<G>
 				| V.Declaration.Type.Interface<G>
 				| V.Declaration.Type.Interface.Annotation<G>
 				| V.Declaration.Type.Interface.Annotation.Private<G>
 				| V.Declaration.Type.Interface.Annotation.Protected<G>
 				| V.Declaration.Type.Interface.Annotation.Public<G>
+				| V.Declaration.Type.Interface.Annotation.Public.Internal<G>
+				| V.Declaration.Type.Interface.Annotation.Public.Restricted<G>
 				| V.Declaration.Type.Interface.Private<G>
 				| V.Declaration.Type.Interface.Protected<G>
 				| V.Declaration.Type.Interface.Public<G>
+				| V.Declaration.Type.Interface.Public.Internal<G>
+				| V.Declaration.Type.Interface.Public.Restricted<G>
 				| V.Declaration.Type.Interface.Trait<G>
 				| V.Declaration.Type.Interface.Trait.Private<G>
+				| V.Declaration.Type.Interface.Trait.Protected<G>
 				| V.Declaration.Type.Interface.Trait.Public<G>
 				| V.Declaration.Type.Interface.Trait.Public.Internal<G>
-				| V.Declaration.Type.Interface.Trait.Public.Parent<G>
 				| V.Declaration.Type.Interface.Trait.Public.Restricted<G>
 				| V.Declaration.Type.List<G>
 				| V.Declaration.Type.Struct<G>
 				| V.Declaration.Type.Struct.Private<G>
 				| V.Declaration.Type.Struct.Public<G>
 				| V.Declaration.Type.Struct.Public.Internal<G>
-				| V.Declaration.Type.Struct.Public.Parent<G>
 				| V.Declaration.Type.Struct.Public.Restricted<G>
 				| V.Declaration.Type.Struct.Tuple<G>
 				| V.Declaration.Type.Struct.Tuple.Private<G>
 				| V.Declaration.Type.Struct.Tuple.Public<G>
 				| V.Declaration.Type.Struct.Tuple.Public.Internal<G>
-				| V.Declaration.Type.Struct.Tuple.Public.Parent<G>
 				| V.Declaration.Type.Struct.Tuple.Public.Restricted<G>
 				| V.Declaration.Type.Struct.Unit<G>
 				| V.Declaration.Type.Struct.Unit.Private<G>
 				| V.Declaration.Type.Struct.Unit.Public<G>
 				| V.Declaration.Type.Struct.Unit.Public.Internal<G>
-				| V.Declaration.Type.Struct.Unit.Public.Parent<G>
 				| V.Declaration.Type.Struct.Unit.Public.Restricted<G>
 				| V.Declaration.Type.TypeAlias<G>
 				| V.Declaration.Type.TypeAlias.Associated<G>
 				| V.Declaration.Type.TypeAlias.Private<G>
 				| V.Declaration.Type.TypeAlias.Public<G>
 				| V.Declaration.Type.TypeAlias.Public.Internal<G>
-				| V.Declaration.Type.TypeAlias.Public.Parent<G>
 				| V.Declaration.Type.TypeAlias.Public.Restricted<G>
 				| V.Declaration.Type.Union<G>
 				| V.Declaration.Type.Union.Private<G>
 				| V.Declaration.Type.Union.Public<G>
 				| V.Declaration.Type.Union.Public.Internal<G>
-				| V.Declaration.Type.Union.Public.Parent<G>
 				| V.Declaration.Type.Union.Public.Restricted<G>;
 		}
 		interface TypeParameter<
@@ -3319,6 +5138,16 @@ declare module './declaration.ts' {
 				G,
 				features.BoundedQuantification,
 				boundedQuantification.Declaration.TypeParameter<G, K>['bounds']
+			>;
+			readonly contravariant?: gate.In<
+				G,
+				features.VarianceAnnotations,
+				varianceAnnotations.Declaration.TypeParameter<G, K>['contravariant']
+			>;
+			readonly covariant?: gate.In<
+				G,
+				features.VarianceAnnotations,
+				varianceAnnotations.Declaration.TypeParameter<G, K>['covariant']
 			>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.TypeParameter<G, K>['names']>;
 		}
@@ -3386,7 +5215,11 @@ declare module './declaration.ts' {
 				features.JavaDeclarations,
 				javaDeclarations.Declaration.Variable<G, K>['attributes']
 			>;
-			readonly byReference?: gate.In<G, features.References, references.Declaration.Variable<G, K>['byReference']>;
+			readonly byReference?: gate.In<
+				G,
+				features.RustDeclarations,
+				rustDeclarations.Declaration.Variable<G, K>['byReference']
+			>;
 			readonly declarators?: gate.In<
 				G,
 				features.DeclaratorLists,
@@ -3409,52 +5242,57 @@ declare module './declaration.ts' {
 			>;
 			readonly mutable?: gate.In<G, features.RustDeclarations, rustDeclarations.Declaration.Variable<G, K>['mutable']>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Variable<G, K>['names']>;
+			readonly safe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Variable<G, K>['safe']>;
 			readonly static?: gate.In<G, features.StaticStorage, staticStorage.Declaration.Variable<G, K>['static']>;
 			readonly type?: gate.In<G, features.TypeAnnotations, typeAnnotations.Declaration.Variable<G, K>['type']>;
+			readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Declaration.Variable<G, K>['unsafe']>;
 			readonly values?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Variable<G, K>['values']>;
 		}
 		namespace Variable {
 			interface Constant<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.variable.constant'> = 'declaration.variable.constant'
-			> extends javascriptBindings.Declaration.Variable.Constant<G, K> {}
+			> extends constantBindings.Declaration.Variable.Constant<G, K> {}
 			interface Pattern<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.variable.pattern'> = 'declaration.variable.pattern'
-			> extends javascriptBindings.Declaration.Variable.Pattern<G, K> {
+			> extends patternDeclarations.Declaration.Variable.Pattern<G, K> {
 				readonly type?: gate.In<G, features.TypeAlgebra, typeAlgebra.Declaration.Variable.Pattern<G, K>['type']>;
 			}
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.variable.private'> = 'declaration.variable.private'
-			> extends moduleVisibility.Declaration.Variable.Private<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Variable<G, K>, V.AccessLevel.Private<G, K>> {
+				readonly $path: K;
+			}
 			interface Public<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.variable.public'> = 'declaration.variable.public'
-			> extends moduleVisibility.Declaration.Variable.Public<G, K> {}
+			> extends gate.RefinedBy<V.Declaration.Variable<G, K>, V.AccessLevel.Public<G, K>> {
+				readonly $path: K;
+			}
 			namespace Public {
 				interface Internal<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.variable.public.internal'> = 'declaration.variable.public.internal'
-				> extends moduleVisibility.Declaration.Variable.Public.Internal<G, K> {}
-				interface Parent<
-					G extends GrammarMap,
-					K extends gate.Under<'declaration.variable.public.parent'> = 'declaration.variable.public.parent'
-				> extends moduleVisibility.Declaration.Variable.Public.Parent<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Variable.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+					readonly $path: K;
+				}
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'declaration.variable.public.restricted'> = 'declaration.variable.public.restricted'
-				> extends scopedVisibility.Declaration.Variable.Public.Restricted<G, K> {}
+				> extends gate.RefinedBy<V.Declaration.Variable.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+					readonly $path: K;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Variable.Public<G>
 					| V.Declaration.Variable.Public.Internal<G>
-					| V.Declaration.Variable.Public.Parent<G>
 					| V.Declaration.Variable.Public.Restricted<G>;
 			}
 			interface Reassignable<
 				G extends GrammarMap,
 				K extends gate.Under<'declaration.variable.reassignable'> = 'declaration.variable.reassignable'
-			> extends javascriptBindings.Declaration.Variable.Reassignable<G, K> {}
+			> extends reassignableBindings.Declaration.Variable.Reassignable<G, K> {}
 			namespace Reassignable {
 				interface FunctionScoped<
 					G extends GrammarMap,
@@ -3472,7 +5310,6 @@ declare module './declaration.ts' {
 				| V.Declaration.Variable.Private<G>
 				| V.Declaration.Variable.Public<G>
 				| V.Declaration.Variable.Public.Internal<G>
-				| V.Declaration.Variable.Public.Parent<G>
 				| V.Declaration.Variable.Public.Restricted<G>
 				| V.Declaration.Variable.Reassignable<G>
 				| V.Declaration.Variable.Reassignable.FunctionScoped<G>;
@@ -3484,20 +5321,30 @@ declare module './declaration.ts' {
 			| V.Declaration.Constant.Private<G>
 			| V.Declaration.Constant.Public<G>
 			| V.Declaration.Constant.Public.Internal<G>
-			| V.Declaration.Constant.Public.Parent<G>
 			| V.Declaration.Constant.Public.Restricted<G>
+			| V.Declaration.Export<G>
+			| V.Declaration.Export.Namespace<G>
+			| V.Declaration.Export.Specifier<G>
 			| V.Declaration.Extension<G>
 			| V.Declaration.Function<G>
+			| V.Declaration.Function.Extern<G>
+			| V.Declaration.Function.Extern.Private<G>
+			| V.Declaration.Function.Extern.Public<G>
+			| V.Declaration.Function.Extern.Public.Internal<G>
+			| V.Declaration.Function.Extern.Public.Restricted<G>
 			| V.Declaration.Function.Private<G>
 			| V.Declaration.Function.Public<G>
 			| V.Declaration.Function.Public.Internal<G>
-			| V.Declaration.Function.Public.Parent<G>
 			| V.Declaration.Function.Public.Restricted<G>
 			| V.Declaration.Function.Signature<G>
+			| V.Declaration.Function.Signature.Extern<G>
+			| V.Declaration.Function.Signature.Extern.Private<G>
+			| V.Declaration.Function.Signature.Extern.Public<G>
+			| V.Declaration.Function.Signature.Extern.Public.Internal<G>
+			| V.Declaration.Function.Signature.Extern.Public.Restricted<G>
 			| V.Declaration.Function.Signature.Private<G>
 			| V.Declaration.Function.Signature.Public<G>
 			| V.Declaration.Function.Signature.Public.Internal<G>
-			| V.Declaration.Function.Signature.Public.Parent<G>
 			| V.Declaration.Function.Signature.Public.Restricted<G>
 			| V.Declaration.FunctionExpression<G>
 			| V.Declaration.Import<G>
@@ -3508,7 +5355,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Import.Package.Private<G>
 			| V.Declaration.Import.Package.Public<G>
 			| V.Declaration.Import.Package.Public.Internal<G>
-			| V.Declaration.Import.Package.Public.Parent<G>
 			| V.Declaration.Import.Package.Public.Restricted<G>
 			| V.Declaration.Import.Specifier<G>
 			| V.Declaration.Macro<G>
@@ -3517,28 +5363,44 @@ declare module './declaration.ts' {
 			| V.Declaration.Macro.Paren<G>
 			| V.Declaration.Member.Accessor.Getter<G>
 			| V.Declaration.Member.Accessor.Getter.Private<G>
+			| V.Declaration.Member.Accessor.Getter.PrivateName<G>
 			| V.Declaration.Member.Accessor.Getter.Protected<G>
 			| V.Declaration.Member.Accessor.Getter.Public<G>
+			| V.Declaration.Member.Accessor.Getter.Public.Internal<G>
+			| V.Declaration.Member.Accessor.Getter.Public.Restricted<G>
 			| V.Declaration.Member.Accessor.Getter.Signature<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Abstract<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.PrivateName<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
 			| V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+			| V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>
 			| V.Declaration.Member.Accessor.Setter<G>
 			| V.Declaration.Member.Accessor.Setter.Private<G>
+			| V.Declaration.Member.Accessor.Setter.PrivateName<G>
 			| V.Declaration.Member.Accessor.Setter.Protected<G>
 			| V.Declaration.Member.Accessor.Setter.Public<G>
+			| V.Declaration.Member.Accessor.Setter.Public.Internal<G>
+			| V.Declaration.Member.Accessor.Setter.Public.Restricted<G>
 			| V.Declaration.Member.Accessor.Setter.Signature<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Abstract<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.PrivateName<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
 			| V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+			| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>
 			| V.Declaration.Member.Attribute<G>
 			| V.Declaration.Member.Constant<G>
 			| V.Declaration.Member.Constructor<G>
@@ -3546,91 +5408,160 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Constructor.Compact.Private<G>
 			| V.Declaration.Member.Constructor.Compact.Protected<G>
 			| V.Declaration.Member.Constructor.Compact.Public<G>
+			| V.Declaration.Member.Constructor.Compact.Public.Internal<G>
+			| V.Declaration.Member.Constructor.Compact.Public.Restricted<G>
 			| V.Declaration.Member.Constructor.Private<G>
 			| V.Declaration.Member.Constructor.Protected<G>
 			| V.Declaration.Member.Constructor.Public<G>
+			| V.Declaration.Member.Constructor.Public.Internal<G>
+			| V.Declaration.Member.Constructor.Public.Restricted<G>
+			| V.Declaration.Member.Constructor.Signature<G>
+			| V.Declaration.Member.Constructor.Signature.Private<G>
+			| V.Declaration.Member.Constructor.Signature.Protected<G>
+			| V.Declaration.Member.Constructor.Signature.Public<G>
+			| V.Declaration.Member.Constructor.Signature.Public.Internal<G>
+			| V.Declaration.Member.Constructor.Signature.Public.Restricted<G>
 			| V.Declaration.Member.EnumMember<G>
 			| V.Declaration.Member.EnumMember.Private<G>
 			| V.Declaration.Member.EnumMember.Public<G>
 			| V.Declaration.Member.EnumMember.Public.Internal<G>
-			| V.Declaration.Member.EnumMember.Public.Parent<G>
 			| V.Declaration.Member.EnumMember.Public.Restricted<G>
 			| V.Declaration.Member.EnumMember.Struct<G>
 			| V.Declaration.Member.EnumMember.Struct.Private<G>
 			| V.Declaration.Member.EnumMember.Struct.Public<G>
 			| V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
-			| V.Declaration.Member.EnumMember.Struct.Public.Parent<G>
 			| V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>
 			| V.Declaration.Member.EnumMember.Tuple<G>
 			| V.Declaration.Member.EnumMember.Tuple.Private<G>
 			| V.Declaration.Member.EnumMember.Tuple.Public<G>
 			| V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
-			| V.Declaration.Member.EnumMember.Tuple.Public.Parent<G>
 			| V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>
 			| V.Declaration.Member.Field<G>
 			| V.Declaration.Member.Field.Definite<G>
 			| V.Declaration.Member.Field.Definite.Private<G>
+			| V.Declaration.Member.Field.Definite.PrivateName<G>
 			| V.Declaration.Member.Field.Definite.Protected<G>
 			| V.Declaration.Member.Field.Definite.Public<G>
+			| V.Declaration.Member.Field.Definite.Public.Internal<G>
+			| V.Declaration.Member.Field.Definite.Public.Restricted<G>
 			| V.Declaration.Member.Field.Optional<G>
 			| V.Declaration.Member.Field.Optional.Private<G>
+			| V.Declaration.Member.Field.Optional.PrivateName<G>
 			| V.Declaration.Member.Field.Optional.Protected<G>
 			| V.Declaration.Member.Field.Optional.Public<G>
+			| V.Declaration.Member.Field.Optional.Public.Internal<G>
+			| V.Declaration.Member.Field.Optional.Public.Restricted<G>
 			| V.Declaration.Member.Field.Private<G>
+			| V.Declaration.Member.Field.PrivateName<G>
 			| V.Declaration.Member.Field.Protected<G>
 			| V.Declaration.Member.Field.Public<G>
 			| V.Declaration.Member.Field.Public.Internal<G>
-			| V.Declaration.Member.Field.Public.Parent<G>
 			| V.Declaration.Member.Field.Public.Restricted<G>
 			| V.Declaration.Member.Field.Signature<G>
 			| V.Declaration.Member.Field.Signature.Private<G>
+			| V.Declaration.Member.Field.Signature.PrivateName<G>
 			| V.Declaration.Member.Field.Signature.Protected<G>
 			| V.Declaration.Member.Field.Signature.Public<G>
+			| V.Declaration.Member.Field.Signature.Public.Internal<G>
+			| V.Declaration.Member.Field.Signature.Public.Restricted<G>
 			| V.Declaration.Member.Macro<G>
 			| V.Declaration.Member.Method<G>
 			| V.Declaration.Member.Method.Class<G>
+			| V.Declaration.Member.Method.Class.Private<G>
+			| V.Declaration.Member.Method.Class.PrivateName<G>
+			| V.Declaration.Member.Method.Class.Protected<G>
+			| V.Declaration.Member.Method.Class.Public<G>
+			| V.Declaration.Member.Method.Class.Public.Internal<G>
+			| V.Declaration.Member.Method.Class.Public.Restricted<G>
+			| V.Declaration.Member.Method.Extern<G>
+			| V.Declaration.Member.Method.Extern.Private<G>
+			| V.Declaration.Member.Method.Extern.PrivateName<G>
+			| V.Declaration.Member.Method.Extern.Protected<G>
+			| V.Declaration.Member.Method.Extern.Public<G>
+			| V.Declaration.Member.Method.Extern.Public.Internal<G>
+			| V.Declaration.Member.Method.Extern.Public.Restricted<G>
 			| V.Declaration.Member.Method.Private<G>
+			| V.Declaration.Member.Method.PrivateName<G>
 			| V.Declaration.Member.Method.Protected<G>
 			| V.Declaration.Member.Method.Public<G>
 			| V.Declaration.Member.Method.Public.Internal<G>
-			| V.Declaration.Member.Method.Public.Parent<G>
 			| V.Declaration.Member.Method.Public.Restricted<G>
 			| V.Declaration.Member.Method.Signature<G>
 			| V.Declaration.Member.Method.Signature.Abstract<G>
 			| V.Declaration.Member.Method.Signature.Abstract.Private<G>
 			| V.Declaration.Member.Method.Signature.Abstract.Protected<G>
 			| V.Declaration.Member.Method.Signature.Abstract.Public<G>
+			| V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+			| V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>
+			| V.Declaration.Member.Method.Signature.Extern<G>
+			| V.Declaration.Member.Method.Signature.Extern.Private<G>
+			| V.Declaration.Member.Method.Signature.Extern.PrivateName<G>
+			| V.Declaration.Member.Method.Signature.Extern.Protected<G>
+			| V.Declaration.Member.Method.Signature.Extern.Public<G>
+			| V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+			| V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>
 			| V.Declaration.Member.Method.Signature.Private<G>
+			| V.Declaration.Member.Method.Signature.PrivateName<G>
 			| V.Declaration.Member.Method.Signature.Protected<G>
 			| V.Declaration.Member.Method.Signature.Public<G>
 			| V.Declaration.Member.Method.Signature.Public.Internal<G>
-			| V.Declaration.Member.Method.Signature.Public.Parent<G>
 			| V.Declaration.Member.Method.Signature.Public.Restricted<G>
 			| V.Declaration.Member.Method.Signature.Static<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+			| V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>
 			| V.Declaration.Member.Method.Signature.Static.Private<G>
+			| V.Declaration.Member.Method.Signature.Static.PrivateName<G>
 			| V.Declaration.Member.Method.Signature.Static.Protected<G>
 			| V.Declaration.Member.Method.Signature.Static.Public<G>
 			| V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-			| V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 			| V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 			| V.Declaration.Member.Method.Special<G>
 			| V.Declaration.Member.Method.Static<G>
+			| V.Declaration.Member.Method.Static.Extern<G>
+			| V.Declaration.Member.Method.Static.Extern.Private<G>
+			| V.Declaration.Member.Method.Static.Extern.PrivateName<G>
+			| V.Declaration.Member.Method.Static.Extern.Protected<G>
+			| V.Declaration.Member.Method.Static.Extern.Public<G>
+			| V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+			| V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>
 			| V.Declaration.Member.Method.Static.Private<G>
+			| V.Declaration.Member.Method.Static.PrivateName<G>
 			| V.Declaration.Member.Method.Static.Protected<G>
 			| V.Declaration.Member.Method.Static.Public<G>
 			| V.Declaration.Member.Method.Static.Public.Internal<G>
-			| V.Declaration.Member.Method.Static.Public.Parent<G>
 			| V.Declaration.Member.Method.Static.Public.Restricted<G>
 			| V.Declaration.Member.Property<G>
 			| V.Declaration.Member.Property.Definite<G>
 			| V.Declaration.Member.Property.Definite.Private<G>
+			| V.Declaration.Member.Property.Definite.PrivateName<G>
 			| V.Declaration.Member.Property.Definite.Protected<G>
 			| V.Declaration.Member.Property.Definite.Public<G>
+			| V.Declaration.Member.Property.Definite.Public.Internal<G>
+			| V.Declaration.Member.Property.Definite.Public.Restricted<G>
 			| V.Declaration.Member.Property.Private<G>
+			| V.Declaration.Member.Property.PrivateName<G>
 			| V.Declaration.Member.Property.Protected<G>
 			| V.Declaration.Member.Property.Public<G>
+			| V.Declaration.Member.Property.Public.Internal<G>
+			| V.Declaration.Member.Property.Public.Restricted<G>
 			| V.Declaration.Member.Property.Signature<G>
 			| V.Declaration.Member.Property.Signature.Abstract<G>
+			| V.Declaration.Member.Property.Signature.Abstract.Private<G>
+			| V.Declaration.Member.Property.Signature.Abstract.Protected<G>
+			| V.Declaration.Member.Property.Signature.Abstract.Public<G>
+			| V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+			| V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>
+			| V.Declaration.Member.Property.Signature.Private<G>
+			| V.Declaration.Member.Property.Signature.PrivateName<G>
+			| V.Declaration.Member.Property.Signature.Protected<G>
+			| V.Declaration.Member.Property.Signature.Public<G>
+			| V.Declaration.Member.Property.Signature.Public.Internal<G>
+			| V.Declaration.Member.Property.Signature.Public.Restricted<G>
 			| V.Declaration.Member.Signature<G>
 			| V.Declaration.Member.Signature.Call<G>
 			| V.Declaration.Member.Signature.Construct<G>
@@ -3645,7 +5576,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Module.Private<G>
 			| V.Declaration.Module.Public<G>
 			| V.Declaration.Module.Public.Internal<G>
-			| V.Declaration.Module.Public.Parent<G>
 			| V.Declaration.Module.Public.Restricted<G>
 			| V.Declaration.Parameter<G>
 			| V.Declaration.Parameter.Constant<G>
@@ -3653,6 +5583,8 @@ declare module './declaration.ts' {
 			| V.Declaration.Parameter.Private<G>
 			| V.Declaration.Parameter.Protected<G>
 			| V.Declaration.Parameter.Public<G>
+			| V.Declaration.Parameter.Public.Internal<G>
+			| V.Declaration.Parameter.Public.Restricted<G>
 			| V.Declaration.Parameter.Receiver<G>
 			| V.Declaration.Parameter.Spread<G>
 			| V.Declaration.Parameter.Variadic<G>
@@ -3661,65 +5593,69 @@ declare module './declaration.ts' {
 			| V.Declaration.Type.Class.Private<G>
 			| V.Declaration.Type.Class.Protected<G>
 			| V.Declaration.Type.Class.Public<G>
+			| V.Declaration.Type.Class.Public.Internal<G>
+			| V.Declaration.Type.Class.Public.Restricted<G>
 			| V.Declaration.Type.Class.Record<G>
 			| V.Declaration.Type.Class.Record.Private<G>
 			| V.Declaration.Type.Class.Record.Protected<G>
 			| V.Declaration.Type.Class.Record.Public<G>
+			| V.Declaration.Type.Class.Record.Public.Internal<G>
+			| V.Declaration.Type.Class.Record.Public.Restricted<G>
 			| V.Declaration.Type.Definition<G>
 			| V.Declaration.Type.Definition.Private<G>
 			| V.Declaration.Type.Definition.Public<G>
+			| V.Declaration.Type.Definition.Public.Internal<G>
+			| V.Declaration.Type.Definition.Public.Restricted<G>
 			| V.Declaration.Type.Enum<G>
 			| V.Declaration.Type.Enum.Private<G>
 			| V.Declaration.Type.Enum.Protected<G>
 			| V.Declaration.Type.Enum.Public<G>
 			| V.Declaration.Type.Enum.Public.Internal<G>
-			| V.Declaration.Type.Enum.Public.Parent<G>
 			| V.Declaration.Type.Enum.Public.Restricted<G>
 			| V.Declaration.Type.Interface<G>
 			| V.Declaration.Type.Interface.Annotation<G>
 			| V.Declaration.Type.Interface.Annotation.Private<G>
 			| V.Declaration.Type.Interface.Annotation.Protected<G>
 			| V.Declaration.Type.Interface.Annotation.Public<G>
+			| V.Declaration.Type.Interface.Annotation.Public.Internal<G>
+			| V.Declaration.Type.Interface.Annotation.Public.Restricted<G>
 			| V.Declaration.Type.Interface.Private<G>
 			| V.Declaration.Type.Interface.Protected<G>
 			| V.Declaration.Type.Interface.Public<G>
+			| V.Declaration.Type.Interface.Public.Internal<G>
+			| V.Declaration.Type.Interface.Public.Restricted<G>
 			| V.Declaration.Type.Interface.Trait<G>
 			| V.Declaration.Type.Interface.Trait.Private<G>
+			| V.Declaration.Type.Interface.Trait.Protected<G>
 			| V.Declaration.Type.Interface.Trait.Public<G>
 			| V.Declaration.Type.Interface.Trait.Public.Internal<G>
-			| V.Declaration.Type.Interface.Trait.Public.Parent<G>
 			| V.Declaration.Type.Interface.Trait.Public.Restricted<G>
 			| V.Declaration.Type.List<G>
 			| V.Declaration.Type.Struct<G>
 			| V.Declaration.Type.Struct.Private<G>
 			| V.Declaration.Type.Struct.Public<G>
 			| V.Declaration.Type.Struct.Public.Internal<G>
-			| V.Declaration.Type.Struct.Public.Parent<G>
 			| V.Declaration.Type.Struct.Public.Restricted<G>
 			| V.Declaration.Type.Struct.Tuple<G>
 			| V.Declaration.Type.Struct.Tuple.Private<G>
 			| V.Declaration.Type.Struct.Tuple.Public<G>
 			| V.Declaration.Type.Struct.Tuple.Public.Internal<G>
-			| V.Declaration.Type.Struct.Tuple.Public.Parent<G>
 			| V.Declaration.Type.Struct.Tuple.Public.Restricted<G>
 			| V.Declaration.Type.Struct.Unit<G>
 			| V.Declaration.Type.Struct.Unit.Private<G>
 			| V.Declaration.Type.Struct.Unit.Public<G>
 			| V.Declaration.Type.Struct.Unit.Public.Internal<G>
-			| V.Declaration.Type.Struct.Unit.Public.Parent<G>
 			| V.Declaration.Type.Struct.Unit.Public.Restricted<G>
 			| V.Declaration.Type.TypeAlias<G>
 			| V.Declaration.Type.TypeAlias.Associated<G>
 			| V.Declaration.Type.TypeAlias.Private<G>
 			| V.Declaration.Type.TypeAlias.Public<G>
 			| V.Declaration.Type.TypeAlias.Public.Internal<G>
-			| V.Declaration.Type.TypeAlias.Public.Parent<G>
 			| V.Declaration.Type.TypeAlias.Public.Restricted<G>
 			| V.Declaration.Type.Union<G>
 			| V.Declaration.Type.Union.Private<G>
 			| V.Declaration.Type.Union.Public<G>
 			| V.Declaration.Type.Union.Public.Internal<G>
-			| V.Declaration.Type.Union.Public.Parent<G>
 			| V.Declaration.Type.Union.Public.Restricted<G>
 			| V.Declaration.TypeParameter<G>
 			| V.Declaration.TypeParameter.Lifetime<G>
@@ -3733,7 +5669,6 @@ declare module './declaration.ts' {
 			| V.Declaration.Variable.Private<G>
 			| V.Declaration.Variable.Public<G>
 			| V.Declaration.Variable.Public.Internal<G>
-			| V.Declaration.Variable.Public.Parent<G>
 			| V.Declaration.Variable.Public.Restricted<G>
 			| V.Declaration.Variable.Reassignable<G>
 			| V.Declaration.Variable.Reassignable.FunctionScoped<G>;
@@ -3852,7 +5787,7 @@ declare module './element.ts' {
 		interface Resource<
 			G extends GrammarMap,
 			K extends gate.Under<'element.resource'> = 'element.resource'
-		> extends resourceStatements.Element.Resource<G, K> {}
+		> extends pythonStatements.Element.Resource<G, K> {}
 		interface Spread<G extends GrammarMap, K extends gate.Under<'element.spread'> = 'element.spread'> extends spreads
 			.Element.Spread<G, K> {}
 		namespace Spread {
@@ -3872,7 +5807,7 @@ declare module './element.ts' {
 		interface Struct<
 			G extends GrammarMap,
 			K extends gate.Under<'element.struct'> = 'element.struct'
-		> extends structLiterals.Element.Struct<G, K> {}
+		> extends structFieldInitializers.Element.Struct<G, K> {}
 		namespace Struct {
 			interface Base<
 				G extends GrammarMap,
@@ -3881,7 +5816,7 @@ declare module './element.ts' {
 			interface Field<
 				G extends GrammarMap,
 				K extends gate.Under<'element.struct.field'> = 'element.struct.field'
-			> extends structLiterals.Element.Struct.Field<G, K> {
+			> extends structFieldInitializers.Element.Struct.Field<G, K> {
 				readonly attributes?: gate.In<
 					G,
 					features.RustDeclarations,
@@ -3900,25 +5835,6 @@ declare module './element.ts' {
 				K extends gate.Under<'element.template.substitution'> = 'element.template.substitution'
 			> extends typeAlgebra.Element.Template.Substitution<G, K> {}
 			type Any<G extends GrammarMap> = V.Element.Template<G> | V.Element.Template.Substitution<G>;
-		}
-		interface Tuple<G extends GrammarMap, K extends gate.Under<'element.tuple'> = 'element.tuple'> extends typeAlgebra
-			.Element.Tuple<G, K> {}
-		namespace Tuple {
-			interface Member<
-				G extends GrammarMap,
-				K extends gate.Under<'element.tuple.member'> = 'element.tuple.member'
-			> extends typeAlgebra.Element.Tuple.Member<G, K> {}
-			namespace Member {
-				interface Optional<
-					G extends GrammarMap,
-					K extends gate.Under<'element.tuple.member.optional'> = 'element.tuple.member.optional'
-				> extends typeAlgebra.Element.Tuple.Member.Optional<G, K> {}
-				type Any<G extends GrammarMap> = V.Element.Tuple.Member<G> | V.Element.Tuple.Member.Optional<G>;
-			}
-			type Any<G extends GrammarMap> =
-				| V.Element.Tuple<G>
-				| V.Element.Tuple.Member<G>
-				| V.Element.Tuple.Member.Optional<G>;
 		}
 		interface TypeArgument<
 			G extends GrammarMap,
@@ -3957,9 +5873,6 @@ declare module './element.ts' {
 			| V.Element.Struct.Field<G>
 			| V.Element.Template<G>
 			| V.Element.Template.Substitution<G>
-			| V.Element.Tuple<G>
-			| V.Element.Tuple.Member<G>
-			| V.Element.Tuple.Member.Optional<G>
 			| V.Element.TypeArgument<G>
 			| V.Element.TypeBinding<G>;
 	}
@@ -3993,7 +5906,7 @@ declare module './expression.ts' {
 				interface Coalesce<
 					G extends GrammarMap,
 					K extends gate.Under<'expression.assignment.compound.coalesce'> = 'expression.assignment.compound.coalesce'
-				> extends javascriptOperators.Expression.Assignment.Compound.Coalesce<G, K> {}
+				> extends coalescingAssignment.Expression.Assignment.Compound.Coalesce<G, K> {}
 				interface Exponent<
 					G extends GrammarMap,
 					K extends gate.Under<'expression.assignment.compound.exponent'> = 'expression.assignment.compound.exponent'
@@ -4016,7 +5929,7 @@ declare module './expression.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'expression.assignment.compound.shift_right_unsigned'> =
 						'expression.assignment.compound.shift_right_unsigned'
-				> extends javascriptOperators.Expression.Assignment.Compound.ShiftRightUnsigned<G, K> {}
+				> extends unsignedShift.Expression.Assignment.Compound.ShiftRightUnsigned<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Expression.Assignment.Compound<G>
 					| V.Expression.Assignment.Compound.Add<G>
@@ -4098,7 +6011,7 @@ declare module './expression.ts' {
 			interface Coalesce<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.binary.coalesce'> = 'expression.binary.coalesce'
-			> extends javascriptOperators.Expression.Binary.Coalesce<G, K> {}
+			> extends nullishCoalescing.Expression.Binary.Coalesce<G, K> {}
 			namespace Comparison {
 				interface Chain<
 					G extends GrammarMap,
@@ -4175,7 +6088,7 @@ declare module './expression.ts' {
 				interface Instanceof<
 					G extends GrammarMap,
 					K extends gate.Under<'expression.binary.membership.instanceof'> = 'expression.binary.membership.instanceof'
-				> extends javascriptOperators.Expression.Binary.Membership.Instanceof<G, K> {}
+				> extends typeTests.Expression.Binary.Membership.Instanceof<G, K> {}
 				interface NotIn<
 					G extends GrammarMap,
 					K extends gate.Under<'expression.binary.membership.not_in'> = 'expression.binary.membership.not_in'
@@ -4190,7 +6103,7 @@ declare module './expression.ts' {
 				interface RightUnsigned<
 					G extends GrammarMap,
 					K extends gate.Under<'expression.binary.shift.right_unsigned'> = 'expression.binary.shift.right_unsigned'
-				> extends javascriptOperators.Expression.Binary.Shift.RightUnsigned<G, K> {}
+				> extends unsignedShift.Expression.Binary.Shift.RightUnsigned<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Expression.Binary.Shift.Left<G>
 					| V.Expression.Binary.Shift.Right<G>
@@ -4253,7 +6166,7 @@ declare module './expression.ts' {
 			interface Construct<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.call.construct'> = 'expression.call.construct'
-			> extends javascriptClasses.Expression.Call.Construct<G, K> {
+			> extends newExpressions.Expression.Call.Construct<G, K> {
 				readonly attributes?: gate.In<
 					G,
 					features.JavaExpressions,
@@ -4274,7 +6187,7 @@ declare module './expression.ts' {
 				interface Bare<
 					G extends GrammarMap,
 					K extends gate.Under<'expression.call.construct.bare'> = 'expression.call.construct.bare'
-				> extends javascriptClasses.Expression.Call.Construct.Bare<G, K> {}
+				> extends bareNewExpressions.Expression.Call.Construct.Bare<G, K> {}
 				type Any<G extends GrammarMap> = V.Expression.Call.Construct<G> | V.Expression.Call.Construct.Bare<G>;
 			}
 			type Import<G extends GrammarMap> = javascriptModules.Expression.Call.Import<G>;
@@ -4318,7 +6231,7 @@ declare module './expression.ts' {
 			interface Assertion<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.cast.assertion'> = 'expression.cast.assertion'
-			> extends typeAlgebra.Expression.Cast.Assertion<G, K> {}
+			> extends typeAssertions.Expression.Cast.Assertion<G, K> {}
 			namespace Assertion {
 				interface AngleBracket<
 					G extends GrammarMap,
@@ -4329,7 +6242,7 @@ declare module './expression.ts' {
 			interface Conversion<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.cast.conversion'> = 'expression.cast.conversion'
-			> extends systemsTypes.Expression.Cast.Conversion<G, K> {}
+			> extends conversionExpressions.Expression.Cast.Conversion<G, K> {}
 			interface NonNull<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.cast.non_null'> = 'expression.cast.non_null'
@@ -4408,7 +6321,7 @@ declare module './expression.ts' {
 			interface Object<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.collection.object'> = 'expression.collection.object'
-			> extends javascriptExpressions.Expression.Collection.Object<G, K> {}
+			> extends objectLiterals.Expression.Collection.Object<G, K> {}
 			interface Set<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.collection.set'> = 'expression.collection.set'
@@ -4475,7 +6388,7 @@ declare module './expression.ts' {
 		interface Function<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.function'> = 'expression.function'
-		> extends javascriptExpressions.Expression.Function<G, K> {
+		> extends functionExpressions.Expression.Function<G, K> {
 			readonly async?: gate.In<
 				G,
 				features.AsyncFunctionExpressions,
@@ -4488,7 +6401,11 @@ declare module './expression.ts' {
 			>;
 			readonly receiver?: gate.In<G, features.TypedReceivers, typedReceivers.Expression.Function<G, K>['receiver']>;
 			readonly results?: gate.In<G, features.GoDeclarations, goDeclarations.Expression.Function<G, K>['results']>;
-			readonly returnType?: gate.In<G, features.TypeAlgebra, typeAlgebra.Expression.Function<G, K>['returnType']>;
+			readonly returnType?: gate.In<
+				G,
+				features.FunctionReturnTypes,
+				functionReturnTypes.Expression.Function<G, K>['returnType']
+			>;
 			readonly typeParameters?: gate.In<
 				G,
 				features.GenericExpressions,
@@ -4499,7 +6416,7 @@ declare module './expression.ts' {
 		interface Instantiation<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.instantiation'> = 'expression.instantiation'
-		> extends genericSignatures.Expression.Instantiation<G, K> {}
+		> extends instantiationExpressions.Expression.Instantiation<G, K> {}
 		interface Interpolation<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.interpolation'> = 'expression.interpolation'
@@ -4532,7 +6449,7 @@ declare module './expression.ts' {
 		}
 		interface Lambda<G extends GrammarMap, K extends gate.Under<'expression.lambda'> = 'expression.lambda'> {
 			readonly async?: gate.In<G, features.AsyncLambdas, asyncLambdas.Expression.Lambda<G, K>['async']>;
-			readonly move?: gate.In<G, features.References, references.Expression.Lambda<G, K>['move']>;
+			readonly move?: gate.In<G, features.RustExpressions, rustExpressions.Expression.Lambda<G, K>['move']>;
 			readonly returnType?: gate.In<
 				G,
 				features.AnnotatedLambdas,
@@ -4606,7 +6523,7 @@ declare module './expression.ts' {
 		interface Sequence<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.sequence'> = 'expression.sequence'
-		> extends javascriptExpressions.Expression.Sequence<G, K> {}
+		> extends sequenceExpressions.Expression.Sequence<G, K> {}
 		interface Slice<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.slice'> = 'expression.slice'
@@ -4670,16 +6587,16 @@ declare module './expression.ts' {
 		interface Update<
 			G extends GrammarMap,
 			K extends gate.Under<'expression.update'> = 'expression.update'
-		> extends javascriptOperators.Expression.Update<G, K> {}
+		> extends incrementDecrement.Expression.Update<G, K> {}
 		namespace Update {
 			interface Decrement<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.update.decrement'> = 'expression.update.decrement'
-			> extends javascriptOperators.Expression.Update.Decrement<G, K> {}
+			> extends incrementDecrement.Expression.Update.Decrement<G, K> {}
 			interface Increment<
 				G extends GrammarMap,
 				K extends gate.Under<'expression.update.increment'> = 'expression.update.increment'
-			> extends javascriptOperators.Expression.Update.Increment<G, K> {}
+			> extends incrementDecrement.Expression.Update.Increment<G, K> {}
 			type Any<G extends GrammarMap> =
 				| V.Expression.Update<G>
 				| V.Expression.Update.Decrement<G>
@@ -4855,8 +6772,8 @@ declare module './identifier.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'identifier.lifetime'> = 'identifier.lifetime'
 		> extends lifetimes.Identifier.Lifetime<G, K> {}
-		type Receiver<G extends GrammarMap> = methodSignatures.Identifier.Receiver<G>;
-		type Super<G extends GrammarMap> = javascriptExpressions.Identifier.Super<G>;
+		type Receiver<G extends GrammarMap> = receiverReferences.Identifier.Receiver<G>;
+		type Super<G extends GrammarMap> = superclassReferences.Identifier.Super<G>;
 		type Any<G extends GrammarMap> =
 			| V.Identifier<G>
 			| V.Identifier.Label<G>
@@ -5113,7 +7030,7 @@ declare module './literal.ts' {
 			interface Interpolated<
 				G extends GrammarMap,
 				K extends gate.Under<'literal.string.interpolated'> = 'literal.string.interpolated'
-			> extends stringInterpolation.Literal.String.Interpolated<G, K> {}
+			> extends interpolatedStrings.Literal.String.Interpolated<G, K> {}
 			namespace Interpolated {
 				interface Deferred<
 					G extends GrammarMap,
@@ -5502,90 +7419,13 @@ declare module './macro.ts' {
 	}
 }
 
-declare module './modifier.ts' {
-	namespace Modifier {
-		interface Extern<
-			G extends GrammarMap,
-			K extends gate.Under<'modifier.extern'> = 'modifier.extern'
-		> extends foreignFunctionInterface.Modifier.Extern<G, K> {}
-		interface Visibility<
-			G extends GrammarMap,
-			K extends gate.Under<'modifier.visibility'> = 'modifier.visibility'
-		> extends visibility.Modifier.Visibility<G, K> {}
-		namespace Visibility {
-			interface Private<
-				G extends GrammarMap,
-				K extends gate.Under<'modifier.visibility.private'> = 'modifier.visibility.private'
-			> extends visibility.Modifier.Visibility.Private<G, K> {}
-			interface Protected<
-				G extends GrammarMap,
-				K extends gate.Under<'modifier.visibility.protected'> = 'modifier.visibility.protected'
-			> extends classVisibility.Modifier.Visibility.Protected<G, K> {}
-			interface Public<
-				G extends GrammarMap,
-				K extends gate.Under<'modifier.visibility.public'> = 'modifier.visibility.public'
-			> extends visibility.Modifier.Visibility.Public<G, K> {}
-			namespace Public {
-				interface Internal<
-					G extends GrammarMap,
-					K extends gate.Under<'modifier.visibility.public.internal'> = 'modifier.visibility.public.internal'
-				> extends moduleVisibility.Modifier.Visibility.Public.Internal<G, K> {}
-				interface Parent<
-					G extends GrammarMap,
-					K extends gate.Under<'modifier.visibility.public.parent'> = 'modifier.visibility.public.parent'
-				> extends moduleVisibility.Modifier.Visibility.Public.Parent<G, K> {}
-				interface Restricted<
-					G extends GrammarMap,
-					K extends gate.Under<'modifier.visibility.public.restricted'> = 'modifier.visibility.public.restricted'
-				> extends scopedVisibility.Modifier.Visibility.Public.Restricted<G, K> {}
-				type Any<G extends GrammarMap> =
-					| V.Modifier.Visibility.Public<G>
-					| V.Modifier.Visibility.Public.Internal<G>
-					| V.Modifier.Visibility.Public.Parent<G>
-					| V.Modifier.Visibility.Public.Restricted<G>
-					| Text<G, 'modifier.visibility.public'>
-					| Text<G, 'modifier.visibility.public.internal'>;
-			}
-			type Any<G extends GrammarMap> =
-				| V.Modifier.Visibility<G>
-				| V.Modifier.Visibility.Private<G>
-				| V.Modifier.Visibility.Protected<G>
-				| V.Modifier.Visibility.Public<G>
-				| V.Modifier.Visibility.Public.Internal<G>
-				| V.Modifier.Visibility.Public.Parent<G>
-				| V.Modifier.Visibility.Public.Restricted<G>
-				| Text<G, 'modifier.visibility'>
-				| Text<G, 'modifier.visibility.private'>
-				| Text<G, 'modifier.visibility.protected'>
-				| Text<G, 'modifier.visibility.public'>
-				| Text<G, 'modifier.visibility.public.internal'>;
-		}
-		type Any<G extends GrammarMap> =
-			| V.Modifier<G>
-			| V.Modifier.Extern<G>
-			| V.Modifier.Visibility<G>
-			| V.Modifier.Visibility.Private<G>
-			| V.Modifier.Visibility.Protected<G>
-			| V.Modifier.Visibility.Public<G>
-			| V.Modifier.Visibility.Public.Internal<G>
-			| V.Modifier.Visibility.Public.Parent<G>
-			| V.Modifier.Visibility.Public.Restricted<G>
-			| Text<G, 'modifier.extern'>
-			| Text<G, 'modifier.visibility'>
-			| Text<G, 'modifier.visibility.private'>
-			| Text<G, 'modifier.visibility.protected'>
-			| Text<G, 'modifier.visibility.public'>
-			| Text<G, 'modifier.visibility.public.internal'>;
-	}
-}
-
 declare module './pattern.ts' {
 	namespace Pattern {
 		namespace Declaration {
 			interface Variable<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.declaration.variable'> = 'pattern.declaration.variable'
-			> extends matchExpressions.Pattern.Declaration.Variable<G, K> {
+			> extends patternVariables.Pattern.Declaration.Variable<G, K> {
 				readonly byReference?: gate.In<
 					G,
 					features.RustDeclarations,
@@ -5625,7 +7465,7 @@ declare module './pattern.ts' {
 			interface Pair<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.element.pair'> = 'pattern.element.pair'
-			> extends keyValuePairs.Pattern.Element.Pair<G, K> {
+			> extends keyValuePatterns.Pattern.Element.Pair<G, K> {
 				readonly computed?: gate.In<G, features.ComputedKeys, computedKeys.Pattern.Element.Pair<G, K>['computed']>;
 			}
 			interface Spread<
@@ -5648,7 +7488,13 @@ declare module './pattern.ts' {
 				interface Field<
 					G extends GrammarMap,
 					K extends gate.Under<'pattern.element.struct.field'> = 'pattern.element.struct.field'
-				> extends structPatterns.Pattern.Element.Struct.Field<G, K> {}
+				> extends structPatterns.Pattern.Element.Struct.Field<G, K> {
+					readonly attributes?: gate.In<
+						G,
+						features.RustDeclarations,
+						rustDeclarations.Pattern.Element.Struct.Field<G, K>['attributes']
+					>;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Pattern.Element.Struct<G>
 					| V.Pattern.Element.Struct.Base<G>
@@ -5671,18 +7517,18 @@ declare module './pattern.ts' {
 				interface Arithmetic<
 					G extends GrammarMap,
 					K extends gate.Under<'pattern.expression.binary.arithmetic'> = 'pattern.expression.binary.arithmetic'
-				> extends complexNumbers.Pattern.Expression.Binary.Arithmetic<G, K> {}
+				> extends pythonDestructuring.Pattern.Expression.Binary.Arithmetic<G, K> {}
 				namespace Arithmetic {
 					interface Add<
 						G extends GrammarMap,
 						K extends gate.Under<'pattern.expression.binary.arithmetic.add'> =
 							'pattern.expression.binary.arithmetic.add'
-					> extends complexNumbers.Pattern.Expression.Binary.Arithmetic.Add<G, K> {}
+					> extends pythonDestructuring.Pattern.Expression.Binary.Arithmetic.Add<G, K> {}
 					interface Subtract<
 						G extends GrammarMap,
 						K extends gate.Under<'pattern.expression.binary.arithmetic.subtract'> =
 							'pattern.expression.binary.arithmetic.subtract'
-					> extends complexNumbers.Pattern.Expression.Binary.Arithmetic.Subtract<G, K> {}
+					> extends pythonDestructuring.Pattern.Expression.Binary.Arithmetic.Subtract<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Pattern.Expression.Binary.Arithmetic<G>
 						| V.Pattern.Expression.Binary.Arithmetic.Add<G>
@@ -5705,7 +7551,7 @@ declare module './pattern.ts' {
 				interface Construct<
 					G extends GrammarMap,
 					K extends gate.Under<'pattern.expression.call.construct'> = 'pattern.expression.call.construct'
-				> extends structPatterns.Pattern.Expression.Call.Construct<G, K> {}
+				> extends constructorPatterns.Pattern.Expression.Call.Construct<G, K> {}
 				interface Macro<
 					G extends GrammarMap,
 					K extends gate.Under<'pattern.expression.call.macro'> = 'pattern.expression.call.macro'
@@ -5786,7 +7632,7 @@ declare module './pattern.ts' {
 			interface Reference<
 				G extends GrammarMap,
 				K extends gate.Under<'pattern.expression.reference'> = 'pattern.expression.reference'
-			> extends references.Pattern.Expression.Reference<G, K> {}
+			> extends rustDeclarations.Pattern.Expression.Reference<G, K> {}
 			type Any<G extends GrammarMap> =
 				| V.Pattern.Expression.Assignment<G>
 				| V.Pattern.Expression.Binary.Arithmetic<G>
@@ -5931,17 +7777,17 @@ declare module './statement.ts' {
 			readonly typeOnly?: gate.In<G, features.TypeOnlyImports, typeOnlyImports.Statement.Export<G, K>['typeOnly']>;
 		}
 		namespace Export {
-			interface All<
+			interface Assignment<
 				G extends GrammarMap,
-				K extends gate.Under<'statement.export.all'> = 'statement.export.all'
-			> extends javascriptModules.Statement.Export.All<G, K> {}
+				K extends gate.Under<'statement.export.assignment'> = 'statement.export.assignment'
+			> extends javascriptModules.Statement.Export.Assignment<G, K> {}
 			interface Default<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.export.default'> = 'statement.export.default'
 			> extends javascriptModules.Statement.Export.Default<G, K> {}
 			type Any<G extends GrammarMap> =
 				| V.Statement.Export<G>
-				| V.Statement.Export.All<G>
+				| V.Statement.Export.Assignment<G>
 				| V.Statement.Export.Default<G>;
 		}
 		type Fallthrough<G extends GrammarMap> = explicitFallthrough.Statement.Fallthrough<G>;
@@ -5972,7 +7818,7 @@ declare module './statement.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'statement.import'> = 'statement.import'
 		> extends modules.Statement.Import<G, K> {
-			readonly argument?: gate.In<G, features.ImportTrees, importTrees.Statement.Import<G, K>['argument']>;
+			readonly argument?: gate.In<G, features.ImportPaths, importPaths.Statement.Import<G, K>['argument']>;
 			readonly attributes?: gate.In<
 				G,
 				features.JavaScriptModules,
@@ -5983,6 +7829,7 @@ declare module './statement.ts' {
 				features.JavaScriptModules,
 				javascriptModules.Statement.Import<G, K>['importClause']
 			>;
+			readonly lazy?: gate.In<G, features.LazyImports, lazyImports.Statement.Import<G, K>['lazy']>;
 			readonly module?: gate.In<G, features.NamedImports, namedImports.Statement.Import<G, K>['module']>;
 			readonly names?: gate.In<G, features.ImportLists, importLists.Statement.Import<G, K>['names']>;
 			readonly static?: gate.In<G, features.StaticImports, staticImports.Statement.Import<G, K>['static']>;
@@ -5997,41 +7844,48 @@ declare module './statement.ts' {
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.future'> = 'statement.import.future'
 			> extends fromImports.Statement.Import.Future<G, K> {}
+			interface Module<
+				G extends GrammarMap,
+				K extends gate.Under<'statement.import.module'> = 'statement.import.module'
+			> extends javaModules.Statement.Import.Module<G, K> {}
 			interface Private<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.private'> = 'statement.import.private'
-			> extends moduleVisibility.Statement.Import.Private<G, K> {}
+			> extends gate.RefinedBy<V.Statement.Import<G, K>, V.AccessLevel.Private<G, K>> {
+				readonly $path: K;
+			}
 			interface Public<
 				G extends GrammarMap,
 				K extends gate.Under<'statement.import.public'> = 'statement.import.public'
-			> extends moduleVisibility.Statement.Import.Public<G, K> {}
+			> extends gate.RefinedBy<V.Statement.Import<G, K>, V.AccessLevel.Public<G, K>> {
+				readonly $path: K;
+			}
 			namespace Public {
 				interface Internal<
 					G extends GrammarMap,
 					K extends gate.Under<'statement.import.public.internal'> = 'statement.import.public.internal'
-				> extends moduleVisibility.Statement.Import.Public.Internal<G, K> {}
-				interface Parent<
-					G extends GrammarMap,
-					K extends gate.Under<'statement.import.public.parent'> = 'statement.import.public.parent'
-				> extends moduleVisibility.Statement.Import.Public.Parent<G, K> {}
+				> extends gate.RefinedBy<V.Statement.Import.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+					readonly $path: K;
+				}
 				interface Restricted<
 					G extends GrammarMap,
 					K extends gate.Under<'statement.import.public.restricted'> = 'statement.import.public.restricted'
-				> extends scopedVisibility.Statement.Import.Public.Restricted<G, K> {}
+				> extends gate.RefinedBy<V.Statement.Import.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+					readonly $path: K;
+				}
 				type Any<G extends GrammarMap> =
 					| V.Statement.Import.Public<G>
 					| V.Statement.Import.Public.Internal<G>
-					| V.Statement.Import.Public.Parent<G>
 					| V.Statement.Import.Public.Restricted<G>;
 			}
 			type Any<G extends GrammarMap> =
 				| V.Statement.Import<G>
 				| V.Statement.Import.From<G>
 				| V.Statement.Import.Future<G>
+				| V.Statement.Import.Module<G>
 				| V.Statement.Import.Private<G>
 				| V.Statement.Import.Public<G>
 				| V.Statement.Import.Public.Internal<G>
-				| V.Statement.Import.Public.Parent<G>
 				| V.Statement.Import.Public.Restricted<G>;
 		}
 		interface Labeled<
@@ -6184,7 +8038,7 @@ declare module './statement.ts' {
 			| V.Statement.Empty<G>
 			| V.Statement.Exec<G>
 			| V.Statement.Export<G>
-			| V.Statement.Export.All<G>
+			| V.Statement.Export.Assignment<G>
 			| V.Statement.Export.Default<G>
 			| V.Statement.Expression<G>
 			| V.Statement.Fallthrough<G>
@@ -6195,10 +8049,10 @@ declare module './statement.ts' {
 			| V.Statement.Import<G>
 			| V.Statement.Import.From<G>
 			| V.Statement.Import.Future<G>
+			| V.Statement.Import.Module<G>
 			| V.Statement.Import.Private<G>
 			| V.Statement.Import.Public<G>
 			| V.Statement.Import.Public.Internal<G>
-			| V.Statement.Import.Public.Parent<G>
 			| V.Statement.Import.Public.Restricted<G>
 			| V.Statement.Labeled<G>
 			| V.Statement.Lock<G>
@@ -6286,7 +8140,38 @@ declare module './type.ts' {
 					arrayCreationExpressions.Type.Element.Dimension<G, K>['length']
 				>;
 			}
-			type Any<G extends GrammarMap> = V.Type.Element.Attributed<G> | V.Type.Element.Dimension<G>;
+			interface Spread<
+				G extends GrammarMap,
+				K extends gate.Under<'type.element.spread'> = 'type.element.spread'
+			> extends spreadTypes.Type.Element.Spread<G, K> {}
+			interface Tuple<
+				G extends GrammarMap,
+				K extends gate.Under<'type.element.tuple'> = 'type.element.tuple'
+			> extends typeAlgebra.Type.Element.Tuple<G, K> {}
+			namespace Tuple {
+				interface Member<
+					G extends GrammarMap,
+					K extends gate.Under<'type.element.tuple.member'> = 'type.element.tuple.member'
+				> extends typeAlgebra.Type.Element.Tuple.Member<G, K> {}
+				namespace Member {
+					interface Optional<
+						G extends GrammarMap,
+						K extends gate.Under<'type.element.tuple.member.optional'> = 'type.element.tuple.member.optional'
+					> extends typeAlgebra.Type.Element.Tuple.Member.Optional<G, K> {}
+					type Any<G extends GrammarMap> = V.Type.Element.Tuple.Member<G> | V.Type.Element.Tuple.Member.Optional<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Type.Element.Tuple<G>
+					| V.Type.Element.Tuple.Member<G>
+					| V.Type.Element.Tuple.Member.Optional<G>;
+			}
+			type Any<G extends GrammarMap> =
+				| V.Type.Element.Attributed<G>
+				| V.Type.Element.Dimension<G>
+				| V.Type.Element.Spread<G>
+				| V.Type.Element.Tuple<G>
+				| V.Type.Element.Tuple.Member<G>
+				| V.Type.Element.Tuple.Member.Optional<G>;
 		}
 		namespace Expression {
 			namespace Binary {
@@ -6294,7 +8179,7 @@ declare module './type.ts' {
 					interface And<
 						G extends GrammarMap,
 						K extends gate.Under<'type.expression.binary.logical.and'> = 'type.expression.binary.logical.and'
-					> extends typeAlgebra.Type.Expression.Binary.Logical.And<G, K> {}
+					> extends intersectionTypes.Type.Expression.Binary.Logical.And<G, K> {}
 					interface Or<
 						G extends GrammarMap,
 						K extends gate.Under<'type.expression.binary.logical.or'> = 'type.expression.binary.logical.or'
@@ -6333,7 +8218,7 @@ declare module './type.ts' {
 					interface Sized<
 						G extends GrammarMap,
 						K extends gate.Under<'type.expression.collection.list.sized'> = 'type.expression.collection.list.sized'
-					> extends systemsTypes.Type.Expression.Collection.List.Sized<G, K> {}
+					> extends sizedArrayTypes.Type.Expression.Collection.List.Sized<G, K> {}
 					type Any<G extends GrammarMap> =
 						| V.Type.Expression.Collection.List<G>
 						| V.Type.Expression.Collection.List.Sized<G>;
@@ -6345,17 +8230,102 @@ declare module './type.ts' {
 				interface Object<
 					G extends GrammarMap,
 					K extends gate.Under<'type.expression.collection.object'> = 'type.expression.collection.object'
-				> extends typeAlgebra.Type.Expression.Collection.Object<G, K> {}
+				> extends objectTypes.Type.Expression.Collection.Object<G, K> {}
 				interface Tuple<
 					G extends GrammarMap,
 					K extends gate.Under<'type.expression.collection.tuple'> = 'type.expression.collection.tuple'
-				> extends staticTypes.Type.Expression.Collection.Tuple<G, K> {}
+				> extends tupleTypes.Type.Expression.Collection.Tuple<G, K> {}
 				type Any<G extends GrammarMap> =
 					| V.Type.Expression.Collection.List<G>
 					| V.Type.Expression.Collection.List.Sized<G>
 					| V.Type.Expression.Collection.Map<G>
 					| V.Type.Expression.Collection.Object<G>
 					| V.Type.Expression.Collection.Tuple<G>;
+			}
+			interface Comprehension<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.comprehension'> = 'type.expression.comprehension'
+			> extends mappedTypes.Type.Expression.Comprehension<G, K> {}
+			namespace Comprehension {
+				interface Map<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.comprehension.map'> = 'type.expression.comprehension.map'
+				> extends mappedTypes.Type.Expression.Comprehension.Map<G, K> {}
+				namespace Map {
+					interface Mutable<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.mutable'> =
+							'type.expression.comprehension.map.mutable'
+					> extends mappedTypes.Type.Expression.Comprehension.Map.Mutable<G, K> {}
+					namespace Mutable {
+						interface Optional<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.mutable.optional'> =
+								'type.expression.comprehension.map.mutable.optional'
+						> extends mappedTypes.Type.Expression.Comprehension.Map.Mutable.Optional<G, K> {}
+						interface Required<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.mutable.required'> =
+								'type.expression.comprehension.map.mutable.required'
+						> extends mappedTypes.Type.Expression.Comprehension.Map.Mutable.Required<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Type.Expression.Comprehension.Map.Mutable<G>
+							| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+							| V.Type.Expression.Comprehension.Map.Mutable.Required<G>;
+					}
+					interface Optional<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.optional'> =
+							'type.expression.comprehension.map.optional'
+					> extends mappedTypes.Type.Expression.Comprehension.Map.Optional<G, K> {}
+					interface Readonly<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.readonly'> =
+							'type.expression.comprehension.map.readonly'
+					> extends mappedTypes.Type.Expression.Comprehension.Map.Readonly<G, K> {}
+					namespace Readonly {
+						interface Optional<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.readonly.optional'> =
+								'type.expression.comprehension.map.readonly.optional'
+						> extends mappedTypes.Type.Expression.Comprehension.Map.Readonly.Optional<G, K> {}
+						interface Required<
+							G extends GrammarMap,
+							K extends gate.Under<'type.expression.comprehension.map.readonly.required'> =
+								'type.expression.comprehension.map.readonly.required'
+						> extends mappedTypes.Type.Expression.Comprehension.Map.Readonly.Required<G, K> {}
+						type Any<G extends GrammarMap> =
+							| V.Type.Expression.Comprehension.Map.Readonly<G>
+							| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+							| V.Type.Expression.Comprehension.Map.Readonly.Required<G>;
+					}
+					interface Required<
+						G extends GrammarMap,
+						K extends gate.Under<'type.expression.comprehension.map.required'> =
+							'type.expression.comprehension.map.required'
+					> extends mappedTypes.Type.Expression.Comprehension.Map.Required<G, K> {}
+					type Any<G extends GrammarMap> =
+						| V.Type.Expression.Comprehension.Map<G>
+						| V.Type.Expression.Comprehension.Map.Mutable<G>
+						| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+						| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+						| V.Type.Expression.Comprehension.Map.Optional<G>
+						| V.Type.Expression.Comprehension.Map.Readonly<G>
+						| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+						| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+						| V.Type.Expression.Comprehension.Map.Required<G>;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Comprehension<G>
+					| V.Type.Expression.Comprehension.Map<G>
+					| V.Type.Expression.Comprehension.Map.Mutable<G>
+					| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+					| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+					| V.Type.Expression.Comprehension.Map.Optional<G>
+					| V.Type.Expression.Comprehension.Map.Readonly<G>
+					| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+					| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+					| V.Type.Expression.Comprehension.Map.Required<G>;
 			}
 			interface Conditional<
 				G extends GrammarMap,
@@ -6364,7 +8334,7 @@ declare module './type.ts' {
 			interface Function<
 				G extends GrammarMap,
 				K extends gate.Under<'type.expression.function'> = 'type.expression.function'
-			> extends staticTypes.Type.Expression.Function<G, K> {
+			> extends functionTypes.Type.Expression.Function<G, K> {
 				readonly receiver?: gate.In<
 					G,
 					features.TypedReceivers,
@@ -6377,8 +8347,8 @@ declare module './type.ts' {
 				>;
 				readonly typeParameters?: gate.In<
 					G,
-					features.GenericSignatures,
-					genericSignatures.Type.Expression.Function<G, K>['typeParameters']
+					features.GenericFunctionTypes,
+					genericFunctionTypes.Type.Expression.Function<G, K>['typeParameters']
 				>;
 				readonly unsafe?: gate.In<G, features.UnsafeCode, unsafeCode.Type.Expression.Function<G, K>['unsafe']>;
 			}
@@ -6389,16 +8359,25 @@ declare module './type.ts' {
 				> extends typeAlgebra.Type.Expression.Function.Constructor<G, K> {
 					readonly abstract?: gate.In<
 						G,
-						features.AbstractClasses,
-						abstractClasses.Type.Expression.Function.Constructor<G, K>['abstract']
+						features.TypeScriptTypes,
+						typescriptTypes.Type.Expression.Function.Constructor<G, K>['abstract']
 					>;
 					readonly typeParameters?: gate.In<
 						G,
-						features.GenericExpressions,
-						genericExpressions.Type.Expression.Function.Constructor<G, K>['typeParameters']
+						features.GenericFunctionTypes,
+						genericFunctionTypes.Type.Expression.Function.Constructor<G, K>['typeParameters']
 					>;
 				}
-				type Any<G extends GrammarMap> = V.Type.Expression.Function<G> | V.Type.Expression.Function.Constructor<G>;
+				interface Extern<
+					G extends GrammarMap,
+					K extends gate.Under<'type.expression.function.extern'> = 'type.expression.function.extern'
+				> extends gate.RefinedBy<V.Type.Expression.Function<G, K>, V.Extern<G, K>> {
+					readonly $path: K;
+				}
+				type Any<G extends GrammarMap> =
+					| V.Type.Expression.Function<G>
+					| V.Type.Expression.Function.Constructor<G>
+					| V.Type.Expression.Function.Extern<G>;
 			}
 			interface Instantiation<
 				G extends GrammarMap,
@@ -6418,15 +8397,23 @@ declare module './type.ts' {
 					| V.Type.Expression.Instantiation.Nullable<G>
 					| V.Type.Expression.Instantiation.Turbofish<G>;
 			}
+			interface Member<
+				G extends GrammarMap,
+				K extends gate.Under<'type.expression.member'> = 'type.expression.member'
+			> extends systemsTypes.Type.Expression.Member<G, K> {}
 			interface Parenthesized<
 				G extends GrammarMap,
 				K extends gate.Under<'type.expression.parenthesized'> = 'type.expression.parenthesized'
-			> extends staticTypes.Type.Expression.Parenthesized<G, K> {}
+			> extends parenthesizedTypes.Type.Expression.Parenthesized<G, K> {}
 			interface Reference<
 				G extends GrammarMap,
 				K extends gate.Under<'type.expression.reference'> = 'type.expression.reference'
-			> extends systemsTypes.Type.Expression.Reference<G, K> {
-				readonly exclusive?: gate.In<G, features.References, references.Type.Expression.Reference<G, K>['exclusive']>;
+			> extends referenceTypes.Type.Expression.Reference<G, K> {
+				readonly exclusive?: gate.In<
+					G,
+					features.SystemsTypes,
+					systemsTypes.Type.Expression.Reference<G, K>['exclusive']
+				>;
 				readonly lifetime?: gate.In<G, features.Lifetimes, lifetimes.Type.Expression.Reference<G, K>['lifetime']>;
 			}
 			namespace Reference {
@@ -6434,17 +8421,7 @@ declare module './type.ts' {
 					G extends GrammarMap,
 					K extends gate.Under<'type.expression.reference.raw'> = 'type.expression.reference.raw'
 				> extends systemsTypes.Type.Expression.Reference.Raw<G, K> {
-					readonly exclusive?: gate.In<
-						G,
-						features.References,
-						references.Type.Expression.Reference.Raw<G, K>['exclusive']
-					>;
 					readonly lifetime?: gate.In<G, features.Lifetimes, lifetimes.Type.Expression.Reference.Raw<G, K>['lifetime']>;
-					readonly writable?: gate.In<
-						G,
-						features.References,
-						references.Type.Expression.Reference.Raw<G, K>['writable']
-					>;
 				}
 				type Any<G extends GrammarMap> = V.Type.Expression.Reference<G> | V.Type.Expression.Reference.Raw<G>;
 			}
@@ -6455,7 +8432,7 @@ declare module './type.ts' {
 			interface Unary<
 				G extends GrammarMap,
 				K extends gate.Under<'type.expression.unary'> = 'type.expression.unary'
-			> extends typeAlgebra.Type.Expression.Unary<G, K> {}
+			> extends typeOperators.Type.Expression.Unary<G, K> {}
 			namespace Unary {
 				interface Keyof<
 					G extends GrammarMap,
@@ -6494,12 +8471,24 @@ declare module './type.ts' {
 				| V.Type.Expression.Collection.Map<G>
 				| V.Type.Expression.Collection.Object<G>
 				| V.Type.Expression.Collection.Tuple<G>
+				| V.Type.Expression.Comprehension<G>
+				| V.Type.Expression.Comprehension.Map<G>
+				| V.Type.Expression.Comprehension.Map.Mutable<G>
+				| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+				| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+				| V.Type.Expression.Comprehension.Map.Optional<G>
+				| V.Type.Expression.Comprehension.Map.Readonly<G>
+				| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+				| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+				| V.Type.Expression.Comprehension.Map.Required<G>
 				| V.Type.Expression.Conditional<G>
 				| V.Type.Expression.Function<G>
 				| V.Type.Expression.Function.Constructor<G>
+				| V.Type.Expression.Function.Extern<G>
 				| V.Type.Expression.Instantiation<G>
 				| V.Type.Expression.Instantiation.Nullable<G>
 				| V.Type.Expression.Instantiation.Turbofish<G>
+				| V.Type.Expression.Member<G>
 				| V.Type.Expression.Parenthesized<G>
 				| V.Type.Expression.Reference<G>
 				| V.Type.Expression.Reference.Raw<G>
@@ -6512,69 +8501,12 @@ declare module './type.ts' {
 				| V.Type.Expression.Unary.Unique<G>
 				| V.Type.Expression.Unit<G>;
 		}
-		type Intersection<G extends GrammarMap> = gate.In<G, features.TypeAlgebra, V.Type.Expression.Binary.Logical.And<G>>;
-		interface Mapped<G extends GrammarMap, K extends gate.Under<'type.mapped'> = 'type.mapped'> extends typeAlgebra.Type
-			.Mapped<G, K> {}
-		namespace Mapped {
-			interface Mutable<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.mutable'> = 'type.mapped.mutable'
-			> extends typeAlgebra.Type.Mapped.Mutable<G, K> {}
-			namespace Mutable {
-				interface Optional<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.mutable.optional'> = 'type.mapped.mutable.optional'
-				> extends typeAlgebra.Type.Mapped.Mutable.Optional<G, K> {}
-				interface Required<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.mutable.required'> = 'type.mapped.mutable.required'
-				> extends typeAlgebra.Type.Mapped.Mutable.Required<G, K> {}
-				type Any<G extends GrammarMap> =
-					| V.Type.Mapped.Mutable<G>
-					| V.Type.Mapped.Mutable.Optional<G>
-					| V.Type.Mapped.Mutable.Required<G>;
-			}
-			interface Optional<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.optional'> = 'type.mapped.optional'
-			> extends typeAlgebra.Type.Mapped.Optional<G, K> {}
-			interface Readonly<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.readonly'> = 'type.mapped.readonly'
-			> extends typeAlgebra.Type.Mapped.Readonly<G, K> {}
-			namespace Readonly {
-				interface Optional<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.readonly.optional'> = 'type.mapped.readonly.optional'
-				> extends typeAlgebra.Type.Mapped.Readonly.Optional<G, K> {}
-				interface Required<
-					G extends GrammarMap,
-					K extends gate.Under<'type.mapped.readonly.required'> = 'type.mapped.readonly.required'
-				> extends typeAlgebra.Type.Mapped.Readonly.Required<G, K> {}
-				type Any<G extends GrammarMap> =
-					| V.Type.Mapped.Readonly<G>
-					| V.Type.Mapped.Readonly.Optional<G>
-					| V.Type.Mapped.Readonly.Required<G>;
-			}
-			interface Required<
-				G extends GrammarMap,
-				K extends gate.Under<'type.mapped.required'> = 'type.mapped.required'
-			> extends typeAlgebra.Type.Mapped.Required<G, K> {}
-			type Any<G extends GrammarMap> =
-				| V.Type.Mapped<G>
-				| V.Type.Mapped.Mutable<G>
-				| V.Type.Mapped.Mutable.Optional<G>
-				| V.Type.Mapped.Mutable.Required<G>
-				| V.Type.Mapped.Optional<G>
-				| V.Type.Mapped.Readonly<G>
-				| V.Type.Mapped.Readonly.Optional<G>
-				| V.Type.Mapped.Readonly.Required<G>
-				| V.Type.Mapped.Required<G>;
-		}
-		interface Optional<
-			G extends GrammarMap,
-			K extends gate.Under<'type.optional'> = 'type.optional'
-		> extends typeAlgebra.Type.Optional<G, K> {}
+		type Intersection<G extends GrammarMap> = gate.In<
+			G,
+			features.IntersectionTypes,
+			V.Type.Expression.Binary.Logical.And<G>
+		>;
+		type Mapped<G extends GrammarMap> = gate.In<G, features.MappedTypes, V.Type.Expression.Comprehension.Map.Any<G>>;
 		interface Predicate<
 			G extends GrammarMap,
 			K extends gate.Under<'type.predicate'> = 'type.predicate'
@@ -6594,6 +8526,7 @@ declare module './type.ts' {
 			}
 			type Integral<G extends GrammarMap> = primitiveIntegerTypes.Type.Primitive.Integral<G>;
 			namespace Integral {
+				type Big<G extends GrammarMap> = typeAlgebra.Type.Primitive.Integral.Big<G>;
 				type Int128<G extends GrammarMap> = primitiveWideIntegerTypes.Type.Primitive.Integral.Int128<G>;
 				type Int16<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int16<G>;
 				type Int32<G extends GrammarMap> = primitiveSizedNumberTypes.Type.Primitive.Integral.Int32<G>;
@@ -6602,6 +8535,7 @@ declare module './type.ts' {
 				type Size<G extends GrammarMap> = primitivePointerSizedIntegerTypes.Type.Primitive.Integral.Size<G>;
 				type Any<G extends GrammarMap> =
 					| V.Type.Primitive.Integral<G>
+					| V.Type.Primitive.Integral.Big<G>
 					| V.Type.Primitive.Integral.Int128<G>
 					| V.Type.Primitive.Integral.Int16<G>
 					| V.Type.Primitive.Integral.Int32<G>
@@ -6609,13 +8543,13 @@ declare module './type.ts' {
 					| V.Type.Primitive.Integral.Int8<G>
 					| V.Type.Primitive.Integral.Size<G>;
 			}
-			type Never<G extends GrammarMap> = staticTypes.Type.Primitive.Never<G>;
+			type Never<G extends GrammarMap> = bottomTypes.Type.Primitive.Never<G>;
 			type Object<G extends GrammarMap> = typeAlgebra.Type.Primitive.Object<G>;
 			type String<G extends GrammarMap> = primitiveStringTypes.Type.Primitive.String<G>;
 			type Symbol<G extends GrammarMap> = typeAlgebra.Type.Primitive.Symbol<G>;
 			type Unchecked<G extends GrammarMap> = typeAlgebra.Type.Primitive.Unchecked<G>;
 			type Unknown<G extends GrammarMap> = typeAlgebra.Type.Primitive.Unknown<G>;
-			type Void<G extends GrammarMap> = typeAlgebra.Type.Primitive.Void<G>;
+			type Void<G extends GrammarMap> = primitiveVoidTypes.Type.Primitive.Void<G>;
 			type Any<G extends GrammarMap> =
 				| V.Type.Primitive<G>
 				| V.Type.Primitive.Boolean<G>
@@ -6624,6 +8558,7 @@ declare module './type.ts' {
 				| V.Type.Primitive.Floating.Float32<G>
 				| V.Type.Primitive.Floating.Float64<G>
 				| V.Type.Primitive.Integral<G>
+				| V.Type.Primitive.Integral.Big<G>
 				| V.Type.Primitive.Integral.Int128<G>
 				| V.Type.Primitive.Integral.Int16<G>
 				| V.Type.Primitive.Integral.Int32<G>
@@ -6638,15 +8573,7 @@ declare module './type.ts' {
 				| V.Type.Primitive.Unknown<G>
 				| V.Type.Primitive.Void<G>;
 		}
-		interface Qualified<
-			G extends GrammarMap,
-			K extends gate.Under<'type.qualified'> = 'type.qualified'
-		> extends systemsTypes.Type.Qualified<G, K> {}
 		type Receiver<G extends GrammarMap> = typedReceivers.Type.Receiver<G>;
-		interface Rest<G extends GrammarMap, K extends gate.Under<'type.rest'> = 'type.rest'> extends unionTypes.Type.Rest<
-			G,
-			K
-		> {}
 		interface Template<
 			G extends GrammarMap,
 			K extends gate.Under<'type.template'> = 'type.template'
@@ -6669,6 +8596,10 @@ declare module './type.ts' {
 			| V.Type.Dynamic.Bare<G>
 			| V.Type.Element.Attributed<G>
 			| V.Type.Element.Dimension<G>
+			| V.Type.Element.Spread<G>
+			| V.Type.Element.Tuple<G>
+			| V.Type.Element.Tuple.Member<G>
+			| V.Type.Element.Tuple.Member.Optional<G>
 			| V.Type.Expression<G>
 			| V.Type.Expression.Binary.Logical.And<G>
 			| V.Type.Expression.Binary.Logical.Or<G>
@@ -6679,12 +8610,24 @@ declare module './type.ts' {
 			| V.Type.Expression.Collection.Map<G>
 			| V.Type.Expression.Collection.Object<G>
 			| V.Type.Expression.Collection.Tuple<G>
+			| V.Type.Expression.Comprehension<G>
+			| V.Type.Expression.Comprehension.Map<G>
+			| V.Type.Expression.Comprehension.Map.Mutable<G>
+			| V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+			| V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+			| V.Type.Expression.Comprehension.Map.Optional<G>
+			| V.Type.Expression.Comprehension.Map.Readonly<G>
+			| V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+			| V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+			| V.Type.Expression.Comprehension.Map.Required<G>
 			| V.Type.Expression.Conditional<G>
 			| V.Type.Expression.Function<G>
 			| V.Type.Expression.Function.Constructor<G>
+			| V.Type.Expression.Function.Extern<G>
 			| V.Type.Expression.Instantiation<G>
 			| V.Type.Expression.Instantiation.Nullable<G>
 			| V.Type.Expression.Instantiation.Turbofish<G>
+			| V.Type.Expression.Member<G>
 			| V.Type.Expression.Parenthesized<G>
 			| V.Type.Expression.Reference<G>
 			| V.Type.Expression.Reference.Raw<G>
@@ -6700,15 +8643,6 @@ declare module './type.ts' {
 			| V.Type.Intersection<G>
 			| V.Type.Literal<G>
 			| V.Type.Mapped<G>
-			| V.Type.Mapped.Mutable<G>
-			| V.Type.Mapped.Mutable.Optional<G>
-			| V.Type.Mapped.Mutable.Required<G>
-			| V.Type.Mapped.Optional<G>
-			| V.Type.Mapped.Readonly<G>
-			| V.Type.Mapped.Readonly.Optional<G>
-			| V.Type.Mapped.Readonly.Required<G>
-			| V.Type.Mapped.Required<G>
-			| V.Type.Optional<G>
 			| V.Type.Predicate<G>
 			| V.Type.Primitive<G>
 			| V.Type.Primitive.Boolean<G>
@@ -6717,6 +8651,7 @@ declare module './type.ts' {
 			| V.Type.Primitive.Floating.Float32<G>
 			| V.Type.Primitive.Floating.Float64<G>
 			| V.Type.Primitive.Integral<G>
+			| V.Type.Primitive.Integral.Big<G>
 			| V.Type.Primitive.Integral.Int128<G>
 			| V.Type.Primitive.Integral.Int16<G>
 			| V.Type.Primitive.Integral.Int32<G>
@@ -6730,9 +8665,7 @@ declare module './type.ts' {
 			| V.Type.Primitive.Unchecked<G>
 			| V.Type.Primitive.Unknown<G>
 			| V.Type.Primitive.Void<G>
-			| V.Type.Qualified<G>
 			| V.Type.Receiver<G>
-			| V.Type.Rest<G>
 			| V.Type.Template<G>
 			| V.Type.Union<G>
 			| V.Type.Wildcard<G>;
@@ -6748,27 +8681,36 @@ declare module './map.ts' {
 		readonly 'clause.bounds': gate.In<G, features.BoundClauses, V.Clause.Bounds<G>>;
 		readonly 'clause.bounds.higher_ranked': gate.In<
 			G,
-			features.HigherRankPolymorphism,
+			features.BoundClauses & features.HigherRankPolymorphism,
 			V.Clause.Bounds.HigherRanked<G>
 		>;
-		readonly 'clause.bounds.removed': gate.In<G, features.WhereClauses, V.Clause.Bounds.Removed<G>>;
-		readonly 'clause.bounds.use': gate.In<G, features.WhereClauses, V.Clause.Bounds.Use<G>>;
+		readonly 'clause.bounds.removed': gate.In<
+			G,
+			features.BoundClauses & features.WhereClauses,
+			V.Clause.Bounds.Removed<G>
+		>;
+		readonly 'clause.bounds.use': gate.In<G, features.BoundClauses & features.WhereClauses, V.Clause.Bounds.Use<G>>;
 		readonly 'clause.case': V.Clause.Case<G>;
 		readonly 'clause.case.label.default': gate.In<G, features.MultiwayBranch, V.Clause.Case.Label.Default<G>>;
 		readonly 'clause.case.match': gate.In<G, features.MatchExpressions, V.Clause.Case.Match<G>>;
 		readonly 'clause.case.select': gate.In<G, features.GoStatements, V.Clause.Case.Select<G>>;
 		readonly 'clause.case.switch': gate.In<G, features.MultiwayBranch, V.Clause.Case.Switch<G>>;
-		readonly 'clause.case.switch.rule': gate.In<G, features.JavaStatements, V.Clause.Case.Switch.Rule<G>>;
+		readonly 'clause.case.switch.rule': gate.In<
+			G,
+			features.JavaStatements & features.MultiwayBranch,
+			V.Clause.Case.Switch.Rule<G>
+		>;
 		readonly 'clause.catch': gate.In<G, features.Exceptions, V.Clause.Catch<G>>;
 		readonly 'clause.comprehension': gate.In<G, features.Comprehensions, V.Clause.Comprehension<G>>;
 		readonly 'clause.comprehension.for': gate.In<G, features.Comprehensions, V.Clause.Comprehension.For<G>>;
 		readonly 'clause.comprehension.if': gate.In<G, features.Comprehensions, V.Clause.Comprehension.If<G>>;
-		readonly 'clause.export': gate.In<G, features.JavaScriptModules, V.Clause.Export<G>>;
-		readonly 'clause.export.namespace': gate.In<G, features.JavaScriptModules, V.Clause.Export.Namespace<G>>;
-		readonly 'clause.export.specifier': gate.In<G, features.JavaScriptModules, V.Clause.Export.Specifier<G>>;
-		readonly 'clause.extends': gate.In<G, features.SingleInheritance, V.Clause.Extends<G>>;
-		readonly 'clause.extends.type': gate.In<G, features.InterfaceExtends, V.Clause.Extends.Type<G>>;
-		readonly 'clause.implements': gate.In<G, features.InterfaceConformance, V.Clause.Implements<G>>;
+		readonly 'clause.extends': gate.In<G, features.JavaScriptClasses, V.Clause.Extends<G>>;
+		readonly 'clause.extends.type': gate.In<
+			G,
+			features.InterfaceExtends & features.JavaScriptClasses,
+			V.Clause.Extends.Type<G>
+		>;
+		readonly 'clause.implements': gate.In<G, features.TypeScriptDeclarations, V.Clause.Implements<G>>;
 		readonly 'clause.import': gate.In<G, features.Modules, V.Clause.Import<G>>;
 		readonly 'clause.import.attributes': gate.In<G, features.JavaScriptModules, V.Clause.Import.Attributes<G>>;
 		readonly 'clause.import.attributes.legacy': gate.In<
@@ -6798,40 +8740,62 @@ declare module './map.ts' {
 		readonly 'comment.text': gate.In<G, features.InnerDocComments, V.Comment.Text<G>>;
 		readonly declaration: V.Declaration<G>;
 		readonly 'declaration.constant': gate.In<G, features.Constants, V.Declaration.Constant<G>>;
-		readonly 'declaration.constant.private': gate.In<G, features.ModuleVisibility, V.Declaration.Constant.Private<G>>;
-		readonly 'declaration.constant.public': gate.In<G, features.ModuleVisibility, V.Declaration.Constant.Public<G>>;
+		readonly 'declaration.constant.private': gate.In<
+			G,
+			features.Constants & features.ModuleVisibility,
+			V.Declaration.Constant.Private<G>
+		>;
+		readonly 'declaration.constant.public': gate.In<
+			G,
+			features.Constants & features.ModuleVisibility,
+			V.Declaration.Constant.Public<G>
+		>;
 		readonly 'declaration.constant.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Constants & features.InternalVisibility & features.ModuleVisibility,
 			V.Declaration.Constant.Public.Internal<G>
-		>;
-		readonly 'declaration.constant.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Constant.Public.Parent<G>
 		>;
 		readonly 'declaration.constant.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.Constants & features.ModuleVisibility & features.ScopedVisibility,
 			V.Declaration.Constant.Public.Restricted<G>
 		>;
+		readonly 'declaration.export': gate.In<G, features.JavaScriptModules, V.Declaration.Export<G>>;
+		readonly 'declaration.export.namespace': gate.In<G, features.JavaScriptModules, V.Declaration.Export.Namespace<G>>;
+		readonly 'declaration.export.specifier': gate.In<G, features.JavaScriptModules, V.Declaration.Export.Specifier<G>>;
 		readonly 'declaration.extension': gate.In<G, features.OpenTypeExtension, V.Declaration.Extension<G>>;
 		readonly 'declaration.function': V.Declaration.Function<G>;
-		readonly 'declaration.function.private': gate.In<G, features.ModuleVisibility, V.Declaration.Function.Private<G>>;
-		readonly 'declaration.function.public': gate.In<G, features.ModuleVisibility, V.Declaration.Function.Public<G>>;
+		readonly 'declaration.function.extern': gate.In<G, features.ForeignFunctions, V.Declaration.Function.Extern<G>>;
+		readonly 'declaration.function.extern.private': gate.In<
+			G,
+			features.ForeignFunctions & features.TopLevelVisibility,
+			V.Declaration.Function.Extern.Private<G>
+		>;
+		readonly 'declaration.function.extern.public': gate.In<
+			G,
+			features.ForeignFunctions & features.TopLevelVisibility,
+			V.Declaration.Function.Extern.Public<G>
+		>;
+		readonly 'declaration.function.extern.public.internal': gate.In<
+			G,
+			features.ForeignFunctions & features.InternalVisibility & features.TopLevelVisibility,
+			V.Declaration.Function.Extern.Public.Internal<G>
+		>;
+		readonly 'declaration.function.extern.public.restricted': gate.In<
+			G,
+			features.ForeignFunctions & features.ScopedVisibility & features.TopLevelVisibility,
+			V.Declaration.Function.Extern.Public.Restricted<G>
+		>;
+		readonly 'declaration.function.private': gate.In<G, features.TopLevelVisibility, V.Declaration.Function.Private<G>>;
+		readonly 'declaration.function.public': gate.In<G, features.TopLevelVisibility, V.Declaration.Function.Public<G>>;
 		readonly 'declaration.function.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.TopLevelVisibility,
 			V.Declaration.Function.Public.Internal<G>
-		>;
-		readonly 'declaration.function.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Function.Public.Parent<G>
 		>;
 		readonly 'declaration.function.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.TopLevelVisibility,
 			V.Declaration.Function.Public.Restricted<G>
 		>;
 		readonly 'declaration.function.signature': gate.In<
@@ -6839,62 +8803,100 @@ declare module './map.ts' {
 			features.FunctionSignatures,
 			V.Declaration.Function.Signature<G>
 		>;
+		readonly 'declaration.function.signature.extern': gate.In<
+			G,
+			features.ForeignFunctions & features.FunctionSignatures,
+			V.Declaration.Function.Signature.Extern<G>
+		>;
+		readonly 'declaration.function.signature.extern.private': gate.In<
+			G,
+			features.ForeignFunctions & features.FunctionSignatures & features.TopLevelVisibility,
+			V.Declaration.Function.Signature.Extern.Private<G>
+		>;
+		readonly 'declaration.function.signature.extern.public': gate.In<
+			G,
+			features.ForeignFunctions & features.FunctionSignatures & features.TopLevelVisibility,
+			V.Declaration.Function.Signature.Extern.Public<G>
+		>;
+		readonly 'declaration.function.signature.extern.public.internal': gate.In<
+			G,
+			features.ForeignFunctions &
+				features.FunctionSignatures &
+				features.InternalVisibility &
+				features.TopLevelVisibility,
+			V.Declaration.Function.Signature.Extern.Public.Internal<G>
+		>;
+		readonly 'declaration.function.signature.extern.public.restricted': gate.In<
+			G,
+			features.ForeignFunctions & features.FunctionSignatures & features.ScopedVisibility & features.TopLevelVisibility,
+			V.Declaration.Function.Signature.Extern.Public.Restricted<G>
+		>;
 		readonly 'declaration.function.signature.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.FunctionSignatures & features.TopLevelVisibility,
 			V.Declaration.Function.Signature.Private<G>
 		>;
 		readonly 'declaration.function.signature.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.FunctionSignatures & features.TopLevelVisibility,
 			V.Declaration.Function.Signature.Public<G>
 		>;
 		readonly 'declaration.function.signature.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.FunctionSignatures & features.InternalVisibility & features.TopLevelVisibility,
 			V.Declaration.Function.Signature.Public.Internal<G>
-		>;
-		readonly 'declaration.function.signature.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Function.Signature.Public.Parent<G>
 		>;
 		readonly 'declaration.function.signature.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.FunctionSignatures & features.ScopedVisibility & features.TopLevelVisibility,
 			V.Declaration.Function.Signature.Public.Restricted<G>
 		>;
-		readonly 'declaration.import': gate.In<G, features.Modules, V.Declaration.Import<G>>;
-		readonly 'declaration.import.alias': gate.In<G, features.JavaScriptModules, V.Declaration.Import.Alias<G>>;
-		readonly 'declaration.import.clause': gate.In<G, features.JavaScriptModules, V.Declaration.Import.Clause<G>>;
-		readonly 'declaration.import.namespace': gate.In<G, features.NamespaceImports, V.Declaration.Import.Namespace<G>>;
-		readonly 'declaration.import.package': gate.In<G, features.ImportTrees, V.Declaration.Import.Package<G>>;
+		readonly 'declaration.import': gate.In<G, features.ImportBindings, V.Declaration.Import<G>>;
+		readonly 'declaration.import.alias': gate.In<
+			G,
+			features.ImportBindings & features.JavaScriptModules,
+			V.Declaration.Import.Alias<G>
+		>;
+		readonly 'declaration.import.clause': gate.In<
+			G,
+			features.ImportBindings & features.JavaScriptModules,
+			V.Declaration.Import.Clause<G>
+		>;
+		readonly 'declaration.import.namespace': gate.In<
+			G,
+			features.ImportBindings & features.NamespaceImports,
+			V.Declaration.Import.Namespace<G>
+		>;
+		readonly 'declaration.import.package': gate.In<
+			G,
+			features.ImportBindings & features.ImportTrees,
+			V.Declaration.Import.Package<G>
+		>;
 		readonly 'declaration.import.package.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ImportBindings & features.ImportTrees & features.RustDeclarations & features.Visibility,
 			V.Declaration.Import.Package.Private<G>
 		>;
 		readonly 'declaration.import.package.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ImportBindings & features.ImportTrees & features.RustDeclarations & features.Visibility,
 			V.Declaration.Import.Package.Public<G>
 		>;
 		readonly 'declaration.import.package.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.ImportBindings & features.ImportTrees & features.InternalVisibility & features.RustDeclarations,
 			V.Declaration.Import.Package.Public.Internal<G>
-		>;
-		readonly 'declaration.import.package.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Import.Package.Public.Parent<G>
 		>;
 		readonly 'declaration.import.package.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ImportBindings & features.ImportTrees & features.RustDeclarations & features.ScopedVisibility,
 			V.Declaration.Import.Package.Public.Restricted<G>
 		>;
-		readonly 'declaration.import.specifier': gate.In<G, features.ImportAliases, V.Declaration.Import.Specifier<G>>;
+		readonly 'declaration.import.specifier': gate.In<
+			G,
+			features.ImportAliases & features.ImportBindings,
+			V.Declaration.Import.Specifier<G>
+		>;
 		readonly 'declaration.macro': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro<G>>;
 		readonly 'declaration.macro.brace': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Brace<G>>;
 		readonly 'declaration.macro.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Declaration.Macro.Bracket<G>>;
@@ -6906,18 +8908,33 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.Accessors & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Private<G>
+		>;
+		readonly 'declaration.member.accessor.getter.private_name': gate.In<
+			G,
+			features.FieldEncapsulation,
+			V.Declaration.Member.Accessor.Getter.PrivateName<G>
 		>;
 		readonly 'declaration.member.accessor.getter.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.Accessors & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.getter.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.Accessors & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Public<G>
+		>;
+		readonly 'declaration.member.accessor.getter.public.internal': gate.In<
+			G,
+			features.Accessors & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Accessor.Getter.Public.Internal<G>
+		>;
+		readonly 'declaration.member.accessor.getter.public.restricted': gate.In<
+			G,
+			features.Accessors & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Accessor.Getter.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature': gate.In<
 			G,
@@ -6931,33 +8948,58 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Private<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.abstract.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.abstract.public.internal': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Internal<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.abstract.public.restricted': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Abstract.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Private<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.private_name': gate.In<
+			G,
+			features.AccessorSignatures & features.FieldEncapsulation,
+			V.Declaration.Member.Accessor.Getter.Signature.PrivateName<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.getter.signature.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Getter.Signature.Public<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.public.internal': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Public.Internal<G>
+		>;
+		readonly 'declaration.member.accessor.getter.signature.public.restricted': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Accessor.Getter.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.accessor.setter': gate.In<
 			G,
@@ -6966,18 +9008,33 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.Accessors & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Private<G>
+		>;
+		readonly 'declaration.member.accessor.setter.private_name': gate.In<
+			G,
+			features.FieldEncapsulation,
+			V.Declaration.Member.Accessor.Setter.PrivateName<G>
 		>;
 		readonly 'declaration.member.accessor.setter.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.Accessors & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.Accessors & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Public<G>
+		>;
+		readonly 'declaration.member.accessor.setter.public.internal': gate.In<
+			G,
+			features.Accessors & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Accessor.Setter.Public.Internal<G>
+		>;
+		readonly 'declaration.member.accessor.setter.public.restricted': gate.In<
+			G,
+			features.Accessors & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Accessor.Setter.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature': gate.In<
 			G,
@@ -6991,94 +9048,164 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Private<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.abstract.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.abstract.public.internal': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Internal<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.abstract.public.restricted': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Abstract.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Private<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.private_name': gate.In<
+			G,
+			features.AccessorSignatures & features.FieldEncapsulation,
+			V.Declaration.Member.Accessor.Setter.Signature.PrivateName<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Protected<G>
 		>;
 		readonly 'declaration.member.accessor.setter.signature.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AccessorSignatures & features.ClassVisibility,
 			V.Declaration.Member.Accessor.Setter.Signature.Public<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.public.internal': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Public.Internal<G>
+		>;
+		readonly 'declaration.member.accessor.setter.signature.public.restricted': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.constructor': gate.In<G, features.Classes, V.Declaration.Member.Constructor<G>>;
 		readonly 'declaration.member.constructor.compact': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.Classes & features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact<G>
 		>;
 		readonly 'declaration.member.constructor.compact.private': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.Classes & features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact.Private<G>
 		>;
 		readonly 'declaration.member.constructor.compact.protected': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.Classes & features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.compact.public': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.Classes & features.JavaDeclarations,
 			V.Declaration.Member.Constructor.Compact.Public<G>
+		>;
+		readonly 'declaration.member.constructor.compact.public.internal': gate.In<
+			G,
+			features.Classes & features.InternalVisibility & features.JavaDeclarations,
+			V.Declaration.Member.Constructor.Compact.Public.Internal<G>
+		>;
+		readonly 'declaration.member.constructor.compact.public.restricted': gate.In<
+			G,
+			features.Classes & features.JavaDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Constructor.Compact.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.constructor.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.Classes,
 			V.Declaration.Member.Constructor.Private<G>
 		>;
 		readonly 'declaration.member.constructor.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.Classes,
 			V.Declaration.Member.Constructor.Protected<G>
 		>;
 		readonly 'declaration.member.constructor.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.Classes,
 			V.Declaration.Member.Constructor.Public<G>
+		>;
+		readonly 'declaration.member.constructor.public.internal': gate.In<
+			G,
+			features.ClassVisibility & features.Classes & features.InternalVisibility,
+			V.Declaration.Member.Constructor.Public.Internal<G>
+		>;
+		readonly 'declaration.member.constructor.public.restricted': gate.In<
+			G,
+			features.ClassVisibility & features.Classes & features.ScopedVisibility,
+			V.Declaration.Member.Constructor.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.constructor.signature': gate.In<
+			G,
+			features.ConstructorSignatures,
+			V.Declaration.Member.Constructor.Signature<G>
+		>;
+		readonly 'declaration.member.constructor.signature.private': gate.In<
+			G,
+			features.ClassVisibility & features.ConstructorSignatures,
+			V.Declaration.Member.Constructor.Signature.Private<G>
+		>;
+		readonly 'declaration.member.constructor.signature.protected': gate.In<
+			G,
+			features.ClassVisibility & features.ConstructorSignatures,
+			V.Declaration.Member.Constructor.Signature.Protected<G>
+		>;
+		readonly 'declaration.member.constructor.signature.public': gate.In<
+			G,
+			features.ClassVisibility & features.ConstructorSignatures,
+			V.Declaration.Member.Constructor.Signature.Public<G>
+		>;
+		readonly 'declaration.member.constructor.signature.public.internal': gate.In<
+			G,
+			features.ClassVisibility & features.ConstructorSignatures & features.InternalVisibility,
+			V.Declaration.Member.Constructor.Signature.Public.Internal<G>
+		>;
+		readonly 'declaration.member.constructor.signature.public.restricted': gate.In<
+			G,
+			features.ClassVisibility & features.ConstructorSignatures & features.ScopedVisibility,
+			V.Declaration.Member.Constructor.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.enum_member': gate.In<G, features.Enumerations, V.Declaration.Member.EnumMember<G>>;
 		readonly 'declaration.member.enum_member.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Enumerations & features.RustDeclarations & features.Visibility,
 			V.Declaration.Member.EnumMember.Private<G>
 		>;
 		readonly 'declaration.member.enum_member.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Enumerations & features.RustDeclarations & features.Visibility,
 			V.Declaration.Member.EnumMember.Public<G>
 		>;
 		readonly 'declaration.member.enum_member.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Enumerations & features.InternalVisibility & features.RustDeclarations,
 			V.Declaration.Member.EnumMember.Public.Internal<G>
-		>;
-		readonly 'declaration.member.enum_member.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.EnumMember.Public.Parent<G>
 		>;
 		readonly 'declaration.member.enum_member.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.Enumerations & features.RustDeclarations & features.ScopedVisibility,
 			V.Declaration.Member.EnumMember.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.enum_member.struct': gate.In<
@@ -7088,27 +9215,22 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.enum_member.struct.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.AlgebraicDataTypes & features.RustDeclarations & features.Visibility,
 			V.Declaration.Member.EnumMember.Struct.Private<G>
 		>;
 		readonly 'declaration.member.enum_member.struct.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.AlgebraicDataTypes & features.RustDeclarations & features.Visibility,
 			V.Declaration.Member.EnumMember.Struct.Public<G>
 		>;
 		readonly 'declaration.member.enum_member.struct.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.AlgebraicDataTypes & features.InternalVisibility & features.RustDeclarations,
 			V.Declaration.Member.EnumMember.Struct.Public.Internal<G>
-		>;
-		readonly 'declaration.member.enum_member.struct.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.EnumMember.Struct.Public.Parent<G>
 		>;
 		readonly 'declaration.member.enum_member.struct.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.AlgebraicDataTypes & features.RustDeclarations & features.ScopedVisibility,
 			V.Declaration.Member.EnumMember.Struct.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.enum_member.tuple': gate.In<
@@ -7118,142 +9240,259 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.enum_member.tuple.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.AlgebraicDataTypes & features.RustDeclarations & features.Visibility,
 			V.Declaration.Member.EnumMember.Tuple.Private<G>
 		>;
 		readonly 'declaration.member.enum_member.tuple.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.AlgebraicDataTypes & features.RustDeclarations & features.Visibility,
 			V.Declaration.Member.EnumMember.Tuple.Public<G>
 		>;
 		readonly 'declaration.member.enum_member.tuple.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.AlgebraicDataTypes & features.InternalVisibility & features.RustDeclarations,
 			V.Declaration.Member.EnumMember.Tuple.Public.Internal<G>
-		>;
-		readonly 'declaration.member.enum_member.tuple.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.EnumMember.Tuple.Public.Parent<G>
 		>;
 		readonly 'declaration.member.enum_member.tuple.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.AlgebraicDataTypes & features.RustDeclarations & features.ScopedVisibility,
 			V.Declaration.Member.EnumMember.Tuple.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.field': gate.In<G, features.FieldsAndModifiers, V.Declaration.Member.Field<G>>;
 		readonly 'declaration.member.field.definite': gate.In<
 			G,
-			features.NonNullAssertions,
+			features.FieldsAndModifiers & features.NonNullAssertions,
 			V.Declaration.Member.Field.Definite<G>
 		>;
 		readonly 'declaration.member.field.definite.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.FieldsAndModifiers & features.NonNullAssertions & features.Visibility,
 			V.Declaration.Member.Field.Definite.Private<G>
+		>;
+		readonly 'declaration.member.field.definite.private_name': gate.In<
+			G,
+			features.FieldEncapsulation & features.NonNullAssertions,
+			V.Declaration.Member.Field.Definite.PrivateName<G>
 		>;
 		readonly 'declaration.member.field.definite.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.FieldsAndModifiers & features.NonNullAssertions,
 			V.Declaration.Member.Field.Definite.Protected<G>
 		>;
 		readonly 'declaration.member.field.definite.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.FieldsAndModifiers & features.NonNullAssertions & features.Visibility,
 			V.Declaration.Member.Field.Definite.Public<G>
+		>;
+		readonly 'declaration.member.field.definite.public.internal': gate.In<
+			G,
+			features.FieldsAndModifiers & features.InternalVisibility & features.NonNullAssertions,
+			V.Declaration.Member.Field.Definite.Public.Internal<G>
+		>;
+		readonly 'declaration.member.field.definite.public.restricted': gate.In<
+			G,
+			features.FieldsAndModifiers & features.NonNullAssertions & features.ScopedVisibility,
+			V.Declaration.Member.Field.Definite.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.field.optional': gate.In<
 			G,
-			features.OptionalMembers,
+			features.FieldsAndModifiers & features.OptionalMembers,
 			V.Declaration.Member.Field.Optional<G>
 		>;
 		readonly 'declaration.member.field.optional.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.FieldsAndModifiers & features.OptionalMembers & features.Visibility,
 			V.Declaration.Member.Field.Optional.Private<G>
+		>;
+		readonly 'declaration.member.field.optional.private_name': gate.In<
+			G,
+			features.FieldEncapsulation & features.OptionalMembers,
+			V.Declaration.Member.Field.Optional.PrivateName<G>
 		>;
 		readonly 'declaration.member.field.optional.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.FieldsAndModifiers & features.OptionalMembers,
 			V.Declaration.Member.Field.Optional.Protected<G>
 		>;
 		readonly 'declaration.member.field.optional.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.FieldsAndModifiers & features.OptionalMembers & features.Visibility,
 			V.Declaration.Member.Field.Optional.Public<G>
 		>;
-		readonly 'declaration.member.field.private': gate.In<G, features.Visibility, V.Declaration.Member.Field.Private<G>>;
+		readonly 'declaration.member.field.optional.public.internal': gate.In<
+			G,
+			features.FieldsAndModifiers & features.InternalVisibility & features.OptionalMembers,
+			V.Declaration.Member.Field.Optional.Public.Internal<G>
+		>;
+		readonly 'declaration.member.field.optional.public.restricted': gate.In<
+			G,
+			features.FieldsAndModifiers & features.OptionalMembers & features.ScopedVisibility,
+			V.Declaration.Member.Field.Optional.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.field.private': gate.In<
+			G,
+			features.FieldsAndModifiers & features.Visibility,
+			V.Declaration.Member.Field.Private<G>
+		>;
+		readonly 'declaration.member.field.private_name': gate.In<
+			G,
+			features.FieldEncapsulation,
+			V.Declaration.Member.Field.PrivateName<G>
+		>;
 		readonly 'declaration.member.field.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.FieldsAndModifiers,
 			V.Declaration.Member.Field.Protected<G>
 		>;
-		readonly 'declaration.member.field.public': gate.In<G, features.Visibility, V.Declaration.Member.Field.Public<G>>;
+		readonly 'declaration.member.field.public': gate.In<
+			G,
+			features.FieldsAndModifiers & features.Visibility,
+			V.Declaration.Member.Field.Public<G>
+		>;
 		readonly 'declaration.member.field.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.FieldsAndModifiers & features.InternalVisibility,
 			V.Declaration.Member.Field.Public.Internal<G>
-		>;
-		readonly 'declaration.member.field.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.Field.Public.Parent<G>
 		>;
 		readonly 'declaration.member.field.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.FieldsAndModifiers & features.ScopedVisibility,
 			V.Declaration.Member.Field.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.field.signature': gate.In<
 			G,
-			features.FieldSignatures,
+			features.FieldSignatures & features.FieldsAndModifiers,
 			V.Declaration.Member.Field.Signature<G>
 		>;
 		readonly 'declaration.member.field.signature.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.FieldSignatures & features.FieldsAndModifiers & features.Visibility,
 			V.Declaration.Member.Field.Signature.Private<G>
+		>;
+		readonly 'declaration.member.field.signature.private_name': gate.In<
+			G,
+			features.FieldEncapsulation & features.FieldSignatures,
+			V.Declaration.Member.Field.Signature.PrivateName<G>
 		>;
 		readonly 'declaration.member.field.signature.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.FieldSignatures & features.FieldsAndModifiers,
 			V.Declaration.Member.Field.Signature.Protected<G>
 		>;
 		readonly 'declaration.member.field.signature.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.FieldSignatures & features.FieldsAndModifiers & features.Visibility,
 			V.Declaration.Member.Field.Signature.Public<G>
+		>;
+		readonly 'declaration.member.field.signature.public.internal': gate.In<
+			G,
+			features.FieldSignatures & features.FieldsAndModifiers & features.InternalVisibility,
+			V.Declaration.Member.Field.Signature.Public.Internal<G>
+		>;
+		readonly 'declaration.member.field.signature.public.restricted': gate.In<
+			G,
+			features.FieldSignatures & features.FieldsAndModifiers & features.ScopedVisibility,
+			V.Declaration.Member.Field.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method': gate.In<G, features.Methods, V.Declaration.Member.Method<G>>;
 		readonly 'declaration.member.method.class': gate.In<
 			G,
-			features.PythonDeclarations,
+			features.Methods & features.PythonDeclarations,
 			V.Declaration.Member.Method.Class<G>
+		>;
+		readonly 'declaration.member.method.class.private': gate.In<
+			G,
+			features.Methods & features.PythonDeclarations & features.Visibility,
+			V.Declaration.Member.Method.Class.Private<G>
+		>;
+		readonly 'declaration.member.method.class.private_name': gate.In<
+			G,
+			features.Encapsulation & features.Methods & features.PythonDeclarations,
+			V.Declaration.Member.Method.Class.PrivateName<G>
+		>;
+		readonly 'declaration.member.method.class.protected': gate.In<
+			G,
+			features.ClassVisibility & features.Methods & features.PythonDeclarations,
+			V.Declaration.Member.Method.Class.Protected<G>
+		>;
+		readonly 'declaration.member.method.class.public': gate.In<
+			G,
+			features.Methods & features.PythonDeclarations & features.Visibility,
+			V.Declaration.Member.Method.Class.Public<G>
+		>;
+		readonly 'declaration.member.method.class.public.internal': gate.In<
+			G,
+			features.InternalVisibility & features.Methods & features.PythonDeclarations,
+			V.Declaration.Member.Method.Class.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.class.public.restricted': gate.In<
+			G,
+			features.Methods & features.PythonDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Method.Class.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.method.extern': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.Methods,
+			V.Declaration.Member.Method.Extern<G>
+		>;
+		readonly 'declaration.member.method.extern.private': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.Methods & features.Visibility,
+			V.Declaration.Member.Method.Extern.Private<G>
+		>;
+		readonly 'declaration.member.method.extern.private_name': gate.In<
+			G,
+			features.Encapsulation & features.ForeignFunctionInterface & features.Methods,
+			V.Declaration.Member.Method.Extern.PrivateName<G>
+		>;
+		readonly 'declaration.member.method.extern.protected': gate.In<
+			G,
+			features.ClassVisibility & features.ForeignFunctionInterface & features.Methods,
+			V.Declaration.Member.Method.Extern.Protected<G>
+		>;
+		readonly 'declaration.member.method.extern.public': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.Methods & features.Visibility,
+			V.Declaration.Member.Method.Extern.Public<G>
+		>;
+		readonly 'declaration.member.method.extern.public.internal': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.InternalVisibility & features.Methods,
+			V.Declaration.Member.Method.Extern.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.extern.public.restricted': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.Methods & features.ScopedVisibility,
+			V.Declaration.Member.Method.Extern.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.private': gate.In<
 			G,
-			features.Visibility,
+			features.Methods & features.Visibility,
 			V.Declaration.Member.Method.Private<G>
+		>;
+		readonly 'declaration.member.method.private_name': gate.In<
+			G,
+			features.Encapsulation & features.Methods,
+			V.Declaration.Member.Method.PrivateName<G>
 		>;
 		readonly 'declaration.member.method.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.Methods,
 			V.Declaration.Member.Method.Protected<G>
 		>;
-		readonly 'declaration.member.method.public': gate.In<G, features.Visibility, V.Declaration.Member.Method.Public<G>>;
+		readonly 'declaration.member.method.public': gate.In<
+			G,
+			features.Methods & features.Visibility,
+			V.Declaration.Member.Method.Public<G>
+		>;
 		readonly 'declaration.member.method.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.Methods,
 			V.Declaration.Member.Method.Public.Internal<G>
-		>;
-		readonly 'declaration.member.method.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.Method.Public.Parent<G>
 		>;
 		readonly 'declaration.member.method.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.Methods & features.ScopedVisibility,
 			V.Declaration.Member.Method.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.signature': gate.In<
@@ -7263,87 +9502,173 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.method.signature.abstract': gate.In<
 			G,
-			features.AbstractClasses,
+			features.AbstractClasses & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Abstract<G>
 		>;
 		readonly 'declaration.member.method.signature.abstract.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AbstractClasses & features.MethodSignatures & features.Visibility,
 			V.Declaration.Member.Method.Signature.Abstract.Private<G>
 		>;
 		readonly 'declaration.member.method.signature.abstract.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AbstractClasses & features.ClassVisibility & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Abstract.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.abstract.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AbstractClasses & features.MethodSignatures & features.Visibility,
 			V.Declaration.Member.Method.Signature.Abstract.Public<G>
+		>;
+		readonly 'declaration.member.method.signature.abstract.public.internal': gate.In<
+			G,
+			features.AbstractClasses & features.InternalVisibility & features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.Abstract.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.signature.abstract.public.restricted': gate.In<
+			G,
+			features.AbstractClasses & features.MethodSignatures & features.ScopedVisibility,
+			V.Declaration.Member.Method.Signature.Abstract.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.method.signature.extern': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.Extern<G>
+		>;
+		readonly 'declaration.member.method.signature.extern.private': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.Visibility,
+			V.Declaration.Member.Method.Signature.Extern.Private<G>
+		>;
+		readonly 'declaration.member.method.signature.extern.private_name': gate.In<
+			G,
+			features.Encapsulation & features.ForeignFunctionInterface & features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.Extern.PrivateName<G>
+		>;
+		readonly 'declaration.member.method.signature.extern.protected': gate.In<
+			G,
+			features.ClassVisibility & features.ForeignFunctionInterface & features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.Extern.Protected<G>
+		>;
+		readonly 'declaration.member.method.signature.extern.public': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.Visibility,
+			V.Declaration.Member.Method.Signature.Extern.Public<G>
+		>;
+		readonly 'declaration.member.method.signature.extern.public.internal': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.InternalVisibility & features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.Extern.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.signature.extern.public.restricted': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.ScopedVisibility,
+			V.Declaration.Member.Method.Signature.Extern.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.signature.private': gate.In<
 			G,
-			features.Visibility,
+			features.MethodSignatures & features.Visibility,
 			V.Declaration.Member.Method.Signature.Private<G>
+		>;
+		readonly 'declaration.member.method.signature.private_name': gate.In<
+			G,
+			features.Encapsulation & features.MethodSignatures,
+			V.Declaration.Member.Method.Signature.PrivateName<G>
 		>;
 		readonly 'declaration.member.method.signature.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.public': gate.In<
 			G,
-			features.Visibility,
+			features.MethodSignatures & features.Visibility,
 			V.Declaration.Member.Method.Signature.Public<G>
 		>;
 		readonly 'declaration.member.method.signature.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.MethodSignatures,
 			V.Declaration.Member.Method.Signature.Public.Internal<G>
-		>;
-		readonly 'declaration.member.method.signature.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.Method.Signature.Public.Parent<G>
 		>;
 		readonly 'declaration.member.method.signature.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.MethodSignatures & features.ScopedVisibility,
 			V.Declaration.Member.Method.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.signature.static': gate.In<
 			G,
-			features.MethodSignatures,
+			features.MethodSignatures & features.StaticMethods,
 			V.Declaration.Member.Method.Signature.Static<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.StaticMethods,
+			V.Declaration.Member.Method.Signature.Static.Extern<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern.private': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.StaticMethods & features.Visibility,
+			V.Declaration.Member.Method.Signature.Static.Extern.Private<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern.private_name': gate.In<
+			G,
+			features.Encapsulation & features.ForeignFunctionInterface & features.MethodSignatures & features.StaticMethods,
+			V.Declaration.Member.Method.Signature.Static.Extern.PrivateName<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern.protected': gate.In<
+			G,
+			features.ClassVisibility & features.ForeignFunctionInterface & features.MethodSignatures & features.StaticMethods,
+			V.Declaration.Member.Method.Signature.Static.Extern.Protected<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern.public': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.MethodSignatures & features.StaticMethods & features.Visibility,
+			V.Declaration.Member.Method.Signature.Static.Extern.Public<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern.public.internal': gate.In<
+			G,
+			features.ForeignFunctionInterface &
+				features.InternalVisibility &
+				features.MethodSignatures &
+				features.StaticMethods,
+			V.Declaration.Member.Method.Signature.Static.Extern.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.signature.static.extern.public.restricted': gate.In<
+			G,
+			features.ForeignFunctionInterface &
+				features.MethodSignatures &
+				features.ScopedVisibility &
+				features.StaticMethods,
+			V.Declaration.Member.Method.Signature.Static.Extern.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.signature.static.private': gate.In<
 			G,
-			features.Visibility,
+			features.MethodSignatures & features.StaticMethods & features.Visibility,
 			V.Declaration.Member.Method.Signature.Static.Private<G>
+		>;
+		readonly 'declaration.member.method.signature.static.private_name': gate.In<
+			G,
+			features.Encapsulation & features.MethodSignatures & features.StaticMethods,
+			V.Declaration.Member.Method.Signature.Static.PrivateName<G>
 		>;
 		readonly 'declaration.member.method.signature.static.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.MethodSignatures & features.StaticMethods,
 			V.Declaration.Member.Method.Signature.Static.Protected<G>
 		>;
 		readonly 'declaration.member.method.signature.static.public': gate.In<
 			G,
-			features.Visibility,
+			features.MethodSignatures & features.StaticMethods & features.Visibility,
 			V.Declaration.Member.Method.Signature.Static.Public<G>
 		>;
 		readonly 'declaration.member.method.signature.static.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.MethodSignatures & features.StaticMethods,
 			V.Declaration.Member.Method.Signature.Static.Public.Internal<G>
-		>;
-		readonly 'declaration.member.method.signature.static.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.Method.Signature.Static.Public.Parent<G>
 		>;
 		readonly 'declaration.member.method.signature.static.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.MethodSignatures & features.ScopedVisibility & features.StaticMethods,
 			V.Declaration.Member.Method.Signature.Static.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.method.special': gate.In<
@@ -7351,72 +9676,141 @@ declare module './map.ts' {
 			features.SpecialMethods,
 			V.Declaration.Member.Method.Special<G>
 		>;
-		readonly 'declaration.member.method.static': gate.In<G, features.Methods, V.Declaration.Member.Method.Static<G>>;
+		readonly 'declaration.member.method.static': gate.In<
+			G,
+			features.StaticMethods,
+			V.Declaration.Member.Method.Static<G>
+		>;
+		readonly 'declaration.member.method.static.extern': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.StaticMethods,
+			V.Declaration.Member.Method.Static.Extern<G>
+		>;
+		readonly 'declaration.member.method.static.extern.private': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.StaticMethods & features.Visibility,
+			V.Declaration.Member.Method.Static.Extern.Private<G>
+		>;
+		readonly 'declaration.member.method.static.extern.private_name': gate.In<
+			G,
+			features.Encapsulation & features.ForeignFunctionInterface & features.StaticMethods,
+			V.Declaration.Member.Method.Static.Extern.PrivateName<G>
+		>;
+		readonly 'declaration.member.method.static.extern.protected': gate.In<
+			G,
+			features.ClassVisibility & features.ForeignFunctionInterface & features.StaticMethods,
+			V.Declaration.Member.Method.Static.Extern.Protected<G>
+		>;
+		readonly 'declaration.member.method.static.extern.public': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.StaticMethods & features.Visibility,
+			V.Declaration.Member.Method.Static.Extern.Public<G>
+		>;
+		readonly 'declaration.member.method.static.extern.public.internal': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.InternalVisibility & features.StaticMethods,
+			V.Declaration.Member.Method.Static.Extern.Public.Internal<G>
+		>;
+		readonly 'declaration.member.method.static.extern.public.restricted': gate.In<
+			G,
+			features.ForeignFunctionInterface & features.ScopedVisibility & features.StaticMethods,
+			V.Declaration.Member.Method.Static.Extern.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.method.static.private': gate.In<
 			G,
-			features.Visibility,
+			features.StaticMethods & features.Visibility,
 			V.Declaration.Member.Method.Static.Private<G>
+		>;
+		readonly 'declaration.member.method.static.private_name': gate.In<
+			G,
+			features.Encapsulation & features.StaticMethods,
+			V.Declaration.Member.Method.Static.PrivateName<G>
 		>;
 		readonly 'declaration.member.method.static.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.StaticMethods,
 			V.Declaration.Member.Method.Static.Protected<G>
 		>;
 		readonly 'declaration.member.method.static.public': gate.In<
 			G,
-			features.Visibility,
+			features.StaticMethods & features.Visibility,
 			V.Declaration.Member.Method.Static.Public<G>
 		>;
 		readonly 'declaration.member.method.static.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.StaticMethods,
 			V.Declaration.Member.Method.Static.Public.Internal<G>
-		>;
-		readonly 'declaration.member.method.static.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Member.Method.Static.Public.Parent<G>
 		>;
 		readonly 'declaration.member.method.static.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.StaticMethods,
 			V.Declaration.Member.Method.Static.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property': gate.In<G, features.AutoAccessors, V.Declaration.Member.Property<G>>;
 		readonly 'declaration.member.property.definite': gate.In<
 			G,
-			features.NonNullAssertions,
+			features.AutoAccessors & features.NonNullAssertions,
 			V.Declaration.Member.Property.Definite<G>
 		>;
 		readonly 'declaration.member.property.definite.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AutoAccessors & features.ClassVisibility & features.NonNullAssertions,
 			V.Declaration.Member.Property.Definite.Private<G>
+		>;
+		readonly 'declaration.member.property.definite.private_name': gate.In<
+			G,
+			features.AutoAccessors & features.FieldEncapsulation & features.NonNullAssertions,
+			V.Declaration.Member.Property.Definite.PrivateName<G>
 		>;
 		readonly 'declaration.member.property.definite.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AutoAccessors & features.ClassVisibility & features.NonNullAssertions,
 			V.Declaration.Member.Property.Definite.Protected<G>
 		>;
 		readonly 'declaration.member.property.definite.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AutoAccessors & features.ClassVisibility & features.NonNullAssertions,
 			V.Declaration.Member.Property.Definite.Public<G>
+		>;
+		readonly 'declaration.member.property.definite.public.internal': gate.In<
+			G,
+			features.AutoAccessors & features.ClassVisibility & features.InternalVisibility & features.NonNullAssertions,
+			V.Declaration.Member.Property.Definite.Public.Internal<G>
+		>;
+		readonly 'declaration.member.property.definite.public.restricted': gate.In<
+			G,
+			features.AutoAccessors & features.ClassVisibility & features.NonNullAssertions & features.ScopedVisibility,
+			V.Declaration.Member.Property.Definite.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property.private': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AutoAccessors & features.ClassVisibility,
 			V.Declaration.Member.Property.Private<G>
+		>;
+		readonly 'declaration.member.property.private_name': gate.In<
+			G,
+			features.AutoAccessors & features.FieldEncapsulation,
+			V.Declaration.Member.Property.PrivateName<G>
 		>;
 		readonly 'declaration.member.property.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AutoAccessors & features.ClassVisibility,
 			V.Declaration.Member.Property.Protected<G>
 		>;
 		readonly 'declaration.member.property.public': gate.In<
 			G,
-			features.ClassVisibility,
+			features.AutoAccessors & features.ClassVisibility,
 			V.Declaration.Member.Property.Public<G>
+		>;
+		readonly 'declaration.member.property.public.internal': gate.In<
+			G,
+			features.AutoAccessors & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Property.Public.Internal<G>
+		>;
+		readonly 'declaration.member.property.public.restricted': gate.In<
+			G,
+			features.AutoAccessors & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Property.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property.signature': gate.In<
 			G,
@@ -7427,6 +9821,61 @@ declare module './map.ts' {
 			G,
 			features.AccessorSignatures,
 			V.Declaration.Member.Property.Signature.Abstract<G>
+		>;
+		readonly 'declaration.member.property.signature.abstract.private': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility,
+			V.Declaration.Member.Property.Signature.Abstract.Private<G>
+		>;
+		readonly 'declaration.member.property.signature.abstract.protected': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility,
+			V.Declaration.Member.Property.Signature.Abstract.Protected<G>
+		>;
+		readonly 'declaration.member.property.signature.abstract.public': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility,
+			V.Declaration.Member.Property.Signature.Abstract.Public<G>
+		>;
+		readonly 'declaration.member.property.signature.abstract.public.internal': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Property.Signature.Abstract.Public.Internal<G>
+		>;
+		readonly 'declaration.member.property.signature.abstract.public.restricted': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Property.Signature.Abstract.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.property.signature.private': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility,
+			V.Declaration.Member.Property.Signature.Private<G>
+		>;
+		readonly 'declaration.member.property.signature.private_name': gate.In<
+			G,
+			features.AccessorSignatures & features.FieldEncapsulation,
+			V.Declaration.Member.Property.Signature.PrivateName<G>
+		>;
+		readonly 'declaration.member.property.signature.protected': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility,
+			V.Declaration.Member.Property.Signature.Protected<G>
+		>;
+		readonly 'declaration.member.property.signature.public': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility,
+			V.Declaration.Member.Property.Signature.Public<G>
+		>;
+		readonly 'declaration.member.property.signature.public.internal': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.InternalVisibility,
+			V.Declaration.Member.Property.Signature.Public.Internal<G>
+		>;
+		readonly 'declaration.member.property.signature.public.restricted': gate.In<
+			G,
+			features.AccessorSignatures & features.ClassVisibility & features.ScopedVisibility,
+			V.Declaration.Member.Property.Signature.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.signature': gate.In<
 			G,
@@ -7450,32 +9899,39 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.member.static_block': gate.In<
 			G,
-			features.JavaScriptClasses,
+			features.StaticInitializers,
 			V.Declaration.Member.StaticBlock<G>
 		>;
 		readonly 'declaration.module': gate.In<G, features.ModuleDeclarations, V.Declaration.Module<G>>;
 		readonly 'declaration.module.external': gate.In<G, features.ExternalModules, V.Declaration.Module.External<G>>;
 		readonly 'declaration.module.foreign': gate.In<
 			G,
-			features.ForeignFunctionInterface,
+			features.ForeignFunctions & features.ModuleDeclarations,
 			V.Declaration.Module.Foreign<G>
 		>;
-		readonly 'declaration.module.global': gate.In<G, features.AmbientDeclarations, V.Declaration.Module.Global<G>>;
-		readonly 'declaration.module.private': gate.In<G, features.ModuleVisibility, V.Declaration.Module.Private<G>>;
-		readonly 'declaration.module.public': gate.In<G, features.ModuleVisibility, V.Declaration.Module.Public<G>>;
+		readonly 'declaration.module.global': gate.In<
+			G,
+			features.AmbientDeclarations & features.ModuleDeclarations,
+			V.Declaration.Module.Global<G>
+		>;
+		readonly 'declaration.module.private': gate.In<
+			G,
+			features.ModuleDeclarations & features.RustDeclarations & features.Visibility,
+			V.Declaration.Module.Private<G>
+		>;
+		readonly 'declaration.module.public': gate.In<
+			G,
+			features.ModuleDeclarations & features.RustDeclarations & features.Visibility,
+			V.Declaration.Module.Public<G>
+		>;
 		readonly 'declaration.module.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.ModuleDeclarations & features.RustDeclarations,
 			V.Declaration.Module.Public.Internal<G>
-		>;
-		readonly 'declaration.module.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Module.Public.Parent<G>
 		>;
 		readonly 'declaration.module.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ModuleDeclarations & features.RustDeclarations & features.ScopedVisibility,
 			V.Declaration.Module.Public.Restricted<G>
 		>;
 		readonly 'declaration.parameter': V.Declaration.Parameter<G>;
@@ -7484,26 +9940,44 @@ declare module './map.ts' {
 			features.ConstantParameters,
 			V.Declaration.Parameter.Constant<G>
 		>;
-		readonly 'declaration.parameter.private': gate.In<G, features.ClassVisibility, V.Declaration.Parameter.Private<G>>;
+		readonly 'declaration.parameter.private': gate.In<
+			G,
+			features.TypeScriptDeclarations & features.Visibility,
+			V.Declaration.Parameter.Private<G>
+		>;
 		readonly 'declaration.parameter.protected': gate.In<
 			G,
-			features.ClassVisibility,
+			features.ClassVisibility & features.TypeScriptDeclarations,
 			V.Declaration.Parameter.Protected<G>
 		>;
-		readonly 'declaration.parameter.public': gate.In<G, features.ClassVisibility, V.Declaration.Parameter.Public<G>>;
+		readonly 'declaration.parameter.public': gate.In<
+			G,
+			features.TypeScriptDeclarations & features.Visibility,
+			V.Declaration.Parameter.Public<G>
+		>;
+		readonly 'declaration.parameter.public.internal': gate.In<
+			G,
+			features.InternalVisibility & features.TypeScriptDeclarations,
+			V.Declaration.Parameter.Public.Internal<G>
+		>;
+		readonly 'declaration.parameter.public.restricted': gate.In<
+			G,
+			features.ScopedVisibility & features.TypeScriptDeclarations,
+			V.Declaration.Parameter.Public.Restricted<G>
+		>;
 		readonly 'declaration.parameter.receiver': gate.In<
 			G,
-			features.ExplicitReceivers,
+			features.ReceiverParameters,
 			V.Declaration.Parameter.Receiver<G>
 		>;
 		readonly 'declaration.parameter.variadic': gate.In<
 			G,
-			features.ForeignFunctionInterface,
+			features.VariadicParameters,
 			V.Declaration.Parameter.Variadic<G>
 		>;
 		readonly 'declaration.parameter.variadic.constant': gate.In<
 			G,
-			features.ConstantParameters,
+			features.ConstantParameters & features.VariadicParameters,
 			V.Declaration.Parameter.Variadic.Constant<G>
 		>;
 		readonly 'declaration.type.class': gate.In<G, features.Classes, V.Declaration.Type.Class<G>>;
@@ -7514,6 +9988,16 @@ declare module './map.ts' {
 			V.Declaration.Type.Class.Protected<G>
 		>;
 		readonly 'declaration.type.class.public': gate.In<G, features.TypeVisibility, V.Declaration.Type.Class.Public<G>>;
+		readonly 'declaration.type.class.public.internal': gate.In<
+			G,
+			features.InternalVisibility & features.TypeVisibility,
+			V.Declaration.Type.Class.Public.Internal<G>
+		>;
+		readonly 'declaration.type.class.public.restricted': gate.In<
+			G,
+			features.ScopedVisibility & features.TypeVisibility,
+			V.Declaration.Type.Class.Public.Restricted<G>
+		>;
 		readonly 'declaration.type.class.record': gate.In<G, features.Records, V.Declaration.Type.Class.Record<G>>;
 		readonly 'declaration.type.class.record.private': gate.In<
 			G,
@@ -7530,6 +10014,16 @@ declare module './map.ts' {
 			features.TypeVisibility,
 			V.Declaration.Type.Class.Record.Public<G>
 		>;
+		readonly 'declaration.type.class.record.public.internal': gate.In<
+			G,
+			features.InternalVisibility & features.TypeVisibility,
+			V.Declaration.Type.Class.Record.Public.Internal<G>
+		>;
+		readonly 'declaration.type.class.record.public.restricted': gate.In<
+			G,
+			features.ScopedVisibility & features.TypeVisibility,
+			V.Declaration.Type.Class.Record.Public.Restricted<G>
+		>;
 		readonly 'declaration.type.definition': gate.In<G, features.GoDeclarations, V.Declaration.Type.Definition<G>>;
 		readonly 'declaration.type.definition.private': gate.In<
 			G,
@@ -7541,49 +10035,72 @@ declare module './map.ts' {
 			features.GoDeclarations,
 			V.Declaration.Type.Definition.Public<G>
 		>;
+		readonly 'declaration.type.definition.public.internal': gate.In<
+			G,
+			features.GoDeclarations & features.InternalVisibility,
+			V.Declaration.Type.Definition.Public.Internal<G>
+		>;
+		readonly 'declaration.type.definition.public.restricted': gate.In<
+			G,
+			features.GoDeclarations & features.ScopedVisibility,
+			V.Declaration.Type.Definition.Public.Restricted<G>
+		>;
 		readonly 'declaration.type.enum': gate.In<G, features.Enumerations, V.Declaration.Type.Enum<G>>;
-		readonly 'declaration.type.enum.private': gate.In<G, features.ModuleVisibility, V.Declaration.Type.Enum.Private<G>>;
+		readonly 'declaration.type.enum.private': gate.In<
+			G,
+			features.Enumerations & features.ModuleVisibility,
+			V.Declaration.Type.Enum.Private<G>
+		>;
 		readonly 'declaration.type.enum.protected': gate.In<
 			G,
-			features.TypeVisibility,
+			features.ClassVisibility & features.Enumerations & features.ModuleVisibility,
 			V.Declaration.Type.Enum.Protected<G>
 		>;
-		readonly 'declaration.type.enum.public': gate.In<G, features.ModuleVisibility, V.Declaration.Type.Enum.Public<G>>;
+		readonly 'declaration.type.enum.public': gate.In<
+			G,
+			features.Enumerations & features.ModuleVisibility,
+			V.Declaration.Type.Enum.Public<G>
+		>;
 		readonly 'declaration.type.enum.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Enumerations & features.InternalVisibility & features.ModuleVisibility,
 			V.Declaration.Type.Enum.Public.Internal<G>
-		>;
-		readonly 'declaration.type.enum.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.Enum.Public.Parent<G>
 		>;
 		readonly 'declaration.type.enum.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.Enumerations & features.ModuleVisibility & features.ScopedVisibility,
 			V.Declaration.Type.Enum.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.interface': gate.In<G, features.Interfaces, V.Declaration.Type.Interface<G>>;
 		readonly 'declaration.type.interface.annotation': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.Interfaces & features.JavaDeclarations,
 			V.Declaration.Type.Interface.Annotation<G>
 		>;
 		readonly 'declaration.type.interface.annotation.private': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.InterfaceVisibility & features.JavaDeclarations,
 			V.Declaration.Type.Interface.Annotation.Private<G>
 		>;
 		readonly 'declaration.type.interface.annotation.protected': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.InterfaceVisibility & features.JavaDeclarations,
 			V.Declaration.Type.Interface.Annotation.Protected<G>
 		>;
 		readonly 'declaration.type.interface.annotation.public': gate.In<
 			G,
-			features.JavaDeclarations,
+			features.InterfaceVisibility & features.JavaDeclarations,
 			V.Declaration.Type.Interface.Annotation.Public<G>
+		>;
+		readonly 'declaration.type.interface.annotation.public.internal': gate.In<
+			G,
+			features.InterfaceVisibility & features.InternalVisibility & features.JavaDeclarations,
+			V.Declaration.Type.Interface.Annotation.Public.Internal<G>
+		>;
+		readonly 'declaration.type.interface.annotation.public.restricted': gate.In<
+			G,
+			features.InterfaceVisibility & features.JavaDeclarations & features.ScopedVisibility,
+			V.Declaration.Type.Interface.Annotation.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.interface.private': gate.In<
 			G,
@@ -7592,7 +10109,7 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.interface.protected': gate.In<
 			G,
-			features.TypeVisibility,
+			features.ClassVisibility & features.InterfaceVisibility,
 			V.Declaration.Type.Interface.Protected<G>
 		>;
 		readonly 'declaration.type.interface.public': gate.In<
@@ -7600,109 +10117,104 @@ declare module './map.ts' {
 			features.InterfaceVisibility,
 			V.Declaration.Type.Interface.Public<G>
 		>;
+		readonly 'declaration.type.interface.public.internal': gate.In<
+			G,
+			features.InterfaceVisibility & features.InternalVisibility,
+			V.Declaration.Type.Interface.Public.Internal<G>
+		>;
+		readonly 'declaration.type.interface.public.restricted': gate.In<
+			G,
+			features.InterfaceVisibility & features.ScopedVisibility,
+			V.Declaration.Type.Interface.Public.Restricted<G>
+		>;
 		readonly 'declaration.type.interface.trait': gate.In<G, features.Traits, V.Declaration.Type.Interface.Trait<G>>;
 		readonly 'declaration.type.interface.trait.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.RustDeclarations & features.Traits & features.Visibility,
 			V.Declaration.Type.Interface.Trait.Private<G>
+		>;
+		readonly 'declaration.type.interface.trait.protected': gate.In<
+			G,
+			features.ClassVisibility & features.RustDeclarations & features.Traits,
+			V.Declaration.Type.Interface.Trait.Protected<G>
 		>;
 		readonly 'declaration.type.interface.trait.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.RustDeclarations & features.Traits & features.Visibility,
 			V.Declaration.Type.Interface.Trait.Public<G>
 		>;
 		readonly 'declaration.type.interface.trait.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.RustDeclarations & features.Traits,
 			V.Declaration.Type.Interface.Trait.Public.Internal<G>
-		>;
-		readonly 'declaration.type.interface.trait.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.Interface.Trait.Public.Parent<G>
 		>;
 		readonly 'declaration.type.interface.trait.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.RustDeclarations & features.ScopedVisibility & features.Traits,
 			V.Declaration.Type.Interface.Trait.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.list': gate.In<G, features.GoDeclarations, V.Declaration.Type.List<G>>;
 		readonly 'declaration.type.struct': gate.In<G, features.Structs, V.Declaration.Type.Struct<G>>;
 		readonly 'declaration.type.struct.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Structs & features.TopLevelVisibility,
 			V.Declaration.Type.Struct.Private<G>
 		>;
 		readonly 'declaration.type.struct.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.Structs & features.TopLevelVisibility,
 			V.Declaration.Type.Struct.Public<G>
 		>;
 		readonly 'declaration.type.struct.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.Structs & features.TopLevelVisibility,
 			V.Declaration.Type.Struct.Public.Internal<G>
-		>;
-		readonly 'declaration.type.struct.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.Struct.Public.Parent<G>
 		>;
 		readonly 'declaration.type.struct.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.Structs & features.TopLevelVisibility,
 			V.Declaration.Type.Struct.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.struct.tuple': gate.In<G, features.TupleStructs, V.Declaration.Type.Struct.Tuple<G>>;
 		readonly 'declaration.type.struct.tuple.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Tuple.Private<G>
 		>;
 		readonly 'declaration.type.struct.tuple.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Tuple.Public<G>
 		>;
 		readonly 'declaration.type.struct.tuple.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Tuple.Public.Internal<G>
-		>;
-		readonly 'declaration.type.struct.tuple.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.Struct.Tuple.Public.Parent<G>
 		>;
 		readonly 'declaration.type.struct.tuple.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Tuple.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.struct.unit': gate.In<G, features.TupleStructs, V.Declaration.Type.Struct.Unit<G>>;
 		readonly 'declaration.type.struct.unit.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Unit.Private<G>
 		>;
 		readonly 'declaration.type.struct.unit.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Unit.Public<G>
 		>;
 		readonly 'declaration.type.struct.unit.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Unit.Public.Internal<G>
-		>;
-		readonly 'declaration.type.struct.unit.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.Struct.Unit.Public.Parent<G>
 		>;
 		readonly 'declaration.type.struct.unit.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.TopLevelVisibility & features.TupleStructs,
 			V.Declaration.Type.Struct.Unit.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.type_alias': gate.In<G, features.TypeAliases, V.Declaration.Type.TypeAlias<G>>;
@@ -7713,49 +10225,43 @@ declare module './map.ts' {
 		>;
 		readonly 'declaration.type.type_alias.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.TopLevelVisibility & features.TypeAliases,
 			V.Declaration.Type.TypeAlias.Private<G>
 		>;
 		readonly 'declaration.type.type_alias.public': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.TopLevelVisibility & features.TypeAliases,
 			V.Declaration.Type.TypeAlias.Public<G>
 		>;
 		readonly 'declaration.type.type_alias.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.TopLevelVisibility & features.TypeAliases,
 			V.Declaration.Type.TypeAlias.Public.Internal<G>
-		>;
-		readonly 'declaration.type.type_alias.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.TypeAlias.Public.Parent<G>
 		>;
 		readonly 'declaration.type.type_alias.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.TopLevelVisibility & features.TypeAliases,
 			V.Declaration.Type.TypeAlias.Public.Restricted<G>
 		>;
 		readonly 'declaration.type.union': gate.In<G, features.UntaggedUnions, V.Declaration.Type.Union<G>>;
 		readonly 'declaration.type.union.private': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.RustDeclarations & features.UntaggedUnions & features.Visibility,
 			V.Declaration.Type.Union.Private<G>
 		>;
-		readonly 'declaration.type.union.public': gate.In<G, features.ModuleVisibility, V.Declaration.Type.Union.Public<G>>;
+		readonly 'declaration.type.union.public': gate.In<
+			G,
+			features.RustDeclarations & features.UntaggedUnions & features.Visibility,
+			V.Declaration.Type.Union.Public<G>
+		>;
 		readonly 'declaration.type.union.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.RustDeclarations & features.UntaggedUnions,
 			V.Declaration.Type.Union.Public.Internal<G>
-		>;
-		readonly 'declaration.type.union.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Type.Union.Public.Parent<G>
 		>;
 		readonly 'declaration.type.union.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.RustDeclarations & features.ScopedVisibility & features.UntaggedUnions,
 			V.Declaration.Type.Union.Public.Restricted<G>
 		>;
 		readonly 'declaration.type_parameter': gate.In<G, features.ParametricPolymorphism, V.Declaration.TypeParameter<G>>;
@@ -7780,37 +10286,32 @@ declare module './map.ts' {
 			V.Declaration.TypeParameter.Variadic<G>
 		>;
 		readonly 'declaration.variable': V.Declaration.Variable<G>;
-		readonly 'declaration.variable.constant': gate.In<
+		readonly 'declaration.variable.constant': gate.In<G, features.ConstantBindings, V.Declaration.Variable.Constant<G>>;
+		readonly 'declaration.variable.pattern': gate.In<
 			G,
-			features.JavaScriptBindings,
-			V.Declaration.Variable.Constant<G>
+			features.PatternDeclarations,
+			V.Declaration.Variable.Pattern<G>
 		>;
-		readonly 'declaration.variable.pattern': gate.In<G, features.JavaScriptBindings, V.Declaration.Variable.Pattern<G>>;
-		readonly 'declaration.variable.private': gate.In<G, features.ModuleVisibility, V.Declaration.Variable.Private<G>>;
-		readonly 'declaration.variable.public': gate.In<G, features.ModuleVisibility, V.Declaration.Variable.Public<G>>;
+		readonly 'declaration.variable.private': gate.In<G, features.TopLevelVisibility, V.Declaration.Variable.Private<G>>;
+		readonly 'declaration.variable.public': gate.In<G, features.TopLevelVisibility, V.Declaration.Variable.Public<G>>;
 		readonly 'declaration.variable.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.TopLevelVisibility,
 			V.Declaration.Variable.Public.Internal<G>
-		>;
-		readonly 'declaration.variable.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Declaration.Variable.Public.Parent<G>
 		>;
 		readonly 'declaration.variable.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.ScopedVisibility & features.TopLevelVisibility,
 			V.Declaration.Variable.Public.Restricted<G>
 		>;
 		readonly 'declaration.variable.reassignable': gate.In<
 			G,
-			features.JavaScriptBindings,
+			features.ReassignableBindings,
 			V.Declaration.Variable.Reassignable<G>
 		>;
 		readonly 'declaration.variable.reassignable.function_scoped': gate.In<
 			G,
-			features.JavaScriptBindings,
+			features.JavaScriptBindings & features.ReassignableBindings,
 			V.Declaration.Variable.Reassignable.FunctionScoped<G>
 		>;
 		readonly element: V.Element<G>;
@@ -7874,18 +10375,23 @@ declare module './map.ts' {
 		readonly 'element.pair': gate.In<G, features.KeyValuePairs, V.Element.Pair<G>>;
 		readonly 'element.predicate': gate.In<G, features.WhereClauses, V.Element.Predicate<G>>;
 		readonly 'element.predicate.lifetime': gate.In<G, features.WhereClauses, V.Element.Predicate.Lifetime<G>>;
-		readonly 'element.resource': gate.In<G, features.ResourceStatements, V.Element.Resource<G>>;
+		readonly 'element.resource': gate.In<G, features.PythonStatements, V.Element.Resource<G>>;
 		readonly 'element.spread': gate.In<G, features.Spreads, V.Element.Spread<G>>;
-		readonly 'element.spread.map': gate.In<G, features.SetLiterals, V.Element.Spread.Map<G>>;
-		readonly 'element.spread.parenthesized': gate.In<G, features.SetLiterals, V.Element.Spread.Parenthesized<G>>;
-		readonly 'element.struct': gate.In<G, features.StructLiterals, V.Element.Struct<G>>;
-		readonly 'element.struct.base': gate.In<G, features.TupleStructs, V.Element.Struct.Base<G>>;
-		readonly 'element.struct.field': gate.In<G, features.StructLiterals, V.Element.Struct.Field<G>>;
+		readonly 'element.spread.map': gate.In<G, features.SetLiterals & features.Spreads, V.Element.Spread.Map<G>>;
+		readonly 'element.spread.parenthesized': gate.In<
+			G,
+			features.SetLiterals & features.Spreads,
+			V.Element.Spread.Parenthesized<G>
+		>;
+		readonly 'element.struct': gate.In<G, features.StructFieldInitializers, V.Element.Struct<G>>;
+		readonly 'element.struct.base': gate.In<
+			G,
+			features.StructFieldInitializers & features.TupleStructs,
+			V.Element.Struct.Base<G>
+		>;
+		readonly 'element.struct.field': gate.In<G, features.StructFieldInitializers, V.Element.Struct.Field<G>>;
 		readonly 'element.template': gate.In<G, features.TypeAlgebra, V.Element.Template<G>>;
 		readonly 'element.template.substitution': gate.In<G, features.TypeAlgebra, V.Element.Template.Substitution<G>>;
-		readonly 'element.tuple': gate.In<G, features.TypeAlgebra, V.Element.Tuple<G>>;
-		readonly 'element.tuple.member': gate.In<G, features.TypeAlgebra, V.Element.Tuple.Member<G>>;
-		readonly 'element.tuple.member.optional': gate.In<G, features.TypeAlgebra, V.Element.Tuple.Member.Optional<G>>;
 		readonly 'element.type_argument': gate.In<G, features.GenericItems, V.Element.TypeArgument<G>>;
 		readonly 'element.type_binding': gate.In<G, features.AssociatedTypes, V.Element.TypeBinding<G>>;
 		readonly expression: V.Expression<G>;
@@ -7907,7 +10413,7 @@ declare module './map.ts' {
 		readonly 'expression.assignment.compound.bitwise_xor': V.Expression.Assignment.Compound.BitwiseXor<G>;
 		readonly 'expression.assignment.compound.coalesce': gate.In<
 			G,
-			features.JavaScriptOperators,
+			features.CoalescingAssignment,
 			V.Expression.Assignment.Compound.Coalesce<G>
 		>;
 		readonly 'expression.assignment.compound.divide': V.Expression.Assignment.Compound.Divide<G>;
@@ -7937,7 +10443,7 @@ declare module './map.ts' {
 		readonly 'expression.assignment.compound.shift_right': V.Expression.Assignment.Compound.ShiftRight<G>;
 		readonly 'expression.assignment.compound.shift_right_unsigned': gate.In<
 			G,
-			features.JavaScriptOperators,
+			features.UnsignedShift,
 			V.Expression.Assignment.Compound.ShiftRightUnsigned<G>
 		>;
 		readonly 'expression.assignment.compound.subtract': V.Expression.Assignment.Compound.Subtract<G>;
@@ -7966,7 +10472,7 @@ declare module './map.ts' {
 		>;
 		readonly 'expression.binary.bitwise.or': V.Expression.Binary.Bitwise.Or<G>;
 		readonly 'expression.binary.bitwise.xor': V.Expression.Binary.Bitwise.Xor<G>;
-		readonly 'expression.binary.coalesce': gate.In<G, features.JavaScriptOperators, V.Expression.Binary.Coalesce<G>>;
+		readonly 'expression.binary.coalesce': gate.In<G, features.NullishCoalescing, V.Expression.Binary.Coalesce<G>>;
 		readonly 'expression.binary.comparison.chain': gate.In<
 			G,
 			features.PythonOperators,
@@ -8024,26 +10530,26 @@ declare module './map.ts' {
 		>;
 		readonly 'expression.binary.membership.instanceof': gate.In<
 			G,
-			features.JavaScriptOperators,
+			features.TypeTests,
 			V.Expression.Binary.Membership.Instanceof<G>
 		>;
 		readonly 'expression.binary.membership.not_in': gate.In<
 			G,
-			features.PythonOperators,
+			features.ExponentiationAndMembership & features.PythonOperators,
 			V.Expression.Binary.Membership.NotIn<G>
 		>;
 		readonly 'expression.binary.shift.left': V.Expression.Binary.Shift.Left<G>;
 		readonly 'expression.binary.shift.right': V.Expression.Binary.Shift.Right<G>;
 		readonly 'expression.binary.shift.right_unsigned': gate.In<
 			G,
-			features.JavaScriptOperators,
+			features.UnsignedShift,
 			V.Expression.Binary.Shift.RightUnsigned<G>
 		>;
 		readonly 'expression.call': V.Expression.Call<G>;
-		readonly 'expression.call.construct': gate.In<G, features.JavaScriptClasses, V.Expression.Call.Construct<G>>;
+		readonly 'expression.call.construct': gate.In<G, features.NewExpressions, V.Expression.Call.Construct<G>>;
 		readonly 'expression.call.construct.bare': gate.In<
 			G,
-			features.JavaScriptClasses,
+			features.BareNewExpressions,
 			V.Expression.Call.Construct.Bare<G>
 		>;
 		readonly 'expression.call.import': gate.In<G, features.JavaScriptModules, V.Expression.Call.Import<G>>;
@@ -8052,14 +10558,26 @@ declare module './map.ts' {
 		readonly 'expression.call.qualified': gate.In<G, features.RustExpressions, V.Expression.Call.Qualified<G>>;
 		readonly 'expression.call.template': gate.In<G, features.TaggedTemplates, V.Expression.Call.Template<G>>;
 		readonly 'expression.cast': gate.In<G, features.StaticTypes, V.Expression.Cast<G>>;
-		readonly 'expression.cast.assertion': gate.In<G, features.TypeAlgebra, V.Expression.Cast.Assertion<G>>;
+		readonly 'expression.cast.assertion': gate.In<
+			G,
+			features.StaticTypes & features.TypeAssertions,
+			V.Expression.Cast.Assertion<G>
+		>;
 		readonly 'expression.cast.assertion.angle_bracket': gate.In<
 			G,
-			features.TypeAlgebra,
+			features.TypeAlgebra & features.TypeAssertions,
 			V.Expression.Cast.Assertion.AngleBracket<G>
 		>;
-		readonly 'expression.cast.conversion': gate.In<G, features.SystemsTypes, V.Expression.Cast.Conversion<G>>;
-		readonly 'expression.cast.non_null': gate.In<G, features.NonNullAssertions, V.Expression.Cast.NonNull<G>>;
+		readonly 'expression.cast.conversion': gate.In<
+			G,
+			features.ConversionExpressions & features.StaticTypes,
+			V.Expression.Cast.Conversion<G>
+		>;
+		readonly 'expression.cast.non_null': gate.In<
+			G,
+			features.NonNullAssertions & features.StaticTypes,
+			V.Expression.Cast.NonNull<G>
+		>;
 		readonly 'expression.cast.satisfies': gate.In<G, features.TypeAlgebra, V.Expression.Cast.Satisfies<G>>;
 		readonly 'expression.class': gate.In<G, features.JavaScriptClasses, V.Expression.Class<G>>;
 		readonly 'expression.collection.elided': gate.In<G, features.GoExpressions, V.Expression.Collection.Elided<G>>;
@@ -8070,11 +10588,7 @@ declare module './map.ts' {
 			V.Expression.Collection.List.Repeat<G>
 		>;
 		readonly 'expression.collection.map': gate.In<G, features.MapLiterals, V.Expression.Collection.Map<G>>;
-		readonly 'expression.collection.object': gate.In<
-			G,
-			features.JavaScriptExpressions,
-			V.Expression.Collection.Object<G>
-		>;
+		readonly 'expression.collection.object': gate.In<G, features.ObjectLiterals, V.Expression.Collection.Object<G>>;
 		readonly 'expression.collection.set': gate.In<G, features.SetLiterals, V.Expression.Collection.Set<G>>;
 		readonly 'expression.collection.struct': gate.In<G, features.StructLiterals, V.Expression.Collection.Struct<G>>;
 		readonly 'expression.collection.tuple': gate.In<G, features.Tuples, V.Expression.Collection.Tuple<G>>;
@@ -8089,8 +10603,8 @@ declare module './map.ts' {
 		readonly 'expression.comprehension.map': gate.In<G, features.Comprehensions, V.Expression.Comprehension.Map<G>>;
 		readonly 'expression.comprehension.set': gate.In<G, features.Comprehensions, V.Expression.Comprehension.Set<G>>;
 		readonly 'expression.conditional': gate.In<G, features.ConditionalExpressions, V.Expression.Conditional<G>>;
-		readonly 'expression.function': gate.In<G, features.JavaScriptExpressions, V.Expression.Function<G>>;
-		readonly 'expression.instantiation': gate.In<G, features.GenericSignatures, V.Expression.Instantiation<G>>;
+		readonly 'expression.function': gate.In<G, features.FunctionExpressions, V.Expression.Function<G>>;
+		readonly 'expression.instantiation': gate.In<G, features.InstantiationExpressions, V.Expression.Instantiation<G>>;
 		readonly 'expression.interpolation': gate.In<G, features.StringInterpolation, V.Expression.Interpolation<G>>;
 		readonly 'expression.interpolation.conversion': gate.In<
 			G,
@@ -8117,7 +10631,7 @@ declare module './map.ts' {
 			V.Expression.Range.Inclusive.Legacy<G>
 		>;
 		readonly 'expression.reference': gate.In<G, features.References, V.Expression.Reference<G>>;
-		readonly 'expression.sequence': gate.In<G, features.JavaScriptExpressions, V.Expression.Sequence<G>>;
+		readonly 'expression.sequence': gate.In<G, features.SequenceExpressions, V.Expression.Sequence<G>>;
 		readonly 'expression.slice': gate.In<G, features.SliceExpressions, V.Expression.Slice<G>>;
 		readonly 'expression.subscript': V.Expression.Subscript<G>;
 		readonly 'expression.switch': gate.In<G, features.SwitchExpressions, V.Expression.Switch<G>>;
@@ -8136,9 +10650,9 @@ declare module './map.ts' {
 		readonly 'expression.unary.typeof': gate.In<G, features.JavaScriptOperators, V.Expression.Unary.Typeof<G>>;
 		readonly 'expression.unary.void': gate.In<G, features.JavaScriptOperators, V.Expression.Unary.Void<G>>;
 		readonly 'expression.unit': gate.In<G, features.UnitValues, V.Expression.Unit<G>>;
-		readonly 'expression.update': gate.In<G, features.JavaScriptOperators, V.Expression.Update<G>>;
-		readonly 'expression.update.decrement': gate.In<G, features.JavaScriptOperators, V.Expression.Update.Decrement<G>>;
-		readonly 'expression.update.increment': gate.In<G, features.JavaScriptOperators, V.Expression.Update.Increment<G>>;
+		readonly 'expression.update': gate.In<G, features.IncrementDecrement, V.Expression.Update<G>>;
+		readonly 'expression.update.decrement': gate.In<G, features.IncrementDecrement, V.Expression.Update.Decrement<G>>;
+		readonly 'expression.update.increment': gate.In<G, features.IncrementDecrement, V.Expression.Update.Increment<G>>;
 		readonly 'expression.yield': gate.In<G, features.Coroutines, V.Expression.Yield<G>>;
 		readonly 'expression.yield.delegate': gate.In<G, features.Generators, V.Expression.Yield.Delegate<G>>;
 		readonly file: V.File<G>;
@@ -8146,8 +10660,8 @@ declare module './map.ts' {
 		readonly 'identifier.label': gate.In<G, features.Lifetimes, V.Identifier.Label<G>>;
 		readonly 'identifier.lifetime': gate.In<G, features.Lifetimes, V.Identifier.Lifetime<G>>;
 		readonly 'identifier.qualified': V.Identifier.Qualified<G>;
-		readonly 'identifier.receiver': gate.In<G, features.MethodSignatures, V.Identifier.Receiver<G>>;
-		readonly 'identifier.super': gate.In<G, features.JavaScriptExpressions, V.Identifier.Super<G>>;
+		readonly 'identifier.receiver': gate.In<G, features.ReceiverReferences, V.Identifier.Receiver<G>>;
+		readonly 'identifier.super': gate.In<G, features.SuperclassReferences, V.Identifier.Super<G>>;
 		readonly literal: V.Literal<G>;
 		readonly 'literal.boolean': V.Literal.Boolean<G>;
 		readonly 'literal.boolean.false': V.Literal.Boolean.False<G>;
@@ -8225,10 +10739,14 @@ declare module './map.ts' {
 			features.MultilineByteStrings,
 			V.Literal.String.Bytes.Multiline<G>
 		>;
-		readonly 'literal.string.bytes.raw': gate.In<G, features.RawStrings, V.Literal.String.Bytes.Raw<G>>;
+		readonly 'literal.string.bytes.raw': gate.In<
+			G,
+			features.ByteStrings & features.RawStrings,
+			V.Literal.String.Bytes.Raw<G>
+		>;
 		readonly 'literal.string.bytes.raw.multiline': gate.In<
 			G,
-			features.RawStringForms,
+			features.ByteStrings & features.RawStringForms,
 			V.Literal.String.Bytes.Raw.Multiline<G>
 		>;
 		readonly 'literal.string.c': gate.In<G, features.CStrings, V.Literal.String.C<G>>;
@@ -8239,40 +10757,40 @@ declare module './map.ts' {
 			V.Literal.String.Concatenated<G>
 		>;
 		readonly 'literal.string.escape': V.Literal.String.Escape<G>;
-		readonly 'literal.string.interpolated': gate.In<G, features.StringInterpolation, V.Literal.String.Interpolated<G>>;
+		readonly 'literal.string.interpolated': gate.In<G, features.InterpolatedStrings, V.Literal.String.Interpolated<G>>;
 		readonly 'literal.string.interpolated.deferred': gate.In<
 			G,
-			features.FormatStrings,
+			features.FormatStrings & features.InterpolatedStrings,
 			V.Literal.String.Interpolated.Deferred<G>
 		>;
 		readonly 'literal.string.interpolated.deferred.multiline': gate.In<
 			G,
-			features.FormatStrings,
+			features.FormatStrings & features.InterpolatedStrings,
 			V.Literal.String.Interpolated.Deferred.Multiline<G>
 		>;
 		readonly 'literal.string.interpolated.deferred.raw': gate.In<
 			G,
-			features.RawStringForms,
+			features.InterpolatedStrings & features.RawStringForms,
 			V.Literal.String.Interpolated.Deferred.Raw<G>
 		>;
 		readonly 'literal.string.interpolated.deferred.raw.multiline': gate.In<
 			G,
-			features.RawStringForms,
+			features.InterpolatedStrings & features.RawStringForms,
 			V.Literal.String.Interpolated.Deferred.Raw.Multiline<G>
 		>;
 		readonly 'literal.string.interpolated.multiline': gate.In<
 			G,
-			features.FormatStrings,
+			features.FormatStrings & features.InterpolatedStrings,
 			V.Literal.String.Interpolated.Multiline<G>
 		>;
 		readonly 'literal.string.interpolated.raw': gate.In<
 			G,
-			features.RawStringForms,
+			features.InterpolatedStrings & features.RawStringForms,
 			V.Literal.String.Interpolated.Raw<G>
 		>;
 		readonly 'literal.string.interpolated.raw.multiline': gate.In<
 			G,
-			features.RawStringForms,
+			features.InterpolatedStrings & features.RawStringForms,
 			V.Literal.String.Interpolated.Raw.Multiline<G>
 		>;
 		readonly 'literal.string.multiline': gate.In<G, features.MultilineStrings, V.Literal.String.Multiline<G>>;
@@ -8386,54 +10904,37 @@ declare module './map.ts' {
 		readonly 'macro.token_tree.brace': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree.Brace<G>>;
 		readonly 'macro.token_tree.bracket': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree.Bracket<G>>;
 		readonly 'macro.token_tree.paren': gate.In<G, features.SyntacticMetaprogramming, V.Macro.TokenTree.Paren<G>>;
-		readonly modifier: V.Modifier<G>;
-		readonly 'modifier.extern': gate.In<G, features.ForeignFunctionInterface, V.Modifier.Extern<G>>;
-		readonly 'modifier.visibility': gate.In<G, features.Visibility, V.Modifier.Visibility<G>>;
-		readonly 'modifier.visibility.private': gate.In<G, features.Visibility, V.Modifier.Visibility.Private<G>>;
-		readonly 'modifier.visibility.protected': gate.In<G, features.ClassVisibility, V.Modifier.Visibility.Protected<G>>;
-		readonly 'modifier.visibility.public': gate.In<G, features.Visibility, V.Modifier.Visibility.Public<G>>;
-		readonly 'modifier.visibility.public.internal': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Modifier.Visibility.Public.Internal<G>
-		>;
-		readonly 'modifier.visibility.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Modifier.Visibility.Public.Parent<G>
-		>;
-		readonly 'modifier.visibility.public.restricted': gate.In<
-			G,
-			features.ScopedVisibility,
-			V.Modifier.Visibility.Public.Restricted<G>
-		>;
 		readonly pattern: V.Pattern<G>;
-		readonly 'pattern.declaration.variable': gate.In<G, features.MatchExpressions, V.Pattern.Declaration.Variable<G>>;
+		readonly 'pattern.declaration.variable': gate.In<G, features.PatternVariables, V.Pattern.Declaration.Variable<G>>;
 		readonly 'pattern.declaration.variable.constant': gate.In<
 			G,
-			features.JavaPatterns,
+			features.JavaPatterns & features.PatternVariables,
 			V.Pattern.Declaration.Variable.Constant<G>
 		>;
-		readonly 'pattern.element.pair': gate.In<G, features.KeyValuePairs, V.Pattern.Element.Pair<G>>;
+		readonly 'pattern.element.pair': gate.In<G, features.KeyValuePatterns, V.Pattern.Element.Pair<G>>;
 		readonly 'pattern.element.spread': gate.In<G, features.RestPatterns, V.Pattern.Element.Spread<G>>;
-		readonly 'pattern.element.spread.map': gate.In<G, features.PythonDestructuring, V.Pattern.Element.Spread.Map<G>>;
+		readonly 'pattern.element.spread.map': gate.In<
+			G,
+			features.PythonDestructuring & features.RestPatterns,
+			V.Pattern.Element.Spread.Map<G>
+		>;
 		readonly 'pattern.element.struct': gate.In<G, features.StructPatterns, V.Pattern.Element.Struct<G>>;
 		readonly 'pattern.element.struct.base': gate.In<G, features.TupleStructs, V.Pattern.Element.Struct.Base<G>>;
 		readonly 'pattern.element.struct.field': gate.In<G, features.StructPatterns, V.Pattern.Element.Struct.Field<G>>;
 		readonly 'pattern.expression.assignment': gate.In<G, features.ObjectPatterns, V.Pattern.Expression.Assignment<G>>;
 		readonly 'pattern.expression.binary.arithmetic': gate.In<
 			G,
-			features.ComplexNumbers,
+			features.PythonDestructuring,
 			V.Pattern.Expression.Binary.Arithmetic<G>
 		>;
 		readonly 'pattern.expression.binary.arithmetic.add': gate.In<
 			G,
-			features.ComplexNumbers,
+			features.PythonDestructuring,
 			V.Pattern.Expression.Binary.Arithmetic.Add<G>
 		>;
 		readonly 'pattern.expression.binary.arithmetic.subtract': gate.In<
 			G,
-			features.ComplexNumbers,
+			features.PythonDestructuring,
 			V.Pattern.Expression.Binary.Arithmetic.Subtract<G>
 		>;
 		readonly 'pattern.expression.binary.logical.or': gate.In<
@@ -8443,7 +10944,7 @@ declare module './map.ts' {
 		>;
 		readonly 'pattern.expression.call.construct': gate.In<
 			G,
-			features.StructPatterns,
+			features.ConstructorPatterns,
 			V.Pattern.Expression.Call.Construct<G>
 		>;
 		readonly 'pattern.expression.call.macro': gate.In<
@@ -8473,7 +10974,7 @@ declare module './map.ts' {
 		>;
 		readonly 'pattern.expression.collection.tuple.bare': gate.In<
 			G,
-			features.PythonDestructuring,
+			features.PythonDestructuring & features.TuplePatterns,
 			V.Pattern.Expression.Collection.Tuple.Bare<G>
 		>;
 		readonly 'pattern.expression.instantiation': gate.In<
@@ -8502,7 +11003,7 @@ declare module './map.ts' {
 			features.RangeExpressions,
 			V.Pattern.Expression.Range.Inclusive.Legacy<G>
 		>;
-		readonly 'pattern.expression.reference': gate.In<G, features.References, V.Pattern.Expression.Reference<G>>;
+		readonly 'pattern.expression.reference': gate.In<G, features.RustDeclarations, V.Pattern.Expression.Reference<G>>;
 		readonly 'pattern.statement.block.const': gate.In<
 			G,
 			features.CompileTimeEvaluation,
@@ -8525,7 +11026,7 @@ declare module './map.ts' {
 		readonly 'statement.empty': V.Statement.Empty<G>;
 		readonly 'statement.exec': gate.In<G, features.ExecStatements, V.Statement.Exec<G>>;
 		readonly 'statement.export': gate.In<G, features.JavaScriptModules, V.Statement.Export<G>>;
-		readonly 'statement.export.all': gate.In<G, features.JavaScriptModules, V.Statement.Export.All<G>>;
+		readonly 'statement.export.assignment': gate.In<G, features.JavaScriptModules, V.Statement.Export.Assignment<G>>;
 		readonly 'statement.export.default': gate.In<G, features.JavaScriptModules, V.Statement.Export.Default<G>>;
 		readonly 'statement.fallthrough': gate.In<G, features.ExplicitFallthrough, V.Statement.Fallthrough<G>>;
 		readonly 'statement.global': gate.In<G, features.ScopeDeclarations, V.Statement.Global<G>>;
@@ -8535,21 +11036,25 @@ declare module './map.ts' {
 		readonly 'statement.import': gate.In<G, features.Modules, V.Statement.Import<G>>;
 		readonly 'statement.import.from': gate.In<G, features.FromImports, V.Statement.Import.From<G>>;
 		readonly 'statement.import.future': gate.In<G, features.FromImports, V.Statement.Import.Future<G>>;
-		readonly 'statement.import.private': gate.In<G, features.ModuleVisibility, V.Statement.Import.Private<G>>;
-		readonly 'statement.import.public': gate.In<G, features.ModuleVisibility, V.Statement.Import.Public<G>>;
+		readonly 'statement.import.module': gate.In<G, features.JavaModules, V.Statement.Import.Module<G>>;
+		readonly 'statement.import.private': gate.In<
+			G,
+			features.Modules & features.RustDeclarations & features.Visibility,
+			V.Statement.Import.Private<G>
+		>;
+		readonly 'statement.import.public': gate.In<
+			G,
+			features.Modules & features.RustDeclarations & features.Visibility,
+			V.Statement.Import.Public<G>
+		>;
 		readonly 'statement.import.public.internal': gate.In<
 			G,
-			features.ModuleVisibility,
+			features.InternalVisibility & features.Modules & features.RustDeclarations,
 			V.Statement.Import.Public.Internal<G>
-		>;
-		readonly 'statement.import.public.parent': gate.In<
-			G,
-			features.ModuleVisibility,
-			V.Statement.Import.Public.Parent<G>
 		>;
 		readonly 'statement.import.public.restricted': gate.In<
 			G,
-			features.ScopedVisibility,
+			features.Modules & features.RustDeclarations & features.ScopedVisibility,
 			V.Statement.Import.Public.Restricted<G>
 		>;
 		readonly 'statement.labeled': gate.In<G, features.LabeledStatements, V.Statement.Labeled<G>>;
@@ -8573,7 +11078,11 @@ declare module './map.ts' {
 		readonly 'statement.select': gate.In<G, features.GoStatements, V.Statement.Select<G>>;
 		readonly 'statement.send': gate.In<G, features.GoStatements, V.Statement.Send<G>>;
 		readonly 'statement.switch': gate.In<G, features.MultiwayBranch, V.Statement.Switch<G>>;
-		readonly 'statement.switch.type': gate.In<G, features.GoStatements, V.Statement.Switch.Type<G>>;
+		readonly 'statement.switch.type': gate.In<
+			G,
+			features.GoStatements & features.MultiwayBranch,
+			V.Statement.Switch.Type<G>
+		>;
 		readonly 'statement.throw': gate.In<G, features.Exceptions, V.Statement.Throw<G>>;
 		readonly 'statement.try': gate.In<G, features.Exceptions, V.Statement.Try<G>>;
 		readonly type: V.Type<G>;
@@ -8588,10 +11097,18 @@ declare module './map.ts' {
 		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
 		readonly 'type.element.dimension': gate.In<G, features.ArrayDimensions, V.Type.Element.Dimension<G>>;
+		readonly 'type.element.spread': gate.In<G, features.SpreadTypes, V.Type.Element.Spread<G>>;
+		readonly 'type.element.tuple': gate.In<G, features.TypeAlgebra, V.Type.Element.Tuple<G>>;
+		readonly 'type.element.tuple.member': gate.In<G, features.TypeAlgebra, V.Type.Element.Tuple.Member<G>>;
+		readonly 'type.element.tuple.member.optional': gate.In<
+			G,
+			features.TypeAlgebra,
+			V.Type.Element.Tuple.Member.Optional<G>
+		>;
 		readonly 'type.expression': V.Type.Expression<G>;
 		readonly 'type.expression.binary.logical.and': gate.In<
 			G,
-			features.TypeAlgebra,
+			features.IntersectionTypes,
 			V.Type.Expression.Binary.Logical.And<G>
 		>;
 		readonly 'type.expression.binary.logical.or': gate.In<
@@ -8608,26 +11125,73 @@ declare module './map.ts' {
 		readonly 'type.expression.collection.list': gate.In<G, features.StaticTypes, V.Type.Expression.Collection.List<G>>;
 		readonly 'type.expression.collection.list.sized': gate.In<
 			G,
-			features.SystemsTypes,
+			features.SizedArrayTypes & features.StaticTypes,
 			V.Type.Expression.Collection.List.Sized<G>
 		>;
 		readonly 'type.expression.collection.map': gate.In<G, features.MapTypes, V.Type.Expression.Collection.Map<G>>;
 		readonly 'type.expression.collection.object': gate.In<
 			G,
-			features.TypeAlgebra,
+			features.ObjectTypes,
 			V.Type.Expression.Collection.Object<G>
 		>;
-		readonly 'type.expression.collection.tuple': gate.In<
+		readonly 'type.expression.collection.tuple': gate.In<G, features.TupleTypes, V.Type.Expression.Collection.Tuple<G>>;
+		readonly 'type.expression.comprehension': gate.In<G, features.MappedTypes, V.Type.Expression.Comprehension<G>>;
+		readonly 'type.expression.comprehension.map': gate.In<
 			G,
-			features.StaticTypes,
-			V.Type.Expression.Collection.Tuple<G>
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map<G>
+		>;
+		readonly 'type.expression.comprehension.map.mutable': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Mutable<G>
+		>;
+		readonly 'type.expression.comprehension.map.mutable.optional': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Mutable.Optional<G>
+		>;
+		readonly 'type.expression.comprehension.map.mutable.required': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Mutable.Required<G>
+		>;
+		readonly 'type.expression.comprehension.map.optional': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Optional<G>
+		>;
+		readonly 'type.expression.comprehension.map.readonly': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Readonly<G>
+		>;
+		readonly 'type.expression.comprehension.map.readonly.optional': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Readonly.Optional<G>
+		>;
+		readonly 'type.expression.comprehension.map.readonly.required': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Readonly.Required<G>
+		>;
+		readonly 'type.expression.comprehension.map.required': gate.In<
+			G,
+			features.MappedTypes,
+			V.Type.Expression.Comprehension.Map.Required<G>
 		>;
 		readonly 'type.expression.conditional': gate.In<G, features.TypeAlgebra, V.Type.Expression.Conditional<G>>;
-		readonly 'type.expression.function': gate.In<G, features.StaticTypes, V.Type.Expression.Function<G>>;
+		readonly 'type.expression.function': gate.In<G, features.FunctionTypes, V.Type.Expression.Function<G>>;
 		readonly 'type.expression.function.constructor': gate.In<
 			G,
-			features.TypeAlgebra,
+			features.FunctionTypes & features.TypeAlgebra,
 			V.Type.Expression.Function.Constructor<G>
+		>;
+		readonly 'type.expression.function.extern': gate.In<
+			G,
+			features.ForeignFunctions & features.FunctionTypes,
+			V.Type.Expression.Function.Extern<G>
 		>;
 		readonly 'type.expression.instantiation': gate.In<G, features.TypeAnnotations, V.Type.Expression.Instantiation<G>>;
 		readonly 'type.expression.instantiation.nullable': gate.In<
@@ -8640,27 +11204,42 @@ declare module './map.ts' {
 			features.SystemsTypes,
 			V.Type.Expression.Instantiation.Turbofish<G>
 		>;
-		readonly 'type.expression.parenthesized': gate.In<G, features.StaticTypes, V.Type.Expression.Parenthesized<G>>;
-		readonly 'type.expression.reference': gate.In<G, features.SystemsTypes, V.Type.Expression.Reference<G>>;
-		readonly 'type.expression.reference.raw': gate.In<G, features.SystemsTypes, V.Type.Expression.Reference.Raw<G>>;
+		readonly 'type.expression.member': gate.In<G, features.SystemsTypes, V.Type.Expression.Member<G>>;
+		readonly 'type.expression.parenthesized': gate.In<
+			G,
+			features.ParenthesizedTypes,
+			V.Type.Expression.Parenthesized<G>
+		>;
+		readonly 'type.expression.reference': gate.In<G, features.ReferenceTypes, V.Type.Expression.Reference<G>>;
+		readonly 'type.expression.reference.raw': gate.In<
+			G,
+			features.ReferenceTypes & features.SystemsTypes,
+			V.Type.Expression.Reference.Raw<G>
+		>;
 		readonly 'type.expression.subscript': gate.In<G, features.TypeAlgebra, V.Type.Expression.Subscript<G>>;
-		readonly 'type.expression.unary': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary<G>>;
-		readonly 'type.expression.unary.keyof': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Keyof<G>>;
-		readonly 'type.expression.unary.readonly': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Readonly<G>>;
-		readonly 'type.expression.unary.typeof': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Typeof<G>>;
-		readonly 'type.expression.unary.underlying': gate.In<G, features.GoTypes, V.Type.Expression.Unary.Underlying<G>>;
+		readonly 'type.expression.unary': gate.In<G, features.TypeOperators, V.Type.Expression.Unary<G>>;
+		readonly 'type.expression.unary.keyof': gate.In<
+			G,
+			features.TypeAlgebra & features.TypeOperators,
+			V.Type.Expression.Unary.Keyof<G>
+		>;
+		readonly 'type.expression.unary.readonly': gate.In<
+			G,
+			features.TypeAlgebra & features.TypeOperators,
+			V.Type.Expression.Unary.Readonly<G>
+		>;
+		readonly 'type.expression.unary.typeof': gate.In<
+			G,
+			features.TypeAlgebra & features.TypeOperators,
+			V.Type.Expression.Unary.Typeof<G>
+		>;
+		readonly 'type.expression.unary.underlying': gate.In<
+			G,
+			features.GoTypes & features.TypeOperators,
+			V.Type.Expression.Unary.Underlying<G>
+		>;
 		readonly 'type.expression.unary.unique': gate.In<G, features.TypeAlgebra, V.Type.Expression.Unary.Unique<G>>;
 		readonly 'type.expression.unit': gate.In<G, features.SystemsTypes, V.Type.Expression.Unit<G>>;
-		readonly 'type.mapped': gate.In<G, features.TypeAlgebra, V.Type.Mapped<G>>;
-		readonly 'type.mapped.mutable': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable<G>>;
-		readonly 'type.mapped.mutable.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Optional<G>>;
-		readonly 'type.mapped.mutable.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Mutable.Required<G>>;
-		readonly 'type.mapped.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Optional<G>>;
-		readonly 'type.mapped.readonly': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly<G>>;
-		readonly 'type.mapped.readonly.optional': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Optional<G>>;
-		readonly 'type.mapped.readonly.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Readonly.Required<G>>;
-		readonly 'type.mapped.required': gate.In<G, features.TypeAlgebra, V.Type.Mapped.Required<G>>;
-		readonly 'type.optional': gate.In<G, features.TypeAlgebra, V.Type.Optional<G>>;
 		readonly 'type.predicate': gate.In<G, features.TypeAlgebra, V.Type.Predicate<G>>;
 		readonly 'type.primitive': gate.In<G, features.StaticTypes, V.Type.Primitive<G>>;
 		readonly 'type.primitive.boolean': gate.In<G, features.PrimitiveTypes, V.Type.Primitive.Boolean<G>>;
@@ -8677,6 +11256,7 @@ declare module './map.ts' {
 			V.Type.Primitive.Floating.Float64<G>
 		>;
 		readonly 'type.primitive.integral': gate.In<G, features.PrimitiveIntegerTypes, V.Type.Primitive.Integral<G>>;
+		readonly 'type.primitive.integral.big': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Integral.Big<G>>;
 		readonly 'type.primitive.integral.int128': gate.In<
 			G,
 			features.PrimitiveWideIntegerTypes,
@@ -8707,34 +11287,66 @@ declare module './map.ts' {
 			features.PrimitivePointerSizedIntegerTypes,
 			V.Type.Primitive.Integral.Size<G>
 		>;
-		readonly 'type.primitive.never': gate.In<G, features.StaticTypes, V.Type.Primitive.Never<G>>;
+		readonly 'type.primitive.never': gate.In<G, features.BottomTypes, V.Type.Primitive.Never<G>>;
 		readonly 'type.primitive.object': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Object<G>>;
 		readonly 'type.primitive.string': gate.In<G, features.PrimitiveStringTypes, V.Type.Primitive.String<G>>;
 		readonly 'type.primitive.symbol': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Symbol<G>>;
 		readonly 'type.primitive.unchecked': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unchecked<G>>;
 		readonly 'type.primitive.unknown': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Unknown<G>>;
-		readonly 'type.primitive.void': gate.In<G, features.TypeAlgebra, V.Type.Primitive.Void<G>>;
-		readonly 'type.qualified': gate.In<G, features.SystemsTypes, V.Type.Qualified<G>>;
+		readonly 'type.primitive.void': gate.In<G, features.PrimitiveVoidTypes, V.Type.Primitive.Void<G>>;
 		readonly 'type.receiver': gate.In<G, features.TypedReceivers, V.Type.Receiver<G>>;
-		readonly 'type.rest': gate.In<G, features.UnionTypes, V.Type.Rest<G>>;
 		readonly 'type.template': gate.In<G, features.TypeAlgebra, V.Type.Template<G>>;
 		readonly 'type.wildcard': gate.In<G, features.WildcardTypes, V.Type.Wildcard<G>>;
 	}
 }
 
 declare module './utils.ts' {
-	interface FlagFeatures {
+	interface ModifierFeatures {
 		readonly attribute: { readonly inner: features.RustDeclarations };
 		readonly 'clause.catch': { readonly final: features.JavaStatements; readonly group: object };
-		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts; readonly trailingComma: object };
-		readonly 'clause.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
+		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts };
 		readonly 'clause.module.requires': { readonly static: object; readonly transitive: object };
+		readonly 'declaration.export.specifier': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'declaration.extension': { readonly negative: features.Typeclasses; readonly unsafe: features.UnsafeCode };
 		readonly 'declaration.function': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
+			readonly generator: features.GeneratorFunctions;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.extern': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.extern.private': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.extern.public': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.extern.public.internal': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.extern.public.restricted': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8742,7 +11354,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8750,7 +11361,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8758,15 +11368,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
-			readonly generator: features.GeneratorFunctions;
-			readonly unsafe: features.UnsafeCode;
-		};
-		readonly 'declaration.function.public.parent': {
-			readonly ambient: features.AmbientDeclarations;
-			readonly async: features.AsyncAwait;
-			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8774,7 +11375,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncAwait;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
 			readonly unsafe: features.UnsafeCode;
 		};
@@ -8782,48 +11382,80 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.signature.extern': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncFunctionSignatures;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.signature.extern.private': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncFunctionSignatures;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.signature.extern.public': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncFunctionSignatures;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.signature.extern.public.internal': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncFunctionSignatures;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.function.signature.extern.public.restricted': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly async: features.AsyncFunctionSignatures;
+			readonly const: features.CompileTimeEvaluation;
+			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.private': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public.internal': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
-			readonly unsafe: features.UnsafeCode;
-		};
-		readonly 'declaration.function.signature.public.parent': {
-			readonly ambient: features.AmbientDeclarations;
-			readonly async: features.AsyncFunctionSignatures;
-			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
-			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.function.signature.public.restricted': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.AsyncFunctionSignatures;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: features.Specialization;
 			readonly generator: features.GeneratorFunctions;
+			readonly safe: features.UnsafeCode;
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.import.alias': {
@@ -8834,365 +11466,489 @@ declare module './utils.ts' {
 		readonly 'declaration.member.accessor.getter': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.abstract.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.signature.abstract.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.signature.abstract.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.signature.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.getter.signature.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.signature.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.getter.signature.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.abstract.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.signature.abstract.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.signature.abstract.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.signature.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.accessor.setter.signature.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.signature.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.accessor.setter.signature.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.constructor': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact.private': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact.protected': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.compact.public': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.compact.public.internal': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.compact.public.restricted': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.private': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.protected': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.constructor.public': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.public.internal': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.public.restricted': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.private': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.protected': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.public': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.public.internal': { readonly async: features.AsyncContexts };
+		readonly 'declaration.member.constructor.signature.public.restricted': { readonly async: features.AsyncContexts };
 		readonly 'declaration.member.field': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.definite': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.definite.private': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.definite.private_name': {
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.definite.protected': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.definite.public': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.definite.public.internal': {
+			readonly abstract: features.TypeScriptDeclarations;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.definite.public.restricted': {
+			readonly abstract: features.TypeScriptDeclarations;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.optional': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.optional.private': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.optional.private_name': {
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.optional.protected': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.optional.public': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.optional.public.internal': {
+			readonly abstract: features.TypeScriptDeclarations;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.optional.public.restricted': {
+			readonly abstract: features.TypeScriptDeclarations;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.private': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.private_name': {
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.protected': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.public': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.public.internal': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
-			readonly transient: features.JavaDeclarations;
-			readonly volatile: features.VolatileFields;
-		};
-		readonly 'declaration.member.field.public.parent': {
-			readonly abstract: features.AbstractClasses;
-			readonly ambient: features.AmbientDeclarations;
-			readonly computed: features.ComputedKeys;
-			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.public.restricted': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticMembers;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.signature': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.signature.private': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.signature.private_name': {
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticProperties;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.signature.protected': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
 		readonly 'declaration.member.field.signature.public': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptDeclarations;
 			readonly ambient: features.AmbientDeclarations;
 			readonly computed: features.ComputedKeys;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.FieldEncapsulation;
 			readonly readonly: features.ReadonlyMembers;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.signature.public.internal': {
+			readonly abstract: features.TypeScriptDeclarations;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticProperties;
+			readonly transient: features.JavaDeclarations;
+			readonly volatile: features.VolatileFields;
+		};
+		readonly 'declaration.member.field.signature.public.restricted': {
+			readonly abstract: features.TypeScriptDeclarations;
+			readonly ambient: features.AmbientDeclarations;
+			readonly computed: features.ComputedKeys;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMembers;
+			readonly static: features.StaticProperties;
 			readonly transient: features.JavaDeclarations;
 			readonly volatile: features.VolatileFields;
 		};
@@ -9200,13 +11956,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9215,13 +11970,192 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class.private': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class.private_name': {
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class.protected': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class.public': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class.public.internal': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.class.public.restricted': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern.private': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern.private_name': {
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern.protected': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern.public': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern.public.internal': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.extern.public.restricted': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9230,13 +12164,25 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.private_name': {
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9245,13 +12191,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9260,13 +12205,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9275,28 +12219,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
-			readonly strictfp: features.JavaDeclarations;
-			readonly synchronized: features.JavaDeclarations;
-			readonly unsafe: features.UnsafeCode;
-		};
-		readonly 'declaration.member.method.public.parent': {
-			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
-			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
-			readonly final: features.FinalClasses;
-			readonly generator: features.GeneratorFunctions;
-			readonly optional: features.OptionalMembers;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9305,13 +12233,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9320,13 +12247,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9335,13 +12262,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9350,13 +12277,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9365,13 +12292,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9380,13 +12307,147 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.abstract.public.internal': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.abstract.public.restricted': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern.private': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern.private_name': {
+			readonly async: features.AsyncLambdas;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern.protected': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern.public': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern.public.internal': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.extern.public.restricted': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9395,13 +12456,27 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.private_name': {
+			readonly async: features.AsyncLambdas;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9410,13 +12485,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9425,13 +12500,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9440,28 +12515,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
-			readonly strictfp: features.JavaDeclarations;
-			readonly synchronized: features.JavaDeclarations;
-			readonly unsafe: features.UnsafeCode;
-		};
-		readonly 'declaration.member.method.signature.public.parent': {
-			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
-			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
-			readonly final: features.FinalClasses;
-			readonly generator: features.GeneratorFunctions;
-			readonly optional: features.OptionalMembers;
-			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9470,13 +12530,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9485,13 +12545,117 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern.private': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern.private_name': {
+			readonly async: features.AsyncLambdas;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern.protected': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern.public': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern.public.internal': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.extern.public.restricted': {
+			readonly async: features.AsyncLambdas;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9500,13 +12664,27 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.signature.static.private_name': {
+			readonly async: features.AsyncLambdas;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9515,13 +12693,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9530,13 +12708,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9545,28 +12723,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
-			readonly strictfp: features.JavaDeclarations;
-			readonly synchronized: features.JavaDeclarations;
-			readonly unsafe: features.UnsafeCode;
-		};
-		readonly 'declaration.member.method.signature.static.public.parent': {
-			readonly async: features.AsyncLambdas;
-			readonly computed: features.ComputedKeys;
-			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
-			readonly final: features.FinalClasses;
-			readonly generator: features.GeneratorFunctions;
-			readonly optional: features.OptionalMembers;
-			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9575,13 +12738,13 @@ declare module './utils.ts' {
 			readonly async: features.AsyncLambdas;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly safe: features.UnsafeCode;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9590,13 +12753,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9605,13 +12767,109 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern.private': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern.private_name': {
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern.protected': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern.public': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern.public.internal': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.extern.public.restricted': {
+			readonly async: features.AsyncAwait;
+			readonly computed: features.ComputedKeys;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9620,13 +12878,25 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
+			readonly strictfp: features.JavaDeclarations;
+			readonly synchronized: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.member.method.static.private_name': {
+			readonly async: features.AsyncAwait;
+			readonly const: features.CompileTimeEvaluation;
+			readonly default: features.Specialization;
+			readonly final: features.FinalClasses;
+			readonly generator: features.GeneratorFunctions;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.ExplicitOverrides;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9635,13 +12905,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9650,13 +12919,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9665,28 +12933,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
-			readonly strictfp: features.JavaDeclarations;
-			readonly synchronized: features.JavaDeclarations;
-			readonly unsafe: features.UnsafeCode;
-		};
-		readonly 'declaration.member.method.static.public.parent': {
-			readonly async: features.AsyncAwait;
-			readonly computed: features.ComputedKeys;
-			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
-			readonly final: features.FinalClasses;
-			readonly generator: features.GeneratorFunctions;
-			readonly optional: features.OptionalMembers;
-			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9695,13 +12947,12 @@ declare module './utils.ts' {
 			readonly async: features.AsyncAwait;
 			readonly computed: features.ComputedKeys;
 			readonly const: features.CompileTimeEvaluation;
-			readonly default: object;
+			readonly default: features.Specialization;
 			readonly final: features.FinalClasses;
 			readonly generator: features.GeneratorFunctions;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.Encapsulation;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.ReadonlyMethods;
 			readonly strictfp: features.JavaDeclarations;
 			readonly synchronized: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
@@ -9709,64 +12960,136 @@ declare module './utils.ts' {
 		readonly 'declaration.member.property': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.definite': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.definite.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.definite.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.definite.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.definite.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.definite.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.definite.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.private': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.protected': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.public': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.signature': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
 		readonly 'declaration.member.property.signature.abstract': {
 			readonly computed: features.ComputedKeys;
 			readonly override: features.ExplicitOverrides;
-			readonly privateName: features.FieldEncapsulation;
-			readonly static: features.JavaScriptClasses;
+			readonly static: features.StaticProperties;
 		};
-		readonly 'declaration.member.signature.construct': { readonly abstract: features.AbstractClasses };
+		readonly 'declaration.member.property.signature.abstract.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.abstract.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.abstract.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.abstract.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.abstract.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.private': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.private_name': {
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.protected': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.public': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.public.internal': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.property.signature.public.restricted': {
+			readonly computed: features.ComputedKeys;
+			readonly override: features.ExplicitOverrides;
+			readonly static: features.StaticProperties;
+		};
+		readonly 'declaration.member.signature.construct': { readonly abstract: features.TypeScriptDeclarations };
 		readonly 'declaration.member.signature.index': { readonly readonly: object };
 		readonly 'declaration.module': {
 			readonly ambient: features.AmbientDeclarations;
@@ -9797,10 +13120,6 @@ declare module './utils.ts' {
 			readonly ambient: features.AmbientDeclarations;
 			readonly reflective: features.OpenModules;
 		};
-		readonly 'declaration.module.public.parent': {
-			readonly ambient: features.AmbientDeclarations;
-			readonly reflective: features.OpenModules;
-		};
 		readonly 'declaration.module.public.restricted': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly reflective: features.OpenModules;
@@ -9809,50 +13128,62 @@ declare module './utils.ts' {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.parameter.constant': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.parameter.private': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.parameter.protected': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.parameter.public': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
+		};
+		readonly 'declaration.parameter.public.internal': {
+			readonly mutable: features.RustDeclarations;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.TypeScriptDeclarations;
+		};
+		readonly 'declaration.parameter.public.restricted': {
+			readonly mutable: features.RustDeclarations;
+			readonly optional: features.OptionalMembers;
+			readonly override: features.MemberOverrides;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.parameter.receiver': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
-			readonly reference: features.References;
+			readonly readonly: features.TypeScriptDeclarations;
+			readonly reference: features.RustDeclarations;
 		};
 		readonly 'declaration.parameter.variadic': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.parameter.variadic.constant': {
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.MemberOverrides;
-			readonly readonly: features.ReadonlyMembers;
+			readonly readonly: features.TypeScriptDeclarations;
 		};
 		readonly 'declaration.type.class': {
 			readonly abstract: features.AbstractClasses;
@@ -9882,6 +13213,24 @@ declare module './utils.ts' {
 			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.class.public': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.public.internal': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.public.restricted': {
 			readonly abstract: features.AbstractClasses;
 			readonly ambient: features.AmbientDeclarations;
 			readonly final: features.FinalClasses;
@@ -9926,6 +13275,24 @@ declare module './utils.ts' {
 			readonly static: features.JavaDeclarations;
 			readonly strictfp: features.JavaDeclarations;
 		};
+		readonly 'declaration.type.class.record.public.internal': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.class.record.public.restricted': {
+			readonly abstract: features.AbstractClasses;
+			readonly ambient: features.AmbientDeclarations;
+			readonly final: features.FinalClasses;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly static: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
 		readonly 'declaration.type.enum': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly const: object;
@@ -9947,11 +13314,6 @@ declare module './utils.ts' {
 			readonly strictfp: features.JavaDeclarations;
 		};
 		readonly 'declaration.type.enum.public.internal': {
-			readonly ambient: features.AmbientDeclarations;
-			readonly const: object;
-			readonly strictfp: features.JavaDeclarations;
-		};
-		readonly 'declaration.type.enum.public.parent': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly const: object;
 			readonly strictfp: features.JavaDeclarations;
@@ -9991,6 +13353,18 @@ declare module './utils.ts' {
 			readonly sealed: features.JavaDeclarations;
 			readonly strictfp: features.JavaDeclarations;
 		};
+		readonly 'declaration.type.interface.annotation.public.internal': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.annotation.public.restricted': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
 		readonly 'declaration.type.interface.private': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly nonSealed: features.JavaDeclarations;
@@ -10009,6 +13383,18 @@ declare module './utils.ts' {
 			readonly sealed: features.JavaDeclarations;
 			readonly strictfp: features.JavaDeclarations;
 		};
+		readonly 'declaration.type.interface.public.internal': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
+		readonly 'declaration.type.interface.public.restricted': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+		};
 		readonly 'declaration.type.interface.trait': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly nonSealed: features.JavaDeclarations;
@@ -10017,6 +13403,13 @@ declare module './utils.ts' {
 			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.type.interface.trait.private': {
+			readonly ambient: features.AmbientDeclarations;
+			readonly nonSealed: features.JavaDeclarations;
+			readonly sealed: features.JavaDeclarations;
+			readonly strictfp: features.JavaDeclarations;
+			readonly unsafe: features.UnsafeCode;
+		};
+		readonly 'declaration.type.interface.trait.protected': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly nonSealed: features.JavaDeclarations;
 			readonly sealed: features.JavaDeclarations;
@@ -10037,13 +13430,6 @@ declare module './utils.ts' {
 			readonly strictfp: features.JavaDeclarations;
 			readonly unsafe: features.UnsafeCode;
 		};
-		readonly 'declaration.type.interface.trait.public.parent': {
-			readonly ambient: features.AmbientDeclarations;
-			readonly nonSealed: features.JavaDeclarations;
-			readonly sealed: features.JavaDeclarations;
-			readonly strictfp: features.JavaDeclarations;
-			readonly unsafe: features.UnsafeCode;
-		};
 		readonly 'declaration.type.interface.trait.public.restricted': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly nonSealed: features.JavaDeclarations;
@@ -10056,98 +13442,126 @@ declare module './utils.ts' {
 		readonly 'declaration.type.type_alias.private': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type.type_alias.public': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type.type_alias.public.internal': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type.type_alias.public.parent': { readonly ambient: features.AmbientDeclarations };
 		readonly 'declaration.type.type_alias.public.restricted': { readonly ambient: features.AmbientDeclarations };
-		readonly 'declaration.type_parameter': { readonly const: object };
+		readonly 'declaration.type_parameter': {
+			readonly const: object;
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.lifetime': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.parameters': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.value': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
+		readonly 'declaration.type_parameter.variadic': {
+			readonly contravariant: features.VarianceAnnotations;
+			readonly covariant: features.VarianceAnnotations;
+		};
 		readonly 'declaration.variable': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.constant': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.pattern': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.private': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public.internal': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
-		};
-		readonly 'declaration.variable.public.parent': {
-			readonly ambient: features.AmbientDeclarations;
-			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
-			readonly definite: features.NonNullAssertions;
-			readonly disposable: features.DisposableDeclarations;
-			readonly mutable: features.RustDeclarations;
-			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.public.restricted': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.reassignable': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'declaration.variable.reassignable.function_scoped': {
 			readonly ambient: features.AmbientDeclarations;
 			readonly async: features.DisposableDeclarations;
-			readonly byReference: features.References;
+			readonly byReference: features.RustDeclarations;
 			readonly definite: features.NonNullAssertions;
 			readonly disposable: features.DisposableDeclarations;
 			readonly mutable: features.RustDeclarations;
+			readonly safe: features.UnsafeCode;
 			readonly static: features.StaticStorage;
+			readonly unsafe: features.UnsafeCode;
 		};
 		readonly 'element.pair': { readonly computed: features.ComputedKeys };
 		readonly 'expression.call': { readonly optionalChain: features.OptionalChaining };
@@ -10171,7 +13585,7 @@ declare module './utils.ts' {
 		readonly 'expression.interpolation.format': { readonly debug: features.FormatStrings };
 		readonly 'expression.lambda': {
 			readonly async: features.AsyncLambdas;
-			readonly move: features.References;
+			readonly move: features.RustExpressions;
 			readonly static: features.GeneratorBlocks;
 		};
 		readonly 'expression.member': {
@@ -10208,37 +13622,45 @@ declare module './utils.ts' {
 		readonly 'statement.block.async': { readonly move: object };
 		readonly 'statement.block.generator': { readonly move: object };
 		readonly 'statement.export': { readonly typeOnly: features.TypeOnlyImports };
-		readonly 'statement.export.all': { readonly typeOnly: features.TypeOnlyImports };
+		readonly 'statement.export.assignment': { readonly equals: object };
 		readonly 'statement.export.default': { readonly typeOnly: features.TypeOnlyImports };
 		readonly 'statement.import': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.from': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.future': {
+			readonly lazy: features.LazyImports;
+			readonly static: features.StaticImports;
+			readonly typeOnly: features.TypeOnlyImports;
+		};
+		readonly 'statement.import.module': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.private': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public.internal': {
-			readonly static: features.StaticImports;
-			readonly typeOnly: features.TypeOnlyImports;
-		};
-		readonly 'statement.import.public.parent': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
 		readonly 'statement.import.public.restricted': {
+			readonly lazy: features.LazyImports;
 			readonly static: features.StaticImports;
 			readonly typeOnly: features.TypeOnlyImports;
 		};
@@ -10254,13 +13676,15 @@ declare module './utils.ts' {
 		readonly 'statement.resource': { readonly async: features.AsyncContexts };
 		readonly 'type.expression.function': { readonly unsafe: features.UnsafeCode };
 		readonly 'type.expression.function.constructor': {
-			readonly abstract: features.AbstractClasses;
+			readonly abstract: features.TypeScriptTypes;
 			readonly unsafe: features.UnsafeCode;
 		};
-		readonly 'type.expression.reference': { readonly exclusive: features.References };
-		readonly 'type.expression.reference.raw': { readonly writable: features.References };
+		readonly 'type.expression.function.extern': { readonly unsafe: features.UnsafeCode };
+		readonly 'type.expression.reference': { readonly exclusive: features.SystemsTypes };
+		readonly 'type.expression.reference.raw': { readonly writable: object };
 		readonly 'type.predicate': { readonly asserts: object };
 		readonly 'type.primitive.integral': { readonly unsigned: object };
+		readonly 'type.primitive.integral.big': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int128': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int16': { readonly unsigned: object };
 		readonly 'type.primitive.integral.int32': { readonly unsigned: object };

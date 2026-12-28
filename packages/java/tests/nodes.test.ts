@@ -2450,6 +2450,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 	});
 
+	describe('module_import_declaration', () => {
+		it('factory produces correct type', () => {
+			const node = ir.moduleImportDeclaration({ $type: TSKindId.Identifier, text: 'test' } as never);
+			expect(node.$type).toBe(TSKindId.ModuleImportDeclaration);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.moduleImportDeclaration({ $type: TSKindId.Identifier, text: 'test' } as never);
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+			expect(rendered).toContain('test');
+		});
+	});
+
 	describe('wildcard_bound', () => {
 		it('factory produces correct type', () => {
 			const node = ir.wildcardBound({ upperBound: TSKindId.BooleanType as never });
@@ -2460,12 +2474,6 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 			const node = ir.wildcardBound({ upperBound: TSKindId.BooleanType as never });
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-		});
-	});
-
-	describe('native_modifier', () => {
-		it('is the kind id', () => {
-			expect(ir.nativeModifier).toBe(TSKindId.NativeModifier);
 		});
 	});
 
@@ -2486,7 +2494,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('factory produces correct type', () => {
 			const node = ir.formalParametersElements({
 				$type: TSKindId.FormalParameter,
-				modifiers: { $type: TSKindId.Modifiers, elements: [TSKindId.NativeModifier as never] } as never,
+				modifiers: {
+					$type: TSKindId.Modifiers,
+					elements: [
+						{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					]
+				} as never,
 				type: TSKindId.BooleanType as never,
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				dimensions: [{ $type: TSKindId.Dimension, attributes: [] } as never]
@@ -2497,16 +2510,20 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		it('render produces non-empty string', () => {
 			const node = ir.formalParametersElements({
 				$type: TSKindId.FormalParameter,
-				modifiers: { $type: TSKindId.Modifiers, elements: [TSKindId.NativeModifier as never] } as never,
+				modifiers: {
+					$type: TSKindId.Modifiers,
+					elements: [
+						{ $type: TSKindId.MarkerAnnotation, path: { $type: TSKindId.Identifier, text: 'test' } as never } as never
+					]
+				} as never,
 				type: TSKindId.BooleanType as never,
 				name: { $type: TSKindId.Identifier, text: 'test' } as never,
 				dimensions: [{ $type: TSKindId.Dimension, attributes: [] } as never]
 			} as never);
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
-			expect(rendered).toContain('native');
-			expect(rendered).toContain('boolean');
 			expect(rendered).toContain('test');
+			expect(rendered).toContain('boolean');
 		});
 	});
 

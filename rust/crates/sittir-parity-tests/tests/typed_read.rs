@@ -722,16 +722,19 @@ enum NamedParam {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::CLOSURE_PARAMETERS, layout = [kind::PIPE])]
+#[node(kind = kind::_CLOSURE_PARAMETERS_ELEMENTS, item = item)]
 struct Closure {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[height]
     height: u16,
-    #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, separator = kind::COMMA)]
-    parameters: Vec<SlotValue<NamedParam>>,
+    #[wire(key = "_item")]
+    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    item: Vec<SlotValue<NamedParam>>,
+    #[wire(key = "_delimiter")]
+    #[flank(trailing = 0)]
+    delimiter: Option<sittir_core::types::Delimiter>,
 }
 
 #[test]
@@ -754,9 +757,9 @@ fn coordinate_only<T>(envelope: Option<&sittir_core::layout::NodeLayout<T>>) -> 
 
 #[test]
 fn an_envelope_holds_its_content_and_the_trivia_its_content_was_given() {
-    let source = "fn f() { |x /* c */| x; }";
-    let closure: Closure = read_seated(source, kind::CLOSURE_PARAMETERS, 0, Depth::All).unwrap();
-    let Some(SlotValue::Node(NamedParam::ClosureParameter(envelope))) = closure.parameters.first() else { panic!("{:?}", closure.parameters) };
+    let source = "fn f() { |x /* c */, y| x; }";
+    let closure: Closure = read_seated(source, kind::_CLOSURE_PARAMETERS_ELEMENTS, 0, Depth::All).unwrap();
+    let Some(SlotValue::Node(NamedParam::ClosureParameter(envelope))) = closure.item.first() else { panic!("{:?}", closure.item) };
     let content = envelope.content.node().unwrap();
     assert_eq!(content.text, "x");
     assert_eq!(content.layout, Some(coordinate_only(content.layout.as_deref())));
@@ -764,7 +767,7 @@ fn an_envelope_holds_its_content_and_the_trivia_its_content_was_given() {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::_ATTRIBUTED_PARAMETER)]
+#[node(kind = kind::ATTRIBUTED_PARAMETER)]
 struct Param {
     #[wire(key = "$_layout")]
     #[layout]
@@ -870,23 +873,26 @@ enum NamedParamOfChoice {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::CLOSURE_PARAMETERS, layout = [kind::PIPE])]
+#[node(kind = kind::_CLOSURE_PARAMETERS_ELEMENTS, item = item)]
 struct ClosureOfChoice {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[height]
     height: u16,
-    #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, separator = kind::COMMA)]
-    parameters: Vec<SlotValue<NamedParamOfChoice>>,
+    #[wire(key = "_item")]
+    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    item: Vec<SlotValue<NamedParamOfChoice>>,
+    #[wire(key = "_delimiter")]
+    #[flank(trailing = 0)]
+    delimiter: Option<sittir_core::types::Delimiter>,
 }
 
 #[test]
 fn an_envelope_over_a_choice_holds_the_trivia_its_content_variant_was_given() {
-    let source = "fn f() { |x /* c */| x; }";
-    let closure: ClosureOfChoice = read_seated(source, kind::CLOSURE_PARAMETERS, 0, Depth::All).unwrap();
-    let Some(SlotValue::Node(NamedParamOfChoice::ClosureParameter(envelope))) = closure.parameters.first() else { panic!("{:?}", closure.parameters) };
+    let source = "fn f() { |x /* c */, y| x; }";
+    let closure: ClosureOfChoice = read_seated(source, kind::_CLOSURE_PARAMETERS_ELEMENTS, 0, Depth::All).unwrap();
+    let Some(SlotValue::Node(NamedParamOfChoice::ClosureParameter(envelope))) = closure.item.first() else { panic!("{:?}", closure.item) };
     let Some(Name::Ident(ident)) = envelope.content.node() else { panic!("{:?}", envelope.content) };
     assert_eq!(ident.text, "x");
     assert_eq!(ident.layout, Some(coordinate_only(ident.layout.as_deref())));
@@ -944,30 +950,33 @@ enum NamedParamP {
 }
 
 #[derive(Debug, Clone, PartialEq, Node)]
-#[node(kind = kind::CLOSURE_PARAMETERS, layout = [kind::PIPE])]
+#[node(kind = kind::_CLOSURE_PARAMETERS_ELEMENTS, item = item)]
 struct ClosureP {
     #[wire(key = "$_layout")]
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[height]
     height: u16,
-    #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS, separator = kind::COMMA)]
-    parameters: Vec<SlotValue<NamedParamP>>,
+    #[wire(key = "_item")]
+    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    item: Vec<SlotValue<NamedParamP>>,
+    #[wire(key = "_delimiter")]
+    #[flank(trailing = 0)]
+    delimiter: Option<sittir_core::types::Delimiter>,
 }
 
 #[test]
 fn a_child_content_envelope_leaves_its_content_the_inner_trivia_the_content_holds() {
     let spans = |layout: &Layout| ["leading", "inner", "trailing"].map(|side| trivia_spans(layout, side));
     let read = |source: &str| {
-        let closure: ClosureP = read_seated(source, kind::CLOSURE_PARAMETERS, 0, Depth::All).unwrap();
-        let Some(SlotValue::Node(NamedParamP::ClosureParameter(envelope))) = closure.parameters.into_iter().next() else { panic!("an envelope") };
+        let closure: ClosureP = read_seated(source, kind::_CLOSURE_PARAMETERS_ELEMENTS, 0, Depth::All).unwrap();
+        let Some(SlotValue::Node(NamedParamP::ClosureParameter(envelope))) = closure.item.into_iter().next_back() else { panic!("an envelope") };
         let tuple = envelope.content.node().expect("a tuple pattern").clone();
         (spans(&envelope.layout), spans(&tuple.layout))
     };
     assert_eq!(read("fn f() { |(/* c */)| 1; }"), ([vec![], vec![], vec![]], [vec![], vec![(11, 18)], vec![]]), "inside the parentheses, the comment is the tuple pattern's inner trivia");
-    assert_eq!(read("fn f() { |() /* c */| 1; }"), ([vec![], vec![], vec![(13, 20)]], [vec![], vec![], vec![]]), "a comment at the edge is the envelope's");
-    assert_eq!(read("fn f() { |/* c */ ()| 1; }"), ([vec![(10, 17)], vec![], vec![]], [vec![], vec![], vec![]]), "a comment at the edge is the envelope's");
+    assert_eq!(read("fn f() { |() /* c */,| 1; }"), ([vec![], vec![], vec![(13, 20)]], [vec![], vec![], vec![]]), "a comment at the edge is the envelope's");
+    assert_eq!(read("fn f() { |(), /* c */ ()| 1; }"), ([vec![(14, 21)], vec![], vec![]], [vec![], vec![], vec![]]), "a comment at the edge is the envelope's");
 }
 
 

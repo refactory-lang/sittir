@@ -1177,7 +1177,7 @@ The lift name → final name view of `liftNames`, in the shape `renameRule` and 
 /** Per-rule form declarations registered by refine(). Ordered list
 	 *  — the first form is the default the bare factory call routes to.
 	 *  Emitters consume this to generate namespace-keyed factories
-	 *  (`ir.interfaceBody.curly(...)`) with narrowed Configs. The rule
+	 *  (`ir.memberExpression.optional(...)`) with narrowed Configs. The rule
 	 *  tree itself is unchanged by refine(); tree-sitter parses with
 	 *  the original shape. */
 ```
@@ -2649,3 +2649,7 @@ Whether a grammar's `layout` declaration admits `width`. Absent, it does not; an
 ### `packages/codegen/src/dsl/wire/options-block.ts::runDeclarationsOf`
 
 The declarations of an `options` block that are run addresses, taken apart. A path holding a `run` segment in any other shape than `<kind>/<slot>:/(<item kind>)/run/after` is refused, since it would name no site.
+
+### `packages/codegen/src/dsl/wire/reparse-hosts.ts::resolvedReparseHosts`
+
+A grammar's `reparseHosts` block with its defaults filled in: the shared order of supertypes (`REPARSE_HOST_PRIORITY`) and no gated kinds. `null` for a grammar without the block. The node map holds the result, so the factories emitter and the node model read one resolution.

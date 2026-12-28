@@ -88,6 +88,7 @@ export interface NodeMapShape {
 	readonly fixedNameLiterals: Readonly<Record<string, readonly string[]>>;
 	readonly reservedWordsets: Readonly<Record<string, readonly string[]>>;
 	readonly relaxedKeywords: Readonly<Record<string, readonly string[]>>;
+	readonly reparseHosts: ReparseHostsShape | null;
 	readonly nodes: ReadonlyMap<string, NodeEntryShape>;
 }
 
@@ -112,6 +113,7 @@ export interface SlotShape {
 	readonly nonEmpty: boolean;
 	readonly minimum?: 0 | 1 | 2;
 	readonly storageInfo?: StorageKind;
+	readonly refusesBare?: readonly string[];
 	readonly registered?: boolean;
 	readonly valueSource?: boolean;
 	readonly blank?: boolean;
@@ -120,6 +122,17 @@ export interface SlotShape {
 	readonly values: readonly ValueShape[];
 	readonly chain?: SlotChain;
 	readonly spellings?: Readonly<Record<string, string>>;
+}
+
+export interface TokenInteriorShape {
+	readonly regex: string;
+	readonly slots: readonly { readonly name: string; readonly propertyName: string; readonly flag?: true }[];
+}
+
+export interface ReparseHostsShape {
+	readonly hosts: Readonly<Record<string, string>>;
+	readonly priority: readonly string[];
+	readonly gated: readonly string[];
 }
 
 export interface NodeShape {
@@ -142,6 +155,7 @@ export interface NodeShape {
 	readonly kindId?: number;
 	readonly variantOf?: string;
 	readonly factoryShape?: FactoryShape;
+	readonly rawFactoryName?: string;
 	readonly coercer?: string;
 	readonly forwardsTo?: string;
 	readonly forwardsArguments?: boolean;
@@ -150,6 +164,7 @@ export interface NodeShape {
 	readonly textLeavesThrough?: readonly string[];
 	readonly shownAs?: readonly string[];
 	readonly leaf?: boolean;
+	readonly tokenInterior?: TokenInteriorShape;
 }
 
 export interface CompoundShape extends NodeShape {
@@ -228,6 +243,7 @@ export interface AliasShape {
 	readonly splitFrom?: string;
 	readonly clone?: boolean;
 	readonly variantOf?: string;
+	readonly rawFactoryName?: string;
 	readonly coercer?: string;
 	readonly storageNode: NodeReference;
 }
@@ -270,7 +286,7 @@ export const keysOf =
 		lists as { readonly required: R; readonly optional: O };
 
 export const NODE_MAP_KEYS = keysOf<NodeMapShape>()({
-	required: ['name', 'root', 'polymorphVariants', 'fieldAliasMap', 'displayUnions', 'spelledTrivia', 'fixedNameLiterals', 'reservedWordsets', 'relaxedKeywords', 'nodes'],
+	required: ['name', 'root', 'polymorphVariants', 'fieldAliasMap', 'displayUnions', 'spelledTrivia', 'fixedNameLiterals', 'reservedWordsets', 'relaxedKeywords', 'reparseHosts', 'nodes'],
 	optional: []
 });
 
@@ -290,7 +306,7 @@ export const TERMINAL_VALUE_KEYS = keysOf<TerminalValueShape>()({
 
 export const SLOT_KEYS = keysOf<SlotShape>()({
 	required: ['name', 'propertyName', 'required', 'multiple', 'nonEmpty', 'values'],
-	optional: ['minimum', 'storageInfo', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
+	optional: ['minimum', 'storageInfo', 'refusesBare', 'registered', 'valueSource', 'blank', 'optionDefaultArm', 'delimiterRole', 'chain', 'spellings']
 });
 
 export const NODE_KEYS = keysOf<NodeShape>()({
@@ -313,13 +329,15 @@ export const NODE_KEYS = keysOf<NodeShape>()({
 		'kindId',
 		'variantOf',
 		'factoryShape',
+		'rawFactoryName',
 		'coercer',
 		'forwardsTo',
 		'forwardsArguments',
 		'factoryFields',
 		'bareAccepts',
 		'textLeavesThrough',
-		'shownAs'
+		'shownAs',
+		'tokenInterior'
 	]
 });
 
@@ -348,7 +366,7 @@ export const LIST_KEYS = keysOf<ListShape>()({
 
 export const ALIAS_KEYS = keysOf<AliasShape>()({
 	required: ['kind', 'modelType', 'typeName', 'storageNode'],
-	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'clone', 'variantOf', 'coercer']
+	optional: ['exported', 'irKey', 'builderPath', 'builderPathAlternates', 'seated', 'renamedFrom', 'splitFrom', 'clone', 'variantOf', 'rawFactoryName', 'coercer']
 });
 
 export const DELIMITER_PREFERENCE_KEYS = keysOf<DelimiterPreferenceShape>()({ required: ['open', 'token', 'facet'], optional: [] });

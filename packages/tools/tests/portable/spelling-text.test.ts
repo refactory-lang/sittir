@@ -29,8 +29,8 @@ describe("a spelled fact's stamped text", () => {
 		using engine = await createEngine(await languageByName('python'), { api: 'strict' });
 		const runtime = await portableOn(engine);
 		const readAt = (path: string, fact: string, text: string): unknown => {
-			const def = path.includes('getter') ? 'def x(self) -> int:' : `def f(${path.endsWith('.class') ? 'cls' : 'self'}):`;
-			const decorators = (path.endsWith('.class') && fact !== 'class' ? ['classmethod', text] : [text]).map((decorator) => `    @${decorator}\n`).join('');
+			const def = path.includes('getter') ? 'def x(self) -> int:' : `def f(${path.includes('.class') ? 'cls' : 'self'}):`;
+			const decorators = (path.includes('.class') && fact !== 'class' ? ['classmethod', text] : [text]).map((decorator) => `    @${decorator}\n`).join('');
 			const read = runtime.read(engine.parse(`class A:\n${decorators}    ${def}\n        pass\n`)) as { readonly statements: readonly { readonly members: readonly { readonly $at?: Readonly<Record<string, { readonly spelling?: string }>> }[] }[] };
 			return read.statements[0]!.members[0]!.$at?.[fact]?.spelling;
 		};
@@ -47,10 +47,15 @@ describe("a spelled fact's stamped text", () => {
 			...both('declaration.member.method'),
 			'declaration.member.method.class class classmethod',
 			...both('declaration.member.method.class'),
+			'declaration.member.method.class.private_name class classmethod',
+			...both('declaration.member.method.class.private_name'),
+			...both('declaration.member.method.private_name'),
 			...both('declaration.member.method.special'),
 			...both('declaration.member.method.special'),
 			'declaration.member.method.static static staticmethod',
-			...both('declaration.member.method.static')
+			...both('declaration.member.method.static'),
+			'declaration.member.method.static.private_name static staticmethod',
+			...both('declaration.member.method.static.private_name')
 		]);
 	});
 
@@ -63,11 +68,13 @@ describe("a spelled fact's stamped text", () => {
 				.get('method_declaration')!
 				.find((candidate) => candidate.claim.predicates.some((predicate) => predicate.arguments.some((argument) => 'text' in argument && argument.text === 'typing')))!;
 			const bodies = loadRenderBodies('python');
-			const attribute = bodies.get('attribute')!;
-			const spell = (body: Body) => portableSpellingOf(entry, input!.model, routes, (kind) => (kind === 'attribute' ? body : bodies.get(kind)));
-			expect(spell(attribute).text).toEqual(['typing.override']);
-			expect(() => spell(attribute.filter((part) => part.kind !== 'text'))).toThrow('attribute spells "typing" and "override" with no gap between them');
-			expect(() => spell(attribute.filter((part) => part.kind !== 'slot' || part.name !== 'property'))).toThrow("attribute's render body places no property");
+			const dotted = bodies.get('dotted_name')!;
+			const without = (body: Body, left: (part: Body[number]) => boolean): Body =>
+				body.filter((part) => !left(part)).map((part) => (part.kind === 'if' ? { ...part, arms: part.arms.map((arm) => ({ ...arm, body: without(arm.body, left) })) } : part));
+			const spell = (body: Body) => portableSpellingOf(entry, input!.model, routes, (kind) => (kind === 'dotted_name' ? body : bodies.get(kind)));
+			expect(spell(dotted).text).toEqual(['typing.override']);
+			expect(() => spell(without(dotted, (part) => part.kind === 'text'))).toThrow('decorator_plain spells "typing" and "override" with no gap between them');
+			expect(() => spell(without(dotted, (part) => part.kind === 'slot' && part.name === 'name'))).toThrow("dotted_name's render body places no name");
 		},
 		FULL_PIPELINE_TIMEOUT
 	);
