@@ -8676,7 +8676,7 @@ The code for a slot's value where the slot holds the wrapper in a copy that take
 
 ### `packages/codegen/src/emitters/from.ts::slotFromInput`
 
-The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access.
+The code that turns an input expression into what one config slot stores: the slot's function, the hoisted list an array stands for, the text of a number, and the slot's empty form where nothing is given. A builder calls it with a config's property. Any other code in the module that takes a slot's value gets the builder's meaning by calling it with an expression of its own. The expression is written more than once, so it has to be a name or a plain property access. `place` says whose slot it is, how an error names it, and whether the code states the slot's stored type: a builder's config needs that, and the slot resolver, which returns `unknown`, does not.
 
 ### `packages/codegen/src/emitters/from.ts::childFromInput`
 
@@ -8692,7 +8692,7 @@ The slots of one kind with the code that makes each one's stored value from an i
 
 ### `packages/codegen/src/emitters/from.ts::slotResolver`
 
-The module's `resolveSlot(kind, slot, value)`: a `switch` on the kind and in it on the slot, whose cases are the code the kind's builder has for that slot (`slotsFromInput`). A draft calls it with a value its slot can't hold as it is, so what a draft takes and what a config takes is one piece of code. A slot without a case, such as an option of a list, gives the value back.
+The module's `resolveSlot(kind, slot, value)`: a `switch` on the kind and in it on the slot, whose cases are the code the kind's builder has for that slot (`slotsFromInput`). A draft calls it with a value its slot can't hold as it is, so what a draft takes and what a config takes is one piece of code. That code states no stored types here, so slots that are built alike share a case. A slot without a case, such as an option of a list, gives the value back.
 
 ### `packages/codegen/src/emitters/from.ts::importsOf`
 
