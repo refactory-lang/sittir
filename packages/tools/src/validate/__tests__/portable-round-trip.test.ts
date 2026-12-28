@@ -3,13 +3,15 @@ import { loadCorpusEntries } from '../common.ts';
 import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
+	go: 0,
 	java: 0,
-	python: 4,
+	python: 6,
 	rust: 0,
-	typescript: 6
+	typescript: 13
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
+	go: [],
 	java: [],
 	python: [
 		'float_scientific scalar',
@@ -18,6 +20,14 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 	],
 	rust: [],
 	typescript: ['extends_clause_single unclaimed']
+};
+
+const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
+	go: 2,
+	java: 32,
+	python: 3,
+	rust: 2,
+	typescript: 11
 };
 
 describe('the portable round trip', () => {
@@ -46,11 +56,12 @@ describe('the portable round trip', () => {
 	it('counts a carry a parse error forces apart from the carried entries: it marks a fault of the input, not a gap of the bindings', async () => {
 		const result = await runPortableRoundTrip('typescript', [{ name: 'signed literal type', source: 'let x: 2 | +4;' }]);
 		expect(result).toMatchObject({
-			total: 1,
+			total: 0,
 			carried: [],
 			erred: [{ entry: 'signed literal type', carries: [{ kind: 'or_type_expression', reason: 'error' }] }],
 			armless: [],
-			errors: [{ entry: 'signed literal type', stage: 'reparse', rendered: 'let x: 2 | +4;\n' }]
+			excluded: [{ entry: 'signed literal type', reason: 'parse-error' }],
+			errors: []
 		});
 	});
 
@@ -68,7 +79,7 @@ describe('the portable round trip', () => {
 });
 
 describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the %s corpus', (grammar, ceiling) => {
-	it(`carries ${ceiling} entries whole, by a fixed set of kinds and reasons: a new carry or a new carried kind is a regression, and both only shrink as the bindings claim the kinds and modifiers carried; no node a path claims is carried as unclaimed`, async () => {
+	it(`carries ${ceiling} nodes whole, by a fixed set of kinds and reasons: a new carry or a new carried kind is a regression, and both only shrink as the bindings claim the kinds and modifiers carried; no node a path claims is carried as unclaimed`, async () => {
 		const result = await runPortableRoundTrip(grammar);
 		const pairs = [
 			...new Set(
@@ -76,7 +87,8 @@ describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the
 			)
 		].sort();
 		expect(pairs).toEqual(CARRIED_PAIRS[grammar as keyof typeof CARRIED_CEILING]);
-		expect(result?.carried.length).toBe(ceiling);
+		expect(result?.carried.flatMap(({ carries }) => carries).length).toBe(ceiling);
 		expect(result?.armless).toEqual([]);
+		expect(result?.excluded.map(({ reason }) => reason)).toEqual(Array(PARSE_ERRORS[grammar as keyof typeof CARRIED_CEILING]).fill('parse-error'));
 	}, 300_000);
 });
