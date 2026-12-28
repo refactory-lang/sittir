@@ -5974,26 +5974,12 @@
 									"172": 0
 								},
 								"of": {
-									"op": "and",
-									"of": [
-										{
-											"op": "count",
-											"min": 2,
-											"slots": {
-												"198": 0
-											}
-										},
-										{
-											"op": "not",
-											"of": {
-												"op": "count",
-												"min": 3,
-												"slots": {
-													"198": 0
-												}
-											}
-										}
-									]
+									"op": "count",
+									"min": 2,
+									"below": 3,
+									"slots": {
+										"198": 0
+									}
 								}
 							}
 						},
@@ -7091,6 +7077,24 @@
 				}
 			}
 		},
+		"162": {
+			"guard": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"163": {
 			"target": {
 				"privateName": {
@@ -7169,6 +7173,24 @@
 				}
 			}
 		},
+		"171": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"174": {
 			"expression": {
 				"imaginary": {
@@ -7223,6 +7245,60 @@
 				}
 			},
 			"locals": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"179": {
+			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"181": {
+			"types": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"183": {
+			"arguments": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -7383,6 +7459,26 @@
 				}
 			}
 		},
+		"202": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"203": {
+			"elements": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"204": {
 			"default": {
 				"imaginary": {
@@ -7402,6 +7498,22 @@
 			}
 		},
 		"205": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
 			"default": {
 				"imaginary": {
 					"types": [],
@@ -7699,10 +7811,18 @@
 				}
 			},
 			"index": {
-				"trailingComma": {
+				"imaginary": {
 					"types": [],
 					"kinds": [
-						269
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}
@@ -7759,6 +7879,24 @@
 				}
 			}
 		},
+		"228": {
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"229": {
 			"content": {
 				"imaginary": {
@@ -7795,8 +7933,132 @@
 				}
 			}
 		},
+		"231": {
+			"typeParameter": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"232": {
+			"types": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"233": {
+			"baseType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
+			"constraint": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"235": {
 			"value": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"236": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"237": {
+			"elements": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"238": {
+			"elements": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -7863,6 +8125,24 @@
 						224
 					]
 				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						247
+					]
+				}
+			}
+		},
+		"242": {
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						247
+					]
+				}
 			}
 		},
 		"243": {
@@ -7881,6 +8161,14 @@
 						224
 					]
 				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						247
+					]
+				}
 			}
 		},
 		"244": {
@@ -7897,6 +8185,14 @@
 					"types": [],
 					"kinds": [
 						224
+					]
+				}
+			},
+			"clauses": {
+				"async": {
+					"types": [],
+					"kinds": [
+						247
 					]
 				}
 			}
@@ -8104,6 +8400,42 @@
 				}
 			}
 		},
+		"264": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"265": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"266": {
 			"items": {
 				"imaginary": {
@@ -8206,6 +8538,58 @@
 		},
 		"284": {
 			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"285": {
+			"chevron": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"286": {
+			"arguments": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -8336,10 +8720,42 @@
 						224
 					]
 				}
+			},
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
 			}
 		},
 		"304": {
 			"name": {
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
+			"type": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
 				"privateName": {
 					"types": [],
 					"kinds": [
@@ -8384,6 +8800,65 @@
 					"types": [],
 					"kinds": [
 						224
+					]
+				}
+			}
+		},
+		"306": {
+			"items": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"307": {
+			"withItems": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"308": {
+			"statements": {
+				"lazy": {
+					"types": [],
+					"kinds": [
+						137,
+						141
+					]
+				}
+			}
+		},
+		"309": {
+			"block": {
+				"async": {
+					"types": [],
+					"kinds": [
+						163,
+						168,
+						171
 					]
 				}
 			}
@@ -8460,8 +8935,96 @@
 				}
 			}
 		},
+		"327": {
+			"arguments": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"328": {
 			"expression": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"331": {
+			"bounds": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			},
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"332": {
+			"default": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
+		"333": {
+			"default": {
 				"imaginary": {
 					"types": [],
 					"kinds": [
@@ -8488,8 +9051,42 @@
 				}
 			}
 		},
+		"335": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
+					]
+				}
+			}
+		},
 		"337": {
 			"statements": {
+				"async": {
+					"types": [],
+					"kinds": [
+						163,
+						168,
+						335,
+						380
+					]
+				},
+				"override": {
+					"kind": 380
+				}
+			}
+		},
+		"338": {
+			"blockClassDeclaration": {
 				"async": {
 					"types": [],
 					"kinds": [
@@ -8556,6 +9153,24 @@
 					"types": [],
 					"kinds": [
 						187
+					]
+				}
+			}
+		},
+		"380": {
+			"returnType": {
+				"imaginary": {
+					"types": [],
+					"kinds": [
+						102,
+						103,
+						104
+					]
+				},
+				"privateName": {
+					"types": [],
+					"kinds": [
+						224
 					]
 				}
 			}

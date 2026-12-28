@@ -15,7 +15,6 @@ import { listSeparatorOf, nodeText, spanOf } from '@sittir/common/utils';
 import type { TokenInterior, TreeHandle } from '@sittir/common/utils';
 import type { FactorySlotMeta } from '../codegen-surface.ts';
 import type { FactoryShape } from '@sittir/model/node-model-members';
-import { requireGrammarModule } from '../grammar-internals.ts';
 import { physicalDisplayKind, type DisplayFamilies } from './display-families.ts';
 import {
 	loadStorageKindNameFromId,
@@ -41,7 +40,8 @@ import {
 	nodeToConfig,
 	loadCoercers,
 	loadNodeModel,
-	loadScopedFactoryMap,
+	loadBuilders,
+	loadScopedBuilders,
 	type FactoryEntry,
 	type TSNode,
 	type ValidatorSkip,
@@ -155,7 +155,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 	using parser = treeParser(await loadLanguageForGrammar(grammar));
 
 	const rawKindIdFromName = await loadKindIdFromName(grammar);
-	const tokenInteriors = (await requireGrammarModule(grammar, 'consts.ts')).TOKEN_INTERIORS;
+	const tokenInteriors = (await loadNodeModel(grammar)).tokenInteriors;
 	const interiorOf = (kind: string): TokenInterior | undefined => tokenInteriors[kind];
 	const kindIdFromName = (name: string): number | undefined => {
 		try {
@@ -192,8 +192,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 		});
 	}
 	try {
-		const factoryModule = await requireGrammarModule(grammar, 'factories/raw.ts');
-		factoryMap = factoryModule._factoryMap;
+		factoryMap = await loadBuilders(grammar);
 		// Validator-only metadata (shapes, field-alias, factoryFields,
 		// factorySlots) lives in node-model.json5.
 		const model = await loadNodeModel(grammar);
@@ -219,7 +218,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 		}
 	);
 
-	if (errors.length === 0) factoryMap = await loadScopedFactoryMap(grammar, factoryMap);
+	if (errors.length === 0) factoryMap = await loadScopedBuilders(grammar);
 	if (errors.length > 0 || readNode === undefined) {
 		return {
 			grammar,

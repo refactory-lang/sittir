@@ -21,6 +21,7 @@ import {
 	kindsOf,
 	slotWrittenAt,
 	storageKindOfValue,
+	surfaceNodeOf,
 	valueParseKindsOf,
 	type AssembledNode,
 	type OwnedSlotsCtx,
@@ -172,6 +173,14 @@ export function heldSlotOf(holder: AssembledNonterminal, inner: AssembledNonterm
 
 export function needsMoreWhenHeld(kind: AssembledNode, holder: AssembledNonterminal, nodeMap: NodeMap): boolean {
 	return storageNodeOf(kind).slots.some((slot) => canBeEmpty(slot) && !canBeEmpty(heldSlotOf(holder, slot, nodeMap)));
+}
+
+export function chainStepsOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap): readonly { readonly node: AssembledNode; readonly slot: AssembledNonterminal }[] {
+	const chain = storageNodeOf(surfaceNodeOf(holder)).slots.find(({ name }) => name === slot.name)?.chain;
+	return (chain?.storage ?? []).map((kind, hop) => {
+		const node = nodeMap.nodes.get(kind)!;
+		return { node, slot: storageNodeOf(node).slots.find(({ name }) => name === chain!.slots[hop])! };
+	});
 }
 
 export function chainHeldBy(nodeMap: NodeMap, chain: WrapperChain, slot: AssembledNonterminal): WrapperChain {

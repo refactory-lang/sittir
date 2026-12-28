@@ -648,6 +648,26 @@ The delimiter a query plan reads through, when it has one.
 
 The least number of values the slot must hold. Zero holds on every node that has the slot, and on no other.
 
+### `packages/types/src/query-plan.ts::QueryPlan::below`
+
+The number of values the slot must hold fewer of, when it is set. A bound of zero never holds. With `min` it says each comparison of a count: `n` alone is `min: n, below: n + 1`, fewer than `n` is `min: 0, below: n`, and more than `n` is `min: n + 1` with no bound. The generator writes a test for exactly `n` children the same way.
+
+### `packages/types/src/query-plan.ts::ItemPlace`
+
+The place of the one value a text comparison reads, beside its slot. The slot's values are counted as an array's `at` counts them, from the end when the place is negative, a place past either end holding none. It narrows `eq`, `match` and a `child` step, the step for a list whose items an accessor reads through. The steps the generator writes narrow by their `StepAnchor`, the vocabulary the build tables share.
+
+### `packages/types/src/query.ts::TextRef`
+
+The two comparisons of a text. A `SlotRef` has them over every value of its slot, and `at` returns them over one.
+
+### `packages/types/src/query.ts::CountRef`
+
+The comparisons of how many values a slot holds. They are methods and not a number, because the condition is recorded before any node is read.
+
+### `packages/types/src/query.ts::Counted`
+
+What the members of a text slot and of a keyword slot share: `count()`.
+
 ### `packages/types/src/engine-api.ts::StructureRow`
 
 One kind's structure facts, as the generated types prove them, keyed by slot storage key. The two checks read different fields. On a built node, `verifyStructure` checks `required` (the slot holds a value), `nonEmpty` (the list holds an item), `nodeOnly` (the slot holds a built node, never bare text), `folds` (a node of a fold the slot stores fits one of the grammar kinds the slot holds, read through the fold's own `narrowings`, whose read may in turn name the folds whose nodes it holds) and `arms` (one arm of the kind's choice admits the slots it fills). On a builder's input, `checkInput` checks `config` (the keys the kind declares) and `lists` (each list's `holes` and `arrival`). A kind with nothing to check has no row.
@@ -1421,6 +1441,10 @@ The exponent's sign.
 ### `packages/types/src/query-plan.ts::QuerySlotEntry`
 
 The row a node read and a query share for one slot, so the two number a kind's slots the same way.
+
+### `packages/types/src/query-plan.ts::QuerySlotPath`
+
+What lets a condition on a slot mean what the slot's accessor returns. The generator writes it from the model's chain, as a constant `QuerySlotPaths` returns, so the recorder steps through the same nodes the accessor does and neither works them out.
 
 ### `packages/types/src/query-plan.ts::SelfText`
 
@@ -2479,6 +2503,10 @@ What `ofType` needs of one portable kind or namespace: the kinds it admits, and 
 ### `packages/types/src/query.ts::QueryPaths`
 
 The `queryPaths` hook, a generated `switch` on the path. `undefined` stands for a path the language does not read, and is what a caller's own text gives.
+
+### `packages/types/src/query.ts::QuerySlotPaths`
+
+The `querySlotPaths` hook, a generated `switch` on the kind and the slot's accessor. A query asks it once for each slot of a kind it meets, and no node asks it.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/statement.ts::Statement::Loop`
 

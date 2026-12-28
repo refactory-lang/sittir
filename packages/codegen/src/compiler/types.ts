@@ -1,5 +1,5 @@
 import type { CycleRole } from '../dsl/rule-transforms.ts';
-import type { NodeMapShape } from '@sittir/model/node-model';
+import type { NodeMapShape, ReparseHostsShape } from '@sittir/model/node-model';
 import type { EmitShapeFailure } from './diagnostics/emit-diagnostics.ts';
 import type { ChoicePartition } from './model/choice-partition.ts';
 import type { AutomaticVariants } from '../dsl/automatic-variants.ts';
@@ -240,6 +240,7 @@ export interface LinkedGrammar {
 	readonly word: string | null;
 	readonly reserved?: ReservedWordsets;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly reparseHosts?: ReparseHostsConfig;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
 	readonly references: SymbolRef[];
@@ -268,6 +269,7 @@ export interface NormalizedGrammar {
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly reparseHosts?: ReparseHostsConfig;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
 	readonly references: SymbolRef[];
@@ -312,6 +314,7 @@ export interface SimplifiedGrammar {
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
 	readonly fixedNameLiterals?: Readonly<Record<string, readonly string[]>>;
+	readonly reparseHosts?: ReparseHostsConfig;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
 	readonly references: SymbolRef[];
@@ -364,6 +367,7 @@ export interface NodeMap extends NodeMapShape {
 	readonly wordMatcher?: RegExp;
 	readonly reserved?: ReservedWordsets;
 	readonly fixedNameLiterals: Readonly<Record<string, readonly string[]>>;
+	readonly reparseHosts: ReparseHostsShape | null;
 	readonly fileTypes: readonly string[];
 	readonly provenance?: KindProvenance;
 	readonly externals?: readonly RuleListEntry[];

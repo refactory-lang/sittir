@@ -2,7 +2,7 @@ import { vocabularyNamespaces } from '@sittir/common/portable';
 import { anchoredValues } from '@sittir/common/portable/utils';
 import { pathHasFacts } from '@sittir/model/path-facts';
 import type { PortableCondition, PortableReadEntry } from '@sittir/model/portable-read-table';
-import type { PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
+import type { ItemPlace, PortableStep, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 import { holds, type PlanSubjects } from './plan-holds.ts';
 
 const namespaces: ReadonlySet<string> = new Set(vocabularyNamespaces);
@@ -65,6 +65,8 @@ function reachedBy<N>(from: readonly unknown[], steps: readonly PortableStep[], 
 	return steps.reduce<readonly unknown[]>((reached, step) => reached.filter(isNode).flatMap((node) => anchoredValues(itemsIn(node, step) ?? [], step.anchor)), from);
 }
 
+const itemsAt = (items: readonly unknown[], at: number | undefined): readonly unknown[] => (at === undefined ? items : items.slice(at, at === -1 ? undefined : at + 1));
+
 function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): PlanSubjects {
 	const { isNode, isChild, itemsIn, textOf, typeOf, delimiterOf } = items;
 	const listsIn = (subject: SlotSubject): readonly (readonly unknown[])[] =>
@@ -72,7 +74,7 @@ function planSubjects<N>(reached: readonly unknown[], items: PlanItems<N>): Plan
 			.filter(isNode)
 			.map((node) => itemsIn(node, subject))
 			.filter((held) => held !== undefined);
-	const subjects = (subject: QuerySubject): readonly unknown[] => ('self' in subject ? reached : listsIn(subject).flat());
+	const subjects = (subject: QuerySubject & ItemPlace): readonly unknown[] => ('self' in subject ? reached : listsIn(subject).flatMap((held) => itemsAt(held, subject.at)));
 	return {
 		texts: (subject) => subjects(subject).flatMap((item) => textOf(item) ?? []),
 		types: (subject) => subjects(subject).flatMap(typeOf),

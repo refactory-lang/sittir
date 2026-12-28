@@ -16,11 +16,11 @@ describe('validateFactoryStorage: a child factory that throws', () => {
 		const rawPath = grammarModulePath('regex', 'factories/raw.ts');
 		if (rawPath === undefined) throw new Error('regex has no raw factories module');
 		vi.doMock(rawPath, async (importOriginal) => {
-			const actual = await importOriginal<{ _factoryMap: Record<string, unknown> }>();
+			const actual = await importOriginal<Record<string, unknown>>();
 			const broken = () => {
 				throw new Error('pattern_character: broken for the test');
 			};
-			return { ...actual, _factoryMap: { ...actual._factoryMap, pattern_character: broken } };
+			return { ...actual, buildPatternCharacter: broken };
 		});
 		vi.resetModules();
 		const { validateFactoryStorage } = await import('../src/validate/factory-storage.ts');

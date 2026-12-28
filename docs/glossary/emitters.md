@@ -95,11 +95,11 @@ read the third pass's rules.
 
 ### `packages/codegen/src/emitters/consts.ts::constsEmitInput`
 
-What `src/consts.ts` depends on: each lexed kind's interior (`TOKEN_INTERIORS`, sorted by kind), the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them), and one enum per bitflag field (`bitflagEnumsOf`), read by the generated `wrap.ts`, `factories/coerce.ts`, `utils.ts` and, through the imports `types.ts` builds with `resolveBitflagConstName`, the types. Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
+What `src/consts.ts` depends on: the kinds with an inner side (`INNER_SITES`, sorted: `$trivia.inner` writes only to a node of one of them), and one enum per bitflag field (`bitflagEnumsOf`), read by the generated `wrap.ts`, `factories/coerce.ts`, `utils.ts` and, through the imports `types.ts` builds with `resolveBitflagConstName`, the types. Kind names and ids are not repeated: `KIND_NAMES` and `TSKindId` in `types.ts` are their one source.
 
 ### `packages/codegen/src/emitters/pinned/consts.ts::emitConsts`
 
-Writes the generated `consts.ts` from the consts input through the pinned builders: the `TOKEN_INTERIORS` table (`as const satisfies` an index signature of `TokenInterior`, with the `TokenInterior` type import only when a token has an interior), the `INNER_SITES` set of kinds whose template renders an inner side, and one `export enum` per bitflag field (`None = 0` first when the set may be empty, then each member as `1 << shift`). A regular expression and every string go through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
+Writes the generated `consts.ts` from the consts input through the pinned builders: the `INNER_SITES` set of kinds whose template renders an inner side, and one `export enum` per bitflag field (`None = 0` first when the set may be empty, then each member as `1 << shift`). Every string goes through `stringOf`, so a character past ASCII stays a `\u` escape in the written text.
 
 ### `packages/codegen/src/emitters/is.ts::isEmitInput`
 
@@ -190,14 +190,6 @@ A bitflag field of a kind, with the const name it takes (the bare name, or the k
 ### `packages/codegen/src/emitters/consts.ts::bitflagEnumsOf`
 
 The enums of the bindings: sorted by const name, one per name when two fields collapse to the same name and carry the same keyword set, each member numbered by its place in the values and named by its punctuation mnemonic or its pascal case.
-
-### `packages/codegen/src/emitters/inputs/consts-options.ts::TokenInteriorSlotInput`
-
-One slot of a token interior: the capture's name, the property it reads as and whether it is a flag.
-
-### `packages/codegen/src/emitters/inputs/consts-options.ts::TokenInteriorInput`
-
-The interior of one lexed kind: its anchored regex and its slots.
 
 ### `packages/codegen/src/emitters/inputs/consts-options.ts::BitflagMemberInput`
 
@@ -347,7 +339,7 @@ Several values in order, of which the last is the result, in parentheses: `(node
 
 ### `packages/codegen/src/emitters/value-expression.ts::subscriptValue`
 
-A value read out of another by a computed index: `TOKEN_INTERIORS['number_hex']`.
+A value read out of another by a computed index: `KindMembers[459]`.
 
 ### `packages/codegen/src/emitters/value-expression.ts::nullValue`
 
@@ -630,7 +622,7 @@ descends into its content slot finds an arm for whichever reaches.
  * ONE predicate for every consumer of "this kind has a Bound alias": the
  * types emitter passes it as NodeNs' `Built` argument (pinning the
  * `Fluent` projection to the factory's exact return type), and
- * buildFactoryMapEntries drives FluentKindMap entries with it. Deriving
+ * buildFluentKindEntries drives FluentKindMap entries with it. Deriving
  * the set locally at either site would let the generated
  * `F$.<TypeName>Built` references and the actually-emitted aliases drift.
  * (The factories namespace alias is `F$` — kind names are tree-sitter
@@ -644,66 +636,9 @@ descends into its content slot finds an arm for whichever reaches.
  *  actually-emitted aliases drift. */
 ```
 
-### `packages/codegen/src/emitters/factories.ts::buildFactoryMapEntries`
+### `packages/codegen/src/emitters/factories.ts::buildFluentKindEntries`
 
-```text
-/**
- * Build the map entries list for `_factoryMap` and `FluentKindMap`.
- *
- * @param nodeMap - The assembled node map.
- * @returns Ordered array of map entry descriptors.
- * @remarks
- *   Every kind with a factory lands here — branches, containers, leaves,
- *   keywords, enums — because each entry's type is `typeof <factory>`, so the map
- *   slot uses the factory's own signature directly.
- */
-```
-
-#### body
-
-```text
-// Include hidden non-token groups even when not userFacing — same
-// predicate as emitPerNodeFactories so the map and emission stay in sync.
-```
-
-#### body
-
-```text
-// Hidden single-literal `_kw_*` keywords are inlined at every
-// reference (factory fields emit the literal string directly,
-// see `keywordPresenceAssignmentExpr`), so they never need a
-// factory / `replace()` method / NamespaceMap entry. Dropping
-// them also removes the dangling `T.Kw<Keyword>` / `T.Kw<
-// Keyword>Tree` type references that would otherwise survive
-// after types.ts skipped emitting those aliases. Lockstep with
-// `emitLeafTerminalAliases` / `emitTreeInterfaceDeclarations`.
-```
-
-#### body
-
-```text
-// TSGrammar-only kinds (no parser symbol — tree-sitter inlined) can
-// never appear at runtime; no factory was emitted for them, so no map
-// entry either. Lockstep with emitPerNodeFactories.
-```
-
-#### body
-
-```text
-// 'list' participates in this scan uniformly alongside 'branch' — see
-// isSlotBearingCompound's doc comment (shared.ts).
-```
-
-#### body
-
-```text
-// `MapEntry.shape` is dead-to-runtime (emitFactoryMapConst/
-// emitFluentKindMap never read it) — 'spread'/'elements' both
-// collapse to 'children' here purely so this field's narrower type
-// stays satisfied; the validator-only distinction lives in
-// factory-map.ts's own factoryShapes, built straight from
-// classifyFactoryShape without this remap.
-```
+The entries of `FluentKindMap`: each kind whose raw factory is emitted (`classifyFactoryEmission`), its type name, and whether its builder returns the `Bound` form (`emitsPlainBuiltAlias`).
 
 ### `packages/codegen/src/emitters/factories.ts::emitFluentKindMap`
 
@@ -711,7 +646,7 @@ descends into its content slot finds an arm for whichever reaches.
 /**
  * Emit `FluentKindMap` type declaration source lines.
  *
- * @param mapEntries - Factory map entry descriptors produced by `buildFactoryMapEntries`.
+ * @param entries - What `buildFluentKindEntries` gives.
  * @returns Array of source lines for the type declaration.
  * @remarks
  *   Only branches / containers / polymorphs get a `<TypeName>.Bound` entry; leaves /
@@ -726,22 +661,6 @@ descends into its content slot finds an arm for whichever reaches.
 // The kind's own `<TypeName>Built` alias IS the factory return
 // type — the map mirrors it instead of re-deriving a fluent
 // shape from the Config surface.
-```
-
-### `packages/codegen/src/emitters/factories.ts::emitFactoryMapConst`
-
-```text
-/**
- * Emit `_factoryMap` const and `_FactoryMap` type alias source lines.
- *
- * @param mapEntries - Factory map entry descriptors produced by `buildFactoryMapEntries`.
- * @returns Array of source lines for the const and type alias.
- * @remarks
- *   Declared as a plain const so every entry's type comes from the factory's own
- *   signature via inference. `_FactoryMap` is then just `typeof _factoryMap`,
- *   giving consumers a precise type for each slot without duplicating the
- *   kind→factory mapping.
- */
 ```
 
 ### `packages/codegen/src/emitters/factories.ts::leaf`
@@ -1282,7 +1201,7 @@ The lines that split a leading options object off a rest argument list: the firs
 
 ### `packages/codegen/src/emitters/shared.ts::pruneUnusedImports`
 
-The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) whose name has no `\b` use in the body is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior` / `TokenInterior` / `TOKEN_INTERIORS`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
+The one mechanism for "import only what the body uses" in every generated TypeScript module. An emitter writes its preamble naming every candidate import, then passes its finished lines and the candidate local names here. The body is every line that is not an `import`; a named import specifier (`X`, or `X as Y` tested by its local name `Y`) whose name has no `\b` use in the body is removed, and an import line left with no specifiers is dropped whole. A namespace import (`import * as X`) is dropped whole when `X` is unused. Keying on the imported name, not on the import's path or line text, keeps it correct wherever the import sits: the `Delimiter` import in the raw factories, the coerce module and wrap; `listStorage` in the coerce module; the `@sittir/types` names in the factories, the coerce module and the types module; wrap's `projectInterior`, keyword-storage coercers and `FR` namespace. An emitter keeps a usage flag only where the flag gates a helper it writes, never to choose imports. A grammar that never uses a name (scm and regex have no separated lists and no keyword-presence slots) gets no import of it, so its generated package lints clean.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::isDeclaredSupertype`
 
@@ -1899,7 +1818,7 @@ arrives as a coordinate the slot carrier slices.
 
 Emits the render module for a grammar: `node.rs` (the node
 types, their `Display` impls and the per-kind render functions), the
-inputs of the options module and of `records.ts`,
+inputs of the options module, and
 the record layouts the node structs stamp. Takes the emitted bodies —
 the per-kind bodies are what the render functions and the validators'
 sidecar are both read from — the assembled node map, and the parser's
@@ -4687,43 +4606,9 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 	 */
 ```
 
-### `packages/codegen/src/emitters/factories.ts::buildFactoryMapEntries`
+### `packages/codegen/src/emitters/factories.ts::FluentKindEntry`
 
-```text
-/**
- * Emit factory source for each eligible node and push it into `lines`.
- *
- * @param nodeMap - The assembled node map.
- * @param strict - Whether runtime leaf pattern validation is enabled.
- * @param aliasSourceKinds - Set of kinds that are alias sources (included even if hidden).
- * @param leafReConsts - Map from kind to its compiled-regex constant name.
- * @param kindEntries - KindEnumEntry list for numeric $type emission; undefined for legacy fallback.
- * @param lines - Output line buffer; factory declarations are appended here.
- * @remarks
- *   Dispatch is on `modelType`. Polymorph form groups are skipped at the top
- *   level (`classifyFactoryEmission` → `skip-polymorph-form-group`).
- */
-```
-
-### `packages/codegen/src/emitters/factories.ts::MapEntry`
-
-```text
-/**
- * Factory map entry descriptor — used to emit `FluentKindMap` and `_factoryMap`.
- *
- * @remarks
- *   Factory signature shape — `'config'` for config-object factories,
- *   `'children'` for child-backed rest/single-child factories,
- *   `'direct'` for field-backed direct-value factories, and `'text'`
- *   for leaf / keyword factories that take a raw string.
- */
-```
-
-```text
-// ---------------------------------------------------------------------------
-// Internal interfaces
-// ---------------------------------------------------------------------------
-```
+One entry of `FluentKindMap`: the kind, its type name, and whether its builder returns the `Bound` form.
 
 ### `packages/codegen/src/emitters/from.ts::EmitFromConfig::generatedIdTables`
 
@@ -4774,7 +4659,7 @@ Emits the wrap function for a `'list'`-classified kind. The list's own view (`li
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleEmit`
 
-`recordsTs` is `packages/<lang>/src/records.ts`. `helperSlotReads` lists the slots the templates name that only a hidden helper's field holds (`helperSlotReadsOf`); it is not a file, and the CLI refuses on it before writing.
+`helperSlotReads` lists the slots the templates name that only a hidden helper's field holds (`helperSlotReadsOf`); it is not a file, and the CLI refuses on it before writing.
 
 ```text
 /**
@@ -7430,17 +7315,21 @@ How the parser delivers a slot's children, read from its values: a value with a 
 
 Each kind's slots, by stamped kind id: the accessor a node reads the slot through (`propertyName`), the slot's number among the kind's native node slots (`render-module.ts::nodeSlotNumbers`), the keyword when the slot holds that keyword's presence (`keywordPresenceValue`), and the key the node stores the slot under (`storageKeyOf`). The emitter writes each slot with all four places, so no reader's index moves when a keyword is absent. The storage key pairs an accessor with what the node data and its records are keyed by: node JSON writes a unit child's comments, which its parent's unit sides hold by storage key, under the accessor that reads the unit. The keyword is the one fact that tells a boolean slot from a text slot: the recorder gives such a slot a member with only `eq(boolean)`, and a portable read reads its `true` as the keyword's text, the source text the native walk reads. A query condition compiles on the client to these numbers, so the native evaluator knows no slot names and routes the slot by the read's own router. A slot that counts a repeated keyword needs the keyword's kind id, which its view yields once per keyword, so the emitter refuses one whose keyword has none (`counted-keyword-without-kind`). A slot with no field in its kind's native node cannot be numbered, and the emitter throws, as it does for a slot read as `is` (`RECORDER_FLAG_KEY`), the recorder's flag test. A kind with no slots has no row. Two nodes stamped with one kind id must agree on the row, and the emitter throws when they do not.
 
+### `packages/codegen/src/emitters/client-utils.ts::throughOf`
+
+A slot's `through`, from `chainStepsOf`: each node's kind id and slot number, and the level that holds the list. Nothing for a slot whose accessor returns what it holds. A step without a kind id or a number stops the build, since a query would otherwise test the wrong node.
+
 ### `packages/codegen/src/emitters/client-utils.ts::RECORDER_FLAG_KEY`
 
 The member a `where` recorder tests a flag by (`common/src/query.ts::flagRef`), which no slot may be read as.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::QuerySlotInput`
 
-One slot of a kind's row of `querySlots`: the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, and the spellings of a slot whose grammar spells a member more than one way. The emitter writes the slot as the tuple the query reads, every place up to the last one the slot fills with an absent one as `undefined` (JSON would turn it into `null`). The language hooks carry the table to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
+One slot of a kind's row of `querySlots`: the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, the spellings of a slot whose grammar spells a member more than one way, and `through`, what its accessor reads through, which the emitter writes into the `querySlotPaths` function and not into the row. The emitter writes the slot as the tuple the query reads, every place up to the last one the slot fills with an absent one as `undefined` (JSON would turn it into `null`). The language hooks carry the table to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
 
 ### `packages/codegen/src/emitters/pinned/utils.ts::emitUtils`
 
-Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` as a `switch` on the kind and the slot over one constant per distinct path, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::WhitespaceFactsInput`
 
@@ -9167,7 +9056,7 @@ The `: T.<Kind>.Parsed` annotation on a wrap's signature, or an empty string whe
 #### token interior
 
 ```text
-A lexed kind projects a read node's `$text` through `TOKEN_INTERIORS[kind]` at wrap time, before slot
+A lexed kind projects a read node's `$text` through its token interior at wrap time, before slot
 normalization; a node that already carries slot storage (built or edited) is left alone.
 ```
 
@@ -11694,10 +11583,6 @@ The slots a minimal build of a kind fills: its required slots and the `armSeats`
 
 What `minimalSlots` reads: the node map.
 
-### `packages/codegen/src/emitters/reparse-hosts.ts::reparseHostsEmitInput`
-
-The `reparseHosts` block with its defaults resolved (`REPARSE_HOST_PRIORITY`, no gated kinds), or nothing for a grammar without one, which writes no `reparse-hosts.ts`.
-
 ### `packages/codegen/src/emitters/node-model.ts::printNodeModel`
 
 The text of `node-model.json5`, one node per line (`printRecordLines`). `generate` builds the record once (`buildNodeModel`), prints it, and hands the same record to the bindings' routes input.
@@ -11837,7 +11722,8 @@ The one derivation of a struct's record layout. The presence bits fill words
 from `RECORD_HEADER_WORDS`, 32 to a word, each count slot takes the next
 word, and each cell takes the next word, in slot order. Codegen is the single source of every word and bit: Rust reads
 them from each slot's `#[slot(…)]` and the struct's `#[node(words = …)]`,
-JavaScript from `records.ts`, and neither computes one. A slot's one
+JavaScript's arena builders (`factories/records.ts`) have each word written into
+their code, and neither computes one. A slot's one
 attribute holds its read facts and its layout together.
 
 A record holds structure, and its side record holds layout. Every record
@@ -11903,7 +11789,7 @@ The text of `factories/records.ts`: the record backend's builders, with the same
 
 ### `packages/codegen/src/emitters/factories.ts::FactoryEmitter::finalizeDispatch`
 
-The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Its `_factoryMap` names the dispatching builders, so a validator that scopes the map in an engine builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
+The text of `factories/raw.ts`, the module every other module imports builders from. It re-exports `objects.ts` and replaces each exported builder function with one that runs the same builder of the backend of the engine in scope (`dispatched`, `recordBuilders`): the record builders in an engine that builds records, the object builders otherwise. The storage is chosen on each call, since an engine can be created after the module is imported. Each dispatching builder names its own object builder, never the object module as a value, and its call is marked pure, so a bundler keeps only the builders a program reaches. A builder that `records.ts` lacks is refused here, at generation: at run time it would build an object node inside an engine that builds records. A builder constant (a kind id) is re-exported as it is. Every builder it exports dispatches, so a validator that scopes them to an engine (`loadScopedBuilders`) builds in that engine's backend. The record module is typed by the object module's types: both are generated from the same signatures, and TypeScript cannot prove two copies of a generic overload set assignable to each other.
 
 ### `packages/codegen/src/emitters/factories.ts::utilsImportLine`
 
@@ -13708,10 +13594,6 @@ A kind of which only some nodes read at a path: the paths it can read as that ho
 
 What a grammar's query module (`portable/query.ts`) is emitted from: the guards' paths, and the modifier plans of each kind and slot.
 
-### `packages/codegen/src/emitters/inputs/small-modules.ts::ReparseHostsEmitInput`
-
-The emit input of `src/reparse-hosts.ts`, defaults resolved.
-
 ### `packages/codegen/src/emitters/pinned/small-modules.ts::emitConfig`
 
 Per-package `vitest.config.ts`: test include/env plus `resolve.alias` from `sourceAliases()`, which maps every workspace package's `exports` entry to its `src/` file — package-scoped test runs resolve to source, never to a stale `dist/` build. `passWithNoTests` is emitted only for a grammar that is not stable (`isStableGrammar`), so a freshly bootstrapped grammar with no tests yet runs clean while a stable package fails if its tests go missing.
@@ -13731,10 +13613,6 @@ Writes a grammar's guards module through the pinned builders: the paths nested b
 ### `packages/codegen/src/emitters/pinned/portable-query.ts::emitPortableQuery`
 
 Writes a grammar's query module through the pinned builders: `queryPaths`, which gives the kinds of a path and its guard's test where they do not decide it, and `queryModifiers` and `querySlotModifiers`, which give the plan of a modifier. Each is a `switch`. A plan that several kinds or slots share is one constant, handed to the native walk as it is.
-
-### `packages/codegen/src/emitters/pinned/small-modules.ts::emitReparseHosts`
-
-Writes the grammar's `reparseHosts` block as the generated `reparse-hosts.ts`: the host templates, the priority list and the gated kinds. A python expression host is written `_ = (…)`, because python allows a line break inside an expression only within brackets: a fragment read inside brackets, such as a `concatenated_string` whose strings sit on separate lines, is valid only in a bracketed context, and the parentheses supply it while the reparsed node at the fragment's offset is still the fragment.
 
 ### `packages/codegen/src/emitters/engine.ts::renderEngineEmitInput`
 
@@ -14145,7 +14023,7 @@ needs no semicolon.
 
 ### `packages/codegen/src/emitters/render-module.ts::RustRenderModuleParts`
 
-What one `emitRenderModule` pass gives: the inputs `node.rs`, `options.rs` and `records.ts` are written from, which the pinned builders write afterwards, and the helper slot reads.
+What one `emitRenderModule` pass gives: the inputs `node.rs` and `options.rs` are written from, which the pinned builders write afterwards, and the helper slot reads.
 
 ### `packages/codegen/src/emitters/render-module.ts::RenderModuleDraft`
 
@@ -14153,15 +14031,11 @@ The render module before `options.rs` and the hash files are written, with the g
 
 ### `packages/codegen/src/emitters/render-module.ts::completeRenderModule`
 
-Writes `node.rs`, `options.rs`, the two hash files and `records.ts` for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
+Writes `node.rs`, `options.rs` and the two hash files for a render module's parts. The hash covers the text of `node.rs` and `options.rs`, so it is taken once both are written.
 
 ### `packages/codegen/src/emitters/inputs/render-module.ts::RenderHashEmitInput`
 
 What the two hash files are written from: the grammar, its render module's directory and the hash.
-
-### `packages/codegen/src/emitters/inputs/render-module.ts::RecordsEmitInput`
-
-What `packages/<lang>/src/records.ts` is written from: each node's record layout and the header's word count.
 
 ### `packages/codegen/src/emitters/pinned/native-modules.ts::emitHashRs`
 
@@ -14170,10 +14044,6 @@ Writes `src/render/hash.rs` through the pinned Rust builders. The native module 
 ### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitHashTs`
 
 Writes `packages/<lang>/src/hash.ts`, the TypeScript copy of the render module hash, through the pinned builders.
-
-### `packages/codegen/src/emitters/pinned/render-module-files.ts::emitRecords`
-
-Writes `packages/<lang>/src/records.ts` through the pinned builders: `RECORD_HEADER_WORDS` and `records`, each struct's words and its fields' places by Rust field name (a cell's word, with `run: true` for a list's; a presence's word and bit; a count's word), the same numbers `node.rs` stamps. JavaScript reads a record through these literal offsets and never computes one.
 
 ### `packages/codegen/src/emitters/render-module.ts::ModuleWriter`
 

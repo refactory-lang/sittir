@@ -8,6 +8,7 @@ import { grammarNodeTypeName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_BUILD_FILE, PORTABLE_MAP_FILE, REFUSED_WORDS_FILE } from '@sittir/model/grammars';
 import { storageNodeOf, surfaceNodeOf, valueParseKindsOf } from '../../../compiler/model/node-map.ts';
 import { isSlotBearingCompound } from '../../../compiler/model/shared.ts';
+import { chainStepsOf } from '../../../compiler/model/wrapper-chain.ts';
 import { membershipKindsOf } from '../../membership.ts';
 import { portableBuildTable, type PickDiagnostic } from './build.ts';
 import { modifierPlansOf, slotModifiersOf } from './modifiers.ts';
@@ -92,7 +93,7 @@ export function emitPortable(input: GrammarInput, nodeMap: NodeMap, kindEntries:
 	}
 	const slotFlags = slotModifiersOf({
 		nodes: nodeMap.nodes.values(),
-		kindsOf: (slot) => membershipKindsOf(valueParseKindsOf(slot), nodeMap),
+		kindsOf: (node, slot) => membershipKindsOf(valueParseKindsOf(chainStepsOf(node, slot, nodeMap).at(-1)?.slot ?? slot), nodeMap),
 		plans: plansByKind,
 		typeOf,
 		typesOf

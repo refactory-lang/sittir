@@ -2426,45 +2426,6 @@ export type FluentKindMap = {
 	_dedent: T.Dedent;
 };
 
-export const _factoryMap = {
-	program: buildProgram,
-	escape_sequence: buildEscapeSequence,
-	identifier: buildIdentifier,
-	_immediate_identifier: buildImmediateIdentifier,
-	capture: buildCapture,
-	string: buildString,
-	immediate_string: buildImmediateString,
-	string_content: buildStringContent,
-	string_content_text: buildStringContentText,
-	parameters: buildParameters,
-	comment: buildComment,
-	list: buildList,
-	grouping: buildGrouping,
-	missing_node: buildMissingNode,
-	anonymous_node: buildAnonymousNode,
-	field_definition: buildFieldDefinition,
-	negated_field: buildNegatedField,
-	predicate: buildPredicate,
-	list_element_quantifier: buildListElementQuantifier,
-	group_expression_arm: buildGroupExpressionArm,
-	named_node_expression_arm: buildNamedNodeExpressionArm,
-	grouping_group: buildGroupingGroup,
-	anchor: buildAnchor,
-	named_node_plain: buildNamedNodePlain,
-	named_node_supertyped: buildNamedNodeSupertyped,
-	named_node_group_children: buildNamedNodeGroupChildren,
-	named_node_group_anchored_last: buildNamedNodeGroupAnchoredLast,
-	_tight: buildTight,
-	_space: buildSpace,
-	_tab: buildTab,
-	_newline: buildNewline,
-	_blankline: buildBlankline,
-	_double_blankline: buildDoubleBlankline,
-	_indent: buildIndent,
-	_dedent: buildDedent
-} as const;
-export type _FactoryMap = typeof _factoryMap;
-
 export const builtViews: BuiltViews = Object.freeze({
 	withs: Object.freeze({
 		1: withEscapeSequence,

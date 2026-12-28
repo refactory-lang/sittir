@@ -1,6 +1,6 @@
 import type { SlotModifierTests } from '@sittir/model/portable-read-table';
 import type { PortableQueryEmitInput } from '../inputs/portable-query.ts';
-import { codeKit, pinnedGapsOf, type B, type Expression, type Statement } from './code.ts';
+import { alike, codeKit, pinnedGapsOf, type B, type Expression, type Statement } from './code.ts';
 import type { PinnedKinds } from './engine.ts';
 import type { EmitBuilt } from './index.ts';
 
@@ -40,7 +40,6 @@ export function emitPortableQuery(builders: B, input: PortableQueryEmitInput, pi
 		return id(name);
 	};
 
-	const alike = <K, V>(entries: readonly (readonly [K, V])[]): readonly (readonly [readonly K[], V])[] => [...Map.groupBy(entries, ([, held]) => JSON.stringify(held)).values()].map((group) => [group.map(([key]) => key), group[0]![1]] as const);
 	const byKind = <V>(record: Readonly<Record<number, V>>): readonly (readonly [readonly number[], V])[] => alike(Object.entries(record).map(([kind, held]) => [Number(kind), held] as const));
 	const none = id('undefined');
 	const answering = <K>(names: readonly [on: string, ...string[]], cases: Parameters<typeof switched<K>>[1], label: Parameters<typeof switched<K>>[2], otherwise: Expression) =>

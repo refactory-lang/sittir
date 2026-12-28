@@ -2,9 +2,8 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { grammarPackageDir, isGrammar } from '@sittir/codegen/grammars';
-import type { ReparseHosts } from '@sittir/common';
 import type { BackendStatusLike } from '@sittir/common/engine';
-import type { TokenInterior, TreeHandle } from '@sittir/common/utils';
+import type { TreeHandle } from '@sittir/common/utils';
 import type { QuerySlots, TriviaFacts } from '@sittir/types';
 import { runsBuilt } from './built.ts';
 
@@ -18,7 +17,7 @@ export interface GrammarModules {
 		readonly KIND_DISPLAY_NAMES: ReadonlyMap<number, string>;
 		kindIdFromName(name: string): number;
 	};
-	'factories/raw.ts': Readonly<Record<string, unknown>> & { readonly _factoryMap: Record<string, FactoryEntry> };
+	'factories/raw.ts': Readonly<Record<string, unknown>>;
 	'factories/records.ts': Readonly<Record<string, unknown>>;
 	'factories/coerce.ts': Readonly<Record<string, unknown>>;
 	'wrap.ts': {
@@ -26,8 +25,6 @@ export interface GrammarModules {
 		readonly hydrate: Hydrate;
 	};
 	'ir-strict.ts': { readonly ir: Record<string, unknown> };
-	'consts.ts': { readonly TOKEN_INTERIORS: Readonly<Record<string, TokenInterior>> };
-	'reparse-hosts.ts': { readonly REPARSE_HOSTS: ReparseHosts };
 	'utils.ts': { readonly triviaFacts: TriviaFacts; readonly querySlots: QuerySlots };
 	'backend.ts': { getActiveBackend(): BackendStatusLike };
 	'portable/paths.ts': Readonly<Record<string, (node: unknown) => string | undefined>>;
@@ -35,13 +32,11 @@ export interface GrammarModules {
 
 const DECLARED_EXPORTS = {
 	'types.ts': ['TSKindId', 'KIND_NAMES', 'KIND_DISPLAY_NAMES', 'kindIdFromName'],
-	'factories/raw.ts': ['_factoryMap'],
-	'factories/records.ts': ['_factoryMap'],
+	'factories/raw.ts': [],
+	'factories/records.ts': [],
 	'factories/coerce.ts': [],
 	'wrap.ts': ['wrapNode', 'hydrate'],
 	'ir-strict.ts': ['ir'],
-	'consts.ts': ['TOKEN_INTERIORS'],
-	'reparse-hosts.ts': ['REPARSE_HOSTS'],
 	'utils.ts': ['triviaFacts', 'querySlots'],
 	'backend.ts': ['getActiveBackend'],
 	'portable/paths.ts': ['fixedText']

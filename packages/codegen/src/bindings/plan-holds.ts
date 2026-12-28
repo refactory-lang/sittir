@@ -1,5 +1,5 @@
 import { anchoredValues } from '@sittir/common/portable/utils';
-import type { QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
+import type { ItemPlace, QueryPlan, QuerySubject, SlotSubject } from '@sittir/types/query-plan';
 
 function fail(message: string): never {
 	throw new TypeError(message);
@@ -16,9 +16,9 @@ const NO_COUNT = (): never => fail('query: a count plan counts a slot\'s values,
 const NO_DELIMITERS = (): never => fail('query: a delimiter plan tests a list\'s delimiter flags, and this caller reads none');
 
 export interface PlanSubjects {
-	readonly texts: (subject: QuerySubject) => readonly string[];
+	readonly texts: (subject: QuerySubject & ItemPlace) => readonly string[];
 	readonly types?: (subject: QuerySubject) => readonly number[];
-	readonly children?: (subject: SlotSubject) => readonly PlanSubjects[];
+	readonly children?: (subject: SlotSubject & ItemPlace) => readonly PlanSubjects[];
 	readonly empty?: (subject: SlotSubject) => boolean;
 	readonly count?: (subject: SlotSubject) => number | undefined;
 	readonly delimiters?: () => readonly number[];
@@ -39,7 +39,7 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 			return empty(plan);
 		case 'count': {
 			const held = count(plan);
-			return held !== undefined && held >= plan.min;
+			return held !== undefined && held >= plan.min && (plan.below === undefined || held < plan.below);
 		}
 		case 'delimiter':
 			return delimiters().some((stamped) => (stamped & plan.delimiter) !== 0);
