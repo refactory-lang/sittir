@@ -104,7 +104,7 @@ impl<'a, T: Clone> RecordSink<'a, T> {
 
     fn kept_entry(&mut self, entry: &TriviaEntry<T>) -> Result<CompactEntry, ArenaError> {
         let value = match entry {
-            TriviaEntry::Record(record) => return Ok(CompactEntry::Record { kind: record.record.kind, at: record.record.at }),
+            TriviaEntry::Record(record) => return Ok(CompactEntry::Record { kind: record.kind, at: record.at }),
             TriviaEntry::Value(SlotValue::Node(value)) => value,
             TriviaEntry::Value(SlotValue::Coord(coordinate)) => return self.read_record(coordinate).ok_or(ArenaError::Unwritable("a coordinate in a side naming no record a read left")),
         };

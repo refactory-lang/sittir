@@ -260,11 +260,11 @@ impl<T: Clone> TriviaStore<T> {
         T: crate::trivia::FromTriviaText,
     {
         use crate::slot::SlotValue;
-        use crate::trivia::{RecordRef, RecordEntry, TriviaText};
+        use crate::trivia::{RecordRef, TriviaText};
         kept.iter()
             .map(|&entry| {
                 Ok(match entry {
-                    CompactEntry::Record { kind, at } => TriviaEntry::Record(RecordEntry { record: RecordRef { kind, at }, as_source: None }),
+                    CompactEntry::Record { kind, at } => TriviaEntry::Record(RecordRef { kind, at }),
                     CompactEntry::Layout { kind } => {
                         let member = T::from_layout(TriviaText::of(kind, "")).ok_or(ArenaError::Malformed { what: "layout member kind", word: u32::from(kind.0) })?;
                         TriviaEntry::new(SlotValue::Node(member))
@@ -905,7 +905,7 @@ mod tests {
     }
 
     fn record(at: u32) -> TriviaEntry<TriviaText> {
-        TriviaEntry::Record(crate::trivia::RecordEntry { record: crate::trivia::RecordRef { kind: HOLDER, at: crate::arena::Address(at) }, as_source: None })
+        TriviaEntry::Record(crate::trivia::RecordRef { kind: HOLDER, at: crate::arena::Address(at) })
     }
 
     #[test]
@@ -1141,18 +1141,18 @@ mod tests {
 
     #[test]
     fn a_record_a_layout_member_and_a_text_entry_read_back_as_they_were_written() {
-        use crate::trivia::{RecordRef, RecordEntry};
+        use crate::trivia::RecordRef;
         let store = Kept::of(TriviaStore::<Probe>::new());
         let (place, named) = (Place::record(built_record(&store)), built_record(&store));
         let record = RecordRef { kind: KindId(2), at: named };
-        write(&store, place, TriviaSide::Leading, &[TriviaEntry::Record(RecordEntry { record, as_source: None }), member(), text("// x")]).expect("kept");
+        write(&store, place, TriviaSide::Leading, &[TriviaEntry::Record(record), member(), text("// x")]).expect("kept");
         let kept = kept_row(&store, place, TriviaSide::Leading).expect("written");
         assert!(
             matches!(kept[..], [CompactEntry::Record { kind: KindId(2), at }, CompactEntry::Layout { kind: NEWLINE }, CompactEntry::Text { kind: KindId(1), .. }] if at == named),
             "a record by its kind and address, a member by its kind, text by its kind and its TextRef: {kept:?}"
         );
         let read = read_side(&store, place, TriviaSide::Leading);
-        assert_eq!(read, Some(vec![TriviaEntry::Record(RecordEntry { record, as_source: None }), member(), text("// x")]));
+        assert_eq!(read, Some(vec![TriviaEntry::Record(record), member(), text("// x")]));
     }
 
     #[test]
@@ -1170,7 +1170,7 @@ mod tests {
     #[test]
     fn a_coordinate_naming_a_read_s_record_is_kept_as_that_record() {
         use crate::arena::{ParsedWriter, RecordSpace};
-        use crate::trivia::{RecordRef, RecordEntry};
+        use crate::trivia::RecordRef;
         use crate::types::{NodeId, Span, TreeId};
         let store = Kept::of(TriviaStore::<Probe>::new());
         let read = ParsedWriter::new(&mut store.built_mut()).push(&[u32::from(KindId(2).0), 0]).expect("a read's record");
@@ -1178,7 +1178,7 @@ mod tests {
         coordinate.kind = Some(KindId(2));
         let place = Place::record(built_record(&store));
         write_held(&store, place, TriviaSide::Leading, &[TriviaEntry::new(SlotValue::Coord(coordinate))]).expect("kept");
-        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![TriviaEntry::Record(RecordEntry { record: RecordRef { kind: KindId(2), at: read }, as_source: None })]));
+        assert_eq!(read_side(&store, place, TriviaSide::Leading), Some(vec![TriviaEntry::Record(RecordRef { kind: KindId(2), at: read })]));
     }
 
     #[test]

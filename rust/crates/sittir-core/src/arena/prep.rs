@@ -277,24 +277,6 @@ fn source_sides<T: 'static>(prep: &RecordPrep<'_, T>, at: NodeIdOrCoordinate<'_>
     prep.sources.sides(at).and_then(|sides| sides.into_any().downcast::<NodeTrivia<T>>().ok()).map(|trivia| *trivia)
 }
 
-/// `trivia`, sides its store holds, each record a read left marked to render
-/// as its source while its node does (`SourceTable::renders_as_source`), as
-/// a read's own sides give it.
-fn read_entries<T>(prep: &RecordPrep<'_, T>, trivia: Option<NodeTrivia<T>>) -> Result<Option<NodeTrivia<T>>, ArenaError> {
-    let Some(mut trivia) = trivia else { return Ok(None) };
-    let view = prep.view(None)?;
-    for entries in [&mut trivia.leading, &mut trivia.trailing, &mut trivia.inner].into_iter().flatten() {
-        for entry in entries.iter_mut() {
-            let crate::trivia::TriviaEntry::Record(record) = entry else { continue };
-            let cell = Cell::Child { kind: record.record.kind, at: record.record.at, changed: crate::slot::ChangedEdges::default() };
-            let Some(node) = view.parsed_node(cell)? else { continue };
-            let at = node.at(None);
-            record.as_source = prep.sources.renders_as_source(at).then(crate::trivia::SourceEntry::default);
-        }
-    }
-    Ok(Some(trivia))
-}
-
 /// A record's layout, as its prepare body prepares and reads it. Each fact
 /// is read where it is kept, as a native node of the record holds it after
 /// its prepare: where it came from, from its tree; its stored slot layouts,
@@ -370,8 +352,8 @@ impl<T: Clone + crate::trivia::FromTriviaText + 'static> LayoutAt<'_, T> {
         Ok(match (self.at(prep)?, self.key.place) {
             (Some(at), PrepPlace::Stored(Place::Node(id))) if id.site().is_none() => (source_sides(prep, at), units(id)?, None),
             (Some(at), _) => (source_sides(prep, at), Vec::new(), None),
-            (None, PrepPlace::Stored(place @ Place::Node(id))) if id.site().is_none() => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, units(id)?, self.base(prep, id, &side)?),
-            (None, PrepPlace::Stored(place @ (Place::Node(_) | Place::RootLeaf))) => (read_entries(prep, self.key.stored_sides(prep, place, &side)?)?, Vec::new(), None),
+            (None, PrepPlace::Stored(place @ Place::Node(id))) if id.site().is_none() => (self.key.stored_sides(prep, place, &side)?, units(id)?, self.base(prep, id, &side)?),
+            (None, PrepPlace::Stored(place @ (Place::Node(_) | Place::RootLeaf))) => (self.key.stored_sides(prep, place, &side)?, Vec::new(), None),
             _ => return Err(malformed("record place", 0)),
         })
     }

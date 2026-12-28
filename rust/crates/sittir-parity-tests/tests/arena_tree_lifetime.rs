@@ -312,7 +312,8 @@ fn held_coordinate<G: EngineGrammar>(tree: &sittir_core::engine::ParsedTree<G>) 
 /// What a side of `records` holds of a read's comment: its record, the bytes
 /// it renders as its source, and its kind.
 fn held_record<G: sittir_core::arena::RecordGrammar>(records: &sittir_core::engine::Records<'_, G>) -> (sittir_core::arena::Address, Option<sittir_core::types::Span>, sittir_core::types::KindId) {
-    use sittir_core::trivia::{RecordEntry, TriviaEntry};
+    use sittir_core::read::SideEntry;
+    use sittir_core::trivia::TriviaEntry;
     use sittir_core::trivia_table::TriviaSide;
     let mut nodes = records.nodes();
     let mut met = Vec::new();
@@ -324,8 +325,8 @@ fn held_record<G: sittir_core::arena::RecordGrammar>(records: &sittir_core::engi
     });
     met.into_iter()
         .find_map(|index| {
-            [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].into_iter().flat_map(|side| records.side_entries(index, side, false)).find_map(|entry| match entry.into_entry() {
-                TriviaEntry::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((record.at, source.span, record.kind)),
+            [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].into_iter().flat_map(|side| records.side_entries(index, side, false)).find_map(|entry| match entry {
+                SideEntry::Source { span, entry: TriviaEntry::Record(record), .. } => Some((record.at, span, record.kind)),
                 _ => None,
             })
         })
@@ -347,15 +348,14 @@ fn a_side_holds_a_read_s_comment_by_its_record_over_the_bytes_a_tree_s_coordinat
     assert_eq!((span, Some(kind)), (Some(kept.span), kept.kind));
 }
 
-/// Each entry's record and the bytes it renders as its source; none for an
-/// entry that is no such record.
-fn entry_sources<T>(entries: &[sittir_core::trivia::TriviaEntry<T>]) -> Vec<Option<(sittir_core::arena::Address, Option<sittir_core::types::Span>)>> {
-    use sittir_core::trivia::{RecordEntry, TriviaEntry};
+/// Each entry's record; none for an entry that is no record.
+fn entry_records<T>(entries: &[sittir_core::trivia::TriviaEntry<T>]) -> Vec<Option<sittir_core::arena::Address>> {
+    use sittir_core::trivia::TriviaEntry;
     entries
         .iter()
         .map(|entry| match entry {
-            TriviaEntry::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((record.at, source.span)),
-            _ => None,
+            TriviaEntry::Record(record) => Some(record.at),
+            TriviaEntry::Value(_) => None,
         })
         .collect()
 }
@@ -386,13 +386,13 @@ fn a_read_s_record_answers_its_sides_by_its_address_as_a_built_record_does() {
                 let at = records.name_at(index).and_then(NodeId::as_record).map(Address)?;
                 [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner].into_iter().find_map(|side| {
                     let entries = records.trivia_side(index, side);
-                    (!entries.is_empty()).then(|| (at, side, entry_sources(&entries)))
+                    (!entries.is_empty()).then(|| (at, side, entry_records(&entries)))
                 })
             })
             .expect("a record whose side holds the comment")
     };
-    assert!(assigned.iter().all(Option::is_some), "the side holds the comment by its record, as its source: {assigned:?}");
-    assert_eq!(entry_sources(&side_of(at, side)), assigned);
+    assert!(assigned.iter().all(Option::is_some), "the side holds the comment by its record: {assigned:?}");
+    assert_eq!(entry_records(&side_of(at, side)), assigned);
 }
 
 #[test]

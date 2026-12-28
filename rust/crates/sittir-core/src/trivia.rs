@@ -18,7 +18,7 @@ use crate::slot::SlotValue;
 pub enum TriviaEntry<T> {
     Value(SlotValue<T>),
     #[cfg(feature = "arena")]
-    Record(RecordEntry),
+    Record(RecordRef),
 }
 
 impl<T> TriviaEntry<T> {
@@ -55,36 +55,12 @@ pub struct RecordRef {
     pub at: crate::arena::Address,
 }
 
-/// A record a side holds, of the arena the side was read from: the table a
-/// render reads through (`SourceTable::render_record_entry`) reaches it.
-#[cfg(feature = "arena")]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct RecordEntry {
-    pub record: RecordRef,
-    /// Set on a record a read left whose node renders as its source bytes.
-    pub as_source: Option<SourceEntry>,
-}
-
-/// What a record a read left renders as its own bytes with: where those stood
-/// in the source, as the live read that left it says, and the seams prepare
-/// gave it.
-#[cfg(feature = "arena")]
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-pub struct SourceEntry {
-    pub span: Option<crate::types::Span>,
-    pub edges: Option<crate::slot::CoordinateEdges>,
-}
-
 impl<T: Render + 'static> Render for TriviaEntry<T> {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         match self {
             Self::Value(value) => value.render(w),
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record, as_source: Some(source), .. }) => {
-                crate::slot::write_coordinate(crate::slot::NodeIdOrCoordinate::NodeId { id: crate::types::NodeId::record(record.at.0), edges: source.edges, changed: crate::slot::ChangedEdges::default(), facet: None }, false, w)
-            }
-            #[cfg(feature = "arena")]
-            Self::Record(entry) => w.render_record_entry(entry.record),
+            Self::Record(record) => w.render_record_entry(*record),
         }
     }
 }
@@ -191,13 +167,6 @@ impl<T: crate::prepare::Prepare> crate::prepare::Prepare for NodeTrivia<T> {
     fn prepare(&mut self, ctx: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
         let sides = self.leading.iter_mut().chain(self.trailing.iter_mut());
         for entry in sides.chain(self.inner.iter_mut()).flatten() {
-            #[cfg(feature = "arena")]
-            if let TriviaEntry::Record(RecordEntry { record, as_source: Some(source), .. }) = entry {
-                let at = crate::slot::NodeIdOrCoordinate::of(crate::types::NodeId::record(record.at.0));
-                at.resolve(ctx.sources)?;
-                source.edges = crate::prepare::coordinate_edges(at, source.edges, ctx);
-                continue;
-            }
             if let Some(value) = entry.value_mut() {
                 value.prepare(ctx)?;
             }
@@ -744,13 +713,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
             // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
             Self::Value(value) => unsafe { SlotValue::to_napi_value(env, value) },
             #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: RecordRef { kind, at }, as_source: Some(source), .. }) => {
-                use crate::boundary::{object_with_present, present};
-                // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
-                unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", source.span)?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
-            }
-            #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record: RecordRef { kind, at }, .. }) => {
+            Self::Record(RecordRef { kind, at }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
                 unsafe { object_with_present(env, &[present(env, c"$type", Some(kind.0))?, present(env, c"$record", Some(at.0))?]) }

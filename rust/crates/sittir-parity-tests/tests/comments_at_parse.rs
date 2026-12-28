@@ -99,7 +99,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             let placed: Vec<Option<Bytes>> = stored
                 .iter()
                 .filter_map(|entry| match entry {
-                    TriviaEntry::Record(entry) => Some(runs.index_of(entry.record.at).ok().map(|at| runs.kid(at)).map(|kid| (kid.start, kid.end))),
+                    TriviaEntry::Record(entry) => Some(runs.index_of(entry.at).ok().map(|at| runs.kid(at)).map(|kid| (kid.start, kid.end))),
                     TriviaEntry::Value(_) => None,
                 })
                 .collect();
@@ -325,7 +325,7 @@ fn a_placed_error_is_the_entry_a_built_side_holds_for_it() {
     let stored = engine.written().side(Place::Node(name), TriviaSide::Inner, built).expect("a placed side").expect("the root's inner side");
     assert_eq!(stored.len(), 1, "the root's inner holds the ERROR alone");
     let TriviaEntry::Record(entry) = &stored[0] else { panic!("the ERROR is named by its record, as a built side names it: {:?}", stored[0]) };
-    assert_eq!((entry.record.kind, entry.record.at), (sittir_core::types::KindId::ERROR, at), "the entry names the ERROR's own record");
+    assert_eq!((entry.kind, entry.at), (sittir_core::types::KindId::ERROR, at), "the entry names the ERROR's own record");
 }
 
 /// A source whose root is an `ERROR`, with what a parse placed on the root's

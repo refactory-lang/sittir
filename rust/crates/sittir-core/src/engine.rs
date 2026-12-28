@@ -2006,16 +2006,15 @@ impl<G: EngineGrammar, B: Backing<G>> Lookups<'_, G, B> {
     /// layout, kept only when `layout`.
     #[cfg(feature = "arena")]
     fn parse_placed(&mut self, entry: TriviaEntry<G::Trivia>, layout: bool) -> Option<SideEntry<G::Trivia>> {
-        let TriviaEntry::Record(mut record) = entry else {
+        let TriviaEntry::Record(record) = entry else {
             debug_assert!(entry.is_layout(), "a parse places records of its own read and whitespace members alone: {entry:?}");
             return layout.then_some(SideEntry::Layout(entry));
         };
-        let (kind, span) = (record.record.kind, self.read_place(record.record.at));
+        let (kind, span) = (record.kind, self.read_place(record.at));
         if kind == KindId::ERROR {
             let text = TriviaText::of_error(self.tree.source(), span?, self.tree.byte_facts());
             return Some(SideEntry::Source { kind, span, entry: TriviaEntry::new(SlotValue::Node(G::Trivia::from_text(text))) });
         }
-        record.as_source = Some(crate::trivia::SourceEntry { span, edges: None });
         Some(SideEntry::Source { kind, span, entry: TriviaEntry::Record(record) })
     }
 
