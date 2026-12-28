@@ -64,7 +64,12 @@ function throughOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: N
 
 export function heldTypesOf(holder: AssembledNode, slot: AssembledNonterminal, nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): readonly number[] {
 	const held = membershipKindsOf(valueParseKindsOf(chainStepsOf(holder, slot, nodeMap).at(-1)?.slot ?? slot), nodeMap);
-	return [...new Set(held.flatMap((kind) => findKindEntry(kindEntries, kind)?.id ?? []))].sort((a, b) => a - b);
+	const idOf = (kind: string): number => {
+		const id = findKindEntry(kindEntries, kind)?.id;
+		if (id === undefined) throw new Error(`client-utils: ${kind}, which ${holder.kind}'s slot ${slot.name} holds, has no kind id, so a condition on the slot's items cannot test it`);
+		return id;
+	};
+	return [...new Set(held.map(idOf))].sort((a, b) => a - b);
 }
 
 const withoutHeld = ({ held: _, ...slot }: QuerySlotInput): QuerySlotInput => slot;

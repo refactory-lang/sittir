@@ -238,6 +238,7 @@ function itemsMeeting(context: Context, slot: string, path: SlotPath, kind: numb
 			const plan = aboutPlanOf(condition(recorder(context, held, kinds, slot)));
 			return plan === undefined ? [] : [[held, plan] as const];
 		});
+		if (about.length === 0) refuse(`query: no kind ${slot} holds has all the slots and modifiers its condition asks one item for`);
 		const arms = mergedArms(about);
 		const of = arms.length === 1 && about.length === kinds.length ? arms[0]!.plan : anyOf(arms.map(({ kinds: types, plan }): QueryPlan => ({ op: 'and', of: [{ op: 'is', self: true, types }, plan] })));
 		return cond(heldAt(path, undefined, (subject) => ({ op: 'child', ...subject, of })));

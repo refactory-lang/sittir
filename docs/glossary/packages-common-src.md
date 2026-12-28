@@ -256,7 +256,7 @@ What a `where` callback receives: a Proxy whose members are the accessors of a k
 
 ### `packages/common/src/query.ts::itemsMeeting`
 
-What `some` of a slot records. Without a callback it is a `present` over the values the accessor returns. With one, the callback runs once for each kind the slot can hold (`querySlotKinds`), a kind the condition is not about is left out, the other plans are merged into as few arms as they allow (`mergedArms`), and one `child` step asks for an item one arm holds on. A single arm over every kind needs no kind test, since a slot number is keyed by its kind; otherwise each arm is guarded by the kinds it was recorded for, or a `not` would hold on a kind left out. A slot that holds only texts is refused, because a text has no slots.
+What `some` of a slot records. Without a callback it is a `present` over the values the accessor returns. With one, the callback runs once for each kind the slot can hold (`querySlotKinds`), a kind the condition is not about is left out, the other plans are merged into as few arms as they allow (`mergedArms`), and one `child` step asks for an item one arm holds on. A single arm over every kind needs no kind test, since a slot number is keyed by its kind; otherwise each arm is guarded by the kinds it was recorded for, or a `not` would hold on a kind left out. A slot that holds only texts is refused, because a text has no slots, and so is a condition about no kind at all, which asks one item for slots no one kind has together and could never match.
 
 ### `packages/common/src/query.ts::shapeSome`
 

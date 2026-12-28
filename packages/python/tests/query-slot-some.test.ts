@@ -53,12 +53,17 @@ describe('some item of a slot', () => {
 		expect(some((p) => p.name.eq('y').or(p.pattern.eq('y')).not())).toEqual(['typed', 'rest']);
 		expect(some((p) => p.name.eq('y').and(p.type.eq('int')).not())).toEqual(['typed', 'other']);
 		expect(some((p) => p.default.count().eq(0))).toEqual([]);
-		expect(some((p) => p.name.eq('x').and(p.pattern.eq('x')).not())).toEqual([]);
 	});
 
 	it('takes a value from outside anew for each view', () => {
 		const having = (name: string) => namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq(name))));
 		expect([having('x'), having('y')]).toEqual([['typed'], ['typed', 'other']]);
+	});
+
+	it('refuses to ask one item for slots that no one kind has together', () => {
+		expect(() => namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x').and(p.pattern.eq('x')))))).toThrow(/no kind .*parameters holds has all the slots and modifiers/);
+		expect(() => namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x').and(p.pattern.eq('x')).not())))).toThrow(/no kind .*parameters holds/);
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x').and(p.pattern.eq('x')).or(p.name.eq('y')))))).toEqual(['typed', 'other']);
 	});
 
 	it('refuses a slot no kind of item has, and a callback that records nothing', () => {

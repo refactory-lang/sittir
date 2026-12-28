@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { querySlotRows } from '../client-utils.ts';
+import { entriesOf } from './support/kind-entries.ts';
 import { assemblePredicted, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
 import { EmitHaltedError } from '../../types/diagnostics.ts';
 
@@ -18,7 +19,7 @@ describe('one emission reports every owner that breaks', () => {
 		const { nodeMap } = assemblePredicted(raw);
 		let halted: EmitHaltedError | undefined;
 		try {
-			querySlotRows(nodeMap, []);
+			querySlotRows(nodeMap, entriesOf(nodeMap));
 		} catch (error) {
 			halted = error as EmitHaltedError;
 		}

@@ -7327,7 +7327,7 @@ A slot's `through`, from `chainStepsOf`: each node's kind id and slot number, an
 
 ### `packages/codegen/src/emitters/client-utils.ts::heldTypesOf`
 
-The ids of the kinds a slot's accessor can give: those the last slot it reads through holds, a supertype or an enum as its members.
+The ids of the kinds a slot's accessor can give: those the last slot it reads through holds, a supertype or an enum as its members. Every kind an item of the slot can be has an id, since a condition on the items would otherwise never be about it, so one without stops the build.
 
 ### `packages/codegen/src/emitters/client-utils.ts::holdingBoth`
 

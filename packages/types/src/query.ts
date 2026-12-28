@@ -122,10 +122,12 @@ export interface SlotRef<F extends string = never, Item = never> extends TextRef
 	 * Holds when the slot has an item, or, given `condition`, when one item meets all of it. `p.ps.some(a).and(p.ps.some(b))` can
 	 * be met by two items; `p.ps.some((p) => a(p).and(b(p)))` asks for one that meets both.
 	 *
-	 * @param condition - Records the condition on an item. It can read a slot that any kind the item can be has. The
+	 * @param condition - Records the condition on an item. It runs once for each kind the item can be, which can be dozens, so it
+	 * must only record. It can read a slot that any kind the item can be has. The
 	 * condition is about the items that have the slots it reads: `p.name.eq('x').not()` asks for a name other than `x`, and an
 	 * item without a name doesn't meet it. An `or` is met by either side alone.
-	 * @throws When `condition` returns anything but a recorded condition, or reads a slot or a modifier no kind the slot holds has.
+	 * @throws When `condition` returns anything but a recorded condition, reads a slot or a modifier no kind the slot holds has, or
+	 * asks for slots that no one kind has together.
 	 */
 	some(condition?: (item: ItemRecorder<Item>) => Cond): Cond;
 	/**
@@ -167,7 +169,9 @@ type HoldsPresence<N, S> = S extends keyof CountedHintOf<N>
 	? true
 	: S extends keyof SlotHintsOf<N>
 		? SlotHintsOf<N>[S] extends SlotHint<infer I, boolean, boolean, unknown>
-			? IsBooleanKeyword<NonNullable<I>>
+			? IsBooleanKeyword<NonNullable<I>> extends true
+				? true
+				: false
 			: false
 		: never;
 

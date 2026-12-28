@@ -4,11 +4,12 @@ import { grammarTypeMapName } from '../engine.ts';
 import { emitFactories } from '../../__tests__/helpers/emit-factories.ts';
 import { emitWrap } from '../../__tests__/helpers/emit-wrap.ts';
 import { makeMinimalNodeMap, withGeneratedIdTables } from '../../__tests__/helpers/node-map-fixtures.ts';
+import { entriesOf } from './support/kind-entries.ts';
 
 describe('utils runtime binding emission', () => {
 	it('names the grammar type map the runtime is bound to', () => {
 		const { nodeMap } = withGeneratedIdTables(makeMinimalNodeMap);
-		expect(utilsEmitInput({ grammar: 'synth', nodeMap, kindEntries: [] }).typeMap).toBe(grammarTypeMapName('synth'));
+		expect(utilsEmitInput({ grammar: 'synth', nodeMap, kindEntries: entriesOf(nodeMap) }).typeMap).toBe(grammarTypeMapName('synth'));
 	});
 
 	it('emits factory and wrap call sites that take no engine argument', () => {
