@@ -112,6 +112,6 @@ describe('the structure table: what a built node of each kind must hold', () => 
 
 	it('carries the table into the language utils input by kind id', () => {
 		const row = { kind: 'probe', nonEmpty: [['_items', 'probe.items']] } satisfies StructureRow;
-		expect(utilsEmitInput({ grammar: 'python', nodeMap, structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
+		expect(utilsEmitInput({ grammar: 'python', nodeMap, kindEntries: [], structure: new Map([[7, row]]) }).structure).toEqual([[7, row]]);
 	});
 });

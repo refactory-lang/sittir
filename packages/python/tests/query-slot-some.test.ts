@@ -1,0 +1,66 @@
+import { describe, expect, it } from 'vitest';
+import python from '../src/index.ts';
+import { createEngine } from '@sittir/common';
+import { sharedEngine } from '@sittir/common/testing';
+
+const py = await sharedEngine(() => createEngine(python));
+const K = py.kinds;
+
+const SOURCE = [
+	'def plain(x): pass',
+	'def typed(x: int, y=1): pass',
+	'def other(y: str): pass',
+	'def rest(*x): pass',
+	'def none(): pass',
+	''
+].join('\n');
+
+const functions = () => py.parse(SOURCE).$query().$descendants.ofType(K.FunctionDefinition);
+const namesOf = (found: Iterable<{ name(): { $text(): string } }>): string[] => [...found].map((fn) => fn.name().$text());
+
+describe('some item of a slot', () => {
+	it('without a condition, holds when the slot has an item', () => {
+		expect(namesOf(functions().where((f) => f.parameters.some()))).toEqual(['plain', 'typed', 'other', 'rest']);
+		expect(namesOf(functions().where((f) => f.parameters.some().not()))).toEqual(['none']);
+	});
+
+	it('tests a slot that only some of the kinds an item can be have', () => {
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x'))))).toEqual(['typed']);
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.type.eq('str'))))).toEqual(['other']);
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.pattern.eq('x'))))).toEqual(['rest']);
+	});
+
+	it('asks one item to meet the whole condition, where two calls can be met by two items', () => {
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('y').and(p.type.eq('int')))))).toEqual([]);
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('y')).and(f.parameters.some((p) => p.type.eq('int')))))).toEqual(['typed']);
+	});
+
+	it('takes alternatives that read slots of different kinds', () => {
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x').or(p.pattern.eq('x')))))).toEqual(['typed', 'rest']);
+	});
+
+	it('steps into an item of an item', () => {
+		const calls = py.parse('f(g(a))\nf(h(a))\nf(g)\n').$query().$descendants.ofType(K.Call);
+		const found = [...calls.where((c) => c.arguments.some((list) => list.arguments.some((held) => held.callee.eq('g'))))];
+		expect(found).toHaveLength(1);
+		expect(found[0]!.$equals(calls.find()!)).toBe(true);
+	});
+
+	it('fails on an item without the slot, so `not` around the test holds there', () => {
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('x').not())))).toEqual(['plain', 'typed', 'other', 'rest']);
+		expect(namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq('y').not().and(p.type.match(/./)))))).toEqual(['typed']);
+	});
+
+	it('takes a value from outside anew for each view', () => {
+		const having = (name: string) => namesOf(functions().where((f) => f.parameters.some((p) => p.name.eq(name))));
+		expect([having('x'), having('y')]).toEqual([['typed'], ['typed', 'other']]);
+	});
+
+	it('refuses a slot no kind of item has, and a callback that records nothing', () => {
+		const unknownSlot = (f: any) => f.parameters.some((p: any) => p.callee.eq('x'));
+		const plainValue = (f: any) => f.parameters.some(() => true);
+		expect(() => functions().where(unknownSlot)).not.toThrow(/undefined/);
+		expect(() => namesOf(functions().where(unknownSlot))).toThrow(/callee is not a slot of any kind .*parameters holds/);
+		expect(() => namesOf(functions().where(plainValue))).toThrow(/recorded condition/);
+	});
+});

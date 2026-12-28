@@ -3,6 +3,7 @@ import type {
 	AnyUntypedNode,
 	QuerySlotPath,
 	QuerySlotPaths,
+	QuerySlotKinds,
 	QuerySlots,
 	StructureTable,
 	TriviaFacts
@@ -132,6 +133,199 @@ export const querySlotPaths: QuerySlotPaths = (kind, slot) => {
 			}
 		default:
 			return undefined;
+	}
+};
+
+const kinds0: readonly number[] = [44, 45, 46, 47, 50, 52, 61, 62];
+const kinds1: readonly number[] = [5];
+const kinds2: readonly number[] = [1, 11];
+const kinds3: readonly number[] = [5, 39, 40];
+const kinds4: readonly number[] = [39, 54];
+const kinds5: readonly number[] = [58];
+const kinds6: readonly number[] = [5, 40];
+const kinds7: readonly number[] = [7, 40];
+const kinds8: readonly number[] = [20, 21];
+const kinds9: readonly number[] = [4, 19];
+const kinds10: readonly number[] = [2, 3, 4];
+const kinds11: readonly number[] = [44, 45, 46, 47, 50, 52, 56, 61, 62];
+const kinds12: readonly number[] = [44, 45, 46, 47, 50, 51, 52, 57, 61, 62];
+const kinds13: readonly number[] = [5, 7];
+const kinds14: readonly number[] = [63, 64];
+const kinds15: readonly number[] = [5, 41];
+export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
+	switch (kind) {
+		case 33:
+			switch (slot) {
+				case 'definitions':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 39:
+			switch (slot) {
+				case 'name':
+					return kinds1;
+				default:
+					return [];
+			}
+		case 40:
+		case 41:
+			switch (slot) {
+				case 'stringContent':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 42:
+			switch (slot) {
+				case 'contents':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 43:
+			switch (slot) {
+				case 'elements':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 44:
+			switch (slot) {
+				case 'definitions':
+					return kinds0;
+				case 'elements':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 45:
+			switch (slot) {
+				case 'groupingGroups':
+					return kinds5;
+				case 'elements':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 46:
+			switch (slot) {
+				case 'name':
+					return kinds6;
+				case 'elements':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 47:
+			switch (slot) {
+				case 'name':
+					return kinds7;
+				case 'elements':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 50:
+			switch (slot) {
+				case 'name':
+					return kinds1;
+				case 'definition':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 51:
+			switch (slot) {
+				case 'identifier':
+					return kinds1;
+				default:
+					return [];
+			}
+		case 52:
+			switch (slot) {
+				case 'prefix':
+					return kinds8;
+				case 'name':
+					return kinds1;
+				case 'type':
+					return kinds9;
+				case 'parameters':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 54:
+			switch (slot) {
+				case 'quantifier':
+					return kinds10;
+				default:
+					return [];
+			}
+		case 56:
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 57:
+			switch (slot) {
+				case 'left':
+				case 'right':
+					return kinds12;
+				default:
+					return [];
+			}
+		case 58:
+			switch (slot) {
+				case 'groupExpression':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 61:
+			switch (slot) {
+				case 'name':
+					return kinds13;
+				case 'namedNodeGroup':
+					return kinds14;
+				case 'elements':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 62:
+			switch (slot) {
+				case 'supertype':
+					return kinds1;
+				case 'name':
+					return kinds15;
+				case 'namedNodeGroup':
+					return kinds14;
+				case 'elements':
+					return kinds4;
+				default:
+					return [];
+			}
+		case 63:
+			switch (slot) {
+				case 'namedNodeExpressions':
+					return kinds12;
+				default:
+					return [];
+			}
+		case 64:
+			switch (slot) {
+				case 'namedNodeExpressions':
+				case 'last':
+					return kinds12;
+				default:
+					return [];
+			}
+		default:
+			return [];
 	}
 };
 

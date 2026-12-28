@@ -630,7 +630,7 @@ A slot by its number in each kind that has it, keyed by stamped kind id. The num
 
 ### `packages/types/src/query.ts::SlotRefOf`
 
-The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword` or the slot counts a repeated keyword (`CountedHintOf`), else a `SlotRef`. Over a union it is the union of each member's, so a slot that is boolean in one kind and text in another has an `eq` taking `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members.
+The recorder member of one slot of a node type: a `PresenceRef` when the slot's hint takes a `BooleanKeyword` or the slot counts a repeated keyword (`CountedHintOf`), else a `SlotRef`. Over a union the kinds that hold a text share one `SlotRef` (`HoldersOf`), which takes the modifiers they all list and whose items are any of theirs. A slot that is boolean in one kind and text in another is the union of both members, so its `eq` takes `string & boolean`, which no argument satisfies: the union rule the recorder applies to slots, applied to their members. `ItemSlotRefOf`, for a slot of an item inside `some`, takes a modifier any of them lists.
 
 ### `packages/types/src/query-plan.ts::QueryPlan::delimiter`
 
@@ -2499,6 +2499,18 @@ The `queryPaths` hook, a generated `switch` on the path. `undefined` stands for 
 ### `packages/types/src/query.ts::QuerySlotPaths`
 
 The `querySlotPaths` hook, a generated `switch` on the kind and the slot's accessor. A query asks it once for each slot of a kind it meets, and no node asks it.
+
+### `packages/types/src/query.ts::QuerySlotKinds`
+
+The `querySlotKinds` hook, a generated `switch` on the kind and the slot's accessor. It gives what the accessor returns the items of, so what a slot reads through is not among them. Only the callback of a slot's `some` asks it, once per recorded condition. Two kinds that share an id get the kinds either holds.
+
+### `packages/types/src/query.ts::ItemRecorder`
+
+What the callback of a slot's `some` receives. It has every slot some kind of item has, where `Recorder` has only the shared ones, because `some` is asked of slots that hold many kinds and a kind without the slot just doesn't match.
+
+### `packages/types/src/query.ts::HoldersOf`
+
+The members of a node union that have the slot `S`, as a keyword's presence or not. A recorder member is one `SlotRef` over all of them, not a union of one per kind: a union of `some` methods could not type its callback's parameter.
 
 ### `packages/types/src/vocabulary/features/valued-blocks/statement.ts::Statement::Loop`
 

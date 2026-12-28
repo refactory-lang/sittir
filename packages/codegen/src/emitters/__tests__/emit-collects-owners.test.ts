@@ -18,7 +18,7 @@ describe('one emission reports every owner that breaks', () => {
 		const { nodeMap } = assemblePredicted(raw);
 		let halted: EmitHaltedError | undefined;
 		try {
-			querySlotRows(nodeMap);
+			querySlotRows(nodeMap, []);
 		} catch (error) {
 			halted = error as EmitHaltedError;
 		}

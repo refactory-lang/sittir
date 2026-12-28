@@ -8,7 +8,7 @@ import { makeMinimalNodeMap, withGeneratedIdTables } from '../../__tests__/helpe
 describe('utils runtime binding emission', () => {
 	it('names the grammar type map the runtime is bound to', () => {
 		const { nodeMap } = withGeneratedIdTables(makeMinimalNodeMap);
-		expect(utilsEmitInput({ grammar: 'synth', nodeMap }).typeMap).toBe(grammarTypeMapName('synth'));
+		expect(utilsEmitInput({ grammar: 'synth', nodeMap, kindEntries: [] }).typeMap).toBe(grammarTypeMapName('synth'));
 	});
 
 	it('emits factory and wrap call sites that take no engine argument', () => {

@@ -30,6 +30,14 @@ export function recorder(): unknown[] {
 		[...defs.where((c) => c.parameters.at(0).eq('self').and(c.parameters.at(-1).match(/=/)))],
 		[...defs.where((c) => c.parameters.count().gt(3).or(c.parameters.count().eq(0)))],
 		[...defs.where((c) => c.async.count().lte(0))],
+		[...defs.where((c) => c.parameters.some())],
+		[...defs.where((c) => c.parameters.some((p) => p.name.eq('x').and(p.type.match(/int/)).or(p.pattern.eq('x'))))],
+		// @ts-expect-error a slot no kind of parameter has
+		defs.where((c) => c.parameters.some((p) => p.callee.eq('x'))),
+		// @ts-expect-error a condition on an item is recorded, not a plain value
+		defs.where((c) => c.parameters.some(() => true)),
+		// @ts-expect-error a keyword has no items to test
+		defs.where((c) => c.async.some()),
 		// @ts-expect-error a count compares numbers
 		defs.where((c) => c.parameters.count().eq('2')),
 		// @ts-expect-error a count is compared, not returned

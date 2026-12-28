@@ -7319,17 +7319,25 @@ Each kind's slots, by stamped kind id: the accessor a node reads the slot throug
 
 A slot's `through`, from `chainStepsOf`: each node's kind id and slot number, and the level that holds the list. Nothing for a slot whose accessor returns what it holds. A step without a kind id or a number stops the build, since a query would otherwise test the wrong node.
 
+### `packages/codegen/src/emitters/client-utils.ts::heldTypesOf`
+
+The ids of the kinds a slot's accessor can give: those the last slot it reads through holds, a supertype or an enum as its members.
+
+### `packages/codegen/src/emitters/client-utils.ts::holdingBoth`
+
+One slot of a row for a kind id two nodes share, holding what it holds in either. A reader has only the id, so it cannot tell the two apart.
+
 ### `packages/codegen/src/emitters/client-utils.ts::RECORDER_FLAG_KEY`
 
 The member a `where` recorder tests a flag by (`common/src/query.ts::flagRef`), which no slot may be read as.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::QuerySlotInput`
 
-One slot of a kind's row of `querySlots`: the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, the spellings of a slot whose grammar spells a member more than one way, and `through`, what its accessor reads through, which the emitter writes into the `querySlotPaths` function and not into the row. The emitter writes the slot as the tuple the query reads, every place up to the last one the slot fills with an absent one as `undefined` (JSON would turn it into `null`). The language hooks carry the table to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
+One slot of a kind's row of `querySlots`: the accessor a node reads it through, its number, the keyword when the slot holds that keyword's presence, the key the node stores it under, the keyword's kind id, `blank` when the slot's blank arm reads as `null`, the spellings of a slot whose grammar spells a member more than one way, and `through`, what its accessor reads through, which the emitter writes into the `querySlotPaths` function and not into the row, and `held`, the ids of the kinds its accessor gives, which it writes into `querySlotKinds`. The emitter writes the slot as the tuple the query reads, every place up to the last one the slot fills with an absent one as `undefined` (JSON would turn it into `null`). The language hooks carry the table to the engine, where a node's query facet takes its slot names from the row of the node's kind and a `where` condition compiles each slot it reads to that slot's number.
 
 ### `packages/codegen/src/emitters/pinned/utils.ts::emitUtils`
 
-Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` as a `switch` on the kind and the slot over one constant per distinct path, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
+Writes the grammar's `utils.ts` through the pinned builders: `triviaFacts` frozen and checked with `satisfies`, `querySlots` and `structure` as frozen objects keyed by kind id, `querySlotPaths` and `querySlotKinds` as a `switch` on the kind and the slot over one constant per distinct answer, and the runtime bound to the type map and destructured as `isNode`. The language hooks carry the structure table to the engine, where `verifyStructure: 'runtime'` checks each built node against its kind's row.
 
 ### `packages/codegen/src/emitters/inputs/utils.ts::WhitespaceFactsInput`
 

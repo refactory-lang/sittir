@@ -12,7 +12,7 @@ import type { TypeScriptMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, TypescriptNode, TypescriptTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
-import { querySlots, querySlotPaths, structure, triviaFacts } from './utils.js';
+import { querySlots, querySlotPaths, querySlotKinds, structure, triviaFacts } from './utils.js';
 import { buildCommentBlock, buildCommentLine } from './factories/raw.js';
 import { coerceToCommentLine } from './factories/coerce.js';
 import { RENDER_MODULE_HASH } from './hash.js';
@@ -65,6 +65,7 @@ export const hooks: LanguageHooks<TypescriptAPI> = Object.freeze<LanguageHooks<T
 	rootKinds: Object.freeze([192]),
 	querySlots,
 	querySlotPaths,
+	querySlotKinds,
 	nativeSlots,
 	structure,
 	membership: Object.freeze({ isMember, membersOf }),

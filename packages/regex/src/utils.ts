@@ -3,6 +3,7 @@ import type {
 	AnyUntypedNode,
 	QuerySlotPath,
 	QuerySlotPaths,
+	QuerySlotKinds,
 	QuerySlots,
 	StructureTable,
 	TriviaFacts
@@ -120,6 +121,214 @@ export const querySlotPaths: QuerySlotPaths = (kind, slot) => {
 			}
 		default:
 			return undefined;
+	}
+};
+
+const kinds0: readonly number[] = [52, 53];
+const kinds1: readonly number[] = [53];
+const kinds2: readonly number[] = [78];
+const kinds3: readonly number[] = [56, 57];
+const kinds4: readonly number[] = [8, 9];
+const kinds5: readonly number[] = [20, 42, 43, 59, 61, 73, 76];
+const kinds6: readonly number[] = [60];
+const kinds7: readonly number[] = [20, 73, 76];
+const kinds8: readonly number[] = [11, 22];
+const kinds9: readonly number[] = [44];
+const kinds10: readonly number[] = [45, 80];
+const kinds11: readonly number[] = [35, 74, 81];
+const kinds12: readonly number[] = [82];
+const kinds13: readonly number[] = [39];
+const kinds14: readonly number[] = [2, 4, 5, 6, 12, 34, 42, 43, 54, 55, 58, 59, 62, 63, 64, 71, 72, 73, 76, 84, 85, 86];
+const kinds15: readonly number[] = [67, 68, 69, 70];
+const kinds16: readonly number[] = [45];
+const kinds17: readonly number[] = [79];
+const kinds18: readonly number[] = [36];
+const kinds19: readonly number[] = [75];
+const kinds20: readonly number[] = [90];
+const kinds21: readonly number[] = [66];
+export const querySlotKinds: QuerySlotKinds = (kind, slot) => {
+	switch (kind) {
+		case 51:
+			switch (slot) {
+				case 'content':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 52:
+			switch (slot) {
+				case 'terms':
+					return kinds1;
+				default:
+					return [];
+			}
+		case 53:
+			switch (slot) {
+				case 'termGroups':
+					return kinds2;
+				default:
+					return [];
+			}
+		case 55:
+			switch (slot) {
+				case 'content':
+					return kinds3;
+				default:
+					return [];
+			}
+		case 56:
+		case 57:
+			switch (slot) {
+				case 'operator':
+					return kinds4;
+				case 'pattern':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 58:
+			switch (slot) {
+				case 'classAtoms':
+					return kinds5;
+				default:
+					return [];
+			}
+		case 59:
+			switch (slot) {
+				case 'posixClassName':
+					return kinds6;
+				default:
+					return [];
+			}
+		case 61:
+			switch (slot) {
+				case 'start':
+				case 'end':
+					return kinds7;
+				default:
+					return [];
+			}
+		case 62:
+		case 64:
+			switch (slot) {
+				case 'pattern':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 63:
+			switch (slot) {
+				case 'operator':
+					return kinds8;
+				case 'groupName':
+					return kinds9;
+				case 'pattern':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 70:
+			switch (slot) {
+				case 'content':
+					return kinds10;
+				default:
+					return [];
+			}
+		case 71:
+		case 72:
+			switch (slot) {
+				case 'groupName':
+					return kinds9;
+				default:
+					return [];
+			}
+		case 73:
+			switch (slot) {
+				case 'content':
+					return kinds11;
+				default:
+					return [];
+			}
+		case 75:
+			switch (slot) {
+				case 'unicodePropertyValueExpressionGroup':
+					return kinds12;
+				case 'unicodePropertyValue':
+					return kinds13;
+				default:
+					return [];
+			}
+		case 78:
+			switch (slot) {
+				case 'content':
+					return kinds14;
+				case 'quantifier':
+					return kinds15;
+				default:
+					return [];
+			}
+		case 79:
+			switch (slot) {
+				case 'decimalDigits':
+					return kinds16;
+				default:
+					return [];
+			}
+		case 80:
+			switch (slot) {
+				case 'decimalDigits':
+					return kinds16;
+				case 'countQuantifierGroup':
+					return kinds17;
+				default:
+					return [];
+			}
+		case 81:
+			switch (slot) {
+				case 'characterClassEscapeText2':
+					return kinds18;
+				case 'unicodePropertyValueExpression':
+					return kinds19;
+				default:
+					return [];
+			}
+		case 82:
+			switch (slot) {
+				case 'unicodePropertyName':
+					return kinds20;
+				default:
+					return [];
+			}
+		case 84:
+			switch (slot) {
+				case 'enabled':
+					return kinds21;
+				case 'pattern':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 85:
+			switch (slot) {
+				case 'enabled':
+				case 'disabled':
+					return kinds21;
+				case 'pattern':
+					return kinds0;
+				default:
+					return [];
+			}
+		case 86:
+			switch (slot) {
+				case 'disabled':
+					return kinds21;
+				case 'pattern':
+					return kinds0;
+				default:
+					return [];
+			}
+		default:
+			return [];
 	}
 };
 

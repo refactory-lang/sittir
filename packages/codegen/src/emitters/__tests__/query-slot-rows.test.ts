@@ -20,8 +20,15 @@ const withSlot = (field: string) =>
 
 describe('querySlotRows', () => {
 	it('numbers each slot of a kind by its node field, and names the key the node stores it under', () => {
-		const rows = [...querySlotRows(withSlot('target')).values()];
+		const rows = [...querySlotRows(withSlot('target'), []).values()];
 		expect(rows).toEqual([[{ accessor: 'target', slot: 0, storageKey: '_target' }]]);
+	});
+
+	it('gives a slot the kinds it can hold, by their ids', () => {
+		const nodeMap = withSlot('target');
+		const id = nodeMap.nodes.get('identifier')!.kindId!;
+		const entries = [{ kind: 'identifier', id }] as unknown as Parameters<typeof querySlotRows>[1];
+		expect([...querySlotRows(nodeMap, entries).values()]).toEqual([[{ accessor: 'target', slot: 0, storageKey: '_target', held: [id] }]]);
 	});
 
 	it('refuses a repeated keyword without a kind id, which a view could not give one by one', () => {
@@ -30,10 +37,10 @@ describe('querySlotRows', () => {
 			const flat = flatten(repeated);
 			return makeNodeMapWith(new Map<string, AssembledNode>([['probe', new AssembledBranch('probe', flat, flat, { kindEntries })]]));
 		});
-		expect(() => querySlotRows(nodeMap)).toThrow(/probe's slot marks repeats "\*", which has no kind id/);
+		expect(() => querySlotRows(nodeMap, [])).toThrow(/probe's slot marks repeats "\*", which has no kind id/);
 	});
 
 	it('refuses a slot read as `is`, the name a where condition tests a modifier by', () => {
-		expect(() => querySlotRows(withSlot('is'))).toThrow(/probe's slot is is read as `is`, which a where condition reserves for modifiers/);
+		expect(() => querySlotRows(withSlot('is'), [])).toThrow(/probe's slot is is read as `is`, which a where condition reserves for modifiers/);
 	});
 });
