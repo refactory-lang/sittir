@@ -217,9 +217,14 @@ export function aStrictPathReadsTheNodesItIsGiven(): void {
 	ir.qualifiedIdentifier({ $type, name: y });
 }
 
-export function aValueTypedAnyPassesInAnyPlace(unchecked: any): void {
-	rs.build.useDeclaration({ argument: rs.build.qualifiedIdentifier({ qualifier: unchecked, name: 'Y' }) });
-	rs.build.fieldDeclaration({ name: 'a', type: rs.build.qualifiedIdentifier({ qualifier: 'x', name: unchecked }) });
-	rsStrict.build.useDeclaration({ argument: rsStrict.build.qualifiedIdentifier({ qualifier: unchecked, name: rsStrict.build.identifier('Y') }) });
-	rsStrict.build.fieldDeclaration({ name: rsStrict.build.identifier('a'), type: rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.identifier('x'), name: unchecked }) });
+export function aValueTypedAnyIsRefusedInsideAConfig(unchecked: any): void {
+	// @ts-expect-error a value typed any is refused inside a config
+	rs.build.qualifiedIdentifier({ qualifier: unchecked, name: 'Y' });
+	// @ts-expect-error a value typed any is refused inside a config
+	rs.build.qualifiedIdentifier({ qualifier: 'x', name: unchecked });
+	// @ts-expect-error a value typed any is refused inside a config
+	rsStrict.build.qualifiedIdentifier({ qualifier: unchecked, name: rsStrict.build.identifier('Y') });
+	// @ts-expect-error a value typed any is refused inside a config
+	rsStrict.build.qualifiedIdentifier({ qualifier: rsStrict.build.identifier('x'), name: unchecked });
+	rs.build.qualifiedIdentifier(unchecked);
 }

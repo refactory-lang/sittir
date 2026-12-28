@@ -92,6 +92,7 @@ function _led(text: string, builder: string): never {
 	);
 }
 
+function _each(v: unknown, one: (item: unknown, where: string) => any, where: string): never;
 function _each(v: unknown, one: (item: unknown, where: string) => any, where: string): any {
 	if (v === undefined || v === null) return [];
 	const items = Array.isArray(v) ? v : [v];
@@ -114,6 +115,7 @@ function _isOwnConfigOrRefuse(input: unknown, key: string, own: unknown): input 
 	);
 }
 
+function _number(v: number | bigint, where: string): never;
 function _number(v: number | bigint, where: string): any {
 	const text = String(v);
 	const literal0 = _lexed_integer_literal_decimal(text);
@@ -135,6 +137,7 @@ function _number(v: number | bigint, where: string): any {
 
 const _pattern_integer_literal_decimal =
 	/^(?<content>(?:[0-9][0-9_]*))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$/su;
+function _lexed_integer_literal_decimal(text: string): never;
 function _lexed_integer_literal_decimal(text: string): any {
 	const groups = _pattern_integer_literal_decimal.exec(text)?.groups;
 	return groups === undefined
@@ -144,6 +147,7 @@ function _lexed_integer_literal_decimal(text: string): any {
 
 const _pattern_integer_literal_hex =
 	/^(?<content>(?:0x[0-9a-fA-F_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$/su;
+function _lexed_integer_literal_hex(text: string): never;
 function _lexed_integer_literal_hex(text: string): any {
 	const groups = _pattern_integer_literal_hex.exec(text)?.groups;
 	return groups === undefined
@@ -153,6 +157,7 @@ function _lexed_integer_literal_hex(text: string): any {
 
 const _pattern_integer_literal_binary =
 	/^(?<content>(?:0b[01_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$/su;
+function _lexed_integer_literal_binary(text: string): never;
 function _lexed_integer_literal_binary(text: string): any {
 	const groups = _pattern_integer_literal_binary.exec(text)?.groups;
 	return groups === undefined
@@ -162,6 +167,7 @@ function _lexed_integer_literal_binary(text: string): any {
 
 const _pattern_integer_literal_octal =
 	/^(?<content>(?:0o[0-7_]+))(?<suffix>isize|usize|u128|i128|u16|i16|u32|i32|u64|i64|f32|f64|u8|i8)?$/su;
+function _lexed_integer_literal_octal(text: string): never;
 function _lexed_integer_literal_octal(text: string): any {
 	const groups = _pattern_integer_literal_octal.exec(text)?.groups;
 	return groups === undefined
@@ -171,6 +177,7 @@ function _lexed_integer_literal_octal(text: string): any {
 
 const _pattern_float_literal =
 	/^(?<content>(?:[0-9][0-9_]*(?:\.[0-9_]*(?:[eE][+-]?[0-9_]+)?|[eE][+-]?[0-9_]+)))(?<suffix>(?:[uif][0-9]+))?$/su;
+function _lexed_float_literal(text: string): never;
 function _lexed_float_literal(text: string): any {
 	const groups = _pattern_float_literal.exec(text)?.groups;
 	return groups === undefined
@@ -196,6 +203,7 @@ function _lead_block_comment(text: string): string {
 	return text;
 }
 
+function _resolve_shebang(v: unknown, where: string): never;
 function _resolve_shebang(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -218,6 +226,7 @@ function _resolve_shebang(v: unknown, where: string): any {
 	return _refuse(v, where, 'shebang');
 }
 
+function _resolve_statement(v: unknown, where: string): never;
 function _resolve_statement(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placeStatement(v);
@@ -253,6 +262,7 @@ function _resolve_statement(v: unknown, where: string): any {
 	return _refuse(v, where, '_statement');
 }
 
+function _resolve0(v: unknown, where: string): never;
 function _resolve0(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place0(v);
@@ -300,6 +310,7 @@ function _resolve0(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_token_tree_pattern(v: unknown, where: string): never;
 function _resolve_token_tree_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placeTokenTreePattern(v);
@@ -423,6 +434,7 @@ function _resolve_token_tree_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, 'token_tree_pattern');
 }
 
+function _resolve_token_tree(v: unknown, where: string): never;
 function _resolve_token_tree(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placeTokenTree(v);
@@ -546,6 +558,7 @@ function _resolve_token_tree(v: unknown, where: string): any {
 	return _refuse(v, where, 'token_tree');
 }
 
+function _resolve_metavariable(v: unknown, where: string): never;
 function _resolve_metavariable(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -567,6 +580,7 @@ function _resolve_metavariable(v: unknown, where: string): any {
 	return _refuse(v, where, 'metavariable');
 }
 
+function _resolve_fragment_specifier(v: unknown, where: string): never;
 function _resolve_fragment_specifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -580,6 +594,7 @@ function _resolve_fragment_specifier(v: unknown, where: string): any {
 	);
 }
 
+function _resolve1(v: unknown, where: string): never;
 function _resolve1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place1(v);
@@ -707,6 +722,7 @@ function _resolve1(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_token_repetition_pattern_text(v: unknown, where: string): never;
 function _resolve_token_repetition_pattern_text(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -724,6 +740,7 @@ function _resolve_token_repetition_pattern_text(v: unknown, where: string): any 
 	return _refuse(v, where, 'token_repetition_pattern_text');
 }
 
+function _resolve2(v: unknown, where: string): never;
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -743,6 +760,7 @@ function _resolve2(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "+", "*", "?"');
 }
 
+function _resolve3(v: unknown, where: string): never;
 function _resolve3(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place2(v);
@@ -866,6 +884,7 @@ function _resolve3(v: unknown, where: string): any {
 	return _refuse(v, where, 'token_tree, token_repetition, metavariable, non_special_token');
 }
 
+function _resolve4(v: unknown, where: string): never;
 function _resolve4(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1149,6 +1168,7 @@ function _resolve4(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_attribute(v: unknown, where: string): never;
 function _resolve_attribute(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place3(v);
@@ -1177,6 +1197,7 @@ function _resolve_attribute(v: unknown, where: string): any {
 	return _refuse(v, where, 'attribute');
 }
 
+function _resolve5(v: unknown, where: string): never;
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1212,6 +1233,7 @@ function _resolve5(v: unknown, where: string): any {
 	return _refuse(v, where, 'self_module, super, crate, identifier, qualified_identifier');
 }
 
+function _resolve_attribute_input(v: unknown, where: string): never;
 function _resolve_attribute_input(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1234,6 +1256,7 @@ function _resolve_attribute_input(v: unknown, where: string): any {
 	return _refuse(v, where, 'attribute_input');
 }
 
+function _resolve_extern_modifier(v: unknown, where: string): never;
 function _resolve_extern_modifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place4(v);
@@ -1255,6 +1278,7 @@ function _resolve_extern_modifier(v: unknown, where: string): any {
 	return _refuse(v, where, 'extern_modifier');
 }
 
+function _resolve_declaration_list(v: unknown, where: string): never;
 function _resolve_declaration_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1284,6 +1308,7 @@ function _resolve_declaration_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'declaration_list');
 }
 
+function _resolve_declaration_statement(v: unknown, where: string): never;
 function _resolve_declaration_statement(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1311,6 +1336,7 @@ function _resolve_declaration_statement(v: unknown, where: string): any {
 	return _refuse(v, where, '_declaration_statement');
 }
 
+function _resolve_visibility_modifier(v: unknown, where: string): never;
 function _resolve_visibility_modifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place6(v);
@@ -1338,6 +1364,7 @@ function _resolve_visibility_modifier(v: unknown, where: string): any {
 	return _refuse(v, where, 'visibility_modifier');
 }
 
+function _resolve_identifier(v: unknown, where: string): never;
 function _resolve_identifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1355,6 +1382,7 @@ function _resolve_identifier(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier');
 }
 
+function _resolve_type_parameters(v: unknown, where: string): never;
 function _resolve_type_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1380,6 +1408,7 @@ function _resolve_type_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameters');
 }
 
+function _resolve_where_clause(v: unknown, where: string): never;
 function _resolve_where_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place8(v);
@@ -1402,6 +1431,7 @@ function _resolve_where_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'where_clause');
 }
 
+function _resolve_field_declaration_list(v: unknown, where: string): never;
 function _resolve_field_declaration_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1428,6 +1458,7 @@ function _resolve_field_declaration_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'field_declaration_list');
 }
 
+function _resolve_enum_variant_list(v: unknown, where: string): never;
 function _resolve_enum_variant_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1452,6 +1483,7 @@ function _resolve_enum_variant_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'enum_variant_list');
 }
 
+function _resolve_enum_variant_list_elements(v: unknown, where: string): never;
 function _resolve_enum_variant_list_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place11(v);
@@ -1474,6 +1506,7 @@ function _resolve_enum_variant_list_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'enum_variant_list_elements');
 }
 
+function _resolve6(v: unknown, where: string): never;
 function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place12(v);
@@ -1513,6 +1546,7 @@ function _resolve6(v: unknown, where: string): any {
 	return _refuse(v, where, 'field_declaration_list, ordered_field_declaration_list');
 }
 
+function _resolve_expression(v: unknown, where: string): never;
 function _resolve_expression(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1562,6 +1596,7 @@ function _resolve_expression(v: unknown, where: string): any {
 	return _refuse(v, where, '_expression');
 }
 
+function _resolve_field_declaration_list_elements(v: unknown, where: string): never;
 function _resolve_field_declaration_list_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place13(v);
@@ -1584,6 +1619,7 @@ function _resolve_field_declaration_list_elements(v: unknown, where: string): an
 	return _refuse(v, where, 'field_declaration_list_elements');
 }
 
+function _resolve_type(v: unknown, where: string): never;
 function _resolve_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placeType(v);
@@ -1683,6 +1719,7 @@ function _resolve_type(v: unknown, where: string): any {
 	return _refuse(v, where, '_type');
 }
 
+function _resolve_ordered_field_declaration_list_elements(v: unknown, where: string): never;
 function _resolve_ordered_field_declaration_list_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place14(v);
@@ -1728,6 +1765,7 @@ function _resolve_ordered_field_declaration_list_elements(v: unknown, where: str
 	return _refuse(v, where, 'ordered_field_declaration_list_elements');
 }
 
+function _resolve7(v: unknown, where: string): never;
 function _resolve7(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1756,6 +1794,7 @@ function _resolve7(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, self');
 }
 
+function _resolve_extern_modifier1(v: unknown, where: string): never;
 function _resolve_extern_modifier1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place4(v);
@@ -1778,6 +1817,7 @@ function _resolve_extern_modifier1(v: unknown, where: string): any {
 	return _refuse(v, where, 'extern_modifier');
 }
 
+function _resolve_parameters(v: unknown, where: string): never;
 function _resolve_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1825,6 +1865,7 @@ function _resolve_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameters');
 }
 
+function _resolve_block(v: unknown, where: string): never;
 function _resolve_block(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1846,6 +1887,7 @@ function _resolve_block(v: unknown, where: string): any {
 	return _refuse(v, where, 'block');
 }
 
+function _resolve_where_predicates(v: unknown, where: string): never;
 function _resolve_where_predicates(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place16(v);
@@ -1868,6 +1910,7 @@ function _resolve_where_predicates(v: unknown, where: string): any {
 	return _refuse(v, where, 'where_predicates');
 }
 
+function _resolve8(v: unknown, where: string): never;
 function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place17(v);
@@ -1886,6 +1929,7 @@ function _resolve8(v: unknown, where: string): any {
 	return _refuse(v, where, 'impl_item_positive_clause, impl_item_negative_clause');
 }
 
+function _resolve_extension_declaration_body(v: unknown, where: string): never;
 function _resolve_extension_declaration_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1917,6 +1961,7 @@ function _resolve_extension_declaration_body(v: unknown, where: string): any {
 	return _refuse(v, where, 'extension_declaration_body');
 }
 
+function _resolve_trait_bounds(v: unknown, where: string): never;
 function _resolve_trait_bounds(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1965,6 +2010,7 @@ function _resolve_trait_bounds(v: unknown, where: string): any {
 	return _refuse(v, where, 'trait_bounds');
 }
 
+function _resolve_trait_interface_declaration_body(v: unknown, where: string): never;
 function _resolve_trait_interface_declaration_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1996,6 +2042,7 @@ function _resolve_trait_interface_declaration_body(v: unknown, where: string): a
 	return _refuse(v, where, 'trait_interface_declaration_body');
 }
 
+function _resolve9(v: unknown, where: string): never;
 function _resolve9(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2095,6 +2142,7 @@ function _resolve9(v: unknown, where: string): any {
 	return _refuse(v, where, '_type, lifetime, higher_ranked_trait_bound, removed_trait_bound');
 }
 
+function _resolve_type_parameters1(v: unknown, where: string): never;
 function _resolve_type_parameters1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2119,6 +2167,7 @@ function _resolve_type_parameters1(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameters');
 }
 
+function _resolve10(v: unknown, where: string): never;
 function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2137,6 +2186,7 @@ function _resolve10(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, generic_type, function_type_trait');
 }
 
+function _resolve11(v: unknown, where: string): never;
 function _resolve11(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2236,6 +2286,7 @@ function _resolve11(v: unknown, where: string): any {
 	return _refuse(v, where, '_type');
 }
 
+function _resolve_type_parameters_elements(v: unknown, where: string): never;
 function _resolve_type_parameters_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place21(v);
@@ -2257,6 +2308,7 @@ function _resolve_type_parameters_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameters_elements');
 }
 
+function _resolve12(v: unknown, where: string): never;
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2300,6 +2352,7 @@ function _resolve12(v: unknown, where: string): any {
 	return _refuse(v, where, 'block, identifier, _literal, negative_literal, labeled_block');
 }
 
+function _resolve_lifetime(v: unknown, where: string): never;
 function _resolve_lifetime(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place22(v);
@@ -2321,6 +2374,7 @@ function _resolve_lifetime(v: unknown, where: string): any {
 	return _refuse(v, where, 'lifetime');
 }
 
+function _resolve_pattern(v: unknown, where: string): never;
 function _resolve_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placePattern(v);
@@ -2370,6 +2424,7 @@ function _resolve_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, '_pattern');
 }
 
+function _resolve_block1(v: unknown, where: string): never;
 function _resolve_block1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2392,6 +2447,7 @@ function _resolve_block1(v: unknown, where: string): any {
 	return _refuse(v, where, 'block');
 }
 
+function _resolve13(v: unknown, where: string): never;
 function _resolve13(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place23(v);
@@ -2430,6 +2486,7 @@ function _resolve13(v: unknown, where: string): any {
 	);
 }
 
+function _resolve14(v: unknown, where: string): never;
 function _resolve14(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2465,6 +2522,7 @@ function _resolve14(v: unknown, where: string): any {
 	return _refuse(v, where, 'self_module, super, crate, identifier, qualified_identifier');
 }
 
+function _resolve_use_list(v: unknown, where: string): never;
 function _resolve_use_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2496,6 +2554,7 @@ function _resolve_use_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'use_list');
 }
 
+function _resolve_use_clauses(v: unknown, where: string): never;
 function _resolve_use_clauses(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place25(v);
@@ -2525,6 +2584,7 @@ function _resolve_use_clauses(v: unknown, where: string): any {
 	return _refuse(v, where, 'use_clauses');
 }
 
+function _resolve_use_wildcard_group(v: unknown, where: string): never;
 function _resolve_use_wildcard_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place26(v);
@@ -2554,6 +2614,7 @@ function _resolve_use_wildcard_group(v: unknown, where: string): any {
 	return _refuse(v, where, 'use_wildcard_group');
 }
 
+function _resolve15(v: unknown, where: string): never;
 function _resolve15(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place27(v);
@@ -2603,6 +2664,7 @@ function _resolve15(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameters_elements, parameters_elements_receiver');
 }
 
+function _resolve_lifetime1(v: unknown, where: string): never;
 function _resolve_lifetime1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place22(v);
@@ -2625,6 +2687,7 @@ function _resolve_lifetime1(v: unknown, where: string): any {
 	return _refuse(v, where, 'lifetime');
 }
 
+function _resolve_pattern_no_top_alt(v: unknown, where: string): never;
 function _resolve_pattern_no_top_alt(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2674,6 +2737,7 @@ function _resolve_pattern_no_top_alt(v: unknown, where: string): any {
 	return _refuse(v, where, '_pattern_no_top_alt');
 }
 
+function _resolve_string_literal(v: unknown, where: string): never;
 function _resolve_string_literal(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2696,6 +2760,7 @@ function _resolve_string_literal(v: unknown, where: string): any {
 	return _refuse(v, where, 'string_literal');
 }
 
+function _resolve16(v: unknown, where: string): never;
 function _resolve16(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2726,6 +2791,7 @@ function _resolve16(v: unknown, where: string): any {
 	return _refuse(v, where, 'crate_visibility_modifier, visibility_modifier_public');
 }
 
+function _resolve_identifier1(v: unknown, where: string): never;
 function _resolve_identifier1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2743,6 +2809,7 @@ function _resolve_identifier1(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier');
 }
 
+function _resolve_tuple_type_elements(v: unknown, where: string): never;
 function _resolve_tuple_type_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place28(v);
@@ -2787,6 +2854,7 @@ function _resolve_tuple_type_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'tuple_type_elements');
 }
 
+function _resolve17(v: unknown, where: string): never;
 function _resolve17(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2805,6 +2873,7 @@ function _resolve17(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, field_expression');
 }
 
+function _resolve_type_arguments(v: unknown, where: string): never;
 function _resolve_type_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2854,6 +2923,7 @@ function _resolve_type_arguments(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_arguments');
 }
 
+function _resolve18(v: unknown, where: string): never;
 function _resolve18(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2873,6 +2943,7 @@ function _resolve18(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier');
 }
 
+function _resolve_bounded_type_elements(v: unknown, where: string): never;
 function _resolve_bounded_type_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place30(v);
@@ -2894,6 +2965,7 @@ function _resolve_bounded_type_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'bounded_type_elements');
 }
 
+function _resolve_use_bounds_elements(v: unknown, where: string): never;
 function _resolve_use_bounds_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place31(v);
@@ -2916,6 +2988,7 @@ function _resolve_use_bounds_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'use_bounds_elements');
 }
 
+function _resolve_type_arguments_elements(v: unknown, where: string): never;
 function _resolve_type_arguments_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place32(v);
@@ -2963,6 +3036,7 @@ function _resolve_type_arguments_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_arguments_elements');
 }
 
+function _resolve_type_arguments1(v: unknown, where: string): never;
 function _resolve_type_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place29(v);
@@ -3009,6 +3083,7 @@ function _resolve_type_arguments1(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_arguments');
 }
 
+function _resolve_abstract_type_elements(v: unknown, where: string): never;
 function _resolve_abstract_type_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place33(v);
@@ -3030,6 +3105,7 @@ function _resolve_abstract_type_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'abstract_type_elements');
 }
 
+function _resolve_dynamic_type_elements(v: unknown, where: string): never;
 function _resolve_dynamic_type_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place34(v);
@@ -3051,6 +3127,7 @@ function _resolve_dynamic_type_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'dynamic_type_elements');
 }
 
+function _resolve19(v: unknown, where: string): never;
 function _resolve19(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3070,6 +3147,7 @@ function _resolve19(v: unknown, where: string): any {
 	return _refuse(v, where, 'qualified_identifier, identifier');
 }
 
+function _resolve_delim_token_tree(v: unknown, where: string): never;
 function _resolve_delim_token_tree(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placeDelimTokenTree(v);
@@ -3193,6 +3271,7 @@ function _resolve_delim_token_tree(v: unknown, where: string): any {
 	return _refuse(v, where, 'delim_token_tree');
 }
 
+function _resolve20(v: unknown, where: string): never;
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -3212,6 +3291,7 @@ function _resolve20(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "-", "*", "!"');
 }
 
+function _resolve21(v: unknown, where: string): never;
 function _resolve21(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -3265,6 +3345,7 @@ function _resolve21(v: unknown, where: string): any {
 	);
 }
 
+function _resolve22(v: unknown, where: string): never;
 function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -3298,6 +3379,7 @@ function _resolve22(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="');
 }
 
+function _resolve23(v: unknown, where: string): never;
 function _resolve23(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3351,6 +3433,7 @@ function _resolve23(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_arguments(v: unknown, where: string): never;
 function _resolve_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3383,6 +3466,7 @@ function _resolve_arguments(v: unknown, where: string): any {
 	return _refuse(v, where, 'arguments');
 }
 
+function _resolve_arguments_elements(v: unknown, where: string): never;
 function _resolve_arguments_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place36(v);
@@ -3413,6 +3497,7 @@ function _resolve_arguments_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'arguments_elements');
 }
 
+function _resolve_tuple_expression_elements(v: unknown, where: string): never;
 function _resolve_tuple_expression_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place37(v);
@@ -3442,6 +3527,7 @@ function _resolve_tuple_expression_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'tuple_expression_elements');
 }
 
+function _resolve24(v: unknown, where: string): never;
 function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3460,6 +3546,7 @@ function _resolve24(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, generic_type_with_turbofish');
 }
 
+function _resolve_field_initializer_list(v: unknown, where: string): never;
 function _resolve_field_initializer_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3486,6 +3573,7 @@ function _resolve_field_initializer_list(v: unknown, where: string): any {
 	return _refuse(v, where, 'field_initializer_list');
 }
 
+function _resolve_field_initializer_list_elements(v: unknown, where: string): never;
 function _resolve_field_initializer_list_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place39(v);
@@ -3508,6 +3596,7 @@ function _resolve_field_initializer_list_elements(v: unknown, where: string): an
 	return _refuse(v, where, 'field_initializer_list_elements');
 }
 
+function _resolve_attribute_item(v: unknown, where: string): never;
 function _resolve_attribute_item(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place40(v);
@@ -3536,6 +3625,7 @@ function _resolve_attribute_item(v: unknown, where: string): any {
 	return _refuse(v, where, 'attribute_item');
 }
 
+function _resolve25(v: unknown, where: string): never;
 function _resolve25(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3563,6 +3653,7 @@ function _resolve25(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, integer_literal');
 }
 
+function _resolve26(v: unknown, where: string): never;
 function _resolve26(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3612,6 +3703,7 @@ function _resolve26(v: unknown, where: string): any {
 	return _refuse(v, where, '_expression, let_condition, _let_chain');
 }
 
+function _resolve_else_clause(v: unknown, where: string): never;
 function _resolve_else_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place41(v);
@@ -3634,6 +3726,7 @@ function _resolve_else_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'else_clause');
 }
 
+function _resolve27(v: unknown, where: string): never;
 function _resolve27(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3683,6 +3776,7 @@ function _resolve27(v: unknown, where: string): any {
 	return _refuse(v, where, '_let_chain, let_condition, _expression');
 }
 
+function _resolve28(v: unknown, where: string): never;
 function _resolve28(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3732,6 +3826,7 @@ function _resolve28(v: unknown, where: string): any {
 	return _refuse(v, where, 'let_condition, _expression');
 }
 
+function _resolve29(v: unknown, where: string): never;
 function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3747,6 +3842,7 @@ function _resolve29(v: unknown, where: string): any {
 	return _refuse(v, where, 'block, if_expression');
 }
 
+function _resolve_match_block(v: unknown, where: string): never;
 function _resolve_match_block(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3771,6 +3867,7 @@ function _resolve_match_block(v: unknown, where: string): any {
 	return _refuse(v, where, 'match_block');
 }
 
+function _resolve_match_block_arms(v: unknown, where: string): never;
 function _resolve_match_block_arms(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place43(v);
@@ -3793,6 +3890,7 @@ function _resolve_match_block_arms(v: unknown, where: string): any {
 	return _refuse(v, where, 'match_block_arms');
 }
 
+function _resolve30(v: unknown, where: string): never;
 function _resolve30(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3808,6 +3906,7 @@ function _resolve30(v: unknown, where: string): any {
 	return _refuse(v, where, 'attribute_item, inner_attribute_item');
 }
 
+function _resolve_match_pattern(v: unknown, where: string): never;
 function _resolve_match_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place44(v);
@@ -3837,6 +3936,7 @@ function _resolve_match_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, 'match_pattern');
 }
 
+function _resolve_label(v: unknown, where: string): never;
 function _resolve_label(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place45(v);
@@ -3859,6 +3959,7 @@ function _resolve_label(v: unknown, where: string): any {
 	return _refuse(v, where, 'label');
 }
 
+function _resolve_closure_parameters_elements(v: unknown, where: string): never;
 function _resolve_closure_parameters_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place46(v);
@@ -3889,6 +3990,7 @@ function _resolve_closure_parameters_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'closure_parameters_elements');
 }
 
+function _resolve_tuple_pattern_elements(v: unknown, where: string): never;
 function _resolve_tuple_pattern_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place47(v);
@@ -3919,6 +4021,7 @@ function _resolve_tuple_pattern_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'tuple_pattern_elements');
 }
 
+function _resolve_patterns(v: unknown, where: string): never;
 function _resolve_patterns(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place48(v);
@@ -3949,6 +4052,7 @@ function _resolve_patterns(v: unknown, where: string): any {
 	return _refuse(v, where, 'patterns');
 }
 
+function _resolve_patterns1(v: unknown, where: string): never;
 function _resolve_patterns1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3982,6 +4086,7 @@ function _resolve_patterns1(v: unknown, where: string): any {
 	return _refuse(v, where, 'patterns');
 }
 
+function _resolve_struct_pattern_elements(v: unknown, where: string): never;
 function _resolve_struct_pattern_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4014,6 +4119,7 @@ function _resolve_struct_pattern_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'struct_pattern_elements');
 }
 
+function _resolve31(v: unknown, where: string): never;
 function _resolve31(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -4063,6 +4169,7 @@ function _resolve31(v: unknown, where: string): any {
 	return _refuse(v, where, '_pattern');
 }
 
+function _resolve32(v: unknown, where: string): never;
 function _resolve32(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4090,6 +4197,7 @@ function _resolve32(v: unknown, where: string): any {
 	return _refuse(v, where, 'integer_literal, float_literal');
 }
 
+function _resolve_string_open(v: unknown, where: string): never;
 function _resolve_string_open(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4107,6 +4215,7 @@ function _resolve_string_open(v: unknown, where: string): any {
 	return _refuse(v, where, 'string_open');
 }
 
+function _resolve33(v: unknown, where: string): never;
 function _resolve33(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4125,6 +4234,7 @@ function _resolve33(v: unknown, where: string): any {
 	return _refuse(v, where, 'escape_sequence, string_content');
 }
 
+function _resolve_raw_string_literal_start(v: unknown, where: string): never;
 function _resolve_raw_string_literal_start(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4146,6 +4256,7 @@ function _resolve_raw_string_literal_start(v: unknown, where: string): any {
 	return _refuse(v, where, 'raw_string_literal_start');
 }
 
+function _resolve_raw_string_literal_content(v: unknown, where: string): never;
 function _resolve_raw_string_literal_content(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4163,6 +4274,7 @@ function _resolve_raw_string_literal_content(v: unknown, where: string): any {
 	return _refuse(v, where, 'raw_string_literal_content');
 }
 
+function _resolve_raw_string_literal_end(v: unknown, where: string): never;
 function _resolve_raw_string_literal_end(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4184,6 +4296,7 @@ function _resolve_raw_string_literal_end(v: unknown, where: string): any {
 	return _refuse(v, where, 'raw_string_literal_end');
 }
 
+function _resolve34(v: unknown, where: string): never;
 function _resolve34(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4207,6 +4320,7 @@ function _resolve34(v: unknown, where: string): any {
 	);
 }
 
+function _resolve35(v: unknown, where: string): never;
 function _resolve35(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4225,6 +4339,7 @@ function _resolve35(v: unknown, where: string): any {
 	return _refuse(v, where, 'block_comment_doc_outer, block_comment_doc_inner, block_comment_regular');
 }
 
+function _resolve36(v: unknown, where: string): never;
 function _resolve36(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4235,6 +4350,7 @@ function _resolve36(v: unknown, where: string): any {
 	return _refuse(v, where, 'text');
 }
 
+function _resolve_macro_rule(v: unknown, where: string): never;
 function _resolve_macro_rule(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4256,6 +4372,7 @@ function _resolve_macro_rule(v: unknown, where: string): any {
 	return _refuse(v, where, 'macro_rule');
 }
 
+function _resolve_enum_variant(v: unknown, where: string): never;
 function _resolve_enum_variant(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place66(v);
@@ -4277,6 +4394,7 @@ function _resolve_enum_variant(v: unknown, where: string): any {
 	return _refuse(v, where, 'enum_variant');
 }
 
+function _resolve_field_declaration(v: unknown, where: string): never;
 function _resolve_field_declaration(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4298,6 +4416,7 @@ function _resolve_field_declaration(v: unknown, where: string): any {
 	return _refuse(v, where, 'field_declaration');
 }
 
+function _resolve_where_predicate(v: unknown, where: string): never;
 function _resolve_where_predicate(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4313,6 +4432,7 @@ function _resolve_where_predicate(v: unknown, where: string): any {
 	return _refuse(v, where, 'where_predicate');
 }
 
+function _resolve37(v: unknown, where: string): never;
 function _resolve37(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place74(v);
@@ -4331,6 +4451,7 @@ function _resolve37(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameter, lifetime_parameter, const_parameter');
 }
 
+function _resolve38(v: unknown, where: string): never;
 function _resolve38(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place60(v);
@@ -4433,6 +4554,7 @@ function _resolve38(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameter, variadic_parameter, _type');
 }
 
+function _resolve39(v: unknown, where: string): never;
 function _resolve39(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4452,6 +4574,7 @@ function _resolve39(v: unknown, where: string): any {
 	return _refuse(v, where, 'lifetime, identifier');
 }
 
+function _resolve40(v: unknown, where: string): never;
 function _resolve40(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place67(v);
@@ -4569,6 +4692,7 @@ function _resolve40(v: unknown, where: string): any {
 	return _refuse(v, where, '_type, type_binding, lifetime, _literal, block');
 }
 
+function _resolve41(v: unknown, where: string): never;
 function _resolve41(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place57(v);
@@ -4587,6 +4711,7 @@ function _resolve41(v: unknown, where: string): any {
 	return _refuse(v, where, 'shorthand_field_initializer, field_initializer, base_field_initializer');
 }
 
+function _resolve42(v: unknown, where: string): never;
 function _resolve42(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place58(v);
@@ -4615,6 +4740,7 @@ function _resolve42(v: unknown, where: string): any {
 	return _refuse(v, where, 'field_pattern, remaining_field_pattern');
 }
 
+function _resolve43(v: unknown, where: string): never;
 function _resolve43(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4637,6 +4763,7 @@ function _resolve43(v: unknown, where: string): any {
 	);
 }
 
+function _resolve44(v: unknown, where: string): never;
 function _resolve44(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place59(v);
@@ -4687,6 +4814,7 @@ function _resolve44(v: unknown, where: string): any {
 	return _refuse(v, where, 'closure_parameter, parameter');
 }
 
+function _resolve_label1(v: unknown, where: string): never;
 function _resolve_label1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place45(v);
@@ -4708,6 +4836,7 @@ function _resolve_label1(v: unknown, where: string): any {
 	return _refuse(v, where, 'label');
 }
 
+function _resolve45(v: unknown, where: string): never;
 function _resolve45(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -4757,6 +4886,7 @@ function _resolve45(v: unknown, where: string): any {
 	return _refuse(v, where, 'attributed_element, _expression');
 }
 
+function _resolve_closure_parameters(v: unknown, where: string): never;
 function _resolve_closure_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4789,6 +4919,7 @@ function _resolve_closure_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'closure_parameters');
 }
 
+function _resolve46(v: unknown, where: string): never;
 function _resolve46(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -4841,6 +4972,7 @@ function _resolve46(v: unknown, where: string): any {
 	return _refuse(v, where, '_expression');
 }
 
+function _resolve47(v: unknown, where: string): never;
 function _resolve47(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4859,6 +4991,7 @@ function _resolve47(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, generic_type');
 }
 
+function _resolve48(v: unknown, where: string): never;
 function _resolve48(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -4893,6 +5026,7 @@ function _resolve48(v: unknown, where: string): any {
 	return _refuse(v, where, 'self_module, super, crate, visibility_modifier_public_scope_path');
 }
 
+function _resolve_visibility_modifier_public_scope(v: unknown, where: string): never;
 function _resolve_visibility_modifier_public_scope(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place62(v);
@@ -4922,6 +5056,7 @@ function _resolve_visibility_modifier_public_scope(v: unknown, where: string): a
 	return _refuse(v, where, 'visibility_modifier_public_scope');
 }
 
+function _resolve_parameters1(v: unknown, where: string): never;
 function _resolve_parameters1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4970,6 +5105,7 @@ function _resolve_parameters1(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameters');
 }
 
+function _resolve_trait_bounds1(v: unknown, where: string): never;
 function _resolve_trait_bounds1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5017,6 +5153,7 @@ function _resolve_trait_bounds1(v: unknown, where: string): any {
 	return _refuse(v, where, 'trait_bounds');
 }
 
+function _resolve49(v: unknown, where: string): never;
 function _resolve49(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5036,6 +5173,7 @@ function _resolve49(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "..", "...", "..="');
 }
 
+function _resolve50(v: unknown, where: string): never;
 function _resolve50(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5053,6 +5191,7 @@ function _resolve50(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "..", "..="');
 }
 
+function _resolve51(v: unknown, where: string): never;
 function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5072,6 +5211,7 @@ function _resolve51(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_doc_comment(v: unknown, where: string): never;
 function _resolve_doc_comment(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5089,6 +5229,7 @@ function _resolve_doc_comment(v: unknown, where: string): any {
 	return _refuse(v, where, 'doc_comment');
 }
 
+function _resolve_block_comment_content(v: unknown, where: string): never;
 function _resolve_block_comment_content(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5106,6 +5247,7 @@ function _resolve_block_comment_content(v: unknown, where: string): any {
 	return _refuse(v, where, '_block_comment_content');
 }
 
+function _resolve52(v: unknown, where: string): never;
 function _resolve52(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place64(v);
@@ -5230,6 +5372,7 @@ function _resolve52(v: unknown, where: string): any {
 	return _refuse(v, where, 'non_special_token, delim_token_tree');
 }
 
+function _resolve_macro_rules(v: unknown, where: string): never;
 function _resolve_macro_rules(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5255,6 +5398,7 @@ function _resolve_macro_rules(v: unknown, where: string): any {
 	return _refuse(v, where, 'macro_rules');
 }
 
+function _resolve53(v: unknown, where: string): never;
 function _resolve53(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -5307,6 +5451,7 @@ function _resolve53(v: unknown, where: string): any {
 	return _refuse(v, where, '_literal_pattern, self_module, super, crate, identifier, qualified_identifier');
 }
 
+function _resolve54(v: unknown, where: string): never;
 function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5324,6 +5469,7 @@ function _resolve54(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "..=", ".."');
 }
 
+function _resolve55(v: unknown, where: string): never;
 function _resolve55(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5343,6 +5489,7 @@ function _resolve55(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "...", "..=", ".."');
 }
 
+function _resolve56(v: unknown, where: string): never;
 function _resolve56(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5358,6 +5505,7 @@ function _resolve56(v: unknown, where: string): any {
 	return _refuse(v, where, 'match_arm, last_match_arm');
 }
 
+function _resolve57(v: unknown, where: string): never;
 function _resolve57(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place68(v);
@@ -5376,6 +5524,7 @@ function _resolve57(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, generic_type, function_type_trait, bounded_type');
 }
 
+function _resolve58(v: unknown, where: string): never;
 function _resolve58(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place69(v);
@@ -5422,6 +5571,7 @@ function _resolve58(v: unknown, where: string): any {
 	return _refuse(v, where, '_pattern, range_pattern, or_pattern');
 }
 
+function _resolve_or_pattern_elements(v: unknown, where: string): never;
 function _resolve_or_pattern_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place70(v);
@@ -5451,6 +5601,7 @@ function _resolve_or_pattern_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'or_pattern_elements');
 }
 
+function _resolve_array_expression_list_elements(v: unknown, where: string): never;
 function _resolve_array_expression_list_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place72(v);
@@ -5481,6 +5632,7 @@ function _resolve_array_expression_list_elements(v: unknown, where: string): any
 	return _refuse(v, where, 'array_expression_list_elements');
 }
 
+function _resolve_ordered_field_declaration_list(v: unknown, where: string): never;
 function _resolve_ordered_field_declaration_list(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5530,6 +5682,7 @@ function _resolve_ordered_field_declaration_list(v: unknown, where: string): any
 	return _refuse(v, where, 'ordered_field_declaration_list');
 }
 
+function _resolve59(v: unknown, where: string): never;
 function _resolve59(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -5557,6 +5710,7 @@ function _resolve59(v: unknown, where: string): any {
 	return _refuse(v, where, '_declaration_statement');
 }
 
+function _resolve60(v: unknown, where: string): never;
 function _resolve60(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -5584,6 +5738,7 @@ function _resolve60(v: unknown, where: string): any {
 	return _refuse(v, where, '_declaration_statement');
 }
 
+function _resolve61(v: unknown, where: string): never;
 function _resolve61(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5599,6 +5754,7 @@ function _resolve61(v: unknown, where: string): any {
 	return _refuse(v, where, 'receiver_parameter_declaration, self_parameter');
 }
 
+function _resolve_attributed_parameter_receiver(v: unknown, where: string): never;
 function _resolve_attributed_parameter_receiver(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place75(v);
@@ -5620,6 +5776,7 @@ function _resolve_attributed_parameter_receiver(v: unknown, where: string): any 
 	return _refuse(v, where, 'attributed_parameter_receiver');
 }
 
+function _resolve_parameters_elements_receiver_group(v: unknown, where: string): never;
 function _resolve_parameters_elements_receiver_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place76(v);
@@ -5666,6 +5823,7 @@ function _resolve_parameters_elements_receiver_group(v: unknown, where: string):
 	return _refuse(v, where, 'parameters_elements_receiver_group');
 }
 
+function _resolve_parameters_elements(v: unknown, where: string): never;
 function _resolve_parameters_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place71(v);
@@ -5712,6 +5870,7 @@ function _resolve_parameters_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'parameters_elements');
 }
 
+function _resolve62(v: unknown, where: string): never;
 function _resolve62(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place77(v);
@@ -5839,6 +5998,7 @@ function _resolve62(v: unknown, where: string): any {
 	);
 }
 
+function _resolve63(v: unknown, where: string): never;
 function _resolve63(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -5877,6 +6037,7 @@ function _resolve63(v: unknown, where: string): any {
 	);
 }
 
+function _resolve64(v: unknown, where: string): never;
 function _resolve64(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -5911,6 +6072,13 @@ function _tagged0(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged0(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Shebang:
@@ -5918,6 +6086,13 @@ function _tagged0(
 	}
 }
 
+function _tagged1(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged1(
 	v: {
 		readonly $type?: unknown;
@@ -5983,6 +6158,13 @@ function _tagged1(
 	}
 }
 
+function _tagged2(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged2(
 	v: {
 		readonly $type?: unknown;
@@ -6118,6 +6300,13 @@ function _tagged3(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged3(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -6173,6 +6362,13 @@ function _tagged3(
 	}
 }
 
+function _tagged4(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged4(
 	v: {
 		readonly $type?: unknown;
@@ -6238,6 +6434,13 @@ function _tagged5(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged5(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Metavariable:
@@ -6251,6 +6454,13 @@ function _tagged6(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged6(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.TokenRepetitionPatternText:
@@ -6258,6 +6468,13 @@ function _tagged6(
 	}
 }
 
+function _tagged7(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged7(
 	v: {
 		readonly $type?: unknown;
@@ -6311,6 +6528,13 @@ function _tagged8(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged8(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -6334,6 +6558,13 @@ function _tagged9(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged9(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -6349,6 +6580,7 @@ function _tagged9(
 	}
 }
 
+function _tagged10(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged10(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AttributeInput:
@@ -6356,6 +6588,7 @@ function _tagged10(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged11(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged11(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ExternModifier:
@@ -6371,6 +6604,13 @@ function _tagged12(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged12(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.DeclarationList:
@@ -6380,6 +6620,13 @@ function _tagged12(
 	}
 }
 
+function _tagged13(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged13(
 	v: {
 		readonly $type?: unknown;
@@ -6447,6 +6694,13 @@ function _tagged14(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged14(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.VisibilityModifier:
@@ -6456,6 +6710,13 @@ function _tagged14(
 	}
 }
 
+function _tagged15(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged15(
 	v: {
 		readonly $type?: unknown;
@@ -6475,6 +6736,13 @@ function _tagged16(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged16(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.TypeParameters:
@@ -6484,6 +6752,7 @@ function _tagged16(
 	}
 }
 
+function _tagged17(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged17(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.WhereClause:
@@ -6493,6 +6762,7 @@ function _tagged17(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged18(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged18(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.FieldDeclarationList:
@@ -6508,6 +6778,13 @@ function _tagged19(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged19(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.EnumVariantList:
@@ -6517,6 +6794,13 @@ function _tagged19(
 	}
 }
 
+function _tagged20(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged20(
 	v: {
 		readonly $type?: unknown;
@@ -6540,6 +6824,13 @@ function _tagged21(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged21(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.FieldDeclarationList:
@@ -6555,6 +6846,13 @@ function _tagged21(
 	}
 }
 
+function _tagged22(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged22(
 	v: {
 		readonly $type?: unknown;
@@ -6682,6 +6980,7 @@ function _tagged22(
 	}
 }
 
+function _tagged23(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged23(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.FieldDeclaration:
@@ -6693,6 +6992,13 @@ function _tagged23(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged24(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged24(
 	v: {
 		readonly $type?: unknown;
@@ -6712,6 +7018,13 @@ function _tagged24(
 	}
 }
 
+function _tagged25(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged25(
 	v: {
 		readonly $type?: unknown;
@@ -6771,6 +7084,13 @@ function _tagged26(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged26(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -6786,6 +7106,13 @@ function _tagged27(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged27(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Parameters:
@@ -6795,6 +7122,7 @@ function _tagged27(
 	}
 }
 
+function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.Block:
@@ -6802,6 +7130,7 @@ function _tagged28(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged29(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged29(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.WherePredicates:
@@ -6811,6 +7140,13 @@ function _tagged29(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged30(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged30(
 	v: {
 		readonly $type?: unknown;
@@ -6838,6 +7174,13 @@ function _tagged31(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged31(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.ExtensionDeclarationBody:
@@ -6847,6 +7190,13 @@ function _tagged31(
 	}
 }
 
+function _tagged32(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged32(
 	v: {
 		readonly $type?: unknown;
@@ -6902,6 +7252,13 @@ function _tagged33(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged33(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.TraitInterfaceDeclarationBody:
@@ -6911,6 +7268,13 @@ function _tagged33(
 	}
 }
 
+function _tagged34(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged34(
 	v: {
 		readonly $type?: unknown;
@@ -6936,6 +7300,13 @@ function _tagged35(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged35(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.FunctionTypeTrait:
@@ -6945,6 +7316,13 @@ function _tagged35(
 	}
 }
 
+function _tagged36(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged36(
 	v: {
 		readonly $type?: unknown;
@@ -6988,6 +7366,13 @@ function _tagged37(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged37(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.TypeParametersElements:
@@ -6999,6 +7384,13 @@ function _tagged37(
 	}
 }
 
+function _tagged38(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged38(
 	v: {
 		readonly $type?: unknown;
@@ -7050,6 +7442,13 @@ function _tagged39(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged39(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -7065,6 +7464,13 @@ function _tagged40(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged40(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.RemainingFieldPattern:
@@ -7074,6 +7480,13 @@ function _tagged40(
 	}
 }
 
+function _tagged41(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged41(
 	v: {
 		readonly $type?: unknown;
@@ -7103,6 +7516,13 @@ function _tagged42(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged42(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -7118,6 +7538,13 @@ function _tagged42(
 	}
 }
 
+function _tagged43(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged43(
 	v: {
 		readonly $type?: unknown;
@@ -7155,6 +7582,13 @@ function _tagged44(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged44(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -7172,6 +7606,13 @@ function _tagged44(
 	}
 }
 
+function _tagged45(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged45(
 	v: {
 		readonly $type?: unknown;
@@ -7199,6 +7640,13 @@ function _tagged46(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged46(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.RangePatternUpperBounded:
@@ -7212,6 +7660,7 @@ function _tagged46(
 	}
 }
 
+function _tagged47(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged47(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.StringLiteral:
@@ -7219,6 +7668,13 @@ function _tagged47(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged48(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged48(
 	v: {
 		readonly $type?: unknown;
@@ -7240,6 +7696,13 @@ function _tagged49(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged49(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -7247,6 +7710,13 @@ function _tagged49(
 	}
 }
 
+function _tagged50(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged50(
 	v: {
 		readonly $type?: unknown;
@@ -7304,6 +7774,13 @@ function _tagged51(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged51(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.FieldExpression:
@@ -7313,6 +7790,13 @@ function _tagged51(
 	}
 }
 
+function _tagged52(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged52(
 	v: {
 		readonly $type?: unknown;
@@ -7334,6 +7818,13 @@ function _tagged53(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged53(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -7343,6 +7834,13 @@ function _tagged53(
 	}
 }
 
+function _tagged54(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged54(
 	v: {
 		readonly $type?: unknown;
@@ -7378,6 +7876,13 @@ function _tagged55(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged55(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.UseBoundsElements:
@@ -7387,6 +7892,13 @@ function _tagged55(
 	}
 }
 
+function _tagged56(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged56(
 	v: {
 		readonly $type?: unknown;
@@ -7478,6 +7990,13 @@ function _tagged57(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged57(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.HigherRankedTraitBound:
@@ -7507,6 +8026,13 @@ function _tagged58(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged58(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.HigherRankedTraitBound:
@@ -7530,6 +8056,13 @@ function _tagged58(
 	}
 }
 
+function _tagged59(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged59(
 	v: {
 		readonly $type?: unknown;
@@ -7585,6 +8118,13 @@ function _tagged59(
 	}
 }
 
+function _tagged60(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged60(
 	v: {
 		readonly $type?: unknown;
@@ -7710,6 +8250,13 @@ function _tagged61(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged61(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Arguments:
@@ -7719,6 +8266,13 @@ function _tagged61(
 	}
 }
 
+function _tagged62(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged62(
 	v: {
 		readonly $type?: unknown;
@@ -7856,6 +8410,13 @@ function _tagged63(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged63(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -7987,6 +8548,13 @@ function _tagged64(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged64(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.GenericTypeWithTurbofish:
@@ -7996,6 +8564,13 @@ function _tagged64(
 	}
 }
 
+function _tagged65(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged65(
 	v: {
 		readonly $type?: unknown;
@@ -8017,6 +8592,13 @@ function _tagged66(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged66(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.FieldInitializerListElements:
@@ -8032,6 +8614,13 @@ function _tagged67(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged67(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.AttributeItem:
@@ -8041,6 +8630,13 @@ function _tagged67(
 	}
 }
 
+function _tagged68(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged68(
 	v: {
 		readonly $type?: unknown;
@@ -8076,6 +8672,13 @@ function _tagged69(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged69(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.LetChain:
@@ -8087,6 +8690,7 @@ function _tagged69(
 	}
 }
 
+function _tagged70(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged70(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.ElseClause:
@@ -8102,6 +8706,13 @@ function _tagged71(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged71(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.LetCondition:
@@ -8111,6 +8722,7 @@ function _tagged71(
 	}
 }
 
+function _tagged72(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged72(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.IfExpression:
@@ -8120,6 +8732,7 @@ function _tagged72(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged73(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged73(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.MatchBlock:
@@ -8129,6 +8742,7 @@ function _tagged73(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged74(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged74(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.MatchBlockArms:
@@ -8138,6 +8752,7 @@ function _tagged74(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged75(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged75(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AttributeItem:
@@ -8147,6 +8762,13 @@ function _tagged75(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged76(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged76(
 	v: {
 		readonly $type?: unknown;
@@ -8172,6 +8794,13 @@ function _tagged77(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged77(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -8187,6 +8816,13 @@ function _tagged78(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged78(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.ClosureParametersElements:
@@ -8196,6 +8832,13 @@ function _tagged78(
 	}
 }
 
+function _tagged79(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged79(
 	v: {
 		readonly $type?: unknown;
@@ -8221,6 +8864,13 @@ function _tagged80(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged80(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Patterns:
@@ -8240,6 +8890,13 @@ function _tagged81(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged81(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.StructPatternElements:
@@ -8249,6 +8906,13 @@ function _tagged81(
 	}
 }
 
+function _tagged82(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged82(
 	v: {
 		readonly $type?: unknown;
@@ -8326,6 +8990,13 @@ function _tagged83(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged83(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.IntegerLiteralDecimal:
@@ -8357,6 +9028,13 @@ function _tagged84(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged84(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.StringOpen:
@@ -8364,6 +9042,13 @@ function _tagged84(
 	}
 }
 
+function _tagged85(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged85(
 	v: {
 		readonly $type?: unknown;
@@ -8391,6 +9076,7 @@ function _tagged85(
 	}
 }
 
+function _tagged86(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged86(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.RawStringLiteralStart:
@@ -8404,6 +9090,13 @@ function _tagged87(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged87(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.RawStringLiteralContent:
@@ -8411,6 +9104,7 @@ function _tagged87(
 	}
 }
 
+function _tagged88(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged88(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.RawStringLiteralEnd:
@@ -8418,6 +9112,13 @@ function _tagged88(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged89(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged89(
 	v: {
 		readonly $type?: unknown;
@@ -8443,6 +9144,13 @@ function _tagged90(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged90(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.BlockCommentDocOuter:
@@ -8454,6 +9162,7 @@ function _tagged90(
 	}
 }
 
+function _tagged91(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged91(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.MacroRule:
@@ -8461,6 +9170,13 @@ function _tagged91(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged92(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged92(
 	v: {
 		readonly $type?: unknown;
@@ -8476,6 +9192,7 @@ function _tagged92(
 	}
 }
 
+function _tagged93(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged93(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.FieldDeclaration:
@@ -8483,6 +9200,7 @@ function _tagged93(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged94(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged94(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.WherePredicateLifetime:
@@ -8492,6 +9210,13 @@ function _tagged94(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
+function _tagged95(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged95(
 	v: {
 		readonly $type?: unknown;
@@ -8517,6 +9242,13 @@ function _tagged96(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged96(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.VariadicParameter:
@@ -8534,6 +9266,13 @@ function _tagged97(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged97(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -8543,6 +9282,13 @@ function _tagged97(
 	}
 }
 
+function _tagged98(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged98(
 	v: {
 		readonly $type?: unknown;
@@ -8612,6 +9358,13 @@ function _tagged99(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged99(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -8625,6 +9378,13 @@ function _tagged99(
 	}
 }
 
+function _tagged100(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged100(
 	v: {
 		readonly $type?: unknown;
@@ -8650,6 +9410,13 @@ function _tagged101(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged101(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.HigherRankedTraitBound:
@@ -8667,6 +9434,13 @@ function _tagged101(
 	}
 }
 
+function _tagged102(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged102(
 	v: {
 		readonly $type?: unknown;
@@ -8754,6 +9528,13 @@ function _tagged103(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged103(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.AttributedElement:
@@ -8763,6 +9544,13 @@ function _tagged103(
 	}
 }
 
+function _tagged104(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged104(
 	v: {
 		readonly $type?: unknown;
@@ -8784,6 +9572,13 @@ function _tagged105(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged105(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.GenericType:
@@ -8793,6 +9588,13 @@ function _tagged105(
 	}
 }
 
+function _tagged106(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged106(
 	v: {
 		readonly $type?: unknown;
@@ -8818,6 +9620,13 @@ function _tagged107(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged107(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.VisibilityModifierPublicScope:
@@ -8833,6 +9642,13 @@ function _tagged108(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged108(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Parameters:
@@ -8842,6 +9658,7 @@ function _tagged108(
 	}
 }
 
+function _tagged109(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged109(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.MatchExpression:
@@ -8875,6 +9692,13 @@ function _tagged110(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged110(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.DocComment:
@@ -8888,6 +9712,13 @@ function _tagged111(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged111(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.BlockCommentContent:
@@ -8895,6 +9726,7 @@ function _tagged111(
 	}
 }
 
+function _tagged112(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged112(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.MacroRule:
@@ -8904,6 +9736,13 @@ function _tagged112(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
+function _tagged113(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged113(
 	v: {
 		readonly $type?: unknown;
@@ -8953,6 +9792,7 @@ function _tagged113(
 	}
 }
 
+function _tagged114(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged114(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.LastMatchArm:
@@ -8970,6 +9810,13 @@ function _tagged115(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged115(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.BoundedType:
@@ -8981,6 +9828,13 @@ function _tagged115(
 	}
 }
 
+function _tagged116(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged116(
 	v: {
 		readonly $type?: unknown;
@@ -9068,6 +9922,13 @@ function _tagged117(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged117(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -9141,6 +10002,13 @@ function _tagged117(
 	}
 }
 
+function _tagged118(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged118(
 	v: {
 		readonly $type?: unknown;
@@ -9278,6 +10146,13 @@ function _tagged119(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged119(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.OrderedFieldDeclarationList:
@@ -9287,6 +10162,13 @@ function _tagged119(
 	}
 }
 
+function _tagged120(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged120(
 	v: {
 		readonly $type?: unknown;
@@ -9354,6 +10236,13 @@ function _tagged121(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged121(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.EmptyStatement:
@@ -9409,6 +10298,7 @@ function _tagged121(
 	}
 }
 
+function _tagged122(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged122(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.SelfParameter:
@@ -9418,6 +10308,7 @@ function _tagged122(v: { readonly $type?: unknown; readonly text?: unknown }): a
 	}
 }
 
+function _tagged123(v: { readonly $type?: unknown; readonly text?: unknown }): never;
 function _tagged123(v: { readonly $type?: unknown; readonly text?: unknown }): any {
 	switch (v.$type) {
 		case TSKindId.AttributedParameterReceiver:
@@ -9433,6 +10324,13 @@ function _tagged124(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged124(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.ParametersElementsReceiverGroup:
@@ -9442,6 +10340,13 @@ function _tagged124(
 	}
 }
 
+function _tagged125(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged125(
 	v: {
 		readonly $type?: unknown;
@@ -9505,6 +10410,13 @@ function _tagged126(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged126(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.TokenRepetition:
@@ -9514,6 +10426,13 @@ function _tagged126(
 	}
 }
 
+function _tagged127(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged127(
 	v: {
 		readonly $type?: unknown;
@@ -9539,6 +10458,13 @@ function _tagged128(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged128(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.Identifier:
@@ -9548,6 +10474,7 @@ function _tagged128(
 	}
 }
 
+function _item_enum_variant_list_elements(v: unknown, where: string): never;
 function _item_enum_variant_list_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.AttributedEnumVariant)) return v;
 	if (_isConfig(v)) {
@@ -9558,6 +10485,7 @@ function _item_enum_variant_list_elements(v: unknown, where: string): any {
 	return _resolve_enum_variant(v, where);
 }
 
+function _item_field_declaration_list_elements(v: unknown, where: string): never;
 function _item_field_declaration_list_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.AttributedFieldDeclaration)) return v;
 	if (_isConfig(v)) {
@@ -9568,6 +10496,7 @@ function _item_field_declaration_list_elements(v: unknown, where: string): any {
 	return _resolve_field_declaration(v, where);
 }
 
+function _item_ordered_field_declaration_list_elements(v: unknown, where: string): never;
 function _item_ordered_field_declaration_list_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.AttributedOrderedField)) return v;
 	if (_isConfig(v)) {
@@ -9578,6 +10507,7 @@ function _item_ordered_field_declaration_list_elements(v: unknown, where: string
 	return _resolve_type(v, where);
 }
 
+function _item_type_parameters_elements(v: unknown, where: string): never;
 function _item_type_parameters_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.AttributedTypeParameter)) return v;
 	if (_isConfig(v)) {
@@ -9588,6 +10518,7 @@ function _item_type_parameters_elements(v: unknown, where: string): any {
 	return _resolve37(v, where);
 }
 
+function _item_parameters_elements(v: unknown, where: string): never;
 function _item_parameters_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.AttributedParameter)) return v;
 	if (_isConfig(v)) {
@@ -9598,6 +10529,7 @@ function _item_parameters_elements(v: unknown, where: string): any {
 	return _resolve38(v, where);
 }
 
+function _item_type_arguments_elements(v: unknown, where: string): never;
 function _item_type_arguments_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.TypeArgument)) return v;
 	if (_isConfig(v)) {
@@ -9607,6 +10539,7 @@ function _item_type_arguments_elements(v: unknown, where: string): any {
 	return _resolve40(v, where);
 }
 
+function _item_arguments_elements(v: unknown, where: string): never;
 function _item_arguments_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.Argument)) return v;
 	if (_isConfig(v)) {
@@ -9651,7 +10584,7 @@ export function coerceToSourceFile(input?: T.SourceFile.Loose): ReturnType<typeo
 	currentHandle()?.admit?.(TSKindId.SourceFile, [input], undefined, true);
 	return F.buildSourceFile({
 		shebang: _resolve_shebang(input?.shebang, 'SourceFile.shebang'),
-		statements: listStorage<any>(_each(input?.statements, _resolve_statement, 'SourceFile.statements'))
+		statements: listStorage<never>(_each(input?.statements, _resolve_statement, 'SourceFile.statements'))
 	});
 }
 
@@ -9862,7 +10795,7 @@ export function coerceToForeignModItem(input?: T.ForeignModItem.Loose): ReturnTy
 		externModifier: _resolve_extern_modifier(input?.externModifier, 'ForeignModItem.externModifier'),
 		body:
 			Array.isArray(input?.body) && input?.body.length > 0
-				? coerceToDeclarationList(...(input?.body as unknown as Parameters<typeof coerceToDeclarationList>))
+				? (coerceToDeclarationList(...(input?.body as unknown as Parameters<typeof coerceToDeclarationList>)) as never)
 				: _resolve_declaration_list(input?.body, 'ForeignModItem.body')
 	});
 }
@@ -9885,7 +10818,7 @@ export function coerceToDeclarationList(
 		);
 	const _elems = restItems(input);
 	return F.buildDeclarationList(
-		...listStorage<any>(_each(_elems, _resolve_declaration_statement, 'DeclarationList.declarations'))
+		...listStorage<never>(_each(_elems, _resolve_declaration_statement, 'DeclarationList.declarations'))
 	);
 }
 
@@ -9904,20 +10837,20 @@ export function coerceToUnionItem(input: T.UnionItem.Loose): ReturnType<typeof F
 		name: _resolve_identifier(input.name, 'UnionItem.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'UnionItem.typeParameters'),
 		whereClause: _resolve_where_clause(input.whereClause, 'UnionItem.whereClause'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? F.buildFieldDeclarationList(
+				? (F.buildFieldDeclarationList(
 						coerceToFieldDeclarationListElements(
 							...(input.body as unknown as Parameters<typeof coerceToFieldDeclarationListElements>)
 						)
-					)
+					) as never)
 				: _resolve_field_declaration_list(input.body, 'UnionItem.body')
 	});
 }
@@ -9937,20 +10870,20 @@ export function coerceToEnumItem(input: T.EnumItem.Loose): ReturnType<typeof F.b
 		name: _resolve_identifier(input.name, 'EnumItem.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'EnumItem.typeParameters'),
 		whereClause: _resolve_where_clause(input.whereClause, 'EnumItem.whereClause'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? F.buildEnumVariantList(
+				? (F.buildEnumVariantList(
 						coerceToEnumVariantListElements(
 							...(input.body as unknown as Parameters<typeof coerceToEnumVariantListElements>)
 						)
-					)
+					) as never)
 				: _resolve_enum_variant_list(input.body, 'EnumItem.body')
 	});
 }
@@ -10174,11 +11107,11 @@ export function coerceToTypeItem(input: T.TypeItem.Loose): ReturnType<typeof F.b
 		name: _resolve_identifier(input.name, 'TypeItem.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'TypeItem.typeParameters'),
 		whereClause: _resolve_where_clause(input.whereClause, 'TypeItem.whereClause'),
 		value: _resolve_type(input.value, 'TypeItem.value'),
@@ -10206,19 +11139,19 @@ export function coerceToFunctionItem(input: T.FunctionItem.Loose): ReturnType<ty
 		name: _resolve_identifier(input.name, 'FunctionItem.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'FunctionItem.typeParameters'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
-				? F.buildParameters(
+				? (F.buildParameters(
 						coerceToParametersElements(
 							...(input.parameters as unknown as Parameters<typeof coerceToParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_parameters(input.parameters, 'FunctionItem.parameters'),
 		returnType: _resolve_type(input.returnType, 'FunctionItem.returnType'),
 		whereClause: _resolve_where_clause(input.whereClause, 'FunctionItem.whereClause'),
@@ -10252,19 +11185,19 @@ export function coerceToFunctionSignatureItem(
 		name: _resolve_identifier(input.name, 'FunctionSignatureItem.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'FunctionSignatureItem.typeParameters'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
-				? F.buildParameters(
+				? (F.buildParameters(
 						coerceToParametersElements(
 							...(input.parameters as unknown as Parameters<typeof coerceToParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_parameters(input.parameters, 'FunctionSignatureItem.parameters'),
 		returnType: _resolve_type(input.returnType, 'FunctionSignatureItem.returnType'),
 		whereClause: _resolve_where_clause(input.whereClause, 'FunctionSignatureItem.whereClause')
@@ -10311,20 +11244,20 @@ export function coerceToImplItem(input: T.ImplItem.Loose): ReturnType<typeof F.b
 		unsafe: typeof input.unsafe === 'string' ? true : input.unsafe,
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'ImplItem.typeParameters'),
 		trait: _resolve8(input.trait, 'ImplItem.trait'),
 		type: _resolve_type(input.type, 'ImplItem.type'),
 		whereClause: _resolve_where_clause(input.whereClause, 'ImplItem.whereClause'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? coerceToExtensionDeclarationBody(
+				? (coerceToExtensionDeclarationBody(
 						...(input.body as unknown as Parameters<typeof coerceToExtensionDeclarationBody>)
-					)
+					) as never)
 				: _resolve_extension_declaration_body(input.body, 'ImplItem.body')
 	});
 }
@@ -10345,22 +11278,22 @@ export function coerceToTraitItem(input: T.TraitItem.Loose): ReturnType<typeof F
 		name: _resolve_identifier(input.name, 'TraitItem.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'TraitItem.typeParameters'),
 		bounds:
 			Array.isArray(input.bounds) && input.bounds.length > 0
-				? coerceToTraitBounds(...(input.bounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(input.bounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds(input.bounds, 'TraitItem.bounds'),
 		whereClause: _resolve_where_clause(input.whereClause, 'TraitItem.whereClause'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? coerceToTraitInterfaceDeclarationBody(
+				? (coerceToTraitInterfaceDeclarationBody(
 						...(input.body as unknown as Parameters<typeof coerceToTraitInterfaceDeclarationBody>)
-					)
+					) as never)
 				: _resolve_trait_interface_declaration_body(input.body, 'TraitItem.body')
 	});
 }
@@ -10381,15 +11314,15 @@ export function coerceToAssociatedType(input: T.AssociatedType.Loose): ReturnTyp
 		name: _resolve_identifier(_cfg.name, 'AssociatedType.name'),
 		typeParameters:
 			Array.isArray(_cfg.typeParameters) && _cfg.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(_cfg.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(_cfg.typeParameters, 'AssociatedType.typeParameters'),
 		bounds:
 			Array.isArray(_cfg.bounds) && _cfg.bounds.length > 0
-				? coerceToTraitBounds(...(_cfg.bounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(_cfg.bounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds(_cfg.bounds, 'AssociatedType.bounds'),
 		whereClause: _resolve_where_clause(_cfg.whereClause, 'AssociatedType.whereClause')
 	});
@@ -10408,7 +11341,7 @@ export function coerceToTraitBounds(...input: T.TraitBounds.LooseArgs): ReturnTy
 			...configArguments(input[0], 'bounds')
 		);
 	const _elems = restItems(input);
-	return F.buildTraitBounds(...listStorage<any>(_each(_elems, _resolve9, 'TraitBounds.bounds')));
+	return F.buildTraitBounds(...listStorage<never>(_each(_elems, _resolve9, 'TraitBounds.bounds')));
 }
 
 export function coerceToHigherRankedTraitBound<const I extends T.HigherRankedTraitBound.Loose>(
@@ -10426,11 +11359,11 @@ export function coerceToHigherRankedTraitBound(
 	return F.buildHigherRankedTraitBound({
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters1(input.typeParameters, 'HigherRankedTraitBound.typeParameters'),
 		type: _resolve10(input.type, 'HigherRankedTraitBound.type')
 	});
@@ -10517,7 +11450,7 @@ export function coerceToTypeParameter(input: T.TypeParameter.Loose): ReturnType<
 		name: _resolve_identifier(_cfg.name, 'TypeParameter.name'),
 		bounds:
 			Array.isArray(_cfg.bounds) && _cfg.bounds.length > 0
-				? coerceToTraitBounds(...(_cfg.bounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(_cfg.bounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds(_cfg.bounds, 'TypeParameter.bounds'),
 		default: _resolve_type(_cfg.default, 'TypeParameter.default')
 	});
@@ -10541,7 +11474,7 @@ export function coerceToLifetimeParameter(
 		name: _resolve_lifetime(_cfg.name, 'LifetimeParameter.name'),
 		bounds:
 			Array.isArray(_cfg.bounds) && _cfg.bounds.length > 0
-				? coerceToTraitBounds(...(_cfg.bounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(_cfg.bounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds(_cfg.bounds, 'LifetimeParameter.bounds')
 	});
 }
@@ -10602,7 +11535,9 @@ export function coerceToScopedUseList(input?: T.ScopedUseList.Loose): ReturnType
 		path: _resolve14(_cfg?.path, 'ScopedUseList.path'),
 		list:
 			Array.isArray(_cfg?.list) && _cfg?.list.length > 0
-				? F.buildUseList(coerceToUseClauses(...(_cfg?.list as unknown as Parameters<typeof coerceToUseClauses>)))
+				? (F.buildUseList(
+						coerceToUseClauses(...(_cfg?.list as unknown as Parameters<typeof coerceToUseClauses>))
+					) as never)
 				: _resolve_use_list(_cfg?.list, 'ScopedUseList.list')
 	});
 }
@@ -10877,11 +11812,11 @@ export function coerceToGenericFunction(input: T.GenericFunction.Loose): ReturnT
 		function: _resolve17(input.function, 'GenericFunction.function'),
 		typeArguments:
 			Array.isArray(input.typeArguments) && input.typeArguments.length > 0
-				? F.buildTypeArguments(
+				? (F.buildTypeArguments(
 						coerceToTypeArgumentsElements(
 							...(input.typeArguments as unknown as Parameters<typeof coerceToTypeArgumentsElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_arguments(input.typeArguments, 'GenericFunction.typeArguments')
 	});
 }
@@ -10900,11 +11835,11 @@ export function coerceToGenericType(input: T.GenericType.Loose): ReturnType<type
 		type: _resolve18(input.type, 'GenericType.type'),
 		typeArguments:
 			Array.isArray(input.typeArguments) && input.typeArguments.length > 0
-				? F.buildTypeArguments(
+				? (F.buildTypeArguments(
 						coerceToTypeArgumentsElements(
 							...(input.typeArguments as unknown as Parameters<typeof coerceToTypeArgumentsElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_arguments(input.typeArguments, 'GenericType.typeArguments')
 	});
 }
@@ -10925,11 +11860,11 @@ export function coerceToGenericTypeWithTurbofish(
 		type: _resolve18(input.type, 'GenericTypeWithTurbofish.type'),
 		typeArguments:
 			Array.isArray(input.typeArguments) && input.typeArguments.length > 0
-				? F.buildTypeArguments(
+				? (F.buildTypeArguments(
 						coerceToTypeArgumentsElements(
 							...(input.typeArguments as unknown as Parameters<typeof coerceToTypeArgumentsElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_arguments(input.typeArguments, 'GenericTypeWithTurbofish.typeArguments')
 	});
 }
@@ -11289,9 +12224,9 @@ export function coerceToCallExpression(input: T.CallExpression.Loose): ReturnTyp
 		function: _resolve23(input.function, 'CallExpression.function'),
 		arguments:
 			Array.isArray(input.arguments) && input.arguments.length > 0
-				? F.buildArguments(
+				? (F.buildArguments(
 						coerceToArgumentsElements(...(input.arguments as unknown as Parameters<typeof coerceToArgumentsElements>))
-					)
+					) as never)
 				: _resolve_arguments(input.arguments, 'CallExpression.arguments')
 	});
 }
@@ -11396,11 +12331,11 @@ export function coerceToStructExpression(input: T.StructExpression.Loose): Retur
 		type: _resolve24(input.type, 'StructExpression.type'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? F.buildFieldInitializerList(
+				? (F.buildFieldInitializerList(
 						coerceToFieldInitializerListElements(
 							...(input.body as unknown as Parameters<typeof coerceToFieldInitializerListElements>)
 						)
-					)
+					) as never)
 				: _resolve_field_initializer_list(input.body, 'StructExpression.body')
 	});
 }
@@ -11542,7 +12477,7 @@ export function coerceToLetChain(input: T.LetChain.Loose): ReturnType<typeof F.b
 	currentHandle()?.admit?.(TSKindId.LetChain, [_cfg], undefined, true);
 	return F.buildLetChain({
 		left: _resolve27(_cfg.left, 'LetChain.left'),
-		rights: listStorage<any>(_each(_cfg.rights, _resolve28, 'LetChain.rights'))
+		rights: listStorage<never>(_each(_cfg.rights, _resolve28, 'LetChain.rights'))
 	});
 }
 
@@ -11576,9 +12511,9 @@ export function coerceToMatchExpression(input: T.MatchExpression.Loose): ReturnT
 		subject: _resolve_expression(input.subject, 'MatchExpression.subject'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? F.buildMatchBlock(
+				? (F.buildMatchBlock(
 						coerceToMatchBlockArms(...(input.body as unknown as Parameters<typeof coerceToMatchBlockArms>))
-					)
+					) as never)
 				: _resolve_match_block(input.body, 'MatchExpression.body')
 	});
 }
@@ -11975,7 +12910,7 @@ export function coerceToBlock(input?: T.Block.Loose): ReturnType<typeof F.buildB
 	}
 	currentHandle()?.admit?.(TSKindId.Block, [input], undefined, true);
 	return F.buildBlock({
-		statements: listStorage<any>(_each(input?.statements, _resolve_statement, 'Block.statements')),
+		statements: listStorage<never>(_each(input?.statements, _resolve_statement, 'Block.statements')),
 		trailingExpression: _resolve_expression(input?.trailingExpression, 'Block.trailingExpression')
 	});
 }
@@ -11994,11 +12929,11 @@ export function coerceToGenericPattern(input: T.GenericPattern.Loose): ReturnTyp
 		type: _resolve18(input.type, 'GenericPattern.type'),
 		typeArguments:
 			Array.isArray(input.typeArguments) && input.typeArguments.length > 0
-				? F.buildTypeArguments(
+				? (F.buildTypeArguments(
 						coerceToTypeArgumentsElements(
 							...(input.typeArguments as unknown as Parameters<typeof coerceToTypeArgumentsElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_arguments(input.typeArguments, 'GenericPattern.typeArguments')
 	});
 }
@@ -12080,7 +13015,7 @@ export function coerceToTupleStructPattern(
 		type: _resolve24(_cfg.type, 'TupleStructPattern.type'),
 		arguments:
 			Array.isArray(_cfg.arguments) && _cfg.arguments.length > 0
-				? coerceToPatterns(...(_cfg.arguments as unknown as Parameters<typeof coerceToPatterns>))
+				? (coerceToPatterns(...(_cfg.arguments as unknown as Parameters<typeof coerceToPatterns>)) as never)
 				: _resolve_patterns1(_cfg.arguments, 'TupleStructPattern.arguments')
 	});
 }
@@ -12100,7 +13035,9 @@ export function coerceToStructPattern(input: T.StructPattern.Loose): ReturnType<
 		type: _resolve24(_cfg.type, 'StructPattern.type'),
 		fields:
 			Array.isArray(_cfg.fields) && _cfg.fields.length > 0
-				? coerceToStructPatternElements(...(_cfg.fields as unknown as Parameters<typeof coerceToStructPatternElements>))
+				? (coerceToStructPatternElements(
+						...(_cfg.fields as unknown as Parameters<typeof coerceToStructPatternElements>)
+					) as never)
 				: _resolve_struct_pattern_elements(_cfg.fields, 'StructPattern.fields')
 	});
 }
@@ -13026,7 +13963,7 @@ export function coerceToOrPatternElements(
 		);
 	const _elems = restItems(input);
 	return F.buildOrPatternElements(
-		...listStorage<any>(_each(_elems, _resolve_pattern_no_top_alt, 'OrPatternElements.items'))
+		...listStorage<never>(_each(_elems, _resolve_pattern_no_top_alt, 'OrPatternElements.items'))
 	);
 }
 
@@ -13745,11 +14682,11 @@ export function coerceToClosureExpressionBlock(
 		move: typeof input?.move === 'string' ? true : input?.move,
 		parameters:
 			Array.isArray(input?.parameters) && input?.parameters.length > 0
-				? F.buildClosureParameters(
+				? (F.buildClosureParameters(
 						coerceToClosureParametersElements(
 							...(input?.parameters as unknown as Parameters<typeof coerceToClosureParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_closure_parameters(input?.parameters, 'ClosureExpressionBlock.parameters'),
 		returnType: _resolve_type(input?.returnType, 'ClosureExpressionBlock.returnType'),
 		body: _resolve_block(input?.body, 'ClosureExpressionBlock.body') ?? F.buildBlock()
@@ -13774,11 +14711,11 @@ export function coerceToClosureExpressionExpr(
 		move: typeof input.move === 'string' ? true : input.move,
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
-				? F.buildClosureParameters(
+				? (F.buildClosureParameters(
 						coerceToClosureParametersElements(
 							...(input.parameters as unknown as Parameters<typeof coerceToClosureParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_closure_parameters(input.parameters, 'ClosureExpressionExpr.parameters'),
 		body: _resolve46(input.body, 'ClosureExpressionExpr.body')
 	});
@@ -13994,11 +14931,11 @@ export function coerceToFunctionTypeTrait(
 		trait: _resolve18(input.trait, 'FunctionTypeTrait.trait'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
-				? F.buildParameters(
+				? (F.buildParameters(
 						coerceToParametersElements(
 							...(input.parameters as unknown as Parameters<typeof coerceToParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_parameters1(
 						taggedContent(input.parameters, 'elements', TSKindId.Parameters, TSKindId.ParametersElements),
 						'FunctionTypeTrait.parameters'
@@ -14026,21 +14963,21 @@ export function coerceToFunctionTypePointer(
 	return F.buildFunctionTypePointer({
 		typeParameters:
 			Array.isArray(_cfg?.typeParameters) && _cfg?.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(_cfg?.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(_cfg?.typeParameters, 'FunctionTypePointer.typeParameters'),
 		unsafe: typeof _cfg?.unsafe === 'string' ? true : _cfg?.unsafe,
 		extern: _resolve_extern_modifier1(_cfg?.extern, 'FunctionTypePointer.extern'),
 		parameters:
 			Array.isArray(_cfg?.parameters) && _cfg?.parameters.length > 0
-				? F.buildParameters(
+				? (F.buildParameters(
 						coerceToParametersElements(
 							...(_cfg?.parameters as unknown as Parameters<typeof coerceToParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_parameters1(
 						taggedContent(_cfg?.parameters, 'elements', TSKindId.Parameters, TSKindId.ParametersElements),
 						'FunctionTypePointer.parameters'
@@ -14065,7 +15002,7 @@ export function coerceToWherePredicateLifetime(
 		bounded: _resolve_lifetime(input.bounded, 'WherePredicateLifetime.bounded'),
 		bounds:
 			Array.isArray(input.bounds) && input.bounds.length > 0
-				? coerceToTraitBounds(...(input.bounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(input.bounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds1(input.bounds, 'WherePredicateLifetime.bounds')
 	});
 }
@@ -14085,16 +15022,16 @@ export function coerceToWherePredicateTypeBound(
 	return F.buildWherePredicateTypeBound({
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'WherePredicateTypeBound.typeParameters'),
 		bounded: _resolve_type(input.bounded, 'WherePredicateTypeBound.bounded'),
 		bounds:
 			Array.isArray(input.bounds) && input.bounds.length > 0
-				? coerceToTraitBounds(...(input.bounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(input.bounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds1(input.bounds, 'WherePredicateTypeBound.bounds')
 	});
 }
@@ -14132,7 +15069,7 @@ export function coerceToModItemInline(input: T.ModItemInline.Loose): ReturnType<
 		name: _resolve_identifier(input.name, 'ModItemInline.name'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? coerceToDeclarationList(...(input.body as unknown as Parameters<typeof coerceToDeclarationList>))
+				? (coerceToDeclarationList(...(input.body as unknown as Parameters<typeof coerceToDeclarationList>)) as never)
 				: _resolve_declaration_list(input.body, 'ModItemInline.body')
 	});
 }
@@ -14489,7 +15426,7 @@ export function coerceToDelimTokenTreeParen(
 			coerceToDelimTokenTreeParen as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeParen>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildDelimTokenTreeParen(...listStorage<any>(_each(_elems, _resolve52, 'DelimTokenTreeParen.tokens')));
+	return F.buildDelimTokenTreeParen(...listStorage<never>(_each(_elems, _resolve52, 'DelimTokenTreeParen.tokens')));
 }
 
 export function coerceToDelimTokenTreeBracket(): T.EmptyDelimTokenTreeBracket;
@@ -14507,7 +15444,7 @@ export function coerceToDelimTokenTreeBracket(
 			coerceToDelimTokenTreeBracket as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeBracket>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildDelimTokenTreeBracket(...listStorage<any>(_each(_elems, _resolve52, 'DelimTokenTreeBracket.tokens')));
+	return F.buildDelimTokenTreeBracket(...listStorage<never>(_each(_elems, _resolve52, 'DelimTokenTreeBracket.tokens')));
 }
 
 export function coerceToDelimTokenTreeBrace(): T.EmptyDelimTokenTreeBrace;
@@ -14525,7 +15462,7 @@ export function coerceToDelimTokenTreeBrace(
 			coerceToDelimTokenTreeBrace as (...args: readonly unknown[]) => ReturnType<typeof F.buildDelimTokenTreeBrace>
 		)(...configArguments(input[0], 'tokens'));
 	const _elems = restItems(input);
-	return F.buildDelimTokenTreeBrace(...listStorage<any>(_each(_elems, _resolve52, 'DelimTokenTreeBrace.tokens')));
+	return F.buildDelimTokenTreeBrace(...listStorage<never>(_each(_elems, _resolve52, 'DelimTokenTreeBrace.tokens')));
 }
 
 export function coerceToFieldPatternShorthand<const I extends T.FieldPatternShorthand.Loose>(
@@ -14589,7 +15526,7 @@ export function coerceToMacroDefinitionParen(
 		name: _resolve_identifier(_cfg.name, 'MacroDefinitionParen.name'),
 		macroRules:
 			Array.isArray(_cfg.macroRules) && _cfg.macroRules.length > 0
-				? coerceToMacroRules(...(_cfg.macroRules as unknown as Parameters<typeof coerceToMacroRules>))
+				? (coerceToMacroRules(...(_cfg.macroRules as unknown as Parameters<typeof coerceToMacroRules>)) as never)
 				: _resolve_macro_rules(_cfg.macroRules, 'MacroDefinitionParen.macroRules')
 	});
 }
@@ -14612,7 +15549,7 @@ export function coerceToMacroDefinitionBracket(
 		name: _resolve_identifier(_cfg.name, 'MacroDefinitionBracket.name'),
 		macroRules:
 			Array.isArray(_cfg.macroRules) && _cfg.macroRules.length > 0
-				? coerceToMacroRules(...(_cfg.macroRules as unknown as Parameters<typeof coerceToMacroRules>))
+				? (coerceToMacroRules(...(_cfg.macroRules as unknown as Parameters<typeof coerceToMacroRules>)) as never)
 				: _resolve_macro_rules(_cfg.macroRules, 'MacroDefinitionBracket.macroRules')
 	});
 }
@@ -14635,7 +15572,7 @@ export function coerceToMacroDefinitionBrace(
 		name: _resolve_identifier(_cfg.name, 'MacroDefinitionBrace.name'),
 		macroRules:
 			Array.isArray(_cfg.macroRules) && _cfg.macroRules.length > 0
-				? coerceToMacroRules(...(_cfg.macroRules as unknown as Parameters<typeof coerceToMacroRules>))
+				? (coerceToMacroRules(...(_cfg.macroRules as unknown as Parameters<typeof coerceToMacroRules>)) as never)
 				: _resolve_macro_rules(_cfg.macroRules, 'MacroDefinitionBrace.macroRules')
 	});
 }
@@ -14806,7 +15743,7 @@ export function coerceToTypeArgument(input: T.TypeArgument.Loose): ReturnType<ty
 		content: _resolve40(_cfg.content, 'TypeArgument.content'),
 		traitBounds:
 			Array.isArray(_cfg.traitBounds) && _cfg.traitBounds.length > 0
-				? coerceToTraitBounds(...(_cfg.traitBounds as unknown as Parameters<typeof coerceToTraitBounds>))
+				? (coerceToTraitBounds(...(_cfg.traitBounds as unknown as Parameters<typeof coerceToTraitBounds>)) as never)
 				: _resolve_trait_bounds(_cfg.traitBounds, 'TypeArgument.traitBounds')
 	});
 }
@@ -15038,20 +15975,20 @@ export function coerceToStructItemNamed(input: T.StructItemNamed.Loose): ReturnT
 		name: _resolve_identifier(input.name, 'StructItemNamed.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'StructItemNamed.typeParameters'),
 		whereClause: _resolve_where_clause(input.whereClause, 'StructItemNamed.whereClause'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? F.buildFieldDeclarationList(
+				? (F.buildFieldDeclarationList(
 						coerceToFieldDeclarationListElements(
 							...(input.body as unknown as Parameters<typeof coerceToFieldDeclarationListElements>)
 						)
-					)
+					) as never)
 				: _resolve_field_declaration_list(input.body, 'StructItemNamed.body')
 	});
 }
@@ -15071,19 +16008,19 @@ export function coerceToStructItemTuple(input: T.StructItemTuple.Loose): ReturnT
 		name: _resolve_identifier(input.name, 'StructItemTuple.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'StructItemTuple.typeParameters'),
 		body:
 			Array.isArray(input.body) && input.body.length > 0
-				? F.buildOrderedFieldDeclarationList(
+				? (F.buildOrderedFieldDeclarationList(
 						coerceToOrderedFieldDeclarationListElements(
 							...(input.body as unknown as Parameters<typeof coerceToOrderedFieldDeclarationListElements>)
 						)
-					)
+					) as never)
 				: _resolve_ordered_field_declaration_list(input.body, 'StructItemTuple.body'),
 		whereClause: _resolve_where_clause(input.whereClause, 'StructItemTuple.whereClause')
 	});
@@ -15106,11 +16043,11 @@ export function coerceToStructItemUnit(input: T.StructItemUnit.Loose): ReturnTyp
 		name: _resolve_identifier(_cfg.name, 'StructItemUnit.name'),
 		typeParameters:
 			Array.isArray(_cfg.typeParameters) && _cfg.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(_cfg.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(_cfg.typeParameters, 'StructItemUnit.typeParameters'),
 		whereClause: _resolve_where_clause(_cfg.whereClause, 'StructItemUnit.whereClause')
 	});
@@ -15284,7 +16221,7 @@ export function coerceToTraitInterfaceDeclarationBody(
 		)(...configArguments(input[0], 'declarations'));
 	const _elems = restItems(input);
 	return F.buildTraitInterfaceDeclarationBody(
-		...listStorage<any>(_each(_elems, _resolve59, 'TraitInterfaceDeclarationBody.declarations'))
+		...listStorage<never>(_each(_elems, _resolve59, 'TraitInterfaceDeclarationBody.declarations'))
 	);
 }
 
@@ -15308,7 +16245,7 @@ export function coerceToExtensionDeclarationBody(
 		)(...configArguments(input[0], 'declarations'));
 	const _elems = restItems(input);
 	return F.buildExtensionDeclarationBody(
-		...listStorage<any>(_each(_elems, _resolve60, 'ExtensionDeclarationBody.declarations'))
+		...listStorage<never>(_each(_elems, _resolve60, 'ExtensionDeclarationBody.declarations'))
 	);
 }
 
@@ -15594,19 +16531,19 @@ export function coerceToMethodDeclaration(
 		name: _resolve_identifier(input.name, 'MethodDeclaration.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'MethodDeclaration.typeParameters'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
-				? F.buildParameters(
+				? (F.buildParameters(
 						coerceToParametersElements(
 							...(input.parameters as unknown as Parameters<typeof coerceToParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_parameters(input.parameters, 'MethodDeclaration.parameters'),
 		returnType: _resolve_type(input.returnType, 'MethodDeclaration.returnType'),
 		whereClause: _resolve_where_clause(input.whereClause, 'MethodDeclaration.whereClause'),
@@ -15640,19 +16577,19 @@ export function coerceToSignatureMethodDeclaration(
 		name: _resolve_identifier(input.name, 'SignatureMethodDeclaration.name'),
 		typeParameters:
 			Array.isArray(input.typeParameters) && input.typeParameters.length > 0
-				? F.buildTypeParameters(
+				? (F.buildTypeParameters(
 						coerceToTypeParametersElements(
 							...(input.typeParameters as unknown as Parameters<typeof coerceToTypeParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_type_parameters(input.typeParameters, 'SignatureMethodDeclaration.typeParameters'),
 		parameters:
 			Array.isArray(input.parameters) && input.parameters.length > 0
-				? F.buildParameters(
+				? (F.buildParameters(
 						coerceToParametersElements(
 							...(input.parameters as unknown as Parameters<typeof coerceToParametersElements>)
 						)
-					)
+					) as never)
 				: _resolve_parameters(input.parameters, 'SignatureMethodDeclaration.parameters'),
 		returnType: _resolve_type(input.returnType, 'SignatureMethodDeclaration.returnType'),
 		whereClause: _resolve_where_clause(input.whereClause, 'SignatureMethodDeclaration.whereClause')

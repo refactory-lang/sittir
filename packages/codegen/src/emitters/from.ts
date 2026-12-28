@@ -959,7 +959,7 @@ function slotValue(value: string, slot: AssembledNonterminal, owner: string, fun
 	const where = asciiJson(`${owner}.${slot.propertyName}`);
 	if (!many) return `${name}(${value}, ${where})`;
 	const each = `_each(${value}, ${name}, ${where})`;
-	return absent === 'undefined' ? `listStorage<any>(${each})` : each;
+	return absent === 'undefined' ? `listStorage<never>(${each})` : each;
 }
 
 export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChildForFrom>, slot: AssembledNonterminal, value: string, kindEntries: readonly KindEnumEntry[], functions: SlotFunctions): string {
@@ -974,7 +974,7 @@ export function slotFromInput(owner: FormChildForFrom | AssembledAlias<FormChild
 		const givenWhole = nestsInArray(listed.kind, nodeMap) && !holdsOwnKind(listed.kind, nodeMap);
 		const given = givenWhole ? `${value} as unknown as Parameters<typeof ${list}>[0]` : `...(${value} as unknown as Parameters<typeof ${list}>)`;
 		const items = listed.wrappers.reduceRight((inner, wrapper) => `F.${wrapper.rawFactoryName}(${inner})`, `${list}(${given})`);
-		return orDefault(`(Array.isArray(${value}) && ${value}.length > 0 ? ${items} : ${body})`);
+		return orDefault(`(Array.isArray(${value}) && ${value}.length > 0 ? (${items} as never) : ${body})`);
 	}
 	const shape = needsNonEmptyHoist(slot, nodeMap) ? undefined : numericSlotShape(slot);
 	return orDefault(shape === undefined ? body : `(${numberInputTest(value)} ? numberText(${numberTextArgs(shape)}, ${value}) : ${body})`);

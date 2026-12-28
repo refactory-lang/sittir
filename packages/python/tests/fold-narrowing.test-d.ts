@@ -269,8 +269,11 @@ export function aListGivenWhatIsNoItemIsNotSaidToBuildItsKind(
 	const gapFirst: T.BareTuplePattern.Bound = ir.bareTuplePattern(maybe, 'b');
 	// @ts-expect-error an unchecked argument doesn't hide the tuple beside it
 	const hidden: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked, tuple);
+	// @ts-expect-error a value typed any is refused in an argument list
 	const alone: T.BareTuplePattern.Bound = ir.bareTuplePattern(unchecked);
+	// @ts-expect-error a value typed any is refused in an argument list
 	const beside: T.BareTuplePattern.Bound = ir.bareTuplePattern('a', unchecked);
+	// @ts-expect-error a value typed any is refused in an argument list
 	const listed: T.BareTuplePattern.Bound = ir.bareTuplePattern([unchecked]);
 	void [first, last, config, absent, listedAbsent, gap, gapFirst, hidden, alone, beside, listed];
 }
@@ -310,20 +313,25 @@ export function aCasePatternStillRefusesItsWildcardAsAName(
 	rest.$with.pattern(ir.identifier('a'));
 }
 
-export function aValueTypedAnyPassesInAnyPlace(unchecked: any, more: any[]): void {
+export function aValueTypedAnyIsRefusedInsideAConfigAndInAList(unchecked: any, more: any[]): void {
 	const ir = py.build;
 	const strict = pyStrict.build;
 	const targets: T.ForInClause.LooseConfig['target'][] = [
+		// @ts-expect-error a value typed any is refused in an argument list
 		ir.bareTuplePattern('a', unchecked),
+		// @ts-expect-error a value typed any is refused in an argument list
 		ir.bareTuplePattern(unchecked, 'a'),
+		// @ts-expect-error a value typed any is refused in an argument list
 		ir.bareTuplePattern('a', ...more),
+		// @ts-expect-error a value typed any is refused in an argument list
 		ir.bareTuplePattern(['a', unchecked]),
 		strict.bareTuplePattern(unchecked)
 	];
-	const [parameter, caseItem] = [ir.spreadPattern({ pattern: unchecked }), ir.spreadPattern({ pattern: unchecked })];
-	ir.typedParameter({ name: parameter, type: 'int' });
+	// @ts-expect-error a value typed any is refused inside a config
+	ir.spreadPattern({ pattern: unchecked });
+	ir.spreadPattern(unchecked);
+	// @ts-expect-error a builder whose whole argument is typed any returns any, which is refused inside a config
 	ir.typedParameter({ name: ir.spreadPattern(unchecked), type: 'int' });
-	ir.caseListPattern(caseItem);
 	strict.typedParameter({ name: strict.spreadPattern(unchecked), type: strict.identifier('int') });
 	strict.caseListPattern(strict.spreadPattern(unchecked));
 	void targets;

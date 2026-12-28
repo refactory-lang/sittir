@@ -494,7 +494,9 @@ export type DirectValue<V> = V extends string | number | bigint | boolean | Node
 type IsOneOf<V, U> = true extends (U extends unknown ? IsExactly<V, U> : never) ? true : false;
 
 type Refusals<V, Declared, Signed extends boolean, Depth extends readonly 0[] = [], Path extends string = ''> = 0 extends 1 & V
-	? never
+	? Path extends ''
+		? 'a value typed any'
+		: `a value typed any: ${Path}`
 	: IsExactly<V, Declared> extends true
 		? never
 		: V extends unknown
@@ -742,9 +744,12 @@ type ItemOf<D, I> = D extends readonly unknown[] ? (I extends keyof D ? D[I] : D
  *   naming each refusal: `an untyped node has no language`, `an unknown key: <path>`,
  *   `a negative number is a unary minus applied to a positive literal: <path>`,
  *   `'<text>' is a word this slot refuses: <path>` for a leaf whose literal text its position's {@link RefusesWords}
- *   holds, or `an input nested too deep to check: <path>`.
+ *   holds, `a value typed any: <path>` for one inside a config or an argument list, or
+ *   `an input nested too deep to check: <path>`. A whole value typed `any` is not refused.
  */
-export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = [Refusals<V, Declared, Signed>] extends [never]
+export type RefuseUndeclared<V, Declared = never, Signed extends boolean = false> = 0 extends 1 & V
+	? unknown
+	: [Refusals<V, Declared, Signed>] extends [never]
 	? unknown
 	: { readonly refused: Refusals<V, Declared, Signed> };
 

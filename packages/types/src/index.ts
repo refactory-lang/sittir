@@ -254,7 +254,9 @@ export type ArgsOf<F> = F extends {
 			| UnlessRestated<MutableRest<H>, MutableRest<I>>
 			| MutableRest<I>
 		>
-	: never;
+	: F extends (...args: infer Last extends readonly unknown[]) => unknown
+		? MutableRest<Last>
+		: never;
 
 
 type AnyBuilderFn = (...args: never[]) => unknown;

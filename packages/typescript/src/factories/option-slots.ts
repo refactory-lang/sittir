@@ -176,6 +176,13 @@ function _tagged0(
 		readonly text?: unknown;
 	},
 	where: string
+): never;
+function _tagged0(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
 ): any {
 	switch (v.$type) {
 		case TSKindId.AutomaticSemicolon:
@@ -183,6 +190,13 @@ function _tagged0(
 	}
 }
 
+function _tagged1(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged1(
 	v: {
 		readonly $type?: unknown;
@@ -198,6 +212,13 @@ function _tagged1(
 	}
 }
 
+function _tagged2(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): never;
 function _tagged2(
 	v: {
 		readonly $type?: unknown;

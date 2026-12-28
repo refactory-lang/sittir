@@ -8806,6 +8806,8 @@ One list of refused words: each word with the reason it is refused.
 
 Writes a loose-builder module through the pinned TypeScript builders. Each `CoerceItem` becomes a declaration. A slot's function is one `switch` over `typeof v`; types with the same statements share a case, and a type nothing takes falls through to the refusal at the end.
 
+A function whose result fills a slot is declared twice: a signature that returns `never`, which callers see, over a body that returns `any`. Both fit every slot, but a strict builder refuses an `any` inside its config, and an `any` in one branch of an expression hides the other branch from the check. The signature adds nothing at run time.
+
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceEmitInput`
 
 Everything a loose-builder module holds: its declarations in order, and the names of the word lists it imports.
