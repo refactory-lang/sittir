@@ -2,7 +2,9 @@ import { describe, it, expect, beforeAll, afterAll, vi } from 'vitest';
 import { dirname, join, posix, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
 import { buildParserWasm, buildUpstreamWasm, builtParserWasm, builtUpstreamWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, recordGeneratedParser, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
 import { runTreeSitterCli, treeSitterToolchain } from '../tree-sitter-cli.ts';
 import { stubScannerSource, transpileOverrides } from '../transpile-overrides.ts';
@@ -44,6 +46,11 @@ function copyOfPython(name: string): { readonly dir: string; readonly sittir: st
 	cpSync(sittirDirOf({ dir: pythonDir }), sittirDirOf({ dir }), { recursive: true });
 	return { dir, sittir: sittirDirOf({ dir }) };
 }
+
+it('loads in Node with its types only stripped, as the built tools import it', () => {
+	const load = `await import(${JSON.stringify(pathToFileURL(join(__dirname, '../compile-parser.ts')).href)})`;
+	expect(() => execFileSync('node', ['--input-type=module', '-e', load], { stdio: 'pipe', env: { ...process.env, NODE_OPTIONS: '' } })).not.toThrow();
+});
 
 describe('generatedFromCurrentGrammar', () => {
 	const probeOf = (folder: string) => {
