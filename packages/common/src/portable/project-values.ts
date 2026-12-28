@@ -252,7 +252,7 @@ export const blockedBy = (node: object, held: readonly unknown[], readOnly?: (it
 };
 
 export const lostIn = (items: unknown, numbered: boolean, meaning?: (item: ReadNode) => string | undefined): boolean =>
-	asList(items).some((item) => (isNode(item) ? (meaning?.(item) ?? valueText(item, () => undefined) ?? '') !== '' : typeof item === 'number' && numbered));
+	asList(items).some((item) => (isNode(item) ? (meaning?.(item) ?? valueText(item, () => undefined) ?? '') !== '' : numbered && (item === true || typeof item === 'number')));
 
 export const carry = (found: unknown, item: unknown, setsOf: (item: unknown, element: { readonly $type: number }) => readonly string[] | undefined): unknown => {
 	const one = (element: unknown): unknown => {
