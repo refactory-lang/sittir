@@ -200,7 +200,7 @@ C source for an external scanner that never produces a token: create/destroy/ser
 
 ### `packages/codegen/src/transpile/transpile-overrides.ts::checkTrackedScannerCopies`
 
-Refuses a tracked scanner copy whose header doesn't name the installed upstream's version, naming both, or names none. A copy replaces upstream's file whole, so an upstream bump would otherwise be dropped without a word.
+Refuses a tracked scanner copy whose header doesn't name the installed upstream's version, naming both, or names none. A copy replaces upstream's file whole, so an upstream bump would otherwise be dropped without a word. A copy equal to the installed file passes with no version named: it is the header the first WASM build of a new package put there (`compile-parser.ts::syncExternalScanner`). Once upstream's file changes the two differ, and the copy is refused.
 
 ### `packages/codegen/src/transpile/conflict-summary.ts::ConflictInterpretation`
 

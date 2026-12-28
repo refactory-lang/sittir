@@ -96,6 +96,9 @@ describe('buildParserWasm', () => {
 		runTreeSitterCli(['generate'], sittirDirOf(pkg), 'pipe');
 		expect(existsSync(buildParserWasm(pkg.dir))).toBe(true);
 		expect(readFileSync(join(pkg.dir, 'common', 'scanner.h'), 'utf8')).toBe('enum { PROBE };\n');
+		expect(() => transpileOverrides({ package: pkg })).not.toThrow();
+		at('common/scanner.h', 'enum { CHANGED };\n');
+		expect(() => transpileOverrides({ package: pkg })).toThrow(/names no version of tree-sitter-probe/);
 	}, 120_000);
 });
 
