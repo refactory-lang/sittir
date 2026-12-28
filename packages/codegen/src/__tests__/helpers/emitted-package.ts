@@ -14,6 +14,7 @@ import { probeDiagnostics, type TypeCheckDiagnostic } from '../../typecheck.ts';
 import { assemblePredicted, rawIdTablesOf, withFixtureLexicalRanks } from './linked.ts';
 import { coerceText } from './emit-from.ts';
 import { evaluateTempGrammar } from './temp-grammar.ts';
+import { IR_STAND_IN } from './ir-stand-in.ts';
 
 export type EmittedPackage = EmitAllResult & { readonly optionSlots: string | undefined };
 
@@ -41,10 +42,13 @@ export async function typeProbe(pkg: EmittedPackage, probe: string): Promise<Typ
 				'types-internal.ts': flatSpecifiers(printTypesInput(pkg.typesInternal)),
 				'kinds.ts': flatSpecifiers(emitThroughPin('src/kinds.ts', pkg.kinds).text!),
 				'is.ts': flatSpecifiers(emitThroughPin('src/is.ts', pkg.is).text!),
-				'factories.ts': flatSpecifiers(pkg.factories),
+				'objects.ts': flatSpecifiers(pkg.factories),
+				'data.ts': flatSpecifiers(pkg.factoriesData),
+				'factories.ts': "export * from './objects.ts';",
 				...(pkg.optionSlots === undefined ? {} : { 'option-slots.ts': flatSpecifiers(pkg.optionSlots) }),
 				'from.ts': flatSpecifiers(coerceText(pkg.from)),
-				'raw.ts': flatSpecifiers(pkg.factories),
+				'raw.ts': flatSpecifiers(pkg.factoriesDispatch),
+				'ir.ts': IR_STAND_IN,
 				'probe.ts': probe
 			}
 		},

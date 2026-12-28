@@ -5,7 +5,7 @@
  * Run with: pnpm --filter @sittir/types type-check
  */
 
-import type { BareArray, HoldsSource, LooseConfigOf, NodeNs } from '../src/index.ts';
+import type { BareArray, NodeMarker, LooseConfigOf, NodeNs } from '../src/index.ts';
 
 declare enum Kind {
 	Name = 1,
@@ -64,8 +64,8 @@ interface PlainRows {
 
 type ListedConfig = LooseConfigOf<Listed, {}, {}, [], BareRows>;
 type SpreadConfig = LooseConfigOf<Spread, {}, {}, [], PlainRows>;
-declare const name: Name & HoldsSource;
-declare const lead: Lead & HoldsSource;
+declare const name: Name & NodeMarker;
+declare const lead: Lead & NodeMarker;
 
 export const takesTheItems: readonly ListedConfig[] = [{ elements: ['a', name] }, { elements: [name] }, { elements: [] }];
 export const takesTheItemsOfTheNamedSlot: readonly SpreadConfig[] = [{ elements: ['a', name] }, { elements: [name] }, { elements: [] }];

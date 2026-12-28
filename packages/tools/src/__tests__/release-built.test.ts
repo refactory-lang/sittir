@@ -8,8 +8,10 @@ const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [
 const name = { propertyName: 'name', unnamed: false, slotCount: 1, required: false, multiple: false, nonEmpty: false };
 const factorySlots = { holder: { name }, child: { name } };
 
-function disposable(kind: string): { readonly $type: number; readonly [Symbol.dispose]: ReturnType<typeof vi.fn> } {
-	return { $type: id(kind), [Symbol.dispose]: vi.fn() };
+const written = { $trivia: { with: vi.fn() } };
+
+function disposable(kind: string): { readonly $type: number; $update(callback: (draft: typeof written) => void): void; readonly [Symbol.dispose]: ReturnType<typeof vi.fn> } {
+	return { $type: id(kind), $update: (callback) => callback(written), [Symbol.dispose]: vi.fn() };
 }
 
 function refused(): never {

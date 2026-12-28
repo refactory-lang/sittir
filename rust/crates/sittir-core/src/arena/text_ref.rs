@@ -88,14 +88,18 @@ impl TextRef {
     }
 
     /// Writes this `TextRef` into `out`, which holds exactly `self.words()` words.
+    ///
+    /// # Panics
+    ///
+    /// When `out` holds any other number of words.
     pub fn write(&self, out: &mut [u32]) {
         match *self {
-            TextRef::Whole { kind, entry } => out.copy_from_slice(&[head(kind, WHOLE), entry.0]),
-            TextRef::Slice { kind, entry, offset, len } if len > MOST_SLICE_BYTES => out.copy_from_slice(&[head(kind, EXTENDED), entry.0, offset, len]),
+            TextRef::Whole { kind, entry } => *<&mut [u32; 2]>::try_from(out).expect("a whole TextRef's two words") = [head(kind, WHOLE), entry.0],
+            TextRef::Slice { kind, entry, offset, len } if len > MOST_SLICE_BYTES => *<&mut [u32; 4]>::try_from(out).expect("an extended TextRef's four words") = [head(kind, EXTENDED), entry.0, offset, len],
             TextRef::Slice { kind, entry, offset, len } => {
                 #[allow(clippy::cast_possible_truncation, reason = "a slice's length is at most MOST_SLICE_BYTES here")]
                 let length = len as u16;
-                out.copy_from_slice(&[head(kind, length), entry.0, offset]);
+                *<&mut [u32; 3]>::try_from(out).expect("a slice TextRef's three words") = [head(kind, length), entry.0, offset];
             }
         }
     }

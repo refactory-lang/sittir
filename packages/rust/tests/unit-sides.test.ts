@@ -1,15 +1,16 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { writeUnitSides } from '@sittir/common/utils';
 import { unitSidesOf } from '../../common/src/node-data.ts';
+import { unitSideRead, writeUnitSides } from '../../common/src/sides.ts';
+import { handleOf } from '../../common/src/utils.ts';
 import { constructions } from './constructions.mts';
 
 const source = 'fn f() {\n    /* c */ ;\n    x();\n}\n';
 const kept = '{\n    /* c */ ;\n    x();\n}';
 const dropped = '{\n    ;\n    x();\n}';
 
-type Block = { statements(): Iterable<unknown>; readonly $with: { statements(...items: unknown[]): Block } };
+type Block = { statements(): Iterable<unknown>; readonly $with: { statements(...items: unknown[]): Block }; $update(edit: (draft: any) => void): void };
 
 describe.each(constructions)("a unit's sides through a rebuild (%s)", (_, rs) => {
 	const parsed = () => (rs.parse(source).statements()[0] as unknown as { body(): Block }).body();
@@ -26,7 +27,7 @@ describe.each(constructions)("a unit's sides through a rebuild (%s)", (_, rs) =>
 
 	it('takes a write over the sides a rebuild carries, before its first render', () => {
 		const block = rebuilt(parsed());
-		writeUnitSides(block, []);
+		block.$update((draft) => void draft.statements[0].$trivia.with({ leading: [] }));
 		expect(rendered(block)).toBe(dropped);
 	});
 
@@ -48,19 +49,22 @@ describe.each(constructions)("a built node's sites once it takes the place of a 
 		const start = range.start();
 		if (!rs.is.identifier(start)) throw new Error('expected an identifier');
 		writeUnitSides(range, [{ slot: '_operator', item: 0, trailing: [comment(' u ')] }]);
-		start.$trivia.leading(comment(' l '));
+		start.$update((draft) => {
+			draft.$trivia.with({ leading: [comment(' l ')] });
+		});
 		const edited = declaration.$with.value(range);
 		const value = edited.value() as typeof range;
 		expect(edited.$render()).toBe('let r = /* l */ c.. /* u */d;');
 		expect(text((value.start() as typeof start).$trivia.leading() as readonly unknown[])).toEqual(['/* l */']);
-		expect(unitSidesOf(value)?.map((unit) => ({ ...unit, trailing: text(unit.trailing) }))).toEqual([{ slot: '_operator', item: 0, trailing: ['/* u */'] }]);
+		expect(unitSidesOf(value)?.map(({ slot, item }) => [slot, item])).toEqual([['_operator', 0]]);
+		const sides = (['leading', 'trailing'] as const).map((side) => text(unitSideRead(value, handleOf(value as never)!, '_operator', 0, side)));
+		expect(sides).toEqual([[], ['/* u */']]);
 	});
 });
 
-type Item = { name(): { readonly $trivia: { leading(...entries: unknown[]): void; trailing(...entries: unknown[]): void } }; readonly $with: { body(body: unknown): unknown } };
+type Item = { name(): { $update(edit: (draft: { $trivia: { with(sides: object): void } }) => void): void }; readonly $with: { body(body: unknown): unknown } };
 
-describe.each(constructions)("a read leaf's sides through a placement (%s)", (storage, rs) => {
-	const shared = storage === 'objects';
+describe.each(constructions)("a read leaf's sides through a placement (%s)", (_storage, rs) => {
 	const comment = (text: string) => rs.build.blockComment(rs.build.blockCommentRegular(text));
 	const rendered = (node: unknown) => rs.render(node as never).toString();
 	const placed = () => {
@@ -75,23 +79,29 @@ describe.each(constructions)("a read leaf's sides through a placement (%s)", (st
 		expect(rendered(placed().fn)).toBe('fn /* n */ f() {}');
 	});
 
-	it("writes a side of the placed leaf at its site in the built holder, the object storage's read sharing the node", () => {
+	it('writes a side of the placed leaf at its site in the built holder alone', () => {
 		const { root, fn } = placed();
-		fn.name().$trivia.trailing(comment(' t '));
-		expect([rendered(fn), root.$render()]).toEqual(['fn /* n */ f /* t */() {}', shared ? 'fn /* n */ f /* t */() {}\n' : 'fn /* n */ f() {}\n']);
+		fn.name().$update((draft) => {
+			draft.$trivia.with({ trailing: [comment(' t ')] });
+		});
+		expect([rendered(fn), root.$render()]).toEqual(['fn /* n */ f /* t */() {}', 'fn /* n */ f() {}\n']);
 	});
 
-	it("keeps a write on the read's leaf out of an earlier placement, the object storage's sharing the node", () => {
+	it("keeps a write on the read's leaf out of an earlier placement", () => {
 		const { root, name, fn } = placed();
-		name.$trivia.leading(comment(' late '));
-		expect([rendered(fn), root.$render()]).toEqual([shared ? 'fn /* late */ f() {}' : 'fn /* n */ f() {}', 'fn /* late */ f() {}\n']);
+		name.$update((draft) => {
+			draft.$trivia.with({ leading: [comment(' late ')] });
+		});
+		expect([rendered(fn), root.$render()]).toEqual(['fn /* n */ f() {}', 'fn /* late */ f() {}\n']);
 	});
 
 	it("carries the sides into a rebuild of the read's holder, and keeps a later write on the read's leaf out of it", () => {
-		const { read, name } = placed();
+		const { root, read, name } = placed();
 		const carried = read.$with.body(rs.build.block());
-		name.$trivia.leading(comment(' late '));
-		expect([rendered(carried), rendered(read.$with.body(rs.build.block()))]).toEqual([shared ? 'fn /* late */ f() {}' : 'fn /* n */ f() {}', 'fn /* late */ f() {}']);
+		name.$update((draft) => {
+			draft.$trivia.with({ leading: [comment(' late ')] });
+		});
+		expect([rendered(carried), rendered((root.statements()[0] as unknown as Item).$with.body(rs.build.block()))]).toEqual(['fn /* n */ f() {}', 'fn /* late */ f() {}']);
 	});
 
 	it('carries each leaf of a wide list its own sides, placed in another order', () => {
@@ -117,7 +127,7 @@ describe("a rebuild's carried unit sides once its parsed source is gone", () => 
 		const report = JSON.parse(out.trim().split('\n').at(-1) ?? '') as Record<'object' | 'record', unknown>;
 		const rendered = '{\n    /* c */ ;\n    y();\n}';
 		expect(report).toEqual({
-			object: { rendered, held: 1, released: 'throws: tree N is not live (never parsed on this thread, or already released)' },
+			object: { rendered, held: 1, released: "throws: render_node failed: handle N names tree N, which is not live in this language's table (never parsed on this thread, or already released)" },
 			record: { rendered, held: 0, released: rendered }
 		});
 	}, 60_000);

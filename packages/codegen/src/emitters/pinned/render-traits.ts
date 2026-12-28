@@ -175,7 +175,6 @@ export const renderTraitsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =>
 	];
 	const answers = {
 		gapEdges: (body: Body) => changes('gap_edges', [], generic('Option', edges), body),
-		snapshotEdge: (body: Body) => reads('snapshot_edge', [], generic('Option', inCore('prepare', 'SnapshotEdge')), body),
 		sourceCoordinate: (body: Body) => reads('source_coordinate', [], generic('Option', shared(inCore('slot', 'NodeCoordinate'))), body)
 	};
 	const prepare = (input: PrepareImplInput) => {
@@ -192,7 +191,6 @@ export const renderTraitsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =>
 					input,
 					prepares(context, call(input.call, self, mutRef(kinds.UnitExpression), 'ctx')),
 					answers.gapEdges(some(on(at(self, 'layout'), 'edges_mut'))),
-					answers.snapshotEdge(ofLayout('snapshot_edge')),
 					answers.sourceCoordinate(ofLayout('source_coordinate')),
 					...readCoordinate
 				);
@@ -216,7 +214,7 @@ export const renderTraitsOf = (t: PinnedRustBuilders, kinds: PinnedRustKinds) =>
 					prepares(arms.some(({ holds }) => holds === 'node') ? context : unread, asked('prepare', ok, ['ctx'])),
 					...(arms.every(({ holds }) => holds === undefined)
 						? []
-						: [answers.gapEdges(asked('gap_edges', none, [], true)), answers.snapshotEdge(asked('snapshot_edge', none)), answers.sourceCoordinate(asked('source_coordinate', none))]),
+						: [answers.gapEdges(asked('gap_edges', none, [], true)), answers.sourceCoordinate(asked('source_coordinate', none))]),
 					...(codecOnly === true ? [] : readCoordinate)
 				);
 			}

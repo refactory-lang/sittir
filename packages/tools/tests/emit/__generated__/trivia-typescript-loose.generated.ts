@@ -8,16 +8,16 @@ export function rebuildTriviaTypescriptLoose() {
 				.expressionStatement(
 					ts.build.callExpressionCall({
 						callee: 'f',
-						arguments: ts.build.arguments().$trivia.inner(ts.build.commentBlock(' b '))
+						arguments: ts.build.arguments().$trivia.with({ inner: [ts.build.commentBlock(' b ')] })
 					})
 				)
-				.$trivia.leading(ts.build.commentBlock(' a ')),
+				.$trivia.with({ leading: [ts.build.commentBlock(' a ')] }),
 			ts.build
 				.lexicalDeclaration({
 					kind: ts.kinds.LetKeyword,
 					declarators: [ts.build.variableDeclaratorPlain({ name: 'x', value: '1' })]
 				})
-				.$trivia.trailing(ts.build.commentLine(' c'))
+				.$trivia.with({ trailing: [ts.build.commentLine(' c')] })
 		]
 	});
 }

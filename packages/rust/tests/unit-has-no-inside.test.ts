@@ -21,12 +21,12 @@ const first = (root: Root, kind: number): Held => {
 describe.each(Object.keys(engines) as (keyof typeof engines)[])('a unit has no inside (%s storage)', (storage) => {
 	const rs = engines[storage];
 
-	it('renders a comment between its tokens from the source, and loses it when its holder is rebuilt', () => {
+	it('renders a comment between its tokens from the source, also when it is given back to its holder', () => {
 		const source = 'let x = (/* c */);\n';
 		const root = rs.parse(source) as unknown as Root;
 		expect(String(root.$render())).toBe(source);
 		const declaration = first(root, rs.kinds.LetDeclaration);
-		expect(String(declaration.$with.value!(declaration.value!()).$render())).toBe('let x = ();');
+		expect(String(declaration.$with.value!(declaration.value!()).$render())).toBe('let x = (/* c */);');
 	});
 
 	it('keeps an ERROR in a parenthesized type through a rebuild of its holder', () => {

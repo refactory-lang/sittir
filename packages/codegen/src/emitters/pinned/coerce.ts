@@ -1,5 +1,5 @@
 import { NUMBER_FUNCTION } from '../inputs/coerce.ts';
-import type { CoerceEmitInput, CoerceHelper, CoercerCall, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, LexedSlot, NumberFunctionInput, PatternConstant, PatternText, ScalarResult, SlotFunctionInput, StoredSlot, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from '../inputs/coerce.ts';
+import type { CoerceEmitInput, CoerceHelper, CoercerCall, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, LexedSlot, ListTestInput, NumberFunctionInput, PatternConstant, PatternText, ScalarResult, SlotFunctionInput, StoredSlot, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from '../inputs/coerce.ts';
 import type { KindRefInput } from '../inputs/guards.ts';
 import type { TypesItem } from '../inputs/types.ts';
 import { codeKit, pinnedGapsOf, regexOf, type B, type Built, type Consequence, type Expression, type Statement, type TypeNode } from './code.ts';
@@ -132,6 +132,14 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			return [constant(name, rest.reduce((left, right) => binary(left as never, '??', right as never), first!)), when(isDefined(id(name)), ret(id(name)))];
 		});
 		const isArray = call(dot(id('Array'), 'isArray'), v);
+		const own =
+			item.lone === undefined
+				? [ret(placedBy(place, v))]
+				: [
+						constant('placed', placedBy(place, v)),
+						ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never)])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
+					];
+		const asItems = item.list === undefined ? [] : [when(item.list.takes === undefined ? isArray : binary(isArray, '&&', t.unaryExpression({ operator: '!', argument: call(id(item.list.takes), dot(v, '$type')) })), ret(call(id(item.name), t.array(t.spreadElement(v)), where)))];
 		const takesObject = item.emptyIsAbsent || item.list !== undefined || item.tagged !== undefined || item.config !== undefined;
 		const inputs: { readonly label: string; readonly same: unknown; readonly statements: () => readonly Statement[] }[] = [
 			{ label: 'number', same: item.ids.length === 0 ? item.number : [item.ids, item.number], statements: () => [...ids, orLeave(scalar(item.number, place, undefined))] },
@@ -162,21 +170,13 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			item.fills,
 			[['v', unknownType], ['where', stringType]],
 			when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(item.absent === 'given' ? v : id('undefined'))),
-			...(item.nodes
-				? [when(
-				call(id('isNodeValue'), v),
-				item.lone === undefined
-					? ret(placedBy(place, v))
-					: (block(
-							constant('placed', placedBy(place, v)),
-							ret(ternary(and([binary(id('placed'), '===', v), binary(dot(v, '$type'), '!==', refOf(item.lone.member) as never)])!, coerced({ coercer: item.lone.coercer }, v), id('placed')))
-						) as Consequence)
-			)]
-				: []),
+			...(item.nodes ? [when(call(id('isNodeValue'), v), asItems.length + own.length === 1 ? (own[0] as Consequence) : (block(...asItems, ...own) as Consequence))] : []),
 			...(cases.length === 0 ? [] : [chosen(t.unaryExpression({ operator: 'typeof', argument: v }), cases)]),
 			ret(call(id('_refuse' satisfies CoerceHelper), v, where, str(item.takes)))
 		);
 	};
+
+	const listTest = ({ name, lists }: ListTestInput) => declared(name, [['kind', unknownType]], kinds.BooleanKeyword as never, chosen(id('kind'), [[lists.map(refOf), [ret(t.true)]]]), ret(t.false));
 
 	const tagType = t.objectType({ opening: '{', members: [t.propertySignature({ readonly: true, name: '$type', optional: true, type: t.typeAnnotation(unknownType) }), t.propertySignature({ readonly: true, name: 'text', optional: true, type: t.typeAnnotation(unknownType) })], closing: '}' } as never) as TypeNode;
 	const taggedFunction = (item: TaggedFunctionInput) => {
@@ -275,13 +275,16 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		_only: () => declared('_only', [['items', t.readonlyType(t.arrayType(unknownType as never)) as TypeNode]], unknownType, ret(ternary(binary(binary(dot(id('items'), 'length'), '===', num(1)), '&&', call(id('isNodeValue'), t.subscriptExpression({ object: id('items'), index: num(0) }))), t.subscriptExpression({ object: id('items'), index: num(0) }), id('items')))),
 		_each: () => {
 			const itemType = (returnType: TypeNode) => t.functionType({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'item', type: t.typeAnnotation(unknownType) }), t.requiredParameter({ name: 'where', type: t.typeAnnotation(stringType) }))), returnType } as never) as TypeNode;
-			const parameters = (returnType: TypeNode): readonly Parameter[] => [['v', unknownType], ['one', itemType(returnType)], ['where', stringType]];
+			const takesList = t.functionType({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'kind', type: t.typeAnnotation(unknownType) }))), returnType: kinds.BooleanKeyword } as never) as TypeNode;
+			const parameters = (returnType: TypeNode): readonly Parameter[] => [['v', unknownType], ['one', itemType(returnType)], ['where', stringType], ['takesList', takesList, true]];
 			const mapped = call(dot(id('items'), 'map'), t.arrowFunction.callSignature({ parameters: t.formalParameters(t.formalParametersElements(t.requiredParameter({ name: 'item' }))), body: call(id('one'), id('item'), where) }));
+			const whole = and([isDefined(id('takesList')), call(id('isNodeValue'), v), call(id('takesList'), dot(v, '$type'))])!;
 			return [
 				t.functionSignature({ name: '_each', typeParameters: t.typeParameters(t.typeParameter({ name: 'Item' })), parameters: parametersOf(parameters('Item')), returnType: t.typeAnnotation(t.readonlyType(t.arrayType('Item'))), terminator: ';' }),
-				declared('_each', parameters(anyType), anyType, when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(t.array())), constant('items', ternary(call(dot(id('Array'), 'isArray'), v), v, t.array(v))), ret(mapped))
+				declared('_each', parameters(anyType), anyType, when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(t.array())), constant('items', ternary(binary(call(dot(id('Array'), 'isArray'), v), '&&', t.unaryExpression({ operator: '!', argument: paren(whole) })), v, t.array(v))), ret(mapped))
 			];
 		},
+		_hasItems: () => declared('_hasItems', [['v', unknownType]], kinds.BooleanKeyword as never, ret(and([call(dot(id('Array'), 'isArray'), v), binary(dot(v, 'length'), '>', num(0)), t.unaryExpression({ operator: '!', argument: call(id('isNodeValue'), v) })])!)),
 		_isConfig: () => declared('_isConfig', [['v', unknownType]], t.typePredicateAnnotation(t.typePredicate({ parameter: 'v', type: recordType })), ret(and([typeIs(v, 'object'), binary(v, '!==', t.null), t.unaryExpression({ operator: '!', argument: call(dot(id('Array'), 'isArray'), v) }), t.unaryExpression({ operator: '!', argument: call(id('isNodeValue'), v) })])!)),
 		_refuseUndeclaredKey: () => declared('_refuseUndeclaredKey', [['config', recordType], ['key', stringType], ['own', unknownType]], kinds.NeverKeyword as never, t.throwStatement(call(id('configFieldOr'), objectOf([t.spreadElement(id('config')), t.pair({ key: '$type', value: own as never })]) as never, id('key'), lambda([], id('undefined')) as never, own) as never)),
 		_isWrapperConfigOrRefuse: () => orRefused('_isWrapperConfigOrRefuse', binary(tag, '===', own)),
@@ -291,7 +294,9 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 	const statementsOf = (item: SlotItem): readonly unknown[] => {
 		switch (item.kind) {
 			case 'slotFunction':
-				return item.exported ? [t.exportStatementDefaultDeclaration({ content: slotFunction(item).at(-1) as never })] : slotFunction(item);
+				return item.exported ? slotFunction(item).map((content) => t.exportStatementDefaultDeclaration({ content: content as never })) : slotFunction(item);
+			case 'listTest':
+				return [listTest(item)];
 			case 'taggedFunction':
 				return [taggedFunction(item)];
 			case 'lexedFunction':

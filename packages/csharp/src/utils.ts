@@ -42,7 +42,6 @@ export const triviaFacts = Object.freeze({
 		200, 201, 202, 203, 208, 209, 514, 515, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531,
 		532, 533, 534, 535, 536, 545, 546, 551, 552, 553, 554, 556, 557, 558, 559, 560, 561
 	]),
-	listKinds: new Set<number>([514, 515, 517, 519, 520, 521, 522, 523, 524, 525]),
 	layout: new Set<number>([245, 246, 247, 248, 249, 250, 251, 252]),
 	innerRegions: new Map<number, readonly string[]>([
 		[253, ['_shebang_directive', '_top_level_items']],
@@ -67,7 +66,7 @@ export const triviaFacts = Object.freeze({
 		[454, ['_anonymous_object_member_declarators']],
 		[459, ['_collection_elements']],
 		[463, ['_expressions']],
-		[556, ['_comma']]
+		[556, []]
 	]),
 	namedUnits: new Set<number>([
 		2, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 76, 77, 78, 79, 80, 81, 82, 83, 84,

@@ -70,8 +70,8 @@ describe('the terminator preference fills only an unset slot', () => {
 	it('a parsed block keeps the blank or line break it was read with when rebuilt', async () => {
 		const asi = await asiEngine;
 		const consequence = (source: string) => (asi.parse(source) as never as { statements(): { consequence(): T.StatementBlock.Parsed }[] }).statements()[0]!.consequence();
-		expect(asi.render(consequence('if (x) { a; } b;\n').$with.statements(statement())).toString()).toBe('{\n  a;\n}');
-		expect(asi.render(consequence('if (x) { a; }\nb;\n').$with.statements(statement())).toString()).toBe('{\n  a;\n}\n');
+		expect(asi.render(consequence('if (x) { a; } b;\n').$with.statements(statement(), statement())).toString()).toBe('{\n  a;\n  a;\n}');
+		expect(asi.render(consequence('if (x) { a; }\nb;\n').$with.statements(statement(), statement())).toString()).toBe('{\n  a;\n  a;\n}\n');
 	});
 });
 
@@ -89,10 +89,10 @@ describe('a class method defaults to no terminator', () => {
 		const rebuilt = (source: string) => {
 			const declaration = (ts.parse(source) as never as { statements(): { $query(): { $descendants: { ofType(kind: number): { at(index: number): T.ClassBody.Parsed } } } }[] }).statements()[0]!;
 			const body = declaration.$query().$descendants.ofType(ts.kinds.ClassBody).at(0);
-			return ts.render(body.$with.members(...body.members())).toString();
+			return ts.render(body.$with.members(...body.members(), ts.build.classBodyMember.method({ methodDefinition: method() }))).toString();
 		};
-		expect(rebuilt('class A { foo() {} }\n')).toBe('{\n  foo() {}\n}');
-		expect(rebuilt('class A { foo() {}; }\n')).toBe('{\n  foo() {};\n}');
+		expect(rebuilt('class A { bar() {} }\n')).toBe('{\n  bar() {}\n  foo() {}\n}');
+		expect(rebuilt('class A { bar() {}; }\n')).toBe('{\n  bar() {};\n  foo() {}\n}');
 	});
 });
 

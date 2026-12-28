@@ -48,7 +48,9 @@ describe('a candidate rendered alone is its own span', () => {
 		using arena = await createEngine(python, { nodeStorage: 'arena' });
 		const b = arena.build;
 		const statement = b.expressionStatement(b.call({ callee: b.identifier('foo'), arguments: b.argumentList() }));
-		statement.$trivia.leading(b.comment(' lead'));
+		statement.$update((draft) => {
+			draft.$trivia.with({ leading: [b.comment(' lead')] });
+		});
 		expect(arena.render(statement).toString()).toBe('# lead\nfoo()');
 		const candidate = candidateData(statement as unknown as AnyUntypedNode, sidesOf);
 		expect(candidate).toBe(statement);

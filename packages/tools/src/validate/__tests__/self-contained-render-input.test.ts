@@ -59,6 +59,14 @@ describe('selfContainedRenderInput', () => {
 		expect(prefixes).toEqual(['"_prefix":"UR"', '"_prefix":"B"']);
 	});
 
+	it.each([
+		['with', 'f(a, b,)\n', true],
+		['without', 'f(a, b)\n', false]
+	])("keeps each list's own trailing choice: the arguments', read %s a last separator, and the statement line's", (_, source, choice) => {
+		const choices = [...JSON.stringify(input(source)).matchAll(/"\$_layout":\{"trailing":(true|false)\}/g)].map(([, kept]) => kept);
+		expect(choices).toEqual([String(choice), 'false']);
+	});
+
 	it('keeps a storage-less compound as its identity, never as text', () => {
 		expect(selfContainedRenderInput({ $type: 9, $_layout: { at: { $treeHandle: 1, $span: { start: 2, end: 4 }, $type: 9 } } }, PLAIN_KINDS)).toEqual({ $type: 9 });
 	});

@@ -17,7 +17,6 @@
 #![cfg(feature = "arena")]
 
 use sittir_core::engine::Backing as _;
-use sittir_core::arena::source;
 use sittir_core::arena::{HydrateNode, RunNodes, RunTable};
 use sittir_core::engine::{Engine, EngineGrammar};
 use sittir_core::nodes::Nodes;
@@ -42,10 +41,9 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
     let parse = engine.parse_records::<N>(source).expect("a parse");
     let Some(root) = parse.root else { return (Vec::new(), 0) };
     let built = engine.written().built();
-    let text = source::text(&*built, parse.source).expect("its source entry");
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+    let records = sittir_parity_tests::records_of(&engine, &built, parse.identity(), root).expect("a tree over the records");
     let table = RunTable::default();
-    let mut runs = RunNodes::holding(&*built, text, root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
+    let mut runs = RunNodes::holding(&*built, sittir_parity_tests::source_bytes(&*built, parse.identity()), root, &table, <G as EngineGrammar>::read_shape()).expect("its root");
     let placement = tree.placed_trivia();
     let (mut ours, mut theirs) = (records.nodes(), tree.nodes());
     let (mut apart, mut assigned) = (Vec::new(), 0);
@@ -95,11 +93,8 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
                 .map(|kid| (kid.start, kid.end))
                 .collect();
             let stored = records
-                .place(run)
-                .and_then(|place| match place {
-                    Place::Node(_) => engine.written().side(place, side, &*built).expect("a placed side"),
-                    Place::RootLeaf => None,
-                })
+                .name_at(run)
+                .and_then(|name| engine.written().side(Place::Node(name), side, &*built).expect("a placed side"))
                 .unwrap_or_default();
             let placed: Vec<Option<Bytes>> = stored
                 .iter()
@@ -129,7 +124,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             let looked_up = shape_of(seated.iter().map(|entry| match entry {
                 SideEntry::Source { .. } => Some('R'),
                 SideEntry::Layout(TriviaEntry::Value(SlotValue::Node(member))) => Some(member_letter(member)),
-                SideEntry::Layout(_) | SideEntry::Written(_) => None,
+                SideEntry::Layout(_) => None,
             }));
             if !fixed_token_or_presence && !inside_a_unit && in_place.len() == placed.len() && placed.iter().all(Option::is_some) && written != looked_up {
                 let kid = theirs.kid(row);
@@ -138,7 +133,7 @@ fn placed_apart<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(name: &str
             if side == TriviaSide::Trailing {
                 let looked_up = seated.last().map_or(LayoutKinds::NONE, |entry| match entry {
                     SideEntry::Layout(entry) => blank_line_of(entry),
-                    SideEntry::Source { .. } | SideEntry::Written(_) => LayoutKinds::NONE,
+                    SideEntry::Source { .. } => LayoutKinds::NONE,
                 });
                 let set_apart = records.set_apart(run).unwrap_or(LayoutKinds::NONE);
                 if set_apart != looked_up {
@@ -216,19 +211,16 @@ fn a_parse_places_each_extra_and_error_on_the_side_the_tree_s_placement_assigns_
 /// `source`.
 fn placed_entries<G: sittir_core::arena::RecordGrammar, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> usize {
     let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
+    let (read, root) = sittir_parity_tests::rooted(&engine.parse_records::<N>(source).expect("a parse")).expect("a root");
     let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
+    let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
     let mut nodes = records.nodes();
     let (mut pending, mut placed) = (vec![NodeIndex::ROOT], 0);
     while let Some(at) = pending.pop() {
         for side in [TriviaSide::Leading, TriviaSide::Trailing, TriviaSide::Inner] {
             placed += records
-                .place(at)
-                .and_then(|place| match place {
-                    Place::Node(_) => engine.written().side(place, side, &*built).expect("a placed side"),
-                    Place::RootLeaf => None,
-                })
+                .name_at(at)
+                .and_then(|name| engine.written().side(Place::Node(name), side, &*built).expect("a placed side"))
                 .map_or(0, |entries| entries.iter().filter(|entry| matches!(entry, TriviaEntry::Record(_))).count());
         }
         pending.extend(nodes.kids(at).iter().map(|kid| kid.index));
@@ -327,13 +319,10 @@ fn a_placed_error_is_the_entry_a_built_side_holds_for_it() {
     let parse = engine.parse_records::<sittir_python::render::AnyNode>(source).expect("a parse");
     let root = parse.root.expect("a root");
     let built = engine.written().built();
-    let text = source::text(&*built, parse.source).expect("its source entry");
-    let table = RunTable::default();
-    let mut runs = RunNodes::holding(&*built, text, root, &table, <sittir_python::PythonGrammar as EngineGrammar>::read_shape()).expect("its root");
-    let error = runs.kids(NodeIndex::ROOT).iter().find(|kid| kid.grammar == sittir_core::types::KindId::ERROR).copied().expect("the source's ERROR");
-    let Some(sittir_core::arena::NodeSite::Record(at)) = runs.site(error.index) else { panic!("the ERROR has a record of its own") };
-    let Some(place @ Place::Node(_)) = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records").place(NodeIndex::ROOT) else { panic!("the root's place") };
-    let stored = engine.written().side(place, TriviaSide::Inner, &*built).expect("a placed side").expect("the root's inner side");
+    let entries = sittir_parity_tests::side_records(&*built, parse.identity(), root, <sittir_python::PythonGrammar as EngineGrammar>::shape);
+    let at = entries.into_values().find(|&at| sittir_core::arena::ArenaRead::header_kind(&*built, at) == Ok(sittir_core::types::KindId::ERROR)).expect("the source's ERROR");
+    let name = sittir_parity_tests::records_of(&engine, &built, parse.identity(), root).expect("a tree over the records").name_at(NodeIndex::ROOT).expect("the root's name");
+    let stored = engine.written().side(Place::Node(name), TriviaSide::Inner, &*built).expect("a placed side").expect("the root's inner side");
     assert_eq!(stored.len(), 1, "the root's inner holds the ERROR alone");
     let TriviaEntry::Record(entry) = &stored[0] else { panic!("the ERROR is named by its record, as a built side names it: {:?}", stored[0]) };
     assert_eq!((entry.record.kind, entry.record.at), (sittir_core::types::KindId::ERROR, at), "the entry names the ERROR's own record");
@@ -393,45 +382,16 @@ const _: () = {
     assert!(sittir_typescript::render::kind_ids::SURFACE_KINDS.named_extras, "typescript has comments");
 };
 
-/// Whether a tree of `source`, and the tree over the records its arena
-/// parse left, can hold an extra or `ERROR` on a side.
-fn holds_entries<G: sittir_core::arena::RecordGrammar + Copy, N: HydrateNode>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> (bool, bool) {
-    let tree = parsed(grammar, options(), source);
-    let mut engine = Engine::new(grammar, options()).expect("an engine");
-    let root = engine.parse_records::<N>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-    let holds = (tree.holds_entries(&mut tree.nodes(), NodeIndex::ROOT), records.holds_entries(&mut records.nodes(), NodeIndex::ROOT));
-    holds
+/// Whether a tree of `source` can hold an extra or `ERROR` on a side.
+fn holds_entries<G: EngineGrammar + Copy>(grammar: G, options: fn() -> ResolvedOptions, source: &str) -> bool {
+    parsed(grammar, options(), source).holds_entries()
 }
 
 #[test]
 fn a_tree_holds_entries_where_its_grammar_has_trivia_that_isn_t_whitespace_or_it_holds_an_error() {
-    let regex = |source| holds_entries::<_, sittir_regex::render::AnyNode>(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, source);
-    assert_eq!(regex("a\nb"), (false, false), "a regex tree with no ERROR");
-    assert_eq!(regex("a(b"), (true, true), "a regex tree that holds an ERROR");
-    let python = holds_entries::<_, sittir_python::render::AnyNode>(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "x = 1\n");
-    assert_eq!(python, (true, true), "a python tree with no comment");
-}
-
-/// What `Backing::entries_within` answers over the records an arena parse
-/// of `source` left, for its root and for each top-level node.
-fn entries_within_of(source: &str) -> (bool, Vec<bool>) {
-    let mut engine = Engine::new(sittir_rust::RustGrammar, sittir_rust::render::options::defaults()).expect("an engine");
-    let root = engine.parse_records::<sittir_rust::render::AnyNode>(source).expect("a parse").root.expect("a root");
-    let built = engine.written().built();
-    let records = sittir_core::engine::Records::over(&engine, &built, root).expect("a tree over the records");
-    let mut nodes = records.nodes();
-    let kids = nodes.kids(NodeIndex::ROOT);
-    let within = |span| records.entries_within(span);
-    (within(nodes.kid(NodeIndex::ROOT).span()), kids.iter().filter(|kid| kid.holder()).map(|kid| within(kid.span())).collect())
-}
-
-#[test]
-fn a_read_answers_which_nodes_can_hold_an_entry_from_where_its_entries_are() {
-    assert_eq!(entries_within_of("fn a() {}\nfn b() {}\n"), (false, vec![false, false]), "a read with no entry");
-    assert_eq!(entries_within_of("fn a() {}\n// c\nfn b() {}\n"), (true, vec![false, true]), "a comment leading the second item");
-    assert_eq!(entries_within_of("fn a() { /* c */ x; }\nfn b() {}\n"), (true, vec![true, false]), "a comment inside the first item, none past it");
-    assert_eq!(entries_within_of("fn a() {}\n\nfn b() {}\n"), (true, vec![true, false]), "a blank line the first item owns, setting the second apart");
-    assert_eq!(entries_within_of("fn a() {} // c\nfn b() {}\n"), (true, vec![true, false]), "a comment trailing the first item");
+    let regex = |source| holds_entries(sittir_regex::RegexGrammar, sittir_regex::render::options::defaults, source);
+    assert!(!regex("a\nb"), "a regex tree with no ERROR");
+    assert!(regex("a(b"), "a regex tree that holds an ERROR");
+    let python = holds_entries(sittir_python::PythonGrammar, sittir_python::render::options::defaults, "x = 1\n");
+    assert!(python, "a python tree with no comment");
 }

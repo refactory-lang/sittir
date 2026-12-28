@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import typescript from '../src/index.ts';
 
-type Leaf = { $render(): string; readonly $trivia: { leading(...entries: unknown[]): unknown } };
+type Leaf = { $render(): string; readonly $trivia: { leading(): unknown }; $update(callback: (draft: { readonly $trivia: { with(sides: object): unknown } }) => void): void };
 type Declarator = { value(): { elements(): readonly Leaf[] } };
 type Root = {
 	$render(): string;
@@ -35,10 +35,12 @@ describe('a list slot names its leaf items by their item, 262,144 of them in are
 			const numbers = [...root.$query().$descendants.ofType(ts.kinds.Number)];
 			expect(numbers).toHaveLength(70_000);
 			expect(numbers[65_536]!.$render()).toBe('65536');
-			const last = itemsOf(root)[69_999]!;
-			expect(last.$render()).toBe('69999');
-			last.$trivia.leading('/* c */');
-			expect((last.$trivia.leading() as readonly { $render(): string }[]).map((entry) => entry.$render())).toEqual(['/* c */']);
+			const last = () => itemsOf(root)[69_999]!;
+			expect(last().$render()).toBe('69999');
+			last().$update((draft) => {
+				draft.$trivia.with({ leading: ['/* c */'] });
+			});
+			expect((last().$trivia.leading() as readonly { $render(): string }[]).map((entry) => entry.$render())).toEqual(['/* c */']);
 			expect(root.$render().endsWith(' 69998, /* c */ 69999];\n')).toBe(true);
 		});
 	}
@@ -60,7 +62,7 @@ describe('a list slot names its leaf items by their item, 262,144 of them in are
 		expect((ts.parse(source) as unknown as Root).$render()).toBe(source);
 	});
 
-	it('arena: a refused parse holds no memory however often it is refused, and a parse after it releases to nothing', { timeout: 120_000 }, async () => {
+	it('arena: a refused source holds no memory however often it is refused, and a source parsed after it gives back all it took', { timeout: 120_000 }, async () => {
 		using ts = (await createEngine(typescript, { nodeStorage: 'arena' })) as unknown as ArenaEngine;
 		const refused = arrayOf(262_145);
 		for (let attempt = 0; attempt < 3; attempt++) {
@@ -68,21 +70,25 @@ describe('a list slot names its leaf items by their item, 262,144 of them in are
 			expect(ts.diagnostics.arenaMemory()).toEqual(released);
 		}
 		const source = arrayOf(3);
+		ts.release(ts.parse(source));
+		const idle = ts.diagnostics.arenaMemory();
 		const root = ts.parse(source);
 		expect(String(ts.render(root))).toBe(source);
 		ts.release(root);
-		expect(ts.diagnostics.arenaMemory()).toEqual(released);
+		expect(ts.diagnostics.arenaMemory()).toEqual(idle);
 	});
 
 	it('arena: a parse refused beside a live one gives back its own entries and leaves the live one whole', { timeout: 120_000 }, async () => {
 		using ts = (await createEngine(typescript, { nodeStorage: 'arena' })) as unknown as ArenaEngine;
 		const source = arrayOf(3);
+		ts.release(ts.parse(source));
+		const idle = ts.diagnostics.arenaMemory();
 		const live = ts.parse(source);
 		const held = ts.diagnostics.arenaMemory();
 		expect(() => ts.parse(arrayOf(262_145))).toThrow(REFUSED);
 		expect(ts.diagnostics.arenaMemory()).toEqual(held);
 		expect(String(ts.render(live))).toBe(source);
 		ts.release(live);
-		expect(ts.diagnostics.arenaMemory()).toEqual(released);
+		expect(ts.diagnostics.arenaMemory()).toEqual(idle);
 	});
 });

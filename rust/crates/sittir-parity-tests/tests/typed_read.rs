@@ -55,7 +55,7 @@ struct Block {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS)]
+    #[slot(number = 0, field = field::STATEMENTS)]
     statements: Vec<SlotValue<Function>>,
 }
 
@@ -68,13 +68,13 @@ struct Function {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME)]
+    #[slot(number = 0, field = field::NAME)]
     name: SlotValue<Ident>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS)]
+    #[slot(number = 1, field = field::PARAMETERS)]
     parameters: SlotValue<Params>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY)]
+    #[slot(number = 2, field = field::BODY)]
     body: SlotValue<Box<Block>>,
 }
 
@@ -88,14 +88,14 @@ struct FunctionWithoutBody {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME)]
+    #[slot(number = 0, field = field::NAME)]
     name: SlotValue<Ident>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS)]
+    #[slot(number = 1, field = field::PARAMETERS)]
     parameters: SlotValue<Params>,
 }
 
-#[derive(Debug, Node)]
+#[derive(Debug, Clone, PartialEq, Node)]
 #[node(kind = kind::PARAMETERS)]
 struct ParamsWithoutTokenList {
     #[wire(key = "$_layout")]
@@ -103,7 +103,7 @@ struct ParamsWithoutTokenList {
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
 }
 
-#[derive(Debug, Node)]
+#[derive(Debug, Clone, PartialEq, Node)]
 #[node(kind = kind::SOURCE_FILE)]
 struct OneFunction {
     #[wire(key = "$_layout")]
@@ -112,7 +112,7 @@ struct OneFunction {
     #[height]
     height: u16,
     #[wire(key = "_statement")]
-    #[slot(field = field::STATEMENTS)]
+    #[slot(number = 0, field = field::STATEMENTS)]
     statement: SlotValue<Function>,
 }
 
@@ -125,7 +125,7 @@ struct File {
     #[height]
     height: u16,
     #[wire(key = "_statements")]
-    #[slot(field = field::STATEMENTS)]
+    #[slot(number = 0, field = field::STATEMENTS)]
     statements: Vec<SlotValue<Function>>,
 }
 
@@ -173,7 +173,7 @@ impl SideLookup for Table<'_> {
         let source = |at: sittir_core::types::NodeIndex| {
             let node = sittir_core::engine::node_at_index(self.tree, at)?;
             let coord = ctx.coordinate(&node, at);
-            Some(SideEntry::Source { kind: coord.kind?, span: coord.span, entry: sittir_core::trivia::TriviaEntry::new(SlotValue::Coord(coord)) })
+            Some(SideEntry::Source { kind: coord.kind?, span: Some(coord.span), entry: sittir_core::trivia::TriviaEntry::new(SlotValue::Coord(coord)) })
         };
         let mut entries: Vec<SideEntry<NoTrivia>> = self
             .trivia
@@ -447,16 +447,16 @@ struct Typed {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = field::NAME)]
+    #[slot(number = 0, field = field::NAME)]
     name: SlotValue<Ident>,
     #[wire(key = "_parameters")]
-    #[slot(field = field::PARAMETERS)]
+    #[slot(number = 1, field = field::PARAMETERS)]
     parameters: SlotValue<Params>,
     #[wire(key = "_return_type")]
-    #[slot(field = field::RETURN_TYPE)]
+    #[slot(number = 2, field = field::RETURN_TYPE)]
     return_type: Option<SlotValue<Type>>,
     #[wire(key = "_body")]
-    #[slot(field = field::BODY)]
+    #[slot(number = 3, field = field::BODY)]
     body: SlotValue<Box<Block>>,
 }
 
@@ -552,7 +552,7 @@ fn a_seated_read_keeps_a_unit_stored_child_past_its_depth_a_coordinate_whose_hol
     let table = Table::of(&tree, source);
     let never = sittir_core::read::index_of(&find(&tree, kind::NEVER_TYPE, 0));
     let trailing = table.side(never, sittir_core::trivia_table::TriviaSide::Trailing, false).downcast::<Vec<SideEntry<NoTrivia>>>().unwrap();
-    assert!(matches!(trailing.as_slice(), [SideEntry::Source { span, .. }] if (span.start, span.end) == (12, 19)), "{trailing:?}");
+    assert!(matches!(trailing.as_slice(), [SideEntry::Source { span: Some(span), .. }] if (span.start, span.end) == (12, 19)), "{trailing:?}");
     let f: Typed = read_seated(source, kind::FUNCTION_ITEM, 0, Depth::ONE).unwrap();
     assert!(f.return_type.as_ref().and_then(SlotValue::coord).is_some_and(|coord| coord.index == never));
     let parameters = sittir_core::read::index_of(&find(&tree, kind::PARAMETERS, 0));
@@ -591,10 +591,10 @@ struct Declarator {
     #[height]
     height: u16,
     #[wire(key = "_name")]
-    #[slot(field = ts_field::NAME)]
+    #[slot(number = 0, field = ts_field::NAME)]
     name: SlotValue<TsIdent>,
     #[wire(key = "_value")]
-    #[slot(field = ts_field::VALUE)]
+    #[slot(number = 1, field = ts_field::VALUE)]
     value: Option<SlotValue<TsNumber>>,
 }
 
@@ -625,13 +625,13 @@ struct Declaration {
     #[height]
     height: u16,
     #[wire(key = "_kind")]
-    #[slot(field = ts_field::KIND)]
+    #[slot(number = 0, field = ts_field::KIND)]
     kind: SlotValue<DeclarationKind>,
     #[wire(key = "_declarators")]
-    #[slot(field = ts_field::DECLARATORS)]
+    #[slot(number = 1, field = ts_field::DECLARATORS)]
     declarators: Vec<SlotValue<Declarator>>,
     #[wire(key = "_terminator")]
-    #[slot(field = ts_field::TERMINATOR)]
+    #[slot(number = 2, field = ts_field::TERMINATOR)]
     terminator: Option<SlotValue<Terminator>>,
 }
 
@@ -666,7 +666,7 @@ struct StatementBlock {
     #[height]
     height: u16,
     #[wire(key = "_terminator")]
-    #[slot(field = ts_field::TERMINATOR)]
+    #[slot(number = 0, field = ts_field::TERMINATOR)]
     terminator: Option<SlotValue<BlockTerminator>>,
 }
 
@@ -691,13 +691,13 @@ struct Decimal {
     #[layout]
     layout: Option<Box<sittir_core::layout::NodeLayout<NoTrivia>>>,
     #[wire(key = "$verbatim")]
-    #[slot]
+    #[verbatim]
     verbatim: Option<String>,
     #[wire(key = "_content")]
-    #[slot(capture = "content")]
+    #[slot(number = 0, capture = "content")]
     content: String,
     #[wire(key = "_suffix")]
-    #[slot(capture = "suffix")]
+    #[slot(number = 1, capture = "suffix")]
     suffix: Option<String>,
 }
 
@@ -710,7 +710,7 @@ struct ClosureParam {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     content: SlotValue<Ident>,
 }
 
@@ -730,7 +730,7 @@ struct Closure {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA)]
     item: Vec<SlotValue<NamedParam>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -783,7 +783,7 @@ struct List {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA)]
     item: Vec<SlotValue<Param>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -799,7 +799,7 @@ struct Owner {
     #[height]
     height: u16,
     #[wire(key = "_elements")]
-    #[slot(field = field::ELEMENTS)]
+    #[slot(number = 0, field = field::ELEMENTS)]
     elements: Option<SlotValue<List>>,
 }
 
@@ -861,7 +861,7 @@ struct ClosureParamOfChoice {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     content: SlotValue<Name>,
 }
 
@@ -881,7 +881,7 @@ struct ClosureOfChoice {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA)]
     item: Vec<SlotValue<NamedParamOfChoice>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -938,7 +938,7 @@ struct ClosureParamP {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     content: SlotValue<TupleP>,
 }
 
@@ -958,7 +958,7 @@ struct ClosureP {
     #[height]
     height: u16,
     #[wire(key = "_item")]
-    #[slot(field = field::ITEM, separator = kind::COMMA)]
+    #[slot(number = 0, field = field::ITEM, separator = kind::COMMA)]
     item: Vec<SlotValue<NamedParamP>>,
     #[wire(key = "_delimiter")]
     #[flank(trailing = 0)]
@@ -1026,7 +1026,7 @@ struct PyTarget {
     #[height]
     height: u16,
     #[wire(key = "_content")]
-    #[slot(word = 2)]
+    #[slot(number = 0, word = 2)]
     content: SlotValue<PyTuple>,
 }
 
@@ -1039,10 +1039,10 @@ struct PyAsPattern {
     #[height]
     height: u16,
     #[wire(key = "_expression")]
-    #[slot(field = pyf::EXPRESSION)]
+    #[slot(number = 0, field = pyf::EXPRESSION)]
     expression: SlotValue<PyIdent>,
     #[wire(key = "_alias")]
-    #[slot(field = pyf::ALIAS)]
+    #[slot(number = 1, field = pyf::ALIAS)]
     alias: SlotValue<PyTarget>,
 }
 

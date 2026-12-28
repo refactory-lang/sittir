@@ -39,7 +39,7 @@ describe('engine middleware', () => {
 		const engine = await createEngine(rust, { api: 'strict' });
 		engines.push(engine);
 		const node = engine.build.integerLiteral.decimal({ content: 255 });
-		expect(engine.isFactoryNode(node)).toBe(true);
+		expect(engine.isNode(node)).toBe(true);
 		expect(node.$render()).toBe('255');
 		expect(engine.build.integerLiteral.decimal).toBe(engine.build.integerLiteral.decimal);
 		expect(() => Reflect.set(engine.build, 'identifier', () => node)).toThrow('read-only');
@@ -58,7 +58,7 @@ describe('engine middleware', () => {
 			]
 		});
 		const root = engine.parse('fn example() {}');
-		expect(engine.isParsedNode(root.statements()[0])).toBe(true);
+		expect(engine.isNode(root.statements()[0])).toBe(true);
 		expect(sources).toEqual(['fn example() {}']);
 		expect(() => engine.parse('fn {', { errors: 'throw' })).toThrow();
 		expect(sources).toEqual(['fn example() {}', 'fn {']);

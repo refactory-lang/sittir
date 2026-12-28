@@ -67,7 +67,7 @@ pub trait DelimiterToken {
     }
     /// The token read as opaque text: its delimiters are its source's.
     fn opaque(&self) -> bool;
-    /// The token came from source and no write replaced it.
+    /// The token came from source.
     fn read(&self) -> bool;
     /// The text of the facet that decides whether the content's free text is
     /// checked (a python string's prefix), when the token holds one.
@@ -367,7 +367,9 @@ fn rendered(content: &dyn Render, spec: &DelimiterSpec, opener: &TokenFacts, ctx
 
 /// Fill or check a composite's derived delimiters against its content:
 /// `content` renders what the delimiters bound, over the overlay as prepare
-/// has filled it, the closer's own content following it.
+/// has filled it, the closer's own content following it. Delimiters that
+/// change have the composite, whose handle `layout` is, laid out anew, since
+/// its base slice holds the ones it had.
 ///
 /// # Errors
 ///
@@ -375,6 +377,7 @@ fn rendered(content: &dyn Render, spec: &DelimiterSpec, opener: &TokenFacts, ctx
 /// text holds what the opener refuses, else what rendering the content or
 /// preparing a read token refuses.
 pub fn fill<O, Open: DelimiterSlot<O>, Close: DelimiterSlot<O>>(
+    layout: &mut impl crate::prepare::LayoutTarget<O>,
     open: &mut Open,
     close: &mut Close,
     overlay: &mut O,
@@ -391,6 +394,9 @@ pub fn fill<O, Open: DelimiterSlot<O>, Close: DelimiterSlot<O>>(
     let mut text = rendered;
     text.extend_from_slice(closer.content.as_deref().unwrap_or_default().as_bytes());
     let facet = choose(spec, &text, opener.facet.as_deref()).map_err(RenderError::Delimiter)?;
+    if [&opener, &closer].iter().any(|token| token.facet.as_deref() != Some(&facet)) {
+        layout.lay_anew(overlay);
+    }
     open.set_facet(overlay, &facet, ctx)?;
     close.set_facet(overlay, &facet, ctx)
 }
