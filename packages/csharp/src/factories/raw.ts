@@ -511,18 +511,6 @@ export const buildPreprocUndef = /* @__PURE__ */ dispatched(() => records()?.bui
 export const buildShebangDirective = /* @__PURE__ */ dispatched(
 	() => records()?.buildShebangDirective ?? O.buildShebangDirective
 );
-export const buildEscapeSequenceArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm1 ?? O.buildEscapeSequenceArm1
-);
-export const buildEscapeSequenceArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm2 ?? O.buildEscapeSequenceArm2
-);
-export const buildEscapeSequenceArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm3 ?? O.buildEscapeSequenceArm3
-);
-export const buildEscapeSequenceArm4 = /* @__PURE__ */ dispatched(
-	() => records()?.buildEscapeSequenceArm4 ?? O.buildEscapeSequenceArm4
-);
 export const buildCommentArm1 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm1 ?? O.buildCommentArm1);
 export const buildCommentArm2 = /* @__PURE__ */ dispatched(() => records()?.buildCommentArm2 ?? O.buildCommentArm2);
 export const buildEnumMemberDeclarationListElements = /* @__PURE__ */ dispatched(
@@ -680,6 +668,18 @@ export const buildCharacterLiteralEscapedUnicodeFixed = /* @__PURE__ */ dispatch
 );
 export const buildCharacterLiteralEscapedUnicodeWide = /* @__PURE__ */ dispatched(
 	() => records()?.buildCharacterLiteralEscapedUnicodeWide ?? O.buildCharacterLiteralEscapedUnicodeWide
+);
+export const buildEscapeSequenceSimple = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceSimple ?? O.buildEscapeSequenceSimple
+);
+export const buildEscapeSequenceHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceHex ?? O.buildEscapeSequenceHex
+);
+export const buildEscapeSequenceUnicodeFixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceUnicodeFixed ?? O.buildEscapeSequenceUnicodeFixed
+);
+export const buildEscapeSequenceUnicodeWide = /* @__PURE__ */ dispatched(
+	() => records()?.buildEscapeSequenceUnicodeWide ?? O.buildEscapeSequenceUnicodeWide
 );
 export const buildVerbatimStringLiteralText = /* @__PURE__ */ dispatched(
 	() => records()?.buildVerbatimStringLiteralText ?? O.buildVerbatimStringLiteralText

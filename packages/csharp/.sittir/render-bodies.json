@@ -470,7 +470,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "expressions",
+			"name": "lengths",
 			"join": {
 				"previous": false,
 				"next": true,
@@ -502,6 +502,10 @@
 		{
 			"kind": "slot",
 			"name": "rank"
+		},
+		{
+			"kind": "slot",
+			"name": "dimensions"
 		},
 		{
 			"kind": "seam",
@@ -2705,6 +2709,58 @@
 		{
 			"kind": "seam",
 			"field": "enum_member_declaration_list_elements_after"
+		}
+	],
+	"escape_sequence_hex": [
+		{
+			"kind": "text",
+			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		}
+	],
+	"escape_sequence_simple": [
+		{
+			"kind": "text",
+			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		}
+	],
+	"escape_sequence_unicode_fixed": [
+		{
+			"kind": "text",
+			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
+		}
+	],
+	"escape_sequence_unicode_wide": [
+		{
+			"kind": "text",
+			"text": "\\"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "content"
 		}
 	],
 	"event_declaration": [

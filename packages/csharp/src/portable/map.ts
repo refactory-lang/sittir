@@ -88995,6 +88995,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly $forms: V.Form<'expression'>;
 		};
 		readonly 'expression.collection.list': {
+			readonly dimensions: V.Read<CsharpMap, 'type.element.dimension'>;
 			readonly elements:
 				| V.Read<CsharpMap, 'element.spread'>
 				| V.Read<CsharpMap, 'expression.assignment'>
@@ -89235,7 +89236,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier'>
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
 				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
 				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
@@ -89273,9 +89273,10 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'ushort'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms: V.Form<never, 'lengths' | 'type'> | V.Form<'lengths' | 'type'>;
+			readonly $forms: V.Form<never, 'dimensions' | 'lengths' | 'type'> | V.Form<'dimensions' | 'lengths' | 'type'>;
 		};
 		readonly 'expression.collection.list.bare': {
+			readonly dimensions: never;
 			readonly elements:
 				| V.Read<CsharpMap, 'expression.assignment'>
 				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
@@ -89397,6 +89398,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: never;
 		};
 		readonly 'expression.collection.list.inferred': {
+			readonly dimensions: never;
 			readonly elements:
 				| V.Read<CsharpMap, 'expression.assignment'>
 				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
@@ -89633,9 +89635,9 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
 			readonly type: never;
-			readonly $forms: V.Form<'lengths'>;
 		};
 		readonly 'expression.collection.list.stack_allocated': {
+			readonly dimensions: V.Read<CsharpMap, 'type.element.dimension'>;
 			readonly elements:
 				| V.Read<CsharpMap, 'expression.assignment'>
 				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
@@ -89875,7 +89877,6 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Read<CsharpMap, 'identifier'>
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
 				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
 				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
@@ -89913,7 +89914,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| 'ushort'
 				| 'void'
 				| T.FunctionPointerType.Parsed;
-			readonly $forms: V.Form<never, 'lengths' | 'type'> | V.Form<'lengths' | 'type'>;
+			readonly $forms: V.Form<never, 'dimensions' | 'lengths' | 'type'> | V.Form<'dimensions' | 'lengths' | 'type'>;
 		};
 		readonly 'expression.collection.object': {
 			readonly properties:
@@ -100349,6 +100350,125 @@ export interface CsharpMap extends V.GrammarMap {
 				| V.Unmapped<'csharp:preproc_if_in_top_level'>
 				| T.LocalFunctionStatement.Parsed;
 		};
+		readonly 'type.element.dimension': {
+			readonly lengths:
+				| V.Read<CsharpMap, 'expression.assignment'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.add'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_and'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_or'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.bitwise_xor'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.coalesce'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.divide'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.modulo'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.multiply'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.shift_left'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.shift_right_unsigned'>
+				| V.Read<CsharpMap, 'expression.assignment.compound.subtract'>
+				| V.Read<CsharpMap, 'expression.await'>
+				| V.Read<CsharpMap, 'expression.binary.arithmetic.add'>
+				| V.Read<CsharpMap, 'expression.binary.arithmetic.divide'>
+				| V.Read<CsharpMap, 'expression.binary.arithmetic.modulo'>
+				| V.Read<CsharpMap, 'expression.binary.arithmetic.multiply'>
+				| V.Read<CsharpMap, 'expression.binary.arithmetic.subtract'>
+				| V.Read<CsharpMap, 'expression.binary.bitwise.and'>
+				| V.Read<CsharpMap, 'expression.binary.bitwise.or'>
+				| V.Read<CsharpMap, 'expression.binary.bitwise.xor'>
+				| V.Read<CsharpMap, 'expression.binary.coalesce'>
+				| V.Read<CsharpMap, 'expression.binary.comparison.equal'>
+				| V.Read<CsharpMap, 'expression.binary.comparison.greater'>
+				| V.Read<CsharpMap, 'expression.binary.comparison.greater_equal'>
+				| V.Read<CsharpMap, 'expression.binary.comparison.less'>
+				| V.Read<CsharpMap, 'expression.binary.comparison.less_equal'>
+				| V.Read<CsharpMap, 'expression.binary.comparison.not_equal'>
+				| V.Read<CsharpMap, 'expression.binary.logical.and'>
+				| V.Read<CsharpMap, 'expression.binary.logical.or'>
+				| V.Read<CsharpMap, 'expression.binary.membership.instanceof'>
+				| V.Read<CsharpMap, 'expression.binary.shift.left'>
+				| V.Read<CsharpMap, 'expression.binary.shift.right'>
+				| V.Read<CsharpMap, 'expression.binary.shift.right_unsigned'>
+				| V.Read<CsharpMap, 'expression.call', 'invocation_expression'>
+				| V.Read<CsharpMap, 'expression.call.construct', 'object_creation_expression'>
+				| V.Read<CsharpMap, 'expression.call.construct.inferred'>
+				| V.Read<CsharpMap, 'expression.call.member'>
+				| V.Read<CsharpMap, 'expression.cast'>
+				| V.Read<CsharpMap, 'expression.cast.conditional'>
+				| V.Read<CsharpMap, 'expression.cast.non_null'>
+				| V.Read<CsharpMap, 'expression.checked'>
+				| V.Read<CsharpMap, 'expression.collection.list'>
+				| V.Read<CsharpMap, 'expression.collection.list.bare'>
+				| V.Read<CsharpMap, 'expression.collection.list.inferred'>
+				| V.Read<CsharpMap, 'expression.collection.list.stack_allocated'>
+				| V.Read<CsharpMap, 'expression.collection.object'>
+				| V.Read<CsharpMap, 'expression.collection.tuple'>
+				| V.Read<CsharpMap, 'expression.comprehension.query'>
+				| V.Read<CsharpMap, 'expression.conditional'>
+				| V.Read<CsharpMap, 'expression.function'>
+				| V.Read<CsharpMap, 'expression.lambda'>
+				| V.Read<CsharpMap, 'expression.makeref'>
+				| V.Read<CsharpMap, 'expression.member'>
+				| V.Read<CsharpMap, 'expression.member.pointer'>
+				| V.Read<CsharpMap, 'expression.parenthesized'>
+				| V.Read<CsharpMap, 'expression.range.exclusive'>
+				| V.Read<CsharpMap, 'expression.reference'>
+				| V.Read<CsharpMap, 'expression.reftype'>
+				| V.Read<CsharpMap, 'expression.refvalue'>
+				| V.Read<CsharpMap, 'expression.subscript'>
+				| V.Read<CsharpMap, 'expression.switch'>
+				| V.Read<CsharpMap, 'expression.throw'>
+				| V.Read<CsharpMap, 'expression.unary.bitwise_not'>
+				| V.Read<CsharpMap, 'expression.unary.deref'>
+				| V.Read<CsharpMap, 'expression.unary.from_end'>
+				| V.Read<CsharpMap, 'expression.unary.negation'>
+				| V.Read<CsharpMap, 'expression.unary.not'>
+				| V.Read<CsharpMap, 'expression.unary.plus'>
+				| V.Read<CsharpMap, 'expression.unary.sizeof'>
+				| V.Read<CsharpMap, 'expression.unchecked'>
+				| V.Read<CsharpMap, 'expression.update.decrement'>
+				| V.Read<CsharpMap, 'expression.update.increment'>
+				| V.Read<CsharpMap, 'expression.with'>
+				| V.Read<CsharpMap, 'identifier'>
+				| V.Text<CsharpMap, 'identifier.receiver'>
+				| V.Text<CsharpMap, 'identifier.super'>
+				| V.Read<CsharpMap, 'literal.boolean.false'>
+				| V.Read<CsharpMap, 'literal.boolean.true'>
+				| V.Read<CsharpMap, 'literal.character'>
+				| V.Read<CsharpMap, 'literal.class'>
+				| V.Read<CsharpMap, 'literal.default'>
+				| V.Read<CsharpMap, 'literal.null'>
+				| V.Read<CsharpMap, 'literal.number.float'>
+				| V.Read<CsharpMap, 'literal.number.float.leading_point'>
+				| V.Read<CsharpMap, 'literal.number.float.scientific'>
+				| V.Read<CsharpMap, 'literal.number.integer'>
+				| V.Read<CsharpMap, 'literal.number.integer.binary'>
+				| V.Read<CsharpMap, 'literal.number.integer.hex'>
+				| V.Read<CsharpMap, 'literal.string'>
+				| V.Read<CsharpMap, 'literal.string.bytes'>
+				| V.Read<CsharpMap, 'literal.string.bytes.raw'>
+				| V.Read<CsharpMap, 'literal.string.bytes.verbatim'>
+				| V.Read<CsharpMap, 'literal.string.interpolated'>
+				| V.Read<CsharpMap, 'literal.string.interpolated.raw'>
+				| V.Read<CsharpMap, 'literal.string.interpolated.verbatim'>
+				| V.Read<CsharpMap, 'literal.string.raw'>
+				| V.Read<CsharpMap, 'literal.string.verbatim'>
+				| V.Read<CsharpMap, 'type.expression.instantiation'>
+				| 'base'
+				| 'false'
+				| 'this'
+				| 'true'
+				| V.Unmapped<'csharp:preproc_if_in_expression'>
+				| T.ConditionalAccessExpressionSubscript.Parsed
+				| T.ElementAccessExpression.Parsed
+				| T.IntegerLiteralBinary.Parsed
+				| T.IntegerLiteralHex.Parsed
+				| T.InterpolatedStringExpressionRaw.Parsed
+				| T.InterpolatedStringExpressionVerbatim.Parsed
+				| T.RawStringLiteral.Parsed
+				| T.RealLiteralLeadingPoint.Parsed
+				| T.RealLiteralPoint.Parsed
+				| T.RealLiteralScientific.Parsed
+				| T.StringLiteral.Parsed;
+		};
 		readonly 'type.element.tuple.member': {
 			readonly name: V.Read<CsharpMap, 'identifier'>;
 			readonly type:
@@ -100400,11 +100520,11 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly $forms: V.Form<'name' | 'type'>;
 		};
 		readonly 'type.expression.collection.list': {
+			readonly dimensions: V.Read<CsharpMap, 'type.element.dimension'>;
 			readonly element:
 				| V.Read<CsharpMap, 'identifier'>
 				| V.Read<CsharpMap, 'identifier.qualified'>
 				| V.Read<CsharpMap, 'identifier.qualified.alias'>
-				| V.Read<CsharpMap, 'type.expression.collection.list'>
 				| V.Read<CsharpMap, 'type.expression.collection.tuple'>
 				| V.Read<CsharpMap, 'type.expression.function.pointer'>
 				| V.Read<CsharpMap, 'type.expression.instantiation'>
@@ -100559,7 +100679,7 @@ export interface CsharpMap extends V.GrammarMap {
 				| T.RealLiteralPoint.Parsed
 				| T.RealLiteralScientific.Parsed
 				| T.StringLiteral.Parsed;
-			readonly $forms: V.Form<'element' | 'lengths'>;
+			readonly $forms: V.Form<'element'>;
 		};
 		readonly 'type.expression.collection.tuple': {
 			readonly elements:
@@ -100922,7 +101042,6 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'literal.number.integer': number;
 		readonly 'literal.number.integer.binary': number;
 		readonly 'literal.number.integer.hex': number;
-		readonly 'literal.string.escape': string;
 		readonly 'literal.string.text': string;
 	};
 	readonly nodes: V.NodesOf<
@@ -101438,10 +101557,10 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'literal.string.bytes.raw': TSKindId.RawStringLiteral;
 			readonly 'literal.string.bytes.verbatim': TSKindId.VerbatimStringLiteralBytes;
 			readonly 'literal.string.escape':
-				| TSKindId.EscapeSequenceArm1
-				| TSKindId.EscapeSequenceArm2
-				| TSKindId.EscapeSequenceArm3
-				| TSKindId.EscapeSequenceArm4;
+				| TSKindId.EscapeSequenceHex
+				| TSKindId.EscapeSequenceSimple
+				| TSKindId.EscapeSequenceUnicodeFixed
+				| TSKindId.EscapeSequenceUnicodeWide;
 			readonly 'literal.string.interpolated': TSKindId.InterpolatedStringExpressionRegular;
 			readonly 'literal.string.interpolated.raw': TSKindId.InterpolatedStringExpressionRaw;
 			readonly 'literal.string.interpolated.verbatim': TSKindId.InterpolatedStringExpressionVerbatim;
@@ -101494,6 +101613,7 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly 'statement.switch': TSKindId.SwitchStatementParenthesized | TSKindId.SwitchStatementTuple;
 			readonly 'statement.throw': TSKindId.ThrowStatement;
 			readonly 'statement.try': TSKindId.TryStatement;
+			readonly 'type.element.dimension': TSKindId.ArrayRankSpecifier;
 			readonly 'type.element.tuple.member': TSKindId.TupleElement;
 			readonly 'type.expression.collection.list': TSKindId.ArrayType;
 			readonly 'type.expression.collection.tuple': TSKindId.TupleType;
@@ -103539,6 +103659,7 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'statement.switch': never;
 		readonly 'statement.throw': never;
 		readonly 'statement.try': never;
+		readonly 'type.element.dimension': never;
 		readonly 'type.element.tuple.member': never;
 		readonly 'type.expression.collection.list': never;
 		readonly 'type.expression.collection.tuple': never;
@@ -104039,6 +104160,8 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly name: 'pattern.expression.collection.tuple';
 		};
 		readonly 'declaration.variable.constant': { readonly declarators: 'declaration.variable' };
+		readonly 'expression.collection.list': { readonly dimensions: 'type.element.dimension' };
+		readonly 'expression.collection.list.stack_allocated': { readonly dimensions: 'type.element.dimension' };
 		readonly 'expression.comprehension.query': { readonly continuations: 'clause.comprehension.into' };
 		readonly 'expression.interpolation': { readonly formatSpec: 'expression.interpolation.format' };
 		readonly 'expression.member': { readonly property: 'type.expression.instantiation' };
@@ -104053,6 +104176,7 @@ export interface CsharpMap extends V.GrammarMap {
 		readonly 'statement.fixed': { readonly declaration: 'declaration.variable' };
 		readonly 'statement.switch': { readonly cases: 'clause.case.switch' };
 		readonly 'statement.try': { readonly handlers: 'clause.catch' };
+		readonly 'type.expression.collection.list': { readonly dimensions: 'type.element.dimension' };
 	};
 	readonly narrowings: {
 		readonly 'declaration.constant': {
@@ -173554,7 +173678,6 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -174055,7 +174178,6 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';
@@ -181377,6 +181499,105 @@ export interface CsharpMap extends V.GrammarMap {
 				readonly 'statement.try': 'try';
 			};
 		};
+		readonly 'type.element.dimension': {
+			readonly lengths: {
+				readonly 'expression.assignment': 'assignment';
+				readonly 'expression.assignment.compound.add': 'compound.add';
+				readonly 'expression.assignment.compound.bitwise_and': 'bitwise_and';
+				readonly 'expression.assignment.compound.bitwise_or': 'bitwise_or';
+				readonly 'expression.assignment.compound.bitwise_xor': 'bitwise_xor';
+				readonly 'expression.assignment.compound.coalesce': 'compound.coalesce';
+				readonly 'expression.assignment.compound.divide': 'compound.divide';
+				readonly 'expression.assignment.compound.modulo': 'compound.modulo';
+				readonly 'expression.assignment.compound.multiply': 'compound.multiply';
+				readonly 'expression.assignment.compound.shift_left': 'shift_left';
+				readonly 'expression.assignment.compound.shift_right': 'shift_right';
+				readonly 'expression.assignment.compound.shift_right_unsigned': 'shift_right_unsigned';
+				readonly 'expression.assignment.compound.subtract': 'compound.subtract';
+				readonly 'expression.await': 'await';
+				readonly 'expression.binary.arithmetic.add': 'arithmetic.add';
+				readonly 'expression.binary.arithmetic.divide': 'arithmetic.divide';
+				readonly 'expression.binary.arithmetic.modulo': 'arithmetic.modulo';
+				readonly 'expression.binary.arithmetic.multiply': 'arithmetic.multiply';
+				readonly 'expression.binary.arithmetic.subtract': 'arithmetic.subtract';
+				readonly 'expression.binary.bitwise.and': 'bitwise.and';
+				readonly 'expression.binary.bitwise.or': 'bitwise.or';
+				readonly 'expression.binary.bitwise.xor': 'xor';
+				readonly 'expression.binary.coalesce': 'binary.coalesce';
+				readonly 'expression.binary.comparison.equal': 'equal';
+				readonly 'expression.binary.comparison.greater': 'greater';
+				readonly 'expression.binary.comparison.greater_equal': 'greater_equal';
+				readonly 'expression.binary.comparison.less': 'less';
+				readonly 'expression.binary.comparison.less_equal': 'less_equal';
+				readonly 'expression.binary.comparison.not_equal': 'not_equal';
+				readonly 'expression.binary.logical.and': 'logical.and';
+				readonly 'expression.binary.logical.or': 'logical.or';
+				readonly 'expression.binary.membership.instanceof': 'instanceof';
+				readonly 'expression.binary.shift.left': 'left';
+				readonly 'expression.binary.shift.right': 'right';
+				readonly 'expression.binary.shift.right_unsigned': 'right_unsigned';
+				readonly 'expression.call': 'call';
+				readonly 'expression.call.construct': 'construct';
+				readonly 'expression.call.construct.inferred': 'construct.inferred';
+				readonly 'expression.call.member': 'call.member';
+				readonly 'expression.cast': 'cast';
+				readonly 'expression.cast.conditional': 'cast.conditional';
+				readonly 'expression.cast.non_null': 'non_null';
+				readonly 'expression.checked': 'checked';
+				readonly 'expression.collection.list': 'list';
+				readonly 'expression.collection.list.bare': 'bare';
+				readonly 'expression.collection.list.inferred': 'list.inferred';
+				readonly 'expression.collection.list.stack_allocated': 'stack_allocated';
+				readonly 'expression.collection.object': 'object';
+				readonly 'expression.collection.tuple': 'tuple';
+				readonly 'expression.comprehension.query': 'query';
+				readonly 'expression.function': 'function';
+				readonly 'expression.lambda': 'lambda';
+				readonly 'expression.makeref': 'makeref';
+				readonly 'expression.member.pointer': 'pointer';
+				readonly 'expression.parenthesized': 'parenthesized';
+				readonly 'expression.range.exclusive': 'exclusive';
+				readonly 'expression.reference': 'reference';
+				readonly 'expression.reftype': 'reftype';
+				readonly 'expression.refvalue': 'refvalue';
+				readonly 'expression.subscript': 'subscript';
+				readonly 'expression.switch': 'switch';
+				readonly 'expression.throw': 'throw';
+				readonly 'expression.unary.bitwise_not': 'bitwise_not';
+				readonly 'expression.unary.deref': 'deref';
+				readonly 'expression.unary.from_end': 'from_end';
+				readonly 'expression.unary.negation': 'negation';
+				readonly 'expression.unary.not': 'not';
+				readonly 'expression.unary.plus': 'plus';
+				readonly 'expression.unary.sizeof': 'sizeof';
+				readonly 'expression.unchecked': 'unchecked';
+				readonly 'expression.update.decrement': 'decrement';
+				readonly 'expression.update.increment': 'increment';
+				readonly 'expression.with': 'with';
+				readonly 'literal.boolean.false': 'false';
+				readonly 'literal.boolean.true': 'true';
+				readonly 'literal.character': 'character';
+				readonly 'literal.class': 'class';
+				readonly 'literal.default': 'default';
+				readonly 'literal.null': 'null';
+				readonly 'literal.number.float': 'float';
+				readonly 'literal.number.float.leading_point': 'leading_point';
+				readonly 'literal.number.float.scientific': 'scientific';
+				readonly 'literal.number.integer': 'integer';
+				readonly 'literal.number.integer.binary': 'binary';
+				readonly 'literal.number.integer.hex': 'hex';
+				readonly 'literal.string': 'string';
+				readonly 'literal.string.bytes': 'bytes';
+				readonly 'literal.string.bytes.raw': 'bytes.raw';
+				readonly 'literal.string.bytes.verbatim': 'bytes.verbatim';
+				readonly 'literal.string.interpolated': 'interpolated';
+				readonly 'literal.string.interpolated.raw': 'interpolated.raw';
+				readonly 'literal.string.interpolated.verbatim': 'interpolated.verbatim';
+				readonly 'literal.string.raw': 'string.raw';
+				readonly 'literal.string.verbatim': 'string.verbatim';
+				readonly 'type.expression.instantiation': 'instantiation';
+			};
+		};
 		readonly 'type.element.tuple.member': {
 			readonly type: {
 				readonly 'identifier.qualified': 'qualified';
@@ -181395,7 +181616,6 @@ export interface CsharpMap extends V.GrammarMap {
 			readonly element: {
 				readonly 'identifier.qualified': 'qualified';
 				readonly 'identifier.qualified.alias': 'alias';
-				readonly 'type.expression.collection.list': 'list';
 				readonly 'type.expression.collection.tuple': 'tuple';
 				readonly 'type.expression.function.pointer': 'pointer';
 				readonly 'type.expression.instantiation': 'instantiation';

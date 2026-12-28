@@ -319,99 +319,99 @@ export const fixedText = (kind: number): any => {
 			return 'global';
 		case 166:
 			return 'readonly';
-		case 173:
+		case 169:
 			return 'Cdecl';
-		case 174:
+		case 170:
 			return 'Stdcall';
-		case 175:
+		case 171:
 			return 'Thiscall';
-		case 176:
+		case 172:
 			return 'Fastcall';
-		case 177:
+		case 173:
 			return 'else';
-		case 178:
+		case 174:
 			return 'warning';
-		case 179:
+		case 175:
 			return 'checksum';
-		case 180:
+		case 176:
 			return 'unmanaged';
-		case 181:
+		case 177:
 			return 'static';
-		case 182:
+		case 178:
 			return '++';
-		case 183:
+		case 179:
 			return '--';
-		case 184:
+		case 180:
 			return '+=';
-		case 185:
+		case 181:
 			return '-=';
-		case 186:
+		case 182:
 			return '*=';
-		case 187:
+		case 183:
 			return '/=';
-		case 188:
+		case 184:
 			return '%=';
-		case 189:
+		case 185:
 			return '&=';
-		case 190:
+		case 186:
 			return '^=';
-		case 191:
+		case 187:
 			return '|=';
-		case 192:
+		case 188:
 			return '<<=';
-		case 193:
+		case 189:
 			return '>>=';
-		case 194:
+		case 190:
 			return '>>>=';
-		case 195:
+		case 191:
 			return '??=';
-		case 196:
+		case 192:
 			return 'ascending';
-		case 197:
+		case 193:
 			return 'descending';
-		case 198:
+		case 194:
 			return 'file';
-		case 199:
+		case 195:
 			return 'notnull';
-		case 200:
+		case 196:
 			return 'yield';
-		case 201:
+		case 197:
 			return 'public';
-		case 202:
+		case 198:
 			return 'private';
-		case 203:
+		case 199:
 			return 'protected';
-		case 204:
+		case 200:
 			return 'internal';
-		case 205:
+		case 201:
 			return 'const';
-		case 206:
+		case 202:
 			return 'virtual';
-		case 207:
+		case 203:
 			return 'abstract';
-		case 208:
+		case 204:
 			return 'sealed';
-		case 209:
+		case 205:
 			return 'override';
-		case 210:
+		case 206:
 			return 'required';
-		case 211:
+		case 207:
 			return 'volatile';
-		case 212:
+		case 208:
 			return 'async';
-		case 213:
+		case 209:
 			return 'partial';
-		case 221:
+		case 217:
 			return 'field';
-		case 222:
+		case 218:
 			return 'method';
-		case 223:
+		case 219:
 			return 'param';
-		case 224:
+		case 220:
 			return 'property';
-		case 225:
+		case 221:
 			return 'type';
-		case 226:
+		case 222:
 			return 'typevar';
 		case 234:
 			return 'case';
@@ -807,7 +807,7 @@ const holds70 = (items: any) => items.some((item0: any) => valueText(item0, fixe
 const holds71 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'in');
 const holds72 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'checked');
 const holds73 = (items: any) => items.some((item0: any) => valueText(item0, fixedText) === 'unchecked');
-export const pathOf171 = (node: any): any => {
+export const pathOf167 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && text0.startsWith('///');
@@ -816,7 +816,7 @@ export const pathOf171 = (node: any): any => {
 	return 'comment.line';
 };
 
-export const pathOf172 = (node: any): any => {
+export const pathOf168 = (node: any): any => {
 	const held0 = [node].some((item0: any): any => {
 		const text0 = valueText(item0, fixedText);
 		return text0 !== undefined && text0.startsWith('/**');
@@ -2390,7 +2390,7 @@ export const pathOf350 = (node: any): any => {
 
 export const pathOf378 = (node: any): any => {
 	const node_const = node.const();
-	const held0 = keywordItems(node_const, 'const', 205).some((item0: any) => valueText(item0, fixedText) !== undefined);
+	const held0 = keywordItems(node_const, 'const', 201).some((item0: any) => valueText(item0, fixedText) !== undefined);
 	if (held0) return 'declaration.variable.constant';
 	return 'declaration.variable';
 };

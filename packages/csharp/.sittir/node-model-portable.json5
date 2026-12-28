@@ -6207,7 +6207,7 @@
             }
           ],
           "parent": "array_rank_specifier",
-          "slot": "expressions",
+          "slot": "lengths",
           "multiple": false,
           "path": [
             {
@@ -6220,7 +6220,32 @@
             },
             {
               "owner": "array_rank_specifier",
-              "slot": "expressions"
+              "slot": "lengths"
+            }
+          ]
+        },
+        {
+          "name": "dimensions",
+          "route": "nested",
+          "via": [
+            {
+              "field": "type",
+              "kind": "array_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "array_type",
+          "slot": "dimensions",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "array_creation_expression",
+              "slot": "type"
+            },
+            {
+              "owner": "array_type",
+              "slot": "dimensions"
             }
           ]
         },
@@ -6262,8 +6287,31 @@
       ]
     },
     "array_rank_specifier": {
+      "vocab": "type.element.dimension",
+      "read": [
+        {
+          "vocab": "type.element.dimension",
+          "toplevel": true,
+          "within": [],
+          "pins": [],
+          "test": []
+        }
+      ],
+      "slots": [
+        {
+          "name": "lengths",
+          "route": "slot",
+          "slot": "lengths",
+          "path": [
+            {
+              "owner": "array_rank_specifier",
+              "slot": "lengths"
+            }
+          ]
+        }
+      ],
       "container": {
-        "slot": "expressions",
+        "slot": "lengths",
         "kinds": [
           "expression"
         ],
@@ -6295,13 +6343,38 @@
           ]
         },
         {
-          "name": "lengths",
+          "name": "dimensions",
           "route": "slot",
-          "slot": "rank",
+          "slot": "dimensions",
+          "path": [
+            {
+              "owner": "array_type",
+              "slot": "dimensions"
+            }
+          ]
+        },
+        {
+          "name": "lengths",
+          "route": "nested",
+          "via": [
+            {
+              "field": "rank",
+              "kind": "array_rank_specifier",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "array_rank_specifier",
+          "slot": "lengths",
+          "multiple": false,
           "path": [
             {
               "owner": "array_type",
               "slot": "rank"
+            },
+            {
+              "owner": "array_rank_specifier",
+              "slot": "lengths"
             }
           ]
         }
@@ -13450,7 +13523,7 @@
         "list": true
       }
     },
-    "escape_sequence_arm1": {
+    "escape_sequence_hex": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -13463,7 +13536,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm2": {
+    "escape_sequence_simple": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -13476,7 +13549,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm3": {
+    "escape_sequence_unicode_fixed": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -13489,7 +13562,7 @@
       ],
       "slots": []
     },
-    "escape_sequence_arm4": {
+    "escape_sequence_unicode_wide": {
       "vocab": "literal.string.escape",
       "read": [
         {
@@ -18780,12 +18853,26 @@
       "slots": [
         {
           "name": "lengths",
-          "route": "slot",
-          "slot": "rank",
+          "route": "nested",
+          "via": [
+            {
+              "field": "rank",
+              "kind": "array_rank_specifier",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "array_rank_specifier",
+          "slot": "lengths",
+          "multiple": false,
           "path": [
             {
               "owner": "implicit_array_creation_expression",
               "slot": "rank"
+            },
+            {
+              "owner": "array_rank_specifier",
+              "slot": "lengths"
             }
           ]
         },
@@ -37934,7 +38021,7 @@
             }
           ],
           "parent": "array_rank_specifier",
-          "slot": "expressions",
+          "slot": "lengths",
           "multiple": false,
           "path": [
             {
@@ -37947,7 +38034,32 @@
             },
             {
               "owner": "array_rank_specifier",
-              "slot": "expressions"
+              "slot": "lengths"
+            }
+          ]
+        },
+        {
+          "name": "dimensions",
+          "route": "nested",
+          "via": [
+            {
+              "field": "type",
+              "kind": "array_type",
+              "after": null,
+              "anchor": null
+            }
+          ],
+          "parent": "array_type",
+          "slot": "dimensions",
+          "multiple": false,
+          "path": [
+            {
+              "owner": "stackalloc_expression",
+              "slot": "type"
+            },
+            {
+              "owner": "array_type",
+              "slot": "dimensions"
             }
           ]
         },
@@ -40524,8 +40636,8 @@
       },
       {
         "depth": 3,
-        "paths": 119,
-        "kinds": 101,
+        "paths": 120,
+        "kinds": 102,
         "refinements": 59
       },
       {

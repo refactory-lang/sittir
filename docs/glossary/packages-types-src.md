@@ -2424,15 +2424,19 @@ The `Bounds` namespace of csharp types: `clause.bounds.constructor` is read as i
 
 ### `packages/types/src/vocabulary/features/csharp-types/index.ts::CsharpTypes`
 
-The csharp-types feature: the bounds that name no type, decimals, scoped references and arrays of a stated length. C# composes it.
+The csharp-types feature: the bounds that name no type, decimals, scoped references and arrays with a list of lengths for each pair of brackets. C# composes it.
 
 ### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type`
 
 The csharp-types type of the vocabulary.
 
+### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Element`
+
+The `Element` namespace of csharp types: `type.element.dimension` gains `lengths`, one item for each dimension its pair of brackets has, a hole where it states no length (`[,]` holds two).
+
 ### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Expression`
 
-The `Expression` namespace of csharp types: `type.expression.collection.list` gains the slot `lengths`; `type.expression.function.pointer` gains the slot `callingConvention`; `type.expression.reference` gains the modifier `readonly`. `lengths` are the lengths of the array a construction makes (C#'s `new int[2, 3]`), and `callingConvention` is a function pointer's (`delegate* unmanaged[Cdecl]<int, void>`).
+The `Expression` namespace of csharp types: `type.expression.collection.list` gains the slots `lengths` and `dimensions`; `type.expression.function.pointer` gains the slot `callingConvention`; `type.expression.reference` gains the modifier `readonly`. `lengths` are those of the first pair of brackets, the outermost array, and `dimensions` the pairs after it, from the outside in: `int[][,]` is an array whose elements are arrays of two dimensions. `callingConvention` is a function pointer's (`delegate* unmanaged[Cdecl]<int, void>`).
 
 ### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Primitive`
 
@@ -3198,11 +3202,19 @@ The array-creation-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression::Collection`
 
-The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. A length whose brackets have attributes of their own is a `type.element.dimension` that holds it (`new int @A [3]`). The namespace declares no kind of its own.
+The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. A length whose brackets have attributes of their own is a `type.element.dimension` that holds it (`new int @A [3]`). Its `dimensions` are the pairs of brackets of a new array that give no length of their own: those after the lengths (`new int[3][]`), or all of them where an initializer follows. The namespace declares no kind of its own.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/index.ts::ArrayCreationExpressions`
 
-The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list` and the `length` of a `type.element.dimension`. Java holds it, and on paper C# and C++.
+The array-creation-expressions feature: a new array, created with the length of each of its dimensions, and with one item for each pair of brackets behind those of the lengths. It gates the path `type.element.dimension` and adds the `lengths` and `dimensions` members of `expression.collection.list`. Java and C# hold it, and on paper C++.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/type.ts::Type`
+
+What array creation adds to types: the kind `type.element.dimension`.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/type.ts::Type::Element`
+
+The `Element` namespace of array creation: `type.element.dimension` is one pair of brackets, a part of a type and no type by itself.
 
 ### `packages/types/src/vocabulary/features/java-expressions/type.ts::Type`
 
@@ -3214,19 +3226,15 @@ The `Element` namespace of java expressions: `type.element.dimension` gains the 
 
 ### `packages/types/src/vocabulary/features/array-dimensions/index.ts::ArrayDimensions`
 
-The array-dimensions feature: pairs of brackets that stand apart from the element type, one item for each pair (Java's `int a[][]`, `int f()[]` and `new int[3][]`), and the attributes of a pair (`int @A []`). It gates the path `type.element.dimension`, adds the `dimensions` members, and gives an array type the `attributes` of its own pair. Java holds it, and on paper C# and C++.
+The array-dimensions feature: pairs of brackets that stand apart from the element type, one item for each pair (Java's `int a[][]` and `int f()[]`), and the attributes of a pair (`int @A []`). It adds the `dimensions` members of declarations and the `attributes` of a `type.element.dimension`, and gives an array type the `attributes` of its own pair. Java holds it, and on paper C++.
 
 ### `packages/types/src/vocabulary/features/array-dimensions/declaration.ts::Declaration`
 
 The members array dimensions add to declarations: `dimensions`, the pairs of brackets written after the name of a parameter, a variable or a method, which can't join the type written before it, each a `type.element.dimension`. Their number is the list's length.
 
-### `packages/types/src/vocabulary/features/array-dimensions/expression.ts::Expression`
-
-The member array dimensions add to `expression.collection.list`: `dimensions`, the pairs of brackets of a new array that give no length: those after the lengths (`new int[3][]`), or all of them where an initializer follows.
-
 ### `packages/types/src/vocabulary/features/array-dimensions/type.ts::Type`
 
-What array dimensions add to types. `type.element.dimension` is one pair of brackets with its `attributes`, a part of a type and no type by itself. `type.expression.collection.list` gains `attributes`, those of its own pair: `int @A [] @B []` is an array with `@A` whose elements are arrays with `@B`.
+What array dimensions add to types: `type.element.dimension` gains `attributes`. `type.expression.collection.list` gains `attributes`, those of its own pair: `int @A [] @B []` is an array with `@A` whose elements are arrays with `@B`.
 
 ### `packages/types/src/vocabulary/features/attributed-types/index.ts::AttributedTypes`
 

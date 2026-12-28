@@ -104,6 +104,7 @@ import {
 	place21,
 	place22,
 	place24,
+	place26,
 	place27,
 	place28,
 	place29,
@@ -141,10 +142,6 @@ import {
 	_leafRe_buildIdentifier,
 	_leafRe_buildPreprocIfText2,
 	_leafRe_buildPreprocArg,
-	_leafRe_buildEscapeSequenceArm1,
-	_leafRe_buildEscapeSequenceArm2,
-	_leafRe_buildEscapeSequenceArm3,
-	_leafRe_buildEscapeSequenceArm4,
 	_leafRe_buildStringContent,
 	_leafRe_buildRawStringContent,
 	_slotRe_buildStringLiteralEncoding_suffix,
@@ -183,6 +180,10 @@ import {
 	_slotRe_buildCharacterLiteralEscapedHex_content,
 	_slotRe_buildCharacterLiteralEscapedUnicodeFixed_content,
 	_slotRe_buildCharacterLiteralEscapedUnicodeWide_content,
+	_slotRe_buildEscapeSequenceSimple_content,
+	_slotRe_buildEscapeSequenceHex_content,
+	_slotRe_buildEscapeSequenceUnicodeFixed_content,
+	_slotRe_buildEscapeSequenceUnicodeWide_content,
 	_slotRe_buildVerbatimStringLiteralText_content,
 	_slotRe_buildVerbatimStringLiteralBytes_content,
 	_slotRe_buildVerbatimStringLiteralBytes_encoding,
@@ -8960,8 +8961,15 @@ export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
 
 export function buildArrayType<
 	ElementSlot extends T.ArrayType.Config['element'],
-	RankSlot extends T.ArrayType.Config['rank']
->(config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; rank: RankSlot }, T.ArrayType>): T.ArrayType.Bound;
+	RankSlot extends T.ArrayType.Config['rank'],
+	DimensionsSlot extends T.ArrayType.Config['dimensions']
+>(
+	config: RefusingConfig<
+		T.ArrayType.Config,
+		{ element: ElementSlot; rank: RankSlot; dimensions: DimensionsSlot },
+		T.ArrayType
+	>
+): T.ArrayType.Bound;
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
 	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
@@ -8976,14 +8984,17 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 		),
 		() => buildArrayRankSpecifier()
 	);
+	const _dimensions = listStorage<NonNullable<T.ArrayType['_dimensions']>>(config.dimensions ?? []);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, rank: _rank });
+	if (handle !== undefined)
+		admitChildren(handle, 'array_type', { element: _element, rank: _rank, dimensions: _dimensions });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _rank });
+	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _rank, _dimensions });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayType as const);
 		storeCell(arena, record, 2, _element);
 		storeCell(arena, record, 3, _rank);
+		storeList(arena, record, 4, _dimensions);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
@@ -9003,27 +9014,34 @@ function buildArrayType$patch(source: object, config: T.ArrayType.Config): T.Arr
 		),
 		() => buildArrayRankSpecifier()
 	);
+	const _dimensions = listStorage<NonNullable<T.ArrayType['_dimensions']>>(config.dimensions ?? []);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, rank: _rank });
+	if (handle !== undefined)
+		admitChildren(handle, 'array_type', { element: _element, rank: _rank, dimensions: _dimensions });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _rank });
+	handle?.verifyStored?.(TSKindId.ArrayType as const, { _element, _rank, _dimensions });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayType as const);
 		patchCell(arena, record, 2, carriedSlot(source, 'element', _element));
 		patchCell(arena, record, 3, carriedSlot(source, 'rank', _rank));
+		patchList(arena, record, 4, _dimensions);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayType.Bound;
 	});
 }
 function buildArrayType$set(
 	source: object,
-	...[slot, input]: ['element', Partial<T.ArrayType.Config>] | ['rank', Partial<T.ArrayType.Config>]
+	...[slot, input]:
+		| ['element', Partial<T.ArrayType.Config>]
+		| ['rank', Partial<T.ArrayType.Config>]
+		| ['dimensions', Partial<T.ArrayType.Config>]
 ): T.ArrayType.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
 			case 'element':
 			case 'rank':
+			case 'dimensions':
 				return buildArrayType$patch(source, { ...(inputs.config as T.ArrayType.Config), ...input });
 		}
 	}
@@ -9062,6 +9080,18 @@ function buildArrayType$set(
 				_rank
 			) as unknown as T.ArrayType.Bound;
 		}
+		case 'dimensions': {
+			const config = input;
+			const _dimensions = listStorage<NonNullable<T.ArrayType['_dimensions']>>(config.dimensions ?? []);
+			return setSlot(
+				source,
+				TSKindId.ArrayType as const,
+				'array_type',
+				2,
+				'dimensions',
+				_dimensions
+			) as unknown as T.ArrayType.Bound;
+		}
 	}
 }
 function withArrayType(node: object, setter: string, args: readonly unknown[]): unknown {
@@ -9076,7 +9106,7 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 				node,
 				'rank',
 				'_rank',
-				'expressions',
+				'lengths',
 				false,
 				true,
 				undefined,
@@ -9091,7 +9121,7 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 								{
 									slot: 'rank',
 									kind: TSKindId.ArrayRankSpecifier as const,
-									items: 'expressions',
+									items: 'lengths',
 									optional: false,
 									make: buildArrayRankSpecifier
 								},
@@ -9110,31 +9140,37 @@ function withArrayType(node: object, setter: string, args: readonly unknown[]): 
 				(kind) => kind === TSKindId.ArrayRankSpecifier,
 				(kind) => kind === TSKindId.ArrayRankSpecifier
 			);
+		case 'dimensions':
+			return applySetter(args, (...values: Admit<T.ArrayRankSpecifier[]>) =>
+				rebuilt(node, handle, () =>
+					buildArrayType$set(node, 'dimensions', { dimensions: placeEach(restItems(values), place26) })
+				)
+			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
 }
 
 export function buildArrayRankSpecifier(): T.EmptyArrayRankSpecifier;
 export function buildArrayRankSpecifier<A extends Admit<(T.Expression | null)[]>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArrayRankSpecifier, 'expressions'>>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArrayRankSpecifier, 'lengths'>>
 ): T.ArrayRankSpecifier.Bound;
 export function buildArrayRankSpecifier<V extends ListItems<Admit<(T.Expression | null)[]>>>(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrayRankSpecifier, 'expressions'>>
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrayRankSpecifier, 'lengths'>>
 ): T.ArrayRankSpecifier.Bound;
 export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifier.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Expression | null)[]>;
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, children);
-	const _expressions = admitHoles(
-		rejectBareText(children, 'ArrayRankSpecifier.expressions', 'a built Expression'),
-		'ArrayRankSpecifier.expressions'
+	const _lengths = admitHoles(
+		rejectBareText(children, 'ArrayRankSpecifier.lengths', 'a built Expression'),
+		'ArrayRankSpecifier.lengths'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { expressions: _expressions });
+	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { lengths: _lengths });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayRankSpecifier as const, { _expressions });
+	handle?.verifyStored?.(TSKindId.ArrayRankSpecifier as const, { _lengths });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.ArrayRankSpecifier as const);
-		storeList(arena, record, 2, _expressions);
+		storeList(arena, record, 2, _lengths);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayRankSpecifier.Bound;
 	});
@@ -9143,17 +9179,17 @@ export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifie
 function buildArrayRankSpecifier$patch(source: object, ...args: unknown[]): T.ArrayRankSpecifier.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Expression | null)[]>;
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, children);
-	const _expressions = admitHoles(
-		rejectBareText(children, 'ArrayRankSpecifier.expressions', 'a built Expression'),
-		'ArrayRankSpecifier.expressions'
+	const _lengths = admitHoles(
+		rejectBareText(children, 'ArrayRankSpecifier.lengths', 'a built Expression'),
+		'ArrayRankSpecifier.lengths'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { expressions: _expressions });
+	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { lengths: _lengths });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.ArrayRankSpecifier as const, { _expressions });
+	handle?.verifyStored?.(TSKindId.ArrayRankSpecifier as const, { _lengths });
 	return arena.scope(() => {
 		const record = arena.copy(source, TSKindId.ArrayRankSpecifier as const);
-		patchList(arena, record, 2, _expressions);
+		patchList(arena, record, 2, _lengths);
 		const node = arena.view(record);
 		return node as unknown as T.ArrayRankSpecifier.Bound;
 	});
@@ -9161,7 +9197,7 @@ function buildArrayRankSpecifier$patch(source: object, ...args: unknown[]): T.Ar
 function withArrayRankSpecifier(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
-		case 'expressions':
+		case 'lengths':
 			return applySetter(args, (...vs: Admit<T.Expression>[]) =>
 				rebuilt(node, handle, () => buildArrayRankSpecifier$patch(node, ...restItems(vs)))
 			);
@@ -18704,7 +18740,7 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 				node,
 				'rank',
 				'_rank',
-				'expressions',
+				'lengths',
 				false,
 				true,
 				undefined,
@@ -18719,7 +18755,7 @@ function withImplicitArrayCreationExpression(node: object, setter: string, args:
 								{
 									slot: 'rank',
 									kind: TSKindId.ArrayRankSpecifier as const,
-									items: 'expressions',
+									items: 'lengths',
 									optional: false,
 									make: buildArrayRankSpecifier
 								},
@@ -24576,166 +24612,6 @@ function withShebangDirective(node: object, setter: string, args: readonly unkno
 			);
 	}
 	throw new Error(`shebang_directive has no $with.${setter}`);
-}
-
-export function buildEscapeSequenceArm1(text: string): LeafLiteral<T.EscapeSequenceArm1.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm1: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm1: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm1.test(text))
-		throw new Error(`escape_sequence_arm1: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm1 as const,
-		text,
-		O.objectEscapeSequenceArm1$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm1.Bound['$type']>;
-}
-
-function leafEscapeSequenceArm1(
-	tree: TreeHandle,
-	textRef: BuiltText,
-	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
-): object {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm1 as const,
-		$tree: tree,
-		$textRef: textRef,
-		$site: site,
-		$words: words,
-		[RELEASE_COUNT]: releaseCount,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
-}
-
-export function buildEscapeSequenceArm2(text: string): LeafLiteral<T.EscapeSequenceArm2.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm2: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm2: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm2.test(text))
-		throw new Error(`escape_sequence_arm2: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm2 as const,
-		text,
-		O.objectEscapeSequenceArm2$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm2.Bound['$type']>;
-}
-
-function leafEscapeSequenceArm2(
-	tree: TreeHandle,
-	textRef: BuiltText,
-	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
-): object {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm2 as const,
-		$tree: tree,
-		$textRef: textRef,
-		$site: site,
-		$words: words,
-		[RELEASE_COUNT]: releaseCount,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
-}
-
-export function buildEscapeSequenceArm3(text: string): LeafLiteral<T.EscapeSequenceArm3.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm3: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm3: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm3.test(text))
-		throw new Error(`escape_sequence_arm3: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm3 as const,
-		text,
-		O.objectEscapeSequenceArm3$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm3.Bound['$type']>;
-}
-
-function leafEscapeSequenceArm3(
-	tree: TreeHandle,
-	textRef: BuiltText,
-	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
-): object {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm3 as const,
-		$tree: tree,
-		$textRef: textRef,
-		$site: site,
-		$words: words,
-		[RELEASE_COUNT]: releaseCount,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
-}
-
-export function buildEscapeSequenceArm4(text: string): LeafLiteral<T.EscapeSequenceArm4.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm4: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm4: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm4.test(text))
-		throw new Error(`escape_sequence_arm4: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm4 as const,
-		text,
-		O.objectEscapeSequenceArm4$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm4.Bound['$type']>;
-}
-
-function leafEscapeSequenceArm4(
-	tree: TreeHandle,
-	textRef: BuiltText,
-	site: LeafSite | undefined,
-	words: ChunkWords | undefined,
-	releaseCount: number
-): object {
-	const node = {
-		$type: TSKindId.EscapeSequenceArm4 as const,
-		$tree: tree,
-		$textRef: textRef,
-		$site: site,
-		$words: words,
-		[RELEASE_COUNT]: releaseCount,
-		$_layout: undefined,
-		$text: leafText,
-		$render: handleRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handleEngine,
-		[Symbol.dispose]: handleDispose
-	};
-	node.$trivia = { leading: leafLeading, trailing: leafTrailing, [RECEIVER]: node };
-	return node;
 }
 
 export function buildCommentArm1(content: string, affix?: true): T.CommentArm1.Bound;
@@ -31875,6 +31751,264 @@ function withCharacterLiteralEscapedUnicodeWide(node: object, setter: string, ar
 	throw new Error(`character_literal_escaped_unicode_wide has no $with.${setter}`);
 }
 
+export function buildEscapeSequenceSimple(content: string, affix?: true): T.EscapeSequenceSimple.Bound;
+export function buildEscapeSequenceSimple(text: `\\${string}`, affix: false): T.EscapeSequenceSimple.Bound;
+export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceSimple_content.test(_content))
+		throw new Error(`escape_sequence_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_simple', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceSimple as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.EscapeSequenceSimple as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceSimple.Bound;
+	});
+}
+
+function buildEscapeSequenceSimple$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceSimple.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceSimple_content.test(_content))
+		throw new Error(`escape_sequence_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_simple', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceSimple as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.EscapeSequenceSimple as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceSimple.Bound;
+	});
+}
+function withEscapeSequenceSimple(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildEscapeSequenceSimple$patch(node, value))
+			);
+	}
+	throw new Error(`escape_sequence_simple has no $with.${setter}`);
+}
+
+export function buildEscapeSequenceHex(content: string, affix?: true): T.EscapeSequenceHex.Bound;
+export function buildEscapeSequenceHex(text: `\\${string}`, affix: false): T.EscapeSequenceHex.Bound;
+export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_hex');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceHex_content.test(_content))
+		throw new Error(`escape_sequence_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_hex', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceHex as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.EscapeSequenceHex as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceHex.Bound;
+	});
+}
+
+function buildEscapeSequenceHex$patch(source: object, input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_hex');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceHex_content.test(_content))
+		throw new Error(`escape_sequence_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_hex', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceHex as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.EscapeSequenceHex as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceHex.Bound;
+	});
+}
+function withEscapeSequenceHex(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildEscapeSequenceHex$patch(node, value))
+			);
+	}
+	throw new Error(`escape_sequence_hex has no $with.${setter}`);
+}
+
+export function buildEscapeSequenceUnicodeFixed(content: string, affix?: true): T.EscapeSequenceUnicodeFixed.Bound;
+export function buildEscapeSequenceUnicodeFixed(text: `\\${string}`, affix: false): T.EscapeSequenceUnicodeFixed.Bound;
+export function buildEscapeSequenceUnicodeFixed(
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeFixed.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeFixed_content.test(_content))
+		throw new Error(`escape_sequence_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_fixed', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeFixed as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.EscapeSequenceUnicodeFixed as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceUnicodeFixed.Bound;
+	});
+}
+
+function buildEscapeSequenceUnicodeFixed$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeFixed.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeFixed_content.test(_content))
+		throw new Error(`escape_sequence_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_fixed', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeFixed as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.EscapeSequenceUnicodeFixed as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceUnicodeFixed.Bound;
+	});
+}
+function withEscapeSequenceUnicodeFixed(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildEscapeSequenceUnicodeFixed$patch(node, value))
+			);
+	}
+	throw new Error(`escape_sequence_unicode_fixed has no $with.${setter}`);
+}
+
+export function buildEscapeSequenceUnicodeWide(content: string, affix?: true): T.EscapeSequenceUnicodeWide.Bound;
+export function buildEscapeSequenceUnicodeWide(text: `\\${string}`, affix: false): T.EscapeSequenceUnicodeWide.Bound;
+export function buildEscapeSequenceUnicodeWide(
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeWide.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_wide');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeWide_content.test(_content))
+		throw new Error(`escape_sequence_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_wide', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeWide as const, { _content });
+	return arena.scope(() => {
+		const record = arena.record(TSKindId.EscapeSequenceUnicodeWide as const);
+		storeCell(arena, record, 2, _content);
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceUnicodeWide.Bound;
+	});
+}
+
+function buildEscapeSequenceUnicodeWide$patch(
+	source: object,
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeWide.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_wide');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeWide_content.test(_content))
+		throw new Error(`escape_sequence_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_wide', { content: _content });
+	const arena = engineArenaOf(handle);
+	handle?.verifyStored?.(TSKindId.EscapeSequenceUnicodeWide as const, { _content });
+	return arena.scope(() => {
+		const record = arena.copy(source, TSKindId.EscapeSequenceUnicodeWide as const);
+		patchCell(arena, record, 2, carriedSlot(source, 'content', _content));
+		const node = arena.view(record);
+		return node as unknown as T.EscapeSequenceUnicodeWide.Bound;
+	});
+}
+function withEscapeSequenceUnicodeWide(node: object, setter: string, args: readonly unknown[]): unknown {
+	const handle = handleOf(node as RecordHandle);
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildEscapeSequenceUnicodeWide$patch(node, value))
+			);
+	}
+	throw new Error(`escape_sequence_unicode_wide has no $with.${setter}`);
+}
+
 export function buildVerbatimStringLiteralText(): T.EmptyVerbatimStringLiteralText;
 export function buildVerbatimStringLiteralText<V extends Admit<string>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -35752,10 +35886,6 @@ export type FluentKindMap = {
 	preproc_define: T.PreprocDefine.Bound;
 	preproc_undef: T.PreprocUndef.Bound;
 	shebang_directive: T.ShebangDirective.Bound;
-	escape_sequence_arm1: T.EscapeSequenceArm1;
-	escape_sequence_arm2: T.EscapeSequenceArm2;
-	escape_sequence_arm3: T.EscapeSequenceArm3;
-	escape_sequence_arm4: T.EscapeSequenceArm4;
 	comment_arm1: T.CommentArm1.Bound;
 	comment_arm2: T.CommentArm2.Bound;
 	enum_member_declaration_list_elements: T.EnumMemberDeclarationListElements.Bound;
@@ -35818,6 +35948,10 @@ export type FluentKindMap = {
 	character_literal_escaped_hex: T.CharacterLiteralEscapedHex.Bound;
 	character_literal_escaped_unicode_fixed: T.CharacterLiteralEscapedUnicodeFixed.Bound;
 	character_literal_escaped_unicode_wide: T.CharacterLiteralEscapedUnicodeWide.Bound;
+	escape_sequence_simple: T.EscapeSequenceSimple.Bound;
+	escape_sequence_hex: T.EscapeSequenceHex.Bound;
+	escape_sequence_unicode_fixed: T.EscapeSequenceUnicodeFixed.Bound;
+	escape_sequence_unicode_wide: T.EscapeSequenceUnicodeWide.Bound;
 	verbatim_string_literal_text: T.VerbatimStringLiteralText.Bound;
 	verbatim_string_literal_bytes: T.VerbatimStringLiteralBytes.Bound;
 	enum_declaration_with_body: T.EnumDeclarationWithBody.Bound;
@@ -35862,20 +35996,24 @@ export const builtViews: BuiltViews = Object.freeze({
 		138: withStringLiteralEncoding,
 		139: withRawStringLiteralText,
 		164: withShebangDirective,
-		171: withCommentArm1,
-		172: withCommentArm2,
-		214: withIntegerLiteralDecimal,
-		215: withIntegerLiteralHex,
-		216: withIntegerLiteralBinary,
-		217: withRealLiteralPoint,
-		218: withRealLiteralLeadingPoint,
-		219: withRealLiteralScientific,
-		220: withRealLiteralSuffixed,
-		227: withCharacterLiteralPlain,
-		228: withCharacterLiteralEscapedSimple,
-		229: withCharacterLiteralEscapedHex,
-		230: withCharacterLiteralEscapedUnicodeFixed,
-		231: withCharacterLiteralEscapedUnicodeWide,
+		167: withCommentArm1,
+		168: withCommentArm2,
+		210: withIntegerLiteralDecimal,
+		211: withIntegerLiteralHex,
+		212: withIntegerLiteralBinary,
+		213: withRealLiteralPoint,
+		214: withRealLiteralLeadingPoint,
+		215: withRealLiteralScientific,
+		216: withRealLiteralSuffixed,
+		223: withCharacterLiteralPlain,
+		224: withCharacterLiteralEscapedSimple,
+		225: withCharacterLiteralEscapedHex,
+		226: withCharacterLiteralEscapedUnicodeFixed,
+		227: withCharacterLiteralEscapedUnicodeWide,
+		228: withEscapeSequenceSimple,
+		229: withEscapeSequenceHex,
+		230: withEscapeSequenceUnicodeFixed,
+		231: withEscapeSequenceUnicodeWide,
 		232: withVerbatimStringLiteralText,
 		233: withVerbatimStringLiteralBytes,
 		238: withInterpolationVerbatimStart,
@@ -36126,22 +36264,26 @@ export const builtViews: BuiltViews = Object.freeze({
 		580: withSwitchSectionDefault,
 		581: withGotoStatementLabel,
 		582: withGotoStatementCase,
-		632: withElementBindingExpression,
-		633: withInterpolationQuote
+		633: withElementBindingExpression,
+		634: withInterpolationQuote
 	}),
 	words: Object.freeze({
 		138: 4,
 		139: 4,
 		164: 4,
-		171: 4,
-		172: 4,
-		214: 5,
-		215: 6,
-		216: 6,
-		217: 9,
-		218: 8,
-		219: 8,
-		220: 5,
+		167: 4,
+		168: 4,
+		210: 5,
+		211: 6,
+		212: 6,
+		213: 9,
+		214: 8,
+		215: 8,
+		216: 5,
+		223: 4,
+		224: 4,
+		225: 4,
+		226: 4,
 		227: 4,
 		228: 4,
 		229: 4,
@@ -36209,7 +36351,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		327: 4,
 		328: 4,
 		329: 3,
-		332: 4,
+		332: 5,
 		334: 3,
 		335: 3,
 		336: 3,
@@ -36397,22 +36539,26 @@ export const builtViews: BuiltViews = Object.freeze({
 		580: 3,
 		581: 3,
 		582: 3,
-		632: 3,
-		633: 3
+		633: 3,
+		634: 3
 	}),
 	cells: Object.freeze({
 		138: 2,
 		139: 2,
 		164: 2,
-		171: 2,
-		172: 2,
+		167: 2,
+		168: 2,
+		210: 2,
+		211: 2,
+		212: 2,
+		213: 2,
 		214: 2,
 		215: 2,
 		216: 2,
-		217: 2,
-		218: 2,
-		219: 2,
-		220: 2,
+		223: 2,
+		224: 2,
+		225: 2,
+		226: 2,
 		227: 2,
 		228: 2,
 		229: 2,
@@ -36668,30 +36814,30 @@ export const builtViews: BuiltViews = Object.freeze({
 		580: 2,
 		581: 2,
 		582: 2,
-		632: 2,
-		633: 2
+		633: 2,
+		634: 2
 	}),
 	places: Object.freeze({
 		138: [[2, false, '_suffix']],
 		139: [[2, false, '_suffix']],
 		164: [[2, false, '_content']],
-		171: [[2, false, '_content']],
-		172: [[2, false, '_content']],
-		214: [
+		167: [[2, false, '_content']],
+		168: [[2, false, '_content']],
+		210: [
 			[2, false, '_content'],
 			[3, false, '_suffix']
 		],
-		215: [
+		211: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
 			[4, false, '_suffix']
 		],
-		216: [
+		212: [
 			[2, false, '_radix_prefix'],
 			[3, false, '_content'],
 			[4, false, '_suffix']
 		],
-		217: [
+		213: [
 			[2, false, '_integer'],
 			[3, false, '_fraction'],
 			[4, false, '_marker'],
@@ -36699,24 +36845,28 @@ export const builtViews: BuiltViews = Object.freeze({
 			[6, false, '_exponent'],
 			[7, false, '_suffix']
 		],
-		218: [
+		214: [
 			[2, false, '_fraction'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
 			[6, false, '_suffix']
 		],
-		219: [
+		215: [
 			[2, false, '_integer'],
 			[3, false, '_marker'],
 			[4, false, '_exponent_sign'],
 			[5, false, '_exponent'],
 			[6, false, '_suffix']
 		],
-		220: [
+		216: [
 			[2, false, '_content'],
 			[3, false, '_suffix']
 		],
+		223: [[2, false, '_content']],
+		224: [[2, false, '_content']],
+		225: [[2, false, '_content']],
+		226: [[2, false, '_content']],
 		227: [[2, false, '_content']],
 		228: [[2, false, '_content']],
 		229: [[2, false, '_content']],
@@ -36971,9 +37121,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		329: [[2, true, '_types']],
 		332: [
 			[2, false, '_element'],
-			[3, false, '_rank']
+			[3, false, '_rank'],
+			[4, true, '_dimensions']
 		],
-		334: [[2, true, '_expressions']],
+		334: [[2, true, '_lengths']],
 		335: [[2, false, '_type']],
 		336: [[2, false, '_type']],
 		338: [
@@ -37600,18 +37751,14 @@ export const builtViews: BuiltViews = Object.freeze({
 		580: [[2, true, '_statements']],
 		581: [[2, false, '_label']],
 		582: [[2, false, '_expression']],
-		632: [[2, false, '_arguments']],
-		633: [[2, false, '_content']]
+		633: [[2, false, '_arguments']],
+		634: [[2, false, '_content']]
 	} as const),
 	leaves: Object.freeze({
 		1: leafIdentifier,
 		137: leafStringLiteralContent,
 		143: leafPreprocIfText2,
 		147: leafPreprocArg,
-		167: leafEscapeSequenceArm1,
-		168: leafEscapeSequenceArm2,
-		169: leafEscapeSequenceArm3,
-		170: leafEscapeSequenceArm4,
 		244: leafStringContent,
 		247: leafRawStringContent,
 		441: leafInterpolationFormatClause

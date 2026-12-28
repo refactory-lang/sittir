@@ -1645,11 +1645,11 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly scientific: Builders['buildRealLiteralScientific'];
 		readonly suffixed: Builders['buildRealLiteralSuffixed'];
 	};
-	readonly escapeSequence: typeof F.buildEscapeSequenceArm1 & {
-		readonly arm1: typeof F.buildEscapeSequenceArm1;
-		readonly arm2: typeof F.buildEscapeSequenceArm2;
-		readonly arm3: typeof F.buildEscapeSequenceArm3;
-		readonly arm4: typeof F.buildEscapeSequenceArm4;
+	readonly escapeSequence: typeof F.buildEscapeSequenceSimple & {
+		readonly simple: typeof F.buildEscapeSequenceSimple;
+		readonly hex: typeof F.buildEscapeSequenceHex;
+		readonly unicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
+		readonly unicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
 	};
 	readonly verbatimStringLiteral: Builders['buildVerbatimStringLiteralText'] & {
 		readonly text: Builders['buildVerbatimStringLiteralText'];

@@ -37,7 +37,7 @@ const RESERVED_KEYWORD_WITNESSES = [
 	{ text: 'class C { void F() { int class = 1; } }\n', form: ['class'], kind: 'identifier', production: IDENTIFIER_PRODUCTION }
 ] as const;
 
-const RANK = { unary: 17, range: 16, relational: 10, patternNot: 9, assignment: 2, bareRange: -1 } as const;
+const RANK = { unary: 17, range: 16, relational: 10, patternNot: 9, patternAnd: 8, patternOr: 6, assignment: 2, bareRange: -1 } as const;
 const DECISIVE = 20;
 const expressionSymbol = { symbol: 'expression' } as const;
 const CONDITIONAL_ACCESS_MISREAD = [
@@ -135,7 +135,7 @@ const optionalRealSuffix = () => field('suffix', optional(choice(...REAL_SUFFIXE
 
 const attributeItems = ($: Parameters<ReplacingFn>[0]) => field('attributes', seq($.attribute, repeat(seq(',', $.attribute))));
 const unlikelyDeclaration = ($: Parameters<ReplacingFn>[0]) => prec(-1, prec.dynamic(-2 * DECISIVE, $.declaration_expression));
-const joinedPatterns = (word: string): ReplacingFn => ($) => field('patterns', seq($.pattern, repeat1(seq(word, $.pattern))));
+const joinedPatterns = (word: string, rank: number): ReplacingFn => ($) => field('patterns', seq(prec.left(rank, $.pattern), prec.right(0, repeat1(prec.left(rank, seq(word, $.pattern))))));
 const optionalModifiers = ($: Parameters<ReplacingFn>[0]) => optional(field('modifiers', $.modifiers));
 
 export default grammar(enrich(base), wire({
@@ -153,6 +153,8 @@ export default grammar(enrich(base), wire({
 		gap: { separator: preference('newline') },
 		_: {
 			...sharedPunctuation,
+			'"->"/before': preference('tight'),
+			'"->"/after': preference('tight'),
 		},
 		prefix_unary_expression_operator: { 'operator:/after': preference('tight') },
 		prefix_unary_expression_update: { 'operator:/after': preference('tight') },
@@ -187,7 +189,8 @@ export default grammar(enrich(base), wire({
 		pointer_type: { '"*"/before': preference('tight') },
 		function_pointer_type: { '"*"/before': preference('tight'), '"<"/before': preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
 		calling_convention: { '"["/before': preference('tight') },
-		interpolation_alignment_clause: { '","/after': preference('tight') },
+		interpolation_alignment_clause: { '","/after': preference('tight'), after: preference('tight') },
+		pointer_indirection_expression: { '"*"/after': preference('tight') },
 		tuple_pattern: { before: preference('space') },
 		class_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		struct_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
@@ -367,6 +370,10 @@ export default grammar(enrich(base), wire({
 			{ '.': () => choice(token(seq("'", /[^'\\]/, "'")), choice(...CHARACTER_ESCAPES.map((escape) => token(seq("'", '\\', field('content', escape), "'"))))) },
 			{ 0: variant('plain', { default: true }), 1: variant('escaped'), '1/0': variant('simple', { default: true }), '1/1': variant('hex'), '1/2': variant('unicode_fixed'), '1/3': variant('unicode_wide') }
 		],
+		escape_sequence: [
+			{ '.': () => choice(...CHARACTER_ESCAPES.map((escape) => token(seq('\\', escape)))) },
+			{ 0: variant('simple', { default: true }), 1: variant('hex'), 2: variant('unicode_fixed'), 3: variant('unicode_wide') }
+		],
 		string_literal_encoding: { '.': token.immediate(field('suffix', utf8Suffix())) },
 		raw_string_literal_text: { '.': token(field('suffix', utf8Suffix())) },
 		verbatim_string_literal: [
@@ -378,7 +385,8 @@ export default grammar(enrich(base), wire({
 		preproc_pragma: { '1/0/2/0/0/0': identifierOrContextualKeyword, '1/0/2/0/1/0/1/0': identifierOrContextualKeyword, '1/1/1': field('file_name'), '1/1/2': field('guid'), '1/1/3': field('checksum') },
 		enum_declaration: { '1/0': variant('with_body'), '1/1': variant('without_body') },
 		_declaration_list_body: { 0: variant('with_body'), 1: variant('without_body') },
-		array_type: { 0: field('element') },
+		_array_base_type: { '.': narrow.except(match('array_type')) },
+		array_type: { '.': ($) => seq(field('element', $._array_base_type), field('rank', $.array_rank_specifier), field('dimensions', repeat($.array_rank_specifier))) },
 		class_declaration: { 1: field('declaration_list_body') },
 		interface_declaration: { 1: field('declaration_list_body') },
 		record_declaration: [
@@ -402,8 +410,8 @@ export default grammar(enrich(base), wire({
 		list_pattern_elements: { 'item:': ($) => choice($.pattern, $.slice_pattern, '..') },
 		using_directive: { 1: () => seq('using', flag('static'), flag('unsafe')), 2: ($) => field('argument', choice($.using_directive_alias, $.using_directive_namespace)) },
 		non_lvalue_expression: { '.': narrow.except(match('is_pattern_expression')) },
-		and_pattern: { '.': joinedPatterns('and') },
-		or_pattern: { '.': joinedPatterns('or') },
+		and_pattern: { '.': joinedPatterns('and', RANK.patternAnd) },
+		or_pattern: { '.': joinedPatterns('or', RANK.patternOr) },
 		_lambda_expression_init: { '.': ($) => seq(field('attribute_lists', repeat($._attribute_list)), staticAsync(), optional(field('type', $.type)), field('parameters', $._lambda_parameters)) },
 		positional_pattern_clause: { '.': ($) => prec(1, seq('(', optional(seq($.subpattern, repeat(seq(',', prec.dynamic(3, $.subpattern))))), ')')) },
 		order_by_clause: { '.': ($) => seq('orderby', field('orderings', seq($.ordering, repeat(seq(',', $.ordering))))) },
@@ -613,7 +621,7 @@ export default grammar(enrich(base), wire({
 		is_expression: reauthored('misreads-valid-syntax', IS_TYPE_MISREAD, ($, original) => prec(RANK.relational, edit(original.content, { 'right:': choice(prec.dynamic(-1, $.type), $.pattern) }))),
 		type_pattern: reauthored('misreads-valid-syntax', TYPE_PATTERN_MISREAD, (_$, original) => prec.dynamic(-2, original.content)),
 		negated_pattern: reauthored('misreads-valid-syntax', PATTERN_NOT_MISREAD, (_$, original) => prec(RANK.patternNot, original)),
-		argument: reauthored('misreads-valid-syntax', ARGUMENT_MISREAD, ($) => choice($.named_argument, $.reference_argument, $.expression, unlikelyDeclaration($))),
+		argument: reauthored('misreads-valid-syntax', ARGUMENT_MISREAD, ($) => prec(1, choice($.named_argument, $.reference_argument, $.expression, unlikelyDeclaration($)))),
 		_argument_name: vocabulary(($) => seq(field('name', $._identifier), ':')),
 		named_argument: vocabulary(($) => prec(1, seq($._argument_name, field('value', choice($.reference_argument, $.expression, unlikelyDeclaration($)))))),
 		reference_argument: vocabulary(($) => prec(1, seq(field('mode', choice('ref', prec.dynamic(3 * DECISIVE, 'out'), 'in')), field('value', choice($.expression, unlikelyDeclaration($)))))),

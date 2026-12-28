@@ -1,9 +1,9 @@
 {
 	"parser": {
-		"source": "c768ba20a7cfcfbc7450adc08e0ec9d1d6f697bac4a049c252ba492768120821",
-		"wasm": "cc037924de99cd637726ab8d4d2384b6ed145393855e86c06ef52329969450b1"
+		"source": "114fb50f160e36e96511dced2c3d625ccbabfb7db24b99f8a8e24f6ce237390e",
+		"wasm": "850cd0b84061bb0967ced705fd1561d3c0ea64832d670a736f392a20c1d5f8f1"
 	},
-	"inputs": "cf5f539059ec6a876b45d9103b6b00719c497cdff2585f997069689da5acaa05",
+	"inputs": "3ea958935e6653228800cd8e4aa09c730851168e5f2ac710602503d08ff03b1f",
 	"seams": [
 		{"seam":"__for_statement_conditions_optional1:members.0","next":"proven","ends":"+-"},
 		{"seam":"__for_statement_conditions_optional1:members.1/content/members.1","next":"proven","ends":"+-"},
@@ -359,15 +359,15 @@
 		"with_initializers"
 	],
 	"blocked": [
-		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2550,2578,2600,2603,2604,2660,2709,2842,2845,2861,2875,2882,2889,2915,2920,2925,2953,2994,3113,3147,3149,3183,3217,4424,4426,4429,4430,4435,4437,4440,4862,4934,4935,4969,5030],"reasons":["the tight text does not parse as built"]}
+		{"seam":"interpolation_format_clause:members.1","pair":"::","states":[2550,2581,2597,2600,2605,2653,2832,2849,2850,2855,2870,2871,2906,2907,2930,2949,2959,2999,3121,3146,3160,3182,3258,4449,4453,4455,4456,4457,4458,4465,4910,4960,4975,5016,5051],"reasons":["the tight text does not parse as built"]}
 	],
 	"tight": [
 		{"seam":"interpolated_string_expression_regular:members.1","previous":"$","next":"\"","witness":"corpus","reason":"a space at the seam is a parse error"},
 		{"seam":"interpolated_string_expression_regular:members.2/content","previous":"\"","next":"hello","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"interpolated_string_expression_regular:members.2","previous":"\"","next":"hello","witness":"corpus","reason":"the space lexes into the next token"},
 		{"seam":"interpolated_string_expression_regular:members.3","previous":"hello","next":"\"","witness":"corpus","reason":"the space lexes into the previous token"},
-		{"seam":"string_literal:members.1/content","previous":"\"","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
-		{"seam":"string_literal:members.1","previous":"\"","next":"\\xa","witness":"built","reason":"the space lexes into the next token"},
+		{"seam":"string_literal:members.1/content","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
+		{"seam":"string_literal:members.1","previous":"\"","next":"\\a","witness":"built","reason":"the space lexes into the next token"},
 		{"seam":"string_literal:members.2","previous":"\"","next":"\"","witness":"built","reason":"the space lexes into the next token"}
 	],
 	"disagreeing": []

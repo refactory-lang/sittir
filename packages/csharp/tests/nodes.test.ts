@@ -2963,7 +2963,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				type: {
 					$type: TSKindId.ArrayType,
 					element: { $type: TSKindId.Identifier, text: 'test' } as never,
-					rank: [TSKindId.BaseKeyword as never]
+					rank: [TSKindId.BaseKeyword as never],
+					dimensions: []
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.ArrayCreationExpression);
@@ -2974,7 +2975,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				type: {
 					$type: TSKindId.ArrayType,
 					element: { $type: TSKindId.Identifier, text: 'test' } as never,
-					rank: [TSKindId.BaseKeyword as never]
+					rank: [TSKindId.BaseKeyword as never],
+					dimensions: []
 				} as never
 			});
 			const rendered = node.$render!();
@@ -3304,7 +3306,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				type: {
 					$type: TSKindId.ArrayType,
 					element: { $type: TSKindId.Identifier, text: 'test' } as never,
-					rank: [TSKindId.BaseKeyword as never]
+					rank: [TSKindId.BaseKeyword as never],
+					dimensions: []
 				} as never
 			});
 			expect(node.$type).toBe(TSKindId.StackallocExpression);
@@ -3315,7 +3318,8 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 				type: {
 					$type: TSKindId.ArrayType,
 					element: { $type: TSKindId.Identifier, text: 'test' } as never,
-					rank: [TSKindId.BaseKeyword as never]
+					rank: [TSKindId.BaseKeyword as never],
+					dimensions: []
 				} as never
 			});
 			const rendered = node.$render!();
@@ -4954,6 +4958,58 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 		});
 		it('render produces non-empty string', () => {
 			const node = ir.characterLiteralEscapedUnicodeWide('U00000000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('escape_sequence_simple', () => {
+		it('factory produces correct type', () => {
+			const node = ir.escapeSequenceSimple('a');
+			expect(node.$type).toBe(TSKindId.EscapeSequenceSimple);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.escapeSequenceSimple('a');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('escape_sequence_hex', () => {
+		it('factory produces correct type', () => {
+			const node = ir.escapeSequenceHex('x0');
+			expect(node.$type).toBe(TSKindId.EscapeSequenceHex);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.escapeSequenceHex('x0');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('escape_sequence_unicode_fixed', () => {
+		it('factory produces correct type', () => {
+			const node = ir.escapeSequenceUnicodeFixed('u0000');
+			expect(node.$type).toBe(TSKindId.EscapeSequenceUnicodeFixed);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.escapeSequenceUnicodeFixed('u0000');
+			const rendered = node.$render!();
+			expect(rendered.length).toBeGreaterThan(0);
+		});
+	});
+
+	describe('escape_sequence_unicode_wide', () => {
+		it('factory produces correct type', () => {
+			const node = ir.escapeSequenceUnicodeWide('U00000000');
+			expect(node.$type).toBe(TSKindId.EscapeSequenceUnicodeWide);
+			expectBuiltNode(node);
+		});
+		it('render produces non-empty string', () => {
+			const node = ir.escapeSequenceUnicodeWide('U00000000');
 			const rendered = node.$render!();
 			expect(rendered.length).toBeGreaterThan(0);
 		});

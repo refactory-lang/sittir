@@ -5688,6 +5688,7 @@ export function wrapArrayType(data: T.ArrayType, tree: TreeHandle): T.ArrayType.
 		$with: undefined as unknown as object,
 		element: O.objectArrayType$element,
 		rank: O.objectArrayType$rank,
+		dimensions: O.objectArrayType$dimensions,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5704,7 +5705,12 @@ export function wrapArrayType(data: T.ArrayType, tree: TreeHandle): T.ArrayType.
 		[WITH]: wrapArrayType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { element: O.objectArrayType$with$element, rank: O.objectArrayType$with$rank, [RECEIVER]: node };
+	node.$with = {
+		element: O.objectArrayType$with$element,
+		rank: O.objectArrayType$with$rank,
+		dimensions: O.objectArrayType$with$dimensions,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
 }
@@ -5724,7 +5730,7 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 				node,
 				'rank',
 				'_rank',
-				'expressions',
+				'lengths',
 				false,
 				true,
 				undefined,
@@ -5739,7 +5745,7 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 								{
 									slot: 'rank',
 									kind: TSKindId.ArrayRankSpecifier as const,
-									items: 'expressions',
+									items: 'lengths',
 									optional: false,
 									make: RAW.buildArrayRankSpecifier
 								},
@@ -5758,6 +5764,18 @@ function wrapArrayType$with(node: Held, setter: string, args: readonly unknown[]
 				(kind) => kind === TSKindId.ArrayRankSpecifier,
 				(kind) => kind === TSKindId.ArrayRankSpecifier
 			);
+		case 'dimensions':
+			return applySetter(args, (...v: NonNullable<T.ArrayType['_dimensions']>[number][]) =>
+				rebuilt(node, handle, () =>
+					wrapArrayType(
+						{
+							...$edited(data),
+							_dimensions: admitSlot(handle, TSKindId.ArrayType, 'dimensions', RAW.placeEach(restItems(v), RAW.place26))
+						},
+						tree
+					)
+				)
+			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
 }
@@ -5773,7 +5791,7 @@ export function wrapArrayRankSpecifier(data: T.ArrayRankSpecifier, tree: TreeHan
 		...data,
 		$type: TSKindId.ArrayRankSpecifier as const,
 		$with: undefined as unknown as object,
-		expressions: O.objectArrayRankSpecifier$expressions,
+		lengths: O.objectArrayRankSpecifier$lengths,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -5790,7 +5808,7 @@ export function wrapArrayRankSpecifier(data: T.ArrayRankSpecifier, tree: TreeHan
 		[WITH]: wrapArrayRankSpecifier$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expressions: O.objectArrayRankSpecifier$with$expressions, [RECEIVER]: node };
+	node.$with = { lengths: O.objectArrayRankSpecifier$with$lengths, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ArrayRankSpecifier.Parsed;
 }
@@ -5799,14 +5817,11 @@ function wrapArrayRankSpecifier$with(node: Held, setter: string, args: readonly 
 	const data = node[INPUT] as T.ArrayRankSpecifier;
 	const tree = node[READ_TREE] as TreeHandle;
 	switch (setter) {
-		case 'expressions':
-			return applySetter(args, (...v: NonNullable<T.ArrayRankSpecifier['_expressions']>[number][]) =>
+		case 'lengths':
+			return applySetter(args, (...v: NonNullable<T.ArrayRankSpecifier['_lengths']>[number][]) =>
 				rebuilt(node, handle, () =>
 					wrapArrayRankSpecifier(
-						{
-							...$edited(data),
-							_expressions: admitSlot(handle, TSKindId.ArrayRankSpecifier, 'expressions', restItems(v))
-						},
+						{ ...$edited(data), _lengths: admitSlot(handle, TSKindId.ArrayRankSpecifier, 'lengths', restItems(v)) },
 						tree
 					)
 				)
@@ -12062,7 +12077,7 @@ function wrapImplicitArrayCreationExpression$with(node: Held, setter: string, ar
 				node,
 				'rank',
 				'_rank',
-				'expressions',
+				'lengths',
 				false,
 				true,
 				undefined,
@@ -12077,7 +12092,7 @@ function wrapImplicitArrayCreationExpression$with(node: Held, setter: string, ar
 								{
 									slot: 'rank',
 									kind: TSKindId.ArrayRankSpecifier as const,
-									items: 'expressions',
+									items: 'lengths',
 									optional: false,
 									make: RAW.buildArrayRankSpecifier
 								},
@@ -19923,6 +19938,195 @@ function wrapCharacterLiteralEscapedUnicodeWide$with(node: Held, setter: string,
 	throw new Error(`character_literal_escaped_unicode_wide has no $with.${setter}`);
 }
 
+export function wrapEscapeSequenceSimple(
+	data: T.EscapeSequenceSimple,
+	tree: TreeHandle
+): T.EscapeSequenceSimple.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceSimple as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceSimple$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceSimple$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceSimple$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceSimple.Parsed;
+}
+function wrapEscapeSequenceSimple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceSimple;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceSimple['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceSimple(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceSimple, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_simple has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceHex(data: T.EscapeSequenceHex, tree: TreeHandle): T.EscapeSequenceHex.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceHex as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceHex$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceHex$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceHex.Parsed;
+}
+function wrapEscapeSequenceHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceHex;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceHex['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceHex(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceHex, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_hex has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceUnicodeFixed(
+	data: T.EscapeSequenceUnicodeFixed,
+	tree: TreeHandle
+): T.EscapeSequenceUnicodeFixed.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceUnicodeFixed as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceUnicodeFixed$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceUnicodeFixed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceUnicodeFixed$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
+}
+function wrapEscapeSequenceUnicodeFixed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceUnicodeFixed;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceUnicodeFixed['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceUnicodeFixed(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceUnicodeFixed, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_unicode_fixed has no $with.${setter}`);
+}
+
+export function wrapEscapeSequenceUnicodeWide(
+	data: T.EscapeSequenceUnicodeWide,
+	tree: TreeHandle
+): T.EscapeSequenceUnicodeWide.Parsed {
+	const handle = currentHandle();
+	const node = {
+		...data,
+		$type: TSKindId.EscapeSequenceUnicodeWide as const,
+		$with: undefined as unknown as object,
+		content: O.objectEscapeSequenceUnicodeWide$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: handle && indexOf(data) !== undefined ? objectQuery : undefined,
+		$snapshot: handle && indexOf(data) !== undefined ? handleSnapshot : undefined,
+		$engine: handle && objectEngine,
+		[TREE]: treeTokenOf(data) ?? null,
+		[SOURCE]: treeTokenOf(data) === undefined ? Source.Factory : Source.Ts,
+		[HANDLE]: handle,
+		[READ_TREE]: tree,
+		[INPUT]: data,
+		[WITH]: wrapEscapeSequenceUnicodeWide$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: O.objectEscapeSequenceUnicodeWide$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceUnicodeWide.Parsed;
+}
+function wrapEscapeSequenceUnicodeWide$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const data = node[INPUT] as T.EscapeSequenceUnicodeWide;
+	const tree = node[READ_TREE] as TreeHandle;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (v: NonNullable<T.EscapeSequenceUnicodeWide['_content']>) =>
+				rebuilt(node, handle, () =>
+					wrapEscapeSequenceUnicodeWide(
+						{ ...$edited(data), _content: admitSlot(handle, TSKindId.EscapeSequenceUnicodeWide, 'content', v) },
+						tree
+					)
+				)
+			);
+	}
+	throw new Error(`escape_sequence_unicode_wide has no $with.${setter}`);
+}
+
 export function wrapVerbatimStringLiteralText(
 	data: T.VerbatimStringLiteralText,
 	tree: TreeHandle
@@ -24570,7 +24774,6 @@ function viewTypeArgumentList(data: RecordPosition, tree: TreeHandle): T.TypeArg
 
 function viewArrayType$element(this: RecordHandle) {
 	return viewSlot<
-		| T.ArrayType
 		| T.AliasQualifiedName
 		| T.QualifiedName
 		| T.Identifier
@@ -24608,6 +24811,9 @@ function viewArrayType$rank(this: RecordHandle) {
 		true
 	);
 }
+function viewArrayType$dimensions(this: RecordHandle) {
+	return viewSlots<T.ArrayRankSpecifier>(this, 4, true);
+}
 function viewArrayType$rank$native(this: RecordHandle) {
 	return viewSlot<T.ArrayRankSpecifier>(this, 3);
 }
@@ -24621,6 +24827,7 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 		$_layout: data.$_layout,
 		element: viewArrayType$element,
 		rank: viewArrayType$rank,
+		dimensions: viewArrayType$dimensions,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -24632,12 +24839,12 @@ function viewArrayType(data: RecordPosition, tree: TreeHandle): T.ArrayType.Pars
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { element: $with$element, rank: $with$rank, [RECEIVER]: node };
+	node.$with = { element: $with$element, rank: $with$rank, dimensions: $with$dimensions, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Parsed;
 }
 
-function viewArrayRankSpecifier$expressions(this: RecordHandle) {
+function viewArrayRankSpecifier$lengths(this: RecordHandle) {
 	return viewSlots<T.Expression>(this, 2, true);
 }
 function viewArrayRankSpecifier(data: RecordPosition, tree: TreeHandle): T.ArrayRankSpecifier.Parsed {
@@ -24648,7 +24855,7 @@ function viewArrayRankSpecifier(data: RecordPosition, tree: TreeHandle): T.Array
 		$words: positionWords(data),
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
-		expressions: viewArrayRankSpecifier$expressions,
+		lengths: viewArrayRankSpecifier$lengths,
 		$with: undefined as unknown as object,
 		$render: handleRender,
 		toString: handleToString,
@@ -24660,7 +24867,7 @@ function viewArrayRankSpecifier(data: RecordPosition, tree: TreeHandle): T.Array
 		$engine: handleEngine,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { expressions: $with$expressions, [RECEIVER]: node };
+	node.$with = { lengths: $with$lengths, [RECEIVER]: node };
 	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, inner: $trivia$inner, [RECEIVER]: node };
 	return node as unknown as T.ArrayRankSpecifier.Parsed;
 }
@@ -32417,6 +32624,126 @@ function viewCharacterLiteralEscapedUnicodeWide(
 	return node as unknown as T.CharacterLiteralEscapedUnicodeWide.Parsed;
 }
 
+function viewEscapeSequenceSimple$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceSimple(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceSimple.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceSimple as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceSimple$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceSimple.Parsed;
+}
+
+function viewEscapeSequenceHex$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceHex(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceHex.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceHex as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceHex$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceHex.Parsed;
+}
+
+function viewEscapeSequenceUnicodeFixed$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceUnicodeFixed(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeFixed.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceUnicodeFixed as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceUnicodeFixed$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceUnicodeFixed.Parsed;
+}
+
+function viewEscapeSequenceUnicodeWide$content(this: RecordHandle) {
+	return viewSlot<string>(this, 2);
+}
+function viewEscapeSequenceUnicodeWide(data: RecordPosition, tree: TreeHandle): T.EscapeSequenceUnicodeWide.Parsed {
+	const node = {
+		$type: TSKindId.EscapeSequenceUnicodeWide as const,
+		$tree: tree,
+		$at: data.$at,
+		$words: positionWords(data),
+		$cache: undefined as Record<number, unknown> | undefined,
+		$_layout: data.$_layout,
+		$verbatim: undefined as string | undefined,
+		content: viewEscapeSequenceUnicodeWide$content,
+		$with: undefined as unknown as object,
+		$render: handleRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$query: data.$_layout === undefined ? undefined : handleQuery,
+		$snapshot: data.$_layout === undefined ? undefined : handleSnapshot,
+		$engine: handleEngine,
+		[Symbol.dispose]: handleDispose
+	};
+	node.$with = { content: $with$content, [RECEIVER]: node };
+	node.$trivia = { leading: $trivia$leading, trailing: $trivia$trailing, [RECEIVER]: node };
+	node.$verbatim = viewSlot<string | undefined>(node, 3);
+	return node as unknown as T.EscapeSequenceUnicodeWide.Parsed;
+}
+
 function viewVerbatimStringLiteralText$content(this: RecordHandle) {
 	return viewSlot<string | undefined>(this, 2);
 }
@@ -33591,6 +33918,9 @@ function $with$declarators(this: Received<RecordPosition>, ...args: unknown[]): 
 function $with$delimiter(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.delimiter'), _wrap, 'delimiter', args);
 }
+function $with$dimensions(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.dimensions'), _wrap, 'dimensions', args);
+}
 function $with$disposable(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.disposable'), _wrap, 'disposable', args);
 }
@@ -33731,6 +34061,9 @@ function $with$label(this: Received<RecordPosition>, ...args: unknown[]): unknow
 }
 function $with$left(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.left'), _wrap, 'left', args);
+}
+function $with$lengths(this: Received<RecordPosition>, ...args: unknown[]): unknown {
+	return rowWith(receiverOf(this, '$with.lengths'), _wrap, 'lengths', args);
 }
 function $with$lvalueExpression(this: Received<RecordPosition>, ...args: unknown[]): unknown {
 	return rowWith(receiverOf(this, '$with.lvalueExpression'), _wrap, 'lvalueExpression', args);
@@ -34295,6 +34628,12 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 		wrapCharacterLiteralEscapedUnicodeFixed(d as unknown as T.CharacterLiteralEscapedUnicodeFixed, t),
 	[TSKindId.CharacterLiteralEscapedUnicodeWide]: (d, t) =>
 		wrapCharacterLiteralEscapedUnicodeWide(d as unknown as T.CharacterLiteralEscapedUnicodeWide, t),
+	[TSKindId.EscapeSequenceSimple]: (d, t) => wrapEscapeSequenceSimple(d as unknown as T.EscapeSequenceSimple, t),
+	[TSKindId.EscapeSequenceHex]: (d, t) => wrapEscapeSequenceHex(d as unknown as T.EscapeSequenceHex, t),
+	[TSKindId.EscapeSequenceUnicodeFixed]: (d, t) =>
+		wrapEscapeSequenceUnicodeFixed(d as unknown as T.EscapeSequenceUnicodeFixed, t),
+	[TSKindId.EscapeSequenceUnicodeWide]: (d, t) =>
+		wrapEscapeSequenceUnicodeWide(d as unknown as T.EscapeSequenceUnicodeWide, t),
 	[TSKindId.VerbatimStringLiteralText]: (d, t) =>
 		wrapVerbatimStringLiteralText(d as unknown as T.VerbatimStringLiteralText, t),
 	[TSKindId.VerbatimStringLiteralBytes]: (d, t) =>
@@ -34337,10 +34676,6 @@ const _wrapTable: Record<number, (data: _UntypedNode, tree: TreeHandle) => objec
 	[TSKindId.Identifier]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.PreprocIfText2]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.PreprocArg]: (d, t) => wrapInteriorLeaf(d, t),
-	[TSKindId.EscapeSequenceArm1]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.EscapeSequenceArm2]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.EscapeSequenceArm3]: (d, t) => wrapLeaf(d, t),
-	[TSKindId.EscapeSequenceArm4]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.StringContent]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.RawStringContent]: (d, t) => wrapLeaf(d, t),
 	[TSKindId.Error]: (d, t) => wrapError(d, t)
@@ -34592,6 +34927,10 @@ const _viewTable: Record<number, (data: RecordPosition, tree: TreeHandle) => obj
 	[TSKindId.CharacterLiteralEscapedHex]: viewCharacterLiteralEscapedHex,
 	[TSKindId.CharacterLiteralEscapedUnicodeFixed]: viewCharacterLiteralEscapedUnicodeFixed,
 	[TSKindId.CharacterLiteralEscapedUnicodeWide]: viewCharacterLiteralEscapedUnicodeWide,
+	[TSKindId.EscapeSequenceSimple]: viewEscapeSequenceSimple,
+	[TSKindId.EscapeSequenceHex]: viewEscapeSequenceHex,
+	[TSKindId.EscapeSequenceUnicodeFixed]: viewEscapeSequenceUnicodeFixed,
+	[TSKindId.EscapeSequenceUnicodeWide]: viewEscapeSequenceUnicodeWide,
 	[TSKindId.VerbatimStringLiteralText]: viewVerbatimStringLiteralText,
 	[TSKindId.VerbatimStringLiteralBytes]: viewVerbatimStringLiteralBytes,
 	[TSKindId.EnumDeclarationWithBody]: viewEnumDeclarationWithBody,

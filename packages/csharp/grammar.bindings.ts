@@ -2,7 +2,7 @@
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
 import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '529c7b229bc364d0a0601737729e69a9b4b92638df059b261caba44465c3bc38';
+export const hash = '4a0337100f9c2b646c7cfeb8e3aeb46162f0de763a772e23a6ff1abbd326fc8b';
 
 export const renames = {
 	compilation_unit: 'file',
@@ -75,6 +75,7 @@ export const renames = {
 	predefined_type: 'primitive_type',
 	implicit_type: 'inferred_type',
 	array_type: 'list_type_expression',
+	array_rank_specifier: 'dimension_type',
 	nullable_type: 'nullable_instantiation_type_expression',
 	pointer_type: 'raw_reference_type_expression',
 	ref_type: 'reference_type_expression',
@@ -87,6 +88,7 @@ export const renames = {
 	integer_literal_binary: 'binary_integer_number_literal',
 	real_literal_leading_point: 'leading_point_float_number_literal',
 	real_literal_scientific: 'scientific_float_number_literal',
+	escape_sequence: 'escape_string_literal',
 	verbatim_string_literal_bytes: 'verbatim_bytes_string_literal',
 	interpolated_string_expression_regular: 'interpolated_string_literal',
 	interpolated_string_expression_verbatim: 'verbatim_interpolated_string_literal',
@@ -123,6 +125,7 @@ export default grammar(
 			accessor_declaration: { '0': field('attributes') },
 			alias_qualified_name: { '0': field('qualifier') },
 			anonymous_object_member_declarator_arm: { '0': field('key') },
+			array_rank_specifier: { '1': field('lengths') },
 			as_expression: { '0': field('expression'), '2': field('type') },
 			attribute: { '0': field('path') },
 			cast_expression: { '3': field('expression') },

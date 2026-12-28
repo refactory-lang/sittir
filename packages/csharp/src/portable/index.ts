@@ -556,10 +556,10 @@ export interface PortableIds {
 		| TSKindId.DefaultExpression
 		| TSKindId.ElementAccessExpression
 		| TSKindId.ElementBindingExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.GenericName
 		| TSKindId.Identifier
@@ -722,10 +722,10 @@ export interface PortableIds {
 		| TSKindId.CharacterLiteralEscapedUnicodeWide
 		| TSKindId.CharacterLiteralPlain
 		| TSKindId.DefaultExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.IntegerLiteralBinary
 		| TSKindId.IntegerLiteralDecimal
@@ -801,10 +801,10 @@ export interface PortableIds {
 		| TSKindId.CharacterLiteralEscapedUnicodeWide
 		| TSKindId.CharacterLiteralPlain
 		| TSKindId.DefaultExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.IntegerLiteralBinary
 		| TSKindId.IntegerLiteralDecimal
@@ -857,10 +857,10 @@ export interface PortableIds {
 	'literal.number.integer.binary': TSKindId.IntegerLiteralBinary;
 	'literal.number.integer.hex': TSKindId.IntegerLiteralHex;
 	'literal.string':
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.InterpolatedStringExpressionRaw
 		| TSKindId.InterpolatedStringExpressionRegular
 		| TSKindId.InterpolatedStringExpressionVerbatim
@@ -875,10 +875,10 @@ export interface PortableIds {
 	'literal.string.bytes.raw': TSKindId.RawStringLiteral;
 	'literal.string.bytes.verbatim': TSKindId.VerbatimStringLiteralBytes;
 	'literal.string.escape':
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4;
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide;
 	'literal.string.interpolated':
 		| TSKindId.InterpolatedStringExpressionRaw
 		| TSKindId.InterpolatedStringExpressionRegular
@@ -920,10 +920,10 @@ export interface PortableIds {
 		| TSKindId.Discard
 		| TSKindId.ElementAccessExpression
 		| TSKindId.ElementBindingExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.GenericName
 		| TSKindId.Identifier
@@ -1022,10 +1022,10 @@ export interface PortableIds {
 		| TSKindId.DefaultExpression
 		| TSKindId.ElementAccessExpression
 		| TSKindId.ElementBindingExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.GenericName
 		| TSKindId.Identifier
@@ -1138,10 +1138,10 @@ export interface PortableIds {
 		| TSKindId.CharacterLiteralEscapedUnicodeWide
 		| TSKindId.CharacterLiteralPlain
 		| TSKindId.DefaultExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.IntegerLiteralBinary
 		| TSKindId.IntegerLiteralDecimal
@@ -1207,10 +1207,10 @@ export interface PortableIds {
 		| TSKindId.EnumDeclarationWithBody
 		| TSKindId.EnumDeclarationWithoutBody
 		| TSKindId.EnumMemberDeclaration
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.EventDeclaration
 		| TSKindId.EventFieldDeclaration
 		| TSKindId.ExternAliasDirective
@@ -1387,10 +1387,10 @@ export interface PortableIds {
 		| TSKindId.DefaultExpression
 		| TSKindId.ElementAccessExpression
 		| TSKindId.ElementBindingExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.GenericName
 		| TSKindId.Identifier
@@ -1471,6 +1471,7 @@ export interface PortableIds {
 	'statement.try': TSKindId.TryStatement;
 	type:
 		| TSKindId.AliasQualifiedName
+		| TSKindId.ArrayRankSpecifier
 		| TSKindId.ArrayType
 		| TSKindId.BaseKeyword
 		| TSKindId.BoolKeyword
@@ -1484,10 +1485,10 @@ export interface PortableIds {
 		| TSKindId.DecimalKeyword
 		| TSKindId.DefaultExpression
 		| TSKindId.DoubleKeyword
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.FloatKeyword
 		| TSKindId.FunctionPointerType
@@ -1534,7 +1535,8 @@ export interface PortableIds {
 		| TSKindId.VerbatimStringLiteralBytes
 		| TSKindId.VerbatimStringLiteralText
 		| TSKindId.VoidKeyword;
-	'type.element': TSKindId.TupleElement;
+	'type.element': TSKindId.ArrayRankSpecifier | TSKindId.TupleElement;
+	'type.element.dimension': TSKindId.ArrayRankSpecifier;
 	'type.element.tuple': TSKindId.TupleElement;
 	'type.element.tuple.member': TSKindId.TupleElement;
 	'type.expression':
@@ -1570,10 +1572,10 @@ export interface PortableIds {
 		| TSKindId.CharacterLiteralEscapedUnicodeWide
 		| TSKindId.CharacterLiteralPlain
 		| TSKindId.DefaultExpression
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide
 		| TSKindId.FalseKeyword
 		| TSKindId.IntegerLiteralBinary
 		| TSKindId.IntegerLiteralDecimal
@@ -2275,6 +2277,7 @@ export interface PortableTexts {
 		| 'var'
 		| 'void';
 	'type.element': never;
+	'type.element.dimension': never;
 	'type.element.tuple': never;
 	'type.element.tuple.member': never;
 	'type.expression': never;
@@ -4305,7 +4308,12 @@ export interface PortableKindsAt {
 		readonly primitive: PortableKindsAt['type.primitive'];
 		readonly scoped: PortableKindsAt['type.scoped'];
 	};
-	'type.element': { readonly $namespace: 'type.element'; readonly tuple: PortableKindsAt['type.element.tuple'] };
+	'type.element': {
+		readonly $namespace: 'type.element';
+		readonly dimension: PortableKindsAt['type.element.dimension'];
+		readonly tuple: PortableKindsAt['type.element.tuple'];
+	};
+	'type.element.dimension': { readonly $path: 'type.element.dimension' };
 	'type.element.tuple': {
 		readonly $path: 'type.element.tuple';
 		readonly member: PortableKindsAt['type.element.tuple.member'];
@@ -8479,8 +8487,15 @@ export interface PortableIsAt {
 		readonly scoped: PortableIsAt['type.scoped'];
 	};
 	'type.element': PortableGuard<PortableIds['type.element'], CsharpNode, TSKindId, PortableTexts['type.element']> & {
+		readonly dimension: PortableIsAt['type.element.dimension'];
 		readonly tuple: PortableIsAt['type.element.tuple'];
 	};
+	'type.element.dimension': PortableGuard<
+		PortableIds['type.element.dimension'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['type.element.dimension']
+	> & {};
 	'type.element.tuple': PortableGuard<
 		PortableIds['type.element.tuple'],
 		CsharpNode,
@@ -9036,7 +9051,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly rank: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface ArrayRankSpecifier {
-		readonly __slotModifiers__?: { readonly expressions: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
+		readonly __slotModifiers__?: { readonly lengths: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface FunctionPointerType {
 		readonly __slotModifiers__?: { readonly returnType: 'readonly' };

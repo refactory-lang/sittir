@@ -303,6 +303,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly characterLiteralEscapedHex: typeof F.buildCharacterLiteralEscapedHex;
 	readonly characterLiteralEscapedUnicodeFixed: typeof F.buildCharacterLiteralEscapedUnicodeFixed;
 	readonly characterLiteralEscapedUnicodeWide: typeof F.buildCharacterLiteralEscapedUnicodeWide;
+	readonly escapeSequenceSimple: typeof F.buildEscapeSequenceSimple;
+	readonly escapeSequenceHex: typeof F.buildEscapeSequenceHex;
+	readonly escapeSequenceUnicodeFixed: typeof F.buildEscapeSequenceUnicodeFixed;
+	readonly escapeSequenceUnicodeWide: typeof F.buildEscapeSequenceUnicodeWide;
 	readonly interpolationFormatClause: typeof F.buildInterpolationFormatClause;
 	readonly stringLiteralContent: typeof F.buildStringLiteralContent;
 	readonly identifier: typeof F.buildIdentifier;
@@ -1498,21 +1502,21 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 	);
 	const escapeSequence: Overlay.Routes<Builders>['escapeSequence'] = Object.freeze(
 		Object.assign(
-			choiceBuilder(F.buildEscapeSequenceArm1, $loose, (kind: number) => {
+			choiceBuilder(F.buildEscapeSequenceSimple, $loose, (kind: number) => {
 				switch (kind) {
-					case TSKindId.EscapeSequenceArm2:
-					case TSKindId.EscapeSequenceArm3:
-					case TSKindId.EscapeSequenceArm4:
+					case TSKindId.EscapeSequenceHex:
+					case TSKindId.EscapeSequenceUnicodeFixed:
+					case TSKindId.EscapeSequenceUnicodeWide:
 						return true;
 					default:
 						return false;
 				}
 			}),
 			{
-				arm1: F.buildEscapeSequenceArm1,
-				arm2: F.buildEscapeSequenceArm2,
-				arm3: F.buildEscapeSequenceArm3,
-				arm4: F.buildEscapeSequenceArm4
+				simple: F.buildEscapeSequenceSimple,
+				hex: F.buildEscapeSequenceHex,
+				unicodeFixed: F.buildEscapeSequenceUnicodeFixed,
+				unicodeWide: F.buildEscapeSequenceUnicodeWide
 			} as const
 		)
 	);
@@ -1950,6 +1954,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		characterLiteralEscapedHex: F.buildCharacterLiteralEscapedHex,
 		characterLiteralEscapedUnicodeFixed: F.buildCharacterLiteralEscapedUnicodeFixed,
 		characterLiteralEscapedUnicodeWide: F.buildCharacterLiteralEscapedUnicodeWide,
+		escapeSequenceSimple: F.buildEscapeSequenceSimple,
+		escapeSequenceHex: F.buildEscapeSequenceHex,
+		escapeSequenceUnicodeFixed: F.buildEscapeSequenceUnicodeFixed,
+		escapeSequenceUnicodeWide: F.buildEscapeSequenceUnicodeWide,
 		interpolationFormatClause: F.buildInterpolationFormatClause,
 		stringLiteralContent: F.buildStringLiteralContent,
 		identifier: F.buildIdentifier,

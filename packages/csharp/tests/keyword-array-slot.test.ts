@@ -30,4 +30,9 @@ describe('keyword extraction at an array slot', () => {
 		expect(text).toMatch(/^public static class C\b/);
 		expect(readModifiers(text)).toEqual([cs.kinds.PublicKeyword, cs.kinds.StaticKeyword]);
 	});
+
+	it('takes the words of its keywords, in the order given', () => {
+		const built = cs.build.classDeclaration({ modifiers: ['public', 'static'], name: 'C', members: cs.build.declarationList([]) } as never);
+		expect((built as unknown as { _modifiers: Modifiers })._modifiers._elements).toEqual([cs.kinds.PublicKeyword, cs.kinds.StaticKeyword]);
+	});
 });

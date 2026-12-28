@@ -610,8 +610,8 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		for (const [i, container] of (within ?? []).entries()) {
 			if ((container.slots ?? []).length > 0 && container.builder !== undefined && shapeOf(container.builder) !== 'config') return fail(`a container builder ${container.builder} that holds slots of its own taking a ${shapeOf(container.builder)} input`);
 			const inner = within![i + 1];
-			const next = inner === undefined ? undefined : descend(at, [{ key: container.key, ...(inner.builder === undefined ? {} : { builder: inner.builder }), ...(container.many === undefined ? {} : { many: container.many }) }]);
-			if (next === undefined) place(at, container.key, container.many === true ? { items: [value] } : { value });
+			const next = inner === undefined ? undefined : descend(at, [{ key: container.key, ...(inner.builder === undefined ? {} : { builder: inner.builder }) }]);
+			if (next === undefined) place(at, container.key, { value });
 			if (held !== undefined) for (const owned of ownedRoutes(container, held)) fill(at, owned);
 			if (next !== undefined) at = next;
 		}
@@ -874,8 +874,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			const spelled = facts.length === 0 ? held : call(id(uses('withSpelled')), held, factEntriesOf(owner, facts, value, slotFunction(owner, arm, route, 0)));
 			return [{ steps: route.steps, part: { items: [{ spread: filledOf(owner, route, spelled) }], ...(container.builder === undefined && facts.length === 0 ? { presence: { absent: empty } } : {}) } }];
 		});
-	const holdsRequired = (route: PortableSlotRoute): boolean => !isListed(route) && route.steps.every((step) => step.optional !== true && step.empty === undefined);
-	const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.minimum !== undefined || holdsRequired(route)));
+	const fillsWithout = (seat: PortableSeat, skip: number): boolean => !(seat.within ?? []).slice(skip).some((container) => (container.slots ?? []).some((route) => route.minimum !== undefined));
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
 	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]));

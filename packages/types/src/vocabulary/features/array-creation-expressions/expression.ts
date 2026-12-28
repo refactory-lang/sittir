@@ -7,6 +7,7 @@ export namespace Expression {
 	export namespace Collection {
 		export interface List<G extends GrammarMap, K extends Under<'expression.collection.list'> = 'expression.collection.list'> {
 			readonly lengths?: Slot<G, K, 'lengths', V.Expression.Any<G> | V.Type.Element.Dimension<G> | gate.In<G, features.Elisions, null>>[];
+			readonly dimensions?: Slot<G, K, 'dimensions', V.Type.Element.Dimension<G>>[];
 		}
 	}
 }

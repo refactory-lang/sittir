@@ -474,10 +474,10 @@ export interface KindMembers {
 		| TSKindId.RealLiteralScientific
 		| TSKindId.RealLiteralSuffixed;
 	[TSKindId.EscapeSequence]:
-		| TSKindId.EscapeSequenceArm1
-		| TSKindId.EscapeSequenceArm2
-		| TSKindId.EscapeSequenceArm3
-		| TSKindId.EscapeSequenceArm4;
+		| TSKindId.EscapeSequenceSimple
+		| TSKindId.EscapeSequenceHex
+		| TSKindId.EscapeSequenceUnicodeFixed
+		| TSKindId.EscapeSequenceUnicodeWide;
 	[TSKindId.VerbatimStringLiteral]: TSKindId.VerbatimStringLiteralText | TSKindId.VerbatimStringLiteralBytes;
 	[TSKindId.TuplePatternElement]: TSKindId.Identifier | TSKindId.Discard | TSKindId.TuplePattern;
 	[TSKindId.CharacterLiteralEscaped]:
@@ -4567,6 +4567,70 @@ export interface IsGuards {
 	> & {
 		readonly $type: TSKindId.CharacterLiteralEscapedUnicodeWide;
 	};
+	escapeSequenceSimple<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceSimple;
+	};
+	escapeSequenceHex<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceHex;
+	};
+	escapeSequenceUnicodeFixed<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceUnicodeFixed;
+	};
+	escapeSequenceUnicodeWide<
+		T extends
+			| {
+					readonly $type: number;
+			  }
+			| number
+	>(
+		v: T
+	): v is Extract<
+		T,
+		{
+			readonly $type: number;
+		}
+	> & {
+		readonly $type: TSKindId.EscapeSequenceUnicodeWide;
+	};
 	verbatimStringLiteralText<
 		T extends
 			| {
@@ -6721,7 +6785,7 @@ export interface IsGuards {
 		>(
 			v: T
 		): v is NarrowTo<T, KindMembers[TSKindId.EscapeSequence]>;
-		arm1<
+		simple<
 			T extends
 				| {
 						readonly $type: number;
@@ -6735,9 +6799,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm1;
+			readonly $type: TSKindId.EscapeSequenceSimple;
 		};
-		arm2<
+		hex<
 			T extends
 				| {
 						readonly $type: number;
@@ -6751,9 +6815,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm2;
+			readonly $type: TSKindId.EscapeSequenceHex;
 		};
-		arm3<
+		unicodeFixed<
 			T extends
 				| {
 						readonly $type: number;
@@ -6767,9 +6831,9 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm3;
+			readonly $type: TSKindId.EscapeSequenceUnicodeFixed;
 		};
-		arm4<
+		unicodeWide<
 			T extends
 				| {
 						readonly $type: number;
@@ -6783,7 +6847,7 @@ export interface IsGuards {
 				readonly $type: number;
 			}
 		> & {
-			readonly $type: TSKindId.EscapeSequenceArm4;
+			readonly $type: TSKindId.EscapeSequenceUnicodeWide;
 		};
 	};
 	readonly verbatimStringLiteral: {
@@ -7295,20 +7359,22 @@ export interface IsGuards {
 }
 
 function _holds_attributeArgument(kind: number): boolean {
-	return kind < 442
-		? kind < 227
+	return kind < 432
+		? kind < 223
 			? kind < 135
 				? kind === 1 || kind === 37 || kind === 44
-				: kind === 135 || kind === 140 || kind === 141 || (kind >= 214 && kind <= 220)
-			: kind < 407
-				? (kind >= 227 && kind <= 233) || kind === 328 || kind === 403 || kind === 404
-				: kind < 423
-					? kind === 407 || kind === 408 || kind === 421
-					: (kind >= 423 && kind <= 428) || (kind >= 432 && kind <= 434)
+				: kind === 135 || kind === 140 || kind === 141 || (kind >= 210 && kind <= 216)
+			: kind < 403
+				? (kind >= 223 && kind <= 227) || kind === 232 || kind === 233 || kind === 328
+				: kind < 421
+					? kind === 403 || kind === 404 || kind === 407 || kind === 408
+					: kind === 421 || (kind >= 423 && kind <= 428)
 		: kind < 467
-			? kind < 454
-				? kind === 442 || (kind >= 444 && kind <= 447) || (kind >= 450 && kind <= 452)
-				: (kind >= 454 && kind <= 457) || kind === 461 || kind === 463 || kind === 464
+			? kind < 450
+				? (kind >= 432 && kind <= 434) || kind === 442 || (kind >= 444 && kind <= 447)
+				: kind < 461
+					? (kind >= 450 && kind <= 452) || (kind >= 454 && kind <= 457)
+					: kind === 461 || kind === 463 || kind === 464
 			: kind < 491
 				? (kind >= 467 && kind <= 475) || kind === 480 || kind === 483
 				: kind < 558
@@ -7358,13 +7424,15 @@ function _holds_declaration(kind: number): boolean {
 
 function _holds_argument(kind: number): boolean {
 	return kind < 432
-		? kind < 227
+		? kind < 223
 			? kind < 135
 				? kind === 1 || kind === 37 || kind === 44
-				: kind === 135 || kind === 140 || kind === 141 || (kind >= 214 && kind <= 220)
-			: kind < 407
-				? (kind >= 227 && kind <= 233) || kind === 328 || kind === 403 || kind === 404
-				: kind === 407 || kind === 408 || kind === 421 || (kind >= 423 && kind <= 428)
+				: kind === 135 || kind === 140 || kind === 141 || (kind >= 210 && kind <= 216)
+			: kind < 403
+				? (kind >= 223 && kind <= 227) || kind === 232 || kind === 233 || kind === 328
+				: kind < 421
+					? kind === 403 || kind === 404 || kind === 407 || kind === 408
+					: kind === 421 || (kind >= 423 && kind <= 428)
 		: kind < 467
 			? kind < 450
 				? (kind >= 432 && kind <= 434) || kind === 442 || (kind >= 444 && kind <= 447)
@@ -7418,13 +7486,15 @@ function _holds_pattern(kind: number): boolean {
 
 function _holds_expression(kind: number): boolean {
 	return kind < 432
-		? kind < 227
+		? kind < 223
 			? kind < 135
 				? kind === 1 || kind === 37 || kind === 44
-				: kind === 135 || kind === 140 || kind === 141 || (kind >= 214 && kind <= 220)
-			: kind < 407
-				? (kind >= 227 && kind <= 233) || kind === 328 || kind === 403 || kind === 404
-				: kind === 407 || kind === 408 || kind === 421 || (kind >= 423 && kind <= 428)
+				: kind === 135 || kind === 140 || kind === 141 || (kind >= 210 && kind <= 216)
+			: kind < 403
+				? (kind >= 223 && kind <= 227) || kind === 232 || kind === 233 || kind === 328
+				: kind < 421
+					? kind === 403 || kind === 404 || kind === 407 || kind === 408
+					: kind === 421 || (kind >= 423 && kind <= 428)
 		: kind < 463
 			? kind < 450
 				? (kind >= 432 && kind <= 434) || kind === 442 || (kind >= 444 && kind <= 447)
@@ -7437,17 +7507,17 @@ function _holds_expression(kind: number): boolean {
 }
 
 function _holds_nonLvalueExpression(kind: number): boolean {
-	return kind < 447
-		? kind < 403
+	return kind < 444
+		? kind < 232
 			? kind < 140
 				? kind === 44 || kind === 135
-				: kind === 140 || kind === 141 || (kind >= 214 && kind <= 220) || (kind >= 227 && kind <= 233)
-			: kind < 423
-				? kind === 403 || kind === 404 || kind === 408 || kind === 421
-				: (kind >= 423 && kind <= 428) || kind === 432 || kind === 433 || kind === 444 || kind === 445
+				: kind === 140 || kind === 141 || (kind >= 210 && kind <= 216) || (kind >= 223 && kind <= 227)
+			: kind < 421
+				? kind === 232 || kind === 233 || kind === 403 || kind === 404 || kind === 408
+				: kind === 421 || (kind >= 423 && kind <= 428) || kind === 432 || kind === 433
 		: kind < 467
 			? kind < 454
-				? kind === 447 || (kind >= 450 && kind <= 452)
+				? kind === 444 || kind === 445 || kind === 447 || (kind >= 450 && kind <= 452)
 				: (kind >= 454 && kind <= 457) || kind === 461 || kind === 463 || kind === 464
 			: kind < 491
 				? (kind >= 467 && kind <= 474) || kind === 480 || kind === 483
@@ -7481,25 +7551,27 @@ function _holds_interpolatedStringExpression(kind: number): boolean {
 }
 
 function _holds_literal(kind: number): boolean {
-	return kind < 227
-		? kind === 135 || kind === 140 || kind === 141 || (kind >= 214 && kind <= 220)
-		: (kind >= 227 && kind <= 233) || kind === 480 || kind === 483;
+	return kind < 223
+		? kind === 135 || kind === 140 || kind === 141 || (kind >= 210 && kind <= 216)
+		: kind < 480
+			? (kind >= 223 && kind <= 227) || kind === 232 || kind === 233
+			: kind === 480 || kind === 483;
 }
 
 function _holds_characterLiteral(kind: number): boolean {
-	return kind >= 227 && kind <= 231;
+	return kind >= 223 && kind <= 227;
 }
 
 function _holds_integerLiteral(kind: number): boolean {
-	return kind >= 214 && kind <= 216;
+	return kind >= 210 && kind <= 212;
 }
 
 function _holds_realLiteral(kind: number): boolean {
-	return kind >= 217 && kind <= 220;
+	return kind >= 213 && kind <= 216;
 }
 
 function _holds_escapeSequence(kind: number): boolean {
-	return kind >= 167 && kind <= 170;
+	return kind >= 228 && kind <= 231;
 }
 
 function _holds_verbatimStringLiteral(kind: number): boolean {
@@ -7507,7 +7579,7 @@ function _holds_verbatimStringLiteral(kind: number): boolean {
 }
 
 function _holds_comment(kind: number): boolean {
-	return kind === 171 || kind === 172;
+	return kind === 167 || kind === 168;
 }
 
 function _holds_tuplePatternElement(kind: number): boolean {
@@ -7515,7 +7587,7 @@ function _holds_tuplePatternElement(kind: number): boolean {
 }
 
 function _holds_characterLiteralEscaped(kind: number): boolean {
-	return kind >= 228 && kind <= 231;
+	return kind >= 224 && kind <= 227;
 }
 
 function _holds_layout(kind: number): boolean {
@@ -7608,8 +7680,8 @@ export function membersOf(kind: number): readonly number[] {
 	switch (kind) {
 		case TSKindId.AttributeArgument:
 			return [
-				541, 542, 44, 404, 558, 559, 560, 421, 577, 578, 135, 227, 228, 229, 230, 231, 214, 215, 216, 217, 218, 219,
-				220, 140, 141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457,
+				541, 542, 44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215,
+				216, 140, 141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457,
 				428, 433, 463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491,
 				37, 442, 475, 1, 328, 434, 407, 446
 			];
@@ -7629,8 +7701,8 @@ export function membersOf(kind: number): readonly number[] {
 			return [270, 272, 571, 572, 280, 296, 300, 301, 302, 575, 576, 297, 299, 305, 278, 267, 292, 293, 307, 260, 485];
 		case TSKindId.Argument:
 			return [
-				539, 540, 44, 404, 558, 559, 560, 421, 577, 578, 135, 227, 228, 229, 230, 231, 214, 215, 216, 217, 218, 219,
-				220, 140, 141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457,
+				539, 540, 44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215,
+				216, 140, 141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457,
 				428, 433, 463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491,
 				37, 442, 475, 1, 328, 434, 407, 446, 462
 			];
@@ -7656,14 +7728,14 @@ export function membersOf(kind: number): readonly number[] {
 			return [383, 396, 87, 388, 385, 393, 382, 384, 392, 395, 394, 387, 386];
 		case TSKindId.Expression:
 			return [
-				44, 404, 558, 559, 560, 421, 577, 578, 135, 227, 228, 229, 230, 231, 214, 215, 216, 217, 218, 219, 220, 140,
+				44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140,
 				141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457, 428, 433,
 				463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491, 37, 442,
 				475, 1, 328, 434, 407, 446
 			];
 		case TSKindId.NonLvalueExpression:
 			return [
-				44, 404, 558, 559, 560, 421, 577, 578, 135, 227, 228, 229, 230, 231, 214, 215, 216, 217, 218, 219, 220, 140,
+				44, 404, 558, 559, 560, 421, 577, 578, 135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140,
 				141, 480, 232, 233, 483, 403, 427, 561, 562, 563, 564, 565, 432, 444, 445, 424, 423, 425, 426, 457, 428, 433,
 				463, 447, 464, 467, 468, 469, 470, 471, 472, 473, 474, 450, 451, 452, 454, 455, 456, 461, 408, 491
 			];
@@ -7678,21 +7750,21 @@ export function membersOf(kind: number): readonly number[] {
 		case TSKindId.InterpolatedStringExpression:
 			return [558, 559, 560];
 		case TSKindId.Literal:
-			return [135, 227, 228, 229, 230, 231, 214, 215, 216, 217, 218, 219, 220, 140, 141, 480, 232, 233, 483];
+			return [135, 223, 224, 225, 226, 227, 210, 211, 212, 213, 214, 215, 216, 140, 141, 480, 232, 233, 483];
 		case TSKindId.CharacterLiteral:
-			return [227, 228, 229, 230, 231];
+			return [223, 224, 225, 226, 227];
 		case TSKindId.IntegerLiteral:
-			return [214, 215, 216];
+			return [210, 211, 212];
 		case TSKindId.RealLiteral:
-			return [217, 218, 219, 220];
+			return [213, 214, 215, 216];
 		case TSKindId.EscapeSequence:
-			return [167, 168, 169, 170];
+			return [228, 229, 230, 231];
 		case TSKindId.VerbatimStringLiteral:
 			return [232, 233];
 		case TSKindId.TuplePatternElement:
 			return [1, 87, 314];
 		case TSKindId.CharacterLiteralEscaped:
-			return [228, 229, 230, 231];
+			return [224, 225, 226, 227];
 		case TSKindId.PredefinedType:
 			return [51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68];
 		case TSKindId.BooleanLiteral:
@@ -7831,10 +7903,10 @@ export function guardsWith(test: KindTest): IsGuards {
 	const _kind_RealLiteralLeadingPoint_guard = _g(TSKindId.RealLiteralLeadingPoint);
 	const _kind_RealLiteralScientific_guard = _g(TSKindId.RealLiteralScientific);
 	const _kind_RealLiteralSuffixed_guard = _g(TSKindId.RealLiteralSuffixed);
-	const _kind_EscapeSequenceArm1_guard = _g(TSKindId.EscapeSequenceArm1);
-	const _kind_EscapeSequenceArm2_guard = _g(TSKindId.EscapeSequenceArm2);
-	const _kind_EscapeSequenceArm3_guard = _g(TSKindId.EscapeSequenceArm3);
-	const _kind_EscapeSequenceArm4_guard = _g(TSKindId.EscapeSequenceArm4);
+	const _kind_EscapeSequenceSimple_guard = _g(TSKindId.EscapeSequenceSimple);
+	const _kind_EscapeSequenceHex_guard = _g(TSKindId.EscapeSequenceHex);
+	const _kind_EscapeSequenceUnicodeFixed_guard = _g(TSKindId.EscapeSequenceUnicodeFixed);
+	const _kind_EscapeSequenceUnicodeWide_guard = _g(TSKindId.EscapeSequenceUnicodeWide);
 	const _kind_VerbatimStringLiteralText_guard = _g(TSKindId.VerbatimStringLiteralText);
 	const _kind_VerbatimStringLiteralBytes_guard = _g(TSKindId.VerbatimStringLiteralBytes);
 	const _kind_CommentArm1_guard = _g(TSKindId.CommentArm1);
@@ -8174,10 +8246,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		suffixed: _kind_RealLiteralSuffixed_guard
 	});
 	const _supertype_escapeSequence_guard = _vg(_sg(_holds_escapeSequence), {
-		arm1: _kind_EscapeSequenceArm1_guard,
-		arm2: _kind_EscapeSequenceArm2_guard,
-		arm3: _kind_EscapeSequenceArm3_guard,
-		arm4: _kind_EscapeSequenceArm4_guard
+		simple: _kind_EscapeSequenceSimple_guard,
+		hex: _kind_EscapeSequenceHex_guard,
+		unicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
+		unicodeWide: _kind_EscapeSequenceUnicodeWide_guard
 	});
 	const _supertype_verbatimStringLiteral_guard = _vg(_sg(_holds_verbatimStringLiteral), {
 		text: _kind_VerbatimStringLiteralText_guard,
@@ -8484,6 +8556,10 @@ export function guardsWith(test: KindTest): IsGuards {
 		characterLiteralEscapedHex: _kind_CharacterLiteralEscapedHex_guard,
 		characterLiteralEscapedUnicodeFixed: _kind_CharacterLiteralEscapedUnicodeFixed_guard,
 		characterLiteralEscapedUnicodeWide: _kind_CharacterLiteralEscapedUnicodeWide_guard,
+		escapeSequenceSimple: _kind_EscapeSequenceSimple_guard,
+		escapeSequenceHex: _kind_EscapeSequenceHex_guard,
+		escapeSequenceUnicodeFixed: _kind_EscapeSequenceUnicodeFixed_guard,
+		escapeSequenceUnicodeWide: _kind_EscapeSequenceUnicodeWide_guard,
 		verbatimStringLiteralText: _kind_VerbatimStringLiteralText_guard,
 		verbatimStringLiteralBytes: _kind_VerbatimStringLiteralBytes_guard,
 		enumDeclarationWithBody: _kind_EnumDeclarationWithBody_guard,

@@ -945,6 +945,7 @@
 (array_creation_expression) @expression.collection.list
 (array_creation_expression type: (array_type element: (_) @type))
 (array_creation_expression type: (array_type rank: (array_rank_specifier expressions: (_) @lengths)))
+(array_creation_expression type: (array_type dimensions: (_) @dimensions))
 (array_creation_expression initializer_expression: (initializer_expression (expressions item: (_) @elements)))
 (implicit_array_creation_expression) @expression.collection.list.inferred
 (implicit_array_creation_expression rank: (array_rank_specifier expressions: (_) @lengths))
@@ -952,6 +953,7 @@
 (stackalloc_expression) @expression.collection.list.stack_allocated
 (stackalloc_expression type: (array_type element: (_) @type))
 (stackalloc_expression type: (array_type rank: (array_rank_specifier expressions: (_) @lengths)))
+(stackalloc_expression type: (array_type dimensions: (_) @dimensions))
 (stackalloc_expression initializer_expression: (initializer_expression (expressions item: (_) @elements)))
 (implicit_stackalloc_expression) @expression.collection.list.stack_allocated
 (implicit_stackalloc_expression initializer_expression: (initializer_expression (expressions item: (_) @elements)))
@@ -1081,6 +1083,9 @@
 (implicit_type) @type.inferred
 (array_type) @type.expression.collection.list
 (array_type rank: (array_rank_specifier expressions: (_) @lengths))
+(array_type dimensions: (_) @dimensions)
+(array_rank_specifier) @type.element.dimension
+(array_rank_specifier expressions: (_) @lengths)
 (nullable_type) @type.expression.instantiation.nullable
 (pointer_type) @type.expression.reference.raw
 (ref_type) @type.expression.reference
@@ -1122,10 +1127,7 @@
 ((string_literal string_literal_encoding: _ @dropped) (#set! reason "the path tells a string of bytes"))
 ((string_literal string_literal_encoding: (_)) @literal.string.bytes)
 (string_literal_content) @literal.string.text
-(escape_sequence_arm1) @literal.string.escape
-(escape_sequence_arm2) @literal.string.escape
-(escape_sequence_arm3) @literal.string.escape
-(escape_sequence_arm4) @literal.string.escape
+(escape_sequence) @literal.string.escape
 (verbatim_string_literal_text) @literal.string.verbatim
 (verbatim_string_literal_bytes) @literal.string.bytes.verbatim
 ((verbatim_string_literal_bytes encoding: _ @dropped) (#set! reason "the path tells a string of bytes"))

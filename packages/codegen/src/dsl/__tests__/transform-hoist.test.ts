@@ -64,6 +64,17 @@ describe('tryHoistSiblingVariants (via transform)', () => {
 		expect((result as { type: string }).type).toBe('CHOICE');
 	});
 
+	it('drops the label an arm had before: the form it now stands in carries the name', () => {
+		const { ctx } = withWireContext('labelled', () => {
+			const g = globalThis as any;
+			const labelled = (name: string): unknown => ({ type: 'SYMBOL', name, annotations: { variant: name, variantOf: 'other', definedBy: 'enrich' } });
+			return transform(g.seq({ type: 'STRING', value: '(' }, g.choice(labelled('X'), labelled('Y')), { type: 'STRING', value: ')' }), { '1/0': variant('x'), '1/1': variant('y') });
+		});
+		const x = ctx.deposits.get('labelled_x') as unknown as { members: { name?: string; annotations?: unknown }[] };
+		expect(x.members[1]).toMatchObject({ name: 'X' });
+		expect(x.members[1]!.annotations).toBeUndefined();
+	});
+
 	describe('a variant inside a choice arm', () => {
 		const armed = (g: any): unknown =>
 			g.choice(

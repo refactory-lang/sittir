@@ -14283,8 +14283,8 @@ declare module './expression.ts' {
 				>;
 				readonly dimensions?: gate.In<
 					G,
-					features.ArrayDimensions,
-					arrayDimensions.Expression.Collection.List<G, K>['dimensions']
+					features.ArrayCreationExpressions,
+					arrayCreationExpressions.Expression.Collection.List<G, K>['dimensions']
 				>;
 				readonly lengths?: gate.In<
 					G,
@@ -16381,8 +16381,14 @@ declare module './type.ts' {
 			interface Dimension<
 				G extends GrammarMap,
 				K extends gate.Under<'type.element.dimension'> = 'type.element.dimension'
-			> extends arrayDimensions.Type.Element.Dimension<G, K> {
+			> extends arrayCreationExpressions.Type.Element.Dimension<G, K> {
+				readonly attributes?: gate.In<
+					G,
+					features.ArrayDimensions,
+					arrayDimensions.Type.Element.Dimension<G, K>['attributes']
+				>;
 				readonly length?: gate.In<G, features.JavaExpressions, javaExpressions.Type.Element.Dimension<G, K>['length']>;
+				readonly lengths?: gate.In<G, features.CsharpTypes, csharpTypes.Type.Element.Dimension<G, K>['lengths']>;
 			}
 			interface Spread<
 				G extends GrammarMap,
@@ -16456,6 +16462,11 @@ declare module './type.ts' {
 						G,
 						features.ArrayDimensions,
 						arrayDimensions.Type.Expression.Collection.List<G, K>['attributes']
+					>;
+					readonly dimensions?: gate.In<
+						G,
+						features.CsharpTypes,
+						csharpTypes.Type.Expression.Collection.List<G, K>['dimensions']
 					>;
 					readonly lengths?: gate.In<
 						G,
@@ -21812,7 +21823,7 @@ declare module './map.ts' {
 		readonly 'type.dynamic': gate.In<G, features.SystemsTypes, V.Type.Dynamic<G>>;
 		readonly 'type.dynamic.bare': gate.In<G, features.BareTraitObjects, V.Type.Dynamic.Bare<G>>;
 		readonly 'type.element.attributed': gate.In<G, features.AttributedTypes, V.Type.Element.Attributed<G>>;
-		readonly 'type.element.dimension': gate.In<G, features.ArrayDimensions, V.Type.Element.Dimension<G>>;
+		readonly 'type.element.dimension': gate.In<G, features.ArrayCreationExpressions, V.Type.Element.Dimension<G>>;
 		readonly 'type.element.spread': gate.In<G, features.SpreadTypes, V.Type.Element.Spread<G>>;
 		readonly 'type.element.tuple': gate.In<G, features.NamedTupleMembers, V.Type.Element.Tuple<G>>;
 		readonly 'type.element.tuple.member': gate.In<G, features.NamedTupleMembers, V.Type.Element.Tuple.Member<G>>;

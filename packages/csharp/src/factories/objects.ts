@@ -264,10 +264,6 @@ export const _leafRe_buildIdentifier =
 	/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u;
 export const _leafRe_buildPreprocIfText2 = /^(?:(?:\n+))$/u;
 export const _leafRe_buildPreprocArg = /^(?:(?:[^\x09-\x0D\x20]([^/\n]|\/[^*]|\\\r?\n)*))$/u;
-export const _leafRe_buildEscapeSequenceArm1 = /^(?:(?:\\x[0-9a-fA-F]{1,4}))$/u;
-export const _leafRe_buildEscapeSequenceArm2 = /^(?:(?:\\u[0-9a-fA-F]{4}))$/u;
-export const _leafRe_buildEscapeSequenceArm3 = /^(?:(?:\\U[0-9a-fA-F]{8}))$/u;
-export const _leafRe_buildEscapeSequenceArm4 = /^(?:(?:\\[abefnrtv'"\\?0]))$/u;
 export const _leafRe_buildStringContent = /^(?:(?:[\x09-\x0D\x20\x00-\x08\x0E-\x1F\x21-\u{10FFFF}]+))$/u;
 export const _leafRe_buildRawStringContent = _leafRe_buildStringContent;
 export const _slotRe_buildStringLiteralEncoding_suffix = /^(?:u8|U8)$/u;
@@ -306,6 +302,10 @@ export const _slotRe_buildCharacterLiteralEscapedSimple_content = /^(?:(?:[abefn
 export const _slotRe_buildCharacterLiteralEscapedHex_content = /^(?:(?:x[0-9a-fA-F]{1,4}))$/u;
 export const _slotRe_buildCharacterLiteralEscapedUnicodeFixed_content = /^(?:(?:u[0-9a-fA-F]{4}))$/u;
 export const _slotRe_buildCharacterLiteralEscapedUnicodeWide_content = /^(?:(?:U[0-9a-fA-F]{8}))$/u;
+export const _slotRe_buildEscapeSequenceSimple_content = _slotRe_buildCharacterLiteralEscapedSimple_content;
+export const _slotRe_buildEscapeSequenceHex_content = _slotRe_buildCharacterLiteralEscapedHex_content;
+export const _slotRe_buildEscapeSequenceUnicodeFixed_content = _slotRe_buildCharacterLiteralEscapedUnicodeFixed_content;
+export const _slotRe_buildEscapeSequenceUnicodeWide_content = _slotRe_buildCharacterLiteralEscapedUnicodeWide_content;
 export const _slotRe_buildVerbatimStringLiteralText_content = /^(?:(?:(?:(?:[^"])|""))+)$/u;
 export const _slotRe_buildVerbatimStringLiteralBytes_content = _slotRe_buildVerbatimStringLiteralText_content;
 export const _slotRe_buildVerbatimStringLiteralBytes_encoding = _slotRe_buildStringLiteralEncoding_suffix;
@@ -3180,10 +3180,10 @@ export function place46<T>(value: T): T {
 
 export function place47<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.EscapeSequenceArm1:
-		case TSKindId.EscapeSequenceArm2:
-		case TSKindId.EscapeSequenceArm3:
-		case TSKindId.EscapeSequenceArm4:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.StringContent:
 		case TSKindId.Interpolation:
 			return (
@@ -3379,10 +3379,10 @@ export function place50<T>(value: T): T {
 
 export function place51<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.EscapeSequenceArm1:
-		case TSKindId.EscapeSequenceArm2:
-		case TSKindId.EscapeSequenceArm3:
-		case TSKindId.EscapeSequenceArm4:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.StringContent:
 		case TSKindId.Interpolation:
 			return (
@@ -11073,8 +11073,15 @@ export const buildImplicitType: TSKindId.ImplicitType = TSKindId.ImplicitType;
 
 export function buildArrayType<
 	ElementSlot extends T.ArrayType.Config['element'],
-	RankSlot extends T.ArrayType.Config['rank']
->(config: RefusingConfig<T.ArrayType.Config, { element: ElementSlot; rank: RankSlot }, T.ArrayType>): T.ArrayType.Bound;
+	RankSlot extends T.ArrayType.Config['rank'],
+	DimensionsSlot extends T.ArrayType.Config['dimensions']
+>(
+	config: RefusingConfig<
+		T.ArrayType.Config,
+		{ element: ElementSlot; rank: RankSlot; dimensions: DimensionsSlot },
+		T.ArrayType
+	>
+): T.ArrayType.Bound;
 export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 	currentHandle()?.admit?.(TSKindId.ArrayType, [config]);
 	const _element = kindIdStorage<NonNullable<T.ArrayType['_element']>>(config.element);
@@ -11089,16 +11096,20 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 		),
 		() => buildArrayRankSpecifier()
 	);
+	const _dimensions = listStorage<NonNullable<T.ArrayType['_dimensions']>>(config.dimensions ?? []);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_type', { element: _element, rank: _rank });
+	if (handle !== undefined)
+		admitChildren(handle, 'array_type', { element: _element, rank: _rank, dimensions: _dimensions });
 	const node = {
 		$type: TSKindId.ArrayType as const,
 		_element,
 		_rank,
+		_dimensions,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
 		element: objectArrayType$element,
 		rank: objectArrayType$rank,
+		dimensions: objectArrayType$dimensions,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11111,7 +11122,12 @@ export function buildArrayType(config: T.ArrayType.Config): T.ArrayType.Bound {
 		[WITH]: buildArrayType$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { element: objectArrayType$with$element, rank: objectArrayType$with$rank, [RECEIVER]: node };
+	node.$with = {
+		element: objectArrayType$with$element,
+		rank: objectArrayType$with$rank,
+		dimensions: objectArrayType$with$dimensions,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.ArrayType.Bound;
 }
@@ -11129,7 +11145,7 @@ function buildArrayType$with(node: Held, setter: string, args: readonly unknown[
 				node,
 				'rank',
 				'_rank',
-				'expressions',
+				'lengths',
 				false,
 				true,
 				undefined,
@@ -11144,7 +11160,7 @@ function buildArrayType$with(node: Held, setter: string, args: readonly unknown[
 								{
 									slot: 'rank',
 									kind: TSKindId.ArrayRankSpecifier as const,
-									items: 'expressions',
+									items: 'lengths',
 									optional: false,
 									make: buildArrayRankSpecifier
 								},
@@ -11162,6 +11178,10 @@ function buildArrayType$with(node: Held, setter: string, args: readonly unknown[
 				(kind) => kind === TSKindId.ArrayRankSpecifier,
 				(kind) => kind === TSKindId.ArrayRankSpecifier
 			);
+		case 'dimensions':
+			return applySetter(args, (...values: Admit<T.ArrayRankSpecifier[]>) =>
+				rebuilt(node, handle, () => buildArrayType({ ...config, dimensions: placeEach(restItems(values), place26) }))
+			);
 	}
 	throw new Error(`array_type has no $with.${setter}`);
 }
@@ -11172,10 +11192,13 @@ export function objectArrayType$rank(this: Held & Readonly<Record<string, unknow
 	return hoistRead(
 		objectSlot(this, '_rank'),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'expressions', '_expressions', true);
+			return storedSlotRead(this, 'lengths', '_lengths', true);
 		},
 		true
 	);
+}
+export function objectArrayType$dimensions(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_dimensions');
 }
 export function objectArrayType$with$element(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'element', args);
@@ -11183,29 +11206,32 @@ export function objectArrayType$with$element(this: WithMembers, ...args: unknown
 export function objectArrayType$with$rank(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'rank', args);
 }
+export function objectArrayType$with$dimensions(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'dimensions', args);
+}
 
 export function buildArrayRankSpecifier(): T.EmptyArrayRankSpecifier;
 export function buildArrayRankSpecifier<A extends Admit<(T.Expression | null)[]>>(
-	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArrayRankSpecifier, 'expressions'>>
+	...children: A & RefuseUndeclared<A, RefusedWordsAt<T.ArrayRankSpecifier, 'lengths'>>
 ): T.ArrayRankSpecifier.Bound;
 export function buildArrayRankSpecifier<V extends ListItems<Admit<(T.Expression | null)[]>>>(
-	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrayRankSpecifier, 'expressions'>>
+	children: V & RefuseUndeclared<V, RefusedWordsAt<T.ArrayRankSpecifier, 'lengths'>>
 ): T.ArrayRankSpecifier.Bound;
 export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifier.Bound {
 	const children = restItems(args) as unknown as Admit<(T.Expression | null)[]>;
 	currentHandle()?.admit?.(TSKindId.ArrayRankSpecifier, children);
-	const _expressions = admitHoles(
-		rejectBareText(children, 'ArrayRankSpecifier.expressions', 'a built Expression'),
-		'ArrayRankSpecifier.expressions'
+	const _lengths = admitHoles(
+		rejectBareText(children, 'ArrayRankSpecifier.lengths', 'a built Expression'),
+		'ArrayRankSpecifier.lengths'
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { expressions: _expressions });
+	if (handle !== undefined) admitChildren(handle, 'array_rank_specifier', { lengths: _lengths });
 	const node = {
 		$type: TSKindId.ArrayRankSpecifier as const,
-		_expressions,
+		_lengths,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		expressions: objectArrayRankSpecifier$expressions,
+		lengths: objectArrayRankSpecifier$lengths,
 		$render: objectRender,
 		toString: handleToString,
 		toJSON: refuseJSON,
@@ -11217,7 +11243,7 @@ export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifie
 		[WITH]: buildArrayRankSpecifier$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { expressions: objectArrayRankSpecifier$with$expressions, [RECEIVER]: node };
+	node.$with = { lengths: objectArrayRankSpecifier$with$lengths, [RECEIVER]: node };
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
 	return node as unknown as T.ArrayRankSpecifier.Bound;
 }
@@ -11225,18 +11251,18 @@ export function buildArrayRankSpecifier(...args: unknown[]): T.ArrayRankSpecifie
 function buildArrayRankSpecifier$with(node: Held, setter: string, args: readonly unknown[]): unknown {
 	const handle = node[HANDLE];
 	switch (setter) {
-		case 'expressions':
+		case 'lengths':
 			return applySetter(args, (...vs: Admit<T.Expression>[]) =>
 				rebuilt(node, handle, () => buildArrayRankSpecifier(...restItems(vs)))
 			);
 	}
 	throw new Error(`array_rank_specifier has no $with.${setter}`);
 }
-export function objectArrayRankSpecifier$expressions(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_expressions');
+export function objectArrayRankSpecifier$lengths(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlots(this, '_lengths');
 }
-export function objectArrayRankSpecifier$with$expressions(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expressions', args);
+export function objectArrayRankSpecifier$with$lengths(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'lengths', args);
 }
 
 export function buildNullableType<
@@ -18903,7 +18929,7 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 				node,
 				'rank',
 				'_rank',
-				'expressions',
+				'lengths',
 				false,
 				true,
 				undefined,
@@ -18918,7 +18944,7 @@ function buildImplicitArrayCreationExpression$with(node: Held, setter: string, a
 								{
 									slot: 'rank',
 									kind: TSKindId.ArrayRankSpecifier as const,
-									items: 'expressions',
+									items: 'lengths',
 									optional: false,
 									make: buildArrayRankSpecifier
 								},
@@ -18991,7 +19017,7 @@ export function objectImplicitArrayCreationExpression$rank(this: Held & Readonly
 	return hoistRead(
 		objectSlot(this, '_rank'),
 		function (this: Held): unknown {
-			return storedSlotRead(this, 'expressions', '_expressions', true);
+			return storedSlotRead(this, 'lengths', '_lengths', true);
 		},
 		true
 	);
@@ -23617,142 +23643,6 @@ export function objectShebangDirective$content(this: Held & Readonly<Record<stri
 }
 export function objectShebangDirective$with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
-}
-
-export function buildEscapeSequenceArm1(text: string): LeafLiteral<T.EscapeSequenceArm1.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm1: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm1: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm1.test(text))
-		throw new Error(`escape_sequence_arm1: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm1 as const,
-		text,
-		objectEscapeSequenceArm1$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm1.Bound['$type']>;
-}
-
-export function objectEscapeSequenceArm1$view(literal: Held, holder: Held): T.EscapeSequenceArm1.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.EscapeSequenceArm1 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm1.Bound;
-}
-
-export function buildEscapeSequenceArm2(text: string): LeafLiteral<T.EscapeSequenceArm2.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm2: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm2: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm2.test(text))
-		throw new Error(`escape_sequence_arm2: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm2 as const,
-		text,
-		objectEscapeSequenceArm2$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm2.Bound['$type']>;
-}
-
-export function objectEscapeSequenceArm2$view(literal: Held, holder: Held): T.EscapeSequenceArm2.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.EscapeSequenceArm2 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm2.Bound;
-}
-
-export function buildEscapeSequenceArm3(text: string): LeafLiteral<T.EscapeSequenceArm3.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm3: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm3: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm3.test(text))
-		throw new Error(`escape_sequence_arm3: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm3 as const,
-		text,
-		objectEscapeSequenceArm3$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm3.Bound['$type']>;
-}
-
-export function objectEscapeSequenceArm3$view(literal: Held, holder: Held): T.EscapeSequenceArm3.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.EscapeSequenceArm3 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm3.Bound;
-}
-
-export function buildEscapeSequenceArm4(text: string): LeafLiteral<T.EscapeSequenceArm4.Bound['$type']> {
-	if (typeof text !== 'string') throw new Error(`escape_sequence_arm4: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`escape_sequence_arm4: text must be non-empty`);
-	if (!_leafRe_buildEscapeSequenceArm4.test(text))
-		throw new Error(`escape_sequence_arm4: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.EscapeSequenceArm4 as const,
-		text,
-		objectEscapeSequenceArm4$view
-	) as unknown as LeafLiteral<T.EscapeSequenceArm4.Bound['$type']>;
-}
-
-export function objectEscapeSequenceArm4$view(literal: Held, holder: Held): T.EscapeSequenceArm4.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.EscapeSequenceArm4 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.EscapeSequenceArm4.Bound;
 }
 
 export function buildCommentArm1(content: string, affix?: true): T.CommentArm1.Bound;
@@ -29263,6 +29153,228 @@ export function objectCharacterLiteralEscapedUnicodeWide$with$content(this: With
 	return callSetter(this, 'content', args);
 }
 
+export function buildEscapeSequenceSimple(content: string, affix?: true): T.EscapeSequenceSimple.Bound;
+export function buildEscapeSequenceSimple(text: `\\${string}`, affix: false): T.EscapeSequenceSimple.Bound;
+export function buildEscapeSequenceSimple(input: string, affix: boolean = true): T.EscapeSequenceSimple.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_simple');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_simple.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceSimple_content.test(_content))
+		throw new Error(`escape_sequence_simple.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_simple', { content: _content });
+	const node = {
+		$type: TSKindId.EscapeSequenceSimple as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectEscapeSequenceSimple$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildEscapeSequenceSimple$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectEscapeSequenceSimple$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceSimple.Bound;
+}
+
+function buildEscapeSequenceSimple$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildEscapeSequenceSimple(value)));
+	}
+	throw new Error(`escape_sequence_simple has no $with.${setter}`);
+}
+export function objectEscapeSequenceSimple$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectEscapeSequenceSimple$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildEscapeSequenceHex(content: string, affix?: true): T.EscapeSequenceHex.Bound;
+export function buildEscapeSequenceHex(text: `\\${string}`, affix: false): T.EscapeSequenceHex.Bound;
+export function buildEscapeSequenceHex(input: string, affix: boolean = true): T.EscapeSequenceHex.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_hex');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceHex_content.test(_content))
+		throw new Error(`escape_sequence_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_hex', { content: _content });
+	const node = {
+		$type: TSKindId.EscapeSequenceHex as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectEscapeSequenceHex$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildEscapeSequenceHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectEscapeSequenceHex$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceHex.Bound;
+}
+
+function buildEscapeSequenceHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) => rebuilt(node, handle, () => buildEscapeSequenceHex(value)));
+	}
+	throw new Error(`escape_sequence_hex has no $with.${setter}`);
+}
+export function objectEscapeSequenceHex$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectEscapeSequenceHex$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildEscapeSequenceUnicodeFixed(content: string, affix?: true): T.EscapeSequenceUnicodeFixed.Bound;
+export function buildEscapeSequenceUnicodeFixed(text: `\\${string}`, affix: false): T.EscapeSequenceUnicodeFixed.Bound;
+export function buildEscapeSequenceUnicodeFixed(
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeFixed.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_fixed');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_fixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeFixed_content.test(_content))
+		throw new Error(`escape_sequence_unicode_fixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_fixed', { content: _content });
+	const node = {
+		$type: TSKindId.EscapeSequenceUnicodeFixed as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectEscapeSequenceUnicodeFixed$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildEscapeSequenceUnicodeFixed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectEscapeSequenceUnicodeFixed$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceUnicodeFixed.Bound;
+}
+
+function buildEscapeSequenceUnicodeFixed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildEscapeSequenceUnicodeFixed(value))
+			);
+	}
+	throw new Error(`escape_sequence_unicode_fixed has no $with.${setter}`);
+}
+export function objectEscapeSequenceUnicodeFixed$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectEscapeSequenceUnicodeFixed$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
+export function buildEscapeSequenceUnicodeWide(content: string, affix?: true): T.EscapeSequenceUnicodeWide.Bound;
+export function buildEscapeSequenceUnicodeWide(text: `\\${string}`, affix: false): T.EscapeSequenceUnicodeWide.Bound;
+export function buildEscapeSequenceUnicodeWide(
+	input: string,
+	affix: boolean = true
+): T.EscapeSequenceUnicodeWide.Bound {
+	let value = input;
+	if (!affix) {
+		if (typeof input !== 'string')
+			throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(input)}`);
+		value = unaffixed(input, '\\', '', 'escape_sequence_unicode_wide');
+	}
+	const _content = value;
+	if (typeof _content !== 'string')
+		throw new Error(`escape_sequence_unicode_wide.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildEscapeSequenceUnicodeWide_content.test(_content))
+		throw new Error(`escape_sequence_unicode_wide.content: text does not match pattern: ${describeValue(_content)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'escape_sequence_unicode_wide', { content: _content });
+	const node = {
+		$type: TSKindId.EscapeSequenceUnicodeWide as const,
+		_content,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectEscapeSequenceUnicodeWide$content,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildEscapeSequenceUnicodeWide$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { content: objectEscapeSequenceUnicodeWide$with$content, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.EscapeSequenceUnicodeWide.Bound;
+}
+
+function buildEscapeSequenceUnicodeWide$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string>) =>
+				rebuilt(node, handle, () => buildEscapeSequenceUnicodeWide(value))
+			);
+	}
+	throw new Error(`escape_sequence_unicode_wide has no $with.${setter}`);
+}
+export function objectEscapeSequenceUnicodeWide$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectEscapeSequenceUnicodeWide$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+
 export function buildVerbatimStringLiteralText(): T.EmptyVerbatimStringLiteralText;
 export function buildVerbatimStringLiteralText<V extends Admit<string>>(
 	...value: [value?: V] & RefuseUndeclared<V>
@@ -32223,10 +32335,6 @@ export type FluentKindMap = {
 	preproc_define: T.PreprocDefine.Bound;
 	preproc_undef: T.PreprocUndef.Bound;
 	shebang_directive: T.ShebangDirective.Bound;
-	escape_sequence_arm1: T.EscapeSequenceArm1;
-	escape_sequence_arm2: T.EscapeSequenceArm2;
-	escape_sequence_arm3: T.EscapeSequenceArm3;
-	escape_sequence_arm4: T.EscapeSequenceArm4;
 	comment_arm1: T.CommentArm1.Bound;
 	comment_arm2: T.CommentArm2.Bound;
 	enum_member_declaration_list_elements: T.EnumMemberDeclarationListElements.Bound;
@@ -32289,6 +32397,10 @@ export type FluentKindMap = {
 	character_literal_escaped_hex: T.CharacterLiteralEscapedHex.Bound;
 	character_literal_escaped_unicode_fixed: T.CharacterLiteralEscapedUnicodeFixed.Bound;
 	character_literal_escaped_unicode_wide: T.CharacterLiteralEscapedUnicodeWide.Bound;
+	escape_sequence_simple: T.EscapeSequenceSimple.Bound;
+	escape_sequence_hex: T.EscapeSequenceHex.Bound;
+	escape_sequence_unicode_fixed: T.EscapeSequenceUnicodeFixed.Bound;
+	escape_sequence_unicode_wide: T.EscapeSequenceUnicodeWide.Bound;
 	verbatim_string_literal_text: T.VerbatimStringLiteralText.Bound;
 	verbatim_string_literal_bytes: T.VerbatimStringLiteralBytes.Bound;
 	enum_declaration_with_body: T.EnumDeclarationWithBody.Bound;

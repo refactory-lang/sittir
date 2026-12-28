@@ -97,7 +97,6 @@ export type Name = AliasQualifiedName | QualifiedName | Identifier | GenericName
 export type SimpleName = Identifier | GenericName;
 
 export type ArrayBaseType =
-	| ArrayType
 	| AliasQualifiedName
 	| QualifiedName
 	| Identifier
@@ -406,11 +405,11 @@ export interface SubBuilderRowKind {
 	'declarationListBody.withoutBody': TSKindId.DeclarationListBodyWithoutBody;
 	'enumDeclaration.withBody': TSKindId.EnumDeclarationWithBody;
 	'enumDeclaration.withoutBody': TSKindId.EnumDeclarationWithoutBody;
-	escapeSequence: TSKindId.EscapeSequenceArm1;
-	'escapeSequence.arm1': TSKindId.EscapeSequenceArm1;
-	'escapeSequence.arm2': TSKindId.EscapeSequenceArm2;
-	'escapeSequence.arm3': TSKindId.EscapeSequenceArm3;
-	'escapeSequence.arm4': TSKindId.EscapeSequenceArm4;
+	escapeSequence: TSKindId.EscapeSequenceSimple;
+	'escapeSequence.hex': TSKindId.EscapeSequenceHex;
+	'escapeSequence.simple': TSKindId.EscapeSequenceSimple;
+	'escapeSequence.unicodeFixed': TSKindId.EscapeSequenceUnicodeFixed;
+	'escapeSequence.unicodeWide': TSKindId.EscapeSequenceUnicodeWide;
 	gotoStatement: TSKindId.GotoStatementLabel;
 	'gotoStatement.case': TSKindId.GotoStatementCase;
 	'gotoStatement.default': TSKindId.GotoStatementDefault;
