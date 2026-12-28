@@ -546,7 +546,7 @@ Runs the tree-sitter CLI like `runTreeSitterCli`, with stdout passed through and
 
 ### `packages/codegen/src/transpile/compile-parser.ts::buildParserWasm`
 
-Builds `.sittir/parser.wasm` from the sources the last `tree-sitter generate` left in `.sittir/src/`, after putting the external scanner in place (`syncExternalScanner`). It never runs `generate` itself: a regen calls it right after its own generate, so every regen rebuilds the wasm. It compiles only a `parser.c` that was generated from the `grammar.json` beside it (`recordGeneratedParser`) and stops with `stale-parser` otherwise, since it would record an older grammar's parser as current.
+Builds `.sittir/parser.wasm` from the sources the last `tree-sitter generate` left in `.sittir/src/`, after putting the external scanner in place (`syncExternalScanner`). It never runs `generate` itself: a regen calls it right after its own generate, so every regen rebuilds the wasm. It compiles only a `parser.c` that was generated from the `grammar.json` beside it (`recordGeneratedParser`) and stops with `stale-parser` otherwise, since it would record an older grammar's parser as current. The sources are hashed before that check and before the build, so a source that changes meanwhile leaves a parser that reads as stale, never one that reads as current.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::ensureParserWasm`
 
@@ -562,7 +562,7 @@ What a generation built the committed `upstream.wasm` and parser with: the upstr
 
 ### `packages/codegen/src/transpile/compile-parser.ts::readUpstreamRecord`
 
-The `UpstreamRecord` in a `.sittir` directory, or `undefined` where none is. Its fields are optional, since a record written before the toolchain list was added has only the key.
+The `UpstreamRecord` in a `.sittir` directory, or `undefined` where none is or the file is no JSON. A record with a merge conflict in it counts as none, for `parser.json` too, so a full regen writes it anew. Its fields are optional, since a record written before the toolchain list was added has only the key.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::writeUpstreamRecord`
 
@@ -598,7 +598,7 @@ The grammar's own `.sittir/parser.wasm`, fresh when `parser.json` records the pa
 
 ### `packages/codegen/src/transpile/compile-parser.ts::recordGeneratedParser`
 
-Writes into `parser.json` which `grammar.json` and `parser.c` belong together, as one digest of both. Whoever runs a full `tree-sitter generate` in a `.sittir/` calls it once that has succeeded and `grammar.json` is pruned. tree-sitter writes `grammar.json` before it builds the tables, and `generate --no-parser` writes nothing else, so a killed generate or a hand-run one leaves files that don't match the record. What the last build recorded of its sources and its wasm stays. The file is left alone when it already says so.
+Writes into `parser.json` which `grammar.json` and `parser.c` belong together, as one digest of both. Whoever runs a full `tree-sitter generate` in a `.sittir/` calls it once that has succeeded and `grammar.json` is pruned. tree-sitter writes `grammar.json` before it builds the tables, and `generate --no-parser` writes nothing else, so a killed generate or a hand-run one leaves files that don't match the record. What the last build recorded of its sources and its wasm stays, except where the file is no JSON, as after a merge conflict: a full generate writes it anew. The file is left alone when it already says so.
 
 ### `packages/codegen/src/transpile/compile-parser.ts::generatedFromCurrentGrammar`
 

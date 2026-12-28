@@ -3,12 +3,24 @@ import { dirname, join, posix, win32 } from 'node:path';
 import { tmpdir } from 'node:os';
 import { appendFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import { buildParserWasm, buildUpstreamWasm, builtParserWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, recordGeneratedParser, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
+import { buildParserWasm, buildUpstreamWasm, builtParserWasm, builtUpstreamWasm, copyRelativeScannerIncludes, ensureParserWasm, generatedFromCurrentGrammar, parserSourceKey, recordGeneratedParser, readUpstreamRecord, upstreamKeyOf, withUpstreamGrammar, writeUpstreamRecord } from '../compile-parser.ts';
 import { runTreeSitterCli, treeSitterToolchain } from '../tree-sitter-cli.ts';
 import { stubScannerSource, transpileOverrides } from '../transpile-overrides.ts';
 import { grammarPackage, sittirDirOf } from '../../grammars.ts';
 import { sha256 } from '../../util/content-hash.ts';
 import { languageAt, treeParser } from '../../engine-loader.ts';
+
+let changeDuringBuild: (() => void) | undefined;
+vi.mock('../tree-sitter-cli.ts', async (original) => {
+	const cli = await original<typeof import('../tree-sitter-cli.ts')>();
+	return {
+		...cli,
+		runTreeSitterCli: (...args: Parameters<typeof cli.runTreeSitterCli>) => {
+			cli.runTreeSitterCli(...args);
+			if (args[0][0] === 'build') changeDuringBuild?.();
+		}
+	};
+});
 
 const realPythonDir = join(__dirname, '../../../../', 'python');
 const realPythonSittir = join(realPythonDir, '.sittir');
@@ -116,6 +128,29 @@ describe('a parser.c that was not generated from the grammar.json beside it', ()
 		renamed(sittir);
 		expect(() => buildParserWasm(dir)).toThrow(/stale-parser.*parser\.c was not generated from the grammar\.json beside it/);
 		expect(readFileSync(join(sittir, 'parser.json'), 'utf8')).toBe(record);
+	});
+
+	it('is not recorded as current when grammar.json changes while the wasm is built', () => {
+		const { dir, sittir } = copyOfPython('changed-meanwhile');
+		changeDuringBuild = () => renamed(sittir);
+		try {
+			buildParserWasm(dir);
+		} finally {
+			changeDuringBuild = undefined;
+		}
+		expect(builtParserWasm(dir)).toMatchObject({ fresh: false, reason: 'it was built from other sources than it reads now' });
+	}, 120_000);
+
+	it.each(['parser.json', 'upstream.json'])('stops no full generate when %s is no JSON, as after a merge conflict', (record) => {
+		const { dir, sittir } = copyOfPython(`conflicted-${record}`);
+		writeFileSync(join(sittir, 'parser.wasm'), '');
+		writeFileSync(join(sittir, record), '<<<<<<< HEAD\n{\n');
+		expect(record === 'parser.json' ? builtParserWasm(dir) : builtUpstreamWasm(dir)).toMatchObject({ fresh: false, reason: `no ${record} records what it was built from` });
+		if (record === 'parser.json') {
+			expect(() => buildParserWasm(dir)).toThrow(/stale-parser/);
+			recordGeneratedParser(sittir);
+			expect(JSON.parse(readFileSync(join(sittir, record), 'utf8'))).toEqual({ generated: expect.any(String) });
+		}
 	});
 
 	it('is not compiled where nothing records what it was generated from', () => {

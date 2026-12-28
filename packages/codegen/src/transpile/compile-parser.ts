@@ -9,6 +9,7 @@ import { transpileOverrides } from './transpile-overrides.ts';
 import { BASE_ENTRY, upstreamPackage, type GrammarName } from '@sittir/model/grammars';
 import { sha256 } from '../util/content-hash.ts';
 import { filesUnder, namedFrom, type PathFlavor } from '../util/files.ts';
+import { writeFileAtomic } from '../util/write-file-atomic.ts';
 import { parserSourceFiles, quotedIncludesOf } from './parser-sources.ts';
 import { fromStaleParser, GrammarDiagnosticError } from '../compiler/diagnostics/grammar-diagnostics.ts';
 import { pruneOrphanedPlaceholderRules } from './prune-grammar-json.ts';
@@ -23,26 +24,38 @@ export interface UpstreamRecord {
 	readonly wasm: string;
 }
 
+function readRecord<R>(path: string): Partial<R> | undefined {
+	if (!existsSync(path)) return undefined;
+	try {
+		return JSON.parse(readFileSync(path, 'utf8')) as Partial<R>;
+	} catch (e) {
+		if (e instanceof SyntaxError) return undefined;
+		throw e;
+	}
+}
+
+const writeRecord = <R>(path: string, record: Partial<R>): void => writeFileAtomic(path, `${JSON.stringify(record, null, '\t')}\n`);
+
 export function readUpstreamRecord(sittirDir: string): Partial<UpstreamRecord> | undefined {
-	const path = join(sittirDir, UPSTREAM_RECORD);
-	return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Partial<UpstreamRecord>) : undefined;
+	return readRecord<UpstreamRecord>(join(sittirDir, UPSTREAM_RECORD));
 }
 
 export function writeUpstreamRecord(sittirDir: string, record: UpstreamRecord): void {
-	writeFileSync(join(sittirDir, UPSTREAM_RECORD), `${JSON.stringify(record, null, '\t')}\n`);
+	writeRecord<UpstreamRecord>(join(sittirDir, UPSTREAM_RECORD), record);
 }
 
 export function buildParserWasm(grammarDir: string): string {
 	const sittirDir = sittirDirOf({ dir: grammarDir });
 	const wasmPath = join(sittirDir, PARSER_WASM);
+	syncExternalScanner(grammarDir, sittirDir);
+	const source = parserSourceKey(sittirDir);
 	const generated = generatedParserKey(sittirDir);
-	if (readParserRecord(sittirDir).generated !== generated) {
+	if (generated === null || readParserRecord(sittirDir).generated !== generated) {
 		const stale = fromStaleParser(basename(grammarDir), relative(REPO_ROOT, wasmPath), 'parser.c was not generated from the grammar.json beside it');
 		throw new GrammarDiagnosticError([stale], [stale]);
 	}
-	syncExternalScanner(grammarDir, sittirDir);
 	runTreeSitterCli(['build', '--wasm', '-o', PARSER_WASM], sittirDir, 'pipe');
-	writeParserRecord(sittirDir, { generated, source: parserSourceKey(sittirDir), wasm: sha256(readFileSync(wasmPath)) });
+	writeParserRecord(sittirDir, { generated, source, wasm: sha256(readFileSync(wasmPath)) });
 	return wasmPath;
 }
 
@@ -51,12 +64,11 @@ interface ParserRecordFile extends ParserRecord {
 }
 
 function readParserRecord(sittirDir: string): Partial<ParserRecordFile> {
-	const path = join(sittirDir, PARSER_RECORD);
-	return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Partial<ParserRecordFile>) : {};
+	return readRecord<ParserRecordFile>(join(sittirDir, PARSER_RECORD)) ?? {};
 }
 
 function writeParserRecord(sittirDir: string, record: Partial<ParserRecordFile>): void {
-	writeFileSync(join(sittirDir, PARSER_RECORD), `${JSON.stringify(record, null, '\t')}\n`);
+	writeRecord<ParserRecordFile>(join(sittirDir, PARSER_RECORD), record);
 }
 
 function generatedParserKey(sittirDir: string): string | null {
@@ -90,10 +102,10 @@ export type BuiltWasm<R> = { readonly wasmPath: string } & (
 export type ParserWasm = BuiltWasm<ParserRecord>;
 
 function recordedWasm<R extends { readonly wasm: string }>(wasmPath: string, recordName: string, current: (recorded: Partial<R>) => R | string): BuiltWasm<R> {
-	const recordPath = join(dirname(wasmPath), recordName);
 	if (!existsSync(wasmPath)) return { wasmPath, fresh: false, reason: 'it does not exist' };
-	if (!existsSync(recordPath)) return { wasmPath, fresh: false, reason: `no ${recordName} records what it was built from` };
-	const record = current(JSON.parse(readFileSync(recordPath, 'utf8')) as Partial<R>);
+	const recorded = readRecord<R>(join(dirname(wasmPath), recordName));
+	if (recorded === undefined) return { wasmPath, fresh: false, reason: `no ${recordName} records what it was built from` };
+	const record = current(recorded);
 	if (typeof record === 'string') return { wasmPath, fresh: false, reason: record };
 	const bytes = new Uint8Array(readFileSync(wasmPath));
 	if (sha256(bytes) !== record.wasm) return { wasmPath, fresh: false, reason: `its bytes are not the ones ${recordName} records` };
