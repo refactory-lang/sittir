@@ -6,9 +6,7 @@
 //! entries are its line layout: an entry with no breaking layout entry
 //! between it and its owner shares the owner's line.
 
-use crate::heap::HeapBytes;
 use crate::layout_kinds::LayoutKinds;
-use crate::options::Side;
 use crate::render::{Render, RenderResult, RenderSink};
 use crate::types::KindId;
 use crate::slot::SlotValue;
@@ -21,16 +19,6 @@ pub enum TriviaEntry<T> {
     Value(SlotValue<T>),
     #[cfg(feature = "arena")]
     Record(RecordEntry<T>),
-}
-
-impl<T: HeapBytes> HeapBytes for TriviaEntry<T> {
-    fn heap_bytes(&self) -> usize {
-        match self {
-            Self::Value(value) => value.heap_bytes(),
-            #[cfg(feature = "arena")]
-            Self::Record(entry) => entry.heap_bytes(),
-        }
-    }
 }
 
 impl<T> TriviaEntry<T> {
@@ -67,14 +55,6 @@ pub struct RecordRef {
     pub at: crate::arena::Address,
 }
 
-#[cfg(feature = "arena")]
-impl HeapBytes for RecordRef {
-    fn heap_bytes(&self) -> usize {
-        let Self { kind: _, at: _ } = self;
-        0
-    }
-}
-
 /// A built record a side holds. Read from a store, it holds that store,
 /// which holds the record's own sides and reaches the arena that wrote it.
 #[cfg(feature = "arena")]
@@ -86,25 +66,14 @@ pub struct RecordEntry<T> {
     pub as_source: Option<SourceEntry>,
 }
 
-/// What a record a read left renders as its source with: its bytes, the
-/// read's own side record, which names the source they index, and the seams
-/// prepare gave it.
+/// What a record a read left renders as its own bytes with: where those stood
+/// in the source, as the live read that left it says, and the seams prepare
+/// gave it.
 #[cfg(feature = "arena")]
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct SourceEntry {
-    pub span: crate::types::Span,
-    pub read: crate::arena::Address,
+    pub span: Option<crate::types::Span>,
     pub edges: Option<crate::slot::CoordinateEdges>,
-}
-
-/// The store a record entry holds is a handle on its engine's store, whose
-/// rows are counted where they are written.
-#[cfg(feature = "arena")]
-impl<T> HeapBytes for RecordEntry<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { record, store: _, as_source: _ } = self;
-        record.heap_bytes()
-    }
 }
 
 impl<T: Render + 'static> Render for TriviaEntry<T> {
@@ -146,21 +115,6 @@ pub trait TriviaSeam: 'static {
         Self: Sized,
     {
         None
-    }
-}
-
-impl<T> TriviaEntry<T> {
-    /// The node an entry renders as its source names, which source it is
-    /// (a tree's id, or a read's own side record) and the bytes it spans;
-    /// none for an entry that renders any other way.
-    #[must_use]
-    pub fn source_bytes(&self) -> Option<(crate::slot::NodeIdOrOwnedCoordinate, (bool, u32), crate::types::Span)> {
-        match self {
-            Self::Value(SlotValue::Coord(coord)) if coord.name().is_none() => Some((crate::slot::NodeIdOrOwnedCoordinate::Coordinate(coord.clone()), (false, coord.tree.0), coord.span)),
-            #[cfg(feature = "arena")]
-            Self::Record(RecordEntry { record, as_source: Some(source), .. }) => Some((crate::slot::NodeIdOrOwnedCoordinate::NodeId(crate::types::NodeId::record(record.at.0)), (true, source.read.0), source.span)),
-            _ => None,
-        }
     }
 }
 
@@ -273,13 +227,10 @@ pub struct TriviaText {
     /// itself, in place of any seam. A read writes none.
     pub before: Option<String>,
     pub after: Option<String>,
-}
-
-impl HeapBytes for TriviaText {
-    fn heap_bytes(&self) -> usize {
-        let Self { kind: _, text, span, before, after } = self;
-        text.heap_bytes() + span.heap_bytes() + before.heap_bytes() + after.heap_bytes()
-    }
+    /// Those of the text's bytes, for an `ERROR` a read seats, or an edit
+    /// carries on: which of its line breaks are a token's. An entry without
+    /// them keeps each as it is spelled.
+    pub facts: Option<Box<crate::byte_facts::ByteFacts>>,
 }
 
 impl TriviaText {
@@ -287,14 +238,14 @@ impl TriviaText {
     /// snapshot and no adjacency.
     #[must_use]
     pub fn of(kind: KindId, text: &str) -> Self {
-        Self { kind, text: text.to_owned(), span: None, before: None, after: None }
+        Self { kind, text: text.to_owned(), span: None, before: None, after: None, facts: None }
     }
 
     /// The entry of `kind` with the text `text` holds, each bad sequence
     /// replaced (`utf8::string`), and nothing else.
     #[must_use]
     pub fn of_bytes(kind: KindId, text: &[u8]) -> Self {
-        Self { kind, text: crate::utf8::string(text), span: None, before: None, after: None }
+        Self { kind, text: crate::utf8::string(text), span: None, before: None, after: None, facts: None }
     }
 
     /// Whether the entry writes itself verbatim with the whitespace a caller
@@ -305,11 +256,17 @@ impl TriviaText {
     }
 
     /// The entry of `kind` spanning `span` of `source`, with no adjacency,
-    /// and `at` where a snapshot places it; an entry no snapshot places is a
-    /// live read's, and keeps the bytes it spans.
+    /// `at` where a snapshot places it.
     #[must_use]
-    pub fn of_source(kind: KindId, source: crate::utf8::Text<'_>, span: crate::types::Span, at: Option<crate::points::PointSpan>) -> Self {
-        Self { kind, text: source.slice(span.range()).owned(), span: at, before: None, after: None }
+    pub fn of_snapshot(kind: KindId, source: crate::utf8::Text<'_>, span: crate::types::Span, at: crate::points::PointSpan) -> Self {
+        Self { span: Some(at), ..Self::of(kind, &source.slice(span.range()).owned()) }
+    }
+
+    /// The `ERROR` spanning `span` of `source`, whose bytes' facts are
+    /// `facts`, as a live read seats it.
+    #[must_use]
+    pub fn of_error(source: crate::utf8::Text<'_>, span: crate::types::Span, facts: &crate::byte_facts::ByteFacts) -> Self {
+        Self { facts: Some(Box::new(facts.of_part(span))), ..Self::of(KindId::ERROR, &source.slice(span.range()).owned()) }
     }
 }
 
@@ -317,18 +274,31 @@ impl TriviaText {
     /// Write an entry of `kind` with `text` and no adjacency, as a built
     /// entry renders: an `ERROR` as its text between the seams the options
     /// write beside it, its last token joining what follows; any other
-    /// between its kind's edges, holding the line end its kind leaves.
-    pub(crate) fn write(kind: KindId, text: &[u8], w: &mut dyn RenderSink) -> RenderResult {
+    /// between its kind's edges, holding the line end its kind leaves. Such
+    /// an entry's text ends its line, so the line breaks that end it are
+    /// layout (`RenderSink::layout_text_bytes`); an `ERROR`'s are layout
+    /// between the tokens it holds, by the `facts` of its bytes
+    /// (`RenderSink::error_text_bytes`), which also say whether what follows
+    /// it starts a new line (`ByteFacts::owes_break`), and without those its
+    /// own.
+    /// A `\r` that ends the text of either belongs to the break after it
+    /// (`line_endings::without_swallowed_cr`).
+    pub(crate) fn write(kind: KindId, text: &[u8], facts: Option<&crate::byte_facts::ByteFacts>, w: &mut dyn RenderSink) -> RenderResult {
+        let text = crate::line_endings::without_swallowed_cr(text);
         if kind == KindId::ERROR {
-            w.text(text)?;
+            match facts {
+                Some(facts) => w.error_text_bytes(text, facts)?,
+                None => w.text(text)?,
+            }
             if !text.is_empty() {
                 w.joins_next();
             }
+            if facts.is_some_and(|facts| facts.owes_break(crate::types::Span::whole(text))) {
+                w.hold_line_end(crate::render::LineHold::Terminated);
+            }
             return Ok(());
         }
-        w.edge(kind, Side::Before, None);
-        w.text(text)?;
-        w.edge(kind, Side::After, None);
+        crate::layout::write_kept_text(kind, crate::options::Edges::NONE, text, w)?;
         w.end_line_after(kind);
         Ok(())
     }
@@ -337,20 +307,16 @@ impl TriviaText {
 impl Render for TriviaText {
     fn render(&self, w: &mut dyn RenderSink) -> RenderResult {
         if self.verbatim() {
-            return w.verbatim(self.before.as_deref().map(str::as_bytes), self.text.as_bytes(), self.after.as_deref().map(str::as_bytes));
+            let text = crate::line_endings::without_swallowed_cr(self.text.as_bytes());
+            return w.with_swallow_cr(self.kind != KindId::ERROR, |w| w.verbatim(self.before.as_deref().map(str::as_bytes), text, self.after.as_deref().map(str::as_bytes)));
         }
-        Self::write(self.kind, self.text.as_bytes(), w)
+        Self::write(self.kind, self.text.as_bytes(), self.facts.as_deref(), w)
     }
 }
 
 impl crate::prepare::Prepare for TriviaText {
     fn prepare(&mut self, _ctx: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
         Ok(())
-    }
-
-    fn snapshot_edge(&self) -> Option<crate::prepare::SnapshotEdge> {
-        let bare = crate::prepare::TriviaReach::Bare;
-        self.span.map(|span| crate::prepare::SnapshotEdge { span, leading: bare, trailing: bare })
     }
 }
 
@@ -360,13 +326,6 @@ pub struct NodeTrivia<T> {
     pub leading: Option<Vec<TriviaEntry<T>>>,
     pub trailing: Option<Vec<TriviaEntry<T>>>,
     pub inner: Option<Vec<TriviaEntry<T>>>,
-}
-
-impl<T: HeapBytes> HeapBytes for NodeTrivia<T> {
-    fn heap_bytes(&self) -> usize {
-        let Self { leading, trailing, inner } = self;
-        leading.heap_bytes() + trailing.heap_bytes() + inner.heap_bytes()
-    }
 }
 
 impl<T> Default for NodeTrivia<T> {
@@ -434,21 +393,21 @@ impl<T: FromTriviaText> FromTriviaText for Box<T> {
 }
 
 /// What a grammar's trivia type provides to frame a coordinate: its render,
-/// its prepare walk, its heap count and, with the bindings, its wire decode.
+/// its prepare walk and, with the bindings, its wire decode.
 #[cfg(not(feature = "napi-bindings"))]
-pub trait TriviaItem: Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes {}
+pub trait TriviaItem: Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes {}
 
 #[cfg(not(feature = "napi-bindings"))]
-impl<T: Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes> TriviaItem for T {}
+impl<T: Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + crate::codec::Nodes> TriviaItem for T {}
 
 #[cfg(feature = "napi-bindings")]
 pub trait TriviaItem:
-    Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames
+    Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames
 {
 }
 
 #[cfg(feature = "napi-bindings")]
-impl<T: Render + TriviaSeam + crate::prepare::Prepare + HeapBytes + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames>
+impl<T: Render + TriviaSeam + crate::prepare::Prepare + Clone + PartialEq + std::fmt::Debug + 'static + ::napi::bindgen_prelude::FromNapiValue + crate::codec::Frames>
     TriviaItem for T
 {
 }
@@ -505,12 +464,11 @@ macro_rules! refuse_napi_codec {
     };
 }
 
-/// Trivia that frames what a node renders: its leading entries before, its
-/// trailing entries after, and its inner entries where its inner site is.
+/// Trivia that frames what a node renders: its leading entries before and its
+/// trailing entries after.
 pub trait Framing {
     fn frame_leading(&self, w: &mut dyn RenderSink) -> RenderResult;
     fn frame_trailing(&self, w: &mut dyn RenderSink) -> RenderResult;
-    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult;
 }
 
 impl<T: Render + TriviaSeam> Framing for NodeTrivia<T> {
@@ -520,10 +478,6 @@ impl<T: Render + TriviaSeam> Framing for NodeTrivia<T> {
 
     fn frame_trailing(&self, w: &mut dyn RenderSink) -> RenderResult {
         self.render_trailing(w)
-    }
-
-    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult {
-        self.render_inner(w)
     }
 }
 
@@ -535,7 +489,6 @@ pub trait FramedTrivia: Framing + std::fmt::Debug {
     fn boxed_clone(&self) -> Box<dyn FramedTrivia>;
     fn as_any(&self) -> &dyn std::any::Any;
     fn into_any(self: Box<Self>) -> Box<dyn std::any::Any>;
-    fn same_as(&self, other: &dyn FramedTrivia) -> bool;
 }
 
 /// The sides a coordinate's bytes render between: its node's own, when it
@@ -559,85 +512,6 @@ impl Frames {
     }
 }
 
-/// A parsed node, as what fills the hole of its inner side: the node,
-/// written through its template (`RenderSink::render_through_template`).
-#[derive(Debug, Clone)]
-pub struct ThroughTemplate {
-    pub at: crate::slot::NodeIdOrOwnedCoordinate,
-}
-
-impl Framing for ThroughTemplate {
-    fn frame_leading(&self, _: &mut dyn RenderSink) -> RenderResult {
-        Ok(())
-    }
-
-    fn frame_trailing(&self, _: &mut dyn RenderSink) -> RenderResult {
-        Ok(())
-    }
-
-    fn frame_inner(&self, w: &mut dyn RenderSink) -> RenderResult {
-        w.render_through_template(self.at.at())
-    }
-}
-
-impl FramedTrivia for ThroughTemplate {
-    fn prepare(&mut self, _: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
-        Ok(())
-    }
-
-    fn boxed_clone(&self) -> Box<dyn FramedTrivia> {
-        Box::new(self.clone())
-    }
-
-    fn as_any(&self) -> &dyn std::any::Any {
-        self
-    }
-
-    fn into_any(self: Box<Self>) -> Box<dyn std::any::Any> {
-        self
-    }
-
-    fn same_as(&self, other: &dyn FramedTrivia) -> bool {
-        other.as_any().downcast_ref::<Self>().is_some_and(|other| other.at == self.at)
-    }
-}
-
-/// A range of a parsed node's source that a side of the read's list of
-/// replaced ranges replaces, and what fills it through the writer: a
-/// leading or trailing side's written entries, with that side's seams; for
-/// an inner side, the node that holds it, whose bytes are the range,
-/// through its template, whose seams an inner side's are.
-///
-/// `line` is where the node whose side it is starts, whose line a line the
-/// writer breaks inside the hole indents to; `ends_in` the kind that node's
-/// bytes end in, where the text before a trailing side's hole is that
-/// kind's. `node` names that node, and `from` the first node of its line
-/// within the sliced node when that is another node: a line the writer
-/// breaks inside the hole indents one unit more for each level the
-/// templates from `from` down to `node` open.
-#[derive(Debug)]
-pub struct Hole {
-    pub range: std::ops::Range<u32>,
-    pub side: crate::trivia_table::TriviaSide,
-    pub fill: Box<dyn FramedTrivia>,
-    pub line: u32,
-    pub ends_in: Option<KindId>,
-    pub node: crate::slot::NodeIdOrOwnedCoordinate,
-    pub from: Option<crate::slot::NodeIdOrOwnedCoordinate>,
-}
-
-impl Hole {
-    /// Writes what fills the range, as its side's owner frames it
-    /// (`Framing`).
-    pub fn fill(&self, w: &mut dyn RenderSink) -> RenderResult {
-        match self.side {
-            crate::trivia_table::TriviaSide::Leading => self.fill.frame_leading(w),
-            crate::trivia_table::TriviaSide::Trailing => self.fill.frame_trailing(w),
-            crate::trivia_table::TriviaSide::Inner => self.fill.frame_inner(w),
-        }
-    }
-}
-
 impl<T: TriviaItem> FramedTrivia for NodeTrivia<T> {
     fn prepare(&mut self, ctx: &crate::prepare::RenderContext<'_>) -> Result<(), crate::render::RenderError> {
         crate::prepare::Prepare::prepare(self, ctx)
@@ -653,10 +527,6 @@ impl<T: TriviaItem> FramedTrivia for NodeTrivia<T> {
 
     fn into_any(self: Box<Self>) -> Box<dyn std::any::Any> {
         self
-    }
-
-    fn same_as(&self, other: &dyn FramedTrivia) -> bool {
-        other.as_any().downcast_ref::<Self>() == Some(self)
     }
 }
 
@@ -892,7 +762,7 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
             Self::Record(RecordEntry { record: RecordRef { kind, at }, as_source: Some(source), .. }) => {
                 use crate::boundary::{object_with_present, present};
                 // SAFETY: napi calls `to_napi_value` with a live `env`, and every value encoded here is created in it.
-                unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", Some(source.span))?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
+                unsafe { object_with_present(env, &[present(env, c"$node", Some(at.0))?, present(env, c"$span", source.span)?, present(env, c"$type", Some(u32::from(kind.0)))?]) }
             }
             #[cfg(feature = "arena")]
             Self::Record(RecordEntry { record: RecordRef { kind, at }, .. }) => {
@@ -904,17 +774,34 @@ impl<T: crate::codec::WireNode> ::napi::bindgen_prelude::ToNapiValue for TriviaE
     }
 }
 
-/// `{ $type, $text, span? }`, the type and the text required.
+/// The facts that crossed under `$facts` beside the text `text` of `obj`
+/// (`ByteFacts::numbers`); none for a value without any.
+///
+/// # Safety
+///
+/// `obj` is an object live in `env`.
+#[cfg(feature = "napi-bindings")]
+pub(crate) unsafe fn facts_beside(env: ::napi::sys::napi_env, obj: ::napi::sys::napi_value, text: &str) -> ::napi::Result<Option<Box<crate::byte_facts::ByteFacts>>> {
+    // SAFETY: the caller's `obj` is an object live in `env`.
+    let numbers = unsafe { crate::boundary::property::<Vec<u32>>(env, obj, c"$facts")? };
+    Ok(numbers.map(|numbers| Box::new(crate::byte_facts::ByteFacts::of_numbers(&numbers, text.as_bytes()))))
+}
+
+/// `{ $type, $text, span?, $before?, $after?, $facts? }`, the type and the
+/// text required.
 #[cfg(feature = "napi-bindings")]
 impl ::napi::bindgen_prelude::FromNapiValue for TriviaText {
     unsafe fn from_napi_value(env: ::napi::sys::napi_env, napi_val: ::napi::sys::napi_value) -> ::napi::Result<Self> {
         // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
         let obj = unsafe { crate::boundary::object(env, napi_val)? };
+        // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
+        let text: String = unsafe { crate::boundary::required(env, obj, c"$text", "TriviaText")? };
         Ok(Self {
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             kind: unsafe { crate::boundary::required(env, obj, c"$type", "TriviaText")? },
-            // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
-            text: unsafe { crate::boundary::required(env, obj, c"$text", "TriviaText")? },
+            // SAFETY: `obj` is the object above.
+            facts: unsafe { facts_beside(env, obj, &text)? },
+            text,
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
             span: unsafe { crate::boundary::property(env, obj, c"span")? },
             // SAFETY: napi calls `from_napi_value` with `napi_val` live in `env`.
@@ -925,7 +812,7 @@ impl ::napi::bindgen_prelude::FromNapiValue for TriviaText {
     }
 }
 
-/// `{ $type, $text, span?, $before?, $after? }`.
+/// `{ $type, $text, span?, $before?, $after?, $facts? }`.
 #[cfg(feature = "napi-bindings")]
 impl ::napi::bindgen_prelude::ToNapiValue for TriviaText {
     unsafe fn to_napi_value(env: ::napi::sys::napi_env, val: Self) -> ::napi::Result<::napi::sys::napi_value> {
@@ -938,6 +825,7 @@ impl ::napi::bindgen_prelude::ToNapiValue for TriviaText {
                 present(env, c"span", val.span)?,
                 present(env, c"$before", val.before)?,
                 present(env, c"$after", val.after)?,
+                present(env, c"$facts", val.facts.and_then(|facts| facts.numbers()))?,
             ])
         }
     }

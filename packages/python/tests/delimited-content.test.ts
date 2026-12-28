@@ -264,11 +264,11 @@ describe.each(['object', 'arena'] as const)('a string read with an interpolation
 	});
 
 	it('takes an admitting prefix through $with.prefix, and a refusing one still refuses', async () => {
-		expect(rendered((await unadmitted()).$with.prefix('f'))).toBe(`f' b{c}`);
+		expect(rendered((await unadmitted()).$with.prefix('f'))).toBe(`f'b {c}`);
 		await expect(async () => rendered((await unadmitted()).$with.prefix('b'))).rejects.toThrow('string: its interpolation is no part of it under the `b` prefix');
 	});
 
 	it('keeps its source delimiters when its content is edited, as a string under an unknown prefix does', async () => {
-		expect(rendered((await unadmitted()).$with.contents((await engine).build.stringContent("a'b")))).toBe(`' ba'b`);
+		expect(rendered((await unadmitted()).$with.contents((await engine).build.stringContent("a'b")))).toBe(`'b a'b`);
 	});
 });

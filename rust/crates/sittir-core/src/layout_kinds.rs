@@ -135,21 +135,17 @@ impl LayoutKinds {
     }
 }
 
-/// A snapshot root's two flanks as its read stamped them: the gap kind
-/// before its first item and after its last, each one kind or `NONE` where
-/// the read stamped none (`ReadCtx::layout`). The render resolves each to
-/// the arm its edge site admits (`classify::classify_kind`).
+/// The blank space at the two ends of a file, which its root holds: the gap
+/// kind before what stands first in it, an item, an extra or an `ERROR`, and
+/// after what stands last, each one kind, or `NONE` where something other
+/// than whitespace lies there. A read stamps those of its source's root
+/// (`Hydration::finish`, `Backing::flanks`), and an edit of the root keeps
+/// each while what stood at that end still stands there. The render resolves
+/// each to the arm its edge site admits (`prepare::root_flanks`).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Flanks {
     pub before: LayoutKinds,
     pub after: LayoutKinds,
-}
-
-impl crate::heap::HeapBytes for Flanks {
-    fn heap_bytes(&self) -> usize {
-        let Self { before: _, after: _ } = self;
-        0
-    }
 }
 
 impl Flanks {
@@ -159,21 +155,68 @@ impl Flanks {
         self.before.is_empty() && self.after.is_empty()
     }
 
-    /// The flanks as one word, as a side record and the wire hold them: the
-    /// before kind in the low byte, the after kind in the next.
+    /// The bits each kind takes in the word that holds both (`word`).
+    const BITS: u32 = u8::BITS;
+
+    /// The flanks beside the bytes from `start` to `end` of `text`: the gap
+    /// kind before them and after them, on each side where nothing but
+    /// whitespace lies between them and the end of `text`.
     #[must_use]
-    pub fn word(self) -> u32 {
-        u32::from(self.before.0) | u32::from(self.after.0) << 8
+    pub(crate) fn beside(text: &[u8], start: u32, end: u32) -> Self {
+        let kind = |gap: Option<&[u8]>| gap.and_then(crate::classify::whitespace_kind).unwrap_or(LayoutKinds::NONE);
+        Self { before: kind(text.get(..start as usize)), after: kind(text.get(end as usize..)) }
     }
 
-    /// The flanks a word holds (`word`); `None` for a word past two bytes or
-    /// a byte that is neither one kind nor `NONE`.
+    /// The flanks beside all of `text` but the whitespace at its two ends:
+    /// those of a source that is one `ERROR`, whose text is all it holds.
+    #[must_use]
+    pub(crate) fn around(text: &[u8]) -> Self {
+        let end = crate::types::narrow(crate::utf8::trim_end(text).len());
+        Self::beside(text, crate::types::narrow(text.len() - crate::utf8::trim_start(text).len()).min(end), end)
+    }
+
+    /// `span`, the bytes of a root in `text`, less the gaps it starts and ends
+    /// with. A gap is all of the whitespace there that is of the flank's kind.
+    /// Where that isn't, a token beside the gap has some of it as its text,
+    /// such as the line break a statement ends with: the gap starts at a line's
+    /// start after it, and before the first token it counts as none.
+    #[must_use]
+    pub(crate) fn within(self, text: &[u8], span: crate::types::Span) -> crate::types::Span {
+        use crate::classify::whitespace_kind;
+        let Some(bytes) = text.get(span.range()) else { return span };
+        let leading = &bytes[..bytes.len() - crate::utf8::trim_start(bytes).len()];
+        let start = if whitespace_kind(leading) == Some(self.before) { leading.len() } else { 0 };
+        let rest = &bytes[start..];
+        let trailing = &rest[crate::utf8::trim_end(rest).len()..];
+        let lines = trailing.iter().enumerate().rev().filter(|&(_, &byte)| byte == b'\n').map(|(at, _)| at + 1);
+        let gap = std::iter::once(0).chain(lines).map(|at| &trailing[at..]).find(|gap| whitespace_kind(gap) == Some(self.after)).unwrap_or(&[]);
+        crate::types::Span { start: span.start + crate::types::narrow(start), end: span.end - crate::types::narrow(gap.len()) }
+    }
+
+    /// What is written of `gap`, a file's end (`within`), after a token that
+    /// ends its line: without its first line break where its kind can't tell
+    /// that from the token's, since a kind counts no more than three.
+    #[must_use]
+    pub(crate) fn after_break(gap: &str) -> &str {
+        use crate::classify::whitespace_kind;
+        gap.strip_prefix('\n').filter(|rest| whitespace_kind(rest.as_bytes()) == whitespace_kind(gap.as_bytes())).unwrap_or(gap)
+    }
+
+    /// The flanks as one word, as a side record and the wire hold them: the
+    /// before kind in the low `BITS` bits, the after kind in the next.
+    #[must_use]
+    pub fn word(self) -> u32 {
+        u32::from(self.before.0) | u32::from(self.after.0) << Self::BITS
+    }
+
+    /// The flanks a word holds (`word`); `None` for a word past two kinds or
+    /// a kind that is neither one kind nor `NONE`.
     #[must_use]
     pub fn of_word(word: u32) -> Option<Self> {
         let kind = |byte: u32| u8::try_from(byte).ok().map(LayoutKinds).filter(|kind| kind.is_empty() || (kind.is_single() && LayoutKinds::ALL.has(*kind)));
-        if word >> 16 != 0 {
+        if word >> (2 * Self::BITS) != 0 {
             return None;
         }
-        Some(Self { before: kind(word & 0xff)?, after: kind(word >> 8)? })
+        Some(Self { before: kind(word & ((1 << Self::BITS) - 1))?, after: kind(word >> Self::BITS)? })
     }
 }

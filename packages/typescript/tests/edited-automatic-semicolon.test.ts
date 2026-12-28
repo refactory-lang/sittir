@@ -21,16 +21,17 @@ describe.each(Object.keys(engines) as (keyof typeof engines)[])('an automatic se
 		['function f(): void\nfunction f() {}\n', 'f'],
 		['class A {\n  m(): void\n  m() {}\n}\n', 'm'],
 		['do x()\nwhile (y)\n', 'y'],
-		['class A {\n  a\n  *b() {}\n}\n', 'a\n*b() {}']
+		['class A {\n  a\n  *b() {}\n}\n', 'a\n*b() {}'],
+		['if (c) { x() } else y()\n', 'c'],
+		['f(() => { x() })\n', 'x']
 	])('%j, edited at %j, renders on source', (source, text) => {
 		expect(editedRender(engines[storage], source, text)).toBe(source);
 	});
 
-	it.each([
-		['if (c) { x() } else y()\n', 'c', 'if (c) { x() } else y()\n'],
-		['f(() => { x() })\n', 'x', 'f(() => {\n  x()\n})\n']
-	])('%j, edited at %j, takes the options\' gap after the automatic semicolon', (source, text, expected) => {
-		expect(editedRender(engines[storage], source, text)).toBe(expected);
+	it('takes the options\' gap after the automatic semicolon in a block given a statement more', () => {
+		const ts = engines[storage];
+		const [block] = ts.parse('f(() => { x() })\n').$query().$descendants.ofType(ts.kinds.StatementBlock);
+		expect(String(block!.$with.statements(ts.build.expressionStatement(ts.build.identifier('y')) as never, ...block!.statements()).$render())).toBe('{\n  y;\n  x()\n}');
 	});
 
 	it.each(['x\n++y\n', 'x\n--y\n', 'let a\n(b)\n'])('%j keeps the line break after its automatic semicolon when its statements are rebuilt', (source) => {

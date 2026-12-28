@@ -9,8 +9,8 @@ describe('an arena tree answers what it stores of its layout from its records', 
 	it('through the addon, from a read of the source', async () => {
 		const engine = nativeEngineOf(await nativeBackendOf('rust'));
 		try {
-			const { root } = JSON.parse(engine.parseRecords?.('fn f(a: u8,\n    b: u8) {}\n') ?? '{}') as { root: number };
-			expect(engine.arenaStoredLayout?.(root)).toEqual({ slots: 0 });
+			const { root, read, allocation } = JSON.parse(engine.parseRecords?.('fn f(a: u8,\n    b: u8) {}\n') ?? '{}') as { root: number; read: number; allocation: number };
+			expect(engine.arenaStoredLayout?.(root, [read, allocation])).toEqual({ slots: 0 });
 		} finally {
 			engine.dispose();
 		}

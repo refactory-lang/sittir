@@ -10,7 +10,9 @@ describe.each(['object', 'arena'] as const)('a comment added after an untouched 
 		const root = engine.parse(source);
 		const [definition] = root.statements();
 		if (definition === undefined || typeof definition === 'number') throw new Error('expected a definition');
-		definition.$trivia.trailing('# five');
+		definition.$update((draft) => {
+			draft.$trivia.with({ trailing: ['# five'] });
+		});
 		expect(root.$render()).toBe('def a():\n    if b:\n        b # comment\n    b # comment\n# five\n');
 	});
 
@@ -18,7 +20,9 @@ describe.each(['object', 'arena'] as const)('a comment added after an untouched 
 		using engine = await createEngine(python, { nodeStorage });
 		const root = engine.parse(source) as any;
 		const last = root.statements()[0].body().block().at(-1);
-		last.$trivia.trailing(...last.$trivia.trailing(), '# five');
+		last.$update((draft: any) => {
+			draft.$trivia.with({ trailing: [...last.$trivia.trailing(), '# five'] });
+		});
 		expect(root.$with.statements(...root.statements()).$render()).toBe('def a():\n    if b:\n        b # comment\n    b # comment\n    # five\n');
 	});
 });

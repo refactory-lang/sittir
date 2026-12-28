@@ -3,6 +3,7 @@
     "expectedOutput": "\nclass A {\n  public int b() {\n    int c = 5;\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -441,6 +442,7 @@
     "expectedOutput": "\nString[] nodeNames = internalCluster().getNodeNames();\nInteger[][] inputArrays = new Integer[0x100][];\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -1177,6 +1179,7 @@
     "expectedOutput": "\nmodule com.foo {}\nopen module com.foo {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -1419,6 +1422,7 @@
     "expectedOutput": "\n@RequestForEnhancement(id = 2868724, synopsis = \"Provide time-travel functionality\", engineer = \"Mr. Peabody\", date = \"4/1/2004\") module com.foo {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -2101,6 +2105,7 @@
     "expectedOutput": "\n@Preliminary module com.foo {}\n@Preliminary open module com.foo {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -2425,6 +2430,7 @@
     "expectedOutput": "\n@Copyright(\"a\") module com.foo {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -2700,6 +2706,7 @@
     "expectedOutput": "\npackage myVector;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_package": {
@@ -2757,6 +2764,7 @@
     "expectedOutput": "\nmodule com.example.foo {\n    requires com.example.foo.http;\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -3185,6 +3193,7 @@
     "expectedOutput": "\nmodule com.example.foo {\n    requires com.example.http;\n    requires java.logging;\n\n    requires transitive com.example.network;\n\n    exports com.example.bar;\n    exports com.example.internal to com.example.probe;\n\n    opens com.example.quux;\n    opens com.example.internal to com.example.network, com.example.probe;\n\n    uses com.example.Intf;\n    provides com.example.Intf with com.example.Impl;\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -5494,6 +5503,7 @@
     "expectedOutput": "\nimport java.util.Vector;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -5645,6 +5655,7 @@
     "expectedOutput": "\nimport java.util.*;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -5784,6 +5795,7 @@
     "expectedOutput": "\nimport static java.util.Vector;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -5935,6 +5947,7 @@
     "expectedOutput": "\nimport static java.util.*;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -6074,6 +6087,7 @@
     "expectedOutput": "\nclass Point {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -6160,6 +6174,7 @@
     "expectedOutput": "\npublic class Point {}\n\nprivate class Point {}\n\nabstract class ColoredPoint extends Point {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -6531,6 +6546,7 @@
     "expectedOutput": "\npublic class Dog implements ISpeak {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -6734,6 +6750,7 @@
     "expectedOutput": "\nclass Point {\n  int x;\n\n  void bar() {\n    x = 2;\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -7229,6 +7246,7 @@
     "expectedOutput": "\ninterface Top {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -7315,6 +7333,7 @@
     "expectedOutput": "\ninterface Left extends Top {}\n\ninterface Bottom extends Left, Right {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -7648,6 +7667,7 @@
     "expectedOutput": "\n@interface SelfRef {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -7734,6 +7754,7 @@
     "expectedOutput": "\nclass Beyonce {\n    void calculateAnswer(double wingSpan, int numberOfEngines, double length, double grossTons) {\n        //do the calculation here\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -8351,6 +8372,7 @@
     "expectedOutput": "\nclass Point {\n  int x, y;\n  Point(int x, int y) {\n    this.x = x;\n    this.y = y;\n  }\n\n  Point() {\n    this(0, 0);\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -9628,6 +9650,7 @@
     "expectedOutput": "\npublic class Inner1 <T> {\n    public class Inner2 {\n        public class Inner3 {\n            public Inner3(GetAnnotatedReceiverType.Inner1<T>.Inner2 GetAnnotatedReceiverType.Inner1.Inner2.this) {}\n        }\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -11239,6 +11262,7 @@
     "expectedOutput": "\npublic class A {\n  public B(A this) {}\n\n  public C(A this, D that) {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -12149,6 +12173,7 @@
     "expectedOutput": "\nclass Beyonce {\n  BufferedReader newReader() throws FileNotFoundException {\n    new BufferedReader(new InputStreamReader(new FileInputStream(file), charset));\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -13283,6 +13308,7 @@
     "expectedOutput": "\nclass Point {\n  public double Foo() {\n    new BufferedWriter();\n    Foo.new BufferedWriter();\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -14004,6 +14030,7 @@
     "expectedOutput": "\nclass JayZ {\n  public void Beyonce() {\n    int blue_ivy_carter;\n  };\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -14395,6 +14422,7 @@
     "expectedOutput": "\nenum HandSign {\n   SCISSOR,\n   PAPER,\n   STONE\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -14403,6 +14431,9 @@
           "_body": {
             "$type": 247,
             "_enum_constants": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 302,
               "_delimiter": 0,
               "_item": [
@@ -14460,6 +14491,9 @@
       "_body": {
         "$type": 247,
         "_enum_constants": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 302,
           "_delimiter": 0,
           "_item": [
@@ -14513,6 +14547,9 @@
     "input": {
       "$type": 247,
       "_enum_constants": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 302,
         "_delimiter": 0,
         "_item": [
@@ -14559,6 +14596,9 @@
     "expectedOutput": "SCISSOR,\nPAPER,\nSTONE",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 302,
       "_delimiter": 0,
       "_item": [
@@ -14679,6 +14719,7 @@
     "expectedOutput": "\npublic @interface Foo {\n    enum HandSign {\n        SCISSOR,\n        PAPER,\n        STONE\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -14692,6 +14733,9 @@
                 "_body": {
                   "$type": 247,
                   "_enum_constants": {
+                    "$_layout": {
+                      "trailing": false
+                    },
                     "$type": 302,
                     "_delimiter": 0,
                     "_item": [
@@ -14767,6 +14811,9 @@
             "_body": {
               "$type": 247,
               "_enum_constants": {
+                "$_layout": {
+                  "trailing": false
+                },
                 "$type": 302,
                 "_delimiter": 0,
                 "_item": [
@@ -14862,6 +14909,9 @@
           "_body": {
             "$type": 247,
             "_enum_constants": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 302,
               "_delimiter": 0,
               "_item": [
@@ -14919,6 +14969,9 @@
       "_body": {
         "$type": 247,
         "_enum_constants": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 302,
           "_delimiter": 0,
           "_item": [
@@ -14972,6 +15025,9 @@
     "input": {
       "$type": 247,
       "_enum_constants": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 302,
         "_delimiter": 0,
         "_item": [
@@ -15018,6 +15074,9 @@
     "expectedOutput": "SCISSOR,\nPAPER,\nSTONE",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 302,
       "_delimiter": 0,
       "_item": [
@@ -15138,6 +15197,7 @@
     "expectedOutput": "\npublic record Foo(int bar) {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -15383,6 +15443,7 @@
     "expectedOutput": "\npublic record Foo <T>(T bar) {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -15726,6 +15787,7 @@
     "expectedOutput": "\npublic class Usecase {\n    public static record Commande(@NotNull String param) {\n        public Commande foo() {\n            return new Commande(\"\");\n        }\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -16874,6 +16936,7 @@
     "expectedOutput": "\ninterface I {\n    record R(int a) {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -17202,6 +17265,7 @@
     "expectedOutput": "\nrecord Person(int age) {\n  public Person {\n    if (age < 0) throw new IllegalArgumentException(\"invalid age\");\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -18118,6 +18182,7 @@
     "expectedOutput": "\nrecord R() implements I {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -18312,6 +18377,7 @@
     "expectedOutput": "\nsealed interface A permits B, C {}\n\nfinal class B implements A {}\nnon-sealed interface C extends A {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -18896,6 +18962,7 @@
     "expectedOutput": "\npublic @interface Reserved {\n  String module();\n}\n\npublic class Keywords {\n  public void demo() {\n    int sealed = 0;\n    bool yield = false;\n    yield(1, 2);\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -19955,6 +20022,7 @@
     "expectedOutput": "\npublic class Anno {\n  public void anno() {\n    this.ABCÃ¢ = new @Anno Point();\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -20709,6 +20777,7 @@
     "expectedOutput": "\nvoid main() {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -20826,6 +20895,7 @@
     "expectedOutput": "\npublic class A {\n  public B() {\n    return new<@BG Inner> @BH Inner<@BI Inner>(null);\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -22041,6 +22111,7 @@
     "expectedOutput": "\nx = 3;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -22165,6 +22236,7 @@
     "expectedOutput": "\nif (x = 3) y = 2;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -22443,6 +22515,7 @@
     "expectedOutput": "\nif (x = 3) {\n  y = 9;\n} else {\n  y = 0;\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -22932,6 +23005,7 @@
     "expectedOutput": "\nif (a) if (b) c(); else d();\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -23342,6 +23416,7 @@
     "expectedOutput": "\nmax = (a > b) ? a : b;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -23617,6 +23692,7 @@
     "expectedOutput": "\nfor (int i = 1; i < 11; i++) {\n  System.out.println(\"Count is: \" + i);\n}\n\nfor (j.init(i); j.check(); j.update()) {\n  System.out.println(j);\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -25173,6 +25249,7 @@
     "expectedOutput": "\nfor (A b : c) {\n  d(b);\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -25468,6 +25545,7 @@
     "expectedOutput": "\nclass WhileDemo {\n    public static void main(String[] args) {\n        int count = 1;\n        while (count < 11) {\n            System.out.println(\"Count is: \" + count);\n            count++;\n        }\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -27118,6 +27196,7 @@
     "expectedOutput": "\ntry (FileInputStream input = new FileInputStream(\"file.txt\")) {\n  int data = input.read();\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -27163,6 +27242,9 @@
           "_resources": {
             "$type": 220,
             "_resources": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 300,
               "_delimiter": 0,
               "_item": [
@@ -27271,6 +27353,9 @@
       "_resources": {
         "$type": 220,
         "_resources": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 300,
           "_delimiter": 0,
           "_item": [
@@ -27338,6 +27423,9 @@
     "input": {
       "$type": 220,
       "_resources": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 300,
         "_delimiter": 0,
         "_item": [
@@ -27402,6 +27490,9 @@
     "expectedOutput": "FileInputStream input = new FileInputStream(\"file.txt\")",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 300,
       "_delimiter": 0,
       "_item": [
@@ -27951,6 +28042,7 @@
     "expectedOutput": "\nreturn x;\nreturn x * y;\nreturn x + 2;\nreturn fire(x);\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -28302,6 +28394,7 @@
     "expectedOutput": "\n@SuppressWarnings(value = \"unchecked\")\n@GwtCompatible(module = \"foo\", emulated = true) class Duck {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -28947,6 +29040,7 @@
     "expectedOutput": "\n@Override class Quack {\n  @bar\n  public void foo() {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -29348,6 +29442,7 @@
     "expectedOutput": "\n@Duck(waddle.swim)\n@SuppressWarnings(\"unchecked\") class Quack {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -29801,6 +29896,7 @@
     "expectedOutput": "\nString[] allMyStrings = new @Nullable String[5];\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -30129,6 +30225,7 @@
     "expectedOutput": "\npublic class SwitchDemo {\n         public static void main(String[] args) {\n                  int destinysChild = 2;\n                  String destinysChildString;\n                  switch (destinysChild) {\n                           case 1:\n                           destinysChildString = \"Beyonce\";\n                           break;\n                           case 2:\n                           destinysChildString = \"Kelly\";\n                           break;\n                           case 3:\n                           destinysChildString = \"Michelle\";\n                           break;\n                           default:\n                           destinysChildString = \"Invalid\";\n                           break;\n                  }\n                  System.out.println(destinysChildString);\n         }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -33306,6 +33403,7 @@
     "expectedOutput": "\nclass Test {\n    int i;\n    int f(int i) {\n        return 0;\n    }\n\n    void main() {\n        switch (f(i)) {\n            case 0, 1 -> System.out.println(6);\n            case 2 -> System.out.println(7);\n        }\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -35632,6 +35730,7 @@
     "expectedOutput": "\nclass Test {\n    int d = 3;\n    static final int NUM = 2;\n    void main() {\n        int result = switch (d) {\n            case 5 + 6:\n            yield 1;\n            case NUM:\n            yield 2;\n            default:\n            System.out.println(\"hmmm...\");\n            yield 0;\n        };\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -38081,6 +38180,7 @@
     "expectedOutput": "\nclass Test {\n    int i;\n    static final int ZERO = 0;\n    void main() {\n        int a = switch (i) {\n            case ZERO, 1 -> 6;\n            case (int) (2.0) -> 7;\n            default -> 8;\n        };\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -39721,6 +39821,7 @@
     "expectedOutput": "\nclass Test {\n    int i;\n    void main() {\n        int a = switch (i) {\n            case 0, 1 -> 6;\n            case 2 -> 7;\n            default -> {\n                int result = 8;\n                yield result;\n            }\n        };\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -41434,6 +41535,7 @@
     "expectedOutput": "\nclass Test {\n    int i;\n    static void foo(int i, int j) {\n        // switch expressions inside of a binary expression\n        int x = switch (i) {\n            default -> 1;\n        } + switch (j) {\n            default -> 2;\n        };\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -42871,6 +42973,7 @@
     "expectedOutput": "\nclass Test {\n  int i;\n  static void foo(boolean bar) {\n    int ddsd;\n    switch (bar) {\n      default:\n      i = 3;\n    }\n    ++ddsd;\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -44013,6 +44116,7 @@
     "expectedOutput": "\npublic class Patterns {\n    static void patterns() {\n        Rectangle r = new Rectangle(new ColoredPoint(c1), new ColoredPoint(c2));\n        if (obj instanceof Point(int x)) {}\n        if (r instanceof Rectangle(ColoredPoint ul)) {}\n        if (r instanceof Rectangle(ColoredPoint(Point p, Color c), ColoredPoint lr)) {}\n        if (r instanceof Rectangle(ColoredPoint(Point(var x, var y), var c), var lr)) {}\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -49265,6 +49369,7 @@
     "expectedOutput": "\nclass Box <T> {\n  private T theObject;\n  public Box(T arg) {\n    theObject = arg;\n  }\n  // more code\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -50076,6 +50181,7 @@
     "expectedOutput": "\nclass WildcardDemo {\n  List<? extends B> a;\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -50477,6 +50583,7 @@
     "expectedOutput": "\nclass someClass <T> {\n   public List<T> someMethod() {\n      List<T> list = Collections.<T> emptyList();\n      return list;\n   }\n   public static <S> void anotherMethod(S arg) {\n      List<S> list = Collections.<S> emptyList();\n   }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -52629,6 +52736,7 @@
     "expectedOutput": "\nBox<Integer> integerBox = new Box<>();\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -53029,6 +53137,7 @@
     "expectedOutput": "\nfügeKnotenEin = 1;\n$cibleVisée2 = 2;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -53253,6 +53362,7 @@
     "expectedOutput": "\nutil.List<Integer> x = null;\njava.util.List<Integer> x = null;\njava.util.List<java.lang.Integer> x = null;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -54151,6 +54261,7 @@
     "expectedOutput": "\nswitch (c) {\n    case Coin.HEADS -> {}\n    case Coin.TAILS -> {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -54671,6 +54782,7 @@
     "expectedOutput": "\nswitch (c) {\n    case int[] a -> {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -55070,6 +55182,7 @@
     "expectedOutput": "\nswitch (c) {\n    case Point(int x, _) -> {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -55669,6 +55782,7 @@
     "expectedOutput": "\nswitch (c) {\n    case Point(int x, int _) -> {}\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -56367,6 +56481,7 @@
     "expectedOutput": "\nfor (Order _ : orders) {}\n\nfor (int i = 0, _ = sideEffect(); i < 10; i++) {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -56927,6 +57042,7 @@
     "expectedOutput": "\nclass A {\n  public void b() {\n    int a = 1;\n    int b = 2;\n\n    bool c = (1 * 1) + a > 5;\n    bool d = a + b == a + b;\n  }\n}",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -58587,6 +58703,7 @@
     "expectedOutput": "\nclass Beyonce {\n  int formation() {\n    int x;\n    byte x;\n    short x;\n    long x;\n    char x;\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -59411,6 +59528,7 @@
     "expectedOutput": "\nclass Beyonce {\n  int formation() {\n    float x;\n    double x;\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -59872,6 +59990,7 @@
     "expectedOutput": "\nx = 4.23e9;\nx = 4.23e-9;\nx = 4.23e+9;\nx = 40.3e6;\nx = 40.3e-6;\nx = 1.234;\nx = 0.123456;\nx = .12345;\nx = 1e4;\nx = 0.2e-2;\nx = 0.0e-4;\nx = .2e-2;\nx = 5f;\nx = 1.;\nx = 0x5.4p0;\nx = 0x5.4p-10;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -61632,6 +61751,7 @@
     "expectedOutput": "\nx = 123;\nx = 4l;\nx = 50L;\nx = 0xa_bcd_ef0;\nx = 0Xa_bcd_ef0;\nx = 0X8000L;\nx = 0x7e - 0x21;\nx = 0123;\nx = 0_17L;\nx = 0b001;\nx = 0B001;\nx = 0b10;\nx = 0B1000;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -63086,6 +63206,7 @@
     "expectedOutput": "\nx = 1__0;\nx = 0x1__F;\nx = 0b1__0;\nx = 0_7__1;\nx = 1__0.0__1;\nx = 1e1__0;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -63730,6 +63851,7 @@
     "expectedOutput": "\nx = true;\nx = false;\nx = null;\nx = String.class;\nx = int[].class;\nx = void.class;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -64312,6 +64434,7 @@
     "expectedOutput": "\nx = 'a';\nx = '%';\nx = '\\u03a9';\nx = '\\uFFFF';\nx = '\\uu0041';\nx = '\\177';\nx = '\\7';\nx = '™';\nx = '\\b';\nx = '\\t';\nx = '\\n';\nx = '\\f';\nx = '\\r';\nx = '\\s';\nx = '\\\"';\nx = '\\'';\nx = '\\\\' + 'a';\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -66112,6 +66235,7 @@
     "expectedOutput": "\nx = \"\";\nx = \"\\\"\";\nx = \"This is a string\";\nx = \"'\";\nx = \"\\n\\b\\fhi im a piece of text\\t and im some more text \\\\\\'\\\"\";\nx = \"\\\\u2122=\\u2122\";\nx = \"\\uu0041\\0\\s\";\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -67434,6 +67558,7 @@
     "expectedOutput": "\nx = \"\"\"\n\"\"\";\nx = \"\"\"\nClosing token\nat the same line\"\"\";\nx = \"\"\"   \nSpaces after\nopening token\"\"\";\nx = \"\"\"   \nClosing token\nat new line\n\"\"\";\n\nx = \"\"\"\n{\n  \"foo\": 4\n}\n\"\"\";\nx = \"\"\"\n\"this is single double quotes\"\n\"\"this is double quotes\"\"\n\"\" \"\"\";\nx = \"\"\"\n\"hi\n\"\"\";\nx = \"\"\"\n\\\\\n\"\"\";\nx = \"\"\"\none \\\nline\n\"\"\";\n\nx = \"\"\"\nstring=\"has a quote with an escaped end quote\\\"\"\"\";\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -68936,6 +69061,7 @@
     "expectedOutput": "\n// This is a comment\n/* This is also a comment */\n/* this comment /* // /** ends here: */\n/**/\n\nx = a /* dkjfhsdf + */ + b; /* ***** */\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -69163,6 +69289,7 @@
     "expectedOutput": "\nx = 123;\n// comment\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -69298,6 +69425,7 @@
     "expectedOutput": "\nclass A$B {\n  void func() {\n    $object.$property = 1;\n    $hello();\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -69908,6 +70036,7 @@
     "expectedOutput": "\nx = a > b;\nx = a < b;\nx = a == b;\nx = a >= b;\nx = a <= b;\nx = a != b;\nx = a && b;\nx = a || b;\nx = a & b;\nx = a | b;\nx = a ^ b;\nx = a % b;\nx = a << b;\nx = a >> b;\nx = a >>> b;\nx = 3 + 2;\nx = 3 - 2;\nx = 3 * 2;\nx = 9 / 3;\nx = (a & b) + c;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -72855,6 +72984,7 @@
     "expectedOutput": "\nx = a instanceof C.D;\nx = a instanceof List<B>;\nx = c instanceof C[];\nx = c instanceof C foo;\nx = d instanceof final D bar;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -73851,6 +73981,7 @@
     "expectedOutput": "\nif (x) y();\nif ((x)) y();\nif (x) {\n  y();\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -74478,6 +74609,7 @@
     "expectedOutput": "\nclass LambdaTest {\n  void singleton() {\n    f = version -> create;\n    f = (record, b) -> record + b;\n    f = (int x, int _) -> x + x;\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -75896,6 +76028,7 @@
     "expectedOutput": "\npublic class Switches {\n    static int switches() {\n        switch (s) {\n            case Rectangle r:\n            return 2;\n        }\n        switch (pair) {\n            case MyPair(var f, var s) -> g();\n        }\n        if (bbs instanceof Box<String>(Box(var s))) {}\n        return switch (s) {\n            case rectangle r -> 2;\n        };\n    }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -79460,6 +79593,7 @@
     "expectedOutput": "\nclass C {\n  int f(Object o) {\n    switch (o) {\n      case A a, B b when a == b:\n      g();\n      case null, default:\n    }\n    return switch (o) {\n      case P(final int a, @A int b) -> a;\n      case null, default -> 2;\n    };\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -82464,6 +82598,7 @@
     "expectedOutput": "\naction = bar::method;\naction = foo.bar::method;\naction = String[]::new;\naction = Foo<T>::apply;\naction = super::something;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -83312,6 +83447,7 @@
     "expectedOutput": "\nx = STR.\"Hello There\";\nx = STR.\"Hello \\{ x + y }\";\nx = STR.\"We can have \\{ many(of) } \\{ them.in } a \\{ row }\";\ncompPass(\"\"\"\n        StringTemplate result = RAW.\\\"\"\"\n              \\\\{}\n              \\\"\"\";\n         \"\"\");\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -84813,6 +84949,7 @@
     "expectedOutput": "\nint _ = 2;\n\ntry {} catch (NumberFormatException _) {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -85107,6 +85244,7 @@
     "expectedOutput": "\nvoid foo(int @Foo... x) {}\nvoid bar(@A\nfinal String @B[] @C... xs) {}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -85904,6 +86042,7 @@
     "expectedOutput": "\nclass C {\n  C(int x) {\n    int y = x;\n    this(y, 0);\n  }\n  C(A a) {\n    check(a);\n    a.super();\n    done();\n  }\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -87319,6 +87458,7 @@
     "expectedOutput": "\nx = new int[2][];\nx = new @A String @B[n] @C[];\nx = new int[][] { { 1, 2 }, { 3 } };\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -87448,12 +87588,18 @@
               "_value": {
                 "$type": 279,
                 "_variable_initializers": {
+                  "$_layout": {
+                    "trailing": false
+                  },
                   "$type": 303,
                   "_delimiter": 0,
                   "_item": [
                     {
                       "$type": 279,
                       "_variable_initializers": {
+                        "$_layout": {
+                          "trailing": false
+                        },
                         "$type": 303,
                         "_delimiter": 0,
                         "_item": [
@@ -87471,6 +87617,9 @@
                     {
                       "$type": 279,
                       "_variable_initializers": {
+                        "$_layout": {
+                          "trailing": false
+                        },
                         "$type": 303,
                         "_delimiter": 0,
                         "_item": [
@@ -87669,12 +87818,18 @@
           "_value": {
             "$type": 279,
             "_variable_initializers": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 303,
               "_delimiter": 0,
               "_item": [
                 {
                   "$type": 279,
                   "_variable_initializers": {
+                    "$_layout": {
+                      "trailing": false
+                    },
                     "$type": 303,
                     "_delimiter": 0,
                     "_item": [
@@ -87692,6 +87847,9 @@
                 {
                   "$type": 279,
                   "_variable_initializers": {
+                    "$_layout": {
+                      "trailing": false
+                    },
                     "$type": 303,
                     "_delimiter": 0,
                     "_item": [
@@ -87880,12 +88038,18 @@
         "_value": {
           "$type": 279,
           "_variable_initializers": {
+            "$_layout": {
+              "trailing": false
+            },
             "$type": 303,
             "_delimiter": 0,
             "_item": [
               {
                 "$type": 279,
                 "_variable_initializers": {
+                  "$_layout": {
+                    "trailing": false
+                  },
                   "$type": 303,
                   "_delimiter": 0,
                   "_item": [
@@ -87903,6 +88067,9 @@
               {
                 "$type": 279,
                 "_variable_initializers": {
+                  "$_layout": {
+                    "trailing": false
+                  },
                   "$type": 303,
                   "_delimiter": 0,
                   "_item": [
@@ -88479,12 +88646,18 @@
       "_value": {
         "$type": 279,
         "_variable_initializers": {
+          "$_layout": {
+            "trailing": false
+          },
           "$type": 303,
           "_delimiter": 0,
           "_item": [
             {
               "$type": 279,
               "_variable_initializers": {
+                "$_layout": {
+                  "trailing": false
+                },
                 "$type": 303,
                 "_delimiter": 0,
                 "_item": [
@@ -88502,6 +88675,9 @@
             {
               "$type": 279,
               "_variable_initializers": {
+                "$_layout": {
+                  "trailing": false
+                },
                 "$type": 303,
                 "_delimiter": 0,
                 "_item": [
@@ -88537,12 +88713,18 @@
     "input": {
       "$type": 279,
       "_variable_initializers": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 303,
         "_delimiter": 0,
         "_item": [
           {
             "$type": 279,
             "_variable_initializers": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 303,
               "_delimiter": 0,
               "_item": [
@@ -88560,6 +88742,9 @@
           {
             "$type": 279,
             "_variable_initializers": {
+              "$_layout": {
+                "trailing": false
+              },
               "$type": 303,
               "_delimiter": 0,
               "_item": [
@@ -88594,6 +88779,9 @@
     "input": {
       "$type": 279,
       "_variable_initializers": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 303,
         "_delimiter": 0,
         "_item": [
@@ -88629,6 +88817,9 @@
     "input": {
       "$type": 279,
       "_variable_initializers": {
+        "$_layout": {
+          "trailing": false
+        },
         "$type": 303,
         "_delimiter": 0,
         "_item": [
@@ -88658,12 +88849,18 @@
     "expectedOutput": "{ 1, 2 }, { 3 }",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 303,
       "_delimiter": 0,
       "_item": [
         {
           "$type": 279,
           "_variable_initializers": {
+            "$_layout": {
+              "trailing": false
+            },
             "$type": 303,
             "_delimiter": 0,
             "_item": [
@@ -88681,6 +88878,9 @@
         {
           "$type": 279,
           "_variable_initializers": {
+            "$_layout": {
+              "trailing": false
+            },
             "$type": 303,
             "_delimiter": 0,
             "_item": [
@@ -88712,6 +88912,9 @@
     "expectedOutput": "1, 2",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 303,
       "_delimiter": 0,
       "_item": [
@@ -88744,6 +88947,9 @@
     "expectedOutput": "3",
     "grammar": "java",
     "input": {
+      "$_layout": {
+        "trailing": false
+      },
       "$type": 303,
       "_delimiter": 0,
       "_item": [
@@ -88772,6 +88978,7 @@
     "expectedOutput": "\nx = new<A> @B C<D>();\nx = a.new<A> B<C>();\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -89659,6 +89866,7 @@
     "expectedOutput": "\nimport module java.base;\nimport module m;\nimport java.util.List;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -89917,6 +90125,7 @@
     "expectedOutput": "\n(x) = 1;\n((x)) += 1;\n(this.a) = null;\n(a[0]) = 1;\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -90604,6 +90813,7 @@
     "expectedOutput": "\nmodule m {\n  requires transitive;\n  requires transitive transitive;\n  requires static transitive;\n  requires transitive a.b;\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [
@@ -90978,6 +91188,7 @@
     "expectedOutput": "\nclass A {\n  native void a();\n  public native int b(int x);\n  protected native void c();\n  private native void d();\n  static native void e();\n  public static native void f();\n  protected static native void g();\n  private static native void h();\n}\n",
     "grammar": "java",
     "input": {
+      "$_layout": {},
       "$errors": [],
       "$type": 156,
       "_statements": [

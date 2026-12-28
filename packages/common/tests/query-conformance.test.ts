@@ -4,6 +4,7 @@ import type { QueryPlan, SlotSubject, StepAnchor } from '@sittir/types';
 import rust from '@sittir/rust';
 import { createEngine } from '../src/create-engine.ts';
 import { sourceTextOf } from '../src/node-data.ts';
+import { routeReadOf } from '../src/record-view.ts';
 import { nodeAddressOf, treeOf } from '../src/utils.ts';
 import { hooks } from '../../rust/src/api.ts';
 import { TSKindId } from '../../rust/src/types.ts';
@@ -360,7 +361,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 
 			it('the native evaluator holds on exactly those, a node at a time', () => {
 				const nodes = candidates.map(({ label }) => labelled.at(label) as object);
-				const held = treeOf(root)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), plan);
+				const held = treeOf(root)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), plan, routeReadOf(root as object));
 				expect(labels(candidates).filter((_, i) => held[i])).toEqual(selects);
 			});
 
@@ -376,7 +377,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		const held = Object.entries(holders).map(([name, label]) => [name, labelled.at(label) as object] as const);
 		return (step: PortableStep, of: QueryPlan): Readonly<Record<'native' | 'child' | 'via', string>> => {
 			const child: QueryPlan = { op: 'child', ...step, of };
-			const native = treeOf(root)!.query!.planHolds(held.map(([, node]) => nodeAddressOf(node as never)!), child);
+			const native = treeOf(root)!.query!.planHolds(held.map(([, node]) => nodeAddressOf(node as never)!), child, routeReadOf(root as object));
 			const named = (selects: (node: object, i: number) => boolean | undefined): string => held.flatMap(([name, node], i) => (selects(node, i) ? [name] : [])).join('');
 			return {
 				native: named((_, i) => native[i]),
@@ -411,7 +412,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 		const selected = (holds: (node: object, i: number) => boolean | undefined): string => names.filter((_, i) => holds(blocks[i]!, i)).join('');
 		const answers = (where: Parameters<View['where']>[0], plan: QueryPlan) => {
 			const walked = new Set([...facet.$descendants.ofType(K.Block!).where(where)].map((node) => sourceTextOf(node as object)));
-			const native = treeOf(root)!.query!.planHolds(blocks.map((node) => nodeAddressOf(node as never)!), plan);
+			const native = treeOf(root)!.query!.planHolds(blocks.map((node) => nodeAddressOf(node as never)!), plan, routeReadOf(root as object));
 			return {
 				walk: selected((node) => walked.has(sourceTextOf(node)!)),
 				native: selected((_, i) => native[i]),
@@ -459,7 +460,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 				{ op: 'count', min: 0, below: 9, ...elsewhere },
 				{ op: 'count', min: 0, ...elsewhere }
 			];
-			const held = (plan: QueryPlan) => [treeOf(root)!.query!.planHolds([nodeAddressOf(blocks[1] as never)!], plan)[0], reads(blocks[1], onItself(plan))];
+			const held = (plan: QueryPlan) => [treeOf(root)!.query!.planHolds([nodeAddressOf(blocks[1] as never)!], plan, routeReadOf(root as object))[0], reads(blocks[1], onItself(plan))];
 			for (const plan of tests) {
 				expect(held(plan), JSON.stringify(plan)).toEqual([false, false]);
 				expect(held({ op: 'not', of: plan }), JSON.stringify(plan)).toEqual([true, true]);
@@ -472,7 +473,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 			const named = (count: number) => [...walk.$descendants.ofType(K.FunctionItem!).where((c) => c.async!.count().eq(count))].map((node) => nodes.findIndex((held) => sourceTextOf(held) === sourceTextOf(node as object)));
 			expect([named(0), named(1)]).toEqual([[1], [0]]);
 			const one: QueryPlan = { op: 'count', min: 1, below: 2, ...slotOf('FunctionItem', 'async') };
-			expect(treeOf(functions)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), one)).toEqual([true, false]);
+			expect(treeOf(functions)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), one, routeReadOf(functions as object))).toEqual([true, false]);
 			expect(nodes.map((node) => reads(node, onItself(one)))).toEqual([true, false]);
 		});
 
@@ -495,7 +496,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 			const nodes = [...facet.$descendants.ofType(K[kind]!)] as object[];
 			return (where: Parameters<View['where']>[0], plan: QueryPlan) => {
 				const walked = new Set([...facet.$descendants.ofType(K[kind]!).where(where)].map((node) => sourceTextOf(node as object)));
-				const native = treeOf(root)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), plan);
+				const native = treeOf(root)!.query!.planHolds(nodes.map((node) => nodeAddressOf(node as never)!), plan, routeReadOf(root as object));
 				const held = (holds: (node: object, i: number) => boolean | undefined) => nodes.filter(holds).map((node) => sourceTextOf(node));
 				return { walk: held((node) => walked.has(sourceTextOf(node)!)), native: held((_, i) => native[i]), javascript: held((node) => reads(node, onItself(plan))) };
 			};
@@ -575,7 +576,7 @@ describe.each(['arena', 'object'] as const)('what a query selects in %s storage'
 			['a slot of either node', { op: 'or', of: [listed, empty] }, [true, true]],
 			['a slot the node does not have, negated', { op: 'not', of: listed }, [false, true]]
 		] satisfies [string, QueryPlan, boolean[]][])('holds on the node that has the slot alone, for %s', (_, plan, expected) => {
-			expect(nodes.map((node) => treeOf(root)!.query!.planHolds([nodeAddressOf(node as never)!], plan)[0])).toEqual(expected);
+			expect(nodes.map((node) => treeOf(root)!.query!.planHolds([nodeAddressOf(node as never)!], plan, routeReadOf(node))[0])).toEqual(expected);
 			expect(nodes.map((node) => reads(node, onItself(plan)))).toEqual(expected);
 		});
 	});

@@ -1,6 +1,6 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import type { AnyUntypedNode } from '@sittir/types';
-import { carryParsedTree, isCoordinate, sidesOf } from '@sittir/common/utils';
+import { TREE, isCoordinate, sidesOf, treeTokenOf } from '@sittir/common/utils';
 import { loadNativeEngine, loadSlotAccessorOf, readNodeOf, materializeDetached, parseNativeTree, fixtureReplayOf } from '../common.ts';
 import { detachedRenderer } from './helpers/detached-renderer.ts';
 import { createEngine } from '@sittir/common';
@@ -57,7 +57,7 @@ describe('read trivia layout, rendered detached', () => {
 		const at = source.indexOf('+');
 		const comment = sidesOf(binary._right)?.leading?.find(isCoordinate);
 		if (comment === undefined) throw new Error('expected the comment as a coordinate');
-		binary._operator = carryParsedTree(comment, { $type: binary._operator, $treeHandle: comment.$treeHandle, $end: comment.$end, $span: { start: at, end: at + 1 } });
+		binary._operator = { $type: binary._operator, $treeHandle: comment.$treeHandle, $end: comment.$end, $span: { start: at, end: at + 1 }, [TREE]: treeTokenOf(comment) };
 		expect((await fixtureReplayOf('rust'))(data as never as AnyUntypedNode, source)).toBe('fn f() {\n    x = a + /* x */ b;\n}');
 	});
 
@@ -123,10 +123,10 @@ describe('built and read trivia render alike', () => {
 		const todo = () => ir.lineComment(' TODO');
 		const f = (body: unknown) => ir.functionItem({ name: 'f', parameters: ir.parameters(), body });
 		const pairs: [unknown, string][] = [
-			[f(ir.block().$trivia.inner(todo())), 'fn f() {\n    // TODO\n}\n'],
-			[ir.expressionStatement(ir.callExpression({ function: 'f', arguments: ir.arguments().$trivia.inner(ir.blockComment(' a ')) })), 'f(/* a */);\n'],
+			[f(ir.block().$trivia.with({ inner: [todo()] })), 'fn f() {\n    // TODO\n}\n'],
+			[ir.expressionStatement(ir.callExpression({ function: 'f', arguments: ir.arguments().$trivia.with({ inner: [ir.blockComment(' a ')] }) })), 'f(/* a */);\n'],
 			[
-				f(ir.block({ statements: [ir.expressionStatement(ir.identifier('a')).$trivia.trailing('\n', ir.lineComment(' c'))] })),
+				f(ir.block({ statements: [ir.expressionStatement(ir.identifier('a')).$trivia.with({ trailing: ['\n', ir.lineComment(' c')] })] })),
 				'fn f() {\n    a;\n    // c\n}\n'
 			]
 		];
@@ -224,7 +224,7 @@ describe('depth is one fact per position', () => {
 		}
 	});
 
-	it('joins a list whose flank breaks onto one line, the statement after it at its level', async () => {
+	it('joins a list whose flank breaks onto one line in a copy, the statement after it at its level, and an edit that gives it its own items leaves its lines', async () => {
 		const joined = 'fn f() {\n    g(a, b);\n    h();\n}';
 		const fn = firstOf(rust.parse(`${flankBreak}\n`).statements());
 		if (typeof fn === 'number' || !rust.is.functionItem(fn)) throw new Error('expected a function item');
@@ -241,7 +241,7 @@ describe('depth is one fact per position', () => {
 		const wrapper2 = wrapper.$with.expression(call2);
 		const statement2 = statement.$with.content(wrapper2);
 		const body = fn.body().$with.statements(statement2, next);
-		expect(fn.$with.body(body).$render()).toBe(joined);
+		expect(fn.$with.body(body).$render()).toBe(flankBreak);
 	});
 
 	it('gives a string no list flanks, so a body of string statements keeps its depth', async () => {
@@ -255,6 +255,6 @@ describe('depth is one fact per position', () => {
 		if (typeof string === 'number' || !typescript.is.string(string) || string.$type !== typescript.kinds.StringSingle) throw new Error('expected a single-quoted string');
 		const rebuilt = first.$with.expression(string.$with.elements(...string.elements()));
 		const body = fn.body().$with.statements(rebuilt, second);
-		expect(fn.$with.body(body).$render()).toBe(`${stringBody}\n`);
+		expect(fn.$with.body(body).$render()).toBe(stringBody);
 	});
 });

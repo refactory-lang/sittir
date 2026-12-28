@@ -97,8 +97,8 @@ describe('engine', () => {
 			[3, 0, 1],
 			[3, 1, 1]
 		]);
-		expect(tree.read?.(0)).toBe(root);
-		expect(reads).toHaveLength(2);
+		expect(tree.read?.(0)).toEqual(root);
+		expect(reads.at(-1)).toEqual([3, 0, 1]);
 	});
 
 	it('native render handle save delegates to engine-side renderToFile', async () => {

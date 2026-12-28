@@ -68,10 +68,12 @@ describe('an ERROR region takes the gaps beside it from the options, as a built 
 		expect(errors).toEqual([{ $text: 'a ?', $before: undefined, $after: undefined }]);
 	});
 
-	it('renders an edited typescript declaration with the gaps beside its ERROR region from the options', () => {
+	it('renders an edited typescript declaration with the source\'s gaps beside its ERROR region, and beside a declarator put after it the options\'', () => {
 		const [declaration] = ts.parse('let x = 1 + ;\n').statements();
 		if (declaration === undefined || typeof declaration === 'number' || !ts.is.lexicalDeclaration(declaration)) throw new Error('expected a lexical declaration');
-		expect(declaration.$with.declarators(...declaration.declarators()).$render()).toBe('let x = 1 +;');
+		const declarators = declaration.declarators();
+		expect(declaration.$with.declarators(...declarators).$render()).toBe('let x = 1 + ;');
+		expect(declaration.$with.declarators(...declarators, declarators[0]).$render()).toBe('let x = 1 +, x = 1 + ;');
 	});
 });
 
@@ -98,7 +100,9 @@ describe.each(['arena', 'object'] as const)('a whitespace entry written beside a
 		const root = engine.parse(source);
 		const [, next] = statements(root);
 		if (next === undefined || typeof next === 'number') throw new Error('expected a second statement');
-		next.$trivia.leading(entry);
+		next.$update((draft) => {
+			draft.$trivia.with({ leading: [entry] });
+		});
 		expect(engine.render(root).toString()).toBe(expected);
 	});
 
@@ -111,7 +115,9 @@ describe.each(['arena', 'object'] as const)('a whitespace entry written beside a
 		if (next === undefined || typeof next === 'number') throw new Error('expected a third item');
 		const error = next.$trivia.leading().find(isErrorNode);
 		if (error === undefined) throw new Error('expected the ERROR on the item');
-		next.$trivia.leading(error, entry);
+		next.$update((draft) => {
+			draft.$trivia.with({ leading: [error, entry] });
+		});
 		expect(engine.render(root).toString()).toBe(expected);
 	});
 });

@@ -11,11 +11,11 @@ import { createEngine } from '@sittir/common';
 
 const rs = await createEngine(rust);
 
-const block: EmptyBlock = rs.build.block().$trivia.inner(rs.build.lineComment(' TODO'));
+const block: EmptyBlock = rs.build.block().$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
 block.$trivia.inner() satisfies readonly unknown[];
 
 const matchBlock: EmptyMatchBlock = rs.build.matchBlock();
-matchBlock.$trivia.inner(rs.build.lineComment(' TODO')) satisfies EmptyMatchBlock;
+matchBlock.$trivia.with({ inner: [rs.build.lineComment(' TODO')] }) satisfies EmptyMatchBlock;
 
 // A factory with arguments may build children, so it gives the plain form.
 // @ts-expect-error a block with an expression has no inner gap
@@ -23,15 +23,18 @@ rs.build.block({ trailingExpression: rs.build.integerLiteral('1') }).$trivia.inn
 
 declare const parsed: Block;
 // @ts-expect-error a block read from source is not known to be empty
-parsed.$trivia.inner(rs.build.lineComment(' TODO'));
-if (rs.isEmptyNode(parsed)) parsed.$trivia.inner(rs.build.lineComment(' TODO')) satisfies EmptyBlock;
+parsed.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
+if (rs.isEmptyNode(parsed)) parsed.$trivia.with({ inner: [rs.build.lineComment(' TODO')] }) satisfies EmptyBlock;
 
 const item = rs.parse('fn a() {}\n').statements()[0]!;
 if (rs.is.functionItem(item)) {
 	const body = item.body();
 	// @ts-expect-error a block an accessor returns is not known to be empty
-	body.$trivia.inner(rs.build.lineComment(' TODO'));
-	if (rs.isEmptyNode(body)) body.$trivia.inner(rs.build.lineComment(' TODO'));
+	body.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
+	if (rs.isEmptyNode(body)) body.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
+	body.$update((draft) => {
+		draft.$trivia.with({ inner: [rs.build.lineComment(' TODO')] });
+	});
 }
 
 // @ts-expect-error a kind that never realizes empty has no isEmptyNode overload

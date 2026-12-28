@@ -40,9 +40,22 @@ describe('a batched release', () => {
 		const { calls, engine } = recording();
 		engine.holdSaturated!(64);
 		engine.arenaRelease!(64, 0);
-		engine.arenaRender!({}, 8, false, false);
-		engine.arenaRender!({}, 8, false, false);
+		engine.arenaRender!({}, 8, false, false, undefined, undefined);
+		engine.arenaRender!({}, 8, false, false, undefined, undefined);
 		expect(calls.map(([name]) => name)).toEqual(['arenaBump', 'arenaRelease', 'arenaRender', 'arenaRender']);
+	});
+
+	it('leaves holds alone when the arena asks for the releases and none waits, and sends them before one that does', () => {
+		const { calls, engine } = recording();
+		engine.holdSaturated!(64);
+		engine.crossReleases!();
+		expect(calls).toEqual([]);
+		engine.arenaRelease!(96, 0);
+		engine.crossReleases!();
+		expect(calls).toEqual([
+			['arenaBump', 64, 1],
+			['arenaRelease', [96, 0]]
+		]);
 	});
 
 	it('crosses at the end of the microtask when no engine call comes first', async () => {
@@ -56,8 +69,8 @@ describe('a batched release', () => {
 		const refusal = new Error('released count');
 		const { engine } = recording(refusal);
 		engine.arenaRelease!(64, 0);
-		expect(() => engine.arenaRender!({}, 8, false, false)).toThrow(refusal);
-		expect(() => engine.arenaRender!({}, 8, false, false)).not.toThrow();
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).toThrow(refusal);
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).not.toThrow();
 	});
 
 	it('surfaces a refusal from the end of the microtask on the next engine call', async () => {
@@ -65,8 +78,8 @@ describe('a batched release', () => {
 		const { engine } = recording(refusal);
 		engine.arenaRelease!(64, 0);
 		await Promise.resolve();
-		expect(() => engine.arenaRender!({}, 8, false, false)).toThrow(refusal);
-		expect(() => engine.arenaRender!({}, 8, false, false)).not.toThrow();
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).toThrow(refusal);
+		expect(() => engine.arenaRender!({}, 8, false, false, undefined, undefined)).not.toThrow();
 	});
 
 	it('crosses what waits when the engine is disposed, then disposes it', async () => {

@@ -9,7 +9,7 @@ use crate::expand::{inner_of, Field, Role};
 use crate::fields::camel;
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
-use syn::Ident;
+use syn::{Ident, LitStr};
 
 /// The bound a slot's handle meets: every slot is prepared and has its gaps
 /// filled; a single slot also names the arm an edge beside it reads and, when
@@ -18,7 +18,7 @@ use syn::Ident;
 /// place.
 fn slot_bound(field: &Field<'_>, slot: &SlotAttrs) -> syn::Result<Option<TokenStream>> {
     let ident = field.ident;
-    if slot.cell.is_presence() || slot.capture.is_some() || ident == "verbatim" {
+    if slot.cell.is_presence() || slot.capture.is_some() {
         if slot.seated || slot.defaulted || slot.delimiter || slot.bounded {
             return Err(syn::Error::new_spanned(ident, format!("`{ident}` is a presence or a capture, which prepare neither seats nor defaults")));
         }
@@ -58,14 +58,14 @@ fn setting_bound(field: &Field<'_>) -> syn::Result<TokenStream> {
 
 /// The type of a place's handle on a record, and the expression that hands
 /// it out from the record (`RecordAt`).
-fn record_handle(field: &Field<'_>, trivia: &TokenStream) -> syn::Result<(TokenStream, TokenStream)> {
+fn record_handle(field: &Field<'_>, trivia: &TokenStream, order: &TokenStream) -> syn::Result<(TokenStream, TokenStream)> {
     let arena = quote!(::sittir_core::arena);
     let setting = |of: TokenStream| -> syn::Result<(TokenStream, TokenStream)> {
         let value = inner_of(field.ty, "Option").ok_or_else(|| syn::Error::new_spanned(field.ty, "a print setting is an `Option<…>`"))?;
         Ok((quote!(#arena::SettingAt<'r, #trivia, #value>), quote!(self.setting(#arena::SettingOf::#of))))
     };
     match &field.role {
-        Role::Layout => Ok((quote!(#arena::LayoutAt<'r, #trivia>), quote!(self.layout()))),
+        Role::Layout => Ok((quote!(#arena::LayoutAt<'r, #trivia>), quote!(self.layout(#order)))),
         Role::Slot(slot) => {
             let (node, adjacent) = crate::views::held(field.ty).ok_or_else(|| syn::Error::new_spanned(field.ty, "a prepared slot holds a `SlotValue<…>`"))?;
             let shape = crate::views::cell_shape(field, slot)?;
@@ -77,14 +77,16 @@ fn record_handle(field: &Field<'_>, trivia: &TokenStream) -> syn::Result<(TokenS
             let (word, before) = (space.slot, space.before);
             setting(quote!(Space { word: #word, before: #before }))
         }
-        Role::Text | Role::Kind => Err(syn::Error::new_spanned(field.ident, "text and the kind shown are no place a prepare writes")),
+        Role::Text | Role::Verbatim | Role::Kind => Err(syn::Error::new_spanned(field.ident, "text and the kind shown are no place a prepare writes")),
     }
 }
 
 /// A struct's prepare trait and its impl for the struct, and, for a struct
 /// with a record (`record`, of that trivia type), its impl for the record's
-/// handles.
-pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], record: Option<&TokenStream>) -> syn::Result<TokenStream> {
+/// handles. Each layout's handle has the struct's slots, by their wire keys,
+/// in the order its template writes them, `order`.
+pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], order: &[&LitStr], record: Option<&TokenStream>) -> syn::Result<TokenStream> {
+    let order = quote!(&[#(#order),*]);
     let parts = format_ident!("{}Parts", name);
     let list_words: Vec<u32> = fields
         .iter()
@@ -103,7 +105,7 @@ pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], record: 
     for field in fields {
         let bound = match &field.role {
             Role::Layout => Some(quote!(::sittir_core::prepare::LayoutTarget<Self::Overlay>)),
-            Role::Text | Role::Kind => None,
+            Role::Text | Role::Verbatim | Role::Kind => None,
             Role::Slot(slot) => slot_bound(field, slot)?,
             Role::Flank(_) | Role::SeparatorKind(_) => Some(setting_bound(field)?),
             Role::Space(space) => {
@@ -120,11 +122,16 @@ pub fn prepare_trait(owner: &Ident, name: &Ident, fields: &[Field<'_>], record: 
         let (ident, ty) = (field.ident, field.ty);
         let assoc = camel(ident);
         declared.push(quote! { type #assoc<'a>: #bound where Self: 'a; });
-        implemented.push(quote! { type #assoc<'a> = &'a mut #ty where Self: 'a; });
         members.push(quote! { pub #ident: N::#assoc<'a>, });
-        handles.push(quote! { #ident: &mut self.#ident, });
+        if matches!(field.role, Role::Layout) {
+            implemented.push(quote! { type #assoc<'a> = ::sittir_core::prepare::OwnLayout<'a, #ty> where Self: 'a; });
+            handles.push(quote! { #ident: ::sittir_core::prepare::OwnLayout { layout: &mut self.#ident, order: #order }, });
+        } else {
+            implemented.push(quote! { type #assoc<'a> = &'a mut #ty where Self: 'a; });
+            handles.push(quote! { #ident: &mut self.#ident, });
+        }
         if let Some(trivia) = record {
-            let (handle, built) = record_handle(field, trivia)?;
+            let (handle, built) = record_handle(field, trivia, &order)?;
             record_types.push(quote! { type #assoc<'a> = #handle where Self: 'a; });
             record_handles.push(quote! { #ident: #built, });
         }
@@ -200,13 +207,13 @@ mod tests {
                 #[height]
                 height: u16,
                 #[wire(key = "_items")]
-                #[slot(field = field::ITEMS, word = 2, run, seated)]
+                #[slot(number = 0, field = field::ITEMS, word = 2, run, seated)]
                 pub items: Vec<SlotValue<ItemNode>>,
                 #[wire(key = "_terminator")]
-                #[slot(field = field::TERMINATOR, word = 3, defaulted)]
+                #[slot(number = 1, field = field::TERMINATOR, word = 3, defaulted)]
                 pub terminator: Option<SlotValue<Terminator>>,
                 #[wire(key = "_open")]
-                #[slot(word = 4, bit = 0)]
+                #[slot(number = 2, word = 4, bit = 0)]
                 pub open: bool,
                 #[wire(key = "_delimiter")]
                 #[flank(trailing = 0)]
@@ -224,10 +231,10 @@ mod tests {
         assert!(has(&out, "type ItemsSeparatorSpace<'a>: ::sittir_core::prepare::Setting<KindId, Self::Overlay> where Self: 'a;"));
         assert!(!has(&out, "type Open<'a>"), "a presence is no place");
         assert!(has(&out, "const _: ::sittir_core::types::SiteId = options::SITE_LIST_ITEMS_SEPARATOR_SPACE;"));
-        assert!(has(&out, "type Overlay = (); type Layout<'a> = &'a mut Option<Box<NodeLayout>> where Self: 'a;"));
+        assert!(has(&out, "type Overlay = (); type Layout<'a> = ::sittir_core::prepare::OwnLayout<'a, Option<Box<NodeLayout>>> where Self: 'a;"));
         assert!(has(&out, "type Items<'a> = &'a mut Vec<SlotValue<ItemNode>> where Self: 'a;"));
         assert!(has(&out, "pub struct ListPrepareParts<'a, N: ListPrepare + ?Sized + 'a> { pub layout: N::Layout<'a>, pub items: N::Items<'a>,"));
-        assert!(has(&out, "ListPrepareParts { layout: &mut self.layout, items: &mut self.items, terminator: &mut self.terminator, delimiter: &mut self.delimiter, items_separator_space: &mut self.items_separator_space, }"));
+        assert!(has(&out, "ListPrepareParts { layout: ::sittir_core::prepare::OwnLayout { layout: &mut self.layout, order: &[\"_items\", \"_terminator\"] }, items: &mut self.items, terminator: &mut self.terminator, delimiter: &mut self.delimiter, items_separator_space: &mut self.items_separator_space, }"));
     }
 
     #[test]
@@ -244,7 +251,7 @@ mod tests {
             }
         })
         .expect("expands");
-        assert!(has(&out, "IdentifierPrepareParts { layout: &mut self.layout, }"));
+        assert!(has(&out, "IdentifierPrepareParts { layout: ::sittir_core::prepare::OwnLayout { layout: &mut self.layout, order: &[] }, }"));
     }
 
     #[test]
@@ -285,7 +292,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_name")]
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub name: SlotValue<NameNode>,
                 #[wire(key = "_name_separator_space")]
                 #[space(slot = 2, side = after, site = options::SITE_X)]
@@ -304,7 +311,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_items")]
-                #[slot(word = 2, run, defaulted)]
+                #[slot(number = 0, word = 2, run, defaulted)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         });
@@ -316,7 +323,7 @@ mod tests {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
                 #[wire(key = "_items")]
-                #[slot(field = field::ITEMS)]
+                #[slot(number = 0, field = field::ITEMS)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         });

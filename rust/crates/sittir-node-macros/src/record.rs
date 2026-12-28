@@ -105,11 +105,11 @@ mod tests {
             pub struct LetDeclarationNode {
                 #[layout]
                 pub layout: Option<Box<NodeLayout>>,
-                #[slot(word = 2, bit = 0)]
+                #[slot(number = 0, word = 2, bit = 0)]
                 pub mutable: bool,
-                #[slot(word = 3)]
+                #[slot(number = 1, word = 3)]
                 pub pattern: SlotValue<PatternNode>,
-                #[slot(word = 4, run)]
+                #[slot(number = 2, word = 4, run)]
                 pub items: Vec<SlotValue<ItemNode>>,
             }
         })
@@ -141,9 +141,9 @@ mod tests {
         let message = refusal(&parse_quote! {
             #[node(words = 10)]
             pub struct S {
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub a: SlotValue<A>,
-                #[slot(word = 2)]
+                #[slot(number = 1, word = 2)]
                 pub b: String,
             }
         });
@@ -155,7 +155,7 @@ mod tests {
         let message = refusal(&parse_quote! {
             #[node(words = 4)]
             pub struct S {
-                #[slot(word = 4)]
+                #[slot(number = 0, word = 4)]
                 pub a: SlotValue<A>,
             }
         });
@@ -167,9 +167,9 @@ mod tests {
         let shared = refusal(&parse_quote! {
             #[node(words = 4)]
             pub struct S {
-                #[slot(word = 2, bit = 3)]
+                #[slot(number = 0, word = 2, bit = 3)]
                 pub a: bool,
-                #[slot(word = 2, bit = 3)]
+                #[slot(number = 1, word = 2, bit = 3)]
                 pub b: bool,
             }
         });
@@ -177,9 +177,9 @@ mod tests {
         let inside = refusal(&parse_quote! {
             #[node(words = 8)]
             pub struct S {
-                #[slot(word = 3)]
+                #[slot(number = 0, word = 3)]
                 pub a: SlotValue<A>,
-                #[slot(word = 3, bit = 0)]
+                #[slot(number = 1, word = 3, bit = 0)]
                 pub b: bool,
             }
         });
@@ -191,7 +191,7 @@ mod tests {
         let message = refusal(&parse_quote! {
             #[node(words = 4)]
             pub struct S {
-                #[slot(word = 2, bit = 0, run)]
+                #[slot(number = 0, word = 2, bit = 0, run)]
                 pub a: bool,
             }
         });
@@ -202,7 +202,7 @@ mod tests {
     fn a_stamped_field_needs_the_struct_s_words() {
         let message = refusal(&parse_quote! {
             pub struct S {
-                #[slot(word = 2)]
+                #[slot(number = 0, word = 2)]
                 pub a: SlotValue<A>,
             }
         });
@@ -214,7 +214,7 @@ mod tests {
         let message = refusal(&parse_quote! {
             #[node(words = 10)]
             pub struct S {
-                #[slot(word = 4294967295)]
+                #[slot(number = 0, word = 4294967295)]
                 pub a: SlotValue<A>,
             }
         });
@@ -226,7 +226,7 @@ mod tests {
         let message = refusal(&parse_quote! {
             #[node(words = 10)]
             pub struct S {
-                #[slot(word = 4294967295, bit = 0)]
+                #[slot(number = 0, word = 4294967295, bit = 0)]
                 pub a: bool,
             }
         });
@@ -238,7 +238,7 @@ mod tests {
         let message = refusal(&parse_quote! {
             #[node(words = 7)]
             pub struct S {
-                #[slot]
+                #[slot(number = 0)]
                 pub a: SlotValue<A>,
             }
         });
@@ -249,7 +249,7 @@ mod tests {
     fn legacy_slots_without_record_attributes_remain_valid() {
         let out = checks(&parse_quote! {
             pub struct S {
-                #[slot]
+                #[slot(number = 0)]
                 pub a: SlotValue<A>,
             }
         })

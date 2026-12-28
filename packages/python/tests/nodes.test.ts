@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
-import { isNode, Source, sourceOf } from '@sittir/common/utils';
+import { isNode } from '@sittir/common/utils';
 import language from '../src/index.ts';
 
 const engines = {
@@ -12,7 +12,6 @@ const engines = {
 const TSKindId = engines.record.kinds;
 
 function expectBuiltNode(node: object): void {
-	expect(sourceOf(node)).toBe(Source.Factory);
 	expect('$source' in node).toBe(false);
 	expect(isNode(node)).toBe(true);
 	expect(isNode(Object.fromEntries(Object.entries(node)))).toBe(false);

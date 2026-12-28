@@ -3,7 +3,7 @@ import { basename, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createEngine } from '@sittir/common';
 import type { Expression, StructExpression } from '@sittir/rust';
-import { isFactoryNode } from '@sittir/common/utils';
+import { isNode } from '@sittir/common/utils';
 import { emitFactorySourceText } from '../emit/factory-source.ts';
 import { languageByName } from '../languages.ts';
 import { readRust } from '../rust-source.ts';
@@ -231,7 +231,8 @@ export async function defaultDiff(grammar: string, source: string, options: Defa
 		const factory = generated['Generated'];
 		if (typeof factory !== 'function') throw new Error('default-diff: the emitted module exports no `Generated` factory');
 		const built: unknown = factory();
-		if (!isFactoryNode(built)) throw new Error('default-diff: `Generated` did not build a node');
+		if (!isNode(built)) throw new Error('default-diff: `Generated` did not build a node');
+		if (!defaultEngine.rootKinds.includes(built.$type)) throw new Error("default-diff: `Generated` did not build a node of the grammar's root kind");
 		const renderWith = async (render: object | undefined): Promise<string> => {
 			if (render === undefined) return defaultEngine.render(built).toString();
 			const engine = await createEngine(language, { render });

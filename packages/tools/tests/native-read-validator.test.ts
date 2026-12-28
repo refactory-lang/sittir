@@ -12,7 +12,7 @@ const native = createRequire(import.meta.url)('../../scm/native/index.cjs') as R
 
 afterEach(() => vi.restoreAllMocks());
 
-it('parses a diagnostic tree without reading it, and keeps its root error stamp and cached identity', async () => {
+it('parses a diagnostic tree without reading it, and stamps its errors on each read of its root', async () => {
 	const read = vi.spyOn(native, 'read');
 	const engine = await createEngine(await languageByName('scm'), { nodeStorage: 'object' });
 	try {
@@ -20,14 +20,14 @@ it('parses a diagnostic tree without reading it, and keeps its root error stamp 
 		expect(read).not.toHaveBeenCalled();
 		const root = tree.read!(0) as { $errors: readonly unknown[] };
 		expect(root.$errors).toEqual([]);
-		expect(tree.read!(0)).toBe(root);
 		expect(read).toHaveBeenCalledTimes(1);
+		expect(tree.read!(0)).toEqual(root);
 	} finally {
 		engine.dispose();
 	}
 });
 
-it('reads each diagnostic root at its own depth, keeping each tree, error stamp and cached identity', async () => {
+it('reads each diagnostic root at its own depth, keeping each tree and error stamp', async () => {
 	const read = vi.spyOn(native, 'read');
 	const engine = await createEngine(await languageByName('scm'), { nodeStorage: 'object' });
 	try {
@@ -40,8 +40,6 @@ it('reads each diagnostic root at its own depth, keeping each tree, error stamp 
 		expect(read).toHaveBeenNthCalledWith(2, secondTree.id, 0, Infinity);
 		expect(first.root.$errors).toEqual([]);
 		expect(second.root.$errors).toEqual([]);
-		expect(firstTree.read!(0, 1)).toBe(first.root);
-		expect(secondTree.read!(0, Infinity)).toBe(second.root);
 		expect(read).toHaveBeenCalledTimes(2);
 	} finally {
 		engine.dispose();

@@ -13,8 +13,8 @@ import { writeSync } from 'node:fs';
 import type { AnyUntypedNode, NodeTrivia } from '@sittir/types';
 import { sourceSpans, type TriviaSides } from '@sittir/common';
 import {
+	dataOf,
 	nodeText,
-	carryPlace,
 	isCoordinate,
 	isDataKey,
 	isStorageKey,
@@ -25,7 +25,6 @@ import {
 	spanOf,
 	recordOf,
 	isArenaNode,
-	writeTrivia,
 	toDetachedNodeData,
 	type KindView,
 	type NodeDataLayout
@@ -35,6 +34,7 @@ import { load } from '../codegen-surface.ts';
 
 const { loadRawEntries } = await load('nodeTypesLoader');
 import {
+	type BuiltSided,
 	loadCorpusEntries,
 	loadLanguageForGrammar,
 	treeParser,
@@ -465,11 +465,8 @@ export function leadingTriviaRenderedWidth(
 ): number {
 	if (recordOf(data) !== undefined) return 0;
 	const rendered = (node: AnyUntypedNode): string => render(node).trimEnd();
-	const withLeading = (node: AnyUntypedNode, leading: readonly unknown[], data: AnyUntypedNode = node): AnyUntypedNode => {
-		const copy = markEdited({ ...storageOf(data, accessorOf), $_layout: { ...node.$_layout, trivia: { ...triviaOf(node), leading } } } as AnyUntypedNode);
-		carryPlace(node, copy);
-		return copy;
-	};
+	const withLeading = (node: AnyUntypedNode, leading: readonly unknown[], data: AnyUntypedNode = node): AnyUntypedNode =>
+		markEdited({ ...storageOf(data, accessorOf), $_layout: { ...node.$_layout, trivia: { ...triviaOf(node), leading } } } as AnyUntypedNode);
 	const childSlots = (node: AnyUntypedNode): { key: string; index: number | undefined; child: AnyUntypedNode }[] =>
 		Object.entries(node).flatMap(([key, value]) =>
 			isDataKey(key) && key !== '$_layout'
@@ -487,6 +484,7 @@ export function leadingTriviaRenderedWidth(
 		(triviaOf(node)?.leading?.length ?? 0) > 0 || childSlots(node).some((slot) => hasLeading(slot.child));
 
 	const measured = rendered(data);
+	const stored = dataOf(data) as AnyUntypedNode;
 	let current = measured;
 	let stripped = false;
 	const strip = (node: AnyUntypedNode, rebuild: (inner: AnyUntypedNode) => AnyUntypedNode): void => {
@@ -506,7 +504,7 @@ export function leadingTriviaRenderedWidth(
 			}
 		}
 	};
-	strip(data, (inner) => inner);
+	strip(stored, (inner) => inner);
 	if (!stripped) return 0;
 	const body = current.trimStart();
 	const line = body.split('\n')[0]!;
@@ -533,8 +531,9 @@ function commonPrefixLength(a: string, b: string): number {
  * through `view`, the view the render read), which names no tree. A
  * storage-less trivia entry keeps only its text and its kind,
  * `{ $type, $text }`, an ERROR's in-line adjacency (`$before`, `$after`)
- * kept beside it. A node's list slots' stored layout (`$_layout.slots`)
- * travels as it is.
+ * kept beside it. A node's list slots' stored layout (`$_layout.slots`) and
+ * a list's own trailing choice (`$_layout.trailing`) travel as they are; a
+ * root's flanks don't, so its edges are its options'.
  */
 export function selfContainedRenderInput(data: unknown, view: KindView): unknown {
 	const hasStorage = (record: Record<string, unknown>): boolean => Object.keys(record).some(isStorageKey);
@@ -554,6 +553,7 @@ export function selfContainedRenderInput(data: unknown, view: KindView): unknown
 	const layoutOf = (layout: NodeDataLayout): Record<string, unknown> => ({
 		...(layout.trivia === undefined ? {} : { trivia: mapTriviaEntries(layout.trivia as TriviaSides<unknown>, walkTrivia) }),
 		...(layout.slots === undefined ? {} : { slots: layout.slots }),
+		...(layout.trailing === undefined ? {} : { trailing: layout.trailing }),
 		...(layout.changed === undefined ? {} : { changed: layout.changed }),
 		...(layout.units === undefined ? {} : { units: layout.units.map((unit) => ({ ...(unit as object), ...mapTriviaEntries(unit as TriviaSides<unknown>, walkTrivia) })) })
 	});
@@ -788,12 +788,11 @@ export function candidateData(data: AnyUntypedNode, triviaOf: (node: object) => 
 	const trivia = triviaOf(data);
 	if (trivia?.leading === undefined && trivia?.trailing === undefined) return data;
 	if (record) {
-		writeTrivia(data, { leading: [], trailing: [] });
+		(data as unknown as BuiltSided).$update((draft) => void draft.$trivia.with({ leading: [], trailing: [] }));
 		return data;
 	}
-	const candidate = markEdited({ ...data, $_layout: { ...data.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
-	carryPlace(data, candidate);
-	return candidate;
+	const stored = dataOf(data) as AnyUntypedNode;
+	return markEdited({ ...stored, $_layout: { ...stored.$_layout, trivia: { ...trivia, leading: [], trailing: [] } } } as AnyUntypedNode);
 }
 
 /**
