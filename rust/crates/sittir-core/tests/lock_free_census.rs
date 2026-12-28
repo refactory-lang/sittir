@@ -25,7 +25,7 @@ const CEILINGS: &[(&str, u32)] = &[
     ("arena.rs", 14),
     ("arena/built_write.rs", 2),
     ("arena/count.rs", 5),
-    ("arena/memory.rs", 4),
+    ("arena/memory.rs", 8),
     ("engine.rs", 31),
     ("heap.rs", 2),
     ("layout.rs", 18),

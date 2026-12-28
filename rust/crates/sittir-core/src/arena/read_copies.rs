@@ -5,7 +5,7 @@ use std::ops::Range;
 
 use super::cell::{header, kind_field, CellWord, ListCell};
 use super::copy::Tail;
-use super::count::tests::{Builder, ParsedRoot, LEAF, PAIR};
+use super::count::tests::{freed_numbers, Builder, ParsedRoot, LEAF, PAIR};
 use super::count::{held, Held, OWNED};
 use super::side::{read_source, RowFields, SideRecord};
 use super::{text_span, Address, ArenaChunk, ArenaChunks, ArenaError, ArenaRead, ChunkKind, ParsedWriter, RecordSpace, TextRef, CHUNK_WORDS, LONG_RUN_WORDS, MAX_BUILT_CHUNKS};
@@ -340,7 +340,7 @@ fn a_copy_reads_on_when_its_original_s_chunks_are_freed_and_their_numbers_come_b
     let node = spelled(&arena, copy).0;
     arena.take_freed();
     tree.release(&mut arena);
-    assert_eq!(arena.take_freed(), [tree.side.chunk()], "the parsed records, not the source or the TextRefs, which the copy names");
+    assert_eq!(freed_numbers(&mut arena), [tree.side.chunk()], "the parsed records, not the source or the TextRefs, which the copy names");
     arena.chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
     arena.allocations.resize(MAX_BUILT_CHUNKS as usize, identity.allocation);
     arena.free.retain(|&chunk| chunk == tree.side.chunk());

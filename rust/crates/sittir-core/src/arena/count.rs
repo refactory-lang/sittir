@@ -37,7 +37,7 @@
 use std::sync::Arc;
 
 use super::cell::{cells_in, header_of, record_cells, CellWord, ListCell, Lists, RELEASED};
-use super::memory::ChunkMem;
+use super::memory::{ChunkMem, SpareMem};
 use super::side::{RowFields, SideRecord};
 use super::{Address, ArenaError, ArenaRead, ArenaChunk, ArenaChunks, NewChunk, RecordShape, ARENA_RELEASED};
 use crate::types::KindId;
@@ -130,12 +130,12 @@ pub(super) fn strings_written(cells: &ChunkMem<u8>) -> u32 {
 /// builders' texts, zeroed but for its meta's count slots' number: a slot for each 8 bytes
 /// of a chunk builders share, padded to a word, and one for a chunk past
 /// `STRING_CHUNK_BYTES`, which one entry takes whole.
-pub(super) fn strings_chunk(bytes: u32, parsed: bool) -> ArenaChunk {
+pub(super) fn strings_chunk(bytes: u32, parsed: bool, spare: &mut SpareMem<u8>) -> ArenaChunk {
     let slots = if bytes > super::STRING_CHUNK_BYTES { 1 } else { bytes.div_ceil(ENTRY_MIN_BYTES) };
-    let cells = ChunkMem::zeroed(ENTRY_COUNTS + (slots as usize * 2).next_multiple_of(4));
+    let cells = spare.zeroed(ENTRY_COUNTS + (slots as usize * 2).next_multiple_of(4));
     // SAFETY: the meta was just made, and no other slice of it is live.
     write_u32(unsafe { cells.slice_mut() }, ENTRY_SLOTS, slots);
-    ArenaChunk::Bytes { mem: ChunkMem::zeroed(bytes as usize), cells, parsed }
+    ArenaChunk::Bytes { mem: spare.zeroed(bytes as usize), cells, parsed }
 }
 
 /// The byte of `meta`, a string chunk's, the count slot of an entry
@@ -273,8 +273,8 @@ pub(super) struct CountTable {
 }
 
 impl CountTable {
-    pub(super) fn new(words: u32) -> Self {
-        Self { meta: ChunkMem::zeroed(meta_len(words)), blocks: words.div_ceil(64) as usize, counts: counts_at(words), ranked: 0 }
+    pub(super) fn new(words: u32, spare: &mut SpareMem<u8>) -> Self {
+        Self { meta: spare.zeroed(meta_len(words)), blocks: words.div_ceil(64) as usize, counts: counts_at(words), ranked: 0 }
     }
 
     pub(super) fn meta(&self) -> &Arc<ChunkMem<u8>> {
@@ -300,18 +300,18 @@ impl CountTable {
 
     /// Moves the meta into one sized for the entries placed, now that no
     /// more are: its head, bitmap and ranks, then a count per entry. Answers
-    /// the new meta when it is smaller.
-    pub(super) fn seal(&mut self) -> Option<Arc<ChunkMem<u8>>> {
+    /// the new meta when it is smaller, and the one it had.
+    pub(super) fn seal(&mut self, spare: &mut SpareMem<u8>) -> Option<[Arc<ChunkMem<u8>>; 2]> {
         let exact = self.counts + read_u32(self.read(), PLACED) as usize;
         if exact >= self.meta.len() {
             return None;
         }
-        let meta = ChunkMem::zeroed(exact);
+        let meta = spare.zeroed(exact);
         // SAFETY: the new meta is not shared yet, and the old one is read
         // through the arena's borrow, inside one native call.
         unsafe { meta.slice_mut() }.copy_from_slice(&self.read()[..exact]);
-        self.meta = Arc::clone(&meta);
-        Some(meta)
+        let before = std::mem::replace(&mut self.meta, Arc::clone(&meta));
+        Some([meta, before])
     }
 
     pub(super) fn live(&self) -> u32 {
@@ -1170,7 +1170,6 @@ impl ArenaChunks {
         }
         self.overflow.retain(|&at, _| Address(at).chunk() != chunk);
         self.free.push_back(chunk);
-        self.freed.push(chunk);
     }
 }
 
@@ -1193,6 +1192,11 @@ pub(crate) mod tests {
             LEAF => Some(RecordShape { words: 2, cells: &[], ..RecordShape::BARE }),
             _ => None,
         }
+    }
+
+    /// The numbers of the chunks `arena` freed since the last call.
+    pub(in crate::arena) fn freed_numbers(arena: &mut ArenaChunks) -> Vec<u32> {
+        arena.take_freed().iter().filter(|freed| freed.mem.is_some()).map(|freed| freed.chunk).collect()
     }
 
     /// A built arena JavaScript's builders would write: entries placed in
@@ -1349,7 +1353,7 @@ pub(crate) mod tests {
         built.release(root, true).expect("released");
         assert!(built.arena.released(root) && !built.arena.released(read), "the read still holds its record");
         built.release(read, false).expect("the read's count");
-        assert!(built.arena.take_freed().contains(&read.chunk()), "the read's chunk, left with nothing live, is freed");
+        assert!(freed_numbers(&mut built.arena).contains(&read.chunk()), "the read's chunk, left with nothing live, is freed");
     }
 
     #[test]
@@ -1372,7 +1376,7 @@ pub(crate) mod tests {
         let child = reads.push(&[header(LEAF, 0), 0]).expect("a parsed record");
         let parsed = reads.push(&[header(PAIR, 0), 0, child.0 << 2, 0]).expect("a parsed record");
         built.release(parsed, false).expect("released");
-        assert!(built.arena.take_freed().contains(&parsed.chunk()), "the record, the child its cell names, and with them the chunk");
+        assert!(freed_numbers(&mut built.arena).contains(&parsed.chunk()), "the record, the child its cell names, and with them the chunk");
     }
 
     #[test]
@@ -1392,7 +1396,7 @@ pub(crate) mod tests {
             assert!(built.arena.released(order[0].0), "{parsed_first}: the first holder goes");
             assert_eq!((built.arena.count_of(run), built.arena.count_of(item)), (Ok(1), Ok(1)), "{parsed_first}: the run and its item outlive it");
             built.release(order[1].0, order[1].1).expect("released");
-            assert!(built.arena.take_freed().contains(&run.chunk()), "{parsed_first}: the run's last holder releases its item with it, and the parsed records' chunk frees");
+            assert!(freed_numbers(&mut built.arena).contains(&run.chunk()), "{parsed_first}: the run's last holder releases its item with it, and the parsed records' chunk frees");
         }
     }
 
@@ -1473,9 +1477,9 @@ pub(crate) mod tests {
         let leaf = built.leaf();
         let first = built.chunk;
         built.arena.alloc_words(1024).expect("a second chunk seals the first");
-        assert!(built.arena.take_freed().is_empty(), "the first still holds the leaf");
+        assert!(freed_numbers(&mut built.arena).is_empty(), "the first still holds the leaf");
         built.release(leaf, true).expect("released");
-        assert_eq!(built.arena.take_freed(), vec![first]);
+        assert_eq!(freed_numbers(&mut built.arena), vec![first]);
         assert!(built.arena.chunk(first).is_none());
         assert_eq!(built.arena.free.front(), Some(&first));
     }
@@ -1503,7 +1507,7 @@ pub(crate) mod tests {
         assert!(built.arena.chunks[first as usize].as_ref().map(ArenaChunk::byte_len) < unsealed, "the seal sizes the first chunk's meta for its one entry");
         kept(&built.arena, "a seal");
         built.release(leaf, true).expect("released");
-        assert_eq!(built.arena.take_freed(), vec![first]);
+        assert_eq!(freed_numbers(&mut built.arena), vec![first]);
         kept(&built.arena, "a chunk freed");
         built.arena.open_strings(8).expect("a builder's string chunk");
         kept(&built.arena, "a builder's string chunk");
@@ -1628,7 +1632,7 @@ pub(crate) mod tests {
         assert_ne!(first, last, "the slice past the first chunk's room takes the next");
         assert_eq!(written[written.len() - 1].word(), 0);
         root.release(&mut arena);
-        let freed = arena.take_freed();
+        let freed = freed_numbers(&mut arena);
         assert!(freed.contains(&first) && arena.text_live(last) == Some(0), "every TextRef freed with the record naming it: the full chunk frees, the open one is left with none live: {freed:?}");
     }
 
@@ -1697,7 +1701,7 @@ pub(crate) mod tests {
         seal_text_refs(&mut arena);
         let stale = written[0];
         root.release(&mut arena);
-        let freed = arena.take_freed();
+        let freed = freed_numbers(&mut arena);
         assert!(freed.contains(&stale.chunk()), "{freed:?}");
         arena.chunks.resize_with(MAX_BUILT_CHUNKS as usize, || None);
         let mut taken = Vec::new();
