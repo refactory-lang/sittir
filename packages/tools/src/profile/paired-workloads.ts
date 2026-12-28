@@ -8,7 +8,7 @@ import { stableGrammars } from '@sittir/codegen/grammars';
 import { load } from '../codegen-surface.ts';
 import { SAMPLE_SOURCE } from '../sample-source.ts';
 import { harnessScript, type NodeStorage } from './paired-gate.ts';
-import { arenaClassValues } from './paired-memory.ts';
+import { arenaValues } from './paired-memory.ts';
 import { namedKinds } from './paired-inputs.ts';
 import { KINDS, fixedRowKindOf, kindOrder, stepKindOf, type HeldMode, type RebuiltShape, type WorkerKind } from './paired-kinds.ts';
 import { collectGarbage } from './storage-common.ts';
@@ -382,7 +382,7 @@ async function heldWorkload(request: WorkloadRequest, engine: Engine, mode: Held
 		measure: async () => {
 			const held = await heldTrees(engine, corpusEntries(request.grammar), mode);
 			const facts = { entries: String(held.entries), nodes: String(held.nodes), leaves: String(held.leaves), sourceBytes: String(held.sourceBytes) };
-			return { values: { ...memoryValues(held.delta), ...arenaClassValues(held.arena) }, identity: facts, facts, release: () => held.release() };
+			return { values: { ...memoryValues(held.delta), ...arenaValues(held.arena) }, identity: facts, facts, release: () => held.release() };
 		}
 	};
 }

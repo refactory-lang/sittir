@@ -1,104 +1,36 @@
-import type { WorkerKind } from './paired-kinds.ts';
+import { KINDS, type WorkerKind } from './paired-kinds.ts';
 
-export interface ArenaClass {
-	readonly row: string;
-	readonly field: string;
-	readonly expected: number;
-	readonly ceiling: number | null;
-}
+export const ARENA_FIGURES = { arenaChunkBytes: 'chunks', arenaCountTableBytes: 'counts' } as const;
 
-export const ARENA_CLASSES: readonly ArenaClass[] = [
-	{ row: 'arenaSourceTextBytes', field: 'sources', expected: 1.25, ceiling: null },
-	{ row: 'arenaReadRecordBytes', field: 'read', expected: 12, ceiling: null },
-	{ row: 'arenaBuiltRecordBytes', field: 'built', expected: 0, ceiling: null },
-	{ row: 'arenaTriviaBytes', field: 'trivia', expected: 1, ceiling: null },
-	{ row: 'arenaCountTableBytes', field: 'counts', expected: 1.5, ceiling: null }
-];
+export type ArenaFigure = keyof typeof ARENA_FIGURES;
 
-export const CHUNK_ALLOWANCE_BYTES = 64 * 1024;
+export type ArenaCeilings = Readonly<Partial<Record<ArenaFigure, number>>>;
 
-export const arenaClassValues = (memory: Readonly<Record<string, number>> | undefined): Record<string, number> =>
-	Object.fromEntries(ARENA_CLASSES.flatMap(({ row, field }) => (memory?.[field] === undefined ? [] : [[row, memory[field]]])));
+export const HELD_CEILINGS: Readonly<Record<string, ArenaCeilings>> = {
+	python: { arenaChunkBytes: 274_228, arenaCountTableBytes: 36_660 },
+	regex: { arenaChunkBytes: 58_124, arenaCountTableBytes: 8_972 },
+	rust: { arenaChunkBytes: 218_424, arenaCountTableBytes: 30_008 },
+	scm: { arenaChunkBytes: 58_124, arenaCountTableBytes: 8_972 },
+	typescript: { arenaChunkBytes: 197_932, arenaCountTableBytes: 25_900 }
+};
 
-export const classBound = (perSourceByte: number, sourceBytes: number): number => perSourceByte * sourceBytes + CHUNK_ALLOWANCE_BYTES;
+export const REBUILT_CEILINGS: Readonly<Partial<Record<WorkerKind, ArenaCeilings>>> = {
+	'rebuilt-flat': { arenaChunkBytes: 1_048_576 },
+	'rebuilt-nested': { arenaChunkBytes: 1_572_864 }
+};
 
-export interface ArenaReading {
-	readonly kind: WorkerKind;
-	readonly grammar: string;
-	readonly version: string;
-	readonly row: string;
-	readonly bytes: number;
-	readonly sourceBytes: number;
-	readonly expected: number;
-	readonly ceiling: number | null;
-	readonly pastExpected: boolean;
-	readonly overCeiling: boolean;
-}
+export const arenaValues = (memory: Readonly<Record<string, number>> | undefined): Record<string, number> =>
+	Object.fromEntries(Object.entries(ARENA_FIGURES).flatMap(([figure, field]) => (memory?.[field] === undefined ? [] : [[figure, memory[field]]])));
+
+const figuresOf = (kind: WorkerKind): readonly ArenaFigure[] => {
+	if (KINDS[kind].held !== undefined) return Object.keys(ARENA_FIGURES) as ArenaFigure[];
+	return KINDS[kind].rebuilt !== undefined ? ['arenaChunkBytes'] : [];
+};
+
+const ceilingOf = (kind: WorkerKind, grammar: string, figure: ArenaFigure): number | null =>
+	(KINDS[kind].held !== undefined ? HELD_CEILINGS[grammar] : REBUILT_CEILINGS[kind])?.[figure] ?? null;
 
 export interface ArenaMeasurement {
-	readonly kind: WorkerKind;
-	readonly grammar: string;
-	readonly version: string;
-	readonly rows: Readonly<Record<string, readonly number[]>>;
-	readonly sourceBytes: number;
-}
-
-export function arenaReadings(measurements: readonly ArenaMeasurement[], classes: readonly ArenaClass[] = ARENA_CLASSES): ArenaReading[] {
-	const largest = new Map<string, ArenaReading>();
-	for (const { kind, grammar, version, rows, sourceBytes } of measurements)
-		for (const { row, expected, ceiling } of classes) {
-			const values = rows[`${kind}.${row}`];
-			if (values === undefined) continue;
-			const bytes = Math.max(...values);
-			const key = `${kind} ${grammar} ${version} ${row}`;
-			if ((largest.get(key)?.bytes ?? -1) >= bytes) continue;
-			largest.set(key, {
-				kind,
-				grammar,
-				version,
-				row,
-				bytes,
-				sourceBytes,
-				expected,
-				ceiling,
-				pastExpected: bytes > classBound(expected, sourceBytes),
-				overCeiling: ceiling !== null && bytes > classBound(ceiling, sourceBytes)
-			});
-		}
-	return [...largest.values()];
-}
-
-export function arenaSection(readings: readonly ArenaReading[]): string[] {
-	if (!readings.length) return [];
-	const verdict = (reading: ArenaReading): string => (reading.overCeiling ? 'over its ceiling' : reading.pastExpected ? 'past the design expectation' : 'within');
-	return [
-		'## Arena memory by class',
-		'',
-		`A bound is its multiple of the corpus's source bytes plus ${CHUNK_ALLOWANCE_BYTES / 1024} KiB. A row over its ceiling fails the run; a ceiling shown as – is not set yet. Each figure is the largest a version's workers read.`,
-		'',
-		'| grammar | kind | row | version | MiB | per source byte | expected | ceiling | verdict |',
-		'|---|---|---|---|---|---|---|---|---|',
-		...readings.map(
-			(r) =>
-				`| ${r.grammar} | ${r.kind} | ${r.row} | ${r.version} | ${(r.bytes / 2 ** 20).toFixed(3)} | ${(r.bytes / r.sourceBytes).toFixed(2)} | ${r.expected} | ${r.ceiling ?? '–'} | ${verdict(r)} |`
-		),
-		''
-	];
-}
-
-export const REBUILT_CEILINGS = { 'rebuilt-flat': 1_048_576, 'rebuilt-nested': 1_572_864 } as const;
-
-export interface RebuiltReading {
-	readonly kind: keyof typeof REBUILT_CEILINGS;
-	readonly grammar: string;
-	readonly version: string;
-	readonly bytes: number | null;
-	readonly ceiling: number;
-	readonly unread: boolean;
-	readonly overCeiling: boolean;
-}
-
-export interface RebuiltMeasurement {
 	readonly kind: WorkerKind;
 	readonly grammar: string;
 	readonly version: string;
@@ -106,38 +38,55 @@ export interface RebuiltMeasurement {
 	readonly rows: Readonly<Record<string, readonly number[]>>;
 }
 
-const hasCeiling = (kind: WorkerKind): kind is keyof typeof REBUILT_CEILINGS => Object.hasOwn(REBUILT_CEILINGS, kind);
+export interface ArenaReading {
+	readonly kind: WorkerKind;
+	readonly grammar: string;
+	readonly version: string;
+	readonly figure: ArenaFigure;
+	readonly bytes: number | null;
+	readonly ceiling: number | null;
+	readonly unread: boolean;
+	readonly overCeiling: boolean;
+}
 
-export function rebuiltReadings(measurements: readonly RebuiltMeasurement[]): RebuiltReading[] {
-	const readings = new Map<string, RebuiltReading>();
+export function arenaReadings(measurements: readonly ArenaMeasurement[]): ArenaReading[] {
+	const readings = new Map<string, ArenaReading>();
 	for (const { kind, grammar, version, storage, rows } of measurements) {
-		if (!hasCeiling(kind) || storage !== 'arena') continue;
-		const values = rows[`${kind}.arenaChunkBytes`] ?? [];
-		const key = `${kind} ${grammar} ${version}`;
-		const ceiling = REBUILT_CEILINGS[kind];
-		const before = readings.get(key);
-		if (before?.unread) continue;
-		if (values.length === 0 || !values.every(Number.isFinite)) {
-			readings.set(key, { kind, grammar, version, bytes: null, ceiling, unread: true, overCeiling: false });
-			continue;
+		if (storage !== 'arena') continue;
+		for (const figure of figuresOf(kind)) {
+			const key = `${kind} ${grammar} ${version} ${figure}`;
+			const before = readings.get(key);
+			if (before?.unread) continue;
+			const values = rows[`${kind}.${figure}`] ?? [];
+			const reading = { kind, grammar, version, figure, ceiling: ceilingOf(kind, grammar, figure) };
+			if (values.length === 0 || !values.every(Number.isFinite)) {
+				readings.set(key, { ...reading, bytes: null, unread: true, overCeiling: false });
+				continue;
+			}
+			const bytes = Math.max(before?.bytes ?? -1, ...values);
+			readings.set(key, { ...reading, bytes, unread: false, overCeiling: reading.ceiling !== null && bytes > reading.ceiling });
 		}
-		const bytes = Math.max(before?.bytes ?? -1, ...values);
-		readings.set(key, { kind, grammar, version, bytes, ceiling, unread: false, overCeiling: bytes > ceiling });
 	}
 	return [...readings.values()];
 }
 
-export function rebuiltSection(readings: readonly RebuiltReading[]): string[] {
+const verdictOf = ({ bytes, ceiling, unread, overCeiling }: ArenaReading): string => {
+	if (unread) return 'no figure read';
+	if (overCeiling) return 'over its ceiling';
+	if (ceiling === null) return 'no ceiling';
+	return bytes! < ceiling ? 'below its ceiling: lower it' : 'within';
+};
+
+export function arenaSection(readings: readonly ArenaReading[]): string[] {
 	if (!readings.length) return [];
-	const verdict = (reading: RebuiltReading): string => (reading.unread ? 'no figure read' : reading.overCeiling ? 'over its ceiling' : 'within');
 	return [
-		'## Arena chunk bytes of the rebuilt rows',
+		'## Arena memory',
 		'',
-		'A rebuilt row has no corpus, so its ceiling is an absolute amount. A row over its ceiling fails the run, and so does an arena worker that read no finite figure. Each figure is the largest a version\'s workers read.',
+		'A held row has a ceiling per grammar, a rebuilt row one for its kind, both in bytes. A row over its ceiling fails the run, and so does an arena worker that read no finite figure. Each figure is the largest a version\'s workers read.',
 		'',
-		'| grammar | kind | version | MiB | ceiling MiB | verdict |',
-		'|---|---|---|---|---|---|',
-		...readings.map((r) => `| ${r.grammar} | ${r.kind} | ${r.version} | ${r.bytes === null ? '–' : (r.bytes / 2 ** 20).toFixed(3)} | ${(r.ceiling / 2 ** 20).toFixed(3)} | ${verdict(r)} |`),
+		'| grammar | kind | figure | version | bytes | ceiling | verdict |',
+		'|---|---|---|---|---|---|---|',
+		...readings.map((r) => `| ${r.grammar} | ${r.kind} | ${r.figure} | ${r.version} | ${r.bytes ?? '–'} | ${r.ceiling ?? '–'} | ${verdictOf(r)} |`),
 		''
 	];
 }

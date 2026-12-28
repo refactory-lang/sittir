@@ -1,66 +1,74 @@
 import { describe, expect, it } from 'vitest';
-import { ARENA_CLASSES, CHUNK_ALLOWANCE_BYTES, REBUILT_CEILINGS, arenaClassValues, arenaReadings, arenaSection, rebuiltReadings, rebuiltSection, type ArenaClass } from '../src/profile/paired-memory.ts';
+import { HELD_CEILINGS, REBUILT_CEILINGS, arenaReadings, arenaSection, arenaValues, type ArenaMeasurement } from '../src/profile/paired-memory.ts';
+import type { WorkerKind } from '../src/profile/paired-kinds.ts';
 
-const measured = (rows: Record<string, number[]>, version = 'feature') => ({
-	kind: 'held-read' as const,
-	grammar: 'rust',
+const measured = (kind: WorkerKind, figures: Record<string, (number | null)[]>, { grammar = 'rust', version = 'feature', storage = 'arena' }: { grammar?: string; version?: string; storage?: 'arena' | 'object' } = {}): ArenaMeasurement => ({
+	kind,
+	grammar,
 	version,
-	rows: Object.fromEntries(Object.entries(rows).map(([row, values]) => [`held-read.${row}`, values])),
-	sourceBytes: 1_000_000
+	storage,
+	rows: Object.fromEntries(Object.entries(figures).map(([figure, values]) => [`${kind}.${figure}`, values as number[]]))
 });
-const countTables = (ceiling: number | null): ArenaClass[] => [{ row: 'arenaCountTableBytes', field: 'counts', expected: 1.5, ceiling }];
+const atCeilings = { arenaChunkBytes: [HELD_CEILINGS.rust!.arenaChunkBytes!], arenaCountTableBytes: [HELD_CEILINGS.rust!.arenaCountTableBytes!] };
+const verdicts = (measurement: ArenaMeasurement) => arenaReadings([measurement]).map(({ figure, unread, overCeiling }) => ({ figure, unread, overCeiling }));
 
-describe('arena memory by class', () => {
-	it('names a row for each class an engine reports, and none for the others', () => {
-		expect(arenaClassValues({ chunks: 90, counts: 10, live: 3 })).toEqual({ arenaCountTableBytes: 10 });
-		expect(arenaClassValues(undefined)).toEqual({});
-	});
-
-	it('holds a row to its multiple of the source bytes plus one chunk', () => {
-		const at = 2 * 1_000_000 + CHUNK_ALLOWANCE_BYTES;
-		const [within] = arenaReadings([measured({ arenaCountTableBytes: [at] })], countTables(2));
-		const [over] = arenaReadings([measured({ arenaCountTableBytes: [at + 1] })], countTables(2));
-		expect([within!.overCeiling, over!.overCeiling]).toEqual([false, true]);
-	});
-
-	it('keeps the largest figure of a version and fails nothing without a ceiling', () => {
-		const readings = arenaReadings([measured({ arenaCountTableBytes: [5] }), measured({ arenaCountTableBytes: [9_000_000] }), measured({ arenaCountTableBytes: [7] })], countTables(null));
-		expect(readings).toMatchObject([{ bytes: 9_000_000, pastExpected: true, overCeiling: false }]);
-		expect(arenaSection(readings).join('\n')).toContain('| rust | held-read | arenaCountTableBytes | feature | 8.583 | 9.00 | 1.5 | – | past the design expectation |');
-	});
-
-	it('sets no ceiling before the first measurement of the class counters', () => {
-		expect(ARENA_CLASSES.map((entry) => entry.ceiling)).toEqual([null, null, null, null, null]);
+describe('the arena figures', () => {
+	it('are the chunk and count table bytes an engine reports', () => {
+		expect(arenaValues({ chunks: 90, counts: 10, live: 3 })).toEqual({ arenaChunkBytes: 90, arenaCountTableBytes: 10 });
+		expect(arenaValues(undefined)).toEqual({});
 	});
 });
 
-describe('the rebuilt rows\' absolute ceilings', () => {
-	const rebuilt = (kind: 'rebuilt-flat' | 'rebuilt-nested', values: (number | null)[], version = 'feature', storage: 'arena' | 'object' = 'arena') => ({ kind, grammar: 'rust', version, storage, rows: { [`${kind}.arenaChunkBytes`]: values as number[] } });
-
-	it('are the first measurement on master with the long-run rule, rounded up to a whole chunk allowance', () => {
-		expect(REBUILT_CEILINGS).toEqual({ 'rebuilt-flat': 1_048_576, 'rebuilt-nested': 1_572_864 });
-		for (const bytes of Object.values(REBUILT_CEILINGS)) expect(bytes % CHUNK_ALLOWANCE_BYTES).toBe(0);
+describe('the held rows\' ceilings', () => {
+	it.each(['held-read', 'held-unread', 'held-dropped'] as const)('hold %s to its grammar\'s measured bytes, one byte over failing', (kind) => {
+		expect(verdicts(measured(kind, atCeilings))).toMatchObject([{ overCeiling: false }, { overCeiling: false }]);
+		const over = { ...atCeilings, arenaCountTableBytes: [HELD_CEILINGS.rust!.arenaCountTableBytes! + 1] };
+		expect(verdicts(measured(kind, over))).toEqual([
+			{ figure: 'arenaChunkBytes', unread: false, overCeiling: false },
+			{ figure: 'arenaCountTableBytes', unread: false, overCeiling: true }
+		]);
 	});
 
-	it('hold a row to its ceiling, taking the largest figure a version\'s workers read', () => {
-		const [within] = rebuiltReadings([rebuilt('rebuilt-flat', [1_031_132, REBUILT_CEILINGS['rebuilt-flat']])]);
-		const [over] = rebuiltReadings([rebuilt('rebuilt-flat', [1_031_132, REBUILT_CEILINGS['rebuilt-flat'] + 1])]);
-		expect([within!.overCeiling, over!.overCeiling]).toEqual([false, true]);
-		expect(over!.bytes).toBe(REBUILT_CEILINGS['rebuilt-flat'] + 1);
+	it('fail an arena worker that lacks a figure, or reads one that is not a finite number', () => {
+		const lacking = { arenaChunkBytes: atCeilings.arenaChunkBytes };
+		expect(verdicts(measured('held-read', lacking))).toMatchObject([{ unread: false }, { figure: 'arenaCountTableBytes', unread: true }]);
+		for (const values of [[], [null], [1, Number.NaN]]) expect(verdicts(measured('held-read', { ...atCeilings, arenaChunkBytes: values }))).toMatchObject([{ unread: true }, { unread: false }]);
+		expect(arenaReadings([measured('held-read', lacking), measured('held-read', atCeilings)])).toMatchObject([{ unread: false }, { bytes: null, unread: true }]);
 	});
 
-	it('read nothing from a kind that has no ceiling or no arena figure, and name a row over its ceiling in the summary', () => {
-		expect(rebuiltReadings([{ kind: 'held-read', grammar: 'rust', version: 'feature', storage: 'arena', rows: {} }])).toEqual([]);
-		expect(rebuiltReadings([rebuilt('rebuilt-nested', [2_000_000], 'feature', 'object')])).toEqual([]);
-		const text = rebuiltSection(rebuiltReadings([rebuilt('rebuilt-nested', [2_000_000])])).join('\n');
-		expect(text).toContain('| rust | rebuilt-nested | feature | 1.907 | 1.500 | over its ceiling |');
+	it('read nothing from object storage, nor from a kind with no figure', () => {
+		expect(arenaReadings([measured('held-read', {}, { storage: 'object' }), measured('corpus', {})])).toEqual([]);
 	});
 
-	it('fail an arena worker that read no figure, or one that is not a finite number, and let an object worker omit it', () => {
-		const noRow = { kind: 'rebuilt-flat' as const, grammar: 'rust', version: 'feature', storage: 'arena' as const, rows: {} };
-		const unread = [rebuiltReadings([noRow]), rebuiltReadings([rebuilt('rebuilt-flat', [])]), rebuiltReadings([rebuilt('rebuilt-flat', [null])]), rebuiltReadings([rebuilt('rebuilt-flat', [1_000, Number.NaN])])];
-		for (const readings of unread) expect(readings).toMatchObject([{ kind: 'rebuilt-flat', bytes: null, unread: true, overCeiling: false }]);
-		expect(rebuiltReadings([{ ...noRow, storage: 'object' as const }, rebuilt('rebuilt-flat', [], 'feature', 'object')])).toEqual([]);
-		expect(rebuiltSection(unread[0]!).join('\n')).toContain('| rust | rebuilt-flat | feature | – | 1.000 | no figure read |');
+	it('read a grammar with no ceiling without failing it', () => {
+		expect(arenaReadings([measured('held-read', { arenaChunkBytes: [9_000_000], arenaCountTableBytes: [5] }, { grammar: 'go' })])).toMatchObject([
+			{ bytes: 9_000_000, ceiling: null, overCeiling: false },
+			{ bytes: 5, ceiling: null, overCeiling: false }
+		]);
+	});
+
+	it('keep the largest figure a version\'s workers read, and name each verdict in the summary', () => {
+		const text = arenaSection(
+			arenaReadings([
+				measured('held-read', { arenaChunkBytes: [1], arenaCountTableBytes: [1] }, { grammar: 'python' }),
+				measured('held-read', { arenaChunkBytes: [274_229], arenaCountTableBytes: [2] }, { grammar: 'python' }),
+				measured('held-read', atCeilings)
+			])
+		).join('\n');
+		expect(text).toContain('| python | held-read | arenaChunkBytes | feature | 274229 | 274228 | over its ceiling |');
+		expect(text).toContain('| python | held-read | arenaCountTableBytes | feature | 2 | 36660 | below its ceiling: lower it |');
+		expect(text).toContain('| rust | held-read | arenaChunkBytes | feature | 218424 | 218424 | within |');
+	});
+});
+
+describe('the rebuilt rows\' ceilings', () => {
+	it('are the first measurement on master with the long-run rule, rounded up to the next 64 KiB', () => {
+		expect(REBUILT_CEILINGS).toEqual({ 'rebuilt-flat': { arenaChunkBytes: 1_048_576 }, 'rebuilt-nested': { arenaChunkBytes: 1_572_864 } });
+	});
+
+	it('hold a row\'s chunk bytes, and read no count table from it', () => {
+		expect(verdicts(measured('rebuilt-flat', { arenaChunkBytes: [1_048_576] }))).toEqual([{ figure: 'arenaChunkBytes', unread: false, overCeiling: false }]);
+		expect(verdicts(measured('rebuilt-nested', { arenaChunkBytes: [1_572_865] }))).toEqual([{ figure: 'arenaChunkBytes', unread: false, overCeiling: true }]);
+		expect(verdicts(measured('rebuilt-flat', {}))).toEqual([{ figure: 'arenaChunkBytes', unread: true, overCeiling: false }]);
 	});
 });

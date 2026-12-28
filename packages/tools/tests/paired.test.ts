@@ -901,7 +901,7 @@ describe("a paired run's rebuilt rows", () => {
 	it('pass within the ceiling, and fail over it', async () => {
 		const within = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: () => 1_031_132 });
 		expect(await exitOf(within, 'arena')).toBe(0);
-		expect(within.summary().rebuilt).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
+		expect(within.summary().arena).toMatchObject([{ kind: 'rebuilt-flat', version: 'master', overCeiling: false }, { kind: 'rebuilt-flat', version: 'feature', overCeiling: false }]);
 		const over = harness({ time: () => 100, rows: () => ['rebuilt-flat.arenaChunkBytes'], rowTime: (request) => (isFeature(request) ? 1_048_577 : 1_031_132) });
 		expect(await exitOf(over, 'arena')).toBe(1);
 	});
@@ -910,7 +910,7 @@ describe("a paired run's rebuilt rows", () => {
 		const none = { time: () => 100, rows: () => ['rebuilt-flat.heapUsedBytes'] };
 		const arena = harness(none);
 		expect(await exitOf(arena, 'arena')).toBe(1);
-		expect(arena.summary().rebuilt).toMatchObject([{ unread: true }, { unread: true }]);
+		expect(arena.summary().arena).toMatchObject([{ unread: true }, { unread: true }]);
 		expect(await exitOf(harness(none), 'object')).toBe(0);
 	});
 });
