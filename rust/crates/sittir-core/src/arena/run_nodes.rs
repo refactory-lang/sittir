@@ -309,7 +309,7 @@ enum Held<'a> {
     Text(&'a [u8]),
 }
 
-impl Held<'_> {
+impl<'a> Held<'a> {
     /// The node the value is; none for a text.
     fn node(self) -> Option<SlotNode> {
         match self {
