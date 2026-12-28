@@ -1921,7 +1921,7 @@ The end of a hoisted read at a list view: a frozen copy of the list's stored ele
 
 ### `packages/common/src/hoist-read.ts::hoistRead`
 
-The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A present holder whose list chain reads nothing reads as empty. The result is cached by the stored wrapper, so repeated reads return one value.
+The value of a hoisted slot: `first`, the stored wrapper, read by `through` (`hoistThrough`). The generated reader calls the nodes it goes through directly. A chain that reads as a list (`list`) reads as the empty list where it holds nothing, whether a wrapper on it is empty or the first one is absent. The result is cached by the stored wrapper, so repeated reads return one value.
 
 ### `packages/common/src/record-view.ts::nativeSlotReader`
 
@@ -2289,7 +2289,7 @@ A node a read leaves as the node, with the reason it did, told to the carried ca
 
 ### `packages/common/src/portable/project-values.ts::keptWhole`
 
-Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it. The container is also kept, as unread at the slot that holds it, when something it holds does not reach the structure: the element reads as plain text, or as a path that states no such slot.
+Reads a node held by a container. Where the container holds something beside the node, such as python's decorators, typescript's labels or rust's attributes, and the node comes back carried, the container is carried in its place with the same reason: the carried node alone would render without what surrounds it. The container is also kept, as unread at the slot that holds it, when something it holds does not reach the structure: the element reads as plain text, or as a path that states no such slot. A list with no items is nothing held.
 
 ### `packages/common/src/portable/project-values.ts::unclaimed`
 
@@ -2347,9 +2347,13 @@ Records a node handed to a reader, by kind id and span, and returns it: the read
 
 The result of reading a node, or the node itself, kept with reason `error`, when its parse has errors and it used one up: walking its stored slots, stopping at the nodes `handed` recorded, finds an erred node. This is the one place the reader looks for an error in what a node consumed without keeping: a list node replaced by its items, a wrapper, a modifier list, a decorator's holder, the trivia on any of them. `readThrough` is the generated reader's test for the slots an arm reads inside (a preset's or a modifier's child step), by kind and accessor, and is left out where a grammar has none; such a slot holding one value is checked even when that value was also handed on, since its contents went into `$modifiers` or the path, and keeping the value alone would build them twice. A parse with no errors is not walked.
 
+### `packages/common/src/portable/project-values.ts::heldItems`
+
+The items of a list a container holds for its element, each read, with the positions a placed fact took left out; `[]` where the container holds none or there is no container. The generated reader writes it into the structure itself, so a list costs no copy of the structure.
+
 ### `packages/common/src/portable/project-values.ts::withHeld`
 
-A structure with the slots a container holds for its element added: each value in the shape it was held in, a list read item by item with the positions a placed fact took left out, a single value read as itself.
+A structure with the slots a container holds for its element added, for the paths with a held slot that is no list, such as typescript's `label` of a loop: a missing one adds nothing. Each value keeps the shape it was held in.
 
 ### `packages/common/src/portable/project-values.ts::blockedBy`
 

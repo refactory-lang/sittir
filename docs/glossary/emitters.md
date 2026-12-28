@@ -7783,6 +7783,10 @@ A parameter that holds a node (`admitsNodes`) is typed through `Admit`, so it ta
 /** The type a coercing caller may pass for the same position. */
 ```
 
+### `packages/codegen/src/emitters/factories.ts::FactoryParam::openItems`
+
+Set on the rest parameter of a kind that spreads its repeated slot: the slot's items where the list may be empty (`openItemsOver`). A builder that forwards to the kind declares them too when its own slot may be left out.
+
 ### `packages/codegen/src/emitters/factories.ts::FactoryParam::rowLooseOptional`
 
 Whether the loose row's parameter may be left out, where that differs from the strict one. A wrapper around a kind that can be built from nothing takes no argument on the coercing side (`argumentOptional`), while its strict row names the built child.
@@ -7919,7 +7923,7 @@ A node with registered slots takes an options argument. It trails a direct value
 
 ### `packages/codegen/src/emitters/factories.ts::forwardedConstruction`
 
-The overload list of a forwarding strict builder, as a value: the kind's own parameters, then each parameter list the target's constructor declares (`constructorSurface`; a target with no constructor surface forwards the target builder's own arguments), with an empty list first. It carries the list twice, in the two spellings the two readers need: `overloads` for the builder's declarations in `raw.ts`, and `rows` as tuples for `types.ts`, where a target with no constructor surface is named by its row (`heldArgumentsType`) because the types module does not see the factories. Where the slot holds copies that narrow the target (`kindsHeldAs`), the parameter lists are each copy's in turn, and the builder that runs is still the target's. `emitFieldCarryingFactory` writes the declarations from it and `fieldCarryingBuiltTypeSurface` writes `BuildArgs` as the union of its rows, so a strict row cannot omit an overload the builder declares. `null` when the kind forwards nothing. Each of `overloads` carries its type parameters, so a forwarding builder refuses an untyped node as its target does; `rows` stay the plain lists.
+The overload list of a forwarding strict builder, as a value: the kind's own parameters, then each parameter list the target's constructor declares (`constructorSurface`; a target with no constructor surface forwards the target builder's own arguments), with an empty list first. It carries the list twice, in the two spellings the two readers need: `overloads` for the builder's declarations in `raw.ts`, and `rows` as tuples for `types.ts`, where a target with no constructor surface is named by its row (`heldArgumentsType`) because the types module does not see the factories. Where the slot holds copies that narrow the target (`kindsHeldAs`), the parameter lists are each copy's in turn, and the builder that runs is still the target's. `emitFieldCarryingFactory` writes the declarations from it and `fieldCarryingBuiltTypeSurface` writes `BuildArgs` as the union of its rows, so a strict row cannot omit an overload the builder declares. Where the held list may be left out (`listMayBeLeftOut`), the builder also takes the items as an open array or spread, and an empty one builds the form without the list. `null` when the kind forwards nothing. Each of `overloads` carries its type parameters, so a forwarding builder refuses an untyped node as its target does; `rows` stay the plain lists. A builder with options of its own takes no spread of a list's items, whose second item would stand where the options do; where the list may be left out it takes the items as one array, with the options after it.
 
 A node with registered slots does not offer a spread target's own forms (`restForwardTarget`): its options argument trails its value, so it cannot also take the target's items, and its loose builder takes no spread either (`listSpreadTarget`). It still forwards, so it still builds from no argument when its target can be empty.
 
@@ -7940,6 +7944,14 @@ Reads a `RowParam` off a kind's factory surface: the row types as `paramsToTuple
 The construction surface of a field-carrying kind, from its factory surface: the `$with` setters, and the `BuildArgs` / `LooseArgs` tuples from the surface's row parameters. The `BuildArgs` of a kind whose strict builder forwards to its child's constructor is the union of that builder's overloads (`forwardedConstruction`): the child itself, the child's config, the child's content, or the child's elements, each typed by the child's strict types. An own-text leaf (`ownTextLeaf`) has one row for both, `ownTextArgs`, and takes at most two arguments. A kind with a `listSpreadTarget` unions its tuples with the target's own as its slot holds it (`heldArgumentsType`): `… | T.<Target>.BuildArgs` by name, or the rows of the copies that narrow the target; its `maxArgs` is then unbounded.
 
 A repeat-slot spread kind also accepts a single readonly array on its loose surface. This row uses the same loose element types and cardinality as its spread parameters. Leading options apply to both the spread and array forms.
+
+### `packages/codegen/src/emitters/factories.ts::listMayBeLeftOut`
+
+Whether a kind's one slot holds, through its wrapper chain, a list that some node of the kind has none of. It is the chain's own fact (`chainReadsAsList`, `alwaysHeld`), so the builder takes an empty array exactly where the accessor reads one.
+
+### `packages/codegen/src/emitters/factories.ts::openItemsOf`
+
+The open items (`OpenItems`) such a builder's argument row admits: one for each list kind its construction ends at, and one for each kind that spreads a non-empty repeated slot.
 
 ### `packages/codegen/src/emitters/factories.ts::constructorSurface`
 
@@ -12970,7 +12982,15 @@ Whether a list's final seat takes every kind its repeated elements have, so that
 
 ### `packages/codegen/src/emitters/shared.ts::possiblyEmptyListTypes`
 
-The arms of the type of a list that may be empty: a plain array for a list with no final seat; otherwise its non-empty type (`slotListType`) and the empty case, an array of the repeated kinds where the last position takes them (`lastTakesRest`) and an empty tuple where it doesn't. The storage and accessor types of a list slot (`types.ts`) both read it.
+The arms of the type of a list that may be empty: a plain array for a list with no final seat; otherwise its non-empty type (`slotListType`) and the empty case, an array of the repeated kinds where the last position takes them (`lastTakesRest`) and an empty tuple where it doesn't. The storage and accessor types of a list slot (`types.ts`) both read it; the open items of a builder (`openItemsOver`) read it in the `mutable` form.
+
+### `packages/codegen/src/emitters/shared.ts::OpenItems`
+
+What a builder takes for a list that may be empty, in both of its forms: `items` types the spread arguments, `array` the one array of them.
+
+### `packages/codegen/src/emitters/shared.ts::openItemsOver`
+
+The open items of a list slot: the possibly empty list (`possiblyEmptyListTypes`) as its spread arguments and as one array. A list with a final seat is a union of tuples, and its array is `Readonly<…>` of that union and not `ListItems<…>`: TypeScript accepts a wrong order for a union of an empty tuple and tuples intersected with an object type, so `ListItems` would let the final item stand anywhere.
 
 ### `packages/codegen/src/emitters/shared.ts::spelledReadExpr`
 

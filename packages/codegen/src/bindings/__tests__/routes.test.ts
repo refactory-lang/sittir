@@ -1203,7 +1203,7 @@ describe("keptKinds over a supertype the slot holds", () => {
 
 	it.each<readonly [string, string, readonly ModelSlot[], boolean]>([
 		['a list where the container it sits in is always written and may hold nothing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'])], true],
-		['open where the container itself may be missing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'], { required: false })], false],
+		['a list where the container itself may be missing', '(pair_x body: (parens_x inner: (init_list item: (_) @elements)))', [slot('body', ['parens_x'], { required: false })], true],
 		['a list where two slots of the node fill it together', '(pair_x head: (_) @elements)\n(pair_x rest: (_)* @elements)', [slot('head', ['short_init']), slot('rest', ['full_init'], { required: false, multiple: true })], true],
 		['open where the grammar slot holds one node or a list', '(pair_x body: (short_init) @elements)\n(pair_x body: (init_list item: (_) @elements))', [slot('body', ['short_init', 'init_list'])], false]
 	])('reads a slot its path declares as one value or a list as %s', async (_, captures, slots, listed) => {

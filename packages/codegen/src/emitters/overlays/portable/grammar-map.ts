@@ -4,7 +4,7 @@ import { posix } from 'node:path';
 import { PORTABLE_FITS_TEST, PORTABLE_SURFACE_FILE, grammarDisplayName, moduleSpecifier } from '../../../grammars.ts';
 import { PORTABLE_MAP_FILE, type GrammarName } from '@sittir/model/grammars';
 import { stringLiteral as q } from '../../../util/string-literal.ts';
-import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
+import { type PortableBuildArm, type PortableBuildTable, type PortablePickTest, type PortableSlotRoute, builtModifiers, containerLists, containerSetModifiers, textBuilt } from '@sittir/model/portable-table';
 import { holdsList, kindsWithWrappers } from '@sittir/model/portable-seats';
 import type { NodeMap } from '../../../compiler/types.ts';
 import type { AssembledNode } from '../../../compiler/model/node-map.ts';
@@ -269,8 +269,13 @@ export function mapFormsOf(
 	};
 	const unformed: UnformedTest[] = [];
 	const ANY = 'V.Form';
+	const listsByKind = containerLists(table);
+	const heldListsOf = (path: string): ReadonlySet<string> => new Set((table.paths[path]?.arms ?? []).flatMap((arm) => [...(listsByKind.get(arm.kind) ?? [])]));
 	const testFacts = (path: string, test: PortablePickTest, sets: ReadonlyMap<string, ExactSet> | undefined): readonly FormFact[] => {
-		if ('absent' in test) return [...requiring(test.required), ...lacking(test.absent)];
+		if ('absent' in test) {
+			const kept = heldListsOf(path);
+			return [...requiring(test.required), ...lacking(test.absent.filter((slot) => !kept.has(slot))), ...test.absent.filter((slot) => kept.has(slot)).map((slot): FormFact => ({ fact: 'empty', slot }))];
+		}
 		if ('kinds' in test) return narrowed(path, test.slot, test.kinds, sets);
 		if ('literal' in test) return [{ fact: 'typed', slot: '$value', type: String(test.literal) }];
 		if ('spelled' in test) return [...requiring([test.spelled]), { fact: 'typed', slot: test.spelled, type: test.list === true ? `[${q(test.value)}]` : q(test.value) }];

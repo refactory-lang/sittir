@@ -119,21 +119,16 @@ export const VALUE = '$value';
 
 export const entryRoutes = (entry: Pick<ReadEntry, 'slots' | 'value'>): readonly SlotRoute[] => (entry.value === undefined ? entry.slots : [...entry.slots, entry.value]);
 
-const declaredArity = ({ model, vocabulary }: Pick<GrammarInput, 'model' | 'vocabulary'>, path: string, route: SlotRoute, beside: readonly SlotRoute[] = []): SlotRoute => {
+const declaredArity = ({ vocabulary }: Pick<GrammarInput, 'vocabulary'>, path: string, route: SlotRoute, beside: readonly SlotRoute[] = []): SlotRoute => {
 	const declared = vocabulary.slots(path).get(route.name);
 	if (declared === undefined) return route;
 	if (declared.arity !== 'either') return { ...route, list: declared.arity === 'list' };
 	const own = beside.filter((other) => other.name === route.name);
-	const listed = own.some((other) => fillBeside(route, other)) || (own.length > 0 && own.every((other) => holdsList(other) && emptiesWithin(model, other)));
+	const listed = own.some((other) => fillBeside(route, other)) || (own.length > 0 && own.every(holdsList));
 	return listed ? { ...route, readsAsList: true } : route;
 };
 
 const holdsList = (route: SlotRoute): boolean => (route.route === 'nested' ? route.multiple || holdsMany(route.slot) : route.route === 'slot' && holdsMany(route.slot));
-
-const emptiesWithin = (model: SlotModel, { path = [] }: SlotRoute): boolean => {
-	const [container, ...inner] = path.map(({ owner, slot }) => modelNode(model, owner)?.slots.find((held) => held.name === slot)?.required === true);
-	return container === true && inner.includes(false);
-};
 
 const fillBeside = (a: SlotRoute, b: SlotRoute): boolean => {
 	const [x, y] = [a.path ?? [], b.path ?? []];
