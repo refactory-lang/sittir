@@ -23,9 +23,12 @@ import {
 	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
+	isOwnConfigOrRefuse,
 	isWrapperConfig,
+	isWrapperConfigOrRefuse,
 	listStorage,
 	numberRefusal,
+	refuseUndeclaredKey,
 	restItems,
 	taggedContent
 } from '@sittir/common/utils';
@@ -5975,7 +5978,7 @@ export function coerceToInferredParameters(
 	currentHandle()?.admit?.(TSKindId.InferredParameters, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.InferredParameters))
 		return input[0] as unknown as ReturnType<typeof F.buildInferredParameters>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.InferredParameters))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.InferredParameters))
 		return (
 			coerceToInferredParameters as (...args: readonly unknown[]) => ReturnType<typeof F.buildInferredParameters>
 		)(...configArguments(input[0], 'elements'));
@@ -6194,7 +6197,7 @@ export function coerceToArgumentList(...input: T.ArgumentList.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.ArgumentList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArgumentList))
 		return input[0] as unknown as ReturnType<typeof F.buildArgumentList>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'expressions', TSKindId.ArgumentList))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'expressions', TSKindId.ArgumentList))
 		return (coerceToArgumentList as (...args: readonly unknown[]) => ReturnType<typeof F.buildArgumentList>)(
 			...configArguments(input[0], 'expressions')
 		);
@@ -6229,7 +6232,7 @@ export function coerceToTypeArguments(...input: T.TypeArguments.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.TypeArguments, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeArguments))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeArguments>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.TypeArguments))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.TypeArguments))
 		return (coerceToTypeArguments as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeArguments>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -6263,7 +6266,7 @@ export function coerceToDimensions(...input: T.Dimensions.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.Dimensions, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Dimensions))
 		return input[0] as unknown as ReturnType<typeof F.buildDimensions>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'dimensions', TSKindId.Dimensions))
+	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'dimensions', TSKindId.Dimensions))
 		return (coerceToDimensions as (...args: readonly unknown[]) => ReturnType<typeof F.buildDimensions>)(
 			...configArguments(input[0], 'dimensions')
 		);
@@ -6374,7 +6377,7 @@ export function coerceToRecordPatternBody(
 	currentHandle()?.admit?.(TSKindId.RecordPatternBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.RecordPatternBody))
 		return input[0] as unknown as ReturnType<typeof F.buildRecordPatternBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.RecordPatternBody))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.RecordPatternBody))
 		return (coerceToRecordPatternBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildRecordPatternBody>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -6429,7 +6432,7 @@ export function coerceToBlock<const A extends T.Block.LooseArgs>(
 
 export function coerceToBlock(...input: T.Block.LooseArgs): ReturnType<typeof F.buildBlock> {
 	currentHandle()?.admit?.(TSKindId.Block, input, undefined, true);
-	if (input.length === 1 && isWrapperConfig(input[0], 'statements', TSKindId.Block))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'statements', TSKindId.Block))
 		return (coerceToBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildBlock>)(
 			...configArguments(input[0], 'statements')
 		);
@@ -6873,7 +6876,7 @@ export function coerceToAnnotationArgumentList(
 	currentHandle()?.admit?.(TSKindId.AnnotationArgumentList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AnnotationArgumentList))
 		return input[0] as unknown as ReturnType<typeof F.buildAnnotationArgumentList>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.AnnotationArgumentList))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'contents', TSKindId.AnnotationArgumentList))
 		return (
 			coerceToAnnotationArgumentList as (
 				...args: readonly unknown[]
@@ -6969,7 +6972,7 @@ export function coerceToModuleBody(...input: T.ModuleBody.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.ModuleBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ModuleBody))
 		return input[0] as unknown as ReturnType<typeof F.buildModuleBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'moduleDirectives', TSKindId.ModuleBody))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'moduleDirectives', TSKindId.ModuleBody))
 		return (coerceToModuleBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildModuleBody>)(
 			...configArguments(input[0], 'moduleDirectives')
 		);
@@ -7186,7 +7189,7 @@ export function coerceToEnumBodyDeclarations(
 	currentHandle()?.admit?.(TSKindId.EnumBodyDeclarations, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.EnumBodyDeclarations))
 		return input[0] as unknown as ReturnType<typeof F.buildEnumBodyDeclarations>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'classBodyDeclarations', TSKindId.EnumBodyDeclarations))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'classBodyDeclarations', TSKindId.EnumBodyDeclarations))
 		return (
 			coerceToEnumBodyDeclarations as (...args: readonly unknown[]) => ReturnType<typeof F.buildEnumBodyDeclarations>
 		)(...configArguments(input[0], 'classBodyDeclarations'));
@@ -7258,7 +7261,7 @@ export function coerceToModifiers(...input: T.Modifiers.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.Modifiers, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Modifiers))
 		return input[0] as unknown as ReturnType<typeof F.buildModifiers>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.Modifiers))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.Modifiers))
 		return (coerceToModifiers as (...args: readonly unknown[]) => ReturnType<typeof F.buildModifiers>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -7274,7 +7277,7 @@ export function coerceToTypeParameters(...input: T.TypeParameters.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.TypeParameters, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeParameters))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeParameters>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'typeParameters', TSKindId.TypeParameters))
+	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'typeParameters', TSKindId.TypeParameters))
 		return (coerceToTypeParameters as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeParameters>)(
 			...configArguments(input[0], 'typeParameters')
 		);
@@ -7311,7 +7314,7 @@ export function coerceToTypeBound(...input: T.TypeBound.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.TypeBound, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeBound))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeBound>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.TypeBound))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'types', TSKindId.TypeBound))
 		return (coerceToTypeBound as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeBound>)(
 			...configArguments(input[0], 'types')
 		);
@@ -7375,7 +7378,7 @@ export function coerceToTypeList(...input: T.TypeList.LooseArgs): ReturnType<typ
 	currentHandle()?.admit?.(TSKindId.TypeList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeList))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeList>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.TypeList))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'types', TSKindId.TypeList))
 		return (coerceToTypeList as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeList>)(
 			...configArguments(input[0], 'types')
 		);
@@ -7419,7 +7422,7 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.ClassBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ClassBody))
 		return input[0] as unknown as ReturnType<typeof F.buildClassBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'classBodyDeclarations', TSKindId.ClassBody))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'classBodyDeclarations', TSKindId.ClassBody))
 		return (coerceToClassBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildClassBody>)(
 			...configArguments(input[0], 'classBodyDeclarations')
 		);
@@ -7503,7 +7506,7 @@ export function coerceToConstructorBody(
 	currentHandle()?.admit?.(TSKindId.ConstructorBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ConstructorBody))
 		return input[0] as unknown as ReturnType<typeof F.buildConstructorBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'statements', TSKindId.ConstructorBody))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'statements', TSKindId.ConstructorBody))
 		return (coerceToConstructorBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildConstructorBody>)(
 			...configArguments(input[0], 'statements')
 		);
@@ -7621,7 +7624,7 @@ export function coerceToAnnotationTypeBody(
 	currentHandle()?.admit?.(TSKindId.AnnotationTypeBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.AnnotationTypeBody))
 		return input[0] as unknown as ReturnType<typeof F.buildAnnotationTypeBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.AnnotationTypeBody))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.AnnotationTypeBody))
 		return (
 			coerceToAnnotationTypeBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildAnnotationTypeBody>
 		)(...configArguments(input[0], 'elements'));
@@ -7728,7 +7731,7 @@ export function coerceToInterfaceBody(...input: T.InterfaceBody.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.InterfaceBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.InterfaceBody))
 		return input[0] as unknown as ReturnType<typeof F.buildInterfaceBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.InterfaceBody))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.InterfaceBody))
 		return (coerceToInterfaceBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildInterfaceBody>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -7972,7 +7975,7 @@ export function coerceToThrows(...input: T.Throws.LooseArgs): ReturnType<typeof 
 	currentHandle()?.admit?.(TSKindId.Throws, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Throws))
 		return input[0] as unknown as ReturnType<typeof F.buildThrows>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.Throws))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'types', TSKindId.Throws))
 		return (coerceToThrows as (...args: readonly unknown[]) => ReturnType<typeof F.buildThrows>)(
 			...configArguments(input[0], 'types')
 		);
@@ -8197,6 +8200,7 @@ export function coerceToElementValues(...input: T.ElementValues.LooseArgs): Retu
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ElementValues) refuseUndeclaredKey(_strays, 'items', TSKindId.ElementValues);
 	}
 	const _elems = restItems(_rest);
 	return F.buildElementValues(options, ..._each(_elems, _resolve28, 'ElementValues.items'));
@@ -8271,6 +8275,7 @@ export function coerceToVariableInitializers(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.VariableInitializers) refuseUndeclaredKey(_strays, 'items', TSKindId.VariableInitializers);
 	}
 	const _elems = restItems(_rest);
 	return F.buildVariableInitializers(options, ..._each(_elems, _resolve35, 'VariableInitializers.items'));
@@ -8387,7 +8392,7 @@ export function coerceToFormalParametersElements(
 	currentHandle()?.admit?.(TSKindId.FormalParametersElements, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.FormalParametersElements))
 		return input[0] as unknown as ReturnType<typeof F.buildFormalParametersElements>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'items', TSKindId.FormalParametersElements))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'items', TSKindId.FormalParametersElements))
 		return (
 			coerceToFormalParametersElements as (
 				...args: readonly unknown[]
@@ -8405,7 +8410,7 @@ export function coerceToDimension(...input: T.Dimension.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.Dimension, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Dimension))
 		return input[0] as unknown as ReturnType<typeof F.buildDimension>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'attributes', TSKindId.Dimension))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'attributes', TSKindId.Dimension))
 		return (coerceToDimension as (...args: readonly unknown[]) => ReturnType<typeof F.buildDimension>)(
 			...configArguments(input[0], 'attributes')
 		);
@@ -8446,7 +8451,7 @@ export function coerceToIntersectionType(
 	currentHandle()?.admit?.(TSKindId.IntersectionType, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.IntersectionType))
 		return input[0] as unknown as ReturnType<typeof F.buildIntersectionType>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.IntersectionType))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'types', TSKindId.IntersectionType))
 		return (coerceToIntersectionType as (...args: readonly unknown[]) => ReturnType<typeof F.buildIntersectionType>)(
 			...configArguments(input[0], 'types')
 		);
@@ -8462,7 +8467,7 @@ export function coerceToUnionType(...input: T.UnionType.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.UnionType, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.UnionType))
 		return input[0] as unknown as ReturnType<typeof F.buildUnionType>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.UnionType))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'types', TSKindId.UnionType))
 		return (coerceToUnionType as (...args: readonly unknown[]) => ReturnType<typeof F.buildUnionType>)(
 			...configArguments(input[0], 'types')
 		);
@@ -9143,7 +9148,7 @@ export function coerceToForStatementExpressions(
 	currentHandle()?.admit?.(TSKindId.ForStatementExpressions, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ForStatementExpressions))
 		return input[0] as unknown as ReturnType<typeof F.buildForStatementExpressions>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'inits', TSKindId.ForStatementExpressions))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'inits', TSKindId.ForStatementExpressions))
 		return (
 			coerceToForStatementExpressions as (
 				...args: readonly unknown[]
@@ -9214,7 +9219,7 @@ export function coerceToStringLiteralLine(
 	currentHandle()?.admit?.(TSKindId.StringLiteralLine, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringLiteralLine))
 		return input[0] as unknown as ReturnType<typeof F.buildStringLiteralLine>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.StringLiteralLine))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.StringLiteralLine))
 		return (coerceToStringLiteralLine as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringLiteralLine>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -9355,7 +9360,7 @@ export function coerceToSwitchExpressionBlock(
 	currentHandle()?.admit?.(TSKindId.SwitchExpressionBlock, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchExpressionBlock))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchExpressionBlock>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.SwitchExpressionBlock))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'contents', TSKindId.SwitchExpressionBlock))
 		return (
 			coerceToSwitchExpressionBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildSwitchExpressionBlock>
 		)(...configArguments(input[0], 'contents'));
@@ -9373,7 +9378,7 @@ export function coerceToSwitchStatementBlock(
 	currentHandle()?.admit?.(TSKindId.SwitchStatementBlock, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchStatementBlock))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchStatementBlock>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.SwitchStatementBlock))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'contents', TSKindId.SwitchStatementBlock))
 		return (
 			coerceToSwitchStatementBlock as (...args: readonly unknown[]) => ReturnType<typeof F.buildSwitchStatementBlock>
 		)(...configArguments(input[0], 'contents'));

@@ -26,9 +26,11 @@ import {
 	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
+	isOwnConfigOrRefuse,
 	isWrapperConfig,
 	listStorage,
 	numberRefusal,
+	refuseUndeclaredKey,
 	restItems
 } from '@sittir/common/utils';
 import { refusedWords0, refusedWords1, refusedWords2 } from '../refused-words.js';
@@ -5540,7 +5542,7 @@ export function coerceToExpressionList(...input: T.ExpressionList.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.ExpressionList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExpressionList))
 		return input[0] as unknown as ReturnType<typeof F.buildExpressionList>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'expressions', TSKindId.ExpressionList))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'expressions', TSKindId.ExpressionList))
 		return (coerceToExpressionList as (...args: readonly unknown[]) => ReturnType<typeof F.buildExpressionList>)(
 			...configArguments(input[0], 'expressions')
 		);
@@ -5955,6 +5957,7 @@ export function coerceToStatementList(...input: T.StatementList.LooseArgs): Retu
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.StatementList) refuseUndeclaredKey(_strays, 'items', TSKindId.StatementList);
 	}
 	const _elems = restItems(_rest);
 	return F.buildStatementList(options, ..._each(_elems, _resolve9, 'StatementList.items'));
@@ -6402,7 +6405,7 @@ export function coerceToSelectStatement(
 	currentHandle()?.admit?.(TSKindId.SelectStatement, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SelectStatement))
 		return input[0] as unknown as ReturnType<typeof F.buildSelectStatement>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'cases', TSKindId.SelectStatement))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'cases', TSKindId.SelectStatement))
 		return (coerceToSelectStatement as (...args: readonly unknown[]) => ReturnType<typeof F.buildSelectStatement>)(
 			...configArguments(input[0], 'cases')
 		);
@@ -6862,7 +6865,7 @@ export function coerceToInterpretedStringLiteral(
 	currentHandle()?.admit?.(TSKindId.InterpretedStringLiteral, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.InterpretedStringLiteral))
 		return input[0] as unknown as ReturnType<typeof F.buildInterpretedStringLiteral>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.InterpretedStringLiteral))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.InterpretedStringLiteral))
 		return (
 			coerceToInterpretedStringLiteral as (
 				...args: readonly unknown[]
@@ -7048,6 +7051,7 @@ export function coerceToParameterListElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ParameterListElements) refuseUndeclaredKey(_strays, 'items', TSKindId.ParameterListElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildParameterListElements(
@@ -7142,6 +7146,7 @@ export function coerceToFieldDeclarations(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.FieldDeclarations) refuseUndeclaredKey(_strays, 'items', TSKindId.FieldDeclarations);
 	}
 	const _elems = restItems(_rest);
 	return F.buildFieldDeclarations(options, ..._each(_elems, _resolve_field_declaration, 'FieldDeclarations.items'));
@@ -7194,6 +7199,7 @@ export function coerceToInterfaceElems(...input: T.InterfaceElems.LooseArgs): Re
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.InterfaceElems) refuseUndeclaredKey(_strays, 'items', TSKindId.InterfaceElems);
 	}
 	const _elems = restItems(_rest);
 	return F.buildInterfaceElems(options, ..._each(_elems, _resolve23, 'InterfaceElems.items'));
@@ -7233,6 +7239,7 @@ export function coerceToArgumentListElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ArgumentListElements) refuseUndeclaredKey(_strays, 'items', TSKindId.ArgumentListElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildArgumentListElements(options, ..._each(_elems, _resolve24, 'ArgumentListElements.items'));
@@ -7268,6 +7275,7 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.Types) refuseUndeclaredKey(_strays, 'items', TSKindId.Types);
 	}
 	const _elems = restItems(_rest);
 	return F.buildTypes(options, ..._each(_elems, _resolve_type, 'Types.items'));
@@ -7307,6 +7315,7 @@ export function coerceToLiteralValueElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.LiteralValueElements) refuseUndeclaredKey(_strays, 'items', TSKindId.LiteralValueElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildLiteralValueElements(options, ..._each(_elems, _resolve25, 'LiteralValueElements.items'));
@@ -7396,6 +7405,7 @@ export function coerceToSourceFileStatements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.SourceFileStatements) refuseUndeclaredKey(_strays, 'items', TSKindId.SourceFileStatements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildSourceFileStatements(options, ..._each(_elems, _resolve26, 'SourceFileStatements.items'));
@@ -7480,6 +7490,7 @@ export function coerceToConstSpecs(...input: T.ConstSpecs.LooseArgs): ReturnType
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ConstSpecs) refuseUndeclaredKey(_strays, 'items', TSKindId.ConstSpecs);
 	}
 	const _elems = restItems(_rest);
 	return F.buildConstSpecs(options, ..._each(_elems, _resolve_const_spec, 'ConstSpecs.items'));
@@ -7526,6 +7537,7 @@ export function coerceToVarSpecs(...input: T.VarSpecs.LooseArgs): ReturnType<typ
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.VarSpecs) refuseUndeclaredKey(_strays, 'items', TSKindId.VarSpecs);
 	}
 	const _elems = restItems(_rest);
 	return F.buildVarSpecs(options, ..._each(_elems, _resolve_var_spec, 'VarSpecs.items'));
@@ -7605,6 +7617,7 @@ export function coerceToTypeSpecs(...input: T.TypeSpecs.LooseArgs): ReturnType<t
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.TypeSpecs) refuseUndeclaredKey(_strays, 'items', TSKindId.TypeSpecs);
 	}
 	const _elems = restItems(_rest);
 	return F.buildTypeSpecs(options, ..._each(_elems, _resolve27, 'TypeSpecs.items'));
@@ -7618,7 +7631,7 @@ export function coerceToIdentifierList(...input: T.IdentifierList.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.IdentifierList, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.IdentifierList))
 		return input[0] as unknown as ReturnType<typeof F.buildIdentifierList>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'identifiers', TSKindId.IdentifierList))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'identifiers', TSKindId.IdentifierList))
 		return (coerceToIdentifierList as (...args: readonly unknown[]) => ReturnType<typeof F.buildIdentifierList>)(
 			...configArguments(input[0], 'identifiers')
 		);
@@ -7839,7 +7852,7 @@ export function coerceToConstSpecImplicit(
 	currentHandle()?.admit?.(TSKindId.ConstSpecImplicit, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ConstSpecImplicit))
 		return input[0] as unknown as ReturnType<typeof F.buildConstSpecImplicit>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'names', TSKindId.ConstSpecImplicit))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'names', TSKindId.ConstSpecImplicit))
 		return (coerceToConstSpecImplicit as (...args: readonly unknown[]) => ReturnType<typeof F.buildConstSpecImplicit>)(
 			...configArguments(input[0], 'names')
 		);
@@ -9743,7 +9756,7 @@ export function coerceToTypeElemUnion(...input: T.TypeElemUnion.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.TypeElemUnion, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TypeElemUnion))
 		return input[0] as unknown as ReturnType<typeof F.buildTypeElemUnion>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.TypeElemUnion))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'types', TSKindId.TypeElemUnion))
 		return (coerceToTypeElemUnion as (...args: readonly unknown[]) => ReturnType<typeof F.buildTypeElemUnion>)(
 			...configArguments(input[0], 'types')
 		);

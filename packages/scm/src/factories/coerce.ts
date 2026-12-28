@@ -12,7 +12,9 @@ import {
 	isItemConfig,
 	isNodeOfKind,
 	isNodeValue,
+	isOwnConfigOrRefuse,
 	isWrapperConfig,
+	isWrapperConfigOrRefuse,
 	restItems
 } from '@sittir/common/utils';
 function _refuse(v: unknown, where: string, takes: string): never {
@@ -645,7 +647,7 @@ export function coerceToProgram(...input: T.Program.LooseArgs): ReturnType<typeo
 	currentHandle()?.admit?.(TSKindId.Program, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Program))
 		return input[0] as unknown as ReturnType<typeof F.buildProgram>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'definitions', TSKindId.Program))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'definitions', TSKindId.Program))
 		return (coerceToProgram as (...args: readonly unknown[]) => ReturnType<typeof F.buildProgram>)(
 			...configArguments(input[0], 'definitions')
 		);
@@ -785,7 +787,7 @@ export function coerceToStringContent(...input: T.StringContent.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.StringContent, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringContent))
 		return input[0] as unknown as ReturnType<typeof F.buildStringContent>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'contents', TSKindId.StringContent))
+	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'contents', TSKindId.StringContent))
 		return (coerceToStringContent as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringContent>)(
 			...configArguments(input[0], 'contents')
 		);
@@ -815,7 +817,7 @@ export function coerceToParameters(...input: T.Parameters.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.Parameters, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Parameters))
 		return input[0] as unknown as ReturnType<typeof F.buildParameters>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.Parameters))
+	if (input.length === 1 && isOwnConfigOrRefuse(input[0], 'elements', TSKindId.Parameters))
 		return (coerceToParameters as (...args: readonly unknown[]) => ReturnType<typeof F.buildParameters>)(
 			...configArguments(input[0], 'elements')
 		);

@@ -1,6 +1,6 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
-import { calleeOf, GRAMMARS, outcomeOf, type Builder } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, outcomeOf, type Builder, type Root } from './typed-calls.ts';
 
 const PAIRS = [
 	['a text', 'zqz', 'qzq'],
@@ -8,10 +8,22 @@ const PAIRS = [
 	['an array', ['zqz'], ['qzq']]
 ] as const;
 
-/** Builders that throw for an undeclared key without naming it: C#'s nested designations read the config as an item of themselves without end, and rust's raw string misses its opening text first. */
-const KEY_NOT_NAMED: Readonly<Record<string, readonly string[]>> = {
-	csharp: ['parenthesizedVariableDesignation', 'tuplePattern', 'varPattern', 'variableDesignation'],
-	rust: ['rawStringLiteral']
+/** Builders that throw for an undeclared key without naming it: rust's raw string misses its opening text first. */
+const KEY_NOT_NAMED: Readonly<Record<string, readonly string[]>> = { rust: ['rawStringLiteral'] };
+
+/** The keys a builder fills from other keys of its config, each with a config it builds without the key and a source that holds the kind. */
+const FILLED_KEYS = {
+	python: { string: [{ prefix: 'r' }, ['stringStart', 'stringEnd'], "x = rb'''a'''\n"] },
+	rust: { rawStringLiteral: [{ prefix: 'r', stringContent: 'a' }, ['rawStringLiteralStart', 'rawStringLiteralEnd'], 'const X: &str = r#"a"#;\n'] }
+} as const;
+
+const saidBy = (call: () => unknown): string => {
+	try {
+		call();
+	} catch (error) {
+		return (error as Error).message;
+	}
+	return '';
 };
 
 describe.each([...GRAMMARS, 'regex'] as const)('a builder given a value that is no config (%s)', (grammar) => {
@@ -43,14 +55,47 @@ describe.each([...GRAMMARS, 'regex'] as const)('a builder given a value that is 
 		for (const name of new Set(Object.keys(engine.kinds as unknown as Record<string, number>).map(calleeOf))) {
 			const build = builders[name];
 			if (typeof build !== 'function') continue;
-			let said = '';
-			try {
-				engine.render(build({ zqz: 1 }) as never);
-			} catch (error) {
-				said = (error as Error).message;
-			}
-			if (!said.includes('zqz')) unnamed.push(name);
+			if (!saidBy(() => engine.render(build({ zqz: 1 }) as never)).includes('zqz')) unnamed.push(name);
 		}
 		expect(unnamed.sort()).toEqual(KEY_NOT_NAMED[grammar] ?? []);
+	}, 120_000);
+
+	it.each([undefined, 'runtime'] as const)('never hands a config with such a key back to itself, tagged with its own kind or not (structure check %s)', async (verifyStructure) => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		using engine = await createEngine(lang, verifyStructure === undefined ? {} : { verifyStructure });
+		const builders = engine.build as unknown as Record<string, Builder | undefined>;
+		const endless: string[] = [];
+		let tried = 0;
+		for (const [kind, id] of Object.entries(engine.kinds as unknown as Record<string, number>)) {
+			const build = builders[calleeOf(kind)] as ((...args: readonly unknown[]) => unknown) | undefined;
+			if (typeof build !== 'function') continue;
+			for (const config of [{ zqz: 1 }, { $type: id, zqz: 1 }])
+				for (const args of [[config], [[config]], ['x', config]]) {
+					tried++;
+					if (saidBy(() => build(...args)).includes('call stack')) endless.push(`${kind}: ${JSON.stringify(args)}`);
+				}
+		}
+		expect(tried).toBeGreaterThan(0);
+		expect(endless).toEqual([]);
+	}, 120_000);
+});
+
+describe.each(Object.entries(FILLED_KEYS))('a key a builder fills from others (%s)', (grammar, filled) => {
+	it.each(['object', 'arena'] as const)('is refused by name where the structure is checked, and may be given as undefined (%s storage)', async (nodeStorage) => {
+		const lang = (await import(`../../../${grammar}/src/index.ts`)).default;
+		using engine = await createEngine(lang, { nodeStorage, verifyStructure: 'runtime' });
+		const builders = engine.build as unknown as Record<string, Builder>;
+		for (const [name, [config, keys, source]] of Object.entries(filled) as [string, readonly [object, readonly string[], string]][]) {
+			const root = engine.parse(source) as unknown as Root;
+			const kind = Object.entries(engine.kinds as unknown as Record<string, number>).find(([held]) => calleeOf(held) === name)![1];
+			const parsed = [...root.$query().$descendants].find((node) => node.$type === kind) as unknown as Readonly<Record<string, () => unknown>>;
+			for (const key of keys) {
+				const build = builders[name]!;
+				const written = outcomeOf(() => engine.render(build(config) as never));
+				expect(written.startsWith('throws')).toBe(false);
+				expect(outcomeOf(() => engine.render(build({ ...config, [key]: undefined }) as never))).toBe(written);
+				for (const given of [3, parsed[key]!()]) expect(saidBy(() => build({ ...config, [key]: given }))).toContain(`undeclared config key '${key}'`);
+			}
+		}
 	}, 120_000);
 });

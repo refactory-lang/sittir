@@ -87,7 +87,7 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 	it('names the child kind when a wrapper position holds a config that is the child own', async () => {
 		const ts = await engine;
 		expect(() => (ts.build as unknown as Build)['tryStatement']!({ body: ts.build.statementBlock(), finalizer: { bogus: 1 } })).toThrow(
-			'StatementBlock.statements: takes statement, not {"bogus":1}'
+			"statement_block: undeclared config key 'bogus'; it takes 'statements'"
 		);
 	});
 
@@ -126,7 +126,7 @@ describe.each(['object', 'arena'] as const)('runtime structure check refuses unk
 	it('reads a lone object whose keys are not all options as a loose child, and names its stray key', async () => {
 		const ts = await engine;
 		expect(() => (ts.build as unknown as Build)['statementBlock']!({ terminatr: ts.kinds.AutomaticSemicolon })).toThrow(
-			/^StatementBlock\.statements: takes statement, not \{"terminatr":\d+\}$/
+			"statement_block: undeclared config key 'terminatr'; it takes 'statements'"
 		);
 	});
 });

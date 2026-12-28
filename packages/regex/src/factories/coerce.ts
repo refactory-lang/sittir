@@ -12,6 +12,7 @@ import {
 	isNodeOfKind,
 	isNodeValue,
 	isWrapperConfig,
+	isWrapperConfigOrRefuse,
 	numberRefusal,
 	restItems
 } from '@sittir/common/utils';
@@ -973,7 +974,7 @@ export function coerceToAlternation(...input: T.Alternation.LooseArgs): ReturnTy
 	currentHandle()?.admit?.(TSKindId.Alternation, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Alternation))
 		return input[0] as unknown as ReturnType<typeof F.buildAlternation>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'terms', TSKindId.Alternation))
+	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'terms', TSKindId.Alternation))
 		return (coerceToAlternation as (...args: readonly unknown[]) => ReturnType<typeof F.buildAlternation>)(
 			...configArguments(input[0], 'terms')
 		);
@@ -989,7 +990,7 @@ export function coerceToTerm(...input: T.Term.LooseArgs): ReturnType<typeof F.bu
 	currentHandle()?.admit?.(TSKindId.Term, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Term))
 		return input[0] as unknown as ReturnType<typeof F.buildTerm>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'termGroups', TSKindId.Term))
+	if (input.length === 1 && isWrapperConfigOrRefuse(input[0], 'termGroups', TSKindId.Term))
 		return (coerceToTerm as (...args: readonly unknown[]) => ReturnType<typeof F.buildTerm>)(
 			...configArguments(input[0], 'termGroups')
 		);
