@@ -1152,7 +1152,6 @@ export interface CsharpFeatures
 		Exceptions,
 		ExplicitInterfaceImplementations,
 		ExplicitOverrides,
-		ExplicitReceivers,
 		ExpressionBodiedMembers,
 		FieldAttributes,
 		FieldDeclaratorLists,

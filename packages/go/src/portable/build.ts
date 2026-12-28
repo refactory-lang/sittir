@@ -5354,13 +5354,16 @@ type type_expression_parenthesized$Slots = {
 	readonly type: type_expression_parenthesized$168_type$Item;
 };
 type type_expression_reference$Slots = {
-	readonly type: type_expression_reference$172_type$Item;
+	readonly type: type_expression_reference$172_type$Item | type_expression_reference$172_type$kind$Item;
 };
 type type_expression_reference$303$Slots = {
 	readonly type: type_expression_reference$303_type$Item;
 };
 type type_expression_reference$303_172$Slots = {
-	readonly type: type_expression_reference$172_type$Item | type_expression_reference$303_type$Item;
+	readonly type:
+		| type_expression_reference$172_type$Item
+		| type_expression_reference$172_type$kind$Item
+		| type_expression_reference$303_type$Item;
 };
 type type_expression_unary_underlying$Slots = {
 	readonly type: type_expression_unary_underlying$177_type$Item;
@@ -16515,7 +16518,16 @@ const declaration_member_field$280_type$kind = (value: declaration_member_field$
 			return 168;
 		case 'reference':
 		case 'type.expression.reference':
-			return 172;
+			if (
+				(value.type === undefined ||
+					[
+						1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 169, 170, 172, 173, 175, 176, 177,
+						180, 183, 184, 185, 238, 269, 274, 275, 276
+					].includes(type_expression_reference$172_type$kind(value.type) ?? -1)) &&
+				value.type !== undefined
+			)
+				return 172;
+			return undefined;
 		case 'underlying':
 		case 'type.expression.unary.underlying':
 			return 177;
@@ -21775,7 +21787,16 @@ const declaration_parameter$297_type$kind = (
 			return 170;
 		case 'reference':
 		case 'type.expression.reference':
-			return 172;
+			if (
+				(value.type === undefined ||
+					[
+						1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 169, 170, 172, 173, 175, 176, 177,
+						180, 183, 184, 185, 238, 269, 274, 275, 276
+					].includes(type_expression_reference$172_type$kind(value.type) ?? -1)) &&
+				value.type !== undefined
+			)
+				return 172;
+			return undefined;
 		case 'underlying':
 		case 'type.expression.unary.underlying':
 			return 177;
@@ -77739,6 +77760,112 @@ const type_expression_reference$172_type = (value: type_expression_reference$303
 			return type_expression_unary_underlying$177(value);
 		default:
 			return unbuilt('type.expression.reference.type', value);
+	}
+};
+type type_expression_reference$172_type$kind$Item = _I7;
+const type_expression_reference$172_type$kind = (
+	value: type_expression_reference$303_172$Slots['type']
+): number | undefined => {
+	if (typeof value === 'string') {
+		switch (value) {
+			case 'bool':
+				return 15;
+			case 'float32':
+				return 28;
+			case 'float64':
+				return 29;
+			case 'int':
+				return 17;
+			case 'int16':
+				return 19;
+			case 'int32':
+				return 20;
+			case 'int64':
+				return 21;
+			case 'int8':
+				return 18;
+			case 'rune':
+				return 30;
+			case 'string':
+				return 16;
+			case 'uint':
+				return 22;
+			case 'uint16':
+				return 24;
+			case 'uint32':
+				return 25;
+			case 'uint64':
+				return 26;
+			case 'uint8':
+				return 23;
+			case 'uintptr':
+				return 27;
+			default:
+				if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+				return b.identifier(value).$type;
+		}
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'identifier':
+			return 1;
+		case 'qualified':
+		case 'identifier.qualified':
+			return 238;
+		case 'channel':
+		case 'type.channel':
+			return 274;
+		case 'receive_only':
+		case 'type.channel.receive_only':
+			return 276;
+		case 'send_only':
+		case 'type.channel.send_only':
+			return 275;
+		case 'interface':
+		case 'type.declaration.interface':
+			return 180;
+		case 'list':
+		case 'type.expression.collection.list':
+			return 175;
+		case 'sized':
+		case 'type.expression.collection.list.sized':
+			return 173;
+		case 'map':
+		case 'type.expression.collection.map':
+			return 183;
+		case 'object':
+		case 'type.expression.collection.object':
+			return 176;
+		case 'function':
+		case 'type.expression.function':
+			return 185;
+		case 'instantiation':
+		case 'type.expression.instantiation':
+			return 170;
+		case 'parenthesized':
+		case 'type.expression.parenthesized':
+			return 168;
+		case 'reference':
+		case 'type.expression.reference':
+			if (
+				(value.type === undefined ||
+					[
+						1, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 168, 169, 170, 172, 173, 175, 176, 177,
+						180, 183, 184, 185, 238, 269, 274, 275, 276
+					].includes(type_expression_reference$172_type$kind(value.type) ?? -1)) &&
+				value.type !== undefined
+			)
+				return 172;
+			return undefined;
+		case 'underlying':
+		case 'type.expression.unary.underlying':
+			return 177;
+		default:
+			return undefined;
 	}
 };
 type type_expression_reference$303_type$Item = _I45;

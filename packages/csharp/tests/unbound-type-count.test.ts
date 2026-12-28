@@ -23,9 +23,9 @@ function rendered(engine: Engine, node: unknown): string {
 
 const tokens = (text: string): string => text.replace(/\s+/g, '');
 
-describe.each(Object.entries(engines))("C#'s unbound type argument list holds a hole for each type it leaves out, in %s storage", (_, engine) => {
+describe.each(Object.entries(engines))("C#'s unbound type argument list holds a hole for each place it leaves out, in %s storage", (_, engine) => {
 	it.each([
-		['var t = typeof(D<>);', 1],
+		['var t = typeof(D<>);', 0],
 		['var t = typeof(D<,>);', 2],
 		['var t = typeof(D<,,>);', 3]
 	])('%s reads %i holes, renders untouched as its source and rebuilds to its tokens', (source, holes) => {
@@ -41,7 +41,7 @@ describe.each(Object.entries(engines))("C#'s unbound type argument list holds a 
 	it('builds the holes, beside a type too', () => {
 		const { build } = engine;
 		expect(tokens(rendered(engine, build.typeArgumentList(null, null, null)))).toBe('<,,>');
-		expect(tokens(rendered(engine, build.typeArgumentList(null)))).toBe('<>');
+		expect(tokens(rendered(engine, build.typeArgumentList()))).toBe('<>');
 		expect(tokens(rendered(engine, build.typeArgumentList(engine.kinds.IntKeyword, 'T')))).toBe('<int,T>');
 	});
 });

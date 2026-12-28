@@ -2288,6 +2288,92 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "conflict between subpattern_arm, _argument_name on 'alias' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "subpattern_arm",
+          "_argument_name"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "subpattern_arm"
+        ],
+        [
+          "_argument_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'is'",
+          "'('",
+          "_identifier",
+          "':'"
+        ],
+        "lookahead": "'alias'",
+        "interpretations": [
+          "subpattern_arm",
+          "_argument_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
+    "message": "conflict between subpattern_arm, _simple_name_expression, _argument_name on ':' resolved by AddConflict (default)",
+    "canProceed": true,
+    "details": {
+      "resolution": {
+        "kind": "AddConflict",
+        "symbols": [
+          "subpattern_arm",
+          "_simple_name_expression",
+          "_argument_name"
+        ]
+      },
+      "step": "default",
+      "sourceChains": [
+        [
+          "subpattern_arm"
+        ],
+        [
+          "_simple_name_expression",
+          "_primary_expression",
+          "_unary_operand"
+        ],
+        [
+          "_argument_name"
+        ]
+      ],
+      "conflict": {
+        "symbolSequence": [
+          "expression",
+          "'is'",
+          "'('",
+          "_identifier"
+        ],
+        "lookahead": "':'",
+        "interpretations": [
+          "subpattern_arm",
+          "_simple_name_expression",
+          "_argument_name"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-resolution",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "conflict between subpattern_arm, _simple_name_expression on ':' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -2301,8 +2387,7 @@
       "step": "default",
       "sourceChains": [
         [
-          "subpattern_arm",
-          "subpattern"
+          "subpattern_arm"
         ],
         [
           "_simple_name_expression",
@@ -3572,13 +3657,13 @@
     "severity": "info",
     "grammar": "c_sharp",
     "ownerKind": "type_pattern",
-    "message": "the authored 'type_pattern' changes its dynamic precedence from [] upstream to [-1]",
+    "message": "the authored 'type_pattern' changes its dynamic precedence from [] upstream to [-2]",
     "canProceed": true,
     "details": {
       "rule": "type_pattern",
       "upstream": [],
       "landed": [
-        -1
+        -2
       ],
       "landedIn": [
         "type_pattern"
@@ -3691,31 +3776,7 @@
     "code": "accessor-class-clash",
     "severity": "warning",
     "canProceed": true,
-    "message": "accessor 'target' holds choice (global_attribute, attribute_list, preproc_nullable); single (foreach_statement, from_clause, join_clause, query_continuation); rename the choice side, or name the slot for what it holds",
-    "details": {
-      "name": "target",
-      "classes": {
-        "choice": [
-          "global_attribute",
-          "attribute_list",
-          "preproc_nullable"
-        ],
-        "single": [
-          "foreach_statement",
-          "from_clause",
-          "join_clause",
-          "query_continuation"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "accessor-class-clash",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "accessor 'name' holds single (namespace_declaration, file_scoped_namespace_declaration, class_declaration, struct_declaration, enum_member_declaration, interface_declaration, delegate_declaration, type_parameter, constructor_declaration, destructor_declaration, method_declaration, event_declaration, property_declaration, explicit_interface_specifier, parameter, parameter_array, using_variable_declarator, alias_qualified_name, qualified_name, tuple_element, catch_declaration, local_function_statement, list_pattern, let_clause, member_binding_expression, declaration_expression, with_initializer, foreach_variable_declaration, enum_declaration_with_body, enum_declaration_without_body, record_declaration_class, record_declaration_struct, using_directive_alias); choice (accessor_declaration); rename the choice side, or name the slot for what it holds",
+    "message": "accessor 'name' holds single (namespace_declaration, file_scoped_namespace_declaration, class_declaration, struct_declaration, enum_member_declaration, interface_declaration, delegate_declaration, type_parameter, constructor_declaration, destructor_declaration, method_declaration, event_declaration, property_declaration, explicit_interface_specifier, parameter, parameter_array, using_variable_declarator, alias_qualified_name, qualified_name, tuple_element, catch_declaration, local_function_statement, list_pattern, let_clause, member_binding_expression, declaration_expression, with_initializer, foreach_variable_declaration, using_directive_alias, enum_declaration_with_body, enum_declaration_without_body, record_declaration_class, record_declaration_struct); choice (accessor_declaration); rename the choice side, or name the slot for what it holds",
     "details": {
       "name": "name",
       "classes": {
@@ -3748,11 +3809,11 @@
           "declaration_expression",
           "with_initializer",
           "foreach_variable_declaration",
+          "using_directive_alias",
           "enum_declaration_with_body",
           "enum_declaration_without_body",
           "record_declaration_class",
-          "record_declaration_struct",
-          "using_directive_alias"
+          "record_declaration_struct"
         ],
         "choice": [
           "accessor_declaration"
@@ -3788,6 +3849,48 @@
         ],
         "list": [
           "function_pointer_type"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "csharp",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'target' holds single (foreach_statement, from_clause, join_clause, query_continuation); choice (preproc_nullable, list_attribute); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "target",
+      "classes": {
+        "single": [
+          "foreach_statement",
+          "from_clause",
+          "join_clause",
+          "query_continuation"
+        ],
+        "choice": [
+          "preproc_nullable",
+          "list_attribute"
+        ]
+      }
+    }
+  },
+  {
+    "scope": "grammar",
+    "grammar": "csharp",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'trailingComma' holds choice (attribute_list_plain); boolean (list_attribute); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "trailingComma",
+      "classes": {
+        "choice": [
+          "attribute_list_plain"
+        ],
+        "boolean": [
+          "list_attribute"
         ]
       }
     }
@@ -4163,826 +4266,6 @@
   {
     "scope": "grammar",
     "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "attribute_argument_list",
-    "slotName": "attribute_argument",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in attribute_argument_list's slot attribute_argument"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "enum_member_declaration",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in enum_member_declaration's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "parameter",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in parameter's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "argument_list",
-    "slotName": "argument",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in argument_list's slot argument"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "arrow_expression_clause",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in arrow_expression_clause's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "variable_declarator",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in variable_declarator's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "using_variable_declarator",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in using_variable_declarator's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "array_rank_specifier",
-    "slotName": "expressions",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in array_rank_specifier's slot expressions"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "do_statement",
-    "slotName": "condition",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in do_statement's slot condition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "for_statement",
-    "slotName": "condition",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in for_statement's slot condition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "for_statement",
-    "slotName": "increments",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in for_statement's slot increments"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "return_statement",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in return_statement's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "lock_statement",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in lock_statement's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "throw_statement",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in throw_statement's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "catch_filter_clause",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in catch_filter_clause's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "using_statement",
-    "slotName": "resources",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in using_statement's slot resources"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "foreach_statement",
-    "slotName": "target",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in foreach_statement's slot target"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "foreach_statement",
-    "slotName": "iterable",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in foreach_statement's slot iterable"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "if_statement",
-    "slotName": "condition",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in if_statement's slot condition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "while_statement",
-    "slotName": "condition",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in while_statement's slot condition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "constant_pattern",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in constant_pattern's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "relational_pattern",
-    "slotName": "right",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in relational_pattern's slot right"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "assignment_expression",
-    "slotName": "left",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in assignment_expression's slot left"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "assignment_expression",
-    "slotName": "right",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in assignment_expression's slot right"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "binary_expression",
-    "slotName": "left",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in binary_expression's slot left"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "binary_expression",
-    "slotName": "right",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in binary_expression's slot right"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "from_clause",
-    "slotName": "iterable",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in from_clause's slot iterable"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "join_clause",
-    "slotName": "iterable",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in join_clause's slot iterable"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "join_clause",
-    "slotName": "left",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in join_clause's slot left"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "join_clause",
-    "slotName": "right",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in join_clause's slot right"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "let_clause",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in let_clause's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "where_clause",
-    "slotName": "condition",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in where_clause's slot condition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "group_clause",
-    "slotName": "body",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in group_clause's slot body"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "group_clause",
-    "slotName": "key",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in group_clause's slot key"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "select_clause",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in select_clause's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "conditional_expression",
-    "slotName": "condition",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in conditional_expression's slot condition"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "conditional_expression",
-    "slotName": "consequence",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in conditional_expression's slot consequence"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "conditional_expression",
-    "slotName": "alternative",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in conditional_expression's slot alternative"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "as_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in as_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "is_expression",
-    "slotName": "left",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in is_expression's slot left"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "is_pattern_expression",
-    "slotName": "left",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in is_pattern_expression's slot left"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "cast_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in cast_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "checked_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in checked_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "switch_expression",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in switch_expression's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "switch_expression_arm",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in switch_expression_arm's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "when_clause",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in when_clause's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "await_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in await_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "throw_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in throw_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "interpolation",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in interpolation's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "interpolation_alignment_clause",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in interpolation_alignment_clause's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "parenthesized_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in parenthesized_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "lambda_expression",
-    "slotName": "body",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in lambda_expression's slot body"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "expression_element",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in expression_element's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "spread_element",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in spread_element's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "with_expression",
-    "slotName": "object",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in with_expression's slot object"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "with_initializer",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in with_initializer's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "makeref_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in makeref_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "ref_expression",
-    "slotName": "argument",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in ref_expression's slot argument"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "reftype_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in reftype_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "refvalue_expression",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in refvalue_expression's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "range_expression",
-    "slotName": "start",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in range_expression's slot start"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "tuple_expression",
-    "slotName": "elements",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in tuple_expression's slot elements"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "preproc_if_in_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in preproc_if_in_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "preproc_else_in_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in preproc_else_in_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "preproc_elif_in_expression",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in preproc_elif_in_expression's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "arguments",
-    "slotName": "item",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in arguments's slot item"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "anonymous_object_member_declarators",
-    "slotName": "item",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in anonymous_object_member_declarators's slot item"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "expressions",
-    "slotName": "item",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in expressions's slot item"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "property_declaration_arm",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in property_declaration_arm's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "subpattern_arm",
-    "slotName": "member",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in subpattern_arm's slot member"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "anonymous_object_member_declarator_arm",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in anonymous_object_member_declarator_arm's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "named_argument",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in named_argument's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "reference_argument",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in reference_argument's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "named_attribute_argument",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in named_attribute_argument's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "positional_attribute_argument",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in positional_attribute_argument's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "ordering",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in ordering's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "switch_statement_parenthesized",
-    "slotName": "value",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in switch_statement_parenthesized's slot value"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "prefix_unary_expression_operator",
-    "slotName": "argument",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in prefix_unary_expression_operator's slot argument"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "prefix_unary_expression_update",
-    "slotName": "argument",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in prefix_unary_expression_update's slot argument"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "prefix_unary_expression_reference",
-    "slotName": "argument",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in prefix_unary_expression_reference's slot argument"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "yield_statement_return",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in yield_statement_return's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-pick-undecided",
-    "severity": "warning",
-    "canProceed": true,
-    "ownerKind": "goto_statement_case",
-    "slotName": "expression",
-    "message": "expression.binary.membership.instanceof: nothing picks among is_expression, is_pattern_expression in goto_statement_case's slot expression"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
     "code": "portable-kind-unclaimed",
     "severity": "error",
     "canProceed": false,
@@ -4998,7 +4281,7 @@
     "canProceed": false,
     "ownerKind": "preproc_if_in_attribute_list",
     "slotName": "attributes",
-    "message": "declaration.constant.attributes: preproc_if_in_attribute_list is seated here and at 315 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "declaration.constant.attributes: preproc_if_in_attribute_list is seated here and at 340 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -5018,7 +4301,7 @@
     "canProceed": false,
     "ownerKind": "preproc_if_in_expression",
     "slotName": "value",
-    "message": "argument.input.value: preproc_if_in_expression is seated here and at 319 other routes, and no claim or container reads it, so a read of it carries the node"
+    "message": "argument.input.value: preproc_if_in_expression is seated here and at 344 other routes, and no claim or container reads it, so a read of it carries the node"
   },
   {
     "scope": "grammar",
@@ -5028,38 +4311,6 @@
     "canProceed": false,
     "ownerKind": "preproc_if_in_top_level",
     "slotName": "statements",
-    "message": "clause.case.switch.statements: preproc_if_in_top_level is seated here and at 99 other routes, and no claim or container reads it, so a read of it carries the node"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "declaration.import.specifier: arm 577 mounts into its holder"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.expression.binary.logical.and: patterns has more than one route"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "pattern.expression.binary.logical.or: patterns has more than one route"
-  },
-  {
-    "scope": "grammar",
-    "grammar": "csharp",
-    "code": "portable-emit-unfit-slot",
-    "severity": "warning",
-    "canProceed": true,
-    "message": "statement.import: arm 260 merges into usingDirective.alias beside other forms, presets or modifiers"
+    "message": "clause.case.switch.statements: preproc_if_in_top_level is seated here and at 124 other routes, and no claim or container reads it, so a read of it carries the node"
   }
 ]

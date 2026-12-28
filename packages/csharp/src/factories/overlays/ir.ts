@@ -9,11 +9,9 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly compilationUnit: Builders['buildCompilationUnit'];
 	readonly globalStatement: Overlay.Routes<Builders>['globalStatement'];
 	readonly externAliasDirective: Builders['buildExternAliasDirective'];
-	readonly usingDirective: Overlay.Routes<Builders>['usingDirective'];
-	readonly globalAttribute: Builders['buildGlobalAttribute'];
+	readonly usingDirective: Builders['buildUsingDirective'];
 	readonly attribute: Builders['buildAttribute'];
 	readonly attributeArgumentList: Builders['buildAttributeArgumentList'];
-	readonly attributeList: Builders['buildAttributeList'];
 	readonly namespaceDeclaration: Builders['buildNamespaceDeclaration'];
 	readonly fileScopedNamespaceDeclaration: Builders['buildFileScopedNamespaceDeclaration'];
 	readonly classDeclaration: Builders['buildClassDeclaration'];
@@ -124,7 +122,6 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly conditionalExpression: Builders['buildConditionalExpression'];
 	readonly asExpression: Builders['buildAsExpression'];
 	readonly isExpression: Builders['buildIsExpression'];
-	readonly isPatternExpression: Builders['buildIsPatternExpression'];
 	readonly castExpression: Builders['buildCastExpression'];
 	readonly checkedExpression: Overlay.Routes<Builders>['checkedExpression'];
 	readonly invocationExpression: Overlay.Routes<Builders>['invocationExpression'];
@@ -215,6 +212,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly modifiers: Builders['buildModifiers'];
 	readonly queryContinuation: Builders['buildQueryContinuation'];
 	readonly foreachVariableDeclaration: Builders['buildForeachVariableDeclaration'];
+	readonly usingDirectiveAlias: Builders['buildUsingDirectiveAlias'];
 	readonly usingDirectiveNamespace: Builders['buildUsingDirectiveNamespace'];
 	readonly ordering: Overlay.Routes<Builders>['ordering'];
 	readonly switchStatementParenthesized: Builders['buildSwitchStatementParenthesized'];
@@ -236,6 +234,7 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly prefixUnaryExpressionOperator: Overlay.Routes<Builders>['prefixUnaryExpressionOperator'];
 	readonly prefixUnaryExpressionUpdate: Overlay.Routes<Builders>['prefixUnaryExpressionUpdate'];
 	readonly prefixUnaryExpressionReference: Builders['buildPrefixUnaryExpressionReference'];
+	readonly attributeListPlain: Builders['buildAttributeListPlain'];
 	readonly yieldStatementReturn: Builders['buildYieldStatementReturn'];
 	readonly verbatimStringLiteralText: Builders['buildVerbatimStringLiteralText'];
 	readonly verbatimStringLiteralBytes: Builders['buildVerbatimStringLiteralBytes'];
@@ -252,7 +251,10 @@ export interface Ir<Builders extends AnyBuilders> {
 	readonly gotoStatementCase: Builders['buildGotoStatementCase'];
 	readonly interpolationVerbatimStart: Builders['buildInterpolationVerbatimStart'];
 	readonly interpolationRawStart: Builders['buildInterpolationRawStart'];
+	readonly listAttribute: Builders['buildListAttribute'];
 	readonly elementBindingExpression: Builders['buildElementBindingExpression'];
+	readonly interpolationQuote: Builders['buildInterpolationQuote'];
+	readonly attributeList: Overlay.Routes<Builders>['attributeList'];
 	readonly enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'];
 	readonly recordDeclaration: Overlay.Routes<Builders>['recordDeclaration'];
 	readonly declarationListBody: Overlay.Routes<Builders>['declarationListBody'];
@@ -341,13 +343,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			checked: checkedStatement$checked,
 			unchecked: checkedStatement$unchecked
 		} as const)
-	);
-	const usingDirective$alias: Overlay.Routes<Builders>['usingDirective$alias'] = K.usingDirective$alias(
-		$at('buildUsingDirective'),
-		$at('buildUsingDirectiveAlias')
-	);
-	const usingDirective: Overlay.Routes<Builders>['usingDirective'] = Object.freeze(
-		Object.assign(delegate($at('buildUsingDirective')), { alias: usingDirective$alias } as const)
 	);
 	const conversionOperatorDeclaration$implicit: Overlay.Routes<Builders>['conversionOperatorDeclaration$implicit'] =
 		K.conversionOperatorDeclaration$implicit(
@@ -508,13 +503,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			identifier: recursivePattern$identifier
 		} as const)
 	);
-	const subpattern$arm: Overlay.Routes<Builders>['subpattern$arm'] = K.subpattern$arm(
-		$at('buildSubpattern'),
-		$at('buildSubpatternArm')
-	);
-	const subpattern: Overlay.Routes<Builders>['subpattern'] = Object.freeze(
-		Object.assign(delegate($at('buildSubpattern')), { arm: subpattern$arm } as const)
-	);
+	const subpattern: Overlay.Routes<Builders>['subpattern'] = $at('subpattern$seated');
 	const declarationPattern$discard: Overlay.Routes<Builders>['declarationPattern$discard'] =
 		K.declarationPattern$discard(
 			$at('buildDeclarationPattern'),
@@ -1144,6 +1133,19 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			type: switchSectionCase$type
 		} as const)
 	);
+	const attributeList: Overlay.Routes<Builders>['attributeList'] = Object.freeze(
+		Object.assign(
+			choiceBuilder($at('buildAttributeListPlain'), $loose, (kind: number) => {
+				switch (kind) {
+					case TSKindId.ListAttribute:
+						return true;
+					default:
+						return false;
+				}
+			}),
+			{ plain: $at('buildAttributeListPlain'), targeted: $at('buildListAttribute') } as const
+		)
+	);
 	const enumDeclaration: Overlay.Routes<Builders>['enumDeclaration'] = Object.freeze({
 		withBody: $at('buildEnumDeclarationWithBody'),
 		withoutBody: $at('buildEnumDeclarationWithoutBody')
@@ -1201,7 +1203,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		operator: $at('buildOperatorDeclaration'),
 		conversionOperator: conversionOperatorDeclaration,
 		property: propertyDeclaration,
-		usingDirective: usingDirective,
+		usingDirective: $at('buildUsingDirective'),
 		preprocIf: $at('buildPreprocIf')
 	} as const);
 	const yieldStatement: Overlay.Routes<Builders>['yieldStatement'] = Object.freeze({
@@ -1654,11 +1656,9 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		compilationUnit: $at('buildCompilationUnit'),
 		globalStatement: globalStatement,
 		externAliasDirective: $at('buildExternAliasDirective'),
-		usingDirective: usingDirective,
-		globalAttribute: $at('buildGlobalAttribute'),
+		usingDirective: $at('buildUsingDirective'),
 		attribute: $at('buildAttribute'),
 		attributeArgumentList: $at('buildAttributeArgumentList'),
-		attributeList: $at('buildAttributeList'),
 		namespaceDeclaration: $at('buildNamespaceDeclaration'),
 		fileScopedNamespaceDeclaration: $at('buildFileScopedNamespaceDeclaration'),
 		classDeclaration: $at('buildClassDeclaration'),
@@ -1769,7 +1769,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		conditionalExpression: $at('buildConditionalExpression'),
 		asExpression: $at('buildAsExpression'),
 		isExpression: $at('buildIsExpression'),
-		isPatternExpression: $at('buildIsPatternExpression'),
 		castExpression: $at('buildCastExpression'),
 		checkedExpression: checkedExpression,
 		invocationExpression: invocationExpression,
@@ -1860,6 +1859,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		modifiers: $at('buildModifiers'),
 		queryContinuation: $at('buildQueryContinuation'),
 		foreachVariableDeclaration: $at('buildForeachVariableDeclaration'),
+		usingDirectiveAlias: $at('buildUsingDirectiveAlias'),
 		usingDirectiveNamespace: $at('buildUsingDirectiveNamespace'),
 		ordering: ordering,
 		switchStatementParenthesized: $at('buildSwitchStatementParenthesized'),
@@ -1881,6 +1881,7 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		prefixUnaryExpressionOperator: prefixUnaryExpressionOperator,
 		prefixUnaryExpressionUpdate: prefixUnaryExpressionUpdate,
 		prefixUnaryExpressionReference: $at('buildPrefixUnaryExpressionReference'),
+		attributeListPlain: $at('buildAttributeListPlain'),
 		yieldStatementReturn: $at('buildYieldStatementReturn'),
 		verbatimStringLiteralText: $at('buildVerbatimStringLiteralText'),
 		verbatimStringLiteralBytes: $at('buildVerbatimStringLiteralBytes'),
@@ -1897,7 +1898,10 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 		gotoStatementCase: $at('buildGotoStatementCase'),
 		interpolationVerbatimStart: $at('buildInterpolationVerbatimStart'),
 		interpolationRawStart: $at('buildInterpolationRawStart'),
+		listAttribute: $at('buildListAttribute'),
 		elementBindingExpression: $at('buildElementBindingExpression'),
+		interpolationQuote: $at('buildInterpolationQuote'),
+		attributeList: attributeList,
 		enumDeclaration: enumDeclaration,
 		recordDeclaration: recordDeclaration,
 		declarationListBody: declarationListBody,
@@ -1989,7 +1993,6 @@ export function builderNamespace<Builders extends AnyBuilders>($builders: Builde
 			objectCreation: $at('buildObjectCreationExpression'),
 			parenthesized: $at('buildParenthesizedExpression'),
 			is: $at('buildIsExpression'),
-			isPattern: $at('buildIsPatternExpression'),
 			as: $at('buildAsExpression'),
 			cast: $at('buildCastExpression'),
 			checked: checkedExpression,

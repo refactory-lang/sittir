@@ -19,15 +19,9 @@ export const buildExternAliasDirective = /* @__PURE__ */ dispatched(
 export const buildUsingDirective = /* @__PURE__ */ dispatched(
 	() => records()?.buildUsingDirective ?? O.buildUsingDirective
 );
-export const buildGlobalAttribute = /* @__PURE__ */ dispatched(
-	() => records()?.buildGlobalAttribute ?? O.buildGlobalAttribute
-);
 export const buildAttribute = /* @__PURE__ */ dispatched(() => records()?.buildAttribute ?? O.buildAttribute);
 export const buildAttributeArgumentList = /* @__PURE__ */ dispatched(
 	() => records()?.buildAttributeArgumentList ?? O.buildAttributeArgumentList
-);
-export const buildAttributeList = /* @__PURE__ */ dispatched(
-	() => records()?.buildAttributeList ?? O.buildAttributeList
 );
 export const buildNamespaceDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildNamespaceDeclaration ?? O.buildNamespaceDeclaration
@@ -297,9 +291,6 @@ export const buildConditionalExpression = /* @__PURE__ */ dispatched(
 );
 export const buildAsExpression = /* @__PURE__ */ dispatched(() => records()?.buildAsExpression ?? O.buildAsExpression);
 export const buildIsExpression = /* @__PURE__ */ dispatched(() => records()?.buildIsExpression ?? O.buildIsExpression);
-export const buildIsPatternExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildIsPatternExpression ?? O.buildIsPatternExpression
-);
 export const buildCastExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildCastExpression ?? O.buildCastExpression
 );
@@ -600,6 +591,9 @@ export const buildQueryContinuation = /* @__PURE__ */ dispatched(
 export const buildForeachVariableDeclaration = /* @__PURE__ */ dispatched(
 	() => records()?.buildForeachVariableDeclaration ?? O.buildForeachVariableDeclaration
 );
+export const buildUsingDirectiveAlias = /* @__PURE__ */ dispatched(
+	() => records()?.buildUsingDirectiveAlias ?? O.buildUsingDirectiveAlias
+);
 export const buildUsingDirectiveNamespace = /* @__PURE__ */ dispatched(
 	() => records()?.buildUsingDirectiveNamespace ?? O.buildUsingDirectiveNamespace
 );
@@ -665,6 +659,9 @@ export const buildPrefixUnaryExpressionUpdate = /* @__PURE__ */ dispatched(
 export const buildPrefixUnaryExpressionReference = /* @__PURE__ */ dispatched(
 	() => records()?.buildPrefixUnaryExpressionReference ?? O.buildPrefixUnaryExpressionReference
 );
+export const buildAttributeListPlain = /* @__PURE__ */ dispatched(
+	() => records()?.buildAttributeListPlain ?? O.buildAttributeListPlain
+);
 export const buildYieldStatementReturn = /* @__PURE__ */ dispatched(
 	() => records()?.buildYieldStatementReturn ?? O.buildYieldStatementReturn
 );
@@ -711,9 +708,6 @@ export const buildConditionalAccessExpressionMember = /* @__PURE__ */ dispatched
 );
 export const buildConditionalAccessExpressionSubscript = /* @__PURE__ */ dispatched(
 	() => records()?.buildConditionalAccessExpressionSubscript ?? O.buildConditionalAccessExpressionSubscript
-);
-export const buildUsingDirectiveAlias = /* @__PURE__ */ dispatched(
-	() => records()?.buildUsingDirectiveAlias ?? O.buildUsingDirectiveAlias
 );
 export const buildSwitchSectionCase = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchSectionCase ?? O.buildSwitchSectionCase
@@ -765,6 +759,12 @@ export const buildBlankline = O.buildBlankline;
 export const buildDoubleBlankline = O.buildDoubleBlankline;
 export const buildIndent = O.buildIndent;
 export const buildDedent = O.buildDedent;
+export const buildListAttribute = /* @__PURE__ */ dispatched(
+	() => records()?.buildListAttribute ?? O.buildListAttribute
+);
 export const buildElementBindingExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildElementBindingExpression ?? O.buildElementBindingExpression
+);
+export const buildInterpolationQuote = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpolationQuote ?? O.buildInterpolationQuote
 );

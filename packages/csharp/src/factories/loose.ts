@@ -10,10 +10,8 @@ export {
 	coerceToGlobalStatement as buildGlobalStatement,
 	coerceToExternAliasDirective as buildExternAliasDirective,
 	coerceToUsingDirective as buildUsingDirective,
-	coerceToGlobalAttribute as buildGlobalAttribute,
 	coerceToAttribute as buildAttribute,
 	coerceToAttributeArgumentList as buildAttributeArgumentList,
-	coerceToAttributeList as buildAttributeList,
 	coerceToNamespaceDeclaration as buildNamespaceDeclaration,
 	coerceToFileScopedNamespaceDeclaration as buildFileScopedNamespaceDeclaration,
 	coerceToClassDeclaration as buildClassDeclaration,
@@ -130,7 +128,6 @@ export {
 	coerceToConditionalExpression as buildConditionalExpression,
 	coerceToAsExpression as buildAsExpression,
 	coerceToIsExpression as buildIsExpression,
-	coerceToIsPatternExpression as buildIsPatternExpression,
 	coerceToCastExpression as buildCastExpression,
 	coerceToCheckedExpression as buildCheckedExpression,
 	coerceToInvocationExpression as buildInvocationExpression,
@@ -242,6 +239,7 @@ export {
 	coerceToModifiers as buildModifiers,
 	coerceToQueryContinuation as buildQueryContinuation,
 	coerceToForeachVariableDeclaration as buildForeachVariableDeclaration,
+	coerceToUsingDirectiveAlias as buildUsingDirectiveAlias,
 	coerceToUsingDirectiveNamespace as buildUsingDirectiveNamespace,
 	coerceToRefReadonly as buildRefReadonly,
 	coerceToOrdering as buildOrdering,
@@ -267,6 +265,7 @@ export {
 	coerceToPrefixUnaryExpressionOperator as buildPrefixUnaryExpressionOperator,
 	coerceToPrefixUnaryExpressionUpdate as buildPrefixUnaryExpressionUpdate,
 	coerceToPrefixUnaryExpressionReference as buildPrefixUnaryExpressionReference,
+	coerceToAttributeListPlain as buildAttributeListPlain,
 	coerceToYieldStatementReturn as buildYieldStatementReturn,
 	coerceToYieldStatementBreak as buildYieldStatementBreak,
 	coerceToCharacterLiteralPlain as buildCharacterLiteralPlain,
@@ -284,7 +283,6 @@ export {
 	coerceToRecordDeclarationStruct as buildRecordDeclarationStruct,
 	coerceToConditionalAccessExpressionMember as buildConditionalAccessExpressionMember,
 	coerceToConditionalAccessExpressionSubscript as buildConditionalAccessExpressionSubscript,
-	coerceToUsingDirectiveAlias as buildUsingDirectiveAlias,
 	coerceToSwitchSectionCase as buildSwitchSectionCase,
 	coerceToSwitchSectionDefault as buildSwitchSectionDefault,
 	coerceToGotoStatementLabel as buildGotoStatementLabel,
@@ -303,7 +301,9 @@ export {
 	coerceToDoubleBlankline as buildDoubleBlankline,
 	coerceToIndent as buildIndent,
 	coerceToDedent as buildDedent,
-	coerceToElementBindingExpression as buildElementBindingExpression
+	coerceToListAttribute as buildListAttribute,
+	coerceToElementBindingExpression as buildElementBindingExpression,
+	coerceToInterpolationQuote as buildInterpolationQuote
 } from './coerce.js';
 export const indexerDeclaration$seated: Seat<
 	T.IndexerDeclaration.LooseArgs,
@@ -319,6 +319,11 @@ export const recursivePattern$seated: Seat<
 	T.RecursivePattern.LooseArgs,
 	ReturnType<typeof C.coerceToRecursivePattern>
 > = K.recursivePattern$branch(C.coerceToRecursivePattern);
+
+export const subpattern$seated: Seat<
+	T.Subpattern.LooseArgs,
+	ReturnType<typeof C.coerceToSubpattern>
+> = K.subpattern$flatten$label(C.coerceToSubpattern, C.coerceToSubpatternArm);
 
 export const switchExpression$seated: Seat<
 	T.SwitchExpression.LooseArgs,

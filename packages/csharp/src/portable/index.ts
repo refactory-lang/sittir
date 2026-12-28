@@ -15,7 +15,8 @@ export interface PortableIds {
 	'argument.named': TSKindId.NamedArgument | TSKindId.NamedAttributeArgument;
 	'argument.output': TSKindId.ReferenceArgument;
 	'argument.positional': TSKindId.PositionalAttributeArgument;
-	attribute: TSKindId.Attribute;
+	attribute: TSKindId.Attribute | TSKindId.AttributeListTargeted | TSKindId.ListAttribute;
+	'attribute.list': TSKindId.AttributeListTargeted | TSKindId.ListAttribute;
 	clause:
 		| TSKindId.CatchClause
 		| TSKindId.ConstructorConstraint
@@ -355,37 +356,62 @@ export interface PortableIds {
 	'declaration.member.operator': TSKindId.ConversionOperatorDeclaration | TSKindId.OperatorDeclaration;
 	'declaration.member.operator.arithmetic': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.arithmetic.add': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.arithmetic.add.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.arithmetic.divide': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.arithmetic.divide.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.arithmetic.modulo': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.arithmetic.modulo.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.arithmetic.multiply': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.arithmetic.multiply.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.arithmetic.subtract': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.arithmetic.subtract.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.bitwise': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.bitwise.and': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.bitwise.and.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.bitwise.or': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.bitwise.or.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.bitwise.xor': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.bitwise.xor.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.boolean': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.boolean.false': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.boolean.false.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.boolean.true': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.boolean.true.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison.equal': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.comparison.equal.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison.greater': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.comparison.greater.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison.greater_equal': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.comparison.greater_equal.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison.less': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.comparison.less.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison.less_equal': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.comparison.less_equal.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.comparison.not_equal': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.comparison.not_equal.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.conversion': TSKindId.ConversionOperatorDeclaration;
 	'declaration.member.operator.conversion.explicit': TSKindId.ConversionOperatorDeclaration;
+	'declaration.member.operator.conversion.explicit.public': TSKindId.ConversionOperatorDeclaration;
 	'declaration.member.operator.conversion.implicit': TSKindId.ConversionOperatorDeclaration;
+	'declaration.member.operator.conversion.implicit.public': TSKindId.ConversionOperatorDeclaration;
 	'declaration.member.operator.shift': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.shift.left': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.shift.left.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.shift.right': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.shift.right.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.shift.right_unsigned': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.shift.right_unsigned.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.unary': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.unary.bitwise_not': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.unary.bitwise_not.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.unary.not': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.unary.not.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.update': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.update.decrement': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.update.decrement.public': TSKindId.OperatorDeclaration;
 	'declaration.member.operator.update.increment': TSKindId.OperatorDeclaration;
+	'declaration.member.operator.update.increment.public': TSKindId.OperatorDeclaration;
 	'declaration.member.property': TSKindId.PropertyDeclaration;
 	'declaration.member.property.extern': TSKindId.PropertyDeclaration;
 	'declaration.member.property.extern.private': TSKindId.PropertyDeclaration;
@@ -551,7 +577,6 @@ export interface PortableIds {
 		| TSKindId.InterpolationFormatClause
 		| TSKindId.InvocationExpression
 		| TSKindId.IsExpression
-		| TSKindId.IsPatternExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MakerefExpression
 		| TSKindId.MemberAccessExpression
@@ -609,7 +634,7 @@ export interface PortableIds {
 	'expression.assignment.compound.shift_right_unsigned': TSKindId.AssignmentExpression;
 	'expression.assignment.compound.subtract': TSKindId.AssignmentExpression;
 	'expression.await': TSKindId.AwaitExpression;
-	'expression.binary': TSKindId.BinaryExpression | TSKindId.IsExpression | TSKindId.IsPatternExpression;
+	'expression.binary': TSKindId.BinaryExpression | TSKindId.IsExpression;
 	'expression.binary.arithmetic': TSKindId.BinaryExpression;
 	'expression.binary.arithmetic.add': TSKindId.BinaryExpression;
 	'expression.binary.arithmetic.divide': TSKindId.BinaryExpression;
@@ -631,8 +656,8 @@ export interface PortableIds {
 	'expression.binary.logical': TSKindId.BinaryExpression;
 	'expression.binary.logical.and': TSKindId.BinaryExpression;
 	'expression.binary.logical.or': TSKindId.BinaryExpression;
-	'expression.binary.membership': TSKindId.IsExpression | TSKindId.IsPatternExpression;
-	'expression.binary.membership.instanceof': TSKindId.IsExpression | TSKindId.IsPatternExpression;
+	'expression.binary.membership': TSKindId.IsExpression;
+	'expression.binary.membership.instanceof': TSKindId.IsExpression;
 	'expression.binary.shift': TSKindId.BinaryExpression;
 	'expression.binary.shift.left': TSKindId.BinaryExpression;
 	'expression.binary.shift.right': TSKindId.BinaryExpression;
@@ -916,7 +941,6 @@ export interface PortableIds {
 		| TSKindId.InterpolationFormatClause
 		| TSKindId.InvocationExpression
 		| TSKindId.IsExpression
-		| TSKindId.IsPatternExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.ListPattern
 		| TSKindId.MakerefExpression
@@ -1019,7 +1043,6 @@ export interface PortableIds {
 		| TSKindId.InterpolationFormatClause
 		| TSKindId.InvocationExpression
 		| TSKindId.IsExpression
-		| TSKindId.IsPatternExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MakerefExpression
 		| TSKindId.MemberAccessExpression
@@ -1150,6 +1173,7 @@ export interface PortableIds {
 		| TSKindId.AsExpression
 		| TSKindId.AssignmentExpression
 		| TSKindId.Attribute
+		| TSKindId.AttributeListTargeted
 		| TSKindId.AwaitExpression
 		| TSKindId.BaseKeyword
 		| TSKindId.BinaryExpression
@@ -1199,6 +1223,7 @@ export interface PortableIds {
 		| TSKindId.ForeachVariableDeclaration
 		| TSKindId.FunctionPointerParameter
 		| TSKindId.GenericName
+		| TSKindId.ListAttribute
 		| TSKindId.GotoStatementCase
 		| TSKindId.GotoStatementDefault
 		| TSKindId.GotoStatementLabel
@@ -1220,7 +1245,6 @@ export interface PortableIds {
 		| TSKindId.InterpolationFormatClause
 		| TSKindId.InvocationExpression
 		| TSKindId.IsExpression
-		| TSKindId.IsPatternExpression
 		| TSKindId.LabeledStatement
 		| TSKindId.LambdaExpression
 		| TSKindId.LocalDeclarationStatement
@@ -1292,7 +1316,7 @@ export interface PortableIds {
 		| TSKindId.WithExpression
 		| TSKindId.YieldStatementBreak
 		| TSKindId.YieldStatementReturn;
-	'statement.attribute': TSKindId.Attribute;
+	'statement.attribute': TSKindId.Attribute | TSKindId.AttributeListTargeted | TSKindId.ListAttribute;
 	'statement.block': TSKindId.Block | TSKindId.CheckedStatement | TSKindId.UnsafeStatement;
 	'statement.block.checked': TSKindId.CheckedStatement;
 	'statement.block.unchecked': TSKindId.CheckedStatement;
@@ -1384,7 +1408,6 @@ export interface PortableIds {
 		| TSKindId.InterpolationFormatClause
 		| TSKindId.InvocationExpression
 		| TSKindId.IsExpression
-		| TSKindId.IsPatternExpression
 		| TSKindId.LambdaExpression
 		| TSKindId.MakerefExpression
 		| TSKindId.MemberAccessExpression
@@ -1627,6 +1650,7 @@ export interface PortableTexts {
 	'argument.output': never;
 	'argument.positional': never;
 	attribute: never;
+	'attribute.list': never;
 	clause: 'default' | 'new()' | 'notnull' | 'struct' | 'unmanaged';
 	'clause.bounds': 'new()' | 'notnull' | 'struct' | 'unmanaged';
 	'clause.bounds.constructor': 'new()';
@@ -1884,37 +1908,62 @@ export interface PortableTexts {
 	'declaration.member.operator': never;
 	'declaration.member.operator.arithmetic': never;
 	'declaration.member.operator.arithmetic.add': never;
+	'declaration.member.operator.arithmetic.add.public': never;
 	'declaration.member.operator.arithmetic.divide': never;
+	'declaration.member.operator.arithmetic.divide.public': never;
 	'declaration.member.operator.arithmetic.modulo': never;
+	'declaration.member.operator.arithmetic.modulo.public': never;
 	'declaration.member.operator.arithmetic.multiply': never;
+	'declaration.member.operator.arithmetic.multiply.public': never;
 	'declaration.member.operator.arithmetic.subtract': never;
+	'declaration.member.operator.arithmetic.subtract.public': never;
 	'declaration.member.operator.bitwise': never;
 	'declaration.member.operator.bitwise.and': never;
+	'declaration.member.operator.bitwise.and.public': never;
 	'declaration.member.operator.bitwise.or': never;
+	'declaration.member.operator.bitwise.or.public': never;
 	'declaration.member.operator.bitwise.xor': never;
+	'declaration.member.operator.bitwise.xor.public': never;
 	'declaration.member.operator.boolean': never;
 	'declaration.member.operator.boolean.false': never;
+	'declaration.member.operator.boolean.false.public': never;
 	'declaration.member.operator.boolean.true': never;
+	'declaration.member.operator.boolean.true.public': never;
 	'declaration.member.operator.comparison': never;
 	'declaration.member.operator.comparison.equal': never;
+	'declaration.member.operator.comparison.equal.public': never;
 	'declaration.member.operator.comparison.greater': never;
+	'declaration.member.operator.comparison.greater.public': never;
 	'declaration.member.operator.comparison.greater_equal': never;
+	'declaration.member.operator.comparison.greater_equal.public': never;
 	'declaration.member.operator.comparison.less': never;
+	'declaration.member.operator.comparison.less.public': never;
 	'declaration.member.operator.comparison.less_equal': never;
+	'declaration.member.operator.comparison.less_equal.public': never;
 	'declaration.member.operator.comparison.not_equal': never;
+	'declaration.member.operator.comparison.not_equal.public': never;
 	'declaration.member.operator.conversion': never;
 	'declaration.member.operator.conversion.explicit': never;
+	'declaration.member.operator.conversion.explicit.public': never;
 	'declaration.member.operator.conversion.implicit': never;
+	'declaration.member.operator.conversion.implicit.public': never;
 	'declaration.member.operator.shift': never;
 	'declaration.member.operator.shift.left': never;
+	'declaration.member.operator.shift.left.public': never;
 	'declaration.member.operator.shift.right': never;
+	'declaration.member.operator.shift.right.public': never;
 	'declaration.member.operator.shift.right_unsigned': never;
+	'declaration.member.operator.shift.right_unsigned.public': never;
 	'declaration.member.operator.unary': never;
 	'declaration.member.operator.unary.bitwise_not': never;
+	'declaration.member.operator.unary.bitwise_not.public': never;
 	'declaration.member.operator.unary.not': never;
+	'declaration.member.operator.unary.not.public': never;
 	'declaration.member.operator.update': never;
 	'declaration.member.operator.update.decrement': never;
+	'declaration.member.operator.update.decrement.public': never;
 	'declaration.member.operator.update.increment': never;
+	'declaration.member.operator.update.increment.public': never;
 	'declaration.member.property': never;
 	'declaration.member.property.extern': never;
 	'declaration.member.property.extern.private': never;
@@ -2302,7 +2351,8 @@ export interface PortableKindsAt {
 	'argument.named': { readonly $path: 'argument.named' };
 	'argument.output': { readonly $path: 'argument.output' };
 	'argument.positional': { readonly $path: 'argument.positional' };
-	attribute: { readonly $path: 'attribute' };
+	attribute: { readonly $path: 'attribute'; readonly list: PortableKindsAt['attribute.list'] };
+	'attribute.list': { readonly $path: 'attribute.list' };
 	clause: {
 		readonly $path: 'clause';
 		readonly bounds: PortableKindsAt['clause.bounds'];
@@ -3251,14 +3301,40 @@ export interface PortableKindsAt {
 		readonly multiply: PortableKindsAt['declaration.member.operator.arithmetic.multiply'];
 		readonly subtract: PortableKindsAt['declaration.member.operator.arithmetic.subtract'];
 	};
-	'declaration.member.operator.arithmetic.add': { readonly $path: 'declaration.member.operator.arithmetic.add' };
-	'declaration.member.operator.arithmetic.divide': { readonly $path: 'declaration.member.operator.arithmetic.divide' };
-	'declaration.member.operator.arithmetic.modulo': { readonly $path: 'declaration.member.operator.arithmetic.modulo' };
+	'declaration.member.operator.arithmetic.add': {
+		readonly $path: 'declaration.member.operator.arithmetic.add';
+		readonly public: PortableKindsAt['declaration.member.operator.arithmetic.add.public'];
+	};
+	'declaration.member.operator.arithmetic.add.public': {
+		readonly $path: 'declaration.member.operator.arithmetic.add.public';
+	};
+	'declaration.member.operator.arithmetic.divide': {
+		readonly $path: 'declaration.member.operator.arithmetic.divide';
+		readonly public: PortableKindsAt['declaration.member.operator.arithmetic.divide.public'];
+	};
+	'declaration.member.operator.arithmetic.divide.public': {
+		readonly $path: 'declaration.member.operator.arithmetic.divide.public';
+	};
+	'declaration.member.operator.arithmetic.modulo': {
+		readonly $path: 'declaration.member.operator.arithmetic.modulo';
+		readonly public: PortableKindsAt['declaration.member.operator.arithmetic.modulo.public'];
+	};
+	'declaration.member.operator.arithmetic.modulo.public': {
+		readonly $path: 'declaration.member.operator.arithmetic.modulo.public';
+	};
 	'declaration.member.operator.arithmetic.multiply': {
 		readonly $path: 'declaration.member.operator.arithmetic.multiply';
+		readonly public: PortableKindsAt['declaration.member.operator.arithmetic.multiply.public'];
+	};
+	'declaration.member.operator.arithmetic.multiply.public': {
+		readonly $path: 'declaration.member.operator.arithmetic.multiply.public';
 	};
 	'declaration.member.operator.arithmetic.subtract': {
 		readonly $path: 'declaration.member.operator.arithmetic.subtract';
+		readonly public: PortableKindsAt['declaration.member.operator.arithmetic.subtract.public'];
+	};
+	'declaration.member.operator.arithmetic.subtract.public': {
+		readonly $path: 'declaration.member.operator.arithmetic.subtract.public';
 	};
 	'declaration.member.operator.bitwise': {
 		readonly $namespace: 'declaration.member.operator.bitwise';
@@ -3266,16 +3342,44 @@ export interface PortableKindsAt {
 		readonly or: PortableKindsAt['declaration.member.operator.bitwise.or'];
 		readonly xor: PortableKindsAt['declaration.member.operator.bitwise.xor'];
 	};
-	'declaration.member.operator.bitwise.and': { readonly $path: 'declaration.member.operator.bitwise.and' };
-	'declaration.member.operator.bitwise.or': { readonly $path: 'declaration.member.operator.bitwise.or' };
-	'declaration.member.operator.bitwise.xor': { readonly $path: 'declaration.member.operator.bitwise.xor' };
+	'declaration.member.operator.bitwise.and': {
+		readonly $path: 'declaration.member.operator.bitwise.and';
+		readonly public: PortableKindsAt['declaration.member.operator.bitwise.and.public'];
+	};
+	'declaration.member.operator.bitwise.and.public': {
+		readonly $path: 'declaration.member.operator.bitwise.and.public';
+	};
+	'declaration.member.operator.bitwise.or': {
+		readonly $path: 'declaration.member.operator.bitwise.or';
+		readonly public: PortableKindsAt['declaration.member.operator.bitwise.or.public'];
+	};
+	'declaration.member.operator.bitwise.or.public': { readonly $path: 'declaration.member.operator.bitwise.or.public' };
+	'declaration.member.operator.bitwise.xor': {
+		readonly $path: 'declaration.member.operator.bitwise.xor';
+		readonly public: PortableKindsAt['declaration.member.operator.bitwise.xor.public'];
+	};
+	'declaration.member.operator.bitwise.xor.public': {
+		readonly $path: 'declaration.member.operator.bitwise.xor.public';
+	};
 	'declaration.member.operator.boolean': {
 		readonly $namespace: 'declaration.member.operator.boolean';
 		readonly false: PortableKindsAt['declaration.member.operator.boolean.false'];
 		readonly true: PortableKindsAt['declaration.member.operator.boolean.true'];
 	};
-	'declaration.member.operator.boolean.false': { readonly $path: 'declaration.member.operator.boolean.false' };
-	'declaration.member.operator.boolean.true': { readonly $path: 'declaration.member.operator.boolean.true' };
+	'declaration.member.operator.boolean.false': {
+		readonly $path: 'declaration.member.operator.boolean.false';
+		readonly public: PortableKindsAt['declaration.member.operator.boolean.false.public'];
+	};
+	'declaration.member.operator.boolean.false.public': {
+		readonly $path: 'declaration.member.operator.boolean.false.public';
+	};
+	'declaration.member.operator.boolean.true': {
+		readonly $path: 'declaration.member.operator.boolean.true';
+		readonly public: PortableKindsAt['declaration.member.operator.boolean.true.public'];
+	};
+	'declaration.member.operator.boolean.true.public': {
+		readonly $path: 'declaration.member.operator.boolean.true.public';
+	};
 	'declaration.member.operator.comparison': {
 		readonly $namespace: 'declaration.member.operator.comparison';
 		readonly equal: PortableKindsAt['declaration.member.operator.comparison.equal'];
@@ -3285,19 +3389,47 @@ export interface PortableKindsAt {
 		readonly less_equal: PortableKindsAt['declaration.member.operator.comparison.less_equal'];
 		readonly not_equal: PortableKindsAt['declaration.member.operator.comparison.not_equal'];
 	};
-	'declaration.member.operator.comparison.equal': { readonly $path: 'declaration.member.operator.comparison.equal' };
+	'declaration.member.operator.comparison.equal': {
+		readonly $path: 'declaration.member.operator.comparison.equal';
+		readonly public: PortableKindsAt['declaration.member.operator.comparison.equal.public'];
+	};
+	'declaration.member.operator.comparison.equal.public': {
+		readonly $path: 'declaration.member.operator.comparison.equal.public';
+	};
 	'declaration.member.operator.comparison.greater': {
 		readonly $path: 'declaration.member.operator.comparison.greater';
+		readonly public: PortableKindsAt['declaration.member.operator.comparison.greater.public'];
+	};
+	'declaration.member.operator.comparison.greater.public': {
+		readonly $path: 'declaration.member.operator.comparison.greater.public';
 	};
 	'declaration.member.operator.comparison.greater_equal': {
 		readonly $path: 'declaration.member.operator.comparison.greater_equal';
+		readonly public: PortableKindsAt['declaration.member.operator.comparison.greater_equal.public'];
 	};
-	'declaration.member.operator.comparison.less': { readonly $path: 'declaration.member.operator.comparison.less' };
+	'declaration.member.operator.comparison.greater_equal.public': {
+		readonly $path: 'declaration.member.operator.comparison.greater_equal.public';
+	};
+	'declaration.member.operator.comparison.less': {
+		readonly $path: 'declaration.member.operator.comparison.less';
+		readonly public: PortableKindsAt['declaration.member.operator.comparison.less.public'];
+	};
+	'declaration.member.operator.comparison.less.public': {
+		readonly $path: 'declaration.member.operator.comparison.less.public';
+	};
 	'declaration.member.operator.comparison.less_equal': {
 		readonly $path: 'declaration.member.operator.comparison.less_equal';
+		readonly public: PortableKindsAt['declaration.member.operator.comparison.less_equal.public'];
+	};
+	'declaration.member.operator.comparison.less_equal.public': {
+		readonly $path: 'declaration.member.operator.comparison.less_equal.public';
 	};
 	'declaration.member.operator.comparison.not_equal': {
 		readonly $path: 'declaration.member.operator.comparison.not_equal';
+		readonly public: PortableKindsAt['declaration.member.operator.comparison.not_equal.public'];
+	};
+	'declaration.member.operator.comparison.not_equal.public': {
+		readonly $path: 'declaration.member.operator.comparison.not_equal.public';
 	};
 	'declaration.member.operator.conversion': {
 		readonly $path: 'declaration.member.operator.conversion';
@@ -3306,9 +3438,17 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.operator.conversion.explicit': {
 		readonly $path: 'declaration.member.operator.conversion.explicit';
+		readonly public: PortableKindsAt['declaration.member.operator.conversion.explicit.public'];
+	};
+	'declaration.member.operator.conversion.explicit.public': {
+		readonly $path: 'declaration.member.operator.conversion.explicit.public';
 	};
 	'declaration.member.operator.conversion.implicit': {
 		readonly $path: 'declaration.member.operator.conversion.implicit';
+		readonly public: PortableKindsAt['declaration.member.operator.conversion.implicit.public'];
+	};
+	'declaration.member.operator.conversion.implicit.public': {
+		readonly $path: 'declaration.member.operator.conversion.implicit.public';
 	};
 	'declaration.member.operator.shift': {
 		readonly $namespace: 'declaration.member.operator.shift';
@@ -3316,25 +3456,61 @@ export interface PortableKindsAt {
 		readonly right: PortableKindsAt['declaration.member.operator.shift.right'];
 		readonly right_unsigned: PortableKindsAt['declaration.member.operator.shift.right_unsigned'];
 	};
-	'declaration.member.operator.shift.left': { readonly $path: 'declaration.member.operator.shift.left' };
-	'declaration.member.operator.shift.right': { readonly $path: 'declaration.member.operator.shift.right' };
+	'declaration.member.operator.shift.left': {
+		readonly $path: 'declaration.member.operator.shift.left';
+		readonly public: PortableKindsAt['declaration.member.operator.shift.left.public'];
+	};
+	'declaration.member.operator.shift.left.public': { readonly $path: 'declaration.member.operator.shift.left.public' };
+	'declaration.member.operator.shift.right': {
+		readonly $path: 'declaration.member.operator.shift.right';
+		readonly public: PortableKindsAt['declaration.member.operator.shift.right.public'];
+	};
+	'declaration.member.operator.shift.right.public': {
+		readonly $path: 'declaration.member.operator.shift.right.public';
+	};
 	'declaration.member.operator.shift.right_unsigned': {
 		readonly $path: 'declaration.member.operator.shift.right_unsigned';
+		readonly public: PortableKindsAt['declaration.member.operator.shift.right_unsigned.public'];
+	};
+	'declaration.member.operator.shift.right_unsigned.public': {
+		readonly $path: 'declaration.member.operator.shift.right_unsigned.public';
 	};
 	'declaration.member.operator.unary': {
 		readonly $namespace: 'declaration.member.operator.unary';
 		readonly bitwise_not: PortableKindsAt['declaration.member.operator.unary.bitwise_not'];
 		readonly not: PortableKindsAt['declaration.member.operator.unary.not'];
 	};
-	'declaration.member.operator.unary.bitwise_not': { readonly $path: 'declaration.member.operator.unary.bitwise_not' };
-	'declaration.member.operator.unary.not': { readonly $path: 'declaration.member.operator.unary.not' };
+	'declaration.member.operator.unary.bitwise_not': {
+		readonly $path: 'declaration.member.operator.unary.bitwise_not';
+		readonly public: PortableKindsAt['declaration.member.operator.unary.bitwise_not.public'];
+	};
+	'declaration.member.operator.unary.bitwise_not.public': {
+		readonly $path: 'declaration.member.operator.unary.bitwise_not.public';
+	};
+	'declaration.member.operator.unary.not': {
+		readonly $path: 'declaration.member.operator.unary.not';
+		readonly public: PortableKindsAt['declaration.member.operator.unary.not.public'];
+	};
+	'declaration.member.operator.unary.not.public': { readonly $path: 'declaration.member.operator.unary.not.public' };
 	'declaration.member.operator.update': {
 		readonly $namespace: 'declaration.member.operator.update';
 		readonly decrement: PortableKindsAt['declaration.member.operator.update.decrement'];
 		readonly increment: PortableKindsAt['declaration.member.operator.update.increment'];
 	};
-	'declaration.member.operator.update.decrement': { readonly $path: 'declaration.member.operator.update.decrement' };
-	'declaration.member.operator.update.increment': { readonly $path: 'declaration.member.operator.update.increment' };
+	'declaration.member.operator.update.decrement': {
+		readonly $path: 'declaration.member.operator.update.decrement';
+		readonly public: PortableKindsAt['declaration.member.operator.update.decrement.public'];
+	};
+	'declaration.member.operator.update.decrement.public': {
+		readonly $path: 'declaration.member.operator.update.decrement.public';
+	};
+	'declaration.member.operator.update.increment': {
+		readonly $path: 'declaration.member.operator.update.increment';
+		readonly public: PortableKindsAt['declaration.member.operator.update.increment.public'];
+	};
+	'declaration.member.operator.update.increment.public': {
+		readonly $path: 'declaration.member.operator.update.increment.public';
+	};
 	'declaration.member.property': {
 		readonly $path: 'declaration.member.property';
 		readonly extern: PortableKindsAt['declaration.member.property.extern'];
@@ -4245,7 +4421,15 @@ export interface PortableIsAt {
 		TSKindId,
 		PortableTexts['argument.positional']
 	> & {};
-	attribute: PortableGuard<PortableIds['attribute'], CsharpNode, TSKindId, PortableTexts['attribute']> & {};
+	attribute: PortableGuard<PortableIds['attribute'], CsharpNode, TSKindId, PortableTexts['attribute']> & {
+		readonly list: PortableIsAt['attribute.list'];
+	};
+	'attribute.list': PortableGuard<
+		PortableIds['attribute.list'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['attribute.list']
+	> & {};
 	clause: PortableGuard<PortableIds['clause'], CsharpNode, TSKindId, PortableTexts['clause']> & {
 		readonly bounds: PortableIsAt['clause.bounds'];
 		readonly case: PortableIsAt['clause.case'];
@@ -5961,30 +6145,60 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.arithmetic.add']
+	> & { readonly public: PortableIsAt['declaration.member.operator.arithmetic.add.public'] };
+	'declaration.member.operator.arithmetic.add.public': PortableGuard<
+		PortableIds['declaration.member.operator.arithmetic.add.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.arithmetic.add.public']
 	> & {};
 	'declaration.member.operator.arithmetic.divide': PortableGuard<
 		PortableIds['declaration.member.operator.arithmetic.divide'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.arithmetic.divide']
+	> & { readonly public: PortableIsAt['declaration.member.operator.arithmetic.divide.public'] };
+	'declaration.member.operator.arithmetic.divide.public': PortableGuard<
+		PortableIds['declaration.member.operator.arithmetic.divide.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.arithmetic.divide.public']
 	> & {};
 	'declaration.member.operator.arithmetic.modulo': PortableGuard<
 		PortableIds['declaration.member.operator.arithmetic.modulo'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.arithmetic.modulo']
+	> & { readonly public: PortableIsAt['declaration.member.operator.arithmetic.modulo.public'] };
+	'declaration.member.operator.arithmetic.modulo.public': PortableGuard<
+		PortableIds['declaration.member.operator.arithmetic.modulo.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.arithmetic.modulo.public']
 	> & {};
 	'declaration.member.operator.arithmetic.multiply': PortableGuard<
 		PortableIds['declaration.member.operator.arithmetic.multiply'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.arithmetic.multiply']
+	> & { readonly public: PortableIsAt['declaration.member.operator.arithmetic.multiply.public'] };
+	'declaration.member.operator.arithmetic.multiply.public': PortableGuard<
+		PortableIds['declaration.member.operator.arithmetic.multiply.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.arithmetic.multiply.public']
 	> & {};
 	'declaration.member.operator.arithmetic.subtract': PortableGuard<
 		PortableIds['declaration.member.operator.arithmetic.subtract'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.arithmetic.subtract']
+	> & { readonly public: PortableIsAt['declaration.member.operator.arithmetic.subtract.public'] };
+	'declaration.member.operator.arithmetic.subtract.public': PortableGuard<
+		PortableIds['declaration.member.operator.arithmetic.subtract.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.arithmetic.subtract.public']
 	> & {};
 	'declaration.member.operator.bitwise': PortableGuard<
 		PortableIds['declaration.member.operator.bitwise'],
@@ -6001,18 +6215,36 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.bitwise.and']
+	> & { readonly public: PortableIsAt['declaration.member.operator.bitwise.and.public'] };
+	'declaration.member.operator.bitwise.and.public': PortableGuard<
+		PortableIds['declaration.member.operator.bitwise.and.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.bitwise.and.public']
 	> & {};
 	'declaration.member.operator.bitwise.or': PortableGuard<
 		PortableIds['declaration.member.operator.bitwise.or'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.bitwise.or']
+	> & { readonly public: PortableIsAt['declaration.member.operator.bitwise.or.public'] };
+	'declaration.member.operator.bitwise.or.public': PortableGuard<
+		PortableIds['declaration.member.operator.bitwise.or.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.bitwise.or.public']
 	> & {};
 	'declaration.member.operator.bitwise.xor': PortableGuard<
 		PortableIds['declaration.member.operator.bitwise.xor'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.bitwise.xor']
+	> & { readonly public: PortableIsAt['declaration.member.operator.bitwise.xor.public'] };
+	'declaration.member.operator.bitwise.xor.public': PortableGuard<
+		PortableIds['declaration.member.operator.bitwise.xor.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.bitwise.xor.public']
 	> & {};
 	'declaration.member.operator.boolean': PortableGuard<
 		PortableIds['declaration.member.operator.boolean'],
@@ -6028,12 +6260,24 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.boolean.false']
+	> & { readonly public: PortableIsAt['declaration.member.operator.boolean.false.public'] };
+	'declaration.member.operator.boolean.false.public': PortableGuard<
+		PortableIds['declaration.member.operator.boolean.false.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.boolean.false.public']
 	> & {};
 	'declaration.member.operator.boolean.true': PortableGuard<
 		PortableIds['declaration.member.operator.boolean.true'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.boolean.true']
+	> & { readonly public: PortableIsAt['declaration.member.operator.boolean.true.public'] };
+	'declaration.member.operator.boolean.true.public': PortableGuard<
+		PortableIds['declaration.member.operator.boolean.true.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.boolean.true.public']
 	> & {};
 	'declaration.member.operator.comparison': PortableGuard<
 		PortableIds['declaration.member.operator.comparison'],
@@ -6053,36 +6297,72 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.comparison.equal']
+	> & { readonly public: PortableIsAt['declaration.member.operator.comparison.equal.public'] };
+	'declaration.member.operator.comparison.equal.public': PortableGuard<
+		PortableIds['declaration.member.operator.comparison.equal.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.comparison.equal.public']
 	> & {};
 	'declaration.member.operator.comparison.greater': PortableGuard<
 		PortableIds['declaration.member.operator.comparison.greater'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.comparison.greater']
+	> & { readonly public: PortableIsAt['declaration.member.operator.comparison.greater.public'] };
+	'declaration.member.operator.comparison.greater.public': PortableGuard<
+		PortableIds['declaration.member.operator.comparison.greater.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.comparison.greater.public']
 	> & {};
 	'declaration.member.operator.comparison.greater_equal': PortableGuard<
 		PortableIds['declaration.member.operator.comparison.greater_equal'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.comparison.greater_equal']
+	> & { readonly public: PortableIsAt['declaration.member.operator.comparison.greater_equal.public'] };
+	'declaration.member.operator.comparison.greater_equal.public': PortableGuard<
+		PortableIds['declaration.member.operator.comparison.greater_equal.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.comparison.greater_equal.public']
 	> & {};
 	'declaration.member.operator.comparison.less': PortableGuard<
 		PortableIds['declaration.member.operator.comparison.less'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.comparison.less']
+	> & { readonly public: PortableIsAt['declaration.member.operator.comparison.less.public'] };
+	'declaration.member.operator.comparison.less.public': PortableGuard<
+		PortableIds['declaration.member.operator.comparison.less.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.comparison.less.public']
 	> & {};
 	'declaration.member.operator.comparison.less_equal': PortableGuard<
 		PortableIds['declaration.member.operator.comparison.less_equal'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.comparison.less_equal']
+	> & { readonly public: PortableIsAt['declaration.member.operator.comparison.less_equal.public'] };
+	'declaration.member.operator.comparison.less_equal.public': PortableGuard<
+		PortableIds['declaration.member.operator.comparison.less_equal.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.comparison.less_equal.public']
 	> & {};
 	'declaration.member.operator.comparison.not_equal': PortableGuard<
 		PortableIds['declaration.member.operator.comparison.not_equal'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.comparison.not_equal']
+	> & { readonly public: PortableIsAt['declaration.member.operator.comparison.not_equal.public'] };
+	'declaration.member.operator.comparison.not_equal.public': PortableGuard<
+		PortableIds['declaration.member.operator.comparison.not_equal.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.comparison.not_equal.public']
 	> & {};
 	'declaration.member.operator.conversion': PortableGuard<
 		PortableIds['declaration.member.operator.conversion'],
@@ -6098,12 +6378,24 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.conversion.explicit']
+	> & { readonly public: PortableIsAt['declaration.member.operator.conversion.explicit.public'] };
+	'declaration.member.operator.conversion.explicit.public': PortableGuard<
+		PortableIds['declaration.member.operator.conversion.explicit.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.conversion.explicit.public']
 	> & {};
 	'declaration.member.operator.conversion.implicit': PortableGuard<
 		PortableIds['declaration.member.operator.conversion.implicit'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.conversion.implicit']
+	> & { readonly public: PortableIsAt['declaration.member.operator.conversion.implicit.public'] };
+	'declaration.member.operator.conversion.implicit.public': PortableGuard<
+		PortableIds['declaration.member.operator.conversion.implicit.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.conversion.implicit.public']
 	> & {};
 	'declaration.member.operator.shift': PortableGuard<
 		PortableIds['declaration.member.operator.shift'],
@@ -6120,18 +6412,36 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.shift.left']
+	> & { readonly public: PortableIsAt['declaration.member.operator.shift.left.public'] };
+	'declaration.member.operator.shift.left.public': PortableGuard<
+		PortableIds['declaration.member.operator.shift.left.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.shift.left.public']
 	> & {};
 	'declaration.member.operator.shift.right': PortableGuard<
 		PortableIds['declaration.member.operator.shift.right'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.shift.right']
+	> & { readonly public: PortableIsAt['declaration.member.operator.shift.right.public'] };
+	'declaration.member.operator.shift.right.public': PortableGuard<
+		PortableIds['declaration.member.operator.shift.right.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.shift.right.public']
 	> & {};
 	'declaration.member.operator.shift.right_unsigned': PortableGuard<
 		PortableIds['declaration.member.operator.shift.right_unsigned'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.shift.right_unsigned']
+	> & { readonly public: PortableIsAt['declaration.member.operator.shift.right_unsigned.public'] };
+	'declaration.member.operator.shift.right_unsigned.public': PortableGuard<
+		PortableIds['declaration.member.operator.shift.right_unsigned.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.shift.right_unsigned.public']
 	> & {};
 	'declaration.member.operator.unary': PortableGuard<
 		PortableIds['declaration.member.operator.unary'],
@@ -6147,12 +6457,24 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.unary.bitwise_not']
+	> & { readonly public: PortableIsAt['declaration.member.operator.unary.bitwise_not.public'] };
+	'declaration.member.operator.unary.bitwise_not.public': PortableGuard<
+		PortableIds['declaration.member.operator.unary.bitwise_not.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.unary.bitwise_not.public']
 	> & {};
 	'declaration.member.operator.unary.not': PortableGuard<
 		PortableIds['declaration.member.operator.unary.not'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.unary.not']
+	> & { readonly public: PortableIsAt['declaration.member.operator.unary.not.public'] };
+	'declaration.member.operator.unary.not.public': PortableGuard<
+		PortableIds['declaration.member.operator.unary.not.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.unary.not.public']
 	> & {};
 	'declaration.member.operator.update': PortableGuard<
 		PortableIds['declaration.member.operator.update'],
@@ -6168,12 +6490,24 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.update.decrement']
+	> & { readonly public: PortableIsAt['declaration.member.operator.update.decrement.public'] };
+	'declaration.member.operator.update.decrement.public': PortableGuard<
+		PortableIds['declaration.member.operator.update.decrement.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.update.decrement.public']
 	> & {};
 	'declaration.member.operator.update.increment': PortableGuard<
 		PortableIds['declaration.member.operator.update.increment'],
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.operator.update.increment']
+	> & { readonly public: PortableIsAt['declaration.member.operator.update.increment.public'] };
+	'declaration.member.operator.update.increment.public': PortableGuard<
+		PortableIds['declaration.member.operator.update.increment.public'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.operator.update.increment.public']
 	> & {};
 	'declaration.member.property': PortableGuard<
 		PortableIds['declaration.member.property'],
@@ -8410,7 +8744,7 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'static' | 'unsafe';
 	}
 	interface ConversionOperatorDeclaration {
-		readonly __modifiers__?: 'checked' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual';
+		readonly __modifiers__?: 'checked' | 'static' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual';
 	}
 	interface DelegateDeclaration {
 		readonly __modifiers__?: 'hiding' | 'unsafe';
@@ -8461,10 +8795,10 @@ declare module '../types.js' {
 		readonly __modifiers__?: 'async' | 'hiding' | 'override' | 'partial' | 'readonly' | 'final' | 'unsafe' | 'virtual';
 	}
 	interface OperatorDeclaration {
-		readonly __modifiers__?: 'checked' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual';
+		readonly __modifiers__?: 'checked' | 'static' | 'abstract' | 'override' | 'final' | 'unsafe' | 'virtual';
 	}
 	interface Parameter {
-		readonly __modifiers__?: 'scoped';
+		readonly __modifiers__?: 'extension' | 'scoped';
 	}
 	interface PrefixUnaryExpressionReference {
 		readonly __modifiers__?: 'raw';
@@ -8576,7 +8910,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: {
 			readonly returnType: 'readonly';
 			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly parameters: 'scoped';
+			readonly parameters: 'extension' | 'scoped';
 		};
 	}
 	interface PrimaryConstructorBaseType {
@@ -8592,10 +8926,10 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly bounds: 'nullable' };
 	}
 	interface OperatorDeclaration {
-		readonly __slotModifiers__?: { readonly returnType: 'readonly'; readonly parameters: 'scoped' };
+		readonly __slotModifiers__?: { readonly returnType: 'readonly'; readonly parameters: 'extension' | 'scoped' };
 	}
 	interface ConversionOperatorDeclaration {
-		readonly __slotModifiers__?: { readonly returnType: 'readonly'; readonly parameters: 'scoped' };
+		readonly __slotModifiers__?: { readonly returnType: 'readonly'; readonly parameters: 'extension' | 'scoped' };
 	}
 	interface DeclarationList {
 		readonly __slotModifiers__?: {
@@ -8619,16 +8953,16 @@ declare module '../types.js' {
 		};
 	}
 	interface ConstructorDeclaration {
-		readonly __slotModifiers__?: { readonly parameters: 'scoped' };
+		readonly __slotModifiers__?: { readonly parameters: 'extension' | 'scoped' };
 	}
 	interface DestructorDeclaration {
-		readonly __slotModifiers__?: { readonly parameters: 'scoped' };
+		readonly __slotModifiers__?: { readonly parameters: 'extension' | 'scoped' };
 	}
 	interface MethodDeclaration {
 		readonly __slotModifiers__?: {
 			readonly returnType: 'readonly';
 			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly parameters: 'scoped';
+			readonly parameters: 'extension' | 'scoped';
 		};
 	}
 	interface EventDeclaration {
@@ -8640,18 +8974,18 @@ declare module '../types.js' {
 	interface IndexerDeclaration {
 		readonly __slotModifiers__?: {
 			readonly type: 'readonly';
-			readonly parameters: 'scoped';
+			readonly parameters: 'extension' | 'scoped';
 			readonly value: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 		};
 	}
 	interface BracketedParameterList {
-		readonly __slotModifiers__?: { readonly elements: 'scoped' };
+		readonly __slotModifiers__?: { readonly elements: 'extension' | 'scoped' };
 	}
 	interface PropertyDeclaration {
 		readonly __slotModifiers__?: { readonly type: 'readonly' };
 	}
 	interface ParameterList {
-		readonly __slotModifiers__?: { readonly elements: 'scoped' };
+		readonly __slotModifiers__?: { readonly elements: 'extension' | 'scoped' };
 	}
 	interface Parameter {
 		readonly __slotModifiers__?: {
@@ -8804,7 +9138,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: {
 			readonly returnType: 'readonly';
 			readonly typeParameters: 'contravariant' | 'covariant';
-			readonly parameters: 'scoped';
+			readonly parameters: 'extension' | 'scoped';
 		};
 	}
 	interface ConstantPattern {
@@ -8814,7 +9148,7 @@ declare module '../types.js' {
 		readonly __slotModifiers__?: { readonly type: 'readonly' };
 	}
 	interface Subpattern {
-		readonly __slotModifiers__?: { readonly subpatternArm: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
+		readonly __slotModifiers__?: { readonly label: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface RelationalPattern {
 		readonly __slotModifiers__?: { readonly right: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
@@ -8881,9 +9215,6 @@ declare module '../types.js' {
 			readonly left: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 			readonly right: 'readonly';
 		};
-	}
-	interface IsPatternExpression {
-		readonly __slotModifiers__?: { readonly left: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
 	interface CastExpression {
 		readonly __slotModifiers__?: {
@@ -9177,6 +9508,9 @@ declare module '../types.js' {
 	interface ForeachVariableDeclaration {
 		readonly __slotModifiers__?: { readonly type: 'readonly' };
 	}
+	interface UsingDirectiveAlias {
+		readonly __slotModifiers__?: { readonly path: 'readonly' };
+	}
 	interface Ordering {
 		readonly __slotModifiers__?: { readonly expression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static' };
 	}
@@ -9254,9 +9588,6 @@ declare module '../types.js' {
 			readonly object: 'async' | 'optionalChain' | 'static';
 			readonly elementBindingExpression: 'async' | 'optionalChain' | 'prefix' | 'raw' | 'static';
 		};
-	}
-	interface UsingDirectiveAlias {
-		readonly __slotModifiers__?: { readonly path: 'readonly' };
 	}
 	interface SwitchSectionCase {
 		readonly __slotModifiers__?: {

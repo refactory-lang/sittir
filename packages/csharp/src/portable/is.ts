@@ -29,20 +29,20 @@ import {
 	pathOf392,
 	pathOf403,
 	pathOf404,
+	pathOf426,
 	pathOf427,
-	pathOf428,
-	pathOf443,
-	pathOf481,
-	pathOf484,
+	pathOf442,
+	pathOf480,
+	pathOf483,
 	pathOf540,
 	pathOf550,
 	pathOf561,
 	pathOf563,
 	pathOf564,
-	pathOf569,
-	pathOf570,
-	pathOf573,
-	pathOf574
+	pathOf571,
+	pathOf572,
+	pathOf575,
+	pathOf576
 } from './paths.js';
 const kinds0 = (kind: number): any => {
 	switch (kind) {
@@ -70,13 +70,13 @@ const kinds0 = (kind: number): any => {
 		case 322:
 		case 340:
 		case 378:
-		case 452:
+		case 451:
+		case 546:
 		case 547:
-		case 569:
-		case 570:
-		case 573:
-		case 574:
-		case 577:
+		case 571:
+		case 572:
+		case 575:
+		case 576:
 			return true;
 		default:
 			return false;
@@ -110,13 +110,13 @@ const kinds2 = (kind: number): any => {
 		case 168:
 		case 169:
 		case 170:
+		case 214:
+		case 215:
+		case 216:
+		case 217:
+		case 218:
+		case 219:
 		case 220:
-		case 221:
-		case 222:
-		case 223:
-		case 224:
-		case 225:
-		case 226:
 		case 227:
 		case 228:
 		case 229:
@@ -139,29 +139,29 @@ const kinds2 = (kind: number): any => {
 		case 423:
 		case 424:
 		case 425:
-		case 426:
+		case 427:
 		case 428:
-		case 429:
+		case 432:
 		case 433:
 		case 434:
-		case 435:
-		case 440:
-		case 442:
+		case 439:
+		case 441:
+		case 444:
 		case 445:
 		case 446:
 		case 447:
-		case 448:
+		case 450:
 		case 451:
 		case 452:
-		case 453:
+		case 454:
 		case 455:
 		case 456:
 		case 457:
-		case 458:
+		case 461:
 		case 462:
 		case 463:
 		case 464:
-		case 465:
+		case 467:
 		case 468:
 		case 469:
 		case 470:
@@ -170,9 +170,8 @@ const kinds2 = (kind: number): any => {
 		case 473:
 		case 474:
 		case 475:
-		case 476:
-		case 481:
-		case 484:
+		case 480:
+		case 483:
 		case 558:
 		case 559:
 		case 560:
@@ -181,10 +180,10 @@ const kinds2 = (kind: number): any => {
 		case 563:
 		case 564:
 		case 565:
-		case 566:
-		case 575:
-		case 576:
-		case 629:
+		case 568:
+		case 577:
+		case 578:
+		case 632:
 			return true;
 		default:
 			return false;
@@ -204,13 +203,13 @@ const kinds3 = (kind: number): any => {
 		case 168:
 		case 169:
 		case 170:
+		case 214:
+		case 215:
+		case 216:
+		case 217:
+		case 218:
+		case 219:
 		case 220:
-		case 221:
-		case 222:
-		case 223:
-		case 224:
-		case 225:
-		case 226:
 		case 227:
 		case 228:
 		case 229:
@@ -244,29 +243,29 @@ const kinds3 = (kind: number): any => {
 		case 423:
 		case 424:
 		case 425:
-		case 426:
+		case 427:
 		case 428:
-		case 429:
+		case 432:
 		case 433:
 		case 434:
-		case 435:
-		case 440:
-		case 442:
+		case 439:
+		case 441:
+		case 444:
 		case 445:
 		case 446:
 		case 447:
-		case 448:
+		case 450:
 		case 451:
 		case 452:
-		case 453:
+		case 454:
 		case 455:
 		case 456:
 		case 457:
-		case 458:
+		case 461:
 		case 462:
 		case 463:
 		case 464:
-		case 465:
+		case 467:
 		case 468:
 		case 469:
 		case 470:
@@ -275,10 +274,9 @@ const kinds3 = (kind: number): any => {
 		case 473:
 		case 474:
 		case 475:
-		case 476:
-		case 481:
-		case 484:
-		case 537:
+		case 480:
+		case 483:
+		case 536:
 		case 558:
 		case 559:
 		case 560:
@@ -287,10 +285,10 @@ const kinds3 = (kind: number): any => {
 		case 563:
 		case 564:
 		case 565:
-		case 566:
-		case 575:
-		case 576:
-		case 629:
+		case 568:
+		case 577:
+		case 578:
+		case 632:
 			return true;
 		default:
 			return false;
@@ -324,13 +322,13 @@ const kinds5 = (kind: number): any => {
 		case 168:
 		case 169:
 		case 170:
+		case 214:
+		case 215:
+		case 216:
+		case 217:
+		case 218:
+		case 219:
 		case 220:
-		case 221:
-		case 222:
-		case 223:
-		case 224:
-		case 225:
-		case 226:
 		case 227:
 		case 228:
 		case 229:
@@ -342,6 +340,7 @@ const kinds5 = (kind: number): any => {
 		case 247:
 		case 259:
 		case 260:
+		case 261:
 		case 262:
 		case 267:
 		case 268:
@@ -396,29 +395,29 @@ const kinds5 = (kind: number): any => {
 		case 423:
 		case 424:
 		case 425:
-		case 426:
+		case 427:
 		case 428:
-		case 429:
+		case 432:
 		case 433:
 		case 434:
-		case 435:
-		case 440:
-		case 442:
+		case 439:
+		case 441:
+		case 444:
 		case 445:
 		case 446:
 		case 447:
-		case 448:
+		case 450:
 		case 451:
 		case 452:
-		case 453:
+		case 454:
 		case 455:
 		case 456:
 		case 457:
-		case 458:
+		case 461:
 		case 462:
 		case 463:
 		case 464:
-		case 465:
+		case 467:
 		case 468:
 		case 469:
 		case 470:
@@ -427,9 +426,9 @@ const kinds5 = (kind: number): any => {
 		case 473:
 		case 474:
 		case 475:
-		case 476:
-		case 481:
-		case 484:
+		case 480:
+		case 483:
+		case 546:
 		case 547:
 		case 551:
 		case 552:
@@ -441,19 +440,19 @@ const kinds5 = (kind: number): any => {
 		case 563:
 		case 564:
 		case 565:
-		case 566:
 		case 567:
+		case 568:
 		case 569:
-		case 570:
-		case 573:
-		case 574:
+		case 571:
+		case 572:
 		case 575:
 		case 576:
 		case 577:
-		case 580:
+		case 578:
 		case 581:
 		case 582:
-		case 629:
+		case 583:
+		case 632:
 			return true;
 		default:
 			return false;
@@ -490,13 +489,13 @@ const kinds6 = (kind: number): any => {
 		case 168:
 		case 169:
 		case 170:
+		case 214:
+		case 215:
+		case 216:
+		case 217:
+		case 218:
+		case 219:
 		case 220:
-		case 221:
-		case 222:
-		case 223:
-		case 224:
-		case 225:
-		case 226:
 		case 227:
 		case 228:
 		case 229:
@@ -517,10 +516,10 @@ const kinds6 = (kind: number): any => {
 		case 342:
 		case 344:
 		case 346:
-		case 464:
-		case 469:
-		case 481:
-		case 484:
+		case 463:
+		case 468:
+		case 480:
+		case 483:
 		case 558:
 		case 559:
 		case 560:
@@ -543,10 +542,10 @@ const kinds7 = (kind: number): any => {
 };
 const kinds8 = (kind: number): any => {
 	switch (kind) {
-		case 431:
-		case 533:
-		case 578:
+		case 430:
+		case 532:
 		case 579:
+		case 580:
 			return true;
 		default:
 			return false;
@@ -560,7 +559,7 @@ const kinds9 = (kind: number): any => {
 		case 416:
 		case 417:
 		case 419:
-		case 546:
+		case 545:
 			return true;
 		default:
 			return false;
@@ -576,16 +575,16 @@ const kinds10 = (kind: number): any => {
 		case 416:
 		case 417:
 		case 419:
-		case 431:
-		case 533:
-		case 546:
+		case 430:
+		case 532:
+		case 545:
 		case 548:
 		case 553:
 		case 554:
 		case 555:
 		case 556:
-		case 578:
 		case 579:
+		case 580:
 			return true;
 		default:
 			return false;
@@ -597,10 +596,10 @@ const kinds11 = (kind: number): any => {
 		case 272:
 		case 278:
 		case 280:
-		case 569:
-		case 570:
-		case 573:
-		case 574:
+		case 571:
+		case 572:
+		case 575:
+		case 576:
 			return true;
 		default:
 			return false;
@@ -613,7 +612,7 @@ const kinds12 = (kind: number): any => {
 		case 321:
 		case 322:
 		case 378:
-		case 547:
+		case 546:
 			return true;
 		default:
 			return false;
@@ -622,9 +621,9 @@ const kinds12 = (kind: number): any => {
 const kinds13 = (kind: number): any => {
 	switch (kind) {
 		case 289:
-		case 461:
-		case 467:
-		case 531:
+		case 460:
+		case 466:
+		case 530:
 		case 550:
 			return true;
 		default:
@@ -635,9 +634,9 @@ const kinds14 = (kind: number): any => {
 	switch (kind) {
 		case 285:
 		case 312:
-		case 428:
-		case 445:
-		case 456:
+		case 427:
+		case 444:
+		case 455:
 			return true;
 		default:
 			return false;
@@ -645,12 +644,12 @@ const kinds14 = (kind: number): any => {
 };
 const kinds15 = (kind: number): any => {
 	switch (kind) {
-		case 451:
-		case 455:
+		case 450:
+		case 454:
+		case 456:
 		case 457:
-		case 458:
-		case 462:
-		case 474:
+		case 461:
+		case 473:
 			return true;
 		default:
 			return false;
@@ -658,14 +657,14 @@ const kinds15 = (kind: number): any => {
 };
 const kinds16 = (kind: number): any => {
 	switch (kind) {
-		case 451:
-		case 453:
-		case 455:
+		case 450:
+		case 452:
+		case 454:
+		case 456:
 		case 457:
-		case 458:
-		case 462:
-		case 474:
-		case 476:
+		case 461:
+		case 473:
+		case 475:
 			return true;
 		default:
 			return false;
@@ -695,13 +694,13 @@ const kinds18 = (kind: number): any => {
 		case 168:
 		case 169:
 		case 170:
+		case 214:
+		case 215:
+		case 216:
+		case 217:
+		case 218:
+		case 219:
 		case 220:
-		case 221:
-		case 222:
-		case 223:
-		case 224:
-		case 225:
-		case 226:
 		case 227:
 		case 228:
 		case 229:
@@ -711,10 +710,10 @@ const kinds18 = (kind: number): any => {
 		case 233:
 		case 244:
 		case 247:
-		case 464:
-		case 469:
-		case 481:
-		case 484:
+		case 463:
+		case 468:
+		case 480:
+		case 483:
 		case 558:
 		case 559:
 		case 560:
@@ -737,10 +736,10 @@ const kinds19 = (kind: number): any => {
 };
 const kinds20 = (kind: number): any => {
 	switch (kind) {
-		case 223:
-		case 224:
-		case 225:
-		case 226:
+		case 217:
+		case 218:
+		case 219:
+		case 220:
 			return true;
 		default:
 			return false;
@@ -748,13 +747,13 @@ const kinds20 = (kind: number): any => {
 };
 const kinds21 = (kind: number): any => {
 	switch (kind) {
+		case 214:
+		case 215:
+		case 216:
+		case 217:
+		case 218:
+		case 219:
 		case 220:
-		case 221:
-		case 222:
-		case 223:
-		case 224:
-		case 225:
-		case 226:
 			return true;
 		default:
 			return false;
@@ -782,8 +781,8 @@ const kinds23 = (kind: number): any => {
 		case 233:
 		case 244:
 		case 247:
-		case 481:
-		case 484:
+		case 480:
+		case 483:
 		case 558:
 		case 559:
 		case 560:
@@ -1804,33 +1803,125 @@ const paths153 = (path: any) =>
 	path === 'declaration.member.method.signature.static.extern.public.internal' ||
 	path === 'declaration.member.method.signature.static.public.internal';
 const paths154 = (path: any) =>
+	path === 'declaration.member.operator.arithmetic.add.public' ||
+	path === 'declaration.member.operator.arithmetic.subtract.public' ||
+	path === 'declaration.member.operator.arithmetic.multiply.public' ||
+	path === 'declaration.member.operator.arithmetic.divide.public' ||
+	path === 'declaration.member.operator.arithmetic.modulo.public' ||
 	path === 'declaration.member.operator.arithmetic.add' ||
 	path === 'declaration.member.operator.arithmetic.subtract' ||
 	path === 'declaration.member.operator.arithmetic.multiply' ||
 	path === 'declaration.member.operator.arithmetic.divide' ||
 	path === 'declaration.member.operator.arithmetic.modulo';
 const paths155 = (path: any) =>
+	path === 'declaration.member.operator.arithmetic.add.public' || path === 'declaration.member.operator.arithmetic.add';
+const paths156 = (path: any) =>
+	path === 'declaration.member.operator.arithmetic.divide.public' ||
+	path === 'declaration.member.operator.arithmetic.divide';
+const paths157 = (path: any) =>
+	path === 'declaration.member.operator.arithmetic.modulo.public' ||
+	path === 'declaration.member.operator.arithmetic.modulo';
+const paths158 = (path: any) =>
+	path === 'declaration.member.operator.arithmetic.multiply.public' ||
+	path === 'declaration.member.operator.arithmetic.multiply';
+const paths159 = (path: any) =>
+	path === 'declaration.member.operator.arithmetic.subtract.public' ||
+	path === 'declaration.member.operator.arithmetic.subtract';
+const paths160 = (path: any) =>
+	path === 'declaration.member.operator.bitwise.xor.public' ||
+	path === 'declaration.member.operator.bitwise.or.public' ||
+	path === 'declaration.member.operator.bitwise.and.public' ||
 	path === 'declaration.member.operator.bitwise.xor' ||
 	path === 'declaration.member.operator.bitwise.or' ||
 	path === 'declaration.member.operator.bitwise.and';
-const paths156 = (path: any) =>
-	path === 'declaration.member.operator.boolean.true' || path === 'declaration.member.operator.boolean.false';
-const paths157 = (path: any) =>
+const paths161 = (path: any) =>
+	path === 'declaration.member.operator.bitwise.and.public' || path === 'declaration.member.operator.bitwise.and';
+const paths162 = (path: any) =>
+	path === 'declaration.member.operator.bitwise.or.public' || path === 'declaration.member.operator.bitwise.or';
+const paths163 = (path: any) =>
+	path === 'declaration.member.operator.bitwise.xor.public' || path === 'declaration.member.operator.bitwise.xor';
+const paths164 = (path: any) =>
+	path === 'declaration.member.operator.boolean.true.public' ||
+	path === 'declaration.member.operator.boolean.false.public' ||
+	path === 'declaration.member.operator.boolean.true' ||
+	path === 'declaration.member.operator.boolean.false';
+const paths165 = (path: any) =>
+	path === 'declaration.member.operator.boolean.false.public' || path === 'declaration.member.operator.boolean.false';
+const paths166 = (path: any) =>
+	path === 'declaration.member.operator.boolean.true.public' || path === 'declaration.member.operator.boolean.true';
+const paths167 = (path: any) =>
+	path === 'declaration.member.operator.comparison.equal.public' ||
+	path === 'declaration.member.operator.comparison.not_equal.public' ||
+	path === 'declaration.member.operator.comparison.greater.public' ||
+	path === 'declaration.member.operator.comparison.less.public' ||
+	path === 'declaration.member.operator.comparison.greater_equal.public' ||
+	path === 'declaration.member.operator.comparison.less_equal.public' ||
 	path === 'declaration.member.operator.comparison.equal' ||
 	path === 'declaration.member.operator.comparison.not_equal' ||
 	path === 'declaration.member.operator.comparison.greater' ||
 	path === 'declaration.member.operator.comparison.less' ||
 	path === 'declaration.member.operator.comparison.greater_equal' ||
 	path === 'declaration.member.operator.comparison.less_equal';
-const paths158 = (path: any) =>
+const paths168 = (path: any) =>
+	path === 'declaration.member.operator.comparison.equal.public' ||
+	path === 'declaration.member.operator.comparison.equal';
+const paths169 = (path: any) =>
+	path === 'declaration.member.operator.comparison.greater.public' ||
+	path === 'declaration.member.operator.comparison.greater';
+const paths170 = (path: any) =>
+	path === 'declaration.member.operator.comparison.greater_equal.public' ||
+	path === 'declaration.member.operator.comparison.greater_equal';
+const paths171 = (path: any) =>
+	path === 'declaration.member.operator.comparison.less.public' ||
+	path === 'declaration.member.operator.comparison.less';
+const paths172 = (path: any) =>
+	path === 'declaration.member.operator.comparison.less_equal.public' ||
+	path === 'declaration.member.operator.comparison.less_equal';
+const paths173 = (path: any) =>
+	path === 'declaration.member.operator.comparison.not_equal.public' ||
+	path === 'declaration.member.operator.comparison.not_equal';
+const paths174 = (path: any) =>
+	path === 'declaration.member.operator.conversion.explicit.public' ||
+	path === 'declaration.member.operator.conversion.explicit';
+const paths175 = (path: any) =>
+	path === 'declaration.member.operator.conversion.implicit.public' ||
+	path === 'declaration.member.operator.conversion.implicit';
+const paths176 = (path: any) =>
+	path === 'declaration.member.operator.shift.left.public' ||
+	path === 'declaration.member.operator.shift.right.public' ||
+	path === 'declaration.member.operator.shift.right_unsigned.public' ||
 	path === 'declaration.member.operator.shift.left' ||
 	path === 'declaration.member.operator.shift.right' ||
 	path === 'declaration.member.operator.shift.right_unsigned';
-const paths159 = (path: any) =>
-	path === 'declaration.member.operator.unary.not' || path === 'declaration.member.operator.unary.bitwise_not';
-const paths160 = (path: any) =>
-	path === 'declaration.member.operator.update.increment' || path === 'declaration.member.operator.update.decrement';
-const paths161 = (path: any) =>
+const paths177 = (path: any) =>
+	path === 'declaration.member.operator.shift.left.public' || path === 'declaration.member.operator.shift.left';
+const paths178 = (path: any) =>
+	path === 'declaration.member.operator.shift.right.public' || path === 'declaration.member.operator.shift.right';
+const paths179 = (path: any) =>
+	path === 'declaration.member.operator.shift.right_unsigned.public' ||
+	path === 'declaration.member.operator.shift.right_unsigned';
+const paths180 = (path: any) =>
+	path === 'declaration.member.operator.unary.not.public' ||
+	path === 'declaration.member.operator.unary.bitwise_not.public' ||
+	path === 'declaration.member.operator.unary.not' ||
+	path === 'declaration.member.operator.unary.bitwise_not';
+const paths181 = (path: any) =>
+	path === 'declaration.member.operator.unary.bitwise_not.public' ||
+	path === 'declaration.member.operator.unary.bitwise_not';
+const paths182 = (path: any) =>
+	path === 'declaration.member.operator.unary.not.public' || path === 'declaration.member.operator.unary.not';
+const paths183 = (path: any) =>
+	path === 'declaration.member.operator.update.increment.public' ||
+	path === 'declaration.member.operator.update.decrement.public' ||
+	path === 'declaration.member.operator.update.increment' ||
+	path === 'declaration.member.operator.update.decrement';
+const paths184 = (path: any) =>
+	path === 'declaration.member.operator.update.decrement.public' ||
+	path === 'declaration.member.operator.update.decrement';
+const paths185 = (path: any) =>
+	path === 'declaration.member.operator.update.increment.public' ||
+	path === 'declaration.member.operator.update.increment';
+const paths186 = (path: any) =>
 	path === 'declaration.member.property.extern.protected.internal' ||
 	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.extern.public' ||
@@ -1838,27 +1929,27 @@ const paths161 = (path: any) =>
 	path === 'declaration.member.property.extern.protected' ||
 	path === 'declaration.member.property.extern.private' ||
 	path === 'declaration.member.property.extern';
-const paths162 = (path: any) =>
+const paths187 = (path: any) =>
 	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.extern.private';
-const paths163 = (path: any) =>
+const paths188 = (path: any) =>
 	path === 'declaration.member.property.extern.protected.internal' ||
 	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.extern.protected';
-const paths164 = (path: any) =>
+const paths189 = (path: any) =>
 	path === 'declaration.member.property.extern.public' || path === 'declaration.member.property.extern.public.internal';
-const paths165 = (path: any) =>
+const paths190 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.private.protected' ||
 	path === 'declaration.member.property.signature.abstract.private' ||
 	path === 'declaration.member.property.extern.private' ||
 	path === 'declaration.member.property.private';
-const paths166 = (path: any) =>
+const paths191 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.extern.private.protected' ||
 	path === 'declaration.member.property.private.protected';
-const paths167 = (path: any) =>
+const paths192 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected.internal' ||
 	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.extern.protected.internal' ||
@@ -1868,22 +1959,22 @@ const paths167 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected' ||
 	path === 'declaration.member.property.extern.protected' ||
 	path === 'declaration.member.property.protected';
-const paths168 = (path: any) =>
+const paths193 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected.internal' ||
 	path === 'declaration.member.property.extern.protected.internal' ||
 	path === 'declaration.member.property.protected.internal';
-const paths169 = (path: any) =>
+const paths194 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.public' ||
 	path === 'declaration.member.property.signature.abstract.public.internal' ||
 	path === 'declaration.member.property.extern.public' ||
 	path === 'declaration.member.property.extern.public.internal' ||
 	path === 'declaration.member.property.public' ||
 	path === 'declaration.member.property.public.internal';
-const paths170 = (path: any) =>
+const paths195 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.public.internal' ||
 	path === 'declaration.member.property.extern.public.internal' ||
 	path === 'declaration.member.property.public.internal';
-const paths171 = (path: any) =>
+const paths196 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected.internal' ||
 	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.signature.abstract.public' ||
@@ -1891,89 +1982,89 @@ const paths171 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected' ||
 	path === 'declaration.member.property.signature.abstract.private' ||
 	path === 'declaration.member.property.signature.abstract';
-const paths172 = (path: any) =>
+const paths197 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.signature.abstract.private';
-const paths173 = (path: any) =>
+const paths198 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.protected.internal' ||
 	path === 'declaration.member.property.signature.abstract.private.protected' ||
 	path === 'declaration.member.property.signature.abstract.protected';
-const paths174 = (path: any) =>
+const paths199 = (path: any) =>
 	path === 'declaration.member.property.signature.abstract.public' ||
 	path === 'declaration.member.property.signature.abstract.public.internal';
-const paths175 = (path: any) =>
+const paths200 = (path: any) =>
 	path === 'declaration.parameter.input.variable' || path === 'declaration.parameter.input';
-const paths176 = (path: any) =>
+const paths201 = (path: any) =>
 	path === 'declaration.type.class.private.protected' ||
 	path === 'declaration.type.class.private.file' ||
 	path === 'declaration.type.class.private';
-const paths177 = (path: any) =>
+const paths202 = (path: any) =>
 	path === 'declaration.type.class.record.private.protected' ||
 	path === 'declaration.type.class.record.private.file' ||
 	path === 'declaration.type.class.record.private';
-const paths178 = (path: any) =>
+const paths203 = (path: any) =>
 	path === 'declaration.type.class.protected.internal' ||
 	path === 'declaration.type.class.private.protected' ||
 	path === 'declaration.type.class.protected';
-const paths179 = (path: any) =>
+const paths204 = (path: any) =>
 	path === 'declaration.type.class.record.protected.internal' ||
 	path === 'declaration.type.class.record.private.protected' ||
 	path === 'declaration.type.class.record.protected';
-const paths180 = (path: any) =>
+const paths205 = (path: any) =>
 	path === 'declaration.type.class.public' || path === 'declaration.type.class.public.internal';
-const paths181 = (path: any) =>
+const paths206 = (path: any) =>
 	path === 'declaration.type.class.record.public' || path === 'declaration.type.class.record.public.internal';
-const paths182 = (path: any) =>
+const paths207 = (path: any) =>
 	path === 'declaration.type.delegate.private.protected' ||
 	path === 'declaration.type.delegate.private.file' ||
 	path === 'declaration.type.delegate.private';
-const paths183 = (path: any) =>
+const paths208 = (path: any) =>
 	path === 'declaration.type.delegate.protected.internal' ||
 	path === 'declaration.type.delegate.private.protected' ||
 	path === 'declaration.type.delegate.protected';
-const paths184 = (path: any) =>
+const paths209 = (path: any) =>
 	path === 'declaration.type.delegate.public' || path === 'declaration.type.delegate.public.internal';
-const paths185 = (path: any) =>
+const paths210 = (path: any) =>
 	path === 'declaration.type.enum.private.protected' ||
 	path === 'declaration.type.enum.private.file' ||
 	path === 'declaration.type.enum.private';
-const paths186 = (path: any) =>
+const paths211 = (path: any) =>
 	path === 'declaration.type.enum.protected.internal' ||
 	path === 'declaration.type.enum.private.protected' ||
 	path === 'declaration.type.enum.protected';
-const paths187 = (path: any) =>
+const paths212 = (path: any) =>
 	path === 'declaration.type.enum.public' || path === 'declaration.type.enum.public.internal';
-const paths188 = (path: any) =>
+const paths213 = (path: any) =>
 	path === 'declaration.type.interface.private.protected' ||
 	path === 'declaration.type.interface.private.file' ||
 	path === 'declaration.type.interface.private';
-const paths189 = (path: any) =>
+const paths214 = (path: any) =>
 	path === 'declaration.type.interface.protected.internal' ||
 	path === 'declaration.type.interface.private.protected' ||
 	path === 'declaration.type.interface.protected';
-const paths190 = (path: any) =>
+const paths215 = (path: any) =>
 	path === 'declaration.type.interface.public' || path === 'declaration.type.interface.public.internal';
-const paths191 = (path: any) =>
+const paths216 = (path: any) =>
 	path === 'declaration.type.struct.record.private.protected' ||
 	path === 'declaration.type.struct.record.private.file' ||
 	path === 'declaration.type.struct.record.private';
-const paths192 = (path: any) =>
+const paths217 = (path: any) =>
 	path === 'declaration.type.struct.private.protected' ||
 	path === 'declaration.type.struct.private.file' ||
 	path === 'declaration.type.struct.private';
-const paths193 = (path: any) =>
+const paths218 = (path: any) =>
 	path === 'declaration.type.struct.record.protected.internal' ||
 	path === 'declaration.type.struct.record.private.protected' ||
 	path === 'declaration.type.struct.record.protected';
-const paths194 = (path: any) =>
+const paths219 = (path: any) =>
 	path === 'declaration.type.struct.protected.internal' ||
 	path === 'declaration.type.struct.private.protected' ||
 	path === 'declaration.type.struct.protected';
-const paths195 = (path: any) =>
+const paths220 = (path: any) =>
 	path === 'declaration.type.struct.record.public' || path === 'declaration.type.struct.record.public.internal';
-const paths196 = (path: any) =>
+const paths221 = (path: any) =>
 	path === 'declaration.type.struct.public' || path === 'declaration.type.struct.public.internal';
-const paths197 = (path: any) =>
+const paths222 = (path: any) =>
 	path === 'expression.assignment.compound.add' ||
 	path === 'expression.assignment.compound.subtract' ||
 	path === 'expression.assignment.compound.multiply' ||
@@ -1986,25 +2077,25 @@ const paths197 = (path: any) =>
 	path === 'expression.assignment.compound.shift_right' ||
 	path === 'expression.assignment.compound.shift_right_unsigned' ||
 	path === 'expression.assignment.compound.coalesce';
-const paths198 = (path: any) =>
+const paths223 = (path: any) =>
 	path === 'expression.binary.arithmetic.add' ||
 	path === 'expression.binary.arithmetic.subtract' ||
 	path === 'expression.binary.arithmetic.multiply' ||
 	path === 'expression.binary.arithmetic.divide' ||
 	path === 'expression.binary.arithmetic.modulo';
-const paths199 = (path: any) =>
+const paths224 = (path: any) =>
 	path === 'expression.binary.bitwise.and' ||
 	path === 'expression.binary.bitwise.or' ||
 	path === 'expression.binary.bitwise.xor';
-const paths200 = (path: any) =>
+const paths225 = (path: any) =>
 	path === 'expression.binary.comparison.equal' ||
 	path === 'expression.binary.comparison.not_equal' ||
 	path === 'expression.binary.comparison.less' ||
 	path === 'expression.binary.comparison.greater' ||
 	path === 'expression.binary.comparison.less_equal' ||
 	path === 'expression.binary.comparison.greater_equal';
-const paths201 = (path: any) => path === 'expression.binary.logical.and' || path === 'expression.binary.logical.or';
-const paths202 = (path: any) =>
+const paths226 = (path: any) => path === 'expression.binary.logical.and' || path === 'expression.binary.logical.or';
+const paths227 = (path: any) =>
 	path === 'expression.binary.shift.left' ||
 	path === 'expression.binary.shift.right' ||
 	path === 'expression.binary.shift.right_unsigned';
@@ -2559,554 +2650,606 @@ export const reads210 = (kind: number, node: any) => kind === 300 && node !== un
 
 export const reads211 = (kind: number, node: any) => kind === 292 && node !== undefined && paths154(pathOf292(node));
 
-export const reads212 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.add';
+export const reads212 = (kind: number, node: any) => kind === 292 && node !== undefined && paths155(pathOf292(node));
 
 export const reads213 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.divide';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.add.public';
 
-export const reads214 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.modulo';
+export const reads214 = (kind: number, node: any) => kind === 292 && node !== undefined && paths156(pathOf292(node));
 
 export const reads215 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.multiply';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.divide.public';
 
-export const reads216 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.subtract';
+export const reads216 = (kind: number, node: any) => kind === 292 && node !== undefined && paths157(pathOf292(node));
 
-export const reads217 = (kind: number, node: any) => kind === 292 && node !== undefined && paths155(pathOf292(node));
+export const reads217 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.modulo.public';
 
-export const reads218 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.bitwise.and';
+export const reads218 = (kind: number, node: any) => kind === 292 && node !== undefined && paths158(pathOf292(node));
 
 export const reads219 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.bitwise.or';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.multiply.public';
 
-export const reads220 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.bitwise.xor';
+export const reads220 = (kind: number, node: any) => kind === 292 && node !== undefined && paths159(pathOf292(node));
 
-export const reads221 = (kind: number, node: any) => kind === 292 && node !== undefined && paths156(pathOf292(node));
+export const reads221 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.arithmetic.subtract.public';
 
-export const reads222 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.boolean.false';
+export const reads222 = (kind: number, node: any) => kind === 292 && node !== undefined && paths160(pathOf292(node));
 
-export const reads223 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.boolean.true';
+export const reads223 = (kind: number, node: any) => kind === 292 && node !== undefined && paths161(pathOf292(node));
 
-export const reads224 = (kind: number, node: any) => kind === 292 && node !== undefined && paths157(pathOf292(node));
+export const reads224 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.bitwise.and.public';
 
-export const reads225 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.equal';
+export const reads225 = (kind: number, node: any) => kind === 292 && node !== undefined && paths162(pathOf292(node));
 
 export const reads226 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.greater';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.bitwise.or.public';
 
-export const reads227 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.greater_equal';
+export const reads227 = (kind: number, node: any) => kind === 292 && node !== undefined && paths163(pathOf292(node));
 
 export const reads228 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.less';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.bitwise.xor.public';
 
-export const reads229 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.less_equal';
+export const reads229 = (kind: number, node: any) => kind === 292 && node !== undefined && paths164(pathOf292(node));
 
-export const reads230 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.not_equal';
+export const reads230 = (kind: number, node: any) => kind === 292 && node !== undefined && paths165(pathOf292(node));
 
 export const reads231 = (kind: number, node: any) =>
-	kind === 293 && node !== undefined && pathOf293(node) === 'declaration.member.operator.conversion.explicit';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.boolean.false.public';
 
-export const reads232 = (kind: number, node: any) =>
-	kind === 293 && node !== undefined && pathOf293(node) === 'declaration.member.operator.conversion.implicit';
+export const reads232 = (kind: number, node: any) => kind === 292 && node !== undefined && paths166(pathOf292(node));
 
-export const reads233 = (kind: number, node: any) => kind === 292 && node !== undefined && paths158(pathOf292(node));
+export const reads233 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.boolean.true.public';
 
-export const reads234 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.shift.left';
+export const reads234 = (kind: number, node: any) => kind === 292 && node !== undefined && paths167(pathOf292(node));
 
-export const reads235 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.shift.right';
+export const reads235 = (kind: number, node: any) => kind === 292 && node !== undefined && paths168(pathOf292(node));
 
 export const reads236 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.shift.right_unsigned';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.equal.public';
 
-export const reads237 = (kind: number, node: any) => kind === 292 && node !== undefined && paths159(pathOf292(node));
+export const reads237 = (kind: number, node: any) => kind === 292 && node !== undefined && paths169(pathOf292(node));
 
 export const reads238 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.unary.bitwise_not';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.greater.public';
 
-export const reads239 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.unary.not';
+export const reads239 = (kind: number, node: any) => kind === 292 && node !== undefined && paths170(pathOf292(node));
 
-export const reads240 = (kind: number, node: any) => kind === 292 && node !== undefined && paths160(pathOf292(node));
+export const reads240 = (kind: number, node: any) =>
+	kind === 292 &&
+	node !== undefined &&
+	pathOf292(node) === 'declaration.member.operator.comparison.greater_equal.public';
 
-export const reads241 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.update.decrement';
+export const reads241 = (kind: number, node: any) => kind === 292 && node !== undefined && paths171(pathOf292(node));
 
 export const reads242 = (kind: number, node: any) =>
-	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.update.increment';
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.less.public';
 
-export const reads243 = (kind: number, node: any) => kind === 307 && node !== undefined && paths161(pathOf307(node));
+export const reads243 = (kind: number, node: any) => kind === 292 && node !== undefined && paths172(pathOf292(node));
 
-export const reads244 = (kind: number, node: any) => kind === 307 && node !== undefined && paths162(pathOf307(node));
+export const reads244 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.less_equal.public';
 
-export const reads245 = (kind: number, node: any) =>
+export const reads245 = (kind: number, node: any) => kind === 292 && node !== undefined && paths173(pathOf292(node));
+
+export const reads246 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.comparison.not_equal.public';
+
+export const reads247 = (kind: number, node: any) => kind === 293 && node !== undefined && paths174(pathOf293(node));
+
+export const reads248 = (kind: number, node: any) =>
+	kind === 293 && node !== undefined && pathOf293(node) === 'declaration.member.operator.conversion.explicit.public';
+
+export const reads249 = (kind: number, node: any) => kind === 293 && node !== undefined && paths175(pathOf293(node));
+
+export const reads250 = (kind: number, node: any) =>
+	kind === 293 && node !== undefined && pathOf293(node) === 'declaration.member.operator.conversion.implicit.public';
+
+export const reads251 = (kind: number, node: any) => kind === 292 && node !== undefined && paths176(pathOf292(node));
+
+export const reads252 = (kind: number, node: any) => kind === 292 && node !== undefined && paths177(pathOf292(node));
+
+export const reads253 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.shift.left.public';
+
+export const reads254 = (kind: number, node: any) => kind === 292 && node !== undefined && paths178(pathOf292(node));
+
+export const reads255 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.shift.right.public';
+
+export const reads256 = (kind: number, node: any) => kind === 292 && node !== undefined && paths179(pathOf292(node));
+
+export const reads257 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.shift.right_unsigned.public';
+
+export const reads258 = (kind: number, node: any) => kind === 292 && node !== undefined && paths180(pathOf292(node));
+
+export const reads259 = (kind: number, node: any) => kind === 292 && node !== undefined && paths181(pathOf292(node));
+
+export const reads260 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.unary.bitwise_not.public';
+
+export const reads261 = (kind: number, node: any) => kind === 292 && node !== undefined && paths182(pathOf292(node));
+
+export const reads262 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.unary.not.public';
+
+export const reads263 = (kind: number, node: any) => kind === 292 && node !== undefined && paths183(pathOf292(node));
+
+export const reads264 = (kind: number, node: any) => kind === 292 && node !== undefined && paths184(pathOf292(node));
+
+export const reads265 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.update.decrement.public';
+
+export const reads266 = (kind: number, node: any) => kind === 292 && node !== undefined && paths185(pathOf292(node));
+
+export const reads267 = (kind: number, node: any) =>
+	kind === 292 && node !== undefined && pathOf292(node) === 'declaration.member.operator.update.increment.public';
+
+export const reads268 = (kind: number, node: any) => kind === 307 && node !== undefined && paths186(pathOf307(node));
+
+export const reads269 = (kind: number, node: any) => kind === 307 && node !== undefined && paths187(pathOf307(node));
+
+export const reads270 = (kind: number, node: any) =>
 	kind === 307 && node !== undefined && pathOf307(node) === 'declaration.member.property.extern.private.protected';
 
-export const reads246 = (kind: number, node: any) => kind === 307 && node !== undefined && paths163(pathOf307(node));
+export const reads271 = (kind: number, node: any) => kind === 307 && node !== undefined && paths188(pathOf307(node));
 
-export const reads247 = (kind: number, node: any) =>
+export const reads272 = (kind: number, node: any) =>
 	kind === 307 && node !== undefined && pathOf307(node) === 'declaration.member.property.extern.protected.internal';
 
-export const reads248 = (kind: number, node: any) => kind === 307 && node !== undefined && paths164(pathOf307(node));
+export const reads273 = (kind: number, node: any) => kind === 307 && node !== undefined && paths189(pathOf307(node));
 
-export const reads249 = (kind: number, node: any) =>
+export const reads274 = (kind: number, node: any) =>
 	kind === 307 && node !== undefined && pathOf307(node) === 'declaration.member.property.extern.public.internal';
 
-export const reads250 = (kind: number, node: any) => kind === 307 && node !== undefined && paths165(pathOf307(node));
+export const reads275 = (kind: number, node: any) => kind === 307 && node !== undefined && paths190(pathOf307(node));
 
-export const reads251 = (kind: number, node: any) => kind === 307 && node !== undefined && paths166(pathOf307(node));
+export const reads276 = (kind: number, node: any) => kind === 307 && node !== undefined && paths191(pathOf307(node));
 
-export const reads252 = (kind: number, node: any) => kind === 307 && node !== undefined && paths167(pathOf307(node));
+export const reads277 = (kind: number, node: any) => kind === 307 && node !== undefined && paths192(pathOf307(node));
 
-export const reads253 = (kind: number, node: any) => kind === 307 && node !== undefined && paths168(pathOf307(node));
+export const reads278 = (kind: number, node: any) => kind === 307 && node !== undefined && paths193(pathOf307(node));
 
-export const reads254 = (kind: number, node: any) => kind === 307 && node !== undefined && paths169(pathOf307(node));
+export const reads279 = (kind: number, node: any) => kind === 307 && node !== undefined && paths194(pathOf307(node));
 
-export const reads255 = (kind: number, node: any) => kind === 307 && node !== undefined && paths170(pathOf307(node));
+export const reads280 = (kind: number, node: any) => kind === 307 && node !== undefined && paths195(pathOf307(node));
 
-export const reads256 = (kind: number, node: any) => kind === 307 && node !== undefined && paths171(pathOf307(node));
+export const reads281 = (kind: number, node: any) => kind === 307 && node !== undefined && paths196(pathOf307(node));
 
-export const reads257 = (kind: number, node: any) => kind === 307 && node !== undefined && paths172(pathOf307(node));
+export const reads282 = (kind: number, node: any) => kind === 307 && node !== undefined && paths197(pathOf307(node));
 
-export const reads258 = (kind: number, node: any) =>
+export const reads283 = (kind: number, node: any) =>
 	kind === 307 &&
 	node !== undefined &&
 	pathOf307(node) === 'declaration.member.property.signature.abstract.private.protected';
 
-export const reads259 = (kind: number, node: any) => kind === 307 && node !== undefined && paths173(pathOf307(node));
+export const reads284 = (kind: number, node: any) => kind === 307 && node !== undefined && paths198(pathOf307(node));
 
-export const reads260 = (kind: number, node: any) =>
+export const reads285 = (kind: number, node: any) =>
 	kind === 307 &&
 	node !== undefined &&
 	pathOf307(node) === 'declaration.member.property.signature.abstract.protected.internal';
 
-export const reads261 = (kind: number, node: any) => kind === 307 && node !== undefined && paths174(pathOf307(node));
+export const reads286 = (kind: number, node: any) => kind === 307 && node !== undefined && paths199(pathOf307(node));
 
-export const reads262 = (kind: number, node: any) =>
+export const reads287 = (kind: number, node: any) =>
 	kind === 307 &&
 	node !== undefined &&
 	pathOf307(node) === 'declaration.member.property.signature.abstract.public.internal';
 
-export const reads263 = (kind: number, node: any) =>
+export const reads288 = (kind: number, node: any) =>
 	(kind === 340 && node !== undefined && pathOf340(node) === 'declaration.parameter.input') ||
-	(kind === 310 && node !== undefined && paths175(pathOf310(node)));
+	(kind === 310 && node !== undefined && paths200(pathOf310(node)));
 
-export const reads264 = (kind: number, node: any) =>
+export const reads289 = (kind: number, node: any) =>
 	kind === 310 && node !== undefined && pathOf310(node) === 'declaration.parameter.input.variable';
 
-export const reads265 = (kind: number, node: any) =>
+export const reads290 = (kind: number, node: any) =>
 	(kind === 340 && node !== undefined && pathOf340(node) === 'declaration.parameter.input_output') ||
 	(kind === 310 && node !== undefined && pathOf310(node) === 'declaration.parameter.input_output');
 
-export const reads266 = (kind: number, node: any) =>
+export const reads291 = (kind: number, node: any) =>
 	(kind === 340 && node !== undefined && pathOf340(node) === 'declaration.parameter.output') ||
 	(kind === 310 && node !== undefined && pathOf310(node) === 'declaration.parameter.output');
 
-export const reads267 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && paths176(pathOf270(node))) ||
-	(kind === 573 && node !== undefined && paths177(pathOf573(node)));
-
-export const reads268 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.private.file') ||
-	(kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.private.file');
-
-export const reads269 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.private.protected') ||
-	(kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.private.protected');
-
-export const reads270 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && paths178(pathOf270(node))) ||
-	(kind === 573 && node !== undefined && paths179(pathOf573(node)));
-
-export const reads271 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.protected.internal') ||
-	(kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.protected.internal');
-
-export const reads272 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && paths180(pathOf270(node))) ||
-	(kind === 573 && node !== undefined && paths181(pathOf573(node)));
-
-export const reads273 = (kind: number, node: any) =>
-	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.public.internal') ||
-	(kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.public.internal');
-
-export const reads274 = (kind: number, node: any) => kind === 573 && node !== undefined && paths177(pathOf573(node));
-
-export const reads275 = (kind: number, node: any) =>
-	kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.private.file';
-
-export const reads276 = (kind: number, node: any) =>
-	kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.private.protected';
-
-export const reads277 = (kind: number, node: any) => kind === 573 && node !== undefined && paths179(pathOf573(node));
-
-export const reads278 = (kind: number, node: any) =>
-	kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.protected.internal';
-
-export const reads279 = (kind: number, node: any) => kind === 573 && node !== undefined && paths181(pathOf573(node));
-
-export const reads280 = (kind: number, node: any) =>
-	kind === 573 && node !== undefined && pathOf573(node) === 'declaration.type.class.record.public.internal';
-
-export const reads281 = (kind: number, node: any) => kind === 280 && node !== undefined && paths182(pathOf280(node));
-
-export const reads282 = (kind: number, node: any) =>
-	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.private.file';
-
-export const reads283 = (kind: number, node: any) =>
-	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.private.protected';
-
-export const reads284 = (kind: number, node: any) => kind === 280 && node !== undefined && paths183(pathOf280(node));
-
-export const reads285 = (kind: number, node: any) =>
-	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.protected.internal';
-
-export const reads286 = (kind: number, node: any) => kind === 280 && node !== undefined && paths184(pathOf280(node));
-
-export const reads287 = (kind: number, node: any) =>
-	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.public.internal';
-
-export const reads288 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && paths185(pathOf569(node))) ||
-	(kind === 570 && node !== undefined && paths185(pathOf570(node)));
-
-export const reads289 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && pathOf569(node) === 'declaration.type.enum.private.file') ||
-	(kind === 570 && node !== undefined && pathOf570(node) === 'declaration.type.enum.private.file');
-
-export const reads290 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && pathOf569(node) === 'declaration.type.enum.private.protected') ||
-	(kind === 570 && node !== undefined && pathOf570(node) === 'declaration.type.enum.private.protected');
-
-export const reads291 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && paths186(pathOf569(node))) ||
-	(kind === 570 && node !== undefined && paths186(pathOf570(node)));
-
 export const reads292 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && pathOf569(node) === 'declaration.type.enum.protected.internal') ||
-	(kind === 570 && node !== undefined && pathOf570(node) === 'declaration.type.enum.protected.internal');
+	(kind === 270 && node !== undefined && paths201(pathOf270(node))) ||
+	(kind === 575 && node !== undefined && paths202(pathOf575(node)));
 
 export const reads293 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && paths187(pathOf569(node))) ||
-	(kind === 570 && node !== undefined && paths187(pathOf570(node)));
+	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.private.file') ||
+	(kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.private.file');
 
 export const reads294 = (kind: number, node: any) =>
-	(kind === 569 && node !== undefined && pathOf569(node) === 'declaration.type.enum.public.internal') ||
-	(kind === 570 && node !== undefined && pathOf570(node) === 'declaration.type.enum.public.internal');
+	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.private.protected') ||
+	(kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.private.protected');
 
-export const reads295 = (kind: number, node: any) => kind === 278 && node !== undefined && paths188(pathOf278(node));
+export const reads295 = (kind: number, node: any) =>
+	(kind === 270 && node !== undefined && paths203(pathOf270(node))) ||
+	(kind === 575 && node !== undefined && paths204(pathOf575(node)));
 
 export const reads296 = (kind: number, node: any) =>
-	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.private.file';
+	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.protected.internal') ||
+	(kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.protected.internal');
 
 export const reads297 = (kind: number, node: any) =>
-	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.private.protected';
+	(kind === 270 && node !== undefined && paths205(pathOf270(node))) ||
+	(kind === 575 && node !== undefined && paths206(pathOf575(node)));
 
-export const reads298 = (kind: number, node: any) => kind === 278 && node !== undefined && paths189(pathOf278(node));
+export const reads298 = (kind: number, node: any) =>
+	(kind === 270 && node !== undefined && pathOf270(node) === 'declaration.type.class.public.internal') ||
+	(kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.public.internal');
 
-export const reads299 = (kind: number, node: any) =>
-	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.protected.internal';
+export const reads299 = (kind: number, node: any) => kind === 575 && node !== undefined && paths202(pathOf575(node));
 
-export const reads300 = (kind: number, node: any) => kind === 278 && node !== undefined && paths190(pathOf278(node));
+export const reads300 = (kind: number, node: any) =>
+	kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.private.file';
 
 export const reads301 = (kind: number, node: any) =>
-	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.public.internal';
+	kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.private.protected';
 
-export const reads302 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && paths191(pathOf574(node))) ||
-	(kind === 272 && node !== undefined && paths192(pathOf272(node)));
+export const reads302 = (kind: number, node: any) => kind === 575 && node !== undefined && paths204(pathOf575(node));
 
 export const reads303 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.private.file') ||
-	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.private.file');
+	kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.protected.internal';
 
-export const reads304 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.private.protected') ||
-	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.private.protected');
+export const reads304 = (kind: number, node: any) => kind === 575 && node !== undefined && paths206(pathOf575(node));
 
 export const reads305 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && paths193(pathOf574(node))) ||
-	(kind === 272 && node !== undefined && paths194(pathOf272(node)));
+	kind === 575 && node !== undefined && pathOf575(node) === 'declaration.type.class.record.public.internal';
 
-export const reads306 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.protected.internal') ||
-	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.protected.internal');
+export const reads306 = (kind: number, node: any) => kind === 280 && node !== undefined && paths207(pathOf280(node));
 
 export const reads307 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && paths195(pathOf574(node))) ||
-	(kind === 272 && node !== undefined && paths196(pathOf272(node)));
+	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.private.file';
 
 export const reads308 = (kind: number, node: any) =>
-	(kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.public.internal') ||
-	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.public.internal');
+	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.private.protected';
 
-export const reads309 = (kind: number, node: any) => kind === 574 && node !== undefined && paths191(pathOf574(node));
+export const reads309 = (kind: number, node: any) => kind === 280 && node !== undefined && paths208(pathOf280(node));
 
 export const reads310 = (kind: number, node: any) =>
-	kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.private.file';
+	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.protected.internal';
 
-export const reads311 = (kind: number, node: any) =>
-	kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.private.protected';
+export const reads311 = (kind: number, node: any) => kind === 280 && node !== undefined && paths209(pathOf280(node));
 
-export const reads312 = (kind: number, node: any) => kind === 574 && node !== undefined && paths193(pathOf574(node));
+export const reads312 = (kind: number, node: any) =>
+	kind === 280 && node !== undefined && pathOf280(node) === 'declaration.type.delegate.public.internal';
 
 export const reads313 = (kind: number, node: any) =>
-	kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.protected.internal';
+	(kind === 571 && node !== undefined && paths210(pathOf571(node))) ||
+	(kind === 572 && node !== undefined && paths210(pathOf572(node)));
 
-export const reads314 = (kind: number, node: any) => kind === 574 && node !== undefined && paths195(pathOf574(node));
+export const reads314 = (kind: number, node: any) =>
+	(kind === 571 && node !== undefined && pathOf571(node) === 'declaration.type.enum.private.file') ||
+	(kind === 572 && node !== undefined && pathOf572(node) === 'declaration.type.enum.private.file');
 
 export const reads315 = (kind: number, node: any) =>
-	kind === 574 && node !== undefined && pathOf574(node) === 'declaration.type.struct.record.public.internal';
+	(kind === 571 && node !== undefined && pathOf571(node) === 'declaration.type.enum.private.protected') ||
+	(kind === 572 && node !== undefined && pathOf572(node) === 'declaration.type.enum.private.protected');
 
 export const reads316 = (kind: number, node: any) =>
-	kind === 378 && node !== undefined && pathOf378(node) !== 'declaration.variable';
+	(kind === 571 && node !== undefined && paths211(pathOf571(node))) ||
+	(kind === 572 && node !== undefined && paths211(pathOf572(node)));
 
 export const reads317 = (kind: number, node: any) =>
-	kind === 550 && node !== undefined && pathOf550(node) === 'element.ordering.ascending';
+	(kind === 571 && node !== undefined && pathOf571(node) === 'declaration.type.enum.protected.internal') ||
+	(kind === 572 && node !== undefined && pathOf572(node) === 'declaration.type.enum.protected.internal');
 
 export const reads318 = (kind: number, node: any) =>
-	kind === 550 && node !== undefined && pathOf550(node) === 'element.ordering.descending';
+	(kind === 571 && node !== undefined && paths212(pathOf571(node))) ||
+	(kind === 572 && node !== undefined && paths212(pathOf572(node)));
 
 export const reads319 = (kind: number, node: any) =>
-	kinds2(kind) ||
-	(kind === 403 && node !== undefined && pathOf403(node) !== undefined) ||
-	(kind === 427 && node !== undefined && pathOf427(node) !== undefined) ||
-	(kind === 443 && node !== undefined && pathOf443(node) !== undefined);
+	(kind === 571 && node !== undefined && pathOf571(node) === 'declaration.type.enum.public.internal') ||
+	(kind === 572 && node !== undefined && pathOf572(node) === 'declaration.type.enum.public.internal');
 
-export const reads320 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) !== undefined;
+export const reads320 = (kind: number, node: any) => kind === 278 && node !== undefined && paths213(pathOf278(node));
 
-export const reads321 = (kind: number, node: any) => kind === 403 && node !== undefined && paths197(pathOf403(node));
+export const reads321 = (kind: number, node: any) =>
+	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.private.file';
 
 export const reads322 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.add';
+	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.private.protected';
 
-export const reads323 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.bitwise_and';
+export const reads323 = (kind: number, node: any) => kind === 278 && node !== undefined && paths214(pathOf278(node));
 
 export const reads324 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.bitwise_or';
+	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.protected.internal';
 
-export const reads325 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.bitwise_xor';
+export const reads325 = (kind: number, node: any) => kind === 278 && node !== undefined && paths215(pathOf278(node));
 
 export const reads326 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.coalesce';
+	kind === 278 && node !== undefined && pathOf278(node) === 'declaration.type.interface.public.internal';
 
 export const reads327 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.divide';
+	(kind === 576 && node !== undefined && paths216(pathOf576(node))) ||
+	(kind === 272 && node !== undefined && paths217(pathOf272(node)));
 
 export const reads328 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.modulo';
+	(kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.private.file') ||
+	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.private.file');
 
 export const reads329 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.multiply';
+	(kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.private.protected') ||
+	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.private.protected');
 
 export const reads330 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.shift_left';
+	(kind === 576 && node !== undefined && paths218(pathOf576(node))) ||
+	(kind === 272 && node !== undefined && paths219(pathOf272(node)));
 
 export const reads331 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.shift_right';
+	(kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.protected.internal') ||
+	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.protected.internal');
 
 export const reads332 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.shift_right_unsigned';
+	(kind === 576 && node !== undefined && paths220(pathOf576(node))) ||
+	(kind === 272 && node !== undefined && paths221(pathOf272(node)));
 
 export const reads333 = (kind: number, node: any) =>
-	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.subtract';
+	(kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.public.internal') ||
+	(kind === 272 && node !== undefined && pathOf272(node) === 'declaration.type.struct.public.internal');
 
-export const reads334 = (kind: number, node: any) => kind === 404 && node !== undefined && paths198(pathOf404(node));
+export const reads334 = (kind: number, node: any) => kind === 576 && node !== undefined && paths216(pathOf576(node));
 
 export const reads335 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.add';
+	kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.private.file';
 
 export const reads336 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.divide';
+	kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.private.protected';
 
-export const reads337 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.modulo';
+export const reads337 = (kind: number, node: any) => kind === 576 && node !== undefined && paths218(pathOf576(node));
 
 export const reads338 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.multiply';
+	kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.protected.internal';
 
-export const reads339 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.subtract';
+export const reads339 = (kind: number, node: any) => kind === 576 && node !== undefined && paths220(pathOf576(node));
 
-export const reads340 = (kind: number, node: any) => kind === 404 && node !== undefined && paths199(pathOf404(node));
+export const reads340 = (kind: number, node: any) =>
+	kind === 576 && node !== undefined && pathOf576(node) === 'declaration.type.struct.record.public.internal';
 
 export const reads341 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.bitwise.and';
+	kind === 378 && node !== undefined && pathOf378(node) !== 'declaration.variable';
 
 export const reads342 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.bitwise.or';
+	kind === 550 && node !== undefined && pathOf550(node) === 'element.ordering.ascending';
 
 export const reads343 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.bitwise.xor';
+	kind === 550 && node !== undefined && pathOf550(node) === 'element.ordering.descending';
 
 export const reads344 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.coalesce';
+	kinds2(kind) ||
+	(kind === 403 && node !== undefined && pathOf403(node) !== undefined) ||
+	(kind === 426 && node !== undefined && pathOf426(node) !== undefined) ||
+	(kind === 442 && node !== undefined && pathOf442(node) !== undefined);
 
-export const reads345 = (kind: number, node: any) => kind === 404 && node !== undefined && paths200(pathOf404(node));
+export const reads345 = (kind: number, node: any) =>
+	kind === 403 && node !== undefined && pathOf403(node) !== undefined;
 
-export const reads346 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.equal';
+export const reads346 = (kind: number, node: any) => kind === 403 && node !== undefined && paths222(pathOf403(node));
 
 export const reads347 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.greater';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.add';
 
 export const reads348 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.greater_equal';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.bitwise_and';
 
 export const reads349 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.less';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.bitwise_or';
 
 export const reads350 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.less_equal';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.bitwise_xor';
 
 export const reads351 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.not_equal';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.coalesce';
 
-export const reads352 = (kind: number, node: any) => kind === 404 && node !== undefined && paths201(pathOf404(node));
+export const reads352 = (kind: number, node: any) =>
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.divide';
 
 export const reads353 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.logical.and';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.modulo';
 
 export const reads354 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.logical.or';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.multiply';
 
-export const reads355 = (kind: number, node: any) => kind === 404 && node !== undefined && paths202(pathOf404(node));
+export const reads355 = (kind: number, node: any) =>
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.shift_left';
 
 export const reads356 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.shift.left';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.shift_right';
 
 export const reads357 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.shift.right';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.shift_right_unsigned';
 
 export const reads358 = (kind: number, node: any) =>
-	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.shift.right_unsigned';
+	kind === 403 && node !== undefined && pathOf403(node) === 'expression.assignment.compound.subtract';
 
-export const reads359 = (kind: number, node: any) =>
-	kind === 428 && node !== undefined && pathOf428(node) !== 'expression.call';
+export const reads359 = (kind: number, node: any) => kind === 404 && node !== undefined && paths223(pathOf404(node));
 
 export const reads360 = (kind: number, node: any) =>
-	kind === 427 && node !== undefined && pathOf427(node) === 'expression.checked';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.add';
 
 export const reads361 = (kind: number, node: any) =>
-	kind === 575 || (kind === 443 && node !== undefined && pathOf443(node) !== undefined);
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.divide';
 
 export const reads362 = (kind: number, node: any) =>
-	kind === 443 && node !== undefined && pathOf443(node) === 'expression.member.pointer';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.modulo';
 
 export const reads363 = (kind: number, node: any) =>
-	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.bitwise_not';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.multiply';
 
 export const reads364 = (kind: number, node: any) =>
-	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.from_end';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.arithmetic.subtract';
 
-export const reads365 = (kind: number, node: any) =>
-	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.negation';
+export const reads365 = (kind: number, node: any) => kind === 404 && node !== undefined && paths224(pathOf404(node));
 
 export const reads366 = (kind: number, node: any) =>
-	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.not';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.bitwise.and';
 
 export const reads367 = (kind: number, node: any) =>
-	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.plus';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.bitwise.or';
 
 export const reads368 = (kind: number, node: any) =>
-	kind === 427 && node !== undefined && pathOf427(node) === 'expression.unchecked';
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.bitwise.xor';
 
 export const reads369 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.coalesce';
+
+export const reads370 = (kind: number, node: any) => kind === 404 && node !== undefined && paths225(pathOf404(node));
+
+export const reads371 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.equal';
+
+export const reads372 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.greater';
+
+export const reads373 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.greater_equal';
+
+export const reads374 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.less';
+
+export const reads375 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.less_equal';
+
+export const reads376 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.comparison.not_equal';
+
+export const reads377 = (kind: number, node: any) => kind === 404 && node !== undefined && paths226(pathOf404(node));
+
+export const reads378 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.logical.and';
+
+export const reads379 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.logical.or';
+
+export const reads380 = (kind: number, node: any) => kind === 404 && node !== undefined && paths227(pathOf404(node));
+
+export const reads381 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.shift.left';
+
+export const reads382 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.shift.right';
+
+export const reads383 = (kind: number, node: any) =>
+	kind === 404 && node !== undefined && pathOf404(node) === 'expression.binary.shift.right_unsigned';
+
+export const reads384 = (kind: number, node: any) =>
+	kind === 427 && node !== undefined && pathOf427(node) !== 'expression.call';
+
+export const reads385 = (kind: number, node: any) =>
+	kind === 426 && node !== undefined && pathOf426(node) === 'expression.checked';
+
+export const reads386 = (kind: number, node: any) =>
+	kind === 577 || (kind === 442 && node !== undefined && pathOf442(node) !== undefined);
+
+export const reads387 = (kind: number, node: any) =>
+	kind === 442 && node !== undefined && pathOf442(node) === 'expression.member.pointer';
+
+export const reads388 = (kind: number, node: any) =>
+	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.bitwise_not';
+
+export const reads389 = (kind: number, node: any) =>
+	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.from_end';
+
+export const reads390 = (kind: number, node: any) =>
+	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.negation';
+
+export const reads391 = (kind: number, node: any) =>
+	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.not';
+
+export const reads392 = (kind: number, node: any) =>
+	kind === 563 && node !== undefined && pathOf563(node) === 'expression.unary.plus';
+
+export const reads393 = (kind: number, node: any) =>
+	kind === 426 && node !== undefined && pathOf426(node) === 'expression.unchecked';
+
+export const reads394 = (kind: number, node: any) =>
 	(kind === 561 && node !== undefined && pathOf561(node) === 'expression.update.decrement') ||
 	(kind === 564 && node !== undefined && pathOf564(node) === 'expression.update.decrement');
 
-export const reads370 = (kind: number, node: any) =>
+export const reads395 = (kind: number, node: any) =>
 	(kind === 561 && node !== undefined && pathOf561(node) === 'expression.update.increment') ||
 	(kind === 564 && node !== undefined && pathOf564(node) === 'expression.update.increment');
 
-export const reads371 = (kind: number, node: any) =>
+export const reads396 = (kind: number, node: any) =>
 	kind === 233 ||
-	(kind === 484 && node !== undefined && pathOf484(node) !== 'literal.string.raw') ||
-	(kind === 481 && node !== undefined && pathOf481(node) !== 'literal.string');
+	(kind === 483 && node !== undefined && pathOf483(node) !== 'literal.string.raw') ||
+	(kind === 480 && node !== undefined && pathOf480(node) !== 'literal.string');
 
-export const reads372 = (kind: number, node: any) =>
-	kind === 484 && node !== undefined && pathOf484(node) !== 'literal.string.raw';
+export const reads397 = (kind: number, node: any) =>
+	kind === 483 && node !== undefined && pathOf483(node) !== 'literal.string.raw';
 
-export const reads373 = (kind: number, node: any) =>
+export const reads398 = (kind: number, node: any) =>
 	kinds3(kind) ||
 	(kind === 403 && node !== undefined && pathOf403(node) !== undefined) ||
-	(kind === 427 && node !== undefined && pathOf427(node) !== undefined) ||
-	(kind === 443 && node !== undefined && pathOf443(node) !== undefined) ||
+	(kind === 426 && node !== undefined && pathOf426(node) !== undefined) ||
+	(kind === 442 && node !== undefined && pathOf442(node) !== undefined) ||
 	(kind === 388 && node !== undefined && pathOf388(node) !== undefined) ||
 	(kind === 392 && node !== undefined && pathOf392(node) !== undefined) ||
 	(kind === 391 && node !== undefined && pathOf391(node) !== undefined);
 
-export const reads374 = (kind: number, node: any) =>
-	kind === 537 || (kind === 391 && node !== undefined && pathOf391(node) !== undefined);
+export const reads399 = (kind: number, node: any) =>
+	kind === 536 || (kind === 391 && node !== undefined && pathOf391(node) !== undefined);
 
-export const reads375 = (kind: number, node: any) =>
+export const reads400 = (kind: number, node: any) =>
 	kind === 391 && node !== undefined && pathOf391(node) !== undefined;
 
-export const reads376 = (kind: number, node: any) =>
+export const reads401 = (kind: number, node: any) =>
 	kinds4(kind) ||
 	(kind === 388 && node !== undefined && pathOf388(node) !== undefined) ||
 	(kind === 392 && node !== undefined && pathOf392(node) !== undefined);
 
-export const reads377 = (kind: number, node: any) =>
+export const reads402 = (kind: number, node: any) =>
 	kind === 394 || kind === 395 || (kind === 392 && node !== undefined && pathOf392(node) !== undefined);
 
-export const reads378 = (kind: number, node: any) =>
+export const reads403 = (kind: number, node: any) =>
 	kind === 392 && node !== undefined && pathOf392(node) !== undefined;
 
-export const reads379 = (kind: number, node: any) =>
+export const reads404 = (kind: number, node: any) =>
 	kind === 392 && node !== undefined && pathOf392(node) === 'pattern.expression.binary.comparison.greater';
 
-export const reads380 = (kind: number, node: any) =>
+export const reads405 = (kind: number, node: any) =>
 	kind === 392 && node !== undefined && pathOf392(node) === 'pattern.expression.binary.comparison.greater_equal';
 
-export const reads381 = (kind: number, node: any) =>
+export const reads406 = (kind: number, node: any) =>
 	kind === 392 && node !== undefined && pathOf392(node) === 'pattern.expression.binary.comparison.less';
 
-export const reads382 = (kind: number, node: any) =>
+export const reads407 = (kind: number, node: any) =>
 	kind === 392 && node !== undefined && pathOf392(node) === 'pattern.expression.binary.comparison.less_equal';
 
-export const reads383 = (kind: number, node: any) =>
+export const reads408 = (kind: number, node: any) =>
 	kind === 382 || (kind === 388 && node !== undefined && pathOf388(node) !== undefined);
 
-export const reads384 = (kind: number, node: any) =>
+export const reads409 = (kind: number, node: any) =>
 	kinds5(kind) ||
 	(kind === 304 && node !== undefined && pathOf304(node) !== undefined) ||
 	(kind === 403 && node !== undefined && pathOf403(node) !== undefined) ||
-	(kind === 427 && node !== undefined && pathOf427(node) !== undefined) ||
+	(kind === 426 && node !== undefined && pathOf426(node) !== undefined) ||
 	(kind === 350 && node !== undefined && pathOf350(node) !== undefined) ||
 	(kind === 297 && node !== undefined && pathOf297(node) !== undefined) ||
 	(kind === 305 && node !== undefined && pathOf305(node) !== undefined) ||
 	(kind === 379 && node !== undefined && pathOf379(node) !== undefined) ||
-	(kind === 443 && node !== undefined && pathOf443(node) !== undefined) ||
+	(kind === 442 && node !== undefined && pathOf442(node) !== undefined) ||
 	(kind === 300 && node !== undefined && pathOf300(node) !== undefined);
 
-export const reads385 = (kind: number, node: any) =>
+export const reads410 = (kind: number, node: any) =>
 	kind === 316 || kind === 370 || (kind === 350 && node !== undefined && pathOf350(node) !== undefined);
 
-export const reads386 = (kind: number, node: any) =>
+export const reads411 = (kind: number, node: any) =>
 	kind === 350 && node !== undefined && pathOf350(node) === 'statement.block.checked';
 
-export const reads387 = (kind: number, node: any) =>
+export const reads412 = (kind: number, node: any) =>
 	kind === 350 && node !== undefined && pathOf350(node) === 'statement.block.unchecked';
 
-export const reads388 = (kind: number, node: any) =>
+export const reads413 = (kind: number, node: any) =>
 	kinds6(kind) || (kind === 347 && node !== undefined && pathOf347(node) !== undefined);
 
-export const reads389 = (kind: number, node: any) =>
+export const reads414 = (kind: number, node: any) =>
 	kind === 347 && node !== undefined && pathOf347(node) !== undefined;
 
 const kindsOfText = (text: string | undefined): any => {
@@ -3202,7 +3345,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case '::':
 			return [46];
 		case ';':
-			return [4, 353, 572];
+			return [4, 353, 574];
 		case '<':
 			return [23];
 		case '<<':
@@ -3265,8 +3408,6 @@ const kindsOfText = (text: string | undefined): any => {
 			return [35];
 		case 'alias':
 			return [3];
-		case 'and':
-			return [91];
 		case 'annotations':
 			return [157];
 		case 'as':
@@ -3312,7 +3453,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'decimal':
 			return [54];
 		case 'default':
-			return [128, 533];
+			return [128, 532];
 		case 'delegate':
 			return [21];
 		case 'descending':
@@ -3338,7 +3479,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'extern':
 			return [2];
 		case 'field':
-			return [214];
+			return [221];
 		case 'file':
 			return [198];
 		case 'finally':
@@ -3360,7 +3501,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'goto':
 			return [235];
 		case 'goto default;':
-			return [582];
+			return [583];
 		case 'group':
 			return [116];
 		case 'hidden':
@@ -3394,7 +3535,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'managed':
 			return [50];
 		case 'method':
-			return [215];
+			return [222];
 		case 'module':
 			return [8];
 		case 'namespace':
@@ -3417,8 +3558,6 @@ const kindsOfText = (text: string | undefined): any => {
 			return [110];
 		case 'operator':
 			return [27];
-		case 'or':
-			return [92];
 		case 'orderby':
 			return [115];
 		case 'out':
@@ -3426,7 +3565,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'override':
 			return [209];
 		case 'param':
-			return [216];
+			return [223];
 		case 'params':
 			return [43];
 		case 'partial':
@@ -3434,7 +3573,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'private':
 			return [202];
 		case 'property':
-			return [217];
+			return [224];
 		case 'protected':
 			return [203];
 		case 'public':
@@ -3486,11 +3625,11 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'try':
 			return [80];
 		case 'type':
-			return [218];
+			return [225];
 		case 'typeof':
 			return [131];
 		case 'typevar':
-			return [219];
+			return [226];
 		case 'uint':
 			return [63];
 		case 'ulong':
@@ -3528,7 +3667,7 @@ const kindsOfText = (text: string | undefined): any => {
 		case 'yield':
 			return [200];
 		case 'yield break;':
-			return [567];
+			return [569];
 		case '{':
 			return [18];
 		case '|':
@@ -3553,7 +3692,9 @@ const tree = (path: any, namespace: any) => ({
 		output: path('argument.output', reads3),
 		positional: path('argument.positional', (kind: number) => kind === 542)
 	}),
-	attribute: path('attribute', (kind: number) => kind === 262),
+	attribute: path('attribute', (kind: number) => kind === 261 || kind === 262 || kind === 567, {
+		list: path('attribute.list', (kind: number) => kind === 261 || kind === 567)
+	}),
 	clause: path('clause', kinds10, {
 		bounds: path('clause.bounds', kinds7, {
 			constructor: path('clause.bounds.constructor', (kind: number) => kind === 291),
@@ -3563,18 +3704,18 @@ const tree = (path: any, namespace: any) => ({
 			value_type: path('clause.bounds.value_type', (kind: number) => kind === 554)
 		}),
 		case: path('clause.case', kinds8, {
-			label: namespace('clause.case.label', (kind: number) => kind === 533, {
-				default: path('clause.case.label.default', (kind: number) => kind === 533)
+			label: namespace('clause.case.label', (kind: number) => kind === 532, {
+				default: path('clause.case.label.default', (kind: number) => kind === 532)
 			}),
-			match: path('clause.case.match', (kind: number) => kind === 431),
-			switch: path('clause.case.switch', (kind: number) => kind === 578 || kind === 579)
+			match: path('clause.case.match', (kind: number) => kind === 430),
+			switch: path('clause.case.switch', (kind: number) => kind === 579 || kind === 580)
 		}),
 		catch: path('clause.catch', (kind: number) => kind === 366),
 		comprehension: path('clause.comprehension', kinds9, {
 			for: path('clause.comprehension.for', (kind: number) => kind === 409),
 			group: path('clause.comprehension.group', (kind: number) => kind === 419),
 			if: path('clause.comprehension.if', (kind: number) => kind === 417),
-			into: path('clause.comprehension.into', (kind: number) => kind === 546),
+			into: path('clause.comprehension.into', (kind: number) => kind === 545),
 			join: path('clause.comprehension.join', (kind: number) => kind === 411),
 			let: path('clause.comprehension.let', (kind: number) => kind === 415),
 			sort: path('clause.comprehension.sort', (kind: number) => kind === 416)
@@ -3604,10 +3745,10 @@ const tree = (path: any, namespace: any) => ({
 				extern: path('declaration.function.signature.extern', reads16)
 			})
 		}),
-		function_expression: namespace('declaration.function_expression', (kind: number) => kind === 452),
-		import: path('declaration.import', (kind: number) => kind === 259 || kind === 577, {
+		function_expression: namespace('declaration.function_expression', (kind: number) => kind === 451),
+		import: path('declaration.import', (kind: number) => kind === 259 || kind === 547, {
 			package: path('declaration.import.package', (kind: number) => kind === 259),
-			specifier: path('declaration.import.specifier', (kind: number) => kind === 577)
+			specifier: path('declaration.import.specifier', (kind: number) => kind === 547)
 		}),
 		member: namespace('declaration.member', reads17, {
 			accessor: namespace('declaration.member.accessor', reads18, {
@@ -3942,78 +4083,128 @@ const tree = (path: any, namespace: any) => ({
 			}),
 			operator: path('declaration.member.operator', (kind: number) => kind === 292 || kind === 293, {
 				arithmetic: namespace('declaration.member.operator.arithmetic', reads211, {
-					add: path('declaration.member.operator.arithmetic.add', reads212),
-					divide: path('declaration.member.operator.arithmetic.divide', reads213),
-					modulo: path('declaration.member.operator.arithmetic.modulo', reads214),
-					multiply: path('declaration.member.operator.arithmetic.multiply', reads215),
-					subtract: path('declaration.member.operator.arithmetic.subtract', reads216)
+					add: path('declaration.member.operator.arithmetic.add', reads212, {
+						public: path('declaration.member.operator.arithmetic.add.public', reads213)
+					}),
+					divide: path('declaration.member.operator.arithmetic.divide', reads214, {
+						public: path('declaration.member.operator.arithmetic.divide.public', reads215)
+					}),
+					modulo: path('declaration.member.operator.arithmetic.modulo', reads216, {
+						public: path('declaration.member.operator.arithmetic.modulo.public', reads217)
+					}),
+					multiply: path('declaration.member.operator.arithmetic.multiply', reads218, {
+						public: path('declaration.member.operator.arithmetic.multiply.public', reads219)
+					}),
+					subtract: path('declaration.member.operator.arithmetic.subtract', reads220, {
+						public: path('declaration.member.operator.arithmetic.subtract.public', reads221)
+					})
 				}),
-				bitwise: namespace('declaration.member.operator.bitwise', reads217, {
-					and: path('declaration.member.operator.bitwise.and', reads218),
-					or: path('declaration.member.operator.bitwise.or', reads219),
-					xor: path('declaration.member.operator.bitwise.xor', reads220)
+				bitwise: namespace('declaration.member.operator.bitwise', reads222, {
+					and: path('declaration.member.operator.bitwise.and', reads223, {
+						public: path('declaration.member.operator.bitwise.and.public', reads224)
+					}),
+					or: path('declaration.member.operator.bitwise.or', reads225, {
+						public: path('declaration.member.operator.bitwise.or.public', reads226)
+					}),
+					xor: path('declaration.member.operator.bitwise.xor', reads227, {
+						public: path('declaration.member.operator.bitwise.xor.public', reads228)
+					})
 				}),
-				boolean: namespace('declaration.member.operator.boolean', reads221, {
-					false: path('declaration.member.operator.boolean.false', reads222),
-					true: path('declaration.member.operator.boolean.true', reads223)
+				boolean: namespace('declaration.member.operator.boolean', reads229, {
+					false: path('declaration.member.operator.boolean.false', reads230, {
+						public: path('declaration.member.operator.boolean.false.public', reads231)
+					}),
+					true: path('declaration.member.operator.boolean.true', reads232, {
+						public: path('declaration.member.operator.boolean.true.public', reads233)
+					})
 				}),
-				comparison: namespace('declaration.member.operator.comparison', reads224, {
-					equal: path('declaration.member.operator.comparison.equal', reads225),
-					greater: path('declaration.member.operator.comparison.greater', reads226),
-					greater_equal: path('declaration.member.operator.comparison.greater_equal', reads227),
-					less: path('declaration.member.operator.comparison.less', reads228),
-					less_equal: path('declaration.member.operator.comparison.less_equal', reads229),
-					not_equal: path('declaration.member.operator.comparison.not_equal', reads230)
+				comparison: namespace('declaration.member.operator.comparison', reads234, {
+					equal: path('declaration.member.operator.comparison.equal', reads235, {
+						public: path('declaration.member.operator.comparison.equal.public', reads236)
+					}),
+					greater: path('declaration.member.operator.comparison.greater', reads237, {
+						public: path('declaration.member.operator.comparison.greater.public', reads238)
+					}),
+					greater_equal: path('declaration.member.operator.comparison.greater_equal', reads239, {
+						public: path('declaration.member.operator.comparison.greater_equal.public', reads240)
+					}),
+					less: path('declaration.member.operator.comparison.less', reads241, {
+						public: path('declaration.member.operator.comparison.less.public', reads242)
+					}),
+					less_equal: path('declaration.member.operator.comparison.less_equal', reads243, {
+						public: path('declaration.member.operator.comparison.less_equal.public', reads244)
+					}),
+					not_equal: path('declaration.member.operator.comparison.not_equal', reads245, {
+						public: path('declaration.member.operator.comparison.not_equal.public', reads246)
+					})
 				}),
 				conversion: path('declaration.member.operator.conversion', (kind: number) => kind === 293, {
-					explicit: path('declaration.member.operator.conversion.explicit', reads231),
-					implicit: path('declaration.member.operator.conversion.implicit', reads232)
+					explicit: path('declaration.member.operator.conversion.explicit', reads247, {
+						public: path('declaration.member.operator.conversion.explicit.public', reads248)
+					}),
+					implicit: path('declaration.member.operator.conversion.implicit', reads249, {
+						public: path('declaration.member.operator.conversion.implicit.public', reads250)
+					})
 				}),
-				shift: namespace('declaration.member.operator.shift', reads233, {
-					left: path('declaration.member.operator.shift.left', reads234),
-					right: path('declaration.member.operator.shift.right', reads235),
-					right_unsigned: path('declaration.member.operator.shift.right_unsigned', reads236)
+				shift: namespace('declaration.member.operator.shift', reads251, {
+					left: path('declaration.member.operator.shift.left', reads252, {
+						public: path('declaration.member.operator.shift.left.public', reads253)
+					}),
+					right: path('declaration.member.operator.shift.right', reads254, {
+						public: path('declaration.member.operator.shift.right.public', reads255)
+					}),
+					right_unsigned: path('declaration.member.operator.shift.right_unsigned', reads256, {
+						public: path('declaration.member.operator.shift.right_unsigned.public', reads257)
+					})
 				}),
-				unary: namespace('declaration.member.operator.unary', reads237, {
-					bitwise_not: path('declaration.member.operator.unary.bitwise_not', reads238),
-					not: path('declaration.member.operator.unary.not', reads239)
+				unary: namespace('declaration.member.operator.unary', reads258, {
+					bitwise_not: path('declaration.member.operator.unary.bitwise_not', reads259, {
+						public: path('declaration.member.operator.unary.bitwise_not.public', reads260)
+					}),
+					not: path('declaration.member.operator.unary.not', reads261, {
+						public: path('declaration.member.operator.unary.not.public', reads262)
+					})
 				}),
-				update: namespace('declaration.member.operator.update', reads240, {
-					decrement: path('declaration.member.operator.update.decrement', reads241),
-					increment: path('declaration.member.operator.update.increment', reads242)
+				update: namespace('declaration.member.operator.update', reads263, {
+					decrement: path('declaration.member.operator.update.decrement', reads264, {
+						public: path('declaration.member.operator.update.decrement.public', reads265)
+					}),
+					increment: path('declaration.member.operator.update.increment', reads266, {
+						public: path('declaration.member.operator.update.increment.public', reads267)
+					})
 				})
 			}),
 			property: path('declaration.member.property', (kind: number) => kind === 307, {
-				extern: path('declaration.member.property.extern', reads243, {
-					private: path('declaration.member.property.extern.private', reads244, {
-						protected: path('declaration.member.property.extern.private.protected', reads245)
+				extern: path('declaration.member.property.extern', reads268, {
+					private: path('declaration.member.property.extern.private', reads269, {
+						protected: path('declaration.member.property.extern.private.protected', reads270)
 					}),
-					protected: path('declaration.member.property.extern.protected', reads246, {
-						internal: path('declaration.member.property.extern.protected.internal', reads247)
+					protected: path('declaration.member.property.extern.protected', reads271, {
+						internal: path('declaration.member.property.extern.protected.internal', reads272)
 					}),
-					public: path('declaration.member.property.extern.public', reads248, {
-						internal: path('declaration.member.property.extern.public.internal', reads249)
+					public: path('declaration.member.property.extern.public', reads273, {
+						internal: path('declaration.member.property.extern.public.internal', reads274)
 					})
 				}),
-				private: path('declaration.member.property.private', reads250, {
-					protected: path('declaration.member.property.private.protected', reads251)
+				private: path('declaration.member.property.private', reads275, {
+					protected: path('declaration.member.property.private.protected', reads276)
 				}),
-				protected: path('declaration.member.property.protected', reads252, {
-					internal: path('declaration.member.property.protected.internal', reads253)
+				protected: path('declaration.member.property.protected', reads277, {
+					internal: path('declaration.member.property.protected.internal', reads278)
 				}),
-				public: path('declaration.member.property.public', reads254, {
-					internal: path('declaration.member.property.public.internal', reads255)
+				public: path('declaration.member.property.public', reads279, {
+					internal: path('declaration.member.property.public.internal', reads280)
 				}),
-				signature: path('declaration.member.property.signature', reads256, {
-					abstract: path('declaration.member.property.signature.abstract', reads256, {
-						private: path('declaration.member.property.signature.abstract.private', reads257, {
-							protected: path('declaration.member.property.signature.abstract.private.protected', reads258)
+				signature: path('declaration.member.property.signature', reads281, {
+					abstract: path('declaration.member.property.signature.abstract', reads281, {
+						private: path('declaration.member.property.signature.abstract.private', reads282, {
+							protected: path('declaration.member.property.signature.abstract.private.protected', reads283)
 						}),
-						protected: path('declaration.member.property.signature.abstract.protected', reads259, {
-							internal: path('declaration.member.property.signature.abstract.protected.internal', reads260)
+						protected: path('declaration.member.property.signature.abstract.protected', reads284, {
+							internal: path('declaration.member.property.signature.abstract.protected.internal', reads285)
 						}),
-						public: path('declaration.member.property.signature.abstract.public', reads261, {
-							internal: path('declaration.member.property.signature.abstract.public.internal', reads262)
+						public: path('declaration.member.property.signature.abstract.public', reads286, {
+							internal: path('declaration.member.property.signature.abstract.public.internal', reads287)
 						})
 					})
 				})
@@ -4023,232 +4214,232 @@ const tree = (path: any, namespace: any) => ({
 			file_scoped: path('declaration.module.file_scoped', (kind: number) => kind === 268)
 		}),
 		parameter: path('declaration.parameter', (kind: number) => kind === 310 || kind === 311 || kind === 340, {
-			input: path('declaration.parameter.input', reads263, {
-				variable: path('declaration.parameter.input.variable', reads264)
+			input: path('declaration.parameter.input', reads288, {
+				variable: path('declaration.parameter.input.variable', reads289)
 			}),
-			input_output: path('declaration.parameter.input_output', reads265),
-			output: path('declaration.parameter.output', reads266),
+			input_output: path('declaration.parameter.input_output', reads290),
+			output: path('declaration.parameter.output', reads291),
 			variadic: path('declaration.parameter.variadic', (kind: number) => kind === 311)
 		}),
 		type: namespace('declaration.type', kinds11, {
-			class: path('declaration.type.class', (kind: number) => kind === 270 || kind === 573, {
-				private: path('declaration.type.class.private', reads267, {
-					file: path('declaration.type.class.private.file', reads268),
-					protected: path('declaration.type.class.private.protected', reads269)
+			class: path('declaration.type.class', (kind: number) => kind === 270 || kind === 575, {
+				private: path('declaration.type.class.private', reads292, {
+					file: path('declaration.type.class.private.file', reads293),
+					protected: path('declaration.type.class.private.protected', reads294)
 				}),
-				protected: path('declaration.type.class.protected', reads270, {
-					internal: path('declaration.type.class.protected.internal', reads271)
+				protected: path('declaration.type.class.protected', reads295, {
+					internal: path('declaration.type.class.protected.internal', reads296)
 				}),
-				public: path('declaration.type.class.public', reads272, {
-					internal: path('declaration.type.class.public.internal', reads273)
+				public: path('declaration.type.class.public', reads297, {
+					internal: path('declaration.type.class.public.internal', reads298)
 				}),
-				record: path('declaration.type.class.record', (kind: number) => kind === 573, {
-					private: path('declaration.type.class.record.private', reads274, {
-						file: path('declaration.type.class.record.private.file', reads275),
-						protected: path('declaration.type.class.record.private.protected', reads276)
+				record: path('declaration.type.class.record', (kind: number) => kind === 575, {
+					private: path('declaration.type.class.record.private', reads299, {
+						file: path('declaration.type.class.record.private.file', reads300),
+						protected: path('declaration.type.class.record.private.protected', reads301)
 					}),
-					protected: path('declaration.type.class.record.protected', reads277, {
-						internal: path('declaration.type.class.record.protected.internal', reads278)
+					protected: path('declaration.type.class.record.protected', reads302, {
+						internal: path('declaration.type.class.record.protected.internal', reads303)
 					}),
-					public: path('declaration.type.class.record.public', reads279, {
-						internal: path('declaration.type.class.record.public.internal', reads280)
+					public: path('declaration.type.class.record.public', reads304, {
+						internal: path('declaration.type.class.record.public.internal', reads305)
 					})
 				})
 			}),
 			delegate: path('declaration.type.delegate', (kind: number) => kind === 280, {
-				private: path('declaration.type.delegate.private', reads281, {
-					file: path('declaration.type.delegate.private.file', reads282),
-					protected: path('declaration.type.delegate.private.protected', reads283)
+				private: path('declaration.type.delegate.private', reads306, {
+					file: path('declaration.type.delegate.private.file', reads307),
+					protected: path('declaration.type.delegate.private.protected', reads308)
 				}),
-				protected: path('declaration.type.delegate.protected', reads284, {
-					internal: path('declaration.type.delegate.protected.internal', reads285)
+				protected: path('declaration.type.delegate.protected', reads309, {
+					internal: path('declaration.type.delegate.protected.internal', reads310)
 				}),
-				public: path('declaration.type.delegate.public', reads286, {
-					internal: path('declaration.type.delegate.public.internal', reads287)
+				public: path('declaration.type.delegate.public', reads311, {
+					internal: path('declaration.type.delegate.public.internal', reads312)
 				})
 			}),
-			enum: path('declaration.type.enum', (kind: number) => kind === 569 || kind === 570, {
-				private: path('declaration.type.enum.private', reads288, {
-					file: path('declaration.type.enum.private.file', reads289),
-					protected: path('declaration.type.enum.private.protected', reads290)
+			enum: path('declaration.type.enum', (kind: number) => kind === 571 || kind === 572, {
+				private: path('declaration.type.enum.private', reads313, {
+					file: path('declaration.type.enum.private.file', reads314),
+					protected: path('declaration.type.enum.private.protected', reads315)
 				}),
-				protected: path('declaration.type.enum.protected', reads291, {
-					internal: path('declaration.type.enum.protected.internal', reads292)
+				protected: path('declaration.type.enum.protected', reads316, {
+					internal: path('declaration.type.enum.protected.internal', reads317)
 				}),
-				public: path('declaration.type.enum.public', reads293, {
-					internal: path('declaration.type.enum.public.internal', reads294)
+				public: path('declaration.type.enum.public', reads318, {
+					internal: path('declaration.type.enum.public.internal', reads319)
 				})
 			}),
 			interface: path('declaration.type.interface', (kind: number) => kind === 278, {
-				private: path('declaration.type.interface.private', reads295, {
-					file: path('declaration.type.interface.private.file', reads296),
-					protected: path('declaration.type.interface.private.protected', reads297)
+				private: path('declaration.type.interface.private', reads320, {
+					file: path('declaration.type.interface.private.file', reads321),
+					protected: path('declaration.type.interface.private.protected', reads322)
 				}),
-				protected: path('declaration.type.interface.protected', reads298, {
-					internal: path('declaration.type.interface.protected.internal', reads299)
+				protected: path('declaration.type.interface.protected', reads323, {
+					internal: path('declaration.type.interface.protected.internal', reads324)
 				}),
-				public: path('declaration.type.interface.public', reads300, {
-					internal: path('declaration.type.interface.public.internal', reads301)
+				public: path('declaration.type.interface.public', reads325, {
+					internal: path('declaration.type.interface.public.internal', reads326)
 				})
 			}),
-			struct: path('declaration.type.struct', (kind: number) => kind === 272 || kind === 574, {
-				private: path('declaration.type.struct.private', reads302, {
-					file: path('declaration.type.struct.private.file', reads303),
-					protected: path('declaration.type.struct.private.protected', reads304)
+			struct: path('declaration.type.struct', (kind: number) => kind === 272 || kind === 576, {
+				private: path('declaration.type.struct.private', reads327, {
+					file: path('declaration.type.struct.private.file', reads328),
+					protected: path('declaration.type.struct.private.protected', reads329)
 				}),
-				protected: path('declaration.type.struct.protected', reads305, {
-					internal: path('declaration.type.struct.protected.internal', reads306)
+				protected: path('declaration.type.struct.protected', reads330, {
+					internal: path('declaration.type.struct.protected.internal', reads331)
 				}),
-				public: path('declaration.type.struct.public', reads307, {
-					internal: path('declaration.type.struct.public.internal', reads308)
+				public: path('declaration.type.struct.public', reads332, {
+					internal: path('declaration.type.struct.public.internal', reads333)
 				}),
-				record: path('declaration.type.struct.record', (kind: number) => kind === 574, {
-					private: path('declaration.type.struct.record.private', reads309, {
-						file: path('declaration.type.struct.record.private.file', reads310),
-						protected: path('declaration.type.struct.record.private.protected', reads311)
+				record: path('declaration.type.struct.record', (kind: number) => kind === 576, {
+					private: path('declaration.type.struct.record.private', reads334, {
+						file: path('declaration.type.struct.record.private.file', reads335),
+						protected: path('declaration.type.struct.record.private.protected', reads336)
 					}),
-					protected: path('declaration.type.struct.record.protected', reads312, {
-						internal: path('declaration.type.struct.record.protected.internal', reads313)
+					protected: path('declaration.type.struct.record.protected', reads337, {
+						internal: path('declaration.type.struct.record.protected.internal', reads338)
 					}),
-					public: path('declaration.type.struct.record.public', reads314, {
-						internal: path('declaration.type.struct.record.public.internal', reads315)
+					public: path('declaration.type.struct.record.public', reads339, {
+						internal: path('declaration.type.struct.record.public.internal', reads340)
 					})
 				})
 			})
 		}),
 		type_parameter: path('declaration.type_parameter', (kind: number) => kind === 287),
-		variable: path('declaration.variable', kinds12, { constant: path('declaration.variable.constant', reads316) })
+		variable: path('declaration.variable', kinds12, { constant: path('declaration.variable.constant', reads341) })
 	}),
 	element: path('element', kinds13, {
 		ordering: path('element.ordering', (kind: number) => kind === 550, {
-			ascending: path('element.ordering.ascending', reads317),
-			descending: path('element.ordering.descending', reads318)
+			ascending: path('element.ordering.ascending', reads342),
+			descending: path('element.ordering.descending', reads343)
 		}),
-		pair: path('element.pair', (kind: number) => kind === 531),
+		pair: path('element.pair', (kind: number) => kind === 530),
 		predicate: path('element.predicate', (kind: number) => kind === 289),
-		spread: path('element.spread', (kind: number) => kind === 461),
-		struct: path('element.struct', (kind: number) => kind === 467, {
-			field: path('element.struct.field', (kind: number) => kind === 467)
+		spread: path('element.spread', (kind: number) => kind === 460),
+		struct: path('element.struct', (kind: number) => kind === 466, {
+			field: path('element.struct.field', (kind: number) => kind === 466)
 		})
 	}),
-	expression: path('expression', reads319, {
-		assignment: path('expression.assignment', reads320, {
-			compound: path('expression.assignment.compound', reads321, {
-				add: path('expression.assignment.compound.add', reads322),
-				bitwise_and: path('expression.assignment.compound.bitwise_and', reads323),
-				bitwise_or: path('expression.assignment.compound.bitwise_or', reads324),
-				bitwise_xor: path('expression.assignment.compound.bitwise_xor', reads325),
-				coalesce: path('expression.assignment.compound.coalesce', reads326),
-				divide: path('expression.assignment.compound.divide', reads327),
-				modulo: path('expression.assignment.compound.modulo', reads328),
-				multiply: path('expression.assignment.compound.multiply', reads329),
-				shift_left: path('expression.assignment.compound.shift_left', reads330),
-				shift_right: path('expression.assignment.compound.shift_right', reads331),
-				shift_right_unsigned: path('expression.assignment.compound.shift_right_unsigned', reads332),
-				subtract: path('expression.assignment.compound.subtract', reads333)
+	expression: path('expression', reads344, {
+		assignment: path('expression.assignment', reads345, {
+			compound: path('expression.assignment.compound', reads346, {
+				add: path('expression.assignment.compound.add', reads347),
+				bitwise_and: path('expression.assignment.compound.bitwise_and', reads348),
+				bitwise_or: path('expression.assignment.compound.bitwise_or', reads349),
+				bitwise_xor: path('expression.assignment.compound.bitwise_xor', reads350),
+				coalesce: path('expression.assignment.compound.coalesce', reads351),
+				divide: path('expression.assignment.compound.divide', reads352),
+				modulo: path('expression.assignment.compound.modulo', reads353),
+				multiply: path('expression.assignment.compound.multiply', reads354),
+				shift_left: path('expression.assignment.compound.shift_left', reads355),
+				shift_right: path('expression.assignment.compound.shift_right', reads356),
+				shift_right_unsigned: path('expression.assignment.compound.shift_right_unsigned', reads357),
+				subtract: path('expression.assignment.compound.subtract', reads358)
 			})
 		}),
-		await: path('expression.await', (kind: number) => kind === 433),
-		binary: path('expression.binary', (kind: number) => kind === 404 || kind === 424 || kind === 425, {
-			arithmetic: namespace('expression.binary.arithmetic', reads334, {
-				add: path('expression.binary.arithmetic.add', reads335),
-				divide: path('expression.binary.arithmetic.divide', reads336),
-				modulo: path('expression.binary.arithmetic.modulo', reads337),
-				multiply: path('expression.binary.arithmetic.multiply', reads338),
-				subtract: path('expression.binary.arithmetic.subtract', reads339)
+		await: path('expression.await', (kind: number) => kind === 432),
+		binary: path('expression.binary', (kind: number) => kind === 404 || kind === 424, {
+			arithmetic: namespace('expression.binary.arithmetic', reads359, {
+				add: path('expression.binary.arithmetic.add', reads360),
+				divide: path('expression.binary.arithmetic.divide', reads361),
+				modulo: path('expression.binary.arithmetic.modulo', reads362),
+				multiply: path('expression.binary.arithmetic.multiply', reads363),
+				subtract: path('expression.binary.arithmetic.subtract', reads364)
 			}),
-			bitwise: namespace('expression.binary.bitwise', reads340, {
-				and: path('expression.binary.bitwise.and', reads341),
-				or: path('expression.binary.bitwise.or', reads342),
-				xor: path('expression.binary.bitwise.xor', reads343)
+			bitwise: namespace('expression.binary.bitwise', reads365, {
+				and: path('expression.binary.bitwise.and', reads366),
+				or: path('expression.binary.bitwise.or', reads367),
+				xor: path('expression.binary.bitwise.xor', reads368)
 			}),
-			coalesce: path('expression.binary.coalesce', reads344),
-			comparison: namespace('expression.binary.comparison', reads345, {
-				equal: path('expression.binary.comparison.equal', reads346),
-				greater: path('expression.binary.comparison.greater', reads347),
-				greater_equal: path('expression.binary.comparison.greater_equal', reads348),
-				less: path('expression.binary.comparison.less', reads349),
-				less_equal: path('expression.binary.comparison.less_equal', reads350),
-				not_equal: path('expression.binary.comparison.not_equal', reads351)
+			coalesce: path('expression.binary.coalesce', reads369),
+			comparison: namespace('expression.binary.comparison', reads370, {
+				equal: path('expression.binary.comparison.equal', reads371),
+				greater: path('expression.binary.comparison.greater', reads372),
+				greater_equal: path('expression.binary.comparison.greater_equal', reads373),
+				less: path('expression.binary.comparison.less', reads374),
+				less_equal: path('expression.binary.comparison.less_equal', reads375),
+				not_equal: path('expression.binary.comparison.not_equal', reads376)
 			}),
-			logical: path('expression.binary.logical', reads352, {
-				and: path('expression.binary.logical.and', reads353),
-				or: path('expression.binary.logical.or', reads354)
+			logical: path('expression.binary.logical', reads377, {
+				and: path('expression.binary.logical.and', reads378),
+				or: path('expression.binary.logical.or', reads379)
 			}),
-			membership: path('expression.binary.membership', (kind: number) => kind === 424 || kind === 425, {
-				instanceof: path('expression.binary.membership.instanceof', (kind: number) => kind === 424 || kind === 425)
+			membership: path('expression.binary.membership', (kind: number) => kind === 424, {
+				instanceof: path('expression.binary.membership.instanceof', (kind: number) => kind === 424)
 			}),
-			shift: namespace('expression.binary.shift', reads355, {
-				left: path('expression.binary.shift.left', reads356),
-				right: path('expression.binary.shift.right', reads357),
-				right_unsigned: path('expression.binary.shift.right_unsigned', reads358)
+			shift: namespace('expression.binary.shift', reads380, {
+				left: path('expression.binary.shift.left', reads381),
+				right: path('expression.binary.shift.right', reads382),
+				right_unsigned: path('expression.binary.shift.right_unsigned', reads383)
 			})
 		}),
 		call: path('expression.call', kinds14, {
-			construct: path('expression.call.construct', (kind: number) => kind === 285 || kind === 445 || kind === 456, {
-				inferred: path('expression.call.construct.inferred', (kind: number) => kind === 456)
+			construct: path('expression.call.construct', (kind: number) => kind === 285 || kind === 444 || kind === 455, {
+				inferred: path('expression.call.construct.inferred', (kind: number) => kind === 455)
 			}),
-			member: path('expression.call.member', reads359)
+			member: path('expression.call.member', reads384)
 		}),
-		cast: path('expression.cast', (kind: number) => kind === 423 || kind === 426 || kind === 562, {
+		cast: path('expression.cast', (kind: number) => kind === 423 || kind === 425 || kind === 562, {
 			conditional: path('expression.cast.conditional', (kind: number) => kind === 423),
 			non_null: path('expression.cast.non_null', (kind: number) => kind === 562)
 		}),
-		checked: path('expression.checked', reads360),
+		checked: path('expression.checked', reads385),
 		collection: namespace('expression.collection', kinds16, {
 			list: path('expression.collection.list', kinds15, {
-				bare: path('expression.collection.list.bare', (kind: number) => kind === 462),
-				inferred: path('expression.collection.list.inferred', (kind: number) => kind === 455),
+				bare: path('expression.collection.list.bare', (kind: number) => kind === 461),
+				inferred: path('expression.collection.list.inferred', (kind: number) => kind === 454),
 				stack_allocated: path(
 					'expression.collection.list.stack_allocated',
-					(kind: number) => kind === 457 || kind === 474
+					(kind: number) => kind === 456 || kind === 473
 				)
 			}),
-			object: path('expression.collection.object', (kind: number) => kind === 453),
-			tuple: path('expression.collection.tuple', (kind: number) => kind === 476)
+			object: path('expression.collection.object', (kind: number) => kind === 452),
+			tuple: path('expression.collection.tuple', (kind: number) => kind === 475)
 		}),
 		comprehension: path('expression.comprehension', (kind: number) => kind === 408, {
 			query: path('expression.comprehension.query', (kind: number) => kind === 408)
 		}),
 		conditional: path('expression.conditional', (kind: number) => kind === 421),
-		declaration: path('expression.declaration', (kind: number) => kind === 463),
-		function: path('expression.function', (kind: number) => kind === 452),
+		declaration: path('expression.declaration', (kind: number) => kind === 462),
+		function: path('expression.function', (kind: number) => kind === 451),
 		identifier: namespace('expression.identifier', kinds17),
-		interpolation: path('expression.interpolation', (kind: number) => kind === 440 || kind === 442, {
-			format: path('expression.interpolation.format', (kind: number) => kind === 442)
+		interpolation: path('expression.interpolation', (kind: number) => kind === 439 || kind === 441, {
+			format: path('expression.interpolation.format', (kind: number) => kind === 441)
 		}),
-		lambda: path('expression.lambda', (kind: number) => kind === 448),
+		lambda: path('expression.lambda', (kind: number) => kind === 447),
 		literal: namespace('expression.literal', kinds18),
-		makeref: path('expression.makeref', (kind: number) => kind === 470),
-		member: path('expression.member', reads361, { pointer: path('expression.member.pointer', reads362) }),
-		parenthesized: path('expression.parenthesized', (kind: number) => kind === 446 || kind === 447),
-		range: path('expression.range', (kind: number) => kind === 475, {
-			exclusive: path('expression.range.exclusive', (kind: number) => kind === 475)
+		makeref: path('expression.makeref', (kind: number) => kind === 469),
+		member: path('expression.member', reads386, { pointer: path('expression.member.pointer', reads387) }),
+		parenthesized: path('expression.parenthesized', (kind: number) => kind === 445 || kind === 446),
+		range: path('expression.range', (kind: number) => kind === 474, {
+			exclusive: path('expression.range.exclusive', (kind: number) => kind === 474)
 		}),
-		reference: path('expression.reference', (kind: number) => kind === 471 || kind === 565),
-		reftype: path('expression.reftype', (kind: number) => kind === 472),
-		refvalue: path('expression.refvalue', (kind: number) => kind === 473),
-		subscript: path('expression.subscript', (kind: number) => kind === 435 || kind === 576 || kind === 629, {
-			implicit: path('expression.subscript.implicit', (kind: number) => kind === 629)
+		reference: path('expression.reference', (kind: number) => kind === 470 || kind === 565),
+		reftype: path('expression.reftype', (kind: number) => kind === 471),
+		refvalue: path('expression.refvalue', (kind: number) => kind === 472),
+		subscript: path('expression.subscript', (kind: number) => kind === 434 || kind === 578 || kind === 632, {
+			implicit: path('expression.subscript.implicit', (kind: number) => kind === 632)
 		}),
-		switch: path('expression.switch', (kind: number) => kind === 429),
-		throw: path('expression.throw', (kind: number) => kind === 434),
-		unary: path('expression.unary', (kind: number) => kind === 407 || kind === 468 || kind === 563, {
-			bitwise_not: path('expression.unary.bitwise_not', reads363),
+		switch: path('expression.switch', (kind: number) => kind === 428),
+		throw: path('expression.throw', (kind: number) => kind === 433),
+		unary: path('expression.unary', (kind: number) => kind === 407 || kind === 467 || kind === 563, {
+			bitwise_not: path('expression.unary.bitwise_not', reads388),
 			deref: path('expression.unary.deref', (kind: number) => kind === 407),
-			from_end: path('expression.unary.from_end', reads364),
-			negation: path('expression.unary.negation', reads365),
-			not: path('expression.unary.not', reads366),
-			plus: path('expression.unary.plus', reads367),
-			sizeof: path('expression.unary.sizeof', (kind: number) => kind === 468)
+			from_end: path('expression.unary.from_end', reads389),
+			negation: path('expression.unary.negation', reads390),
+			not: path('expression.unary.not', reads391),
+			plus: path('expression.unary.plus', reads392),
+			sizeof: path('expression.unary.sizeof', (kind: number) => kind === 467)
 		}),
-		unchecked: path('expression.unchecked', reads368),
+		unchecked: path('expression.unchecked', reads393),
 		update: path('expression.update', (kind: number) => kind === 561 || kind === 564, {
-			decrement: path('expression.update.decrement', reads369),
-			increment: path('expression.update.increment', reads370)
+			decrement: path('expression.update.decrement', reads394),
+			increment: path('expression.update.increment', reads395)
 		}),
-		with: path('expression.with', (kind: number) => kind === 465),
-		yield: path('expression.yield', (kind: number) => kind === 566)
+		with: path('expression.with', (kind: number) => kind === 464),
+		yield: path('expression.yield', (kind: number) => kind === 568)
 	}),
 	file: path('file', (kind: number) => kind === 256),
 	identifier: path('identifier', kinds17, {
@@ -4265,22 +4456,22 @@ const tree = (path: any, namespace: any) => ({
 			true: path('literal.boolean.true', (kind: number) => kind === 140)
 		}),
 		character: path('literal.character', kinds19),
-		class: path('literal.class', (kind: number) => kind === 469),
-		default: path('literal.default', (kind: number) => kind === 464),
+		class: path('literal.class', (kind: number) => kind === 468),
+		default: path('literal.default', (kind: number) => kind === 463),
 		null: path('literal.null', (kind: number) => kind === 135),
 		number: path('literal.number', kinds21, {
 			float: path('literal.number.float', kinds20, {
-				leading_point: path('literal.number.float.leading_point', (kind: number) => kind === 224),
-				scientific: path('literal.number.float.scientific', (kind: number) => kind === 225)
+				leading_point: path('literal.number.float.leading_point', (kind: number) => kind === 218),
+				scientific: path('literal.number.float.scientific', (kind: number) => kind === 219)
 			}),
-			integer: path('literal.number.integer', (kind: number) => kind === 220 || kind === 221 || kind === 222, {
-				binary: path('literal.number.integer.binary', (kind: number) => kind === 222),
-				hex: path('literal.number.integer.hex', (kind: number) => kind === 221)
+			integer: path('literal.number.integer', (kind: number) => kind === 214 || kind === 215 || kind === 216, {
+				binary: path('literal.number.integer.binary', (kind: number) => kind === 216),
+				hex: path('literal.number.integer.hex', (kind: number) => kind === 215)
 			})
 		}),
 		string: path('literal.string', kinds23, {
-			bytes: path('literal.string.bytes', reads371, {
-				raw: path('literal.string.bytes.raw', reads372),
+			bytes: path('literal.string.bytes', reads396, {
+				raw: path('literal.string.bytes.raw', reads397),
 				verbatim: path('literal.string.bytes.verbatim', (kind: number) => kind === 233)
 			}),
 			escape: path('literal.string.escape', kinds22),
@@ -4292,35 +4483,35 @@ const tree = (path: any, namespace: any) => ({
 					verbatim: path('literal.string.interpolated.verbatim', (kind: number) => kind === 559)
 				}
 			),
-			raw: path('literal.string.raw', (kind: number) => kind === 484 || kind === 560),
+			raw: path('literal.string.raw', (kind: number) => kind === 483 || kind === 560),
 			text: path('literal.string.text', (kind: number) => kind === 137 || kind === 244 || kind === 247),
 			verbatim: path('literal.string.verbatim', (kind: number) => kind === 232 || kind === 233 || kind === 559)
 		})
 	}),
-	pattern: path('pattern', reads373, {
-		constant: namespace('pattern.constant', reads319),
+	pattern: path('pattern', reads398, {
+		constant: namespace('pattern.constant', reads344),
 		declaration: namespace('pattern.declaration', (kind: number) => kind === 385 || kind === 396, {
 			variable: path('pattern.declaration.variable', (kind: number) => kind === 385 || kind === 396)
 		}),
-		element: namespace('pattern.element', reads374, {
-			spread: path('pattern.element.spread', (kind: number) => kind === 537),
-			struct: path('pattern.element.struct', reads375, { field: path('pattern.element.struct.field', reads375) })
+		element: namespace('pattern.element', reads399, {
+			spread: path('pattern.element.spread', (kind: number) => kind === 536),
+			struct: path('pattern.element.struct', reads400, { field: path('pattern.element.struct.field', reads400) })
 		}),
-		expression: namespace('pattern.expression', reads376, {
-			binary: namespace('pattern.expression.binary', reads377, {
-				comparison: namespace('pattern.expression.binary.comparison', reads378, {
-					greater: path('pattern.expression.binary.comparison.greater', reads379),
-					greater_equal: path('pattern.expression.binary.comparison.greater_equal', reads380),
-					less: path('pattern.expression.binary.comparison.less', reads381),
-					less_equal: path('pattern.expression.binary.comparison.less_equal', reads382)
+		expression: namespace('pattern.expression', reads401, {
+			binary: namespace('pattern.expression.binary', reads402, {
+				comparison: namespace('pattern.expression.binary.comparison', reads403, {
+					greater: path('pattern.expression.binary.comparison.greater', reads404),
+					greater_equal: path('pattern.expression.binary.comparison.greater_equal', reads405),
+					less: path('pattern.expression.binary.comparison.less', reads406),
+					less_equal: path('pattern.expression.binary.comparison.less_equal', reads407)
 				}),
 				logical: namespace('pattern.expression.binary.logical', (kind: number) => kind === 394 || kind === 395, {
 					and: path('pattern.expression.binary.logical.and', (kind: number) => kind === 394),
 					or: path('pattern.expression.binary.logical.or', (kind: number) => kind === 395)
 				})
 			}),
-			call: namespace('pattern.expression.call', reads383, {
-				construct: path('pattern.expression.call.construct', reads383)
+			call: namespace('pattern.expression.call', reads408, {
+				construct: path('pattern.expression.call.construct', reads408)
 			}),
 			collection: namespace(
 				'pattern.expression.collection',
@@ -4340,22 +4531,22 @@ const tree = (path: any, namespace: any) => ({
 		literal: namespace('pattern.literal', kinds18),
 		wildcard: path('pattern.wildcard', (kind: number) => kind === 87)
 	}),
-	statement: path('statement', reads384, {
-		attribute: namespace('statement.attribute', (kind: number) => kind === 262),
-		block: path('statement.block', reads385, {
-			checked: path('statement.block.checked', reads386),
-			unchecked: path('statement.block.unchecked', reads387),
+	statement: path('statement', reads409, {
+		attribute: namespace('statement.attribute', (kind: number) => kind === 261 || kind === 262 || kind === 567),
+		block: path('statement.block', reads410, {
+			checked: path('statement.block.checked', reads411),
+			unchecked: path('statement.block.unchecked', reads412),
 			unsafe: path('statement.block.unsafe', (kind: number) => kind === 370)
 		}),
 		break: path('statement.break', (kind: number) => kind === 349),
 		continue: path('statement.continue', (kind: number) => kind === 351),
 		declaration: namespace('statement.declaration', reads6),
 		empty: path('statement.empty', (kind: number) => kind === 353),
-		expression: namespace('statement.expression', reads319),
+		expression: namespace('statement.expression', reads344),
 		fixed: path('statement.fixed', (kind: number) => kind === 355),
-		goto: path('statement.goto', (kind: number) => kind === 580 || kind === 581 || kind === 582, {
-			case: path('statement.goto.case', (kind: number) => kind === 581),
-			default: path('statement.goto.default', (kind: number) => kind === 582)
+		goto: path('statement.goto', (kind: number) => kind === 581 || kind === 582 || kind === 583, {
+			case: path('statement.goto.case', (kind: number) => kind === 582),
+			default: path('statement.goto.default', (kind: number) => kind === 583)
 		}),
 		if: path('statement.if', (kind: number) => kind === 376),
 		import: path('statement.import', (kind: number) => kind === 260),
@@ -4368,16 +4559,16 @@ const tree = (path: any, namespace: any) => ({
 			while: path('statement.loop.while', (kind: number) => kind === 377)
 		}),
 		resource: path('statement.resource', (kind: number) => kind === 371),
-		return: path('statement.return', (kind: number) => kind === 358 || kind === 567, {
-			generator: path('statement.return.generator', (kind: number) => kind === 567)
+		return: path('statement.return', (kind: number) => kind === 358 || kind === 569, {
+			generator: path('statement.return.generator', (kind: number) => kind === 569)
 		}),
 		switch: path('statement.switch', (kind: number) => kind === 551 || kind === 552),
 		throw: path('statement.throw', (kind: number) => kind === 364),
 		try: path('statement.try', (kind: number) => kind === 365)
 	}),
-	type: path('type', reads388, {
-		element: namespace('type.element', reads389, {
-			tuple: path('type.element.tuple', reads389, { member: path('type.element.tuple.member', reads389) })
+	type: path('type', reads413, {
+		element: namespace('type.element', reads414, {
+			tuple: path('type.element.tuple', reads414, { member: path('type.element.tuple.member', reads414) })
 		}),
 		expression: path('type.expression', kinds25, {
 			collection: namespace('type.expression.collection', (kind: number) => kind === 332 || kind === 346, {

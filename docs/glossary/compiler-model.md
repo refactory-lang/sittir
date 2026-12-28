@@ -14,7 +14,7 @@ See [AGENTS.md § Wave-style decomposition before commits](../../AGENTS.md).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storesNodes`
 
-Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`, `bitflag`), which hold a kind id, a flag, a number or a set of flags. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
+Whether a slot's storage can hold a node: every storage kind but `kindEnum` and those that collapse a repeat into one value (`collapsesMultiplicity`: `boolean`, `count`), which hold a kind id, a flag or a number. A slot that stores nodes can store a coordinate past a read's depth, so its readers hydrate (a kind's shared accessors, `storedAccessor`; a wrap's native readers, `slotReadExpr`).
 
 ### `packages/codegen/src/compiler/model/node-map.ts::concreteKindsOf`
 
@@ -1843,7 +1843,7 @@ Whether the node has entries of its own on the generated surface: a bundle entry
  *  KIND, decided once by its class; a reference's storage is projected
  *  from its target's (`classifyValueStorage`), never decided per
  *  reference. Multiplicity is orthogonal (an array of ids, an array of
- *  nodes), and so is slot-level presence storage (boolean / bitflag),
+ *  nodes), and so is slot-level presence storage (boolean / count),
  *  which the slot's own shape decides. */
 ```
 
@@ -4517,7 +4517,7 @@ surface-hidden (`surfaceHiddenOf`: a supertype storage such as python
 and container is made by the reader from the node's grammar symbol.
 ```
 
-A display a `merge` declares as a fold (`CompoundModelTypeCtx.folds`) is not an alias envelope: it is a node of its own over several kinds.
+A display a `merge` declares as a fold (`CompoundModelTypeCtx.folds`) is not an alias envelope: it is a node of its own over several kinds. Neither is a display over several tokens: each token stays a leaf of its own, shown under the one name, as C#'s two raw string quotes are under `interpolation_quote`.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::displayRefOf`
 
@@ -4897,7 +4897,7 @@ Stamps `delimited` on every compound whose render sequence opens and closes with
 
 `excluded` is the closing delimiter's leading characters, the leading characters of every arm that is not hazardous (python's `{`, `}` and `\` for the escape and interpolation arms), and the line terminators. Content free of them cannot end the composite or open another arm. `varying` is true when either end is a leaf, so its text differs between builds and the pair must be confirmed by a parse. `nodeKinds` are the node arms a parse-back may legitimately show among the children.
 
-It also stamps `delimiterSlots`, the slots that hold the opening or the closing token of such a kind (rust `string_literal`'s `string_open`), on every compound, whether or not its content can end it early.
+It also stamps `delimiterSlots`, the slots that hold an opening or the closing token of such a kind (rust `string_literal`'s `string_open`). Every fixed token before the content is an opening one, and the last of them is the one the closing token pairs with: C#'s raw interpolated string opens with `$` and then its quotes. It stamps them on every compound, whether or not its content can end it early.
 
 ### `packages/codegen/src/compiler/model/delimited.ts::delimitedLeafVerdicts`
 
@@ -5418,7 +5418,7 @@ A kind's slots by source rule id: each of a slot's `sourceRuleIds` maps to that 
 
 ### `packages/codegen/src/compiler/model/node-map.ts::storageCollapsesMultiplicity`
 
-Whether a storage kind holds a repeated slot as one value: `boolean` (present or not), `count` (how many) and `bitflag` (which ones). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
+Whether a storage kind holds a repeated slot as one value: `boolean` (present or not) and `count` (how many). The classifier stamps `FieldStorageInfo.collapsesMultiplicity` from it, and the readers of a written node-model record ask it of the record's storage name (`isWrittenListStorage`), so a repeated slot is a list on both sides exactly when its storage doesn't collapse it.
 
 ### `packages/codegen/src/compiler/model/node-map.ts::AbstractAssembledCompound::spelledFields`
 
@@ -5581,7 +5581,7 @@ The sides on which `kind` meets its neighbours tight: before, when its rule star
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorValueClassOf`
 
-The value class a slot's low-level accessor belongs to: `boolean` for a boolean slot, `flags` for a bitflag slot, `list` for a multiple slot, `choice` for a kind enum or text enum, and `single` otherwise.
+The value class a slot's low-level accessor belongs to: `boolean` for a boolean slot, `list` for a multiple slot, `choice` for a kind enum or text enum, and `single` otherwise.
 
 ### `packages/codegen/src/compiler/model/accessor-classes.ts::accessorClassClashes`
 
@@ -6154,7 +6154,7 @@ The kinds a slot stores, each once, in the order its values name them. A value t
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceKind`
 
-Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `'bitflag'`: every value is a repeat of a literal and they spell two or more (which of them occur?). `null` otherwise: a value that is not a literal, a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
+Classifies a slot's keyword presence from its values and their multiplicity. `'boolean'`: every value is optional and together they spell one literal (is the keyword there?). `'count'`: every value is a repeat (`array` or `nonEmptyArray`) of one and the same literal (how many times does it occur?). `null` otherwise: a value that is not a literal, a repeat over two or more literals (a list, since their order counts), a required or mixed multiplicity, or a slot registered as a choice option. Boolean and count slots are presence slots: a keyword with no cell, held as a bit or a word.
 
 #### body
 
@@ -6189,27 +6189,6 @@ A slot registered as a choice preference is never a presence flag: its token and
 ```text
 // For single-entry optional: the entry's literal. For degenerate
 // repeat(single-literal): the one distinct literal.
-```
-
-### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceValues`
-
-```text
-/**
- * The ordered-unique literal set for a bitflag field. Returns an empty
- * array if the field is not a bitflag field. Order follows the order
- * the literals appear in the grammar's `values` array — that order is
- * the canonical render / enum-declaration order.
- */
-```
-
-### `packages/codegen/src/compiler/model/field-storage.ts::keywordPresenceIsNonEmptyRepeat`
-
-```text
-/**
- * Returns `true` when EVERY entry in the slot's `values` has multiplicity
- * `nonEmptyArray`. Used by the consts emitter to decide whether a bitflag
- * enum needs a `None = 0` member (repeat allows zero → yes, repeat1 no).
- */
 ```
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::resolveFieldStorageInfo`
@@ -6348,7 +6327,7 @@ leaf. A hidden enum is never issued by the parser and records nothing.
 
 ### `packages/codegen/src/compiler/model/field-storage.ts::classifyFieldStorageInfo`
 
-One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`keywordPresenceKind`: boolean / bitflag). Otherwise: a slot whose arms are all fixed-text members (directly or through a supertype) classifies `kindEnum` (whole-slot id storage); a slot mixing those with node arms classifies `mixedEnum` — `kindId` arms seat as ids, `node` arms as nodes, and a genuinely anonymous `literal` arm (no kind at all) seats as its quoted text: it contributes to `texts` but not `enumKinds`, so no kind id stands for it and a build stores the text unchanged. `enumKinds` / `texts` / `enumKindsById` describe only the fixed-text arms. `verbatim` survives only for a slot with no kind-bearing arm at all (nothing to seat as an id), an enum arm with no resolved members, and a keyword reference with no wire identity. There is no longer an escape from `mixedEnum` back to text for layout literals, visible keyword references, or named-owner terminals: a keyword kind stores as its id everywhere, and the two ambiguities that escape used to dodge — an identifier spelled like a soft keyword (`type`), and whitespace-only layout tokens beside nodes — are answered by the coercion table (a string matching a fixed-text arm IS that arm) and measured by `validate:native`, not by a second encoding.
+One encoding per slot, derived from `enumArmsOf`. Presence slots come first (`keywordPresenceKind`: boolean / count). Otherwise: a slot whose arms are all fixed-text members (directly or through a supertype) classifies `kindEnum` (whole-slot id storage); a slot mixing those with node arms classifies `mixedEnum` — `kindId` arms seat as ids, `node` arms as nodes, and a genuinely anonymous `literal` arm (no kind at all) seats as its quoted text: it contributes to `texts` but not `enumKinds`, so no kind id stands for it and a build stores the text unchanged. `enumKinds` / `texts` / `enumKindsById` describe only the fixed-text arms. `verbatim` survives only for a slot with no kind-bearing arm at all (nothing to seat as an id), an enum arm with no resolved members, and a keyword reference with no wire identity. There is no longer an escape from `mixedEnum` back to text for layout literals, visible keyword references, or named-owner terminals: a keyword kind stores as its id everywhere, and the two ambiguities that escape used to dodge — an identifier spelled like a soft keyword (`type`), and whitespace-only layout tokens beside nodes — are answered by the coercion table (a string matching a fixed-text arm IS that arm) and measured by `validate:native`, not by a second encoding.
 
 #### body
 
@@ -6726,7 +6705,7 @@ Every kind id with the model's name for it, the second ids included.
 /** The slot a kind's factory takes as its one positional value: the
  *  compound's structural sole slot (`AbstractAssembledCompound.soleSlot`)
  *  when it is singular; never for a hidden, non-user-facing kind, and
- *  never for a keyword-presence slot (a boolean or bitflag marker), which
+ *  never for a keyword-presence slot (a boolean or count marker), which
  *  is a flag in the config object (`{ lazy: true }`), not a value. The
  *  class is the surface — no derived "user slot" filtering. */
 ```
@@ -6827,7 +6806,7 @@ Such a kind is a leaf. Its builder takes text only and has one surface. It never
 
 ### `packages/codegen/src/compiler/model/shared.ts::isListStorage`
 
-Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean`, `count` and `bitflag` do.
+Whether a slot stores a list: a repeated slot whose encoding doesn't collapse the repeat into one value, as `boolean` and `count` do.
 
 ### `packages/codegen/src/compiler/model/shared.ts::lexedContentSlot`
 
@@ -7555,6 +7534,10 @@ The portable mount call a sub-factory makes.
 ### `packages/codegen/src/compiler/model/sub-factories.ts::FlattenedSeat::always`
 
 `true` on a flattened seat whose members always merge into the parent rather than nesting under the key.
+
+### `packages/codegen/src/compiler/model/widest-arms.ts::widestArms`
+
+The same choice among arms, written with as few arms as say it. An arm is the keys it holds and the keys it needs, and it admits a config that fills every needed key and only held ones. Each arm is widened by one key at a time, either a key it doesn't hold yet or a needed key it could do without, as long as every config the wider arm admits is admitted by some arm already. An arm another arm then covers is dropped. No config is admitted or refused that wasn't before, so a choice whose arms together admit everything becomes one arm, and the kind's config needs no arms at all. `exclusiveArmsOf` and `stampArms` both ask it, so a kind has arms in its types exactly when it has them in its stamps.
 
 ### `packages/codegen/src/compiler/model/wrapper-chain.ts::WrapperChain`
 

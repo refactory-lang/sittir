@@ -734,6 +734,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		neededOf(path, test).some((name) => builtSlotsOf(arm).some((route) => route.name === name && (route.steps[0]?.optional === true || (isListed(route) && input.slots[path]?.[name]?.optional === true))));
 	const lastPickOf = (path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined =>
 		arm.when.some((test) => 'literal' in test || 'text' in test || 'empty' in test || 'spelled' in test || ('absent' in test && leftOptional(path, arm, test))) ? pickOf(path, arm, value, structure) : undefined;
+	const pickByKinds: typeof lastPickOf = (path, arm, value, structure) => (arm.when.some((test) => 'kinds' in test) ? pickOf(path, arm, value, structure) : lastPickOf(path, arm, value, structure));
 	const refusesForm = (path: string, value: Primary, presences: Parameters<typeof t.array> = []): Consequence =>
 		t.throwStatement(call(id(uses('noFormBuildsError')), str(input.grammar), str(path), value, t.array(...presences)));
 	const noFormBuilds = (path: string, arms: readonly PortableBuildArm[], value: Primary): Consequence => {
@@ -1053,7 +1054,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return when(and(spelled.map((test) => testOf(test, path, arms[0]!, value, structure)!))!, guarded(`portable build: ${path}'s ${named} builds only in its holder's ${holderSlotsOf(arms)} slot`));
 		});
 	};
-	const armChoice = (path: string, slot: PortableSlotRoute, value: Primary, built: (fit: Fitting) => Consequence | undefined, refused: () => Consequence, guarded?: () => Consequence): Statement[] => {
+	const armChoice = (path: string, slot: PortableSlotRoute, value: Primary, built: (fit: Fitting) => Consequence | undefined, refused: () => Consequence, guarded?: () => Consequence, lastPick = lastPickOf): Statement[] => {
 		const fitting = fittingOf(path, slot.seats);
 		const guards = claimGuards(path, fitting.map(({ arm }) => arm), value, true, guarded);
 		const scalar = scalarChoice(path, fitting.map(({ arm }) => arm), value, (arm) => built(fitting.find((fit) => fit.arm === arm)!) ?? refused(), refused());
@@ -1064,7 +1065,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			if (placed === undefined) return [...statements, refused()];
 			const condition =
 				i === fitting.length - 1
-					? lastPickOf(path, fit.arm, value, true)
+					? lastPick(path, fit.arm, value, true)
 					: (pickOf(path, fit.arm, value, true) ?? fail(`${fitting.length} arms of ${path} fit ${slot.name}'s seats, and nothing picks arm ${fit.arm.kind} among them`));
 			if (condition === undefined) return [...statements, placed];
 			statements.push(when(condition, placed));
@@ -1095,7 +1096,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	};
 
 	const unfitting = (): Consequence => ret(id('undefined'));
-	const choiceKinds = (path: string, slot: PortableSlotRoute, value: Primary): Statement[] => armChoice(path, slot, value, ({ arm }) => ret(num(arm.kind)), unfitting, unfitting);
+	const choiceKinds = (path: string, slot: PortableSlotRoute, value: Primary): Statement[] => armChoice(path, slot, value, ({ arm }) => ret(num(arm.kind)), unfitting, unfitting, fittingOf(path, slot.seats).length < (rowOf(path)?.arms.length ?? 0) ? pickByKinds : lastPickOf);
 
 	const placedByKind = (owner: string, slot: PortableSlotRoute, skip: number, value: Expression, refused = (): Statement => ret(call(id(uses('unseated')), str(`${owner}.${slot.name}`), value))): Statement[] => {
 		const groups = new Map<string, { readonly within: readonly PortableContainer[]; readonly kinds: Set<number> }>();
@@ -1310,7 +1311,7 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		}
 		const at = exactSlotOf(owner, arm, slot);
 		const statements: Statement[] = [];
-		if (takesHoles(slot) && (slot.multiple || skip > 0)) statements.push(when(binary(value, '===', t.null), ret(t.null)));
+		if (takesHoles(slot) && (slot.multiple || skip > 0 || (slot.list === true && slot.seats.length === 1))) statements.push(when(binary(value, '===', t.null), ret(t.null)));
 		const part = partOf(slot);
 		const text = stringBranch(owner, arm, at.exact, slot, skip, part === undefined ? value : dot(value, '$value'), at.texted);
 		if (part === undefined) statements.push(when(typeIs(value, 'string'), block(...(text ?? [untexted(`${owner}.${slot.name}`, value)]))));
@@ -1414,9 +1415,12 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 			return scalarCases(slot, given, at.exact.scalars, taken, { bigint: unfitting, number: () => [unfitting()] }, unfitting, path);
 		};
 		statements.push(...scalarKinds(value));
-		statements.push(when(call(id(uses('isNode')), value), ret(dot(value, '$type'))), when(isNoStructure(value), unfitting()));
-		const fitting = { ...at, structures: at.structures.filter((path) => fittingOf(path, slot.seats).length > 0) };
-		statements.push(...structureCases(name, fitting, value, (path) => choiceKinds(path, slot, value), (path) => [...scalarKinds(dot(value, '$value'), path), unfitting()], unfitting, unfitting));
+		if (at.exact.paths.length === 0 && at.exact.wrapped !== true && at.exact.unmapped.length === 0) statements.push(unfitting());
+		else {
+			statements.push(when(call(id(uses('isNode')), value), ret(dot(value, '$type'))), when(isNoStructure(value), unfitting()));
+			const fitting = { ...at, structures: at.structures.filter((path) => fittingOf(path, slot.seats).length > 0) };
+			statements.push(...structureCases(name, fitting, value, (path) => choiceKinds(path, slot, value), (path) => [...scalarKinds(dot(value, '$value'), path), unfitting()], unfitting, unfitting));
+		}
 		recordItemType(name, at, texts);
 		slotFunctions.set(name, [constant(name, arrow('value', slotItemType(owner, arm, at, name), block(...statements), union([numberType, undefinedType])))]);
 		return name;

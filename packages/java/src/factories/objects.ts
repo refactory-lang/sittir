@@ -267,8 +267,8 @@ export const _delimited_buildBlockComment: DelimitedSpec = {
 export const _delimited_buildCharacterLiteralEscapedSimple: DelimitedSpec = {
 	kind: 'character_literal_escaped_simple',
 	id: TSKindId.CharacterLiteralEscapedSimple as const,
-	excluded: /[\u{a}\u{d}\u{27}\u{5c}]/u,
-	open: "'",
+	excluded: /[\u{a}\u{d}\u{27}]/u,
+	open: '\\',
 	close: "'",
 	host: 'class _H { Object _r = $r; }'
 };

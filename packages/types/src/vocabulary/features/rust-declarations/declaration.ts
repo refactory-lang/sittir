@@ -8,7 +8,7 @@ export namespace Declaration {
 		}
 	}
 	export namespace Member {
-		export type Attribute<G extends GrammarMap> = V.Attribute<G>;
+		export type Attribute<G extends GrammarMap> = V.Attribute.Any<G>;
 		export interface EnumMember<G extends GrammarMap> {
 			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
 		}

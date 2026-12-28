@@ -12,12 +12,12 @@ export function _resolve0(v: unknown, where: string): any {
 			return v;
 		case 'string':
 			switch (v) {
-				case ',':
-					return TSKindId.Comma;
+				case ';':
+					return TSKindId.Semi;
 			}
 			break;
 	}
-	return _refuse(v, where, 'one of ","');
+	return _refuse(v, where, 'one of ";"');
 }
 
 export function _resolve1(v: unknown, where: string): any {
@@ -27,10 +27,10 @@ export function _resolve1(v: unknown, where: string): any {
 			return v;
 		case 'string':
 			switch (v) {
-				case ';':
-					return TSKindId.Semi;
+				case ',':
+					return TSKindId.Comma;
 			}
 			break;
 	}
-	return _refuse(v, where, 'one of ";"');
+	return _refuse(v, where, 'one of ","');
 }

@@ -10,11 +10,12 @@ const engines = {
 	arena: await sharedEngine(() => createEngine(language, { nodeStorage: 'arena' }))
 };
 
-/** What holds a declaration's body and the `;` after it: the declaration, or the kind its body slot holds. */
+/** What holds a declaration's body and the `;` after it: the declaration, or the kind its members slot holds. */
 interface Holder {
-	body(): Iterable<unknown>;
+	body?(): Iterable<unknown>;
+	statements?(): Iterable<unknown>;
 	terminator(): unknown;
-	$with: { body(...items: unknown[]): unknown; terminator(value: number | null): Holder };
+	$with: { body(...items: unknown[]): unknown; statements(...items: unknown[]): unknown; terminator(value: number | null): Holder };
 }
 
 const DECLARATIONS: Record<string, string> = {
@@ -42,7 +43,7 @@ describe.each(STORAGES)('the `;` after the body of a declaration, in %s storage'
 		if (member === undefined || more.length > 0) throw new Error(`${source} is not one declaration`);
 		return member.members?.() ?? (member as unknown as Holder);
 	};
-	const rebuilt = (holder: Holder): string => tight(holder.$with.body(...holder.body()));
+	const rebuilt = (holder: Holder): string => tight(holder.statements === undefined ? holder.$with.body(...holder.body!()) : holder.$with.statements(...holder.statements()));
 
 	describe.each(Object.entries(DECLARATIONS))('%s', (_, source) => {
 		const body = tight(source).slice(tight(source).indexOf('{'));

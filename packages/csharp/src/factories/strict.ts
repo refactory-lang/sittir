@@ -9,10 +9,8 @@ export {
 	buildGlobalStatement,
 	buildExternAliasDirective,
 	buildUsingDirective,
-	buildGlobalAttribute,
 	buildAttribute,
 	buildAttributeArgumentList,
-	buildAttributeList,
 	buildNamespaceDeclaration,
 	buildFileScopedNamespaceDeclaration,
 	buildClassDeclaration,
@@ -129,7 +127,6 @@ export {
 	buildConditionalExpression,
 	buildAsExpression,
 	buildIsExpression,
-	buildIsPatternExpression,
 	buildCastExpression,
 	buildCheckedExpression,
 	buildInvocationExpression,
@@ -241,6 +238,7 @@ export {
 	buildModifiers,
 	buildQueryContinuation,
 	buildForeachVariableDeclaration,
+	buildUsingDirectiveAlias,
 	buildUsingDirectiveNamespace,
 	buildRefReadonly,
 	buildOrdering,
@@ -266,6 +264,7 @@ export {
 	buildPrefixUnaryExpressionOperator,
 	buildPrefixUnaryExpressionUpdate,
 	buildPrefixUnaryExpressionReference,
+	buildAttributeListPlain,
 	buildYieldStatementReturn,
 	buildYieldStatementBreak,
 	buildCharacterLiteralPlain,
@@ -283,7 +282,6 @@ export {
 	buildRecordDeclarationStruct,
 	buildConditionalAccessExpressionMember,
 	buildConditionalAccessExpressionSubscript,
-	buildUsingDirectiveAlias,
 	buildSwitchSectionCase,
 	buildSwitchSectionDefault,
 	buildGotoStatementLabel,
@@ -302,7 +300,9 @@ export {
 	buildDoubleBlankline,
 	buildIndent,
 	buildDedent,
-	buildElementBindingExpression
+	buildListAttribute,
+	buildElementBindingExpression,
+	buildInterpolationQuote
 } from './raw.js';
 export const indexerDeclaration$seated: Seat<
 	T.IndexerDeclaration.BuildArgs,
@@ -318,6 +318,11 @@ export const recursivePattern$seated: Seat<
 	T.RecursivePattern.BuildArgs,
 	ReturnType<typeof F.buildRecursivePattern>
 > = K.recursivePattern$branch(F.buildRecursivePattern);
+
+export const subpattern$seated: Seat<
+	T.Subpattern.BuildArgs,
+	ReturnType<typeof F.buildSubpattern>
+> = K.subpattern$flatten$label(F.buildSubpattern, F.buildSubpatternArm);
 
 export const switchExpression$seated: Seat<
 	T.SwitchExpression.BuildArgs,

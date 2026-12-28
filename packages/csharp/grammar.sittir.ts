@@ -10,7 +10,7 @@ import type { AuthoringRule } from '../codegen/src/grammar-shapes/authoring-rule
 import type { WitnessFormItem } from '../codegen/src/dsl/primitives/rule-cause.ts';
 import { decimalExponent } from '../codegen/src/dsl/shared-numbers.ts';
 import { sharedPunctuation } from '../codegen/src/dsl/shared-punctuation.ts';
-import { alias, arm, copy, edit, enrich, field, prec, preference, reauthored, refine, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+import { alias, arm, copy, edit, enrich, field, match, narrow, prec, preference, reauthored, refine, role, token, variant, vocabulary, wire } from '../codegen/src/dsl/dsl-authoring.ts';
 
 const flag = (word: string) => optional(field(word, word));
 const staticAsync = () => choice(seq(flag('static'), flag('async')), seq(flag('async'), flag('static')));
@@ -135,6 +135,7 @@ const optionalRealSuffix = () => field('suffix', optional(choice(...REAL_SUFFIXE
 
 const attributeItems = ($: Parameters<ReplacingFn>[0]) => field('attributes', seq($.attribute, repeat(seq(',', $.attribute))));
 const unlikelyDeclaration = ($: Parameters<ReplacingFn>[0]) => prec(-1, prec.dynamic(-2 * DECISIVE, $.declaration_expression));
+const joinedPatterns = (word: string): ReplacingFn => ($) => field('patterns', seq($.pattern, repeat1(seq(word, $.pattern))));
 const optionalModifiers = ($: Parameters<ReplacingFn>[0]) => optional(field('modifiers', $.modifiers));
 
 export default grammar(enrich(base), wire({
@@ -181,6 +182,13 @@ export default grammar(enrich(base), wire({
 		nullable_type: { '"?"/before': preference('tight') },
 		named_argument: { '":"/before': preference('tight') },
 		positional_attribute_argument: { '":"/before': preference('tight') },
+		subpattern_arm: { '":"/before': preference('tight') },
+		list_attribute: { '":"/before': preference('tight') },
+		pointer_type: { '"*"/before': preference('tight') },
+		function_pointer_type: { '"*"/before': preference('tight'), '"<"/before': preference('tight'), '"<"/after': preference('tight'), '">"/before': preference('tight') },
+		calling_convention: { '"["/before': preference('tight') },
+		interpolation_alignment_clause: { '","/after': preference('tight') },
+		tuple_pattern: { before: preference('space') },
 		class_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		struct_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
 		interface_declaration: { 'attribute_lists:/(_)/after': preference('newline') },
@@ -246,8 +254,7 @@ export default grammar(enrich(base), wire({
 		constructor_initializer: { '"base"/after': preference('tight'), '"this"/after': preference('tight') },
 		declaration_list_body_with_body: { 'terminator:': preference('blank') },
 		enum_declaration_with_body: { 'terminator:': preference('blank') },
-		attribute_list: { 'trailing_comma:': preference('blank') },
-		global_attribute: { 'trailing_comma:': preference('blank') },
+		attribute_list_plain: { 'trailing_comma:': preference('blank') },
 		namespace_declaration: { 'terminator:': preference('blank') },
 		_labels: {
 			'switch_body/cases:/separator': 'gap/separator',
@@ -342,7 +349,16 @@ export default grammar(enrich(base), wire({
 		postfix_unary_expression_update: { '.': refine({ plusPlus: { 'operator:': '++' }, dashDash: { 'operator:': '--' } }) },
 		using_statement: { 3: field('resources') },
 		attribute_argument: { '.': ($) => choice($.named_attribute_argument, $.positional_attribute_argument, $.expression) },
-		attribute_list: { '.': ($) => seq('[', optional($._attribute_target), attributeItems($), optional(field('trailing_comma', ',')), ']') },
+		attribute_list: [
+			{
+				'.': ($) =>
+					choice(
+						seq('[', attributeItems($), optional(field('trailing_comma', ',')), ']'),
+						seq('[', field('target', choice('field', 'event', 'method', 'param', 'property', 'return', 'type', 'typevar')), ':', attributeItems($), optional(field('trailing_comma', ',')), ']')
+					)
+			},
+			{ 0: variant('plain', { default: true }), 1: variant('targeted') }
+		],
 		global_attribute: { '.': ($) => seq('[', field('target', choice('assembly', 'module')), ':', attributeItems($), optional(field('trailing_comma', ',')), ']') },
 		_for_statement_conditions: { 1: ($) => field('initializers', optional(choice($.variable_declaration, $.expressions))) },
 		yield_statement: { '1/0': variant('return'), '1/1': variant('break') },
@@ -376,7 +392,7 @@ export default grammar(enrich(base), wire({
 			{ 0: variant('class', { default: true }), 1: variant('struct') }
 		],
 		struct_declaration: { 1: field('declaration_list_body') },
-		type_argument_list: { '.': ($) => seq('<', field('types', seq(optional($.type), repeat(seq(',', optional($.type))))), '>') },
+		type_argument_list: { '.': ($) => seq('<', field('types', optional(seq(optional($.type), repeat(seq(',', optional($.type)))))), '>') },
 		conditional_access_expression: { '2/0': variant('member'), '2/1': variant('subscript') },
 		implicit_array_creation_expression: { '.': ($) => seq('new', field('rank', $.array_rank_specifier), field('initializer_expression', $.initializer_expression)) },
 		_join_header: [{ 1: identifierOrContextualKeyword }, { 1: field('name'), 3: field('source') }],
@@ -384,10 +400,10 @@ export default grammar(enrich(base), wire({
 		_anonymous_object_member_declarator: [{ '0/0': identifierOrContextualKeyword }, { '0/0': field('name'), '0/2': field('value') }],
 		_parenthesized_pattern_with_designation: { 1: field('pattern') },
 		list_pattern_elements: { 'item:': ($) => choice($.pattern, $.slice_pattern, '..') },
-		using_directive: [
-			{ 1: () => seq('using', flag('static'), flag('unsafe')), 2: ($) => field('argument', choice(seq(field('name', $._identifier), '=', field('type', $.type)), $.using_directive_namespace)) },
-			{ '2/0/0': variant('alias') }
-		],
+		using_directive: { 1: () => seq('using', flag('static'), flag('unsafe')), 2: ($) => field('argument', choice($.using_directive_alias, $.using_directive_namespace)) },
+		non_lvalue_expression: { '.': narrow.except(match('is_pattern_expression')) },
+		and_pattern: { '.': joinedPatterns('and') },
+		or_pattern: { '.': joinedPatterns('or') },
 		_lambda_expression_init: { '.': ($) => seq(field('attribute_lists', repeat($._attribute_list)), staticAsync(), optional(field('type', $.type)), field('parameters', $._lambda_parameters)) },
 		positional_pattern_clause: { '.': ($) => prec(1, seq('(', optional(seq($.subpattern, repeat(seq(',', prec.dynamic(3, $.subpattern))))), ')')) },
 		order_by_clause: { '.': ($) => seq('orderby', field('orderings', seq($.ordering, repeat(seq(',', $.ordering))))) },
@@ -432,13 +448,13 @@ export default grammar(enrich(base), wire({
 		alias_qualified_name: { '0/0': identifierOrContextualKeyword },
 		_simple_name: { 0: identifierOrContextualKeyword },
 		generic_name: { 0: identifierOrContextualKeyword },
-		calling_convention: { '1/1/0/1/0': identifierOrContextualKeyword, '1/1/0/1/1/0/1': identifierOrContextualKeyword },
+		calling_convention: [{ '1/1/0/1/0': identifierOrContextualKeyword, '1/1/0/1/1/0/1': identifierOrContextualKeyword }, { '.': (_$, original) => field('convention', original as AuthoringRule) }],
 		tuple_element: { '1/0/0': identifierOrContextualKeyword },
 		catch_declaration: { '2/0/0': identifierOrContextualKeyword },
 		_foreach_statement_initializer: [{ '3/0': ($) => $.foreach_variable_declaration, '3/1': ($) => prec.dynamic(-DECISIVE, $.expression) }, { 3: field('target') }],
 		labeled_statement: { 0: identifierOrContextualKeyword },
 		_local_function_declaration: { 1: optionalModifiers, '3/0': identifierOrContextualKeyword },
-		subpattern: [{ '0/0/1/0': identifierOrContextualKeyword }, { '0/0/0/0': field('member'), '0/0/1/0': field('member') }],
+		subpattern: [{ '0/0/1/0': identifierOrContextualKeyword }, { '0/0/0/0': field('member'), '0/0/1/0': field('member') }, { '0/0': field('label') }],
 		_variable_designation: { 2: ($) => $._identifier },
 		from_clause: { '2/0': identifierOrContextualKeyword },
 		query_expression: {
@@ -594,11 +610,12 @@ export default grammar(enrich(base), wire({
 		),
 		_pattern_type: vocabulary(($) => choice(prec.dynamic(DECISIVE + 1, choice($.implicit_type, $.array_type, $._name, $.predefined_type, $.tuple_type)), $.nullable_type)),
 		relational_pattern: reauthored('misreads-valid-syntax', RELATIONAL_PATTERN_MISREAD, (_$, original) => prec.left(RANK.relational, original)),
-		is_expression: reauthored('misreads-valid-syntax', IS_TYPE_MISREAD, (_$, original) => prec(RANK.relational, prec.dynamic(-1, original.content))),
-		type_pattern: reauthored('misreads-valid-syntax', TYPE_PATTERN_MISREAD, (_$, original) => prec.dynamic(-1, original.content)),
+		is_expression: reauthored('misreads-valid-syntax', IS_TYPE_MISREAD, ($, original) => prec(RANK.relational, edit(original.content, { 'right:': choice(prec.dynamic(-1, $.type), $.pattern) }))),
+		type_pattern: reauthored('misreads-valid-syntax', TYPE_PATTERN_MISREAD, (_$, original) => prec.dynamic(-2, original.content)),
 		negated_pattern: reauthored('misreads-valid-syntax', PATTERN_NOT_MISREAD, (_$, original) => prec(RANK.patternNot, original)),
 		argument: reauthored('misreads-valid-syntax', ARGUMENT_MISREAD, ($) => choice($.named_argument, $.reference_argument, $.expression, unlikelyDeclaration($))),
-		named_argument: vocabulary(($) => prec(1, seq(field('name', $._identifier), ':', field('value', choice($.reference_argument, $.expression, unlikelyDeclaration($)))))),
+		_argument_name: vocabulary(($) => seq(field('name', $._identifier), ':')),
+		named_argument: vocabulary(($) => prec(1, seq($._argument_name, field('value', choice($.reference_argument, $.expression, unlikelyDeclaration($)))))),
 		reference_argument: vocabulary(($) => prec(1, seq(field('mode', choice('ref', prec.dynamic(3 * DECISIVE, 'out'), 'in')), field('value', choice($.expression, unlikelyDeclaration($)))))),
 		named_attribute_argument: vocabulary(($) => prec(1, seq(field('name', $._identifier), '=', field('value', $.expression)))),
 		positional_attribute_argument: vocabulary(($) => prec(1, seq(field('name', $._identifier), ':', field('value', $.expression)))),
@@ -636,9 +653,9 @@ export default grammar(enrich(base), wire({
 			withOptionalSemicolon(seq('namespace', field('name', $._name), field('body', $.declaration_list)))
 		),
 		modifiers: vocabulary(() => prec.right(field('elements', repeat1(choice(...MODIFIERS))))),
-		_attribute_target: vocabulary(() => seq(field('target', choice('field', 'event', 'method', 'param', 'property', 'return', 'type', 'typevar')), ':')),
 		query_continuation: vocabulary(($) => prec.right(seq('into', field('name', $._identifier), field('clauses', repeat($._query_clause)), field('body', $._select_or_group_clause)))),
 		foreach_variable_declaration: vocabulary(($) => seq(field('type', $.type), field('name', choice($._identifier, $.tuple_pattern)))),
+		using_directive_alias: vocabulary(($) => seq(field('name', $._identifier), '=', field('type', $.type))),
 		using_directive_namespace: vocabulary(($) => field('name', $._name)),
 		ref_readonly: vocabulary(() => seq('ref', 'readonly')),
 		ordering: vocabulary(($) =>

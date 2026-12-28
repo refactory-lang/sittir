@@ -154,6 +154,12 @@ function endOf(member: RenderRule, nodes: ReadonlyMap<string, AssembledNode>): D
 	return isLexicalToken(node) ? { slot: member.fieldName ?? member.name } : undefined;
 }
 
+function leadingEndsOf(members: readonly RenderRule[], nodes: ReadonlyMap<string, AssembledNode>): readonly DelimiterEnd[] {
+	const ends = members.map((member) => endOf(member, nodes));
+	const at = ends.findIndex((end, i) => end === undefined || (i > 0 && end.text === undefined));
+	return (at === -1 ? ends : ends.slice(0, at)) as readonly DelimiterEnd[];
+}
+
 const WORD_PROBE_LIMIT = 4096;
 
 function holdsWordChar(set: CharSet, isWordChar: (char: string) => boolean): boolean {
@@ -180,6 +186,7 @@ export interface DelimitedGrammarFacts {
 }
 
 interface ContentArms {
+	readonly leading: readonly DelimiterEnd[];
 	readonly open: DelimiterEnd;
 	readonly close: DelimiterEnd;
 	readonly closing: CharSet;
@@ -190,13 +197,14 @@ interface ContentArms {
 function contentArmsOf(node: AbstractAssembledCompound, facts: DelimitedFacts, nodes: ReadonlyMap<string, AssembledNode>): ContentArms | undefined {
 	const rule = facts.rules[node.kind]!;
 	if (rule.type !== SEQ || rule.members.length < 3) return undefined;
-	const open = endOf(rule.members[0]!, nodes);
+	const leading = leadingEndsOf(rule.members.slice(0, -1), nodes);
+	const open = leading.at(-1);
 	const close = endOf(rule.members.at(-1)!, nodes);
 	if (open === undefined || close === undefined) return undefined;
-	const arms = rule.members.slice(1, -1).flatMap((member) => facts.alternatives(member));
+	const arms = rule.members.slice(leading.length, -1).flatMap((member) => facts.alternatives(member));
 	const freeTextLeaves = arms.map((arm) => (facts.isText(arm) ? facts.variableLeaves(arm) : 0));
 	if (!freeTextLeaves.some((leaves) => leaves > 0)) return undefined;
-	return { open, close, closing: facts.leadersOfRule(rule.members.at(-1)!), arms, freeTextLeaves };
+	return { leading, open, close, closing: facts.leadersOfRule(rule.members.at(-1)!), arms, freeTextLeaves };
 }
 
 function hazardousArms(content: ContentArms, facts: DelimitedFacts): { readonly hazardous: readonly boolean[]; readonly otherLeaders: CharSet } {
@@ -225,7 +233,7 @@ function delimitedVerdictOf(
 
 function delimiterSlotsOf(node: AbstractAssembledCompound, facts: DelimitedFacts, nodes: ReadonlyMap<string, AssembledNode>): readonly string[] {
 	const content = contentArmsOf(node, facts, nodes);
-	return content === undefined ? [] : [content.open.slot, content.close.slot].flatMap((slot) => (slot === undefined ? [] : [slot]));
+	return content === undefined ? [] : [...content.leading, content.close].flatMap(({ slot }) => (slot === undefined ? [] : [slot]));
 }
 
 function acceptsAlone(pattern: string | undefined, chars: CharSet): boolean {

@@ -24,7 +24,7 @@ describe.each(Object.entries(engines))('the names a pattern declares, in %s stor
 
 	it.each(['x is var (a, b)', 'x is var ((a, b), c)', 'x is A(var (a, b))'])('builds %s again, spaced as dotnet format writes it', (pattern) => {
 		const root = engine.parse(`if (${pattern}) { }`);
-		const [test] = [...engine.query(root).$descendants.ofType(engine.kinds.IsPatternExpression)];
+		const [test] = [...engine.query(root).$descendants.ofType(engine.kinds.IsExpression)];
 		expect(engine.diagnostics.renderTemplates(test!)).toBe(pattern);
 	});
 });

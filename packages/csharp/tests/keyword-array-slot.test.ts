@@ -6,18 +6,22 @@ import csharp from '../src/index.ts';
 const cs = await sharedEngine(() => createEngine(csharp, { nodeStorage: 'object' }));
 const csNative = (await csharp.load()).createNative({ nodeStorage: 'object' });
 
-function readModifiers(text: string): number[] {
-	const { root } = csNative.parseAndRead(text, { depth: Infinity });
-	const modifiers = (root as unknown as { _top_level_items: { _modifier: unknown }[] })._top_level_items[0]!._modifier;
-	return [modifiers].flat() as number[];
+interface Modifiers {
+	readonly _elements: readonly number[];
 }
 
-const classWith = (...modifiers: number[]) => cs.build.classDeclaration({ modifiers, name: 'C', declarationListBody: cs.build.declarationList([]) } as never);
+function readModifiers(text: string): number[] {
+	const { root } = csNative.parseAndRead(text, { depth: Infinity });
+	const modifiers = (root as unknown as { _statements: { _modifiers: Modifiers }[] })._statements[0]!._modifiers;
+	return [...modifiers._elements];
+}
+
+const classWith = (...modifiers: number[]) => cs.build.classDeclaration({ modifiers, name: 'C', members: cs.build.declarationList([]) } as never);
 
 describe('keyword extraction at an array slot', () => {
 	it('loose member kind ids build the keyword arm per element and equal the read', () => {
 		const built = classWith(csharp.kinds.StaticKeyword);
-		expect([(built as unknown as { _modifier: unknown })._modifier].flat()).toEqual([cs.kinds.StaticKeyword]);
+		expect((built as unknown as { _modifiers: Modifiers })._modifiers._elements).toEqual([cs.kinds.StaticKeyword]);
 		expect(readModifiers(built.$render().toString())).toEqual([cs.kinds.StaticKeyword]);
 	});
 

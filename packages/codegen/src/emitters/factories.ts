@@ -1336,7 +1336,11 @@ function slotTypeParam(slot: AssembledNonterminal): string {
 }
 
 function refusedConfigSlots(node: FieldCarryingNode, nodeMap: NodeMap): readonly AssembledNonterminal[] {
-	return node.configSlots.filter((slot) => storesNodes(resolveFieldStorageInfo(slot, nodeMap)));
+	return node.configSlots.filter((slot) => storesNodes(resolveFieldStorageInfo(slot, nodeMap)) || foldedKindsDifferAt(node, slot));
+}
+
+function foldedKindsDifferAt(node: FieldCarryingNode, slot: AssembledNonterminal): boolean {
+	return (node.foldedKinds ?? []).some((kind) => (storageNodeOf(kind).slots.find(({ name }) => name === slot.name)?.values.length ?? 0) < slot.values.length);
 }
 
 function refusingSlots(

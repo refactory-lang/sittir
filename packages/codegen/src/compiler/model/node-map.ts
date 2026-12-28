@@ -2903,10 +2903,9 @@ export function isAliasEnvelopeKind(display: string, ctx: CompoundModelTypeCtx):
 	const refs = aliasContentRefs(ctx.simplifiedRules[display]);
 	if (refs === undefined) return false;
 	if (findEntryForKindName(ctx.kindEntries, display)?.alias !== true) return false;
-	return refs.every((ref) => {
-		const storage = findEntryForKindName(ctx.kindEntries, ref.name);
-		return storage === undefined || !surfaceHiddenOf(storage, ref.name);
-	});
+	const storages = refs.map(({ name }) => ({ name, entry: findEntryForKindName(ctx.kindEntries, name) }));
+	if (storages.length > 1 && storages.every(({ entry }) => entry?.terminal === true)) return false;
+	return storages.every(({ name, entry }) => entry === undefined || !surfaceHiddenOf(entry, name));
 }
 export interface DisplayRef {
 	readonly name: string;

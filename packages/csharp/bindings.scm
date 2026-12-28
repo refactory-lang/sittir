@@ -242,7 +242,6 @@
 (method_declaration explicit_interface_specifier: (explicit_interface_specifier (_) @interface))
 (method_declaration type_parameters: (type_parameter_list type_parameter: (_) @typeParameters))
 (method_declaration parameters: (parameter_list element: (_) @parameters))
-(method_declaration parameters: (parameter_list . (parameter this: "this") @receiver))
 (method_declaration (type_parameter_constraints_clause) @bounds)
 (method_declaration body: (block statements: (_) @statements))
 (method_declaration body: (arrow_expression_clause expression: (_) @body))
@@ -299,30 +298,53 @@
 ((destructor_declaration parameters: (_) @dropped) (#set! reason "a destructor takes no parameters"))
 (operator_declaration) @declaration.member.operator
 (operator_declaration operator: "!") @declaration.member.operator.unary.not
+((operator_declaration (modifiers "public") operator: "!") @declaration.member.operator.unary.not.public)
 (operator_declaration operator: "~") @declaration.member.operator.unary.bitwise_not
+((operator_declaration (modifiers "public") operator: "~") @declaration.member.operator.unary.bitwise_not.public)
 (operator_declaration operator: "++") @declaration.member.operator.update.increment
+((operator_declaration (modifiers "public") operator: "++") @declaration.member.operator.update.increment.public)
 (operator_declaration operator: "--") @declaration.member.operator.update.decrement
+((operator_declaration (modifiers "public") operator: "--") @declaration.member.operator.update.decrement.public)
 (operator_declaration operator: "true") @declaration.member.operator.boolean.true
+((operator_declaration (modifiers "public") operator: "true") @declaration.member.operator.boolean.true.public)
 (operator_declaration operator: "false") @declaration.member.operator.boolean.false
+((operator_declaration (modifiers "public") operator: "false") @declaration.member.operator.boolean.false.public)
 (operator_declaration operator: "+") @declaration.member.operator.arithmetic.add
+((operator_declaration (modifiers "public") operator: "+") @declaration.member.operator.arithmetic.add.public)
 (operator_declaration operator: "-") @declaration.member.operator.arithmetic.subtract
+((operator_declaration (modifiers "public") operator: "-") @declaration.member.operator.arithmetic.subtract.public)
 (operator_declaration operator: "*") @declaration.member.operator.arithmetic.multiply
+((operator_declaration (modifiers "public") operator: "*") @declaration.member.operator.arithmetic.multiply.public)
 (operator_declaration operator: "/") @declaration.member.operator.arithmetic.divide
+((operator_declaration (modifiers "public") operator: "/") @declaration.member.operator.arithmetic.divide.public)
 (operator_declaration operator: "%") @declaration.member.operator.arithmetic.modulo
+((operator_declaration (modifiers "public") operator: "%") @declaration.member.operator.arithmetic.modulo.public)
 (operator_declaration operator: "^") @declaration.member.operator.bitwise.xor
+((operator_declaration (modifiers "public") operator: "^") @declaration.member.operator.bitwise.xor.public)
 (operator_declaration operator: "|") @declaration.member.operator.bitwise.or
+((operator_declaration (modifiers "public") operator: "|") @declaration.member.operator.bitwise.or.public)
 (operator_declaration operator: "&") @declaration.member.operator.bitwise.and
+((operator_declaration (modifiers "public") operator: "&") @declaration.member.operator.bitwise.and.public)
 (operator_declaration operator: "<<") @declaration.member.operator.shift.left
+((operator_declaration (modifiers "public") operator: "<<") @declaration.member.operator.shift.left.public)
 (operator_declaration operator: ">>") @declaration.member.operator.shift.right
+((operator_declaration (modifiers "public") operator: ">>") @declaration.member.operator.shift.right.public)
 (operator_declaration operator: ">>>") @declaration.member.operator.shift.right_unsigned
+((operator_declaration (modifiers "public") operator: ">>>") @declaration.member.operator.shift.right_unsigned.public)
 (operator_declaration operator: "==") @declaration.member.operator.comparison.equal
+((operator_declaration (modifiers "public") operator: "==") @declaration.member.operator.comparison.equal.public)
 (operator_declaration operator: "!=") @declaration.member.operator.comparison.not_equal
+((operator_declaration (modifiers "public") operator: "!=") @declaration.member.operator.comparison.not_equal.public)
 (operator_declaration operator: ">") @declaration.member.operator.comparison.greater
+((operator_declaration (modifiers "public") operator: ">") @declaration.member.operator.comparison.greater.public)
 (operator_declaration operator: "<") @declaration.member.operator.comparison.less
+((operator_declaration (modifiers "public") operator: "<") @declaration.member.operator.comparison.less.public)
 (operator_declaration operator: ">=") @declaration.member.operator.comparison.greater_equal
+((operator_declaration (modifiers "public") operator: ">=") @declaration.member.operator.comparison.greater_equal.public)
 (operator_declaration operator: "<=") @declaration.member.operator.comparison.less_equal
+((operator_declaration (modifiers "public") operator: "<=") @declaration.member.operator.comparison.less_equal.public)
 (operator_declaration attribute_lists: (_) @attributes)
-((operator_declaration (modifiers ["public" "static"] @dropped)) (#set! reason "an operator is public and static whether or not it implements an interface's"))
+(operator_declaration (modifiers "static" @static))
 (operator_declaration (modifiers "abstract" @abstract))
 (operator_declaration (modifiers "override" @override))
 (operator_declaration (modifiers "sealed" @final))
@@ -336,9 +358,11 @@
 (operator_declaration body: (arrow_expression_clause expression: (_) @body))
 (conversion_operator_declaration) @declaration.member.operator.conversion
 (conversion_operator_declaration "implicit") @declaration.member.operator.conversion.implicit
+((conversion_operator_declaration (modifiers "public") "implicit") @declaration.member.operator.conversion.implicit.public)
 (conversion_operator_declaration "explicit") @declaration.member.operator.conversion.explicit
+((conversion_operator_declaration (modifiers "public") "explicit") @declaration.member.operator.conversion.explicit.public)
 (conversion_operator_declaration attribute_lists: (_) @attributes)
-((conversion_operator_declaration (modifiers ["public" "static"] @dropped)) (#set! reason "an operator is public and static whether or not it implements an interface's"))
+(conversion_operator_declaration (modifiers "static" @static))
 (conversion_operator_declaration (modifiers "abstract" @abstract))
 (conversion_operator_declaration (modifiers "override" @override))
 (conversion_operator_declaration (modifiers "sealed" @final))
@@ -660,7 +684,7 @@
 (foreach_variable_declaration) @declaration.variable
 (foreach_variable_declaration name: (_) @name)
 (parameter) @declaration.parameter
-((parameter this: "this" @dropped) (#set! reason "the slot receiver tells the parameter an extension method is called on"))
+(parameter this: "this" @extension)
 (parameter mode: "ref") @declaration.parameter.input_output
 (parameter mode: (ref_readonly)) @declaration.parameter.input.variable
 (parameter mode: "out") @declaration.parameter.output
@@ -881,9 +905,6 @@
 (as_expression left: (_) @expression)
 (as_expression right: (_) @type)
 (is_expression) @expression.binary.membership.instanceof
-(is_pattern_expression) @expression.binary.membership.instanceof
-(is_pattern_expression expression: (_) @left)
-(is_pattern_expression pattern: (_) @right)
 (checked_expression "checked") @expression.checked
 (checked_expression "unchecked") @expression.unchecked
 (await_expression) @expression.await
@@ -1011,19 +1032,15 @@
 (relational_pattern ">=") @pattern.expression.binary.comparison.greater_equal
 (relational_pattern expression: (_) @right)
 (and_pattern) @pattern.expression.binary.logical.and
-(and_pattern left: (_) @patterns)
-(and_pattern right: (_) @patterns)
 (or_pattern) @pattern.expression.binary.logical.or
-(or_pattern left: (_) @patterns)
-(or_pattern right: (_) @patterns)
 (negated_pattern) @pattern.expression.unary.not
 (negated_pattern pattern: (_) @argument)
 (parenthesized_pattern) @pattern.expression.parenthesized
 (parenthesized_pattern_with_designation) @pattern.expression.call.construct
 (parenthesized_pattern_with_designation pattern: (_) @arguments)
 (parenthesized_pattern_with_designation pattern: (_) (_) @name)
-((recursive_pattern positional_pattern_clause: (_)) @pattern.expression.call.construct)
 ((recursive_pattern !positional_pattern_clause property_pattern_clause: (_)) @pattern.expression.call.construct)
+((recursive_pattern positional_pattern_clause: (_)) @pattern.expression.call.construct)
 (recursive_pattern positional_pattern_clause: (positional_pattern_clause (subpattern) @arguments))
 (recursive_pattern property_pattern_clause: (property_pattern_clause (subpatterns item: (_) @fields)))
 (recursive_pattern variable_designation: (_) @name)
@@ -1155,8 +1172,12 @@
 (named_attribute_argument name: (_) @parameter)
 (positional_attribute_argument) @argument.positional
 (positional_attribute_argument name: (_) @parameter)
-(attribute_list target: _ @target attributes: (_) @element)
-(global_attribute target: _ @target attributes: (_) @element)
+(attribute_list_plain attributes: (_) @element)
+; A list with a target is on that part of the declaration, not on the declaration itself.
+(attribute_list_targeted) @attribute.list.Member
+((attribute_list_targeted trailing_comma: _ @dropped) (#set! reason "a comma after the last attribute is layout"))
+(global_attribute) @attribute.list.Global
+((global_attribute trailing_comma: _ @dropped) (#set! reason "a comma after the last attribute is layout"))
 
 ; ── comment ───────────────────────────────────────────────────────────────────────
 (comment_arm1) @comment.line

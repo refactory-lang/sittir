@@ -40,7 +40,6 @@ export interface Groups<Builders extends AnyBuilders> {
 		readonly objectCreation: Builders['buildObjectCreationExpression'];
 		readonly parenthesized: Builders['buildParenthesizedExpression'];
 		readonly is: Builders['buildIsExpression'];
-		readonly isPattern: Builders['buildIsPatternExpression'];
 		readonly as: Builders['buildAsExpression'];
 		readonly cast: Builders['buildCastExpression'];
 		readonly checked: Overlay.Routes<Builders>['checkedExpression'];

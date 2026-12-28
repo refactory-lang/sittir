@@ -38,6 +38,11 @@ describe('the delimited fact', () => {
 		expect(holds(block.excluded, '/')).toBe(false);
 	}, COMPILE_TIMEOUT);
 
+	it('takes the last fixed token before the content as the opening delimiter', async () => {
+		const kinds = await delimitedKinds('csharp');
+		for (const kind of ['interpolated_string_expression_regular', 'interpolated_string_expression_verbatim']) expect(kinds.get(kind)).toMatchObject({ varying: false, open: { text: '"' }, close: { text: '"' } });
+	}, COMPILE_TIMEOUT);
+
 	it('leaves a kind whose closing delimiter is a word alone', async () => {
 		expect((await delimitedKinds('rust')).has('impl_item_negative_clause')).toBe(false);
 		expect((await delimitedKinds('typescript')).has('namespace_import')).toBe(false);
@@ -74,6 +79,10 @@ describe('the derived delimiters of a composite', () => {
 		expect(await facetsOf('rust', 'raw_string_literal')).toEqual({
 			delimited: undefined,
 			facets: { open: 'raw_string_literal_start', close: 'raw_string_literal_end', arms: [], run: '#', maxRun: 255, closeLead: '"' }
+		});
+		expect(await facetsOf('csharp', 'interpolated_string_expression_raw')).toMatchObject({
+			delimited: undefined,
+			facets: { open: 'interpolation_start_quote', close: 'interpolation_end_quote', run: '"' }
 		});
 	}, COMPILE_TIMEOUT);
 });

@@ -73,6 +73,8 @@ export namespace Declaration {
 			readonly extern?: Modifier<V.Extern<G>>;
 		}
 		export interface Operator<G extends GrammarMap, K extends Under<'declaration.member.operator'> = 'declaration.member.operator'> {
+			readonly accessLevel?: Modifier<V.AccessLevel.Any<G>>;
+			readonly static?: Modifier;
 			readonly abstract?: Modifier;
 			readonly final?: Modifier;
 			readonly override?: Modifier;
@@ -148,6 +150,7 @@ export namespace Declaration {
 		readonly static?: Modifier;
 	}
 	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
+		readonly extension?: Modifier;
 		readonly scoped?: Modifier;
 	}
 	export interface Variable<G extends GrammarMap, K extends Under<'declaration.variable'> = 'declaration.variable'> {

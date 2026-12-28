@@ -13,56 +13,32 @@ const engines = {
 	object: await sharedEngine(() => createEngine(language, { verifyStructure: 'runtime', nodeStorage: 'object' }))
 };
 
-const arms = "an arm holds 'expression' and needs 'expression'; an arm holds 'identifier' and needs 'identifier'";
-
-describe.each(Object.entries(engines))("a subpattern's choice of arms, in %s storage", (_, engine) => {
-	const read = () => {
+describe.each(Object.entries(engines))("a subpattern's label, in %s storage", (_, engine) => {
+	it('is a name or an expression, each built back from its parse', () => {
 		const parsed = engine.parse('var b = x is { P: 1, Q.R: 2 };\n');
-		const [named, dotted] = [...parsed.$query().$descendants.ofType(engine.kinds.Subpattern)] as unknown as Read[];
-		const arm = (subpattern: Read) => subpattern.subpatternArm!() as Read;
-		return {
-			build: (engine.build.subpattern as unknown as { arm: Build }).arm,
-			pattern: named!.pattern!(),
-			identifier: arm(named!).identifier!(),
-			expression: arm(dotted!).expression!()
-		};
-	};
-
-	it("builds either arm, and refuses both and neither in 'runtime' mode", () => {
-		const { build, pattern, identifier, expression } = read();
-		expect(tokens(build({ pattern, identifier }))).toBe('P:1');
-		expect(tokens(build({ pattern, expression }))).toBe('Q.R:1');
-		expect(() => build({ pattern, identifier, expression })).toThrow(`subpattern_arm: fills 'expression', 'identifier', which no arm of its choice admits; ${arms}`);
-		expect(() => build({ pattern })).toThrow(`subpattern_arm: fills none of 'expression', 'identifier', which no arm of its choice admits; ${arms}`);
+		const read = [...parsed.$query().$descendants.ofType(engine.kinds.Subpattern)] as unknown as Read[];
+		const build = engine.build.subpattern as unknown as Build;
+		expect(read.map((subpattern) => tokens(build({ label: subpattern.label!(), pattern: subpattern.pattern!() })))).toEqual(['P:1', 'Q.R:2']);
 	});
 });
 
-const stringSlots = [
-	'interpolationRegularStart',
-	'interpolationVerbatimStart',
-	'interpolationRawStart',
-	'interpolationStartQuote',
-	'interpolatedStringContents',
-	'interpolatedVerbatimStringContents',
-	'interpolatedRawStringContents',
-	'interpolationEndQuote'
-];
+const stringSlots = ['interpolationVerbatimStart', 'interpolationRawStart', 'interpolationStartQuote', 'elements', 'interpolationEndQuote'];
 
 describe.each(Object.entries(engines))("an interpolated string's arms, in %s storage", (_, engine) => {
 	it.each([
 		['regular', '$"a{b}"'],
 		['verbatim', '@$"c{d}"'],
 		['raw', '$"""e{f}"""']
-	])("rebuilds a %s string from its parse in 'runtime' mode", (_, text) => {
+	])("rebuilds a %s string from its parse in 'runtime' mode", (form, text) => {
 		const parsed = engine.parse(`var s = ${text};\n`);
 		const [string] = [...parsed.$query().$descendants.ofType(engine.kinds.InterpolatedStringExpression)] as unknown as Read[];
 		const config = Object.fromEntries(
 			stringSlots.flatMap((slot) => {
-				const value = string![slot]!();
+				const value = string![slot]?.();
 				return value === undefined || value === null || (Array.isArray(value) && value.length === 0) ? [] : [[slot, value]];
 			})
 		);
-		const build = (engine.build as unknown as { interpolatedStringExpression: Build }).interpolatedStringExpression;
+		const build = (engine.build as unknown as { interpolatedStringExpression: Record<string, Build> }).interpolatedStringExpression[form]!;
 		expect(tokens(build(config))).toBe(text);
 	});
 });

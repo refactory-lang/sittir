@@ -441,6 +441,39 @@ static const char * const ts_field_names[] = {
 		expect(isNotEntry?.literalRule).toBe(true);
 	});
 
+	it('calls no rule literal that another place shows under a name', async () => {
+		const quote = { type: 'SYMBOL', name: 'start_quote' };
+		const tables = await deriveGeneratedIdTablesFromParserCSource(
+			`
+enum ts_symbol_identifiers {
+  sym_start_quote = 240,
+};
+
+static const char * const ts_symbol_names[] = {
+  [sym_start_quote] = "\\"",
+};
+
+enum ts_field_identifiers {
+};
+
+static const char * const ts_field_names[] = {
+  [0] = NULL,
+};
+`,
+			'parser.c',
+			{
+				rules: {
+					regular: { type: 'ALIAS', content: quote, named: false, value: '"' },
+					raw: { type: 'ALIAS', content: quote, named: true, value: 'interpolation_quote' }
+				}
+			}
+		);
+		const entry = collectGeneratedKindEntries(tables).find(({ kind }) => kind === 'start_quote');
+		expect(entry?.id).toBe(240);
+		expect(entry?.literalRule).toBeUndefined();
+		expect(entry?.literalText).toBeUndefined();
+	});
+
 	it('keeps two keywords that differ only by case apart, each keyed by its own spelling', async () => {
 		const source = `
 enum ts_symbol_identifiers {

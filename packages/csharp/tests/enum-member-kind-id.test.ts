@@ -16,6 +16,6 @@ describe.each(['object', 'arena'] as const)('classDeclaration.modifiers, %s stor
 
 	it('builds the member given by its word, and refuses another word, naming the slot', async () => {
 		await expect(render({ modifiers: ['static'] })).resolves.toBe('static class test;');
-		await expect(render({ modifiers: ['class'] })).rejects.toThrow(/modifiers/);
+		await expect(render({ modifiers: ['class'] })).rejects.toThrow('Modifiers.elements');
 	});
 });

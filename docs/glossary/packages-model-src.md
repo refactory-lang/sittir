@@ -146,7 +146,7 @@ carried from link through normalize to the node map.
 
 ### `packages/model/src/node-model-members.ts::FieldStorageKind`
 
-How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count`/`bitflag` (keyword presence collapsed: whether the keyword is there, how many times it occurs, which of several occur), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
+How a slot's values are stored on the built node: `verbatim` (values as given), `boolean`/`count` (keyword presence collapsed: whether the keyword is there, how many times it occurs), `kindEnum` (every value is a literal arm — the slot stores kind ids), and `mixedEnum` (literal arms store their kind ids beside whole-node arms). Classified once in `emitters/shared.ts::classifyFieldStorageInfo` and cached on the slot; every storage-aware emitter reads the cached classification.
 
 ### `packages/model/src/node-model-members.ts::UnresolvedRef`
 

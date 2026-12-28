@@ -1561,9 +1561,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						: []
 				);
 			const required = new Set([...[...tested].filter((name) => survivors.some((fill) => fill.name === name)), ...alwaysReached(false)]);
+			const containersStand = (path: readonly SlotStep[]): boolean => path.slice(0, -1).every((step, i) => requiredSlot(step.owner, step.slot) || guaranteed.present(path.slice(0, i + 1)) !== undefined);
 			const readAsEmpty = (name: string): boolean => {
 				const own = completed.filter(({ slot }) => slot.name === name);
-				return own.length > 0 && own.every(({ slot, site }) => slot.list === true && slot.emptyContainer !== true && slot.minimum === undefined && site.path.length > 1);
+				return own.length > 0 && own.every(({ slot, site }) => slot.list === true && (slot.emptyContainer !== true || containersStand(site.path)) && slot.minimum === undefined && site.path.length > 1);
 			};
 			const standing = new Set(alwaysReached(true).filter((name) => !required.has(name) && readAsEmpty(name)));
 			const valueScalar = valueScalarOf(entry.vocab);
@@ -1767,8 +1768,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const seated = new Set([...byPath.values()].flatMap((arms) => arms.flatMap(({ arm }) => arm.slots.flatMap(seatedAt))));
 	for (const [path, arms] of byPath) byPath.set(path, arms.filter(({ site, arm }) => site === undefined || seated.has(`${site[0]} ${site[1]} ${arm.kind}`)));
 	for (const [path, arms] of byPath) {
-		const lackedByAnother = (name: string): boolean => arms.some((arm) => arm.text === undefined && !builtSlots(arm.arm).some((slot) => slot.name === name));
-		byPath.set(path, arms.map((arm) => ({ ...arm, required: new Set([...arm.required, ...[...arm.standing].filter(lackedByAnother)]) })));
+		const routesOf = (arm: Arm, name: string): readonly PortableSlotRoute[] => builtSlots(arm.arm).filter((slot) => slot.name === name);
+		const toldByRequired = (arm: Arm, other: Arm): boolean => [...other.required].some((name) => !arm.required.has(name) && !routesOf(arm, name).some((slot) => slot.list === true));
+		const tells = (arm: Arm, name: string): boolean =>
+			arms.some((other) => other.text === undefined && routesOf(other, name).length === 0 && !(routesOf(arm, name).some((slot) => slot.emptyContainer === true) && toldByRequired(arm, other)));
+		byPath.set(path, arms.map((arm) => ({ ...arm, required: new Set([...arm.required, ...[...arm.standing].filter((name) => tells(arm, name))]) })));
 	}
 	const armed = new Set([...byPath.values()].flatMap((arms) => arms.map((arm) => arm.kind)));
 	const armlessDiagnostics = [...routes.readEntries]
@@ -2162,11 +2166,12 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const accessors = holder.slots.filter((slot) => concreteKinds(model, slot.kinds).some((kind) => renderOnly(kind) && !routes.readEntries.has(kind))).map((slot) => slot.propertyName);
 		if (id !== undefined && accessors.length > 0) tokens.set(id, accessors);
 	}
+	const spellsOnly = (node: AssembledNode): node is AssembledLexedPattern => node.modelType === 'lexedPattern' && node.slots.length > 0 && node.slots.every((slot) => slot.registeredOption !== undefined || !isRequired(slot)) && !routes.readEntries.has(node.kind);
 	const delimiters = [...nodeMap.nodes.values()]
-		.filter(isDelimiterToken)
+		.filter((node) => isDelimiterToken(node) || spellsOnly(node))
 		.flatMap((token) => {
 			const id = typeOf(token.kind);
-			const meaning = token.slots.filter((slot) => slot.delimiterRole === 'input' || slot.delimiterRole === 'content').map((slot) => slot.propertyName);
+			const meaning = token.slots.filter((slot) => (isDelimiterToken(token) ? slot.delimiterRole === 'input' || slot.delimiterRole === 'content' : slot.registeredOption === undefined)).map((slot) => slot.propertyName);
 			const facet = token.slots.find((slot) => slot.contentLeaf !== undefined);
 			const reads = facet?.contentLeaf === undefined ? undefined : typeOf(facet.contentLeaf);
 			if (facet !== undefined && reads === undefined) throw new Error(`portable build: '${token.kind}' holds content its leaf '${facet.contentLeaf}' reads, which has no kind id`);

@@ -1,8 +1,8 @@
 // Generated from bindings.scm and the vocabulary by `pnpm exec tsx packages/cli/src/cli.ts tool bindings-inventory --write`. Do not edit.
 /// <reference path="../codegen/src/dsl/authoring-globals.d.ts" />
 import sittir from './grammar.sittir.ts';
-import { enrich, field, wire } from '../codegen/src/dsl/dsl-authoring.ts';
-export const hash = '8da0f2f0dc1e19f399241ef590210938988289650241c4997c1bfdb51cea1d06';
+import { enrich, field, merge, wire } from '../codegen/src/dsl/dsl-authoring.ts';
+export const hash = '529c7b229bc364d0a0601737729e69a9b4b92638df059b261caba44465c3bc38';
 
 export const renames = {
 	compilation_unit: 'file',
@@ -49,6 +49,7 @@ export const renames = {
 	conditional_access_expression_subscript: 'subscript_expression',
 	anonymous_method_expression: 'function_expression',
 	as_expression: 'conditional_cast_expression',
+	is_expression: 'instanceof_membership_binary_expression',
 	yield_statement_return: 'yield_expression',
 	with_initializer: 'field_struct_element',
 	range_expression: 'exclusive_range_expression',
@@ -105,6 +106,7 @@ export default grammar(
 	wire({
 		generated: true,
 		edits: {
+			_argument_name: { '0': field('parameter') },
 			_class_declaration_initializer: { '0': field('attributes'), '5': field('bounds') },
 			_constructor_declaration_initializer: { '0': field('attributes'), '4/0': field('initializer') },
 			_delegate_declaration_initializer: { '0': field('attributes'), '3': field('return_type') },
@@ -149,7 +151,6 @@ export default grammar(
 			interpolated_string_expression_regular: { '2': field('elements') },
 			interpolated_string_expression_verbatim: { '2': field('elements') },
 			interpolation: { '3/0': field('format_spec') },
-			is_pattern_expression: { '0': field('left'), '2': field('right') },
 			labeled_statement: { '0': field('label'), '2': field('body') },
 			let_clause: { '1': field('name'), '3': field('value') },
 			list_pattern: { '3/0': field('name') },
@@ -158,13 +159,12 @@ export default grammar(
 			lock_statement: { '2': field('value') },
 			member_access_expression: { '0': field('object'), '2': field('property') },
 			method_declaration: { '0': field('attributes'), '2': field('return_type'), '7': field('bounds') },
-			named_argument: { '0': field('parameter') },
 			named_attribute_argument: { '0': field('parameter') },
 			namespace_declaration: { '0/2': field('statements') },
 			negated_pattern: { '1': field('argument') },
 			object_creation_expression: { '1': field('callee') },
 			operator_declaration: { '0': field('attributes'), '2': field('return_type') },
-			parameter: { '0': field('attributes') },
+			parameter: { '0': field('attributes'), '1/0/0/0/0': field('extension'), '1/0/1/1/0': field('extension') },
 			parenthesized_expression: { '1': field('expression') },
 			parenthesized_variable_designation: { '1/0/0': field('elements'), '1/0/1/0/1': field('elements') },
 			positional_attribute_argument: { '0': field('parameter') },
@@ -202,7 +202,13 @@ export default grammar(
 			where_clause: { '1': field('condition') },
 			with_expression: { '0': field('object') },
 			with_initializer: { '0': field('name'), '2': field('value') },
-			yield_statement_return: { '1/1': field('expression') }
+			yield_statement_return: { '1/1': field('expression') },
+			attribute_list_targeted: {
+				'.': merge('list_attribute', ['attribute_list_targeted', 'global_attribute'], {
+					attribute_list_targeted: 'Member',
+					global_attribute: 'Global'
+				})
+			}
 		}
 	})
 );

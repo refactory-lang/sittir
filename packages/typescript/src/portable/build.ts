@@ -12529,6 +12529,7 @@ type type_template$Slots = {
 };
 type attribute$287_arguments$Item = _I0;
 const attribute$287_arguments = (value: attribute$Slots['arguments']) => {
+	if (value === null) return null;
 	if (typeof value === 'string') {
 		switch (value) {
 			case 'import.meta':

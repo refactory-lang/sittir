@@ -80,9 +80,9 @@ function collectGrammarFacts(grammarJson: unknown): GrammarFacts {
 			const literalValue = literalRuleValue(rule);
 			if (literalValue !== undefined) literalRules.set(name, literalValue);
 		}
-		for (const rule of Object.values(rules)) {
-			walkGrammarNode(rule, aliasTargets, literalRules);
-		}
+		const shown: ShownSymbols = { asText: new Map(), byName: new Set() };
+		walkGrammarNode(Object.values(rules), aliasTargets, shown);
+		for (const [name, text] of shown.asText) if (!shown.byName.has(name)) literalRules.set(name, text);
 	}
 	return { aliasTargets, literalRules };
 }
@@ -96,13 +96,14 @@ function literalRuleValue(rule: unknown): string | undefined {
 	return undefined;
 }
 
-function walkGrammarNode(
-	node: unknown,
-	aliasTargets: Map<string, Set<string>>,
-	literalRules: Map<string, string>
-): void {
+interface ShownSymbols {
+	readonly asText: Map<string, string>;
+	readonly byName: Set<string>;
+}
+
+function walkGrammarNode(node: unknown, aliasTargets: Map<string, Set<string>>, shown: ShownSymbols): void {
 	if (Array.isArray(node)) {
-		for (const child of node) walkGrammarNode(child, aliasTargets, literalRules);
+		for (const child of node) walkGrammarNode(child, aliasTargets, shown);
 		return;
 	}
 	if (node === null || typeof node !== 'object') return;
@@ -114,10 +115,13 @@ function walkGrammarNode(
 	}
 	if (record.type === 'ALIAS' && record.named === false && typeof record.value === 'string') {
 		const content = record.content as Record<string, unknown> | undefined;
-		if (content?.type === 'SYMBOL' && typeof content.name === 'string')
-			literalRules.set(content.name, record.value as string);
+		if (content?.type === 'SYMBOL' && typeof content.name === 'string') {
+			shown.asText.set(content.name, record.value);
+			return;
+		}
 	}
-	for (const value of Object.values(record)) walkGrammarNode(value, aliasTargets, literalRules);
+	if (record.type === 'SYMBOL' && typeof record.name === 'string') shown.byName.add(record.name);
+	for (const value of Object.values(record)) walkGrammarNode(value, aliasTargets, shown);
 }
 
 const LITERAL_WRAPPERS = new Set([

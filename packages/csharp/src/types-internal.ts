@@ -3,8 +3,7 @@ import type {
 	GlobalStatement,
 	ExternAliasDirective,
 	UsingDirective,
-	GlobalAttribute,
-	AttributeList,
+	Attribute,
 	NamespaceDeclaration,
 	FileScopedNamespaceDeclaration,
 	ParameterList,
@@ -57,6 +56,7 @@ import type {
 	UnaryExpression,
 	PreprocBinaryExpression,
 	AnonymousObjectMemberDeclaratorArm,
+	ListAttribute,
 	ImplicitType,
 	PredefinedType,
 	BooleanLiteral,
@@ -64,6 +64,7 @@ import type {
 	StringContent,
 	ThisKeyword,
 	BaseKeyword,
+	AttributeList,
 	TypeDeclaration,
 	Expression,
 	PostfixUnaryExpression,
@@ -74,13 +75,15 @@ import type {
 	CharacterLiteral,
 	IntegerLiteral,
 	EscapeSequence,
+	BoundByKindId,
+	LeafScalarMap,
 	TSKindId
 } from './types.js';
 export type * from './types.js';
 export type TopLevelItem =
 	| ExternAliasDirective
 	| UsingDirective
-	| GlobalAttribute
+	| ListAttribute.Global
 	| PreprocIfInTopLevel
 	| NamespaceDeclaration
 	| TypeDeclaration
@@ -328,7 +331,38 @@ export namespace PatternType {
 	export type Kind = '_pattern_type';
 }
 
+export interface FoldFacts {
+	readonly nodes: BoundByKindId;
+	readonly scalars: LeafScalarMap;
+	readonly slots: {
+		readonly [TSKindId.ListAttribute]: {
+			readonly target: {
+				readonly texts: {
+					readonly field: TSKindId.FieldKeyword;
+					readonly event: TSKindId.EventKeyword;
+					readonly method: TSKindId.MethodKeyword;
+					readonly param: TSKindId.ParamKeyword;
+					readonly property: TSKindId.PropertyKeyword;
+					readonly return: TSKindId.ReturnKeyword;
+					readonly type: TSKindId.TypeKeyword;
+					readonly typevar: TSKindId.TypevarKeyword;
+					readonly assembly: TSKindId.AssemblyKeyword;
+					readonly module: TSKindId.ModuleKeyword;
+				};
+				readonly leaf: never;
+			};
+			readonly attributes: {
+				readonly texts: {};
+				readonly leaf: Attribute;
+			};
+		};
+	};
+}
+
 export interface SubBuilderRowKind {
+	attributeList: TSKindId.AttributeListPlain;
+	'attributeList.plain': TSKindId.AttributeListPlain;
+	'attributeList.targeted': TSKindId.ListAttribute;
 	characterLiteral: TSKindId.CharacterLiteralPlain;
 	'characterLiteral.escaped': TSKindId.CharacterLiteralEscapedSimple;
 	'characterLiteral.escaped.hex': TSKindId.CharacterLiteralEscapedHex;
@@ -475,3 +509,7 @@ export interface SubBuilderRowKind {
 	'yieldStatement.break': TSKindId.YieldStatementBreak;
 	'yieldStatement.return': TSKindId.YieldStatementReturn;
 }
+
+export type GlobalAttribute = ListAttribute.Global;
+
+export type AttributeListTargeted = ListAttribute.Member;

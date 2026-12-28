@@ -503,13 +503,16 @@ declare module './attribute.ts' {
 		readonly expression?: gate.In<G, features.Decorators, decorators.Attribute<G, K>['expression']>;
 		readonly inner?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['inner']>;
 		readonly path?: gate.In<G, features.Attributes, attributes.Attribute<G, K>['path']>;
-		readonly target?: gate.In<G, features.AttributeTargets, attributeTargets.Attribute<G, K>['target']>;
 		readonly tokens?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['tokens']>;
 		readonly typeArguments?: gate.In<G, features.TypeScriptTypes, typescriptTypes.Attribute<G, K>['typeArguments']>;
 		readonly value?: gate.In<G, features.RustDeclarations, rustDeclarations.Attribute<G, K>['value']>;
 	}
 	namespace Attribute {
-		type Any<G extends GrammarMap> = V.Attribute<G>;
+		interface List<
+			G extends GrammarMap,
+			K extends gate.Under<'attribute.list'> = 'attribute.list'
+		> extends attributeTargets.Attribute.List<G, K> {}
+		type Any<G extends GrammarMap> = V.Attribute<G> | V.Attribute.List<G>;
 	}
 }
 
@@ -2961,7 +2964,7 @@ declare module './declaration.ts' {
 					| V.Declaration.Member.Accessor.Setter.Signature.Public.Restricted<G>;
 			}
 			type AnyWithStatement<G extends GrammarMap> = executableClassBodies.Declaration.Member.AnyWithStatement<G>;
-			type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute<G>>;
+			type Attribute<G extends GrammarMap> = gate.In<G, features.RustDeclarations, V.Attribute.Any<G>>;
 			type Constant<G extends GrammarMap> = gate.In<G, features.Constants, V.Declaration.Constant.Any<G>>;
 			interface Constructor<
 				G extends GrammarMap,
@@ -6909,6 +6912,11 @@ declare module './declaration.ts' {
 					features.CsharpDeclarations,
 					csharpDeclarations.Declaration.Member.Operator<G, K>['override']
 				>;
+				readonly static?: gate.In<
+					G,
+					features.CsharpDeclarations,
+					csharpDeclarations.Declaration.Member.Operator<G, K>['static']
+				>;
 				readonly unsafe?: gate.In<
 					G,
 					features.CsharpDeclarations,
@@ -6927,50 +6935,490 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.operator.arithmetic.add'> =
 							'declaration.member.operator.arithmetic.add'
 					> extends operatorOverloading.Declaration.Member.Operator.Arithmetic.Add<G, K> {}
+					namespace Add {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.add.private'> =
+								'declaration.member.operator.arithmetic.add.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Arithmetic.Add<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.add.public'> =
+								'declaration.member.operator.arithmetic.add.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Arithmetic.Add<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.add.public.internal'> =
+									'declaration.member.operator.arithmetic.add.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Add.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.add.public.restricted'> =
+									'declaration.member.operator.arithmetic.add.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Add.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+								| V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+								| V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Arithmetic.Add<G>
+							| V.Declaration.Member.Operator.Arithmetic.Add.Private<G>
+							| V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+							| V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+							| V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>;
+					}
 					interface Divide<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.arithmetic.divide'> =
 							'declaration.member.operator.arithmetic.divide'
 					> extends operatorOverloading.Declaration.Member.Operator.Arithmetic.Divide<G, K> {}
+					namespace Divide {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.divide.private'> =
+								'declaration.member.operator.arithmetic.divide.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Divide<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.divide.public'> =
+								'declaration.member.operator.arithmetic.divide.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Divide<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.divide.public.internal'> =
+									'declaration.member.operator.arithmetic.divide.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Divide.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.divide.public.restricted'> =
+									'declaration.member.operator.arithmetic.divide.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Divide.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+								| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+								| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Arithmetic.Divide<G>
+							| V.Declaration.Member.Operator.Arithmetic.Divide.Private<G>
+							| V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+							| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+							| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>;
+					}
 					interface Modulo<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.arithmetic.modulo'> =
 							'declaration.member.operator.arithmetic.modulo'
 					> extends operatorOverloading.Declaration.Member.Operator.Arithmetic.Modulo<G, K> {}
+					namespace Modulo {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.modulo.private'> =
+								'declaration.member.operator.arithmetic.modulo.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Modulo<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.modulo.public'> =
+								'declaration.member.operator.arithmetic.modulo.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Modulo<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.modulo.public.internal'> =
+									'declaration.member.operator.arithmetic.modulo.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.modulo.public.restricted'> =
+									'declaration.member.operator.arithmetic.modulo.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+								| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+								| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Arithmetic.Modulo<G>
+							| V.Declaration.Member.Operator.Arithmetic.Modulo.Private<G>
+							| V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+							| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+							| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>;
+					}
 					interface Multiply<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.arithmetic.multiply'> =
 							'declaration.member.operator.arithmetic.multiply'
 					> extends operatorOverloading.Declaration.Member.Operator.Arithmetic.Multiply<G, K> {}
+					namespace Multiply {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.multiply.private'> =
+								'declaration.member.operator.arithmetic.multiply.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Multiply<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.multiply.public'> =
+								'declaration.member.operator.arithmetic.multiply.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Multiply<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.multiply.public.internal'> =
+									'declaration.member.operator.arithmetic.multiply.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.multiply.public.restricted'> =
+									'declaration.member.operator.arithmetic.multiply.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+								| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+								| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Arithmetic.Multiply<G>
+							| V.Declaration.Member.Operator.Arithmetic.Multiply.Private<G>
+							| V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+							| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+							| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>;
+					}
 					interface Subtract<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.arithmetic.subtract'> =
 							'declaration.member.operator.arithmetic.subtract'
 					> extends operatorOverloading.Declaration.Member.Operator.Arithmetic.Subtract<G, K> {}
+					namespace Subtract {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.subtract.private'> =
+								'declaration.member.operator.arithmetic.subtract.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Subtract<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.arithmetic.subtract.public'> =
+								'declaration.member.operator.arithmetic.subtract.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Arithmetic.Subtract<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.subtract.public.internal'> =
+									'declaration.member.operator.arithmetic.subtract.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.arithmetic.subtract.public.restricted'> =
+									'declaration.member.operator.arithmetic.subtract.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+								| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+								| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Arithmetic.Subtract<G>
+							| V.Declaration.Member.Operator.Arithmetic.Subtract.Private<G>
+							| V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+							| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+							| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Arithmetic.Add<G>
+						| V.Declaration.Member.Operator.Arithmetic.Add.Private<G>
+						| V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+						| V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+						| V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Arithmetic.Divide<G>
+						| V.Declaration.Member.Operator.Arithmetic.Divide.Private<G>
+						| V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+						| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+						| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Arithmetic.Modulo<G>
+						| V.Declaration.Member.Operator.Arithmetic.Modulo.Private<G>
+						| V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+						| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+						| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Arithmetic.Multiply<G>
-						| V.Declaration.Member.Operator.Arithmetic.Subtract<G>;
+						| V.Declaration.Member.Operator.Arithmetic.Multiply.Private<G>
+						| V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+						| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+						| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Arithmetic.Subtract<G>
+						| V.Declaration.Member.Operator.Arithmetic.Subtract.Private<G>
+						| V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+						| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+						| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>;
 				}
 				namespace Bitwise {
 					interface And<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.bitwise.and'> = 'declaration.member.operator.bitwise.and'
 					> extends operatorOverloading.Declaration.Member.Operator.Bitwise.And<G, K> {}
+					namespace And {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.bitwise.and.private'> =
+								'declaration.member.operator.bitwise.and.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Bitwise.And<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.bitwise.and.public'> =
+								'declaration.member.operator.bitwise.and.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Bitwise.And<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.bitwise.and.public.internal'> =
+									'declaration.member.operator.bitwise.and.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Bitwise.And.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.bitwise.and.public.restricted'> =
+									'declaration.member.operator.bitwise.and.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Bitwise.And.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Bitwise.And.Public<G>
+								| V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+								| V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Bitwise.And<G>
+							| V.Declaration.Member.Operator.Bitwise.And.Private<G>
+							| V.Declaration.Member.Operator.Bitwise.And.Public<G>
+							| V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+							| V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>;
+					}
 					interface Or<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.bitwise.or'> = 'declaration.member.operator.bitwise.or'
 					> extends operatorOverloading.Declaration.Member.Operator.Bitwise.Or<G, K> {}
+					namespace Or {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.bitwise.or.private'> =
+								'declaration.member.operator.bitwise.or.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Bitwise.Or<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.bitwise.or.public'> =
+								'declaration.member.operator.bitwise.or.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Bitwise.Or<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.bitwise.or.public.internal'> =
+									'declaration.member.operator.bitwise.or.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Bitwise.Or.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.bitwise.or.public.restricted'> =
+									'declaration.member.operator.bitwise.or.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Bitwise.Or.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+								| V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+								| V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Bitwise.Or<G>
+							| V.Declaration.Member.Operator.Bitwise.Or.Private<G>
+							| V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+							| V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+							| V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>;
+					}
 					interface Xor<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.bitwise.xor'> = 'declaration.member.operator.bitwise.xor'
 					> extends operatorOverloading.Declaration.Member.Operator.Bitwise.Xor<G, K> {}
+					namespace Xor {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.bitwise.xor.private'> =
+								'declaration.member.operator.bitwise.xor.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Bitwise.Xor<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.bitwise.xor.public'> =
+								'declaration.member.operator.bitwise.xor.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Bitwise.Xor<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.bitwise.xor.public.internal'> =
+									'declaration.member.operator.bitwise.xor.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Bitwise.Xor.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.bitwise.xor.public.restricted'> =
+									'declaration.member.operator.bitwise.xor.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Bitwise.Xor.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+								| V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+								| V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Bitwise.Xor<G>
+							| V.Declaration.Member.Operator.Bitwise.Xor.Private<G>
+							| V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+							| V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+							| V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Bitwise.And<G>
+						| V.Declaration.Member.Operator.Bitwise.And.Private<G>
+						| V.Declaration.Member.Operator.Bitwise.And.Public<G>
+						| V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+						| V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Bitwise.Or<G>
-						| V.Declaration.Member.Operator.Bitwise.Xor<G>;
+						| V.Declaration.Member.Operator.Bitwise.Or.Private<G>
+						| V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+						| V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+						| V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Bitwise.Xor<G>
+						| V.Declaration.Member.Operator.Bitwise.Xor.Private<G>
+						| V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+						| V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+						| V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>;
 				}
 				namespace Boolean {
 					interface False<
@@ -6978,14 +7426,118 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.operator.boolean.false'> =
 							'declaration.member.operator.boolean.false'
 					> extends operatorOverloading.Declaration.Member.Operator.Boolean.False<G, K> {}
+					namespace False {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.boolean.false.private'> =
+								'declaration.member.operator.boolean.false.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Boolean.False<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.boolean.false.public'> =
+								'declaration.member.operator.boolean.false.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Boolean.False<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.boolean.false.public.internal'> =
+									'declaration.member.operator.boolean.false.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Boolean.False.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.boolean.false.public.restricted'> =
+									'declaration.member.operator.boolean.false.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Boolean.False.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Boolean.False.Public<G>
+								| V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+								| V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Boolean.False<G>
+							| V.Declaration.Member.Operator.Boolean.False.Private<G>
+							| V.Declaration.Member.Operator.Boolean.False.Public<G>
+							| V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+							| V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>;
+					}
 					interface True<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.boolean.true'> =
 							'declaration.member.operator.boolean.true'
 					> extends operatorOverloading.Declaration.Member.Operator.Boolean.True<G, K> {}
+					namespace True {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.boolean.true.private'> =
+								'declaration.member.operator.boolean.true.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Boolean.True<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.boolean.true.public'> =
+								'declaration.member.operator.boolean.true.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Boolean.True<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.boolean.true.public.internal'> =
+									'declaration.member.operator.boolean.true.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Boolean.True.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.boolean.true.public.restricted'> =
+									'declaration.member.operator.boolean.true.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Boolean.True.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Boolean.True.Public<G>
+								| V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+								| V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Boolean.True<G>
+							| V.Declaration.Member.Operator.Boolean.True.Private<G>
+							| V.Declaration.Member.Operator.Boolean.True.Public<G>
+							| V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+							| V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Boolean.False<G>
-						| V.Declaration.Member.Operator.Boolean.True<G>;
+						| V.Declaration.Member.Operator.Boolean.False.Private<G>
+						| V.Declaration.Member.Operator.Boolean.False.Public<G>
+						| V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+						| V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Boolean.True<G>
+						| V.Declaration.Member.Operator.Boolean.True.Private<G>
+						| V.Declaration.Member.Operator.Boolean.True.Public<G>
+						| V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+						| V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>;
 				}
 				namespace Comparison {
 					interface Equal<
@@ -6993,38 +7545,377 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.operator.comparison.equal'> =
 							'declaration.member.operator.comparison.equal'
 					> extends operatorOverloading.Declaration.Member.Operator.Comparison.Equal<G, K> {}
+					namespace Equal {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.equal.private'> =
+								'declaration.member.operator.comparison.equal.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.Equal<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.equal.public'> =
+								'declaration.member.operator.comparison.equal.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Comparison.Equal<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.equal.public.internal'> =
+									'declaration.member.operator.comparison.equal.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.Equal.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.equal.public.restricted'> =
+									'declaration.member.operator.comparison.equal.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.Equal.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+								| V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+								| V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Comparison.Equal<G>
+							| V.Declaration.Member.Operator.Comparison.Equal.Private<G>
+							| V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+							| V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+							| V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>;
+					}
 					interface Greater<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.comparison.greater'> =
 							'declaration.member.operator.comparison.greater'
 					> extends operatorOverloading.Declaration.Member.Operator.Comparison.Greater<G, K> {}
+					namespace Greater {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.greater.private'> =
+								'declaration.member.operator.comparison.greater.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.Greater<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.greater.public'> =
+								'declaration.member.operator.comparison.greater.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.Greater<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.greater.public.internal'> =
+									'declaration.member.operator.comparison.greater.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.Greater.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.greater.public.restricted'> =
+									'declaration.member.operator.comparison.greater.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.Greater.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+								| V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+								| V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Comparison.Greater<G>
+							| V.Declaration.Member.Operator.Comparison.Greater.Private<G>
+							| V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+							| V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+							| V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>;
+					}
 					interface GreaterEqual<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.comparison.greater_equal'> =
 							'declaration.member.operator.comparison.greater_equal'
 					> extends operatorOverloading.Declaration.Member.Operator.Comparison.GreaterEqual<G, K> {}
+					namespace GreaterEqual {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.greater_equal.private'> =
+								'declaration.member.operator.comparison.greater_equal.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.GreaterEqual<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.greater_equal.public'> =
+								'declaration.member.operator.comparison.greater_equal.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.GreaterEqual<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.greater_equal.public.internal'> =
+									'declaration.member.operator.comparison.greater_equal.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.greater_equal.public.restricted'> =
+									'declaration.member.operator.comparison.greater_equal.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+								| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+								| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Comparison.GreaterEqual<G>
+							| V.Declaration.Member.Operator.Comparison.GreaterEqual.Private<G>
+							| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+							| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+							| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>;
+					}
 					interface Less<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.comparison.less'> =
 							'declaration.member.operator.comparison.less'
 					> extends operatorOverloading.Declaration.Member.Operator.Comparison.Less<G, K> {}
+					namespace Less {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.less.private'> =
+								'declaration.member.operator.comparison.less.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Comparison.Less<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.less.public'> =
+								'declaration.member.operator.comparison.less.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Comparison.Less<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.less.public.internal'> =
+									'declaration.member.operator.comparison.less.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.Less.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.less.public.restricted'> =
+									'declaration.member.operator.comparison.less.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.Less.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Comparison.Less.Public<G>
+								| V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+								| V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Comparison.Less<G>
+							| V.Declaration.Member.Operator.Comparison.Less.Private<G>
+							| V.Declaration.Member.Operator.Comparison.Less.Public<G>
+							| V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+							| V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>;
+					}
 					interface LessEqual<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.comparison.less_equal'> =
 							'declaration.member.operator.comparison.less_equal'
 					> extends operatorOverloading.Declaration.Member.Operator.Comparison.LessEqual<G, K> {}
+					namespace LessEqual {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.less_equal.private'> =
+								'declaration.member.operator.comparison.less_equal.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.LessEqual<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.less_equal.public'> =
+								'declaration.member.operator.comparison.less_equal.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.LessEqual<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.less_equal.public.internal'> =
+									'declaration.member.operator.comparison.less_equal.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.LessEqual.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.less_equal.public.restricted'> =
+									'declaration.member.operator.comparison.less_equal.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.LessEqual.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+								| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+								| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Comparison.LessEqual<G>
+							| V.Declaration.Member.Operator.Comparison.LessEqual.Private<G>
+							| V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+							| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+							| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>;
+					}
 					interface NotEqual<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.comparison.not_equal'> =
 							'declaration.member.operator.comparison.not_equal'
 					> extends operatorOverloading.Declaration.Member.Operator.Comparison.NotEqual<G, K> {}
+					namespace NotEqual {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.not_equal.private'> =
+								'declaration.member.operator.comparison.not_equal.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.NotEqual<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.comparison.not_equal.public'> =
+								'declaration.member.operator.comparison.not_equal.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Comparison.NotEqual<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.not_equal.public.internal'> =
+									'declaration.member.operator.comparison.not_equal.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.NotEqual.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.comparison.not_equal.public.restricted'> =
+									'declaration.member.operator.comparison.not_equal.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Comparison.NotEqual.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+								| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+								| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Comparison.NotEqual<G>
+							| V.Declaration.Member.Operator.Comparison.NotEqual.Private<G>
+							| V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+							| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+							| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Comparison.Equal<G>
+						| V.Declaration.Member.Operator.Comparison.Equal.Private<G>
+						| V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+						| V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+						| V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Comparison.Greater<G>
+						| V.Declaration.Member.Operator.Comparison.Greater.Private<G>
+						| V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+						| V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+						| V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Comparison.GreaterEqual<G>
+						| V.Declaration.Member.Operator.Comparison.GreaterEqual.Private<G>
+						| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+						| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+						| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Comparison.Less<G>
+						| V.Declaration.Member.Operator.Comparison.Less.Private<G>
+						| V.Declaration.Member.Operator.Comparison.Less.Public<G>
+						| V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+						| V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Comparison.LessEqual<G>
-						| V.Declaration.Member.Operator.Comparison.NotEqual<G>;
+						| V.Declaration.Member.Operator.Comparison.LessEqual.Private<G>
+						| V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+						| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+						| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Comparison.NotEqual<G>
+						| V.Declaration.Member.Operator.Comparison.NotEqual.Private<G>
+						| V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+						| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+						| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>;
 				}
 				interface Conversion<
 					G extends GrammarMap,
@@ -7036,34 +7927,388 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.operator.conversion.explicit'> =
 							'declaration.member.operator.conversion.explicit'
 					> extends operatorOverloading.Declaration.Member.Operator.Conversion.Explicit<G, K> {}
+					namespace Explicit {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.conversion.explicit.private'> =
+								'declaration.member.operator.conversion.explicit.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Conversion.Explicit<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.conversion.explicit.public'> =
+								'declaration.member.operator.conversion.explicit.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Conversion.Explicit<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.conversion.explicit.public.internal'> =
+									'declaration.member.operator.conversion.explicit.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Conversion.Explicit.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.conversion.explicit.public.restricted'> =
+									'declaration.member.operator.conversion.explicit.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Conversion.Explicit.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+								| V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+								| V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Conversion.Explicit<G>
+							| V.Declaration.Member.Operator.Conversion.Explicit.Private<G>
+							| V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+							| V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+							| V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>;
+					}
 					interface Implicit<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.conversion.implicit'> =
 							'declaration.member.operator.conversion.implicit'
 					> extends operatorOverloading.Declaration.Member.Operator.Conversion.Implicit<G, K> {}
+					namespace Implicit {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.conversion.implicit.private'> =
+								'declaration.member.operator.conversion.implicit.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Conversion.Implicit<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.conversion.implicit.public'> =
+								'declaration.member.operator.conversion.implicit.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Conversion.Implicit<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.conversion.implicit.public.internal'> =
+									'declaration.member.operator.conversion.implicit.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Conversion.Implicit.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.conversion.implicit.public.restricted'> =
+									'declaration.member.operator.conversion.implicit.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Conversion.Implicit.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+								| V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+								| V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Conversion.Implicit<G>
+							| V.Declaration.Member.Operator.Conversion.Implicit.Private<G>
+							| V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+							| V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+							| V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>;
+					}
+					interface Private<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.operator.conversion.private'> =
+							'declaration.member.operator.conversion.private'
+					> extends gate.RefinedBy<V.Declaration.Member.Operator.Conversion<G, K>, V.AccessLevel.Private<G, K>> {
+						readonly $path: K;
+					}
+					interface Public<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.operator.conversion.public'> =
+							'declaration.member.operator.conversion.public'
+					> extends gate.RefinedBy<V.Declaration.Member.Operator.Conversion<G, K>, V.AccessLevel.Public<G, K>> {
+						readonly $path: K;
+					}
+					namespace Public {
+						interface Internal<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.conversion.public.internal'> =
+								'declaration.member.operator.conversion.public.internal'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Conversion.Public<G, K>,
+							V.AccessLevel.Public.Internal<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Restricted<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.conversion.public.restricted'> =
+								'declaration.member.operator.conversion.public.restricted'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Conversion.Public<G, K>,
+							V.AccessLevel.Public.Restricted<G, K>
+						> {
+							readonly $path: K;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Conversion.Public<G>
+							| V.Declaration.Member.Operator.Conversion.Public.Internal<G>
+							| V.Declaration.Member.Operator.Conversion.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Conversion<G>
 						| V.Declaration.Member.Operator.Conversion.Explicit<G>
-						| V.Declaration.Member.Operator.Conversion.Implicit<G>;
+						| V.Declaration.Member.Operator.Conversion.Explicit.Private<G>
+						| V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+						| V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+						| V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Conversion.Implicit<G>
+						| V.Declaration.Member.Operator.Conversion.Implicit.Private<G>
+						| V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+						| V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+						| V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Conversion.Private<G>
+						| V.Declaration.Member.Operator.Conversion.Public<G>
+						| V.Declaration.Member.Operator.Conversion.Public.Internal<G>
+						| V.Declaration.Member.Operator.Conversion.Public.Restricted<G>;
+				}
+				interface Private<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.operator.private'> = 'declaration.member.operator.private'
+				> extends gate.RefinedBy<V.Declaration.Member.Operator<G, K>, V.AccessLevel.Private<G, K>> {
+					readonly $path: K;
+				}
+				interface Public<
+					G extends GrammarMap,
+					K extends gate.Under<'declaration.member.operator.public'> = 'declaration.member.operator.public'
+				> extends gate.RefinedBy<V.Declaration.Member.Operator<G, K>, V.AccessLevel.Public<G, K>> {
+					readonly $path: K;
+				}
+				namespace Public {
+					interface Internal<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.operator.public.internal'> =
+							'declaration.member.operator.public.internal'
+					> extends gate.RefinedBy<V.Declaration.Member.Operator.Public<G, K>, V.AccessLevel.Public.Internal<G, K>> {
+						readonly $path: K;
+					}
+					interface Restricted<
+						G extends GrammarMap,
+						K extends gate.Under<'declaration.member.operator.public.restricted'> =
+							'declaration.member.operator.public.restricted'
+					> extends gate.RefinedBy<V.Declaration.Member.Operator.Public<G, K>, V.AccessLevel.Public.Restricted<G, K>> {
+						readonly $path: K;
+					}
+					type Any<G extends GrammarMap> =
+						| V.Declaration.Member.Operator.Public<G>
+						| V.Declaration.Member.Operator.Public.Internal<G>
+						| V.Declaration.Member.Operator.Public.Restricted<G>;
 				}
 				namespace Shift {
 					interface Left<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.shift.left'> = 'declaration.member.operator.shift.left'
 					> extends operatorOverloading.Declaration.Member.Operator.Shift.Left<G, K> {}
+					namespace Left {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.shift.left.private'> =
+								'declaration.member.operator.shift.left.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Shift.Left<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.shift.left.public'> =
+								'declaration.member.operator.shift.left.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Shift.Left<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.shift.left.public.internal'> =
+									'declaration.member.operator.shift.left.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Shift.Left.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.shift.left.public.restricted'> =
+									'declaration.member.operator.shift.left.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Shift.Left.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Shift.Left.Public<G>
+								| V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+								| V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Shift.Left<G>
+							| V.Declaration.Member.Operator.Shift.Left.Private<G>
+							| V.Declaration.Member.Operator.Shift.Left.Public<G>
+							| V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+							| V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>;
+					}
 					interface Right<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.shift.right'> = 'declaration.member.operator.shift.right'
 					> extends operatorOverloading.Declaration.Member.Operator.Shift.Right<G, K> {}
+					namespace Right {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.shift.right.private'> =
+								'declaration.member.operator.shift.right.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Shift.Right<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.shift.right.public'> =
+								'declaration.member.operator.shift.right.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Shift.Right<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.shift.right.public.internal'> =
+									'declaration.member.operator.shift.right.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Shift.Right.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.shift.right.public.restricted'> =
+									'declaration.member.operator.shift.right.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Shift.Right.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Shift.Right.Public<G>
+								| V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+								| V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Shift.Right<G>
+							| V.Declaration.Member.Operator.Shift.Right.Private<G>
+							| V.Declaration.Member.Operator.Shift.Right.Public<G>
+							| V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+							| V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>;
+					}
 					interface RightUnsigned<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.shift.right_unsigned'> =
 							'declaration.member.operator.shift.right_unsigned'
 					> extends operatorOverloading.Declaration.Member.Operator.Shift.RightUnsigned<G, K> {}
+					namespace RightUnsigned {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.shift.right_unsigned.private'> =
+								'declaration.member.operator.shift.right_unsigned.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Shift.RightUnsigned<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.shift.right_unsigned.public'> =
+								'declaration.member.operator.shift.right_unsigned.public'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Shift.RightUnsigned<G, K>,
+							V.AccessLevel.Public<G, K>
+						> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.shift.right_unsigned.public.internal'> =
+									'declaration.member.operator.shift.right_unsigned.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.shift.right_unsigned.public.restricted'> =
+									'declaration.member.operator.shift.right_unsigned.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+								| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+								| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Shift.RightUnsigned<G>
+							| V.Declaration.Member.Operator.Shift.RightUnsigned.Private<G>
+							| V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+							| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+							| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Shift.Left<G>
+						| V.Declaration.Member.Operator.Shift.Left.Private<G>
+						| V.Declaration.Member.Operator.Shift.Left.Public<G>
+						| V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+						| V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>
 						| V.Declaration.Member.Operator.Shift.Right<G>
-						| V.Declaration.Member.Operator.Shift.RightUnsigned<G>;
+						| V.Declaration.Member.Operator.Shift.Right.Private<G>
+						| V.Declaration.Member.Operator.Shift.Right.Public<G>
+						| V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+						| V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Shift.RightUnsigned<G>
+						| V.Declaration.Member.Operator.Shift.RightUnsigned.Private<G>
+						| V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+						| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+						| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>;
 				}
 				namespace Unary {
 					interface BitwiseNot<
@@ -7071,13 +8316,120 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.operator.unary.bitwise_not'> =
 							'declaration.member.operator.unary.bitwise_not'
 					> extends operatorOverloading.Declaration.Member.Operator.Unary.BitwiseNot<G, K> {}
+					namespace BitwiseNot {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.unary.bitwise_not.private'> =
+								'declaration.member.operator.unary.bitwise_not.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Unary.BitwiseNot<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.unary.bitwise_not.public'> =
+								'declaration.member.operator.unary.bitwise_not.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Unary.BitwiseNot<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.unary.bitwise_not.public.internal'> =
+									'declaration.member.operator.unary.bitwise_not.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.unary.bitwise_not.public.restricted'> =
+									'declaration.member.operator.unary.bitwise_not.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+								| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+								| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Unary.BitwiseNot<G>
+							| V.Declaration.Member.Operator.Unary.BitwiseNot.Private<G>
+							| V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+							| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+							| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>;
+					}
 					interface Not<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.unary.not'> = 'declaration.member.operator.unary.not'
 					> extends operatorOverloading.Declaration.Member.Operator.Unary.Not<G, K> {}
+					namespace Not {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.unary.not.private'> =
+								'declaration.member.operator.unary.not.private'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Unary.Not<G, K>, V.AccessLevel.Private<G, K>> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.unary.not.public'> =
+								'declaration.member.operator.unary.not.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Unary.Not<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.unary.not.public.internal'> =
+									'declaration.member.operator.unary.not.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Unary.Not.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.unary.not.public.restricted'> =
+									'declaration.member.operator.unary.not.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Unary.Not.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Unary.Not.Public<G>
+								| V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+								| V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Unary.Not<G>
+							| V.Declaration.Member.Operator.Unary.Not.Private<G>
+							| V.Declaration.Member.Operator.Unary.Not.Public<G>
+							| V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+							| V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Unary.BitwiseNot<G>
-						| V.Declaration.Member.Operator.Unary.Not<G>;
+						| V.Declaration.Member.Operator.Unary.BitwiseNot.Private<G>
+						| V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+						| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+						| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Unary.Not<G>
+						| V.Declaration.Member.Operator.Unary.Not.Private<G>
+						| V.Declaration.Member.Operator.Unary.Not.Public<G>
+						| V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+						| V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>;
 				}
 				namespace Update {
 					interface Decrement<
@@ -7085,43 +8437,261 @@ declare module './declaration.ts' {
 						K extends gate.Under<'declaration.member.operator.update.decrement'> =
 							'declaration.member.operator.update.decrement'
 					> extends operatorOverloading.Declaration.Member.Operator.Update.Decrement<G, K> {}
+					namespace Decrement {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.update.decrement.private'> =
+								'declaration.member.operator.update.decrement.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Update.Decrement<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.update.decrement.public'> =
+								'declaration.member.operator.update.decrement.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Update.Decrement<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.update.decrement.public.internal'> =
+									'declaration.member.operator.update.decrement.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Update.Decrement.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.update.decrement.public.restricted'> =
+									'declaration.member.operator.update.decrement.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Update.Decrement.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Update.Decrement.Public<G>
+								| V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+								| V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Update.Decrement<G>
+							| V.Declaration.Member.Operator.Update.Decrement.Private<G>
+							| V.Declaration.Member.Operator.Update.Decrement.Public<G>
+							| V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+							| V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>;
+					}
 					interface Increment<
 						G extends GrammarMap,
 						K extends gate.Under<'declaration.member.operator.update.increment'> =
 							'declaration.member.operator.update.increment'
 					> extends operatorOverloading.Declaration.Member.Operator.Update.Increment<G, K> {}
+					namespace Increment {
+						interface Private<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.update.increment.private'> =
+								'declaration.member.operator.update.increment.private'
+						> extends gate.RefinedBy<
+							V.Declaration.Member.Operator.Update.Increment<G, K>,
+							V.AccessLevel.Private<G, K>
+						> {
+							readonly $path: K;
+						}
+						interface Public<
+							G extends GrammarMap,
+							K extends gate.Under<'declaration.member.operator.update.increment.public'> =
+								'declaration.member.operator.update.increment.public'
+						> extends gate.RefinedBy<V.Declaration.Member.Operator.Update.Increment<G, K>, V.AccessLevel.Public<G, K>> {
+							readonly $path: K;
+						}
+						namespace Public {
+							interface Internal<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.update.increment.public.internal'> =
+									'declaration.member.operator.update.increment.public.internal'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Update.Increment.Public<G, K>,
+								V.AccessLevel.Public.Internal<G, K>
+							> {
+								readonly $path: K;
+							}
+							interface Restricted<
+								G extends GrammarMap,
+								K extends gate.Under<'declaration.member.operator.update.increment.public.restricted'> =
+									'declaration.member.operator.update.increment.public.restricted'
+							> extends gate.RefinedBy<
+								V.Declaration.Member.Operator.Update.Increment.Public<G, K>,
+								V.AccessLevel.Public.Restricted<G, K>
+							> {
+								readonly $path: K;
+							}
+							type Any<G extends GrammarMap> =
+								| V.Declaration.Member.Operator.Update.Increment.Public<G>
+								| V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+								| V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>;
+						}
+						type Any<G extends GrammarMap> =
+							| V.Declaration.Member.Operator.Update.Increment<G>
+							| V.Declaration.Member.Operator.Update.Increment.Private<G>
+							| V.Declaration.Member.Operator.Update.Increment.Public<G>
+							| V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+							| V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>;
+					}
 					type Any<G extends GrammarMap> =
 						| V.Declaration.Member.Operator.Update.Decrement<G>
-						| V.Declaration.Member.Operator.Update.Increment<G>;
+						| V.Declaration.Member.Operator.Update.Decrement.Private<G>
+						| V.Declaration.Member.Operator.Update.Decrement.Public<G>
+						| V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+						| V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>
+						| V.Declaration.Member.Operator.Update.Increment<G>
+						| V.Declaration.Member.Operator.Update.Increment.Private<G>
+						| V.Declaration.Member.Operator.Update.Increment.Public<G>
+						| V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+						| V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>;
 				}
 				type Any<G extends GrammarMap> =
 					| V.Declaration.Member.Operator<G>
 					| V.Declaration.Member.Operator.Arithmetic.Add<G>
+					| V.Declaration.Member.Operator.Arithmetic.Add.Private<G>
+					| V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+					| V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+					| V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Arithmetic.Divide<G>
+					| V.Declaration.Member.Operator.Arithmetic.Divide.Private<G>
+					| V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+					| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+					| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Arithmetic.Modulo<G>
+					| V.Declaration.Member.Operator.Arithmetic.Modulo.Private<G>
+					| V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+					| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+					| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Arithmetic.Multiply<G>
+					| V.Declaration.Member.Operator.Arithmetic.Multiply.Private<G>
+					| V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+					| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+					| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Arithmetic.Subtract<G>
+					| V.Declaration.Member.Operator.Arithmetic.Subtract.Private<G>
+					| V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+					| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+					| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Bitwise.And<G>
+					| V.Declaration.Member.Operator.Bitwise.And.Private<G>
+					| V.Declaration.Member.Operator.Bitwise.And.Public<G>
+					| V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+					| V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Bitwise.Or<G>
+					| V.Declaration.Member.Operator.Bitwise.Or.Private<G>
+					| V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+					| V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+					| V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Bitwise.Xor<G>
+					| V.Declaration.Member.Operator.Bitwise.Xor.Private<G>
+					| V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+					| V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+					| V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Boolean.False<G>
+					| V.Declaration.Member.Operator.Boolean.False.Private<G>
+					| V.Declaration.Member.Operator.Boolean.False.Public<G>
+					| V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+					| V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Boolean.True<G>
+					| V.Declaration.Member.Operator.Boolean.True.Private<G>
+					| V.Declaration.Member.Operator.Boolean.True.Public<G>
+					| V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+					| V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Comparison.Equal<G>
+					| V.Declaration.Member.Operator.Comparison.Equal.Private<G>
+					| V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+					| V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+					| V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Comparison.Greater<G>
+					| V.Declaration.Member.Operator.Comparison.Greater.Private<G>
+					| V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+					| V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+					| V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Comparison.GreaterEqual<G>
+					| V.Declaration.Member.Operator.Comparison.GreaterEqual.Private<G>
+					| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+					| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+					| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Comparison.Less<G>
+					| V.Declaration.Member.Operator.Comparison.Less.Private<G>
+					| V.Declaration.Member.Operator.Comparison.Less.Public<G>
+					| V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+					| V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Comparison.LessEqual<G>
+					| V.Declaration.Member.Operator.Comparison.LessEqual.Private<G>
+					| V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+					| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+					| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Comparison.NotEqual<G>
+					| V.Declaration.Member.Operator.Comparison.NotEqual.Private<G>
+					| V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+					| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+					| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Conversion<G>
 					| V.Declaration.Member.Operator.Conversion.Explicit<G>
+					| V.Declaration.Member.Operator.Conversion.Explicit.Private<G>
+					| V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+					| V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+					| V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Conversion.Implicit<G>
+					| V.Declaration.Member.Operator.Conversion.Implicit.Private<G>
+					| V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+					| V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+					| V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>
+					| V.Declaration.Member.Operator.Conversion.Private<G>
+					| V.Declaration.Member.Operator.Conversion.Public<G>
+					| V.Declaration.Member.Operator.Conversion.Public.Internal<G>
+					| V.Declaration.Member.Operator.Conversion.Public.Restricted<G>
+					| V.Declaration.Member.Operator.Private<G>
+					| V.Declaration.Member.Operator.Public<G>
+					| V.Declaration.Member.Operator.Public.Internal<G>
+					| V.Declaration.Member.Operator.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Shift.Left<G>
+					| V.Declaration.Member.Operator.Shift.Left.Private<G>
+					| V.Declaration.Member.Operator.Shift.Left.Public<G>
+					| V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+					| V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Shift.Right<G>
+					| V.Declaration.Member.Operator.Shift.Right.Private<G>
+					| V.Declaration.Member.Operator.Shift.Right.Public<G>
+					| V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+					| V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Shift.RightUnsigned<G>
+					| V.Declaration.Member.Operator.Shift.RightUnsigned.Private<G>
+					| V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+					| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+					| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Unary.BitwiseNot<G>
+					| V.Declaration.Member.Operator.Unary.BitwiseNot.Private<G>
+					| V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+					| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+					| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Unary.Not<G>
+					| V.Declaration.Member.Operator.Unary.Not.Private<G>
+					| V.Declaration.Member.Operator.Unary.Not.Public<G>
+					| V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+					| V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>
 					| V.Declaration.Member.Operator.Update.Decrement<G>
-					| V.Declaration.Member.Operator.Update.Increment<G>;
+					| V.Declaration.Member.Operator.Update.Decrement.Private<G>
+					| V.Declaration.Member.Operator.Update.Decrement.Public<G>
+					| V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+					| V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>
+					| V.Declaration.Member.Operator.Update.Increment<G>
+					| V.Declaration.Member.Operator.Update.Increment.Private<G>
+					| V.Declaration.Member.Operator.Update.Increment.Public<G>
+					| V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+					| V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>;
 			}
 			interface Property<
 				G extends GrammarMap,
@@ -8554,31 +10124,139 @@ declare module './declaration.ts' {
 				| V.Declaration.Member.Method.Static.Public.Restricted<G>
 				| V.Declaration.Member.Operator<G>
 				| V.Declaration.Member.Operator.Arithmetic.Add<G>
+				| V.Declaration.Member.Operator.Arithmetic.Add.Private<G>
+				| V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+				| V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+				| V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Arithmetic.Divide<G>
+				| V.Declaration.Member.Operator.Arithmetic.Divide.Private<G>
+				| V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+				| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+				| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Arithmetic.Modulo<G>
+				| V.Declaration.Member.Operator.Arithmetic.Modulo.Private<G>
+				| V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+				| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+				| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Arithmetic.Multiply<G>
+				| V.Declaration.Member.Operator.Arithmetic.Multiply.Private<G>
+				| V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+				| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+				| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Arithmetic.Subtract<G>
+				| V.Declaration.Member.Operator.Arithmetic.Subtract.Private<G>
+				| V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+				| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+				| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Bitwise.And<G>
+				| V.Declaration.Member.Operator.Bitwise.And.Private<G>
+				| V.Declaration.Member.Operator.Bitwise.And.Public<G>
+				| V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+				| V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Bitwise.Or<G>
+				| V.Declaration.Member.Operator.Bitwise.Or.Private<G>
+				| V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+				| V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+				| V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Bitwise.Xor<G>
+				| V.Declaration.Member.Operator.Bitwise.Xor.Private<G>
+				| V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+				| V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+				| V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Boolean.False<G>
+				| V.Declaration.Member.Operator.Boolean.False.Private<G>
+				| V.Declaration.Member.Operator.Boolean.False.Public<G>
+				| V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+				| V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Boolean.True<G>
+				| V.Declaration.Member.Operator.Boolean.True.Private<G>
+				| V.Declaration.Member.Operator.Boolean.True.Public<G>
+				| V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+				| V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Comparison.Equal<G>
+				| V.Declaration.Member.Operator.Comparison.Equal.Private<G>
+				| V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+				| V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+				| V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Comparison.Greater<G>
+				| V.Declaration.Member.Operator.Comparison.Greater.Private<G>
+				| V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+				| V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+				| V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Comparison.GreaterEqual<G>
+				| V.Declaration.Member.Operator.Comparison.GreaterEqual.Private<G>
+				| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+				| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+				| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Comparison.Less<G>
+				| V.Declaration.Member.Operator.Comparison.Less.Private<G>
+				| V.Declaration.Member.Operator.Comparison.Less.Public<G>
+				| V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+				| V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Comparison.LessEqual<G>
+				| V.Declaration.Member.Operator.Comparison.LessEqual.Private<G>
+				| V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+				| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+				| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Comparison.NotEqual<G>
+				| V.Declaration.Member.Operator.Comparison.NotEqual.Private<G>
+				| V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+				| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+				| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Conversion<G>
 				| V.Declaration.Member.Operator.Conversion.Explicit<G>
+				| V.Declaration.Member.Operator.Conversion.Explicit.Private<G>
+				| V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+				| V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+				| V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Conversion.Implicit<G>
+				| V.Declaration.Member.Operator.Conversion.Implicit.Private<G>
+				| V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+				| V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+				| V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>
+				| V.Declaration.Member.Operator.Conversion.Private<G>
+				| V.Declaration.Member.Operator.Conversion.Public<G>
+				| V.Declaration.Member.Operator.Conversion.Public.Internal<G>
+				| V.Declaration.Member.Operator.Conversion.Public.Restricted<G>
+				| V.Declaration.Member.Operator.Private<G>
+				| V.Declaration.Member.Operator.Public<G>
+				| V.Declaration.Member.Operator.Public.Internal<G>
+				| V.Declaration.Member.Operator.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Shift.Left<G>
+				| V.Declaration.Member.Operator.Shift.Left.Private<G>
+				| V.Declaration.Member.Operator.Shift.Left.Public<G>
+				| V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+				| V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Shift.Right<G>
+				| V.Declaration.Member.Operator.Shift.Right.Private<G>
+				| V.Declaration.Member.Operator.Shift.Right.Public<G>
+				| V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+				| V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Shift.RightUnsigned<G>
+				| V.Declaration.Member.Operator.Shift.RightUnsigned.Private<G>
+				| V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+				| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+				| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Unary.BitwiseNot<G>
+				| V.Declaration.Member.Operator.Unary.BitwiseNot.Private<G>
+				| V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+				| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+				| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Unary.Not<G>
+				| V.Declaration.Member.Operator.Unary.Not.Private<G>
+				| V.Declaration.Member.Operator.Unary.Not.Public<G>
+				| V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+				| V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Update.Decrement<G>
+				| V.Declaration.Member.Operator.Update.Decrement.Private<G>
+				| V.Declaration.Member.Operator.Update.Decrement.Public<G>
+				| V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+				| V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>
 				| V.Declaration.Member.Operator.Update.Increment<G>
+				| V.Declaration.Member.Operator.Update.Increment.Private<G>
+				| V.Declaration.Member.Operator.Update.Increment.Public<G>
+				| V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+				| V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>
 				| V.Declaration.Member.Property<G>
 				| V.Declaration.Member.Property.Definite<G>
 				| V.Declaration.Member.Property.Definite.Extern<G>
@@ -8795,6 +10473,11 @@ declare module './declaration.ts' {
 				G,
 				features.ArrayDimensions,
 				arrayDimensions.Declaration.Parameter<G, K>['dimensions']
+			>;
+			readonly extension?: gate.In<
+				G,
+				features.CsharpDeclarations,
+				csharpDeclarations.Declaration.Parameter<G, K>['extension']
 			>;
 			readonly mutable?: gate.In<G, features.RustDeclarations, rustDeclarations.Declaration.Parameter<G, K>['mutable']>;
 			readonly names?: gate.In<G, features.GoDeclarations, goDeclarations.Declaration.Parameter<G, K>['names']>;
@@ -11546,31 +13229,139 @@ declare module './declaration.ts' {
 			| V.Declaration.Member.Method.Static.Public.Restricted<G>
 			| V.Declaration.Member.Operator<G>
 			| V.Declaration.Member.Operator.Arithmetic.Add<G>
+			| V.Declaration.Member.Operator.Arithmetic.Add.Private<G>
+			| V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+			| V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+			| V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Arithmetic.Divide<G>
+			| V.Declaration.Member.Operator.Arithmetic.Divide.Private<G>
+			| V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+			| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+			| V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Arithmetic.Modulo<G>
+			| V.Declaration.Member.Operator.Arithmetic.Modulo.Private<G>
+			| V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+			| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+			| V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Arithmetic.Multiply<G>
+			| V.Declaration.Member.Operator.Arithmetic.Multiply.Private<G>
+			| V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+			| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+			| V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Arithmetic.Subtract<G>
+			| V.Declaration.Member.Operator.Arithmetic.Subtract.Private<G>
+			| V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+			| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+			| V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Bitwise.And<G>
+			| V.Declaration.Member.Operator.Bitwise.And.Private<G>
+			| V.Declaration.Member.Operator.Bitwise.And.Public<G>
+			| V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+			| V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Bitwise.Or<G>
+			| V.Declaration.Member.Operator.Bitwise.Or.Private<G>
+			| V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+			| V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+			| V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Bitwise.Xor<G>
+			| V.Declaration.Member.Operator.Bitwise.Xor.Private<G>
+			| V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+			| V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+			| V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Boolean.False<G>
+			| V.Declaration.Member.Operator.Boolean.False.Private<G>
+			| V.Declaration.Member.Operator.Boolean.False.Public<G>
+			| V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+			| V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Boolean.True<G>
+			| V.Declaration.Member.Operator.Boolean.True.Private<G>
+			| V.Declaration.Member.Operator.Boolean.True.Public<G>
+			| V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+			| V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Comparison.Equal<G>
+			| V.Declaration.Member.Operator.Comparison.Equal.Private<G>
+			| V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+			| V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+			| V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Comparison.Greater<G>
+			| V.Declaration.Member.Operator.Comparison.Greater.Private<G>
+			| V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+			| V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+			| V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Comparison.GreaterEqual<G>
+			| V.Declaration.Member.Operator.Comparison.GreaterEqual.Private<G>
+			| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+			| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+			| V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Comparison.Less<G>
+			| V.Declaration.Member.Operator.Comparison.Less.Private<G>
+			| V.Declaration.Member.Operator.Comparison.Less.Public<G>
+			| V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+			| V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Comparison.LessEqual<G>
+			| V.Declaration.Member.Operator.Comparison.LessEqual.Private<G>
+			| V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+			| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+			| V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Comparison.NotEqual<G>
+			| V.Declaration.Member.Operator.Comparison.NotEqual.Private<G>
+			| V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+			| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+			| V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Conversion<G>
 			| V.Declaration.Member.Operator.Conversion.Explicit<G>
+			| V.Declaration.Member.Operator.Conversion.Explicit.Private<G>
+			| V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+			| V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+			| V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Conversion.Implicit<G>
+			| V.Declaration.Member.Operator.Conversion.Implicit.Private<G>
+			| V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+			| V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+			| V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>
+			| V.Declaration.Member.Operator.Conversion.Private<G>
+			| V.Declaration.Member.Operator.Conversion.Public<G>
+			| V.Declaration.Member.Operator.Conversion.Public.Internal<G>
+			| V.Declaration.Member.Operator.Conversion.Public.Restricted<G>
+			| V.Declaration.Member.Operator.Private<G>
+			| V.Declaration.Member.Operator.Public<G>
+			| V.Declaration.Member.Operator.Public.Internal<G>
+			| V.Declaration.Member.Operator.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Shift.Left<G>
+			| V.Declaration.Member.Operator.Shift.Left.Private<G>
+			| V.Declaration.Member.Operator.Shift.Left.Public<G>
+			| V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+			| V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Shift.Right<G>
+			| V.Declaration.Member.Operator.Shift.Right.Private<G>
+			| V.Declaration.Member.Operator.Shift.Right.Public<G>
+			| V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+			| V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Shift.RightUnsigned<G>
+			| V.Declaration.Member.Operator.Shift.RightUnsigned.Private<G>
+			| V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+			| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+			| V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Unary.BitwiseNot<G>
+			| V.Declaration.Member.Operator.Unary.BitwiseNot.Private<G>
+			| V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+			| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+			| V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Unary.Not<G>
+			| V.Declaration.Member.Operator.Unary.Not.Private<G>
+			| V.Declaration.Member.Operator.Unary.Not.Public<G>
+			| V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+			| V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Update.Decrement<G>
+			| V.Declaration.Member.Operator.Update.Decrement.Private<G>
+			| V.Declaration.Member.Operator.Update.Decrement.Public<G>
+			| V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+			| V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>
 			| V.Declaration.Member.Operator.Update.Increment<G>
+			| V.Declaration.Member.Operator.Update.Increment.Private<G>
+			| V.Declaration.Member.Operator.Update.Increment.Public<G>
+			| V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+			| V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>
 			| V.Declaration.Member.Property<G>
 			| V.Declaration.Member.Property.Definite<G>
 			| V.Declaration.Member.Property.Definite.Extern<G>
@@ -14132,7 +15923,7 @@ declare module './statement.ts' {
 			G extends GrammarMap,
 			K extends gate.Under<'statement.assert'> = 'statement.assert'
 		> extends assertions.Statement.Assert<G, K> {}
-		type Attribute<G extends GrammarMap> = gate.In<G, features.StandaloneAttributes, V.Attribute<G>>;
+		type Attribute<G extends GrammarMap> = gate.In<G, features.StandaloneAttributes, V.Attribute.Any<G>>;
 		interface Block<G extends GrammarMap, K extends gate.Under<'statement.block'> = 'statement.block'> {
 			readonly label?: gate.In<G, features.LoopLabels, loopLabels.Statement.Block<G, K>['label']>;
 			readonly trailingExpression?: gate.In<
@@ -15166,6 +16957,7 @@ declare module './map.ts' {
 		readonly 'argument.output': gate.In<G, features.ReferenceParameters, V.Argument.Output<G>>;
 		readonly 'argument.positional': gate.In<G, features.CsharpExpressions, V.Argument.Positional<G>>;
 		readonly attribute: V.Attribute<G>;
+		readonly 'attribute.list': gate.In<G, features.AttributeTargets, V.Attribute.List<G>>;
 		readonly clause: V.Clause<G>;
 		readonly 'clause.bounds': gate.In<G, features.BoundClauses, V.Clause.Bounds<G>>;
 		readonly 'clause.bounds.constructor': gate.In<G, features.CsharpTypes, V.Clause.Bounds.Constructor<G>>;
@@ -17272,80 +19064,400 @@ declare module './map.ts' {
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Arithmetic.Add<G>
 		>;
+		readonly 'declaration.member.operator.arithmetic.add.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Add.Private<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.add.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Add.Public<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.add.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Add.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.add.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Add.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.arithmetic.divide': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Arithmetic.Divide<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.divide.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Divide.Private<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.divide.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Divide.Public<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.divide.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Divide.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.divide.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Divide.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.arithmetic.modulo': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Arithmetic.Modulo<G>
 		>;
+		readonly 'declaration.member.operator.arithmetic.modulo.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Modulo.Private<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.modulo.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Modulo.Public<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.modulo.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.modulo.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Modulo.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.arithmetic.multiply': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Arithmetic.Multiply<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.multiply.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Multiply.Private<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.multiply.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Multiply.Public<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.multiply.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.multiply.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Multiply.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.arithmetic.subtract': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Arithmetic.Subtract<G>
 		>;
+		readonly 'declaration.member.operator.arithmetic.subtract.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Subtract.Private<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.subtract.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Arithmetic.Subtract.Public<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.subtract.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.arithmetic.subtract.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Arithmetic.Subtract.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.bitwise.and': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Bitwise.And<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.and.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Bitwise.And.Private<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.and.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Bitwise.And.Public<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.and.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Bitwise.And.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.and.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Bitwise.And.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.bitwise.or': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Bitwise.Or<G>
 		>;
+		readonly 'declaration.member.operator.bitwise.or.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Bitwise.Or.Private<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.or.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Bitwise.Or.Public<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.or.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Bitwise.Or.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.or.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Bitwise.Or.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.bitwise.xor': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Bitwise.Xor<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.xor.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Bitwise.Xor.Private<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.xor.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Bitwise.Xor.Public<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.xor.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Bitwise.Xor.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.bitwise.xor.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Bitwise.Xor.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.boolean.false': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Boolean.False<G>
 		>;
+		readonly 'declaration.member.operator.boolean.false.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Boolean.False.Private<G>
+		>;
+		readonly 'declaration.member.operator.boolean.false.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Boolean.False.Public<G>
+		>;
+		readonly 'declaration.member.operator.boolean.false.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Boolean.False.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.boolean.false.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Boolean.False.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.boolean.true': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Boolean.True<G>
+		>;
+		readonly 'declaration.member.operator.boolean.true.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Boolean.True.Private<G>
+		>;
+		readonly 'declaration.member.operator.boolean.true.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Boolean.True.Public<G>
+		>;
+		readonly 'declaration.member.operator.boolean.true.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Boolean.True.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.boolean.true.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Boolean.True.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.comparison.equal': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Comparison.Equal<G>
 		>;
+		readonly 'declaration.member.operator.comparison.equal.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.Equal.Private<G>
+		>;
+		readonly 'declaration.member.operator.comparison.equal.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.Equal.Public<G>
+		>;
+		readonly 'declaration.member.operator.comparison.equal.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Comparison.Equal.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.comparison.equal.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Comparison.Equal.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.comparison.greater': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Comparison.Greater<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.Greater.Private<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.Greater.Public<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Comparison.Greater.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Comparison.Greater.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.comparison.greater_equal': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Comparison.GreaterEqual<G>
 		>;
+		readonly 'declaration.member.operator.comparison.greater_equal.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.GreaterEqual.Private<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater_equal.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.GreaterEqual.Public<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater_equal.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.comparison.greater_equal.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Comparison.GreaterEqual.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.comparison.less': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Comparison.Less<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.Less.Private<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.Less.Public<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Comparison.Less.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Comparison.Less.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.comparison.less_equal': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Comparison.LessEqual<G>
 		>;
+		readonly 'declaration.member.operator.comparison.less_equal.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.LessEqual.Private<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less_equal.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.LessEqual.Public<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less_equal.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Comparison.LessEqual.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.comparison.less_equal.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Comparison.LessEqual.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.comparison.not_equal': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Comparison.NotEqual<G>
+		>;
+		readonly 'declaration.member.operator.comparison.not_equal.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.NotEqual.Private<G>
+		>;
+		readonly 'declaration.member.operator.comparison.not_equal.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Comparison.NotEqual.Public<G>
+		>;
+		readonly 'declaration.member.operator.comparison.not_equal.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Comparison.NotEqual.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.comparison.not_equal.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Comparison.NotEqual.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.conversion': gate.In<
 			G,
@@ -17357,45 +19469,265 @@ declare module './map.ts' {
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Conversion.Explicit<G>
 		>;
+		readonly 'declaration.member.operator.conversion.explicit.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Conversion.Explicit.Private<G>
+		>;
+		readonly 'declaration.member.operator.conversion.explicit.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Conversion.Explicit.Public<G>
+		>;
+		readonly 'declaration.member.operator.conversion.explicit.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Conversion.Explicit.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.conversion.explicit.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Conversion.Explicit.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.conversion.implicit': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Conversion.Implicit<G>
+		>;
+		readonly 'declaration.member.operator.conversion.implicit.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Conversion.Implicit.Private<G>
+		>;
+		readonly 'declaration.member.operator.conversion.implicit.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Conversion.Implicit.Public<G>
+		>;
+		readonly 'declaration.member.operator.conversion.implicit.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Conversion.Implicit.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.conversion.implicit.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Conversion.Implicit.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.operator.conversion.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Conversion.Private<G>
+		>;
+		readonly 'declaration.member.operator.conversion.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Conversion.Public<G>
+		>;
+		readonly 'declaration.member.operator.conversion.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Conversion.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.conversion.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Conversion.Public.Restricted<G>
+		>;
+		readonly 'declaration.member.operator.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Private<G>
+		>;
+		readonly 'declaration.member.operator.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Public<G>
+		>;
+		readonly 'declaration.member.operator.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.shift.left': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Shift.Left<G>
 		>;
+		readonly 'declaration.member.operator.shift.left.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Shift.Left.Private<G>
+		>;
+		readonly 'declaration.member.operator.shift.left.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Shift.Left.Public<G>
+		>;
+		readonly 'declaration.member.operator.shift.left.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Shift.Left.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.shift.left.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Shift.Left.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.shift.right': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Shift.Right<G>
+		>;
+		readonly 'declaration.member.operator.shift.right.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Shift.Right.Private<G>
+		>;
+		readonly 'declaration.member.operator.shift.right.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Shift.Right.Public<G>
+		>;
+		readonly 'declaration.member.operator.shift.right.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Shift.Right.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.shift.right.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Shift.Right.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.shift.right_unsigned': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Shift.RightUnsigned<G>
 		>;
+		readonly 'declaration.member.operator.shift.right_unsigned.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Shift.RightUnsigned.Private<G>
+		>;
+		readonly 'declaration.member.operator.shift.right_unsigned.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Shift.RightUnsigned.Public<G>
+		>;
+		readonly 'declaration.member.operator.shift.right_unsigned.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.shift.right_unsigned.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Shift.RightUnsigned.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.unary.bitwise_not': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Unary.BitwiseNot<G>
+		>;
+		readonly 'declaration.member.operator.unary.bitwise_not.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Unary.BitwiseNot.Private<G>
+		>;
+		readonly 'declaration.member.operator.unary.bitwise_not.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Unary.BitwiseNot.Public<G>
+		>;
+		readonly 'declaration.member.operator.unary.bitwise_not.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.unary.bitwise_not.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Unary.BitwiseNot.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.operator.unary.not': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Unary.Not<G>
 		>;
+		readonly 'declaration.member.operator.unary.not.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Unary.Not.Private<G>
+		>;
+		readonly 'declaration.member.operator.unary.not.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Unary.Not.Public<G>
+		>;
+		readonly 'declaration.member.operator.unary.not.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Unary.Not.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.unary.not.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Unary.Not.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.update.decrement': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Update.Decrement<G>
 		>;
+		readonly 'declaration.member.operator.update.decrement.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Update.Decrement.Private<G>
+		>;
+		readonly 'declaration.member.operator.update.decrement.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Update.Decrement.Public<G>
+		>;
+		readonly 'declaration.member.operator.update.decrement.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Update.Decrement.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.update.decrement.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Update.Decrement.Public.Restricted<G>
+		>;
 		readonly 'declaration.member.operator.update.increment': gate.In<
 			G,
 			features.OperatorOverloading,
 			V.Declaration.Member.Operator.Update.Increment<G>
+		>;
+		readonly 'declaration.member.operator.update.increment.private': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Update.Increment.Private<G>
+		>;
+		readonly 'declaration.member.operator.update.increment.public': gate.In<
+			G,
+			features.CsharpDeclarations,
+			V.Declaration.Member.Operator.Update.Increment.Public<G>
+		>;
+		readonly 'declaration.member.operator.update.increment.public.internal': gate.In<
+			G,
+			features.CsharpDeclarations & features.InternalVisibility,
+			V.Declaration.Member.Operator.Update.Increment.Public.Internal<G>
+		>;
+		readonly 'declaration.member.operator.update.increment.public.restricted': gate.In<
+			G,
+			features.CsharpDeclarations & features.ScopedVisibility,
+			V.Declaration.Member.Operator.Update.Increment.Public.Restricted<G>
 		>;
 		readonly 'declaration.member.property': gate.In<G, features.AutoAccessors, V.Declaration.Member.Property<G>>;
 		readonly 'declaration.member.property.definite': gate.In<
@@ -19691,6 +22023,7 @@ declare module './map.ts' {
 declare module './utils.ts' {
 	interface ModifierFeatures {
 		readonly attribute: { readonly inner: features.RustDeclarations };
+		readonly 'attribute.list': { readonly inner: features.RustDeclarations };
 		readonly 'clause.bounds.reference_type': { readonly nullable: object };
 		readonly 'clause.catch': { readonly final: features.JavaStatements; readonly group: object };
 		readonly 'clause.comprehension.for': { readonly async: features.AsyncContexts };
@@ -23516,6 +25849,7 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23524,6 +25858,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.add.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.add.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.add.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.add.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23532,6 +25903,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.divide.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.divide.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.divide.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.divide.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23540,6 +25948,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.modulo.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.modulo.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.modulo.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.modulo.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23548,6 +25993,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.multiply.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.multiply.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.multiply.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.multiply.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23556,6 +26038,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.subtract.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.subtract.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.subtract.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.arithmetic.subtract.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23564,6 +26083,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.and.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.and.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.and.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.and.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23572,6 +26128,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.or.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.or.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.or.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.or.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23580,6 +26173,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.xor.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.xor.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.xor.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.bitwise.xor.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23588,6 +26218,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.false.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.false.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.false.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.false.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23596,6 +26263,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.true.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.true.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.true.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.boolean.true.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23604,6 +26308,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.equal.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.equal.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.equal.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.equal.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23612,6 +26353,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23620,6 +26398,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater_equal.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater_equal.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater_equal.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.greater_equal.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23628,6 +26443,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23636,6 +26488,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less_equal.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less_equal.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less_equal.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.less_equal.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23644,6 +26533,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.not_equal.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.not_equal.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.not_equal.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.comparison.not_equal.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23652,6 +26578,7 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23660,6 +26587,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.explicit.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.explicit.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.explicit.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.explicit.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23668,6 +26632,115 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.implicit.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.implicit.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.implicit.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.implicit.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.conversion.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23676,6 +26749,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.left.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.left.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.left.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.left.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23684,6 +26794,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23692,6 +26839,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right_unsigned.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right_unsigned.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right_unsigned.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.shift.right_unsigned.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23700,6 +26884,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.bitwise_not.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.bitwise_not.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.bitwise_not.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.bitwise_not.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23708,6 +26929,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.not.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.not.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.not.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.unary.not.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23716,6 +26974,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.decrement.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.decrement.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.decrement.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.decrement.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -23724,6 +27019,43 @@ declare module './utils.ts' {
 			readonly checked: features.CheckedArithmetic;
 			readonly final: features.CsharpDeclarations;
 			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.increment.private': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.increment.public': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.increment.public.internal': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
+			readonly unsafe: features.CsharpDeclarations;
+			readonly virtual: features.CsharpDeclarations;
+		};
+		readonly 'declaration.member.operator.update.increment.public.restricted': {
+			readonly abstract: features.CsharpDeclarations;
+			readonly checked: features.CheckedArithmetic;
+			readonly final: features.CsharpDeclarations;
+			readonly override: features.CsharpDeclarations;
+			readonly static: features.CsharpDeclarations;
 			readonly unsafe: features.CsharpDeclarations;
 			readonly virtual: features.CsharpDeclarations;
 		};
@@ -24617,6 +27949,7 @@ declare module './utils.ts' {
 			readonly reflective: features.OpenModules;
 		};
 		readonly 'declaration.parameter': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24624,6 +27957,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.constant': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24631,6 +27965,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24638,6 +27973,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.private': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24645,6 +27981,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.private.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24652,6 +27989,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24659,6 +27997,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.protected.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24666,6 +28005,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.public': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24673,6 +28013,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.public.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24680,6 +28021,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.public.restricted': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24687,6 +28029,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24694,6 +28037,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.private': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24701,6 +28045,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.private.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24708,6 +28053,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24715,6 +28061,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.protected.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24722,6 +28069,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.public': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24729,6 +28077,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.public.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24736,6 +28085,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input.variable.public.restricted': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24743,6 +28093,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24750,6 +28101,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.private': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24757,6 +28109,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.private.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24764,6 +28117,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24771,6 +28125,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.protected.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24778,6 +28133,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.public': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24785,6 +28141,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.public.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24792,6 +28149,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.input_output.public.restricted': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24799,6 +28157,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24806,6 +28165,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.private': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24813,6 +28173,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.private.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24820,6 +28181,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24827,6 +28189,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.protected.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24834,6 +28197,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.public': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24841,6 +28205,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.public.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24848,6 +28213,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.output.public.restricted': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24855,6 +28221,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.private': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24862,6 +28229,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.private.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24869,6 +28237,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.protected': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24876,6 +28245,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.protected.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24883,6 +28253,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.public': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24890,6 +28261,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.public.internal': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24897,6 +28269,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.public.restricted': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24904,6 +28277,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.receiver': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24912,6 +28286,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.variadic': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;
@@ -24919,6 +28294,7 @@ declare module './utils.ts' {
 			readonly scoped: features.CsharpDeclarations;
 		};
 		readonly 'declaration.parameter.variadic.constant': {
+			readonly extension: features.CsharpDeclarations;
 			readonly mutable: features.RustDeclarations;
 			readonly optional: features.OptionalMembers;
 			readonly override: features.TypeScriptDeclarations;

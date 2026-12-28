@@ -970,8 +970,7 @@ impl Route {
     /// holder's record keeps in a bit, or a count slot, which it keeps in a
     /// word. Either way the keyword has no cell of its own, and no query
     /// yields it. A flag's keyword holds its flag's sides, kept by the
-    /// flag's site (`Presence::Flag`); a count slot's keeps none. A bitflag
-    /// slot is not a presence slot.
+    /// flag's site (`Presence::Flag`); a count slot's keeps none.
     #[must_use]
     pub fn is_presence(self, presences: &[Option<Presence>]) -> bool {
         self.presence(presences).is_some()

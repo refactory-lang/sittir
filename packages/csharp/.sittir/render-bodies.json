@@ -162,23 +162,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
-		},
-		{
-			"kind": "seam",
-			"field": "operator_before"
-		},
-		{
-			"kind": "text",
-			"text": "and"
-		},
-		{
-			"kind": "seam",
-			"field": "operator_after"
-		},
-		{
-			"kind": "slot",
-			"name": "right",
+			"name": "patterns",
 			"join": {
 				"previous": false,
 				"next": true,
@@ -688,10 +672,10 @@
 			"field": "attribute_argument_list_after"
 		}
 	],
-	"attribute_list": [
+	"attribute_list_plain": [
 		{
 			"kind": "seam",
-			"field": "attribute_list_before"
+			"field": "attribute_list_plain_before"
 		},
 		{
 			"kind": "text",
@@ -700,42 +684,6 @@
 		{
 			"kind": "seam",
 			"field": "lbrack_after"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "target",
-					"body": [
-						{
-							"kind": "if",
-							"arms": [
-								{
-									"test": "target",
-									"body": [
-										{
-											"kind": "slot",
-											"name": "target"
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "seam",
-							"field": "colon_before"
-						},
-						{
-							"kind": "text",
-							"text": ":"
-						},
-						{
-							"kind": "seam",
-							"field": "colon_after"
-						}
-					]
-				}
-			]
 		},
 		{
 			"kind": "slot",
@@ -765,7 +713,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "attribute_list_after"
+			"field": "attribute_list_plain_after"
 		}
 	],
 	"await_expression": [
@@ -960,7 +908,7 @@
 	"calling_convention": [
 		{
 			"kind": "slot",
-			"name": "calling_convention_arm"
+			"name": "convention"
 		}
 	],
 	"calling_convention_arm": [
@@ -3553,74 +3501,6 @@
 			"field": "generic_name_after"
 		}
 	],
-	"global_attribute": [
-		{
-			"kind": "seam",
-			"field": "global_attribute_before"
-		},
-		{
-			"kind": "text",
-			"text": "["
-		},
-		{
-			"kind": "seam",
-			"field": "lbrack_after"
-		},
-		{
-			"kind": "seam",
-			"field": "target_before"
-		},
-		{
-			"kind": "slot",
-			"name": "target"
-		},
-		{
-			"kind": "seam",
-			"field": "target_after"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_before"
-		},
-		{
-			"kind": "text",
-			"text": ":"
-		},
-		{
-			"kind": "seam",
-			"field": "colon_after"
-		},
-		{
-			"kind": "slot",
-			"name": "attributes"
-		},
-		{
-			"kind": "if",
-			"arms": [
-				{
-					"test": "trailing_comma",
-					"body": [
-						{
-							"kind": "slot",
-							"name": "trailing_comma"
-						}
-					]
-				}
-			]
-		},
-		{
-			"kind": "seam",
-			"field": "rbrack_before"
-		},
-		{
-			"kind": "text",
-			"text": "]"
-		},
-		{
-			"kind": "seam",
-			"field": "global_attribute_after"
-		}
-	],
 	"global_statement": [
 		{
 			"kind": "slot",
@@ -4465,6 +4345,19 @@
 			"name": "braces"
 		}
 	],
+	"interpolation_end_quote": [
+		{
+			"kind": "text",
+			"text": "\"\"\""
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "quotes"
+		}
+	],
 	"interpolation_open_brace": [
 		{
 			"kind": "text",
@@ -4476,6 +4369,12 @@
 		{
 			"kind": "slot",
 			"name": "braces"
+		}
+	],
+	"interpolation_quote": [
+		{
+			"kind": "slot",
+			"name": "content"
 		}
 	],
 	"interpolation_raw_start": [
@@ -4499,6 +4398,19 @@
 					]
 				}
 			]
+		}
+	],
+	"interpolation_start_quote": [
+		{
+			"kind": "text",
+			"text": "\"\"\""
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
+			"kind": "slot",
+			"name": "quotes"
 		}
 	],
 	"interpolation_verbatim_start": [
@@ -4548,36 +4460,6 @@
 		},
 		{
 			"kind": "slot",
-			"name": "right"
-		},
-		{
-			"kind": "seam",
-			"field": "is_expression_after"
-		}
-	],
-	"is_pattern_expression": [
-		{
-			"kind": "seam",
-			"field": "is_pattern_expression_before"
-		},
-		{
-			"kind": "slot",
-			"name": "left"
-		},
-		{
-			"kind": "seam",
-			"field": "is_keyword_before"
-		},
-		{
-			"kind": "text",
-			"text": "is"
-		},
-		{
-			"kind": "seam",
-			"field": "is_keyword_after"
-		},
-		{
-			"kind": "slot",
 			"name": "right",
 			"join": {
 				"previous": false,
@@ -4587,7 +4469,7 @@
 		},
 		{
 			"kind": "seam",
-			"field": "is_pattern_expression_after"
+			"field": "is_expression_after"
 		}
 	],
 	"join_clause": [
@@ -4898,6 +4780,82 @@
 		{
 			"kind": "seam",
 			"field": "let_clause_after"
+		}
+	],
+	"list_attribute": [
+		{
+			"kind": "seam",
+			"field": "list_attribute_before"
+		},
+		{
+			"kind": "text",
+			"text": "["
+		},
+		{
+			"kind": "seam",
+			"field": "lbrack_after"
+		},
+		{
+			"kind": "seam",
+			"field": "target_before"
+		},
+		{
+			"kind": "slot",
+			"name": "target"
+		},
+		{
+			"kind": "seam",
+			"field": "target_after"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_before"
+		},
+		{
+			"kind": "text",
+			"text": ":"
+		},
+		{
+			"kind": "seam",
+			"field": "colon_after"
+		},
+		{
+			"kind": "slot",
+			"name": "attributes"
+		},
+		{
+			"kind": "if",
+			"arms": [
+				{
+					"test": "trailing_comma",
+					"body": [
+						{
+							"kind": "seam",
+							"field": "trailing_comma_before"
+						},
+						{
+							"kind": "slot",
+							"name": "trailing_comma"
+						},
+						{
+							"kind": "seam",
+							"field": "trailing_comma_after"
+						}
+					]
+				}
+			]
+		},
+		{
+			"kind": "seam",
+			"field": "rbrack_before"
+		},
+		{
+			"kind": "text",
+			"text": "]"
+		},
+		{
+			"kind": "seam",
+			"field": "list_attribute_after"
 		}
 	],
 	"list_pattern": [
@@ -5865,23 +5823,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "left"
-		},
-		{
-			"kind": "seam",
-			"field": "operator_before"
-		},
-		{
-			"kind": "text",
-			"text": "or"
-		},
-		{
-			"kind": "seam",
-			"field": "operator_after"
-		},
-		{
-			"kind": "slot",
-			"name": "right",
+			"name": "patterns",
 			"join": {
 				"previous": false,
 				"next": true,
@@ -5961,19 +5903,19 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "this",
+					"test": "extension",
 					"body": [
 						{
 							"kind": "seam",
-							"field": "this_before"
+							"field": "extension_before"
 						},
 						{
 							"kind": "slot",
-							"name": "this"
+							"name": "extension"
 						},
 						{
 							"kind": "seam",
-							"field": "this_after"
+							"field": "extension_after"
 						}
 					]
 				}
@@ -9284,11 +9226,11 @@
 			"kind": "if",
 			"arms": [
 				{
-					"test": "subpattern_arm",
+					"test": "label",
 					"body": [
 						{
 							"kind": "slot",
-							"name": "subpattern_arm"
+							"name": "label"
 						}
 					]
 				}

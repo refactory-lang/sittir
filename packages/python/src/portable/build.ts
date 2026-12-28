@@ -10907,11 +10907,14 @@ type pattern_expression_call_construct$Slots = {
 	readonly type: pattern_expression_call_construct$196_type$Item;
 };
 type pattern_expression_collection_list$203$Slots = {
-	readonly elements: pattern_expression_collection_list$203_elements$item$Item;
+	readonly elements:
+		| pattern_expression_collection_list$203_elements$item$Item
+		| pattern_expression_collection_list$203_elements$kind$Item;
 };
 type pattern_expression_collection_list$203_321$Slots = {
 	readonly elements:
 		| pattern_expression_collection_list$203_elements$item$Item
+		| pattern_expression_collection_list$203_elements$kind$Item
 		| pattern_expression_collection_list$321_elements$item$Item;
 };
 type pattern_expression_collection_list$321$Slots = {
@@ -10923,11 +10926,14 @@ type pattern_expression_collection_map$Slots = {
 		| pattern_expression_collection_map$193_elements$last$Item;
 };
 type pattern_expression_collection_tuple$202$Slots = {
-	readonly elements: pattern_expression_collection_tuple$202_elements$item$Item;
+	readonly elements:
+		| pattern_expression_collection_tuple$202_elements$item$Item
+		| pattern_expression_collection_tuple$202_elements$kind$Item;
 };
 type pattern_expression_collection_tuple$202_322$Slots = {
 	readonly elements:
 		| pattern_expression_collection_tuple$202_elements$item$Item
+		| pattern_expression_collection_tuple$202_elements$kind$Item
 		| pattern_expression_collection_tuple$322_elements$item$Item;
 };
 type pattern_expression_collection_tuple$322$Slots = {
@@ -74126,6 +74132,76 @@ const pattern_expression_collection_list$203_elements$item = (
 			return unbuilt('pattern.expression.collection.list.elements', value);
 	}
 };
+type pattern_expression_collection_list$203_elements$kind$Item =
+	| _I50
+	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
+const pattern_expression_collection_list$203_elements$kind = (
+	value: pattern_expression_collection_list$203_321$Slots['elements']
+): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+		return b.identifier(value).$type;
+	}
+	if (typeof value === 'bigint') {
+		return undefined;
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (typeof value === 'boolean') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'member':
+		case 'expression.member':
+			return 224;
+		case 'subscript':
+		case 'expression.subscript':
+			return 225;
+		case 'identifier':
+			return 1;
+		case 'spread':
+		case 'pattern.element.spread':
+			return 206;
+		case 'list':
+		case 'pattern.expression.collection.list':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
+		case 'tuple':
+		case 'pattern.expression.collection.tuple':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
+		case 'parenthesized':
+		case 'pattern.expression.parenthesized':
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
+		default:
+			return undefined;
+	}
+};
 type pattern_expression_collection_list$321_elements$item$Item =
 	| _I51
 	| PythonMap['narrowings']['pattern.expression.collection.list']['elements']['pattern.element.spread'];
@@ -74430,6 +74506,76 @@ const pattern_expression_collection_tuple$202_elements$item = (
 			return unbuilt('pattern.expression.collection.tuple.elements', value);
 	}
 };
+type pattern_expression_collection_tuple$202_elements$kind$Item =
+	| _I50
+	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
+const pattern_expression_collection_tuple$202_elements$kind = (
+	value: pattern_expression_collection_tuple$202_322$Slots['elements']
+): number | undefined => {
+	if (typeof value === 'string') {
+		if (/^(?:(?:[_\p{XID_Start}][_\p{XID_Continue}]*))$/u.test(value)) return b.identifier(value).$type;
+		return b.identifier(value).$type;
+	}
+	if (typeof value === 'bigint') {
+		return undefined;
+	}
+	if (typeof value === 'number') {
+		return undefined;
+	}
+	if (typeof value === 'boolean') {
+		return undefined;
+	}
+	if (isNode(value)) return value.$type;
+	if (value === null || typeof value !== 'object') return undefined;
+	switch (value.$path) {
+		case 'member':
+		case 'expression.member':
+			return 224;
+		case 'subscript':
+		case 'expression.subscript':
+			return 225;
+		case 'identifier':
+			return 1;
+		case 'spread':
+		case 'pattern.element.spread':
+			return 206;
+		case 'list':
+		case 'pattern.expression.collection.list':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
+		case 'tuple':
+		case 'pattern.expression.collection.tuple':
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
+		case 'parenthesized':
+		case 'pattern.expression.parenthesized':
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
+		default:
+			return undefined;
+	}
+};
 type pattern_expression_collection_tuple$322_elements$item$Item =
 	| _I51
 	| PythonMap['narrowings']['pattern.expression.collection.tuple']['elements']['pattern.element.spread'];
@@ -74714,13 +74860,37 @@ const pattern_expression_collection_tuple_bare$221_elements$kind = (
 			return 206;
 		case 'list':
 		case 'pattern.expression.collection.list':
-			return 203;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
-			return 202;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return 334;
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
 		default:
 			return undefined;
 	}
@@ -75179,13 +75349,37 @@ const pattern_expression_parenthesized$334_pattern$kind = (
 			return 1;
 		case 'list':
 		case 'pattern.expression.collection.list':
-			return 203;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_list$203_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 203;
+			return undefined;
 		case 'tuple':
 		case 'pattern.expression.collection.tuple':
-			return 202;
+			if (
+				(value.elements ?? []).every((item) =>
+					[1, 201, 202, 203, 206, 224, 225, 334].includes(
+						pattern_expression_collection_tuple$202_elements$kind(item) ?? -1
+					)
+				)
+			)
+				return 202;
+			return undefined;
 		case 'parenthesized':
 		case 'pattern.expression.parenthesized':
-			return 334;
+			if (
+				(value.pattern === undefined ||
+					[1, 202, 203, 224, 225, 334].includes(
+						pattern_expression_parenthesized$334_pattern$kind(value.pattern) ?? -1
+					)) &&
+				value.pattern !== undefined
+			)
+				return 334;
+			return undefined;
 		default:
 			return undefined;
 	}
