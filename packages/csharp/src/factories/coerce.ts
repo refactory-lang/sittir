@@ -3993,20 +3993,6 @@ function _resolve49(v: unknown, where: string): any {
 			return F.place43(_number(v, where));
 		case 'boolean':
 			return F.place43(v ? TSKindId.TrueKeyword : TSKindId.FalseKeyword);
-		case 'string':
-			switch (v) {
-				case 'null':
-					return coerceToElementBindingExpression(v as never);
-			}
-			if (F._leafRe_buildIntegerLiteralArm1.test(v)) return coerceToElementBindingExpression(v as never);
-			if (F._leafRe_buildIntegerLiteralArm2.test(v)) return coerceToElementBindingExpression(v as never);
-			if (F._leafRe_buildIntegerLiteralArm3.test(v)) return coerceToElementBindingExpression(v as never);
-			if (_lexed_real_literal_arm1(v) !== undefined) return coerceToElementBindingExpression(v as never);
-			if (_lexed_real_literal_arm2(v) !== undefined) return coerceToElementBindingExpression(v as never);
-			if (_lexed_real_literal_arm3(v) !== undefined) return coerceToElementBindingExpression(v as never);
-			if (_lexed_real_literal_arm4(v) !== undefined) return coerceToElementBindingExpression(v as never);
-			if (_lexed_verbatim_string_literal(v) !== undefined) return coerceToElementBindingExpression(v as never);
-			break;
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {

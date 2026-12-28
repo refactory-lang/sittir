@@ -109,7 +109,7 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 		const ids = item.ids.length === 0 ? [] : [chosen(v, [[item.ids.map(refOf), [ret(placedBy(item.idsPlaced ? place : undefined, v))]]])];
 		const memberCall = (helper: CoerceHelper, spelling: string, member: KindRefInput) => call(id(helper), where, str(spelling), str('member' in member ? member.member : String(member.id)));
 		const fixed = item.fixed.map(({ text: spelling, becomes, refusedVerifying }) => {
-			const built = orLeave(becomes?.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : becomes === undefined ? undefined : textResult(becomes));
+			const built = orLeave(becomes === undefined || (becomes.result === 'refused' && becomes.member === undefined) ? undefined : becomes.result === 'refused' ? memberCall('_member', spelling, becomes.member!) : textResult(becomes));
 			return [[str(spelling)], [...(refusedVerifying === undefined ? [] : [t.expressionStatement(memberCall('_memberVerified', spelling, refusedVerifying))]), built]] as const;
 		});
 		const patterns = lexedRuns(item.patterns).flatMap((run, index): Statement[] => {

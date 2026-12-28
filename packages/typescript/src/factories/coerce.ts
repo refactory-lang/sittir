@@ -1714,23 +1714,23 @@ function _resolve21(v: unknown, where: string): any {
 		case 'string':
 			switch (v) {
 				case 'this':
-					return coerceToTypeAnnotation(v as never);
+					break;
 				case 'true':
-					return coerceToTypeAnnotation(v as never);
+					break;
 				case 'false':
-					return coerceToTypeAnnotation(v as never);
+					break;
 				case 'null':
-					return coerceToTypeAnnotation(v as never);
+					break;
 				case 'undefined':
-					return coerceToTypeAnnotation(v as never);
+					break;
 			}
-			if (_lexed_number_hex(v) !== undefined) return coerceToTypeAnnotation(v as never);
-			if (_lexed_number_float_point(v) !== undefined) return coerceToTypeAnnotation(v as never);
-			if (_lexed_number_float_leading_point(v) !== undefined) return coerceToTypeAnnotation(v as never);
-			if (_lexed_number_float_scientific(v) !== undefined) return coerceToTypeAnnotation(v as never);
-			if (F._leafRe_buildNumberDecimal.test(v)) return coerceToTypeAnnotation(v as never);
-			if (_lexed_number_binary(v) !== undefined) return coerceToTypeAnnotation(v as never);
-			if (_lexed_number_octal(v) !== undefined) return coerceToTypeAnnotation(v as never);
+			if (_lexed_number_hex(v) !== undefined) break;
+			if (_lexed_number_float_point(v) !== undefined) break;
+			if (_lexed_number_float_leading_point(v) !== undefined) break;
+			if (_lexed_number_float_scientific(v) !== undefined) break;
+			if (F._leafRe_buildNumberDecimal.test(v)) break;
+			if (_lexed_number_binary(v) !== undefined) break;
+			if (_lexed_number_octal(v) !== undefined) break;
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToTypeAnnotation(v as never);
 			break;
 		case 'object':
@@ -2255,13 +2255,13 @@ function _resolve33(v: unknown, where: string): any {
 			return F.place32(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			if (F._leafRe_buildTemplateChars.test(v)) return F.buildTemplateChars(v as never);
-			if (_lexed_number_hex(v) !== undefined) return coerceToTemplateSubstitution(v as never);
-			if (_lexed_number_float_point(v) !== undefined) return coerceToTemplateSubstitution(v as never);
-			if (_lexed_number_float_leading_point(v) !== undefined) return coerceToTemplateSubstitution(v as never);
-			if (_lexed_number_float_scientific(v) !== undefined) return coerceToTemplateSubstitution(v as never);
-			if (F._leafRe_buildNumberDecimal.test(v)) return coerceToTemplateSubstitution(v as never);
-			if (_lexed_number_binary(v) !== undefined) return coerceToTemplateSubstitution(v as never);
-			if (_lexed_number_octal(v) !== undefined) return coerceToTemplateSubstitution(v as never);
+			if (_lexed_number_hex(v) !== undefined) break;
+			if (_lexed_number_float_point(v) !== undefined) break;
+			if (_lexed_number_float_leading_point(v) !== undefined) break;
+			if (_lexed_number_float_scientific(v) !== undefined) break;
+			if (F._leafRe_buildNumberDecimal.test(v)) break;
+			if (_lexed_number_binary(v) !== undefined) break;
+			if (_lexed_number_octal(v) !== undefined) break;
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToTemplateSubstitution(v as never);
 			break;
 		case 'object':
@@ -3232,13 +3232,13 @@ function _resolve45(v: unknown, where: string): any {
 			return F.place46(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			if (F._leafRe_buildTemplateChars.test(v)) return F.buildTemplateChars(v as never);
-			if (_lexed_number_hex(v) !== undefined) return coerceToTemplateType(v as never);
-			if (_lexed_number_float_point(v) !== undefined) return coerceToTemplateType(v as never);
-			if (_lexed_number_float_leading_point(v) !== undefined) return coerceToTemplateType(v as never);
-			if (_lexed_number_float_scientific(v) !== undefined) return coerceToTemplateType(v as never);
-			if (F._leafRe_buildNumberDecimal.test(v)) return coerceToTemplateType(v as never);
-			if (_lexed_number_binary(v) !== undefined) return coerceToTemplateType(v as never);
-			if (_lexed_number_octal(v) !== undefined) return coerceToTemplateType(v as never);
+			if (_lexed_number_hex(v) !== undefined) break;
+			if (_lexed_number_float_point(v) !== undefined) break;
+			if (_lexed_number_float_leading_point(v) !== undefined) break;
+			if (_lexed_number_float_scientific(v) !== undefined) break;
+			if (F._leafRe_buildNumberDecimal.test(v)) break;
+			if (_lexed_number_binary(v) !== undefined) break;
+			if (_lexed_number_octal(v) !== undefined) break;
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToTemplateType(v as never);
 			break;
 		case 'object':
@@ -4050,7 +4050,6 @@ function _resolve_enum_body_element(v: unknown, where: string): any {
 		case 'boolean':
 			return F.placeEnumBodyElement(v ? TSKindId.True : TSKindId.False);
 		case 'string':
-			if (F._leafRe_buildUnescapedDoubleStringFragment.test(v)) return coerceToEnumBodyElementName(v as never);
 			if (_lexed_number_hex(v) !== undefined) return coerceToEnumBodyElementName(v as never);
 			if (_lexed_number_float_point(v) !== undefined) return coerceToEnumBodyElementName(v as never);
 			if (_lexed_number_float_leading_point(v) !== undefined) return coerceToEnumBodyElementName(v as never);

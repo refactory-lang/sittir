@@ -1611,28 +1611,6 @@ function _resolve_decorator(v: unknown, where: string): any {
 		case 'boolean':
 			return F.placeDecorator(v ? TSKindId.True : TSKindId.False);
 		case 'string':
-			switch (v) {
-				case '...':
-					return coerceToDecoratorExpression(v as never);
-				case 'True':
-					return coerceToDecoratorExpression(v as never);
-				case 'False':
-					return coerceToDecoratorExpression(v as never);
-				case 'None':
-					return coerceToDecoratorExpression(v as never);
-			}
-			if (_lexed_integer_hex_long(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_hex_plain(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_octal_long(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_octal_plain(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_binary_long(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_binary_plain(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_decimal_long(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_integer_decimal_imaginary(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (F._leafRe_buildIntegerDecimalPlain.test(v)) return coerceToDecoratorExpression(v as never);
-			if (_lexed_float_point(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_float_leading_point(v) !== undefined) return coerceToDecoratorExpression(v as never);
-			if (_lexed_float_scientific(v) !== undefined) return coerceToDecoratorExpression(v as never);
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToDecoratorPlain(v as never);
 			break;
 		case 'object':

@@ -369,9 +369,6 @@ function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place3(v);
 	switch (typeof v) {
-		case 'string':
-			if (F._leafRe_buildRawStringLiteralContent.test(v)) return coerceToRawStringLiteral(v as never);
-			break;
 		case 'object':
 			if (Array.isArray(v)) break;
 			if ('$type' in v) {
@@ -1643,32 +1640,18 @@ function _resolve11(v: unknown, where: string): any {
 			return F.place26(v ? TSKindId.True : TSKindId.False);
 		case 'string':
 			switch (v) {
-				case ';':
-					return coerceToBlock(v as never);
 				case 'nil':
-					return coerceToBlock(v as never);
+					break;
 				case 'true':
-					return coerceToBlock(v as never);
+					break;
 				case 'false':
-					return coerceToBlock(v as never);
+					break;
 				case 'iota':
-					return coerceToBlock(v as never);
+					break;
 				case 'fallthrough':
-					return coerceToBlock(v as never);
+					break;
 			}
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToBlock(v as never);
-			if (F._leafRe_buildIntLiteralDecimal.test(v)) return coerceToBlock(v as never);
-			if (_lexed_int_literal_binary(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_int_literal_octal_prefixed(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_int_literal_hex(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_float_literal_point(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_float_literal_leading_point(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_float_literal_scientific(v) !== undefined) return coerceToBlock(v as never);
-			if (F._leafRe_buildFloatLiteralHex.test(v)) return coerceToBlock(v as never);
-			if (_lexed_imaginary_literal_float_point(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_imaginary_literal_float_leading_point(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_imaginary_literal_float_scientific(v) !== undefined) return coerceToBlock(v as never);
-			if (_lexed_rune_literal_escaped_simple(v) !== undefined) return coerceToBlock(v as never);
 			break;
 		case 'object':
 			if (Array.isArray(v)) break;

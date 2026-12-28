@@ -229,16 +229,14 @@ function _resolve_statement(v: unknown, where: string): any {
 				case ';':
 					return TSKindId.EmptyStatement;
 				case 'self':
-					return coerceToExpressionStatement(v as never);
-				case '()':
-					return coerceToExpressionStatement(v as never);
+					break;
 			}
-			if (_lexed_float_literal(v) !== undefined) return coerceToExpressionStatement(v as never);
-			if (_lexed_integer_literal_decimal(v) !== undefined) return coerceToExpressionStatement(v as never);
-			if (_lexed_integer_literal_hex(v) !== undefined) return coerceToExpressionStatement(v as never);
-			if (_lexed_integer_literal_binary(v) !== undefined) return coerceToExpressionStatement(v as never);
-			if (_lexed_integer_literal_octal(v) !== undefined) return coerceToExpressionStatement(v as never);
-			if (F._leafRe_buildCharLiteralEmpty.test(v)) return coerceToExpressionStatement(v as never);
+			if (_lexed_float_literal(v) !== undefined) break;
+			if (_lexed_integer_literal_decimal(v) !== undefined) break;
+			if (_lexed_integer_literal_hex(v) !== undefined) break;
+			if (_lexed_integer_literal_binary(v) !== undefined) break;
+			if (_lexed_integer_literal_octal(v) !== undefined) break;
+			if (F._leafRe_buildCharLiteralEmpty.test(v)) break;
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToExpressionStatement(v as never);
 			break;
 		case 'object':
@@ -1502,12 +1500,6 @@ function _resolve6(v: unknown, where: string): any {
 			}
 			break;
 		case 'string':
-			switch (v) {
-				case '!':
-					return coerceToOrderedFieldDeclarationList(v as never);
-				case '()':
-					return coerceToOrderedFieldDeclarationList(v as never);
-			}
 			if (F._leafRe_buildIdentifier.test(v)) return coerceToOrderedFieldDeclarationList(v as never);
 			break;
 		case 'object':
