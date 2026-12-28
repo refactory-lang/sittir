@@ -708,7 +708,10 @@ export class Arena {
 
 	#sweep(chunks: readonly number[]): void {
 		for (const chunk of chunks) {
-			for (const text of this.#poolTexts[chunk] ?? []) if (this.#pool.get(text) !== undefined && chunkOf(this.#pool.get(text)!, this.format) === chunk) this.#pool.delete(text);
+			for (const text of this.#poolTexts[chunk] ?? []) {
+				const at = this.#pool.get(text);
+				if (at !== undefined && chunkOf(at, this.format) === chunk) this.#pool.delete(text);
+			}
 			this.#poolTexts[chunk] = undefined;
 			this.#words.forget(chunk);
 			this.#bytes.forget(chunk);
@@ -1575,10 +1578,11 @@ export class Arena {
 		if (counted === undefined) return;
 		const byte = counted.counts[counted.index]!;
 		if ((byte & this.format.countOwned) === 0) return;
-		const read = readOfLink(this.#roots.get(at));
-		this.#roots.delete(at);
+		const start = this.#roots.get(at);
+		if (start !== undefined) this.#roots.delete(at);
 		counted.counts[counted.index] = byte & ~this.format.countOwned;
 		this.#dropCount(counted, at, this.format.held.record);
+		const read = readOfLink(start);
 		if (read === undefined) return;
 		this.#errors.delete(read[0]);
 		this.drop(read[0], this.format.held.side);

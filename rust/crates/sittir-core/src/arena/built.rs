@@ -88,7 +88,7 @@ impl<G: RecordGrammar> Engine<G> {
         limit: u32,
         depth: Option<u32>,
     ) -> Result<crate::query::NamedBatch, String> {
-        use crate::query::{NamedBatch, NamedCoordinate, NamedItem, NamedLeaf};
+        use crate::query::{NamedBatch, NamedCoordinate, NamedItem, NamedLeaf, NamedRecord};
         let built = self.written().built();
         built.readable().map_err(|e| e.to_string())?;
         let tree = self.records_of(&built, read, from.name())?;
@@ -105,9 +105,11 @@ impl<G: RecordGrammar> Engine<G> {
                 crate::engine::Descendant::Node(kid) => {
                     let name = named(kid.index)?;
                     routes.node(kid.index, name).map_err(|e| e.to_string())?;
+                    let kind = ctx.stamped_kind(kid.grammar, kid.display);
                     Ok(match super::cell::site_text_ref(&*built, name).map_err(|e| e.to_string())? {
                         Some(text) => NamedItem::Leaf(NamedLeaf { name, text_ref: text.0 }),
-                        None => NamedItem::Node(NamedCoordinate { name, span: kid.span(), kind: ctx.stamped_kind(kid.grammar, kid.display) }),
+                        None if name.site().is_none() => NamedItem::Record(NamedRecord { name, kind }),
+                        None => NamedItem::Node(NamedCoordinate { name, span: kid.span(), kind }),
                     })
                 }
                 crate::engine::Descendant::Unit(kind) => {

@@ -350,7 +350,7 @@ The entries of an object-storage batch. Each node is read by its coordinate and 
 
 ### `packages/common/src/query.ts::recordEntries`
 
-The entries of an arena batch, each node made through `Arena.named`. A record's node takes the link of the record that holds it, with the word and item of its own cell; a leaf, named by its holder and site, takes its holder's link. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it.
+The entries of an arena batch. A node with a record of its own (`NamedRecord`) is made by its address (`Arena.node`) and takes the link of the record that holds it, with the word and item of its own cell; a leaf, named by its holder and site, is made through `Arena.named` and takes its holder's link. A leaf named by its `TextRef` (`NamedLeaf`) takes its kind from it. An entry keeps the address of its record, not the item the batch gave, so the batch's own objects die young.
 
 ### `packages/common/src/query.ts::routeLinks`
 
@@ -942,6 +942,10 @@ The vocabulary path an `ofType` argument names: a portable kind's `$path`, or a 
 ### `packages/common/src/query.ts::NamedLeaf`
 
 How the native query names a leaf it found whose holder's cell names a read's `TextRef`: its holder and site, as any name past a call (`$node`, `$site`), and the address of that `TextRef` (`$textRef`) in place of a span and a kind. The `TextRef` gives the leaf's kind and text (`Arena.textRefFields`), so neither its query entry (`entriesOf`) nor its text looks up its holder; only the position of a leaf inside a comment is found through its holder's read (`Arena.leafSpan`). A sited unit, which names no `TextRef`, still crosses as a coordinate.
+
+### `packages/common/src/query.ts::NamedRecord`
+
+How the native query names a node it found that has a record of its own: the record's address (`$node`) and the kind the node is stamped with (`$type`), which a filter by kind reads before the node is made. Its span stays out: the handle reads it from the record, and a batch with two numbers for each node takes a third less text to cross and to read than one with four.
 
 ### `packages/common/src/language.ts::kindOf`
 

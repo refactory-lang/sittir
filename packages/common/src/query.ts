@@ -50,8 +50,14 @@ export interface NamedLeaf {
 	readonly $textRef: number;
 }
 
+export interface NamedRecord {
+	readonly $node: number;
+	readonly $site?: undefined;
+	readonly $type: number;
+}
+
 export interface DescendantBatch extends BatchRoutes {
-	readonly items: readonly (NodeCoordinate | NamedLeaf | number)[];
+	readonly items: readonly (NodeCoordinate | NamedLeaf | NamedRecord | number)[];
 	readonly resume: readonly number[] | null;
 	readonly origin: NodeAddress;
 }
@@ -561,10 +567,11 @@ function recordEntries({ items, prefixes, routes }: DescendantBatch, { arena, li
 	return items.map((item, index) => {
 		if (typeof item === 'number') return entryOfItem(item);
 		const route = routes[index]!;
-		const named = item as Parameters<Arena['named']>[0];
-		const address = { $node: named.$node, $site: named.$site };
-		const kind = '$textRef' in named ? arena.textRefFields(named.$textRef).kind : named.$type;
+		const named = item as Parameters<Arena['named']>[0] | NamedRecord;
+		const { $node: node, $site: site } = named;
+		const address = { $node: node, $site: site };
 		if (named.$site !== undefined) {
+			const kind = '$textRef' in named ? arena.textRefFields(named.$textRef).kind : named.$type;
 			const link = linkOf(route);
 			return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link), tree, hooks.wrap)) };
 		}
@@ -572,7 +579,7 @@ function recordEntries({ items, prefixes, routes }: DescendantBatch, { arena, li
 		const link = linkOf(prefixes[from]!);
 		const word = prefixes[from + 2]!;
 		const place = prefixes[from + 3]!;
-		return { kind, address, node: undefined, hydrate: () => inTreeEngine(tree, () => hydrateWith(arena.named(named, link, word, place), tree, hooks.wrap)) };
+		return { kind: named.$type, address, node: undefined, hydrate: () => inTreeEngine(tree, () => arena.node(node, link, word, place)) };
 	});
 }
 

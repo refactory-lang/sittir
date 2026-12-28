@@ -153,9 +153,21 @@ pub struct NamedBatch {
 #[derive(serde::Serialize, Debug, Clone, Copy, PartialEq, Eq)]
 #[serde(untagged)]
 pub enum NamedItem {
-    Node(NamedCoordinate),
+    Record(NamedRecord),
     Leaf(NamedLeaf),
+    Node(NamedCoordinate),
     Unit(crate::types::KindId),
+}
+
+/// A node a walk found that has a record of its own, as it crosses where its
+/// records outlive its tree: `{ $node, $type }`. Its span is read from that
+/// record, by the handle that asks for it.
+#[derive(serde::Serialize, Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NamedRecord {
+    #[serde(flatten)]
+    pub name: crate::types::NodeId,
+    #[serde(rename = "$type")]
+    pub kind: crate::types::KindId,
 }
 
 /// A leaf a walk found whose holder's cell names a read's `TextRef`, as it
@@ -169,8 +181,8 @@ pub struct NamedLeaf {
     pub text_ref: u32,
 }
 
-/// A node a walk found, as it crosses where its records outlive its tree:
-/// `{ $node, $row?, $span, $type }`.
+/// A node with no record of its own, as it crosses where its records outlive
+/// its tree: `{ $node, $site?, $span, $type }`, `$site` the cell that names it.
 #[derive(serde::Serialize, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NamedCoordinate {
     #[serde(flatten)]
@@ -838,7 +850,9 @@ mod tests {
     }
 
     #[test]
-    fn a_leaf_crosses_by_its_name_and_its_text_ref() {
+    fn a_node_with_a_record_crosses_by_its_name_and_its_kind_and_a_leaf_by_its_text_ref() {
+        let record = NamedItem::Record(NamedRecord { name: crate::types::NodeId::record(5), kind: crate::types::KindId(7) });
+        assert_eq!(serde_json::to_string(&record).unwrap(), r#"{"$node":5,"$type":7}"#);
         let leaf = NamedItem::Leaf(NamedLeaf { name: crate::types::NodeId::leaf(5, 2, 3), text_ref: 77 });
         assert_eq!(serde_json::to_string(&leaf).unwrap(), r#"{"$node":5,"$site":[2,3],"$textRef":77}"#);
     }

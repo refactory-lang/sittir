@@ -44,6 +44,7 @@ fn check<N: RecordCells>(arena: &dyn ArenaRead, batch: &NamedBatch, start: Addre
     assert_eq!(batch.routes.len(), batch.items.len(), "a route for each item of {source:?}");
     for (item, &route) in batch.items.iter().zip(&batch.routes) {
         let name = match item {
+            NamedItem::Record(record) => record.name,
             NamedItem::Node(node) => node.name,
             NamedItem::Leaf(leaf) => leaf.name,
             NamedItem::Unit(_) => {
@@ -69,7 +70,7 @@ fn walked<G: RecordGrammar + EngineGrammar, N: RecordCells>(engine: &Engine<G>, 
         entries += counted.0;
         items += counted.1;
         records.extend(batch.items.iter().filter_map(|item| match item {
-            NamedItem::Node(node) if node.name.site().is_none() => Some(node.name),
+            NamedItem::Record(record) => Some(record.name),
             _ => None,
         }));
         from = batch.origin;
