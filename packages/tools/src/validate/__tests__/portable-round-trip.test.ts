@@ -3,6 +3,7 @@ import { loadCorpusEntries } from '../common.ts';
 import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
+	go: 0,
 	java: 0,
 	python: 6,
 	rust: 0,
@@ -10,6 +11,7 @@ const CARRIED_CEILING = {
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
+	go: [],
 	java: [],
 	python: [
 		'float_scientific scalar',
@@ -21,6 +23,7 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 };
 
 const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
+	go: 2,
 	java: 32,
 	python: 3,
 	rust: 2,
