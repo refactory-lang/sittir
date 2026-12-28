@@ -45,7 +45,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly unchecked: Overlay.Routes<Builders>['checkedStatement$unchecked'];
 	};
 	readonly forStatement: Builders['forStatement$seated'];
-	readonly yieldStatement: Builders['yieldStatement$seated'];
 	readonly usingStatement$usingVariableDeclaration: <
 		const V extends OmitEach<ArgsOf<Builders['buildUsingStatement']>[0], 'content'> &
 			ConfigObject<ArgsOf<Builders['buildUsingVariableDeclaration']>[0]>
@@ -75,22 +74,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildForeachStatement']>;
 	readonly foreachStatement: Builders['buildForeachStatement'] & {
 		readonly initializerArm: Overlay.Routes<Builders>['foreachStatement$initializerArm'];
-	};
-	readonly gotoStatement$case: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildGotoStatement']>] &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>>
-	) => ReturnType<Builders['buildGotoStatement']>;
-	readonly gotoStatement$default: <
-		const V extends FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>
-	>(
-		...value: [value?: V, options?: OptionsArg<Builders['buildGotoStatement']>] &
-			RefuseUndeclared<V, FormValue<OmitEach<ArgsOf<Builders['buildGotoStatement']>[0], 'operator'>, 'expression'>>
-	) => ReturnType<Builders['buildGotoStatement']>;
-	readonly gotoStatement: Builders['buildGotoStatement'] & {
-		readonly case: Overlay.Routes<Builders>['gotoStatement$case'];
-		readonly default: Overlay.Routes<Builders>['gotoStatement$default'];
 	};
 	readonly localFunctionStatement: Builders['localFunctionStatement$seated'];
 	readonly usingDirective$alias: <
@@ -353,7 +336,6 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly constructorDeclaration: Builders['constructorDeclaration$seated'];
 	readonly destructorDeclaration: Builders['destructorDeclaration$seated'];
 	readonly methodDeclaration: Builders['methodDeclaration$seated'];
-	readonly eventDeclaration: Builders['eventDeclaration$seated'];
 	readonly accessorDeclaration: Builders['accessorDeclaration$seated'];
 	readonly indexerDeclaration: Builders['indexerDeclaration$seated'];
 	readonly propertyDeclaration$arm: <
@@ -1990,7 +1972,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly base: Overlay.Routes<Builders>['elementAccessExpression$base'];
 		readonly this: Overlay.Routes<Builders>['elementAccessExpression$this'];
 	};
-	readonly interpolatedStringExpression: Builders['interpolatedStringExpression$seated'];
 	readonly memberAccessExpression$base: <
 		const V extends OmitEach<ConfigObject<ArgsOf<Builders['buildMemberAccessExpression']>[0]>, 'expression'>
 	>(
@@ -2171,52 +2152,46 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly arm3: Overlay.Routes<Builders>['characterLiteral$arm3'];
 		readonly arm4: Overlay.Routes<Builders>['characterLiteral$arm4'];
 	};
-	readonly preprocLineArm1$arm1: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-			integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm1']>;
-		}
+	readonly preprocLineArm1$decimal: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+			ConfigObject<ArgsOf<Builders['buildIntegerLiteralDecimal']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-					integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm1']>;
-				}
+				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+					ConfigObject<ArgsOf<Builders['buildIntegerLiteralDecimal']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildPreprocLineArm1']>
 	) => ReturnType<Builders['buildPreprocLineArm1']>;
-	readonly preprocLineArm1$arm2: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-			integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm2']>;
-		}
+	readonly preprocLineArm1$hex: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+			ConfigObject<ArgsOf<Builders['buildIntegerLiteralHex']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-					integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm2']>;
-				}
+				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+					ConfigObject<ArgsOf<Builders['buildIntegerLiteralHex']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildPreprocLineArm1']>
 	) => ReturnType<Builders['buildPreprocLineArm1']>;
-	readonly preprocLineArm1$arm3: <
-		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-			integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm3']>;
-		}
+	readonly preprocLineArm1$binary: <
+		const V extends OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+			ConfigObject<ArgsOf<Builders['buildIntegerLiteralBinary']>[0]>
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
-				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> & {
-					integerLiteral: ArgsOf<Builders['buildIntegerLiteralArm3']>;
-				}
+				OmitEach<ArgsOf<Builders['buildPreprocLineArm1']>[0], 'integerLiteral'> &
+					ConfigObject<ArgsOf<Builders['buildIntegerLiteralBinary']>[0]>
 			>,
 		options?: OptionsArg<Builders['buildPreprocLineArm1']>
 	) => ReturnType<Builders['buildPreprocLineArm1']>;
 	readonly preprocLineArm1: {
-		readonly arm1: Overlay.Routes<Builders>['preprocLineArm1$arm1'];
-		readonly arm2: Overlay.Routes<Builders>['preprocLineArm1$arm2'];
-		readonly arm3: Overlay.Routes<Builders>['preprocLineArm1$arm3'];
+		readonly decimal: Overlay.Routes<Builders>['preprocLineArm1$decimal'];
+		readonly hex: Overlay.Routes<Builders>['preprocLineArm1$hex'];
+		readonly binary: Overlay.Routes<Builders>['preprocLineArm1$binary'];
 	};
 	readonly preprocLine$default: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'>, 'preprocIfText2'>
@@ -2256,44 +2231,44 @@ export interface Routes<Builders extends AnyBuilders> {
 			>,
 		options?: OptionsArg<Builders['buildPreprocLine']>
 	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1$arm1: <
+	readonly preprocLine$arm1$decimal: <
 		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm1']>;
+			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$decimal']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm1']>;
+					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$decimal']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildPreprocLine']>
 	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1$arm2: <
+	readonly preprocLine$arm1$hex: <
 		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm2']>;
+			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$hex']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm2']>;
+					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$hex']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildPreprocLine']>
 	) => ReturnType<Builders['buildPreprocLine']>;
-	readonly preprocLine$arm1$arm3: <
+	readonly preprocLine$arm1$binary: <
 		const V extends OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm3']>;
+			content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$binary']>;
 		}
 	>(
 		config: V &
 			RefuseUndeclared<
 				V,
 				OmitEach<ArgsOf<Builders['buildPreprocLine']>[0], 'content'> & {
-					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$arm3']>;
+					content: ArgsOf<Overlay.Routes<Builders>['preprocLineArm1$binary']>;
 				}
 			>,
 		options?: OptionsArg<Builders['buildPreprocLine']>
@@ -2302,9 +2277,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly default: Overlay.Routes<Builders>['preprocLine$default'];
 		readonly hidden: Overlay.Routes<Builders>['preprocLine$hidden'];
 		readonly arm1: Overlay.Routes<Builders>['preprocLine$arm1'] & {
-			readonly arm1: Overlay.Routes<Builders>['preprocLine$arm1$arm1'];
-			readonly arm2: Overlay.Routes<Builders>['preprocLine$arm1$arm2'];
-			readonly arm3: Overlay.Routes<Builders>['preprocLine$arm1$arm3'];
+			readonly decimal: Overlay.Routes<Builders>['preprocLine$arm1$decimal'];
+			readonly hex: Overlay.Routes<Builders>['preprocLine$arm1$hex'];
+			readonly binary: Overlay.Routes<Builders>['preprocLine$arm1$binary'];
 		};
 		readonly arm2: Overlay.Routes<Builders>['preprocLine$arm2'];
 	};
@@ -2379,8 +2354,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		};
 		readonly arm2: Overlay.Routes<Builders>['preprocPragma$arm2'];
 	};
-	readonly realLiteralArm1: Builders['realLiteralArm1$seated'];
-	readonly realLiteralArm2: Builders['realLiteralArm2$seated'];
 	readonly ordering$ascending: <
 		const V extends FormValue<OmitEach<ArgsOf<Builders['buildOrdering']>[0], 'direction'>, 'expression'>
 	>(
@@ -2405,6 +2378,8 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly typeParameterConstraintDefault: Builders['buildTypeParameterConstraintDefault'] & {
 		readonly constructorConstraint: Overlay.Routes<Builders>['typeParameterConstraintDefault$constructorConstraint'];
 	};
+	readonly realLiteralPoint: Builders['realLiteralPoint$seated'];
+	readonly realLiteralLeadingPoint: Builders['realLiteralLeadingPoint$seated'];
 	readonly enumDeclaration: {
 		readonly withBody: Builders['buildEnumDeclarationWithBody'];
 		readonly withoutBody: Builders['buildEnumDeclarationWithoutBody'];
@@ -2430,7 +2405,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly delegate: Builders['buildDelegateDeclaration'];
 		readonly field: Builders['buildFieldDeclaration'];
 		readonly method: Overlay.Routes<Builders>['methodDeclaration'];
-		readonly event: Overlay.Routes<Builders>['eventDeclaration'];
+		readonly event: Builders['buildEventDeclaration'];
 		readonly eventField: Builders['buildEventFieldDeclaration'];
 		readonly record: Overlay.Routes<Builders>['recordDeclaration'];
 		readonly constructor: Overlay.Routes<Builders>['constructorDeclaration'];
@@ -2448,9 +2423,18 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly unbound: Builders['buildTypeArgumentListUnbound'];
 		readonly bound: Builders['buildTypeArgumentListBound'];
 	};
+	readonly yieldStatement: {
+		readonly return: Builders['buildYieldStatementReturn'];
+		readonly break: typeof F.buildYieldStatementBreak;
+	};
 	readonly switchStatement: {
 		readonly parenthesized: Builders['buildSwitchStatementParenthesized'];
 		readonly tuple: Builders['buildSwitchStatementTuple'];
+	};
+	readonly gotoStatement: Builders['buildGotoStatementLabel'] & {
+		readonly label: Builders['buildGotoStatementLabel'];
+		readonly case: Builders['buildGotoStatementCase'];
+		readonly default: typeof F.buildGotoStatementDefault;
 	};
 	readonly globalStatement$block: Seat<ArgsOf<Builders['buildBlock']>, ReturnType<typeof F.buildGlobalStatement>>;
 	readonly globalStatement$break: (
@@ -2492,15 +2476,6 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Builders['buildLockStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
-	readonly globalStatement$yield: Seat<
-		ArgsOf<Overlay.Routes<Builders>['yieldStatement']>,
-		ReturnType<typeof F.buildGlobalStatement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.YieldStatement, 'expression'>
-	>;
 	readonly globalStatement$throw: Seat<
 		ArgsOf<Builders['buildThrowStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>,
@@ -2524,7 +2499,7 @@ export interface Routes<Builders extends AnyBuilders> {
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$goto: Seat<
-		ArgsOf<Builders['buildGotoStatement']>,
+		ArgsOf<Overlay.Routes<Builders>['gotoStatement']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement$labeled: Seat<
@@ -2556,6 +2531,10 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['checkedStatement$unchecked']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
+	readonly globalStatement$yield$return: Seat<
+		ArgsOf<Builders['buildYieldStatementReturn']>,
+		ReturnType<typeof F.buildGlobalStatement>
+	>;
 	readonly globalStatement$switch$parenthesized: Seat<
 		ArgsOf<Builders['buildSwitchStatementParenthesized']>,
 		ReturnType<typeof F.buildGlobalStatement>
@@ -2572,12 +2551,12 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['foreachStatement$initializerArm']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
-	readonly globalStatement$goto$case: Seat<
-		ArgsOf<Overlay.Routes<Builders>['gotoStatement$case']>,
+	readonly globalStatement$goto$label: Seat<
+		ArgsOf<Builders['buildGotoStatementLabel']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
-	readonly globalStatement$goto$default: Seat<
-		ArgsOf<Overlay.Routes<Builders>['gotoStatement$default']>,
+	readonly globalStatement$goto$case: Seat<
+		ArgsOf<Builders['buildGotoStatementCase']>,
 		ReturnType<typeof F.buildGlobalStatement>
 	>;
 	readonly globalStatement: Builders['buildGlobalStatement'] & {
@@ -2595,7 +2574,9 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly for: Overlay.Routes<Builders>['globalStatement$for'];
 		readonly return: Overlay.Routes<Builders>['globalStatement$return'];
 		readonly lock: Overlay.Routes<Builders>['globalStatement$lock'];
-		readonly yield: Overlay.Routes<Builders>['globalStatement$yield'];
+		readonly yield: {
+			readonly return: Overlay.Routes<Builders>['globalStatement$yield$return'];
+		};
 		readonly switch: {
 			readonly parenthesized: Overlay.Routes<Builders>['globalStatement$switch$parenthesized'];
 			readonly tuple: Overlay.Routes<Builders>['globalStatement$switch$tuple'];
@@ -2610,8 +2591,8 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly initializerArm: Overlay.Routes<Builders>['globalStatement$foreach$initializerArm'];
 		};
 		readonly goto: Overlay.Routes<Builders>['globalStatement$goto'] & {
+			readonly label: Overlay.Routes<Builders>['globalStatement$goto$label'];
 			readonly case: Overlay.Routes<Builders>['globalStatement$goto$case'];
-			readonly default: Overlay.Routes<Builders>['globalStatement$goto$default'];
 		};
 		readonly labeled: Overlay.Routes<Builders>['globalStatement$labeled'];
 		readonly if: Overlay.Routes<Builders>['globalStatement$if'];
@@ -2635,16 +2616,21 @@ export interface Routes<Builders extends AnyBuilders> {
 		readonly list: Overlay.Routes<Builders>['listPattern'];
 		readonly type: Builders['buildTypePattern'];
 	};
-	readonly integerLiteral: typeof F.buildIntegerLiteralArm1 & {
-		readonly arm1: typeof F.buildIntegerLiteralArm1;
-		readonly arm2: typeof F.buildIntegerLiteralArm2;
-		readonly arm3: typeof F.buildIntegerLiteralArm3;
+	readonly interpolatedStringExpression: Builders['buildInterpolatedStringExpressionRegular'] & {
+		readonly regular: Builders['buildInterpolatedStringExpressionRegular'];
+		readonly verbatim: Builders['buildInterpolatedStringExpressionVerbatim'];
+		readonly raw: Builders['buildInterpolatedStringExpressionRaw'];
 	};
-	readonly realLiteral: Builders['buildRealLiteralArm4'] & {
-		readonly arm1: Overlay.Routes<Builders>['realLiteralArm1'];
-		readonly arm2: Overlay.Routes<Builders>['realLiteralArm2'];
-		readonly arm3: Builders['buildRealLiteralArm3'];
-		readonly arm4: Builders['buildRealLiteralArm4'];
+	readonly integerLiteral: Builders['buildIntegerLiteralDecimal'] & {
+		readonly decimal: Builders['buildIntegerLiteralDecimal'];
+		readonly hex: Builders['buildIntegerLiteralHex'];
+		readonly binary: Builders['buildIntegerLiteralBinary'];
+	};
+	readonly realLiteral: Overlay.Routes<Builders>['realLiteralPoint'] & {
+		readonly point: Overlay.Routes<Builders>['realLiteralPoint'];
+		readonly leadingPoint: Overlay.Routes<Builders>['realLiteralLeadingPoint'];
+		readonly scientific: Builders['buildRealLiteralScientific'];
+		readonly suffixed: Builders['buildRealLiteralSuffixed'];
 	};
 	readonly escapeSequence: typeof F.buildEscapeSequenceArm1 & {
 		readonly arm1: typeof F.buildEscapeSequenceArm1;
@@ -2764,11 +2750,6 @@ export const forStatement$initializer = <
 	};
 };
 
-export const yieldStatement$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
 export const usingStatement$usingVariableDeclaration =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
@@ -2798,36 +2779,6 @@ export const foreachStatement$initializerArm =
 		}
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
-
-export const gotoStatement$case =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
-
-export const gotoStatement$default =
-	<PF extends (...args: never[]) => unknown>(
-		parent: PF,
-		kind: number,
-		pins: Readonly<Record<string, unknown>>,
-		loose: boolean
-	) =>
-	(value?: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
-		_s<ReturnType<PF>>(parent)(
-			loose && isFormConfig(value, 'expression', kind, pins)
-				? { ...formConfig(value, kind, pins), operator: pins.operator }
-				: { expression: value, operator: pins.operator },
-			options
-		);
 
 export const localFunctionStatement$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
@@ -3108,11 +3059,6 @@ export const destructorDeclaration$branch =
 		_s<R>(parent)(...args);
 
 export const methodDeclaration$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const eventDeclaration$branch =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
 	(...args: readonly unknown[]): R =>
 		_s<R>(parent)(...args);
@@ -4482,11 +4428,6 @@ export const elementAccessExpression$this =
 				: { subscript: formArgument(args, held, _c(child)), expression: pins.expression }
 		);
 
-export const interpolatedStringExpression$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
 export const memberAccessExpression$base =
 	<PF extends (...args: never[]) => unknown>(parent: PF, kind: number, pins: Readonly<Record<string, unknown>>) =>
 	(config: unknown, options?: OptionsArg<PF>): ReturnType<PF> =>
@@ -4631,34 +4572,49 @@ export const characterLiteral$arm4 =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const preprocLineArm1$arm1 =
+export const preprocLineArm1$decimal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
-		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & { integerLiteral: ArgsOf<CF> },
+		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> => {
-		const { integerLiteral: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'content' || key === 'suffix') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 	};
 
-export const preprocLineArm1$arm2 =
+export const preprocLineArm1$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
-		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & { integerLiteral: ArgsOf<CF> },
+		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> => {
-		const { integerLiteral: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'radixPrefix' || key === 'content' || key === 'suffix') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 	};
 
-export const preprocLineArm1$arm3 =
+export const preprocLineArm1$binary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(
-		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & { integerLiteral: ArgsOf<CF> },
+		config: OmitEach<ArgsOf<PF>[0], 'integerLiteral'> & ConfigObject<ArgsOf<CF>[0]>,
 		options?: OptionsArg<PF>
 	): ReturnType<PF> => {
-		const { integerLiteral: seated, ...rest } = config;
-		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(...seated) } as never, options as never);
+		const rest: Record<string, unknown> = {};
+		const inner: Record<string, unknown> = {};
+		for (const [key, value] of Object.entries(_o(config))) {
+			if (key === 'radixPrefix' || key === 'content' || key === 'suffix') inner[key] = value;
+			else rest[key] = value;
+		}
+		return _s<ReturnType<PF>>(parent)({ ...rest, integerLiteral: _c(child)(inner) } as never, options as never);
 	};
 
 export const preprocLine$default =
@@ -4729,21 +4685,21 @@ export const preprocLine$arm2 =
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(inner) } as never, options as never);
 	};
 
-export const preprocLine$arm1$arm1 =
+export const preprocLine$arm1$decimal =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
-export const preprocLine$arm1$arm2 =
+export const preprocLine$arm1$hex =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
-export const preprocLine$arm1$arm3 =
+export const preprocLine$arm1$binary =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config: OmitEach<ArgsOf<PF>[0], 'content'> & { content: ArgsOf<CF> }, options?: OptionsArg<PF>): ReturnType<PF> => {
 		const { content: seated, ...rest } = config;
@@ -4822,16 +4778,6 @@ export const preprocPragma$arm1$restore =
 		return _s<ReturnType<PF>>(parent)({ ...rest, content: _c(child)(...seated) } as never, options as never);
 	};
 
-export const realLiteralArm1$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
-export const realLiteralArm2$branch =
-	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
-	(...args: readonly unknown[]): R =>
-		_s<R>(parent)(...args);
-
 export const ordering$ascending =
 	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(
 		parent: PF,
@@ -4866,6 +4812,16 @@ export const typeParameterConstraintDefault$constructorConstraint =
 	<PF extends (value: never) => unknown>(parent: PF, value: ArgsOf<PF>[0]) =>
 	(options?: OptionsArg<PF>): ReturnType<PF> =>
 		_s<ReturnType<PF>>(parent)(value as never, options as never);
+
+export const realLiteralPoint$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
+
+export const realLiteralLeadingPoint$branch =
+	<PF extends (...args: never[]) => unknown, R = ReturnType<PF>>(parent: PF) =>
+	(...args: readonly unknown[]): R =>
+		_s<R>(parent)(...args);
 
 export const globalStatement$block =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
@@ -4918,11 +4874,6 @@ export const globalStatement$return =
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
 export const globalStatement$lock =
-	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
-	(...args: ArgsOf<CF>): ReturnType<PF> =>
-		_p<ReturnType<PF>>(parent)(_c(child)(...args));
-
-export const globalStatement$yield =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
@@ -4997,6 +4948,11 @@ export const globalStatement$checked$unchecked =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
+export const globalStatement$yield$return =
+	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
+	(...args: ArgsOf<CF>): ReturnType<PF> =>
+		_p<ReturnType<PF>>(parent)(_c(child)(...args));
+
 export const globalStatement$switch$parenthesized =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
@@ -5017,12 +4973,12 @@ export const globalStatement$foreach$initializerArm =
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const globalStatement$goto$case =
+export const globalStatement$goto$label =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));
 
-export const globalStatement$goto$default =
+export const globalStatement$goto$case =
 	<PF extends (value: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(...args: ArgsOf<CF>): ReturnType<PF> =>
 		_p<ReturnType<PF>>(parent)(_c(child)(...args));

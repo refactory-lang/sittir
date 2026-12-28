@@ -1004,46 +1004,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between event_declaration, variable_declarator on ';' resolved by AddConflict (upstream-declared)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "event_declaration",
-          "variable_declarator"
-        ]
-      },
-      "step": "upstream-declared",
-      "sourceChains": [
-        [
-          "event_declaration"
-        ],
-        [
-          "variable_declarator"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "_class_declaration_initializer",
-          "'{'",
-          "'event'",
-          "type",
-          "_identifier"
-        ],
-        "lookahead": "';'",
-        "interpretations": [
-          "variable_declarator",
-          "event_declaration"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
     "message": "conflict between explicit_interface_specifier, qualified_name on 'alias' resolved by AddConflict (upstream-declared)",
     "canProceed": true,
     "details": {
@@ -1067,7 +1027,7 @@
         "symbolSequence": [
           "_class_declaration_initializer",
           "'{'",
-          "'implicit'",
+          "type",
           "_name",
           "'.'"
         ],
@@ -2153,45 +2113,6 @@
     "code": "conflict-resolution",
     "severity": "info",
     "grammar": "c_sharp",
-    "message": "conflict between primary_constructor_base_type, type on '(' resolved by AddConflict (default)",
-    "canProceed": true,
-    "details": {
-      "resolution": {
-        "kind": "AddConflict",
-        "symbols": [
-          "primary_constructor_base_type",
-          "type"
-        ]
-      },
-      "step": "default",
-      "sourceChains": [
-        [
-          "primary_constructor_base_type"
-        ],
-        [
-          "type"
-        ]
-      ],
-      "conflict": {
-        "symbolSequence": [
-          "'class'",
-          "_identifier",
-          "':'",
-          "_name"
-        ],
-        "lookahead": "'('",
-        "interpretations": [
-          "primary_constructor_base_type",
-          "type"
-        ]
-      }
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "conflict-resolution",
-    "severity": "info",
-    "grammar": "c_sharp",
     "message": "conflict between recursive_pattern on 'when' resolved by AddConflict (default)",
     "canProceed": true,
     "details": {
@@ -3172,6 +3093,20 @@
     "code": "conflict-unnecessary-upstream",
     "severity": "info",
     "grammar": "c_sharp",
+    "message": "upstream declares the conflict event_declaration, variable_declarator, which the reshaped grammar never reports",
+    "canProceed": true,
+    "details": {
+      "symbols": [
+        "event_declaration",
+        "variable_declarator"
+      ]
+    }
+  },
+  {
+    "scope": "grammar",
+    "code": "conflict-unnecessary-upstream",
+    "severity": "info",
+    "grammar": "c_sharp",
     "message": "upstream declares the conflict base_list, which the reshaped grammar never reports",
     "canProceed": true,
     "details": {
@@ -3665,20 +3600,6 @@
     "code": "unclassifiable-shape",
     "severity": "error",
     "grammar": "c_sharp",
-    "ownerKind": "interpolated_string_expression",
-    "message": "[collect-slots] kind 'interpolated_string_expression': member rule:interpolated_string_expression:root is not a leaf or a choice of leaves (choice-with-structured-arms: choice[3]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
-    "canProceed": false,
-    "details": {
-      "bucket": "choice-with-structured-arms",
-      "shape": "choice[3]",
-      "ruleId": "rule:interpolated_string_expression:root"
-    }
-  },
-  {
-    "scope": "grammar",
-    "code": "unclassifiable-shape",
-    "severity": "error",
-    "grammar": "c_sharp",
     "ownerKind": "lambda_expression",
     "message": "[collect-slots] kind 'lambda_expression': member rule:lambda_expression:members.0/members.1 is not a leaf or a choice of leaves (choice-with-structured-arms: choice[2]). Resolve with rule(name, body) in edits: naming the structured arm as its own rule",
     "canProceed": false,
@@ -3730,5 +3651,59 @@
     "canProceed": false,
     "scope": "grammar",
     "grammar": "c_sharp"
+  },
+  {
+    "scope": "grammar",
+    "grammar": "csharp",
+    "code": "accessor-class-clash",
+    "severity": "warning",
+    "canProceed": true,
+    "message": "accessor 'name' holds single (extern_alias_directive, attribute, namespace_declaration, file_scoped_namespace_declaration, class_declaration, struct_declaration, enum_member_declaration, interface_declaration, delegate_declaration, record_declaration, type_parameter, constructor_declaration, destructor_declaration, method_declaration, event_declaration, property_declaration, explicit_interface_specifier, parameter, parameter_array, argument, using_variable_declarator, alias_qualified_name, qualified_name, tuple_element, catch_declaration, local_function_statement, from_clause, join_clause, member_access_expression, member_binding_expression, declaration_expression, attribute_argument_arm, anonymous_object_member_declarator_arm, enum_declaration_with_body, enum_declaration_without_body, using_directive_alias); choice (accessor_declaration); rename the choice side, or name the slot for what it holds",
+    "details": {
+      "name": "name",
+      "classes": {
+        "single": [
+          "extern_alias_directive",
+          "attribute",
+          "namespace_declaration",
+          "file_scoped_namespace_declaration",
+          "class_declaration",
+          "struct_declaration",
+          "enum_member_declaration",
+          "interface_declaration",
+          "delegate_declaration",
+          "record_declaration",
+          "type_parameter",
+          "constructor_declaration",
+          "destructor_declaration",
+          "method_declaration",
+          "event_declaration",
+          "property_declaration",
+          "explicit_interface_specifier",
+          "parameter",
+          "parameter_array",
+          "argument",
+          "using_variable_declarator",
+          "alias_qualified_name",
+          "qualified_name",
+          "tuple_element",
+          "catch_declaration",
+          "local_function_statement",
+          "from_clause",
+          "join_clause",
+          "member_access_expression",
+          "member_binding_expression",
+          "declaration_expression",
+          "attribute_argument_arm",
+          "anonymous_object_member_declarator_arm",
+          "enum_declaration_with_body",
+          "enum_declaration_without_body",
+          "using_directive_alias"
+        ],
+        "choice": [
+          "accessor_declaration"
+        ]
+      }
+    }
   }
 ]

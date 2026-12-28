@@ -768,31 +768,66 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "REPEAT",
-            "content": {
+          "type": "SEQ",
+          "members": [
+            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "type_parameter_list"
+                  "type": "FIELD",
+                  "name": "type_parameters",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "type_parameter_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "parameter_list"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "parameters",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "parameter_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "base_list"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "base_list",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "base_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
                 }
               ]
             }
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
+          ]
         },
         {
           "type": "REPEAT",
@@ -879,31 +914,66 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "REPEAT",
-            "content": {
+          "type": "SEQ",
+          "members": [
+            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "type_parameter_list"
+                  "type": "FIELD",
+                  "name": "type_parameters",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "type_parameter_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "parameter_list"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "parameters",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "parameter_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "base_list"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "base_list",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "base_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
                 }
               ]
             }
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
+          ]
         },
         {
           "type": "REPEAT",
@@ -1331,27 +1401,47 @@
           }
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "REPEAT",
-            "content": {
+          "type": "SEQ",
+          "members": [
+            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "type_parameter_list"
+                  "type": "FIELD",
+                  "name": "type_parameters",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "type_parameter_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "parameter_list"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "parameters",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "parameter_list"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
                 }
               ]
             }
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
+          ]
         },
         {
           "type": "CHOICE",
@@ -2052,31 +2142,51 @@
           ]
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "REPEAT1",
-            "content": {
+          "type": "SEQ",
+          "members": [
+            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "explicit_interface_specifier"
+                  "type": "FIELD",
+                  "name": "explicit_interface_specifier",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "explicit_interface_specifier"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_kw_operator"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "STRING",
+              "value": "operator"
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "checked",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_kw_checked"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "_kw_checked"
+                  "type": "BLANK"
                 }
               ]
             }
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
+          ]
         },
         {
           "type": "FIELD",
@@ -2633,29 +2743,15 @@
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "accessors",
-              "content": {
-                "type": "SYMBOL",
-                "name": "accessor_list"
-              },
-              "annotations": {
-                "variantOf": "event_declaration",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "STRING",
-              "value": ";",
-              "annotations": {
-                "variantOf": "event_declaration",
-                "definedBy": "enrich"
-              }
-            }
-          ]
+          "type": "FIELD",
+          "name": "accessors",
+          "content": {
+            "type": "SYMBOL",
+            "name": "accessor_list"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
         }
       ]
     },
@@ -2768,21 +2864,20 @@
               },
               {
                 "type": "STRING",
+                "value": "init"
+              },
+              {
+                "type": "STRING",
                 "value": "add"
               },
               {
                 "type": "STRING",
                 "value": "remove"
-              },
-              {
-                "type": "STRING",
-                "value": "init"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_identifier"
               }
             ]
+          },
+          "annotations": {
+            "fieldSource": "override"
           }
         },
         {
@@ -5607,45 +5702,23 @@
       ]
     },
     "yield_statement": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "STRING",
-          "value": "yield"
+          "type": "SYMBOL",
+          "name": "yield_statement_return",
+          "annotations": {
+            "variant": "return",
+            "variantOf": "yield_statement"
+          }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "return"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "expression"
-                }
-              ],
-              "annotations": {
-                "variantOf": "yield_statement",
-                "definedBy": "enrich"
-              }
-            },
-            {
-              "type": "STRING",
-              "value": "break",
-              "annotations": {
-                "variantOf": "yield_statement",
-                "definedBy": "enrich"
-              }
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": ";"
+          "type": "SYMBOL",
+          "name": "yield_statement_break",
+          "annotations": {
+            "variant": "break",
+            "variantOf": "yield_statement"
+          }
         }
       ]
     },
@@ -5822,27 +5895,47 @@
           "value": "catch"
         },
         {
-          "type": "FIELD",
-          "name": "elements",
-          "content": {
-            "type": "REPEAT",
-            "content": {
+          "type": "SEQ",
+          "members": [
+            {
               "type": "CHOICE",
               "members": [
                 {
-                  "type": "SYMBOL",
-                  "name": "catch_declaration"
+                  "type": "FIELD",
+                  "name": "declaration",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "catch_declaration"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
                 },
                 {
-                  "type": "SYMBOL",
-                  "name": "catch_filter_clause"
+                  "type": "BLANK"
+                }
+              ]
+            },
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "FIELD",
+                  "name": "filter",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "catch_filter_clause"
+                  },
+                  "annotations": {
+                    "fieldSource": "override"
+                  }
+                },
+                {
+                  "type": "BLANK"
                 }
               ]
             }
-          },
-          "annotations": {
-            "fieldSource": "enriched"
-          }
+          ]
         },
         {
           "type": "FIELD",
@@ -6124,63 +6217,32 @@
       ]
     },
     "goto_statement": {
-      "type": "SEQ",
+      "type": "CHOICE",
       "members": [
         {
-          "type": "STRING",
-          "value": "goto"
+          "type": "SYMBOL",
+          "name": "goto_statement_label",
+          "annotations": {
+            "variant": "label",
+            "variantOf": "goto_statement",
+            "default": true
+          }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "case",
-                  "annotations": {
-                    "variantOf": "goto_statement",
-                    "definedBy": "enrich"
-                  }
-                },
-                {
-                  "type": "STRING",
-                  "value": "default",
-                  "annotations": {
-                    "variantOf": "goto_statement",
-                    "definedBy": "enrich"
-                  }
-                }
-              ]
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
+          "type": "SYMBOL",
+          "name": "goto_statement_case",
+          "annotations": {
+            "variant": "case",
+            "variantOf": "goto_statement"
+          }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "expression",
-              "content": {
-                "type": "SYMBOL",
-                "name": "expression"
-              },
-              "annotations": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": ";"
+          "type": "SYMBOL",
+          "name": "goto_statement_default",
+          "annotations": {
+            "variant": "default",
+            "variantOf": "goto_statement"
+          }
         }
       ]
     },
@@ -10065,153 +10127,28 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_regular_start"
-              },
-              "named": true,
-              "value": "interpolation_start"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_start_quote"
-              },
-              "named": false,
-              "value": "\""
-            },
-            {
-              "type": "FIELD",
-              "name": "interpolated_string_contents",
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_interpolated_string_content"
-                }
-              },
-              "annotations": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_end_quote"
-              },
-              "named": false,
-              "value": "\""
-            }
-          ],
+          "type": "SYMBOL",
+          "name": "interpolated_string_expression_regular",
           "annotations": {
+            "variant": "regular",
             "variantOf": "interpolated_string_expression",
-            "definedBy": "enrich"
+            "default": true
           }
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_verbatim_start"
-              },
-              "named": true,
-              "value": "interpolation_start"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_start_quote"
-              },
-              "named": false,
-              "value": "\""
-            },
-            {
-              "type": "FIELD",
-              "name": "interpolated_verbatim_string_contents",
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_interpolated_verbatim_string_content"
-                }
-              },
-              "annotations": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_end_quote"
-              },
-              "named": false,
-              "value": "\""
-            }
-          ],
+          "type": "SYMBOL",
+          "name": "interpolated_string_expression_verbatim",
           "annotations": {
-            "variantOf": "interpolated_string_expression",
-            "definedBy": "enrich"
+            "variant": "verbatim",
+            "variantOf": "interpolated_string_expression"
           }
         },
         {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_raw_start"
-              },
-              "named": true,
-              "value": "interpolation_start"
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_start_quote"
-              },
-              "named": true,
-              "value": "interpolation_quote"
-            },
-            {
-              "type": "FIELD",
-              "name": "interpolated_raw_string_contents",
-              "content": {
-                "type": "REPEAT",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "_interpolated_raw_string_content"
-                }
-              },
-              "annotations": {
-                "fieldSource": "enriched"
-              }
-            },
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "interpolation_end_quote"
-              },
-              "named": true,
-              "value": "interpolation_quote"
-            }
-          ],
+          "type": "SYMBOL",
+          "name": "interpolated_string_expression_raw",
           "annotations": {
-            "variantOf": "interpolated_string_expression",
-            "definedBy": "enrich"
+            "variant": "raw",
+            "variantOf": "interpolated_string_expression"
           }
         }
       ]
@@ -11874,29 +11811,29 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "integer_literal_arm1",
+          "name": "integer_literal_decimal",
           "annotations": {
             "symbolSource": "group-lift",
-            "variant": "arm1",
+            "variant": "decimal",
             "variantOf": "integer_literal",
             "default": true
           }
         },
         {
           "type": "SYMBOL",
-          "name": "integer_literal_arm2",
+          "name": "integer_literal_hex",
           "annotations": {
             "symbolSource": "group-lift",
-            "variant": "arm2",
+            "variant": "hex",
             "variantOf": "integer_literal"
           }
         },
         {
           "type": "SYMBOL",
-          "name": "integer_literal_arm3",
+          "name": "integer_literal_binary",
           "annotations": {
             "symbolSource": "group-lift",
-            "variant": "arm3",
+            "variant": "binary",
             "variantOf": "integer_literal"
           }
         }
@@ -11907,39 +11844,39 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "real_literal_arm1",
+          "name": "real_literal_point",
           "annotations": {
             "symbolSource": "group-lift",
-            "variant": "arm1",
-            "variantOf": "real_literal"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "real_literal_arm2",
-          "annotations": {
-            "symbolSource": "group-lift",
-            "variant": "arm2",
-            "variantOf": "real_literal"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "real_literal_arm3",
-          "annotations": {
-            "symbolSource": "group-lift",
-            "variant": "arm3",
-            "variantOf": "real_literal"
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "real_literal_arm4",
-          "annotations": {
-            "symbolSource": "group-lift",
-            "variant": "arm4",
+            "variant": "point",
             "variantOf": "real_literal",
             "default": true
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "real_literal_leading_point",
+          "annotations": {
+            "symbolSource": "group-lift",
+            "variant": "leading_point",
+            "variantOf": "real_literal"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "real_literal_scientific",
+          "annotations": {
+            "symbolSource": "group-lift",
+            "variant": "scientific",
+            "variantOf": "real_literal"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "real_literal_suffixed",
+          "annotations": {
+            "symbolSource": "group-lift",
+            "variant": "suffixed",
+            "variantOf": "real_literal"
           }
         }
       ]
@@ -13936,449 +13873,6 @@
       "type": "STRING",
       "value": "using"
     },
-    "integer_literal_arm1": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "PATTERN",
-            "value": "([0-9][0-9_]*[0-9]|[0-9])"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "([uU][lL]?|[lL][uU]?)"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
-    "integer_literal_arm2": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "PATTERN",
-            "value": "0[xX][0-9a-fA-F_]*[0-9a-fA-F]+"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "([uU][lL]?|[lL][uU]?)"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
-    "integer_literal_arm3": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "PATTERN",
-            "value": "0[bB][01_]*[01]+"
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "([uU][lL]?|[lL][uU]?)"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
-    "real_literal_arm1": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "integer",
-            "content": {
-              "type": "PATTERN",
-              "value": "([0-9][0-9_]*[0-9]|[0-9])"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          },
-          {
-            "type": "STRING",
-            "value": "."
-          },
-          {
-            "type": "FIELD",
-            "name": "fraction",
-            "content": {
-              "type": "PATTERN",
-              "value": "([0-9][0-9_]*[0-9]|[0-9])"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "FIELD",
-                    "name": "marker",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "e"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "E"
-                        }
-                      ]
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "exponent_sign",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "STRING",
-                              "value": "-"
-                            },
-                            {
-                              "type": "STRING",
-                              "value": "+"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "exponent",
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "[0-9][0-9_]*"
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "[fFdDmM]"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
-    "real_literal_arm2": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "STRING",
-            "value": "."
-          },
-          {
-            "type": "FIELD",
-            "name": "fraction",
-            "content": {
-              "type": "PATTERN",
-              "value": "([0-9][0-9_]*[0-9]|[0-9])"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "FIELD",
-                    "name": "marker",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "e"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "E"
-                        }
-                      ]
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "exponent_sign",
-                    "content": {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "CHOICE",
-                          "members": [
-                            {
-                              "type": "STRING",
-                              "value": "-"
-                            },
-                            {
-                              "type": "STRING",
-                              "value": "+"
-                            }
-                          ]
-                        },
-                        {
-                          "type": "BLANK"
-                        }
-                      ]
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  },
-                  {
-                    "type": "FIELD",
-                    "name": "exponent",
-                    "content": {
-                      "type": "PATTERN",
-                      "value": "[0-9][0-9_]*"
-                    },
-                    "annotations": {
-                      "fieldSource": "override"
-                    }
-                  }
-                ]
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "[fFdDmM]"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
-    "real_literal_arm3": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "integer",
-            "content": {
-              "type": "PATTERN",
-              "value": "([0-9][0-9_]*[0-9]|[0-9])"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          },
-          {
-            "type": "SEQ",
-            "members": [
-              {
-                "type": "FIELD",
-                "name": "marker",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "STRING",
-                      "value": "e"
-                    },
-                    {
-                      "type": "STRING",
-                      "value": "E"
-                    }
-                  ]
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "exponent_sign",
-                "content": {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "CHOICE",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "-"
-                        },
-                        {
-                          "type": "STRING",
-                          "value": "+"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              },
-              {
-                "type": "FIELD",
-                "name": "exponent",
-                "content": {
-                  "type": "PATTERN",
-                  "value": "[0-9][0-9_]*"
-                },
-                "annotations": {
-                  "fieldSource": "override"
-                }
-              }
-            ]
-          },
-          {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "PATTERN",
-                "value": "[fFdDmM]"
-              },
-              {
-                "type": "BLANK"
-              }
-            ]
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
-    "real_literal_arm4": {
-      "type": "TOKEN",
-      "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "integer",
-            "content": {
-              "type": "PATTERN",
-              "value": "([0-9][0-9_]*[0-9]|[0-9])"
-            },
-            "annotations": {
-              "fieldSource": "override"
-            }
-          },
-          {
-            "type": "PATTERN",
-            "value": "[fFdDmM]"
-          }
-        ]
-      },
-      "annotations": {
-        "tokenForm": true,
-        "hoisted": true
-      }
-    },
     "escape_sequence_arm1": {
       "type": "TOKEN",
       "content": {
@@ -16212,10 +15706,6 @@
       "type": "STRING",
       "value": "static"
     },
-    "_kw_operator": {
-      "type": "STRING",
-      "value": "operator"
-    },
     "_operator_declaration_operator": {
       "type": "CHOICE",
       "members": [
@@ -17462,6 +16952,992 @@
         "hoisted": true
       }
     },
+    "integer_literal_decimal": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "([0-9][0-9_]*[0-9]|[0-9])"
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "u"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "U"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "l"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "L"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "ul"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "uL"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "Ul"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "UL"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "lu"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "lU"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "Lu"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "LU"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "integer_literal_hex": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "radix_prefix",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "0x"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "0X"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "PATTERN",
+                "value": "[0-9a-fA-F_]*[0-9a-fA-F]"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "u"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "U"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "l"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "L"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "ul"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "uL"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "Ul"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "UL"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "lu"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "lU"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "Lu"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "LU"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "integer_literal_binary": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "radix_prefix",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "0b"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "0B"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "PATTERN",
+                "value": "[01_]*[01]"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "u"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "U"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "l"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "L"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "ul"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "uL"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "Ul"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "UL"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "lu"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "lU"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "Lu"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "LU"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "real_literal_point": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "integer",
+            "content": {
+              "type": "PATTERN",
+              "value": "([0-9][0-9_]*[0-9]|[0-9])"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "fraction",
+            "content": {
+              "type": "PATTERN",
+              "value": "([0-9][0-9_]*[0-9]|[0-9])"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "marker",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": "e"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "E"
+                        }
+                      ]
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "exponent_sign",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "STRING",
+                              "value": "-"
+                            },
+                            {
+                              "type": "STRING",
+                              "value": "+"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "exponent",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[0-9][0-9_]*"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "f"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "F"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "d"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "D"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "m"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "M"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "real_literal_leading_point": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "."
+          },
+          {
+            "type": "FIELD",
+            "name": "fraction",
+            "content": {
+              "type": "PATTERN",
+              "value": "([0-9][0-9_]*[0-9]|[0-9])"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "FIELD",
+                    "name": "marker",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": "e"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "E"
+                        }
+                      ]
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "exponent_sign",
+                    "content": {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "CHOICE",
+                          "members": [
+                            {
+                              "type": "STRING",
+                              "value": "-"
+                            },
+                            {
+                              "type": "STRING",
+                              "value": "+"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "exponent",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[0-9][0-9_]*"
+                    },
+                    "annotations": {
+                      "fieldSource": "override"
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "f"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "F"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "d"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "D"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "m"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "M"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "real_literal_scientific": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "integer",
+            "content": {
+              "type": "PATTERN",
+              "value": "([0-9][0-9_]*[0-9]|[0-9])"
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          },
+          {
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "FIELD",
+                "name": "marker",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "e"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "E"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "exponent_sign",
+                "content": {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "STRING",
+                          "value": "-"
+                        },
+                        {
+                          "type": "STRING",
+                          "value": "+"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              },
+              {
+                "type": "FIELD",
+                "name": "exponent",
+                "content": {
+                  "type": "PATTERN",
+                  "value": "[0-9][0-9_]*"
+                },
+                "annotations": {
+                  "fieldSource": "override"
+                }
+              }
+            ]
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "f"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "F"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "d"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "D"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "m"
+                    },
+                    {
+                      "type": "STRING",
+                      "value": "M"
+                    }
+                  ]
+                },
+                {
+                  "type": "BLANK"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "real_literal_suffixed": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "([0-9][0-9_]*[0-9]|[0-9])"
+          },
+          {
+            "type": "FIELD",
+            "name": "suffix",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "f"
+                },
+                {
+                  "type": "STRING",
+                  "value": "F"
+                },
+                {
+                  "type": "STRING",
+                  "value": "d"
+                },
+                {
+                  "type": "STRING",
+                  "value": "D"
+                },
+                {
+                  "type": "STRING",
+                  "value": "m"
+                },
+                {
+                  "type": "STRING",
+                  "value": "M"
+                }
+              ]
+            },
+            "annotations": {
+              "fieldSource": "override"
+            }
+          }
+        ]
+      },
+      "annotations": {
+        "tokenForm": true,
+        "hoisted": true
+      }
+    },
+    "interpolated_string_expression_regular": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_regular_start"
+          },
+          "named": true,
+          "value": "interpolation_start"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_start_quote"
+          },
+          "named": false,
+          "value": "\""
+        },
+        {
+          "type": "FIELD",
+          "name": "interpolated_string_contents",
+          "content": {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_interpolated_string_content"
+            }
+          },
+          "annotations": {
+            "fieldSource": "enriched"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_end_quote"
+          },
+          "named": false,
+          "value": "\""
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "interpolated_string_expression_verbatim": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_verbatim_start"
+          },
+          "named": true,
+          "value": "interpolation_start"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_start_quote"
+          },
+          "named": false,
+          "value": "\""
+        },
+        {
+          "type": "FIELD",
+          "name": "interpolated_verbatim_string_contents",
+          "content": {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_interpolated_verbatim_string_content"
+            }
+          },
+          "annotations": {
+            "fieldSource": "enriched"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_end_quote"
+          },
+          "named": false,
+          "value": "\""
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "interpolated_string_expression_raw": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_raw_start"
+          },
+          "named": true,
+          "value": "interpolation_start"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_start_quote"
+          },
+          "named": true,
+          "value": "interpolation_quote"
+        },
+        {
+          "type": "FIELD",
+          "name": "interpolated_raw_string_contents",
+          "content": {
+            "type": "REPEAT",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_interpolated_raw_string_content"
+            }
+          },
+          "annotations": {
+            "fieldSource": "enriched"
+          }
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "interpolation_end_quote"
+          },
+          "named": true,
+          "value": "interpolation_quote"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "yield_statement_return": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "yield"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "return"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "expression"
+            }
+          ],
+          "annotations": {
+            "variantOf": "yield_statement",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "yield_statement_break": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "yield"
+        },
+        {
+          "type": "STRING",
+          "value": "break",
+          "annotations": {
+            "variantOf": "yield_statement",
+            "definedBy": "enrich"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "enum_declaration_with_body": {
       "type": "SEQ",
       "members": [
@@ -17814,6 +18290,89 @@
         "hoisted": true
       }
     },
+    "goto_statement_label": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "goto"
+        },
+        {
+          "type": "FIELD",
+          "name": "label",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_identifier"
+          },
+          "annotations": {
+            "fieldSource": "override"
+          }
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "goto_statement_case": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "goto"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "case"
+            },
+            {
+              "type": "FIELD",
+              "name": "value",
+              "content": {
+                "type": "SYMBOL",
+                "name": "expression"
+              },
+              "annotations": {
+                "fieldSource": "override"
+              }
+            }
+          ]
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
+    "goto_statement_default": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "goto"
+        },
+        {
+          "type": "STRING",
+          "value": "default"
+        },
+        {
+          "type": "STRING",
+          "value": ";"
+        }
+      ],
+      "annotations": {
+        "hoisted": true
+      }
+    },
     "_tuple_declaration": {
       "type": "PREC",
       "value": 1,
@@ -18064,10 +18623,6 @@
       "_simple_name_expression"
     ],
     [
-      "event_declaration",
-      "variable_declarator"
-    ],
-    [
       "explicit_interface_specifier",
       "qualified_name"
     ],
@@ -18181,10 +18736,6 @@
     [
       "parameter",
       "tuple_element"
-    ],
-    [
-      "primary_constructor_base_type",
-      "type"
     ],
     [
       "recursive_pattern"
@@ -18408,7 +18959,6 @@
     "_kw_await",
     "_kw_using",
     "_kw_static",
-    "_kw_operator",
     "_operator_declaration_operator",
     "_assignment_expression_operator",
     "_kw_terminator",
@@ -18435,8 +18985,11 @@
     "enum_declaration",
     "switch_statement",
     "type_parameter_constraint",
+    "interpolated_string_expression",
+    "yield_statement",
     "type_argument_list",
-    "record_base"
+    "record_base",
+    "goto_statement"
   ],
   "reserved": {
     "global": [

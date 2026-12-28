@@ -15,7 +15,6 @@ import type {
 	NonEmptyArray,
 	NumberBeside,
 	NumericConfig,
-	NumericLiteral,
 	RefuseUndeclared,
 	RefusingConfig,
 	FoldBuilt,
@@ -269,10 +268,6 @@ export const _leafRe_buildIdentifier =
 	/^(?:(?:@)?(?:(\p{XID_Start}|_|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})(\p{XID_Continue}|\\u[0-9A-Fa-f]{4}|\\U[0-9A-Fa-f]{8})*))$/u;
 export const _leafRe_buildPreprocIfText2 = /^(?:(?:\n+))$/u;
 export const _leafRe_buildPreprocArg = /^(?:(?:[^\x09-\x0D\x20]([^/\n]|\/[^*]|\\\r?\n)*))$/u;
-export const _leafRe_buildIntegerLiteralArm1 = /^(?:(?:([0-9][0-9_]*[0-9]|[0-9]))(?:(?:([uU][lL]?|[lL][uU]?)))?)$/u;
-export const _leafRe_buildIntegerLiteralArm2 =
-	/^(?:(?:0[xX][0-9a-fA-F_]*[0-9a-fA-F]+)(?:(?:([uU][lL]?|[lL][uU]?)))?)$/u;
-export const _leafRe_buildIntegerLiteralArm3 = /^(?:(?:0[bB][01_]*[01]+)(?:(?:([uU][lL]?|[lL][uU]?)))?)$/u;
 export const _leafRe_buildEscapeSequenceArm1 = /^(?:(?:\\x[0-9a-fA-F]{1,4}))$/u;
 export const _leafRe_buildEscapeSequenceArm2 = /^(?:(?:\\u[0-9a-fA-F]{4}))$/u;
 export const _leafRe_buildEscapeSequenceArm3 = /^(?:(?:\\U[0-9a-fA-F]{8}))$/u;
@@ -292,26 +287,34 @@ export const _leafRe_buildRawStringContent = _leafRe_buildStringContent;
 export const _slotRe_buildVerbatimStringLiteral_content = /^(?:(?:(?:(?:[^"])|""))*)$/u;
 export const _slotRe_buildVerbatimStringLiteral_content3 = /^(?:(?:(?:(u|U)8))?)$/u;
 export const _slotRe_buildShebangDirective_content = /^(?:(?:[^\x0A]*))$/u;
-export const _slotRe_buildRealLiteralArm1_integer = /^(?:(?:([0-9][0-9_]*[0-9]|[0-9])))$/u;
-export const _slotRe_buildRealLiteralArm1_fraction = _slotRe_buildRealLiteralArm1_integer;
-export const _slotRe_buildRealLiteralArm1_marker = /^(?:e|E)$/u;
-export const _slotRe_buildRealLiteralArm1_exponent_sign = /^(?:-|\+)$/u;
-export const _slotRe_buildRealLiteralArm1_exponent = /^(?:(?:[0-9][0-9_]*))$/u;
-export const _slotRe_buildRealLiteralArm1_content = /^(?:(?:(?:[fFdDmM]))?)$/u;
-export const _slotRe_buildRealLiteralArm2_fraction = _slotRe_buildRealLiteralArm1_integer;
-export const _slotRe_buildRealLiteralArm2_marker = _slotRe_buildRealLiteralArm1_marker;
-export const _slotRe_buildRealLiteralArm2_exponent_sign = _slotRe_buildRealLiteralArm1_exponent_sign;
-export const _slotRe_buildRealLiteralArm2_exponent = _slotRe_buildRealLiteralArm1_exponent;
-export const _slotRe_buildRealLiteralArm2_content = _slotRe_buildRealLiteralArm1_content;
-export const _slotRe_buildRealLiteralArm3_integer = _slotRe_buildRealLiteralArm1_integer;
-export const _slotRe_buildRealLiteralArm3_marker = _slotRe_buildRealLiteralArm1_marker;
-export const _slotRe_buildRealLiteralArm3_exponent_sign = _slotRe_buildRealLiteralArm1_exponent_sign;
-export const _slotRe_buildRealLiteralArm3_exponent = _slotRe_buildRealLiteralArm1_exponent;
-export const _slotRe_buildRealLiteralArm3_content = _slotRe_buildRealLiteralArm1_content;
-export const _slotRe_buildRealLiteralArm4_integer = _slotRe_buildRealLiteralArm1_integer;
-export const _slotRe_buildRealLiteralArm4_content = /^(?:(?:[fFdDmM]))$/u;
 export const _slotRe_buildCommentArm1_content = /^(?:(?:[^\n\r]*))$/u;
 export const _slotRe_buildCommentArm2_content = /^(?:(?:[^*]*\*+([^/*][^*]*\*+)*))$/u;
+export const _slotRe_buildIntegerLiteralDecimal_content = /^(?:(?:([0-9][0-9_]*[0-9]|[0-9])))$/u;
+export const _slotRe_buildIntegerLiteralDecimal_suffix = /^(?:ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)$/u;
+export const _slotRe_buildIntegerLiteralHex_radix_prefix = /^(?:0x|0X)$/u;
+export const _slotRe_buildIntegerLiteralHex_content = /^(?:(?:[0-9a-fA-F_]*[0-9a-fA-F]))$/u;
+export const _slotRe_buildIntegerLiteralHex_suffix = _slotRe_buildIntegerLiteralDecimal_suffix;
+export const _slotRe_buildIntegerLiteralBinary_radix_prefix = /^(?:0b|0B)$/u;
+export const _slotRe_buildIntegerLiteralBinary_content = /^(?:(?:[01_]*[01]))$/u;
+export const _slotRe_buildIntegerLiteralBinary_suffix = _slotRe_buildIntegerLiteralDecimal_suffix;
+export const _slotRe_buildRealLiteralPoint_integer = _slotRe_buildIntegerLiteralDecimal_content;
+export const _slotRe_buildRealLiteralPoint_fraction = _slotRe_buildIntegerLiteralDecimal_content;
+export const _slotRe_buildRealLiteralPoint_marker = /^(?:e|E)$/u;
+export const _slotRe_buildRealLiteralPoint_exponent_sign = /^(?:-|\+)$/u;
+export const _slotRe_buildRealLiteralPoint_exponent = /^(?:(?:[0-9][0-9_]*))$/u;
+export const _slotRe_buildRealLiteralPoint_suffix = /^(?:f|F|d|D|m|M)$/u;
+export const _slotRe_buildRealLiteralLeadingPoint_fraction = _slotRe_buildIntegerLiteralDecimal_content;
+export const _slotRe_buildRealLiteralLeadingPoint_marker = _slotRe_buildRealLiteralPoint_marker;
+export const _slotRe_buildRealLiteralLeadingPoint_exponent_sign = _slotRe_buildRealLiteralPoint_exponent_sign;
+export const _slotRe_buildRealLiteralLeadingPoint_exponent = _slotRe_buildRealLiteralPoint_exponent;
+export const _slotRe_buildRealLiteralLeadingPoint_suffix = _slotRe_buildRealLiteralPoint_suffix;
+export const _slotRe_buildRealLiteralScientific_integer = _slotRe_buildIntegerLiteralDecimal_content;
+export const _slotRe_buildRealLiteralScientific_marker = _slotRe_buildRealLiteralPoint_marker;
+export const _slotRe_buildRealLiteralScientific_exponent_sign = _slotRe_buildRealLiteralPoint_exponent_sign;
+export const _slotRe_buildRealLiteralScientific_exponent = _slotRe_buildRealLiteralPoint_exponent;
+export const _slotRe_buildRealLiteralScientific_suffix = _slotRe_buildRealLiteralPoint_suffix;
+export const _slotRe_buildRealLiteralSuffixed_content = _slotRe_buildIntegerLiteralDecimal_content;
+export const _slotRe_buildRealLiteralSuffixed_suffix = _slotRe_buildRealLiteralPoint_suffix;
 export const _delimited_buildCommentArm2: DelimitedSpec = {
 	kind: 'comment_arm2',
 	id: TSKindId.CommentArm2 as const,
@@ -319,6 +322,29 @@ export const _delimited_buildCommentArm2: DelimitedSpec = {
 	open: '/*',
 	close: '/',
 	host: '$r'
+};
+export const _delimited_buildInterpolatedStringExpressionRegular: DelimitedSpec = {
+	kind: 'interpolated_string_expression_regular',
+	id: TSKindId.InterpolatedStringExpressionRegular as const,
+	excluded: /[\u{a}\u{d}\u{22}\u{7b}]/u,
+	close: '"',
+	host: 'class _H { object _r = $r; }',
+	nodeKinds: (kind) => kind === (TSKindId.EscapeSequence as const) || kind === (TSKindId.Interpolation as const)
+};
+export const _delimited_buildInterpolatedStringExpressionVerbatim: DelimitedSpec = {
+	kind: 'interpolated_string_expression_verbatim',
+	id: TSKindId.InterpolatedStringExpressionVerbatim as const,
+	excluded: /[\u{a}\u{d}\u{22}\u{7b}]/u,
+	close: '"',
+	host: 'class _H { object _r = $r; }',
+	nodeKinds: (kind) => kind === (TSKindId.Interpolation as const)
+};
+export const _delimited_buildInterpolatedStringExpressionRaw: DelimitedSpec = {
+	kind: 'interpolated_string_expression_raw',
+	id: TSKindId.InterpolatedStringExpressionRaw as const,
+	excluded: /[\u{a}\u{d}\u{22}\u{7b}]/u,
+	host: 'class _H { object _r = $r; }',
+	nodeKinds: (kind) => kind === (TSKindId.Interpolation as const)
 };
 
 export function placeEach<A extends readonly unknown[]>(items: A, place: (item: unknown) => unknown): A {
@@ -358,13 +384,11 @@ export function place0<T>(value: T): T {
 		case TSKindId.ForStatement:
 		case TSKindId.ReturnStatement:
 		case TSKindId.LockStatement:
-		case TSKindId.YieldStatement:
 		case TSKindId.ThrowStatement:
 		case TSKindId.TryStatement:
 		case TSKindId.UnsafeStatement:
 		case TSKindId.UsingStatement:
 		case TSKindId.ForeachStatement:
-		case TSKindId.GotoStatement:
 		case TSKindId.LabeledStatement:
 		case TSKindId.IfStatement:
 		case TSKindId.WhileStatement:
@@ -379,6 +403,11 @@ export function place0<T>(value: T): T {
 		case TSKindId.ParenthesizedExpression:
 		case TSKindId.SwitchStatementParenthesized:
 		case TSKindId.SwitchStatementTuple:
+		case TSKindId.YieldStatementReturn:
+		case TSKindId.YieldStatementBreak:
+		case TSKindId.GotoStatementLabel:
+		case TSKindId.GotoStatementCase:
+		case TSKindId.GotoStatementDefault:
 			return (
 				recordBuilders<{ readonly buildGlobalStatement: typeof buildGlobalStatement }>()?.buildGlobalStatement ??
 				buildGlobalStatement
@@ -434,13 +463,13 @@ export function place2<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.AttributeArgument:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
@@ -461,7 +490,6 @@ export function place2<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -490,6 +518,9 @@ export function place2<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildAttributeArgumentList: typeof buildAttributeArgumentList }>()
 					?.buildAttributeArgumentList ?? buildAttributeArgumentList
@@ -510,13 +541,13 @@ export function place3<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -536,7 +567,6 @@ export function place3<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -565,6 +595,9 @@ export function place3<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildAttributeArgument: typeof buildAttributeArgument }>()?.buildAttributeArgument ??
 				buildAttributeArgument
@@ -607,59 +640,7 @@ export function place4<T>(value: T): T {
 	}
 }
 
-export function placeDeclarationListBody<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.DeclarationListBodyWithBody:
-		case TSKindId.DeclarationListBodyWithoutBody:
-			return value;
-		case TSKindId.UsingDirective:
-		case TSKindId.NamespaceDeclaration:
-		case TSKindId.ClassDeclaration:
-		case TSKindId.StructDeclaration:
-		case TSKindId.InterfaceDeclaration:
-		case TSKindId.DelegateDeclaration:
-		case TSKindId.RecordDeclaration:
-		case TSKindId.OperatorDeclaration:
-		case TSKindId.ConversionOperatorDeclaration:
-		case TSKindId.DeclarationList:
-		case TSKindId.FieldDeclaration:
-		case TSKindId.ConstructorDeclaration:
-		case TSKindId.DestructorDeclaration:
-		case TSKindId.MethodDeclaration:
-		case TSKindId.EventDeclaration:
-		case TSKindId.EventFieldDeclaration:
-		case TSKindId.IndexerDeclaration:
-		case TSKindId.PropertyDeclaration:
-		case TSKindId.PreprocIf:
-		case TSKindId.EnumDeclarationWithBody:
-		case TSKindId.EnumDeclarationWithoutBody:
-			return (
-				recordBuilders<{ readonly buildDeclarationListBodyWithBody: typeof buildDeclarationListBodyWithBody }>()
-					?.buildDeclarationListBodyWithBody ?? buildDeclarationListBodyWithBody
-			)(place4(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
 export function place5<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.EnumMemberDeclarationListElements:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.EnumMemberDeclaration:
-		case TSKindId.PreprocIfInEnumMemberDeclaration:
-			return (
-				recordBuilders<{
-					readonly buildEnumMemberDeclarationListElements: typeof buildEnumMemberDeclarationListElements;
-				}>()?.buildEnumMemberDeclarationListElements ?? buildEnumMemberDeclarationListElements
-			)(place58(value) as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place6<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TypeParameterList:
 			return value;
@@ -669,6 +650,22 @@ export function place6<T>(value: T): T {
 				recordBuilders<{ readonly buildTypeParameterList: typeof buildTypeParameterList }>()?.buildTypeParameterList ??
 				buildTypeParameterList
 			)(place10(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place6<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.ParameterList:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Parameter:
+		case TSKindId.ParameterArray:
+			return (
+				recordBuilders<{ readonly buildParameterList: typeof buildParameterList }>()?.buildParameterList ??
+				buildParameterList
+			)(place16(value) as never) as T;
 		default:
 			return value;
 	}
@@ -717,17 +714,53 @@ export function place7<T>(value: T): T {
 	}
 }
 
+export function placeDeclarationListBody<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.DeclarationListBodyWithBody:
+		case TSKindId.DeclarationListBodyWithoutBody:
+			return value;
+		case TSKindId.UsingDirective:
+		case TSKindId.NamespaceDeclaration:
+		case TSKindId.ClassDeclaration:
+		case TSKindId.StructDeclaration:
+		case TSKindId.InterfaceDeclaration:
+		case TSKindId.DelegateDeclaration:
+		case TSKindId.RecordDeclaration:
+		case TSKindId.OperatorDeclaration:
+		case TSKindId.ConversionOperatorDeclaration:
+		case TSKindId.DeclarationList:
+		case TSKindId.FieldDeclaration:
+		case TSKindId.ConstructorDeclaration:
+		case TSKindId.DestructorDeclaration:
+		case TSKindId.MethodDeclaration:
+		case TSKindId.EventDeclaration:
+		case TSKindId.EventFieldDeclaration:
+		case TSKindId.IndexerDeclaration:
+		case TSKindId.PropertyDeclaration:
+		case TSKindId.PreprocIf:
+		case TSKindId.EnumDeclarationWithBody:
+		case TSKindId.EnumDeclarationWithoutBody:
+			return (
+				recordBuilders<{ readonly buildDeclarationListBodyWithBody: typeof buildDeclarationListBodyWithBody }>()
+					?.buildDeclarationListBodyWithBody ?? buildDeclarationListBodyWithBody
+			)(place4(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function place8<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ParameterList:
+		case TSKindId.EnumMemberDeclarationListElements:
 			return value;
 		case TSKindId.Identifier:
-		case TSKindId.Parameter:
-		case TSKindId.ParameterArray:
+		case TSKindId.EnumMemberDeclaration:
+		case TSKindId.PreprocIfInEnumMemberDeclaration:
 			return (
-				recordBuilders<{ readonly buildParameterList: typeof buildParameterList }>()?.buildParameterList ??
-				buildParameterList
-			)(place17(value) as never) as T;
+				recordBuilders<{
+					readonly buildEnumMemberDeclarationListElements: typeof buildEnumMemberDeclarationListElements;
+				}>()?.buildEnumMemberDeclarationListElements ?? buildEnumMemberDeclarationListElements
+			)(place58(value) as never) as T;
 		default:
 			return value;
 	}
@@ -744,13 +777,13 @@ export function place9<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.Argument:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
@@ -771,7 +804,6 @@ export function place9<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -801,10 +833,13 @@ export function place9<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildArgumentList: typeof buildArgumentList }>()?.buildArgumentList ??
 				buildArgumentList
-			)(place19(value) as never) as T;
+			)(place18(value) as never) as T;
 		default:
 			return value;
 	}
@@ -899,13 +934,13 @@ export function place12<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -925,7 +960,6 @@ export function place12<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -954,6 +988,9 @@ export function place12<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildArrowExpressionClause: typeof buildArrowExpressionClause }>()
 					?.buildArrowExpressionClause ?? buildArrowExpressionClause
@@ -965,23 +1002,6 @@ export function place12<T>(value: T): T {
 
 export function place13<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
-		case TSKindId.ExplicitInterfaceSpecifier:
-			return value;
-		case TSKindId.Identifier:
-		case TSKindId.AliasQualifiedName:
-		case TSKindId.QualifiedName:
-		case TSKindId.GenericName:
-			return (
-				recordBuilders<{ readonly buildExplicitInterfaceSpecifier: typeof buildExplicitInterfaceSpecifier }>()
-					?.buildExplicitInterfaceSpecifier ?? buildExplicitInterfaceSpecifier
-			)(value as never) as T;
-		default:
-			return value;
-	}
-}
-
-export function place14<T>(value: T): T {
-	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.AccessorDeclaration:
 			return (
 				recordBuilders<{ readonly buildAccessorList: typeof buildAccessorList }>()?.buildAccessorList ??
@@ -992,7 +1012,7 @@ export function place14<T>(value: T): T {
 	}
 }
 
-export function place15<T>(value: T): T {
+export function place14<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.BracketedParameterList:
 			return value;
@@ -1002,13 +1022,13 @@ export function place15<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildBracketedParameterList: typeof buildBracketedParameterList }>()
 					?.buildBracketedParameterList ?? buildBracketedParameterList
-			)(place17(value) as never) as T;
+			)(place16(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place16<T>(value: T): T {
+export function place15<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ArrowExpressionClause:
 			return value;
@@ -1019,13 +1039,13 @@ export function place16<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -1045,7 +1065,6 @@ export function place16<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1074,6 +1093,9 @@ export function place16<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildArrowExpressionClause: typeof buildArrowExpressionClause }>()
 					?.buildArrowExpressionClause ?? buildArrowExpressionClause
@@ -1083,7 +1105,7 @@ export function place16<T>(value: T): T {
 	}
 }
 
-export function place17<T>(value: T): T {
+export function place16<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 			return (recordBuilders<{ readonly buildParameter: typeof buildParameter }>()?.buildParameter ?? buildParameter)({
@@ -1094,7 +1116,7 @@ export function place17<T>(value: T): T {
 	}
 }
 
-export function place18<T>(value: T): T {
+export function place17<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ArrowExpressionClause:
 		case TSKindId.PropertyDeclarationArm:
@@ -1111,13 +1133,13 @@ export function place18<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -1137,7 +1159,6 @@ export function place18<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1166,6 +1187,9 @@ export function place18<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildArrowExpressionClause: typeof buildArrowExpressionClause }>()
 					?.buildArrowExpressionClause ?? buildArrowExpressionClause
@@ -1175,7 +1199,7 @@ export function place18<T>(value: T): T {
 	}
 }
 
-export function place19<T>(value: T): T {
+export function place18<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Argument:
 			return value;
@@ -1186,13 +1210,13 @@ export function place19<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -1212,7 +1236,6 @@ export function place19<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1242,6 +1265,9 @@ export function place19<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (recordBuilders<{ readonly buildArgument: typeof buildArgument }>()?.buildArgument ?? buildArgument)({
 				content: value
 			} as never) as T;
@@ -1250,7 +1276,7 @@ export function place19<T>(value: T): T {
 	}
 }
 
-export function place20<T>(value: T): T {
+export function place19<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.VariableDeclarator:
 			return value;
@@ -1260,13 +1286,13 @@ export function place20<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildVariableDeclarator: typeof buildVariableDeclarator }>()
 					?.buildVariableDeclarator ?? buildVariableDeclarator
-			)({ content: place22(value) } as never) as T;
+			)({ content: place21(value) } as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place21<T>(value: T): T {
+export function place20<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Identifier:
 			return (
@@ -1278,7 +1304,7 @@ export function place21<T>(value: T): T {
 	}
 }
 
-export function place22<T>(value: T): T {
+export function place21<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Discard:
 			return (
@@ -1290,7 +1316,7 @@ export function place22<T>(value: T): T {
 	}
 }
 
-export function place23<T>(value: T): T {
+export function place22<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.BracketedArgumentList:
 			return value;
@@ -1301,13 +1327,13 @@ export function place23<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.Argument:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
@@ -1328,7 +1354,6 @@ export function place23<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1359,16 +1384,19 @@ export function place23<T>(value: T): T {
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
 		case TSKindId.Arguments:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildBracketedArgumentList: typeof buildBracketedArgumentList }>()
 					?.buildBracketedArgumentList ?? buildBracketedArgumentList
-			)(place24(value) as never) as T;
+			)(place23(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place24<T>(value: T): T {
+export function place23<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Arguments:
 			return value;
@@ -1379,13 +1407,13 @@ export function place24<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.Argument:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
@@ -1406,7 +1434,6 @@ export function place24<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1436,15 +1463,18 @@ export function place24<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (recordBuilders<{ readonly buildArguments: typeof buildArguments }>()?.buildArguments ?? buildArguments)(
-				place19(value) as never
+				place18(value) as never
 			) as T;
 		default:
 			return value;
 	}
 }
 
-export function place25<T>(value: T): T {
+export function place24<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ArrayRankSpecifier:
 			return value;
@@ -1455,13 +1485,13 @@ export function place25<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -1481,7 +1511,6 @@ export function place25<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1510,6 +1539,9 @@ export function place25<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildArrayRankSpecifier: typeof buildArrayRankSpecifier }>()
 					?.buildArrayRankSpecifier ?? buildArrayRankSpecifier
@@ -1519,7 +1551,7 @@ export function place25<T>(value: T): T {
 	}
 }
 
-export function place26<T>(value: T): T {
+export function place25<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.CallingConvention:
 			return value;
@@ -1533,13 +1565,13 @@ export function place26<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildCallingConvention: typeof buildCallingConvention }>()?.buildCallingConvention ??
 				buildCallingConvention
-			)(place28(value) as never) as T;
+			)(place27(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place27<T>(value: T): T {
+export function place26<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FunctionPointerParameter:
 			return value;
@@ -1580,7 +1612,7 @@ export function place27<T>(value: T): T {
 	}
 }
 
-export function place28<T>(value: T): T {
+export function place27<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.CallingConventionArm:
 			return value;
@@ -1598,7 +1630,7 @@ export function place28<T>(value: T): T {
 	}
 }
 
-export function place29<T>(value: T): T {
+export function place28<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.TupleElement:
 			return value;
@@ -1641,7 +1673,7 @@ export function place29<T>(value: T): T {
 	}
 }
 
-export function place30<T>(value: T): T {
+export function place29<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.Block:
 			return value;
@@ -1655,13 +1687,11 @@ export function place30<T>(value: T): T {
 		case TSKindId.ForStatement:
 		case TSKindId.ReturnStatement:
 		case TSKindId.LockStatement:
-		case TSKindId.YieldStatement:
 		case TSKindId.ThrowStatement:
 		case TSKindId.TryStatement:
 		case TSKindId.UnsafeStatement:
 		case TSKindId.UsingStatement:
 		case TSKindId.ForeachStatement:
-		case TSKindId.GotoStatement:
 		case TSKindId.LabeledStatement:
 		case TSKindId.IfStatement:
 		case TSKindId.WhileStatement:
@@ -1677,6 +1707,11 @@ export function place30<T>(value: T): T {
 		case TSKindId.PreprocIfInTopLevel:
 		case TSKindId.SwitchStatementParenthesized:
 		case TSKindId.SwitchStatementTuple:
+		case TSKindId.YieldStatementReturn:
+		case TSKindId.YieldStatementBreak:
+		case TSKindId.GotoStatementLabel:
+		case TSKindId.GotoStatementCase:
+		case TSKindId.GotoStatementDefault:
 			return (recordBuilders<{ readonly buildBlock: typeof buildBlock }>()?.buildBlock ?? buildBlock)(
 				placeStatement(value) as never
 			) as T;
@@ -1685,7 +1720,7 @@ export function place30<T>(value: T): T {
 	}
 }
 
-export function place31<T>(value: T): T {
+export function place30<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ForStatementConditionsInitializer:
 			return value;
@@ -1696,13 +1731,13 @@ export function place31<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.VariableDeclaration:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
@@ -1723,7 +1758,6 @@ export function place31<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1752,6 +1786,9 @@ export function place31<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{
 					readonly buildForStatementConditionsInitializer: typeof buildForStatementConditionsInitializer;
@@ -1762,7 +1799,7 @@ export function place31<T>(value: T): T {
 	}
 }
 
-export function place32<T>(value: T): T {
+export function place31<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.FinallyClause:
 			return value;
@@ -1777,13 +1814,11 @@ export function place32<T>(value: T): T {
 		case TSKindId.ForStatement:
 		case TSKindId.ReturnStatement:
 		case TSKindId.LockStatement:
-		case TSKindId.YieldStatement:
 		case TSKindId.ThrowStatement:
 		case TSKindId.TryStatement:
 		case TSKindId.UnsafeStatement:
 		case TSKindId.UsingStatement:
 		case TSKindId.ForeachStatement:
-		case TSKindId.GotoStatement:
 		case TSKindId.LabeledStatement:
 		case TSKindId.IfStatement:
 		case TSKindId.WhileStatement:
@@ -1799,10 +1834,92 @@ export function place32<T>(value: T): T {
 		case TSKindId.PreprocIfInTopLevel:
 		case TSKindId.SwitchStatementParenthesized:
 		case TSKindId.SwitchStatementTuple:
+		case TSKindId.YieldStatementReturn:
+		case TSKindId.YieldStatementBreak:
+		case TSKindId.GotoStatementLabel:
+		case TSKindId.GotoStatementCase:
+		case TSKindId.GotoStatementDefault:
 			return (
 				recordBuilders<{ readonly buildFinallyClause: typeof buildFinallyClause }>()?.buildFinallyClause ??
 				buildFinallyClause
-			)(place30(value) as never) as T;
+			)(place29(value) as never) as T;
+		default:
+			return value;
+	}
+}
+
+export function place32<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.CatchFilterClause:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.ThisKeyword:
+		case TSKindId.BaseKeyword:
+		case TSKindId.NullLiteral:
+		case TSKindId.VerbatimStringLiteral:
+		case TSKindId.TrueKeyword:
+		case TSKindId.FalseKeyword:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
+		case TSKindId.GenericName:
+		case TSKindId.AssignmentExpression:
+		case TSKindId.BinaryExpression:
+		case TSKindId.PostfixUnaryExpression:
+		case TSKindId.PrefixUnaryExpression:
+		case TSKindId.PointerIndirectionExpression:
+		case TSKindId.QueryExpression:
+		case TSKindId.ConditionalExpression:
+		case TSKindId.ConditionalAccessExpression:
+		case TSKindId.AsExpression:
+		case TSKindId.IsExpression:
+		case TSKindId.IsPatternExpression:
+		case TSKindId.CastExpression:
+		case TSKindId.CheckedExpression:
+		case TSKindId.InvocationExpression:
+		case TSKindId.SwitchExpression:
+		case TSKindId.AwaitExpression:
+		case TSKindId.ThrowExpression:
+		case TSKindId.ElementAccessExpression:
+		case TSKindId.MemberAccessExpression:
+		case TSKindId.ObjectCreationExpression:
+		case TSKindId.ParenthesizedExpression:
+		case TSKindId.ParenthesizedLvalueExpression:
+		case TSKindId.LambdaExpression:
+		case TSKindId.ArrayCreationExpression:
+		case TSKindId.AnonymousMethodExpression:
+		case TSKindId.AnonymousObjectCreationExpression:
+		case TSKindId.ImplicitArrayCreationExpression:
+		case TSKindId.ImplicitObjectCreationExpression:
+		case TSKindId.ImplicitStackallocExpression:
+		case TSKindId.CollectionExpression:
+		case TSKindId.InitializerExpression:
+		case TSKindId.DefaultExpression:
+		case TSKindId.WithExpression:
+		case TSKindId.SizeofExpression:
+		case TSKindId.TypeofExpression:
+		case TSKindId.MakerefExpression:
+		case TSKindId.RefExpression:
+		case TSKindId.ReftypeExpression:
+		case TSKindId.RefvalueExpression:
+		case TSKindId.StackallocExpression:
+		case TSKindId.RangeExpression:
+		case TSKindId.TupleExpression:
+		case TSKindId.CharacterLiteral:
+		case TSKindId.StringLiteral:
+		case TSKindId.RawStringLiteral:
+		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
+			return (
+				recordBuilders<{ readonly buildCatchFilterClause: typeof buildCatchFilterClause }>()?.buildCatchFilterClause ??
+				buildCatchFilterClause
+			)(value as never) as T;
 		default:
 			return value;
 	}
@@ -1831,13 +1948,13 @@ export function placePattern<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -1857,7 +1974,6 @@ export function placePattern<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -1886,6 +2002,9 @@ export function placePattern<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildConstantPattern: typeof buildConstantPattern }>()?.buildConstantPattern ??
 				buildConstantPattern
@@ -1957,13 +2076,13 @@ export function place33<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.AliasQualifiedName:
 		case TSKindId.QualifiedName:
 		case TSKindId.GenericName:
@@ -2005,7 +2124,6 @@ export function place33<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2035,6 +2153,9 @@ export function place33<T>(value: T): T {
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
 		case TSKindId.SlicePattern:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildListPatternElements: typeof buildListPatternElements }>()
 					?.buildListPatternElements ?? buildListPatternElements
@@ -2090,13 +2211,13 @@ export function place35<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.AliasQualifiedName:
 		case TSKindId.QualifiedName:
 		case TSKindId.GenericName:
@@ -2139,7 +2260,6 @@ export function place35<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2168,6 +2288,9 @@ export function place35<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildPositionalPatternClause: typeof buildPositionalPatternClause }>()
 					?.buildPositionalPatternClause ?? buildPositionalPatternClause
@@ -2207,13 +2330,13 @@ export function place36<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.AliasQualifiedName:
 		case TSKindId.QualifiedName:
 		case TSKindId.GenericName:
@@ -2256,7 +2379,6 @@ export function place36<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2286,6 +2408,9 @@ export function place36<T>(value: T): T {
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
 		case TSKindId.Subpatterns:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildPropertyPatternClause: typeof buildPropertyPatternClause }>()
 					?.buildPropertyPatternClause ?? buildPropertyPatternClause
@@ -2325,13 +2450,13 @@ export function place37<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.AliasQualifiedName:
 		case TSKindId.QualifiedName:
 		case TSKindId.GenericName:
@@ -2373,7 +2498,6 @@ export function place37<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2402,6 +2526,9 @@ export function place37<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildSubpattern: typeof buildSubpattern }>()?.buildSubpattern ?? buildSubpattern
 			)({ pattern: placePattern(value) } as never) as T;
@@ -2440,13 +2567,13 @@ export function place38<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.AliasQualifiedName:
 		case TSKindId.QualifiedName:
 		case TSKindId.GenericName:
@@ -2489,7 +2616,6 @@ export function place38<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2518,6 +2644,9 @@ export function place38<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildSubpatterns: typeof buildSubpatterns }>()?.buildSubpatterns ?? buildSubpatterns
 			)(place37(value) as never) as T;
@@ -2534,7 +2663,7 @@ export function place39<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildElementBindingExpression: typeof buildElementBindingExpression }>()
 					?.buildElementBindingExpression ?? buildElementBindingExpression
-			)(place24(value) as never) as T;
+			)(place23(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2552,13 +2681,13 @@ export function place40<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -2578,7 +2707,6 @@ export function place40<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2607,6 +2735,9 @@ export function place40<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildSelectClause: typeof buildSelectClause }>()?.buildSelectClause ??
 				buildSelectClause
@@ -2639,13 +2770,13 @@ export function place42<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -2665,7 +2796,6 @@ export function place42<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2694,6 +2824,9 @@ export function place42<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (recordBuilders<{ readonly buildOrdering: typeof buildOrdering }>()?.buildOrdering ?? buildOrdering)({
 				expression: value
 			} as never) as T;
@@ -2713,13 +2846,13 @@ export function place43<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.Argument:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -2739,7 +2872,6 @@ export function place43<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2770,10 +2902,13 @@ export function place43<T>(value: T): T {
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
 		case TSKindId.Arguments:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildElementBindingExpression: typeof buildElementBindingExpression }>()
 					?.buildElementBindingExpression ?? buildElementBindingExpression
-			)(place24(value) as never) as T;
+			)(place23(value) as never) as T;
 		default:
 			return value;
 	}
@@ -2802,13 +2937,13 @@ export function place45<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -2828,7 +2963,6 @@ export function place45<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2857,6 +2991,9 @@ export function place45<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildWhenClause: typeof buildWhenClause }>()?.buildWhenClause ?? buildWhenClause
 			)(value as never) as T;
@@ -2876,13 +3013,13 @@ export function place46<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -2902,7 +3039,6 @@ export function place46<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -2931,6 +3067,9 @@ export function place46<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildInterpolationAlignmentClause: typeof buildInterpolationAlignmentClause }>()
 					?.buildInterpolationAlignmentClause ?? buildInterpolationAlignmentClause
@@ -2951,13 +3090,13 @@ export function place47<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -2977,7 +3116,6 @@ export function place47<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3006,6 +3144,9 @@ export function place47<T>(value: T): T {
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
 		case TSKindId.Expressions:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildInitializerExpression: typeof buildInitializerExpression }>()
 					?.buildInitializerExpression ?? buildInitializerExpression
@@ -3039,13 +3180,13 @@ export function place49<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -3065,7 +3206,6 @@ export function place49<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3095,6 +3235,9 @@ export function place49<T>(value: T): T {
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
 		case TSKindId.AnonymousObjectMemberDeclaratorArm:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{
 					readonly buildAnonymousObjectMemberDeclarators: typeof buildAnonymousObjectMemberDeclarators;
@@ -3116,13 +3259,13 @@ export function place50<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -3142,7 +3285,6 @@ export function place50<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3174,6 +3316,9 @@ export function place50<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildCollectionElements: typeof buildCollectionElements }>()
 					?.buildCollectionElements ?? buildCollectionElements
@@ -3195,13 +3340,13 @@ export function place51<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -3221,7 +3366,6 @@ export function place51<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3250,6 +3394,9 @@ export function place51<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildExpressionElement: typeof buildExpressionElement }>()?.buildExpressionElement ??
 				buildExpressionElement
@@ -3270,13 +3417,13 @@ export function place52<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -3296,7 +3443,6 @@ export function place52<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3325,6 +3471,9 @@ export function place52<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildExpressions: typeof buildExpressions }>()?.buildExpressions ?? buildExpressions
 			)(value as never) as T;
@@ -3380,9 +3529,9 @@ export function place56<T>(value: T): T {
 		case TSKindId.PreprocLineArm1:
 		case TSKindId.PreprocLineArm2:
 			return value;
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
 			return (
 				recordBuilders<{ readonly buildPreprocLineArm1: typeof buildPreprocLineArm1 }>()?.buildPreprocLineArm1 ??
 				buildPreprocLineArm1
@@ -3444,13 +3593,13 @@ export function place59<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -3470,7 +3619,6 @@ export function place59<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3499,6 +3647,9 @@ export function place59<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildConstantPattern: typeof buildConstantPattern }>()?.buildConstantPattern ??
 				buildConstantPattern
@@ -3550,13 +3701,13 @@ export function place60<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
 		case TSKindId.BinaryExpression:
@@ -3576,7 +3727,6 @@ export function place60<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3607,6 +3757,9 @@ export function place60<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildCollectionElement: typeof buildCollectionElement }>()?.buildCollectionElement ??
 				buildCollectionElement
@@ -3638,13 +3791,13 @@ export function place62<T>(value: T): T {
 		case TSKindId.VerbatimStringLiteral:
 		case TSKindId.TrueKeyword:
 		case TSKindId.FalseKeyword:
-		case TSKindId.IntegerLiteralArm1:
-		case TSKindId.IntegerLiteralArm2:
-		case TSKindId.IntegerLiteralArm3:
-		case TSKindId.RealLiteralArm1:
-		case TSKindId.RealLiteralArm2:
-		case TSKindId.RealLiteralArm3:
-		case TSKindId.RealLiteralArm4:
+		case TSKindId.IntegerLiteralDecimal:
+		case TSKindId.IntegerLiteralHex:
+		case TSKindId.IntegerLiteralBinary:
+		case TSKindId.RealLiteralPoint:
+		case TSKindId.RealLiteralLeadingPoint:
+		case TSKindId.RealLiteralScientific:
+		case TSKindId.RealLiteralSuffixed:
 		case TSKindId.Argument:
 		case TSKindId.GenericName:
 		case TSKindId.AssignmentExpression:
@@ -3665,7 +3818,6 @@ export function place62<T>(value: T): T {
 		case TSKindId.AwaitExpression:
 		case TSKindId.ThrowExpression:
 		case TSKindId.ElementAccessExpression:
-		case TSKindId.InterpolatedStringExpression:
 		case TSKindId.MemberAccessExpression:
 		case TSKindId.ObjectCreationExpression:
 		case TSKindId.ParenthesizedExpression:
@@ -3694,10 +3846,13 @@ export function place62<T>(value: T): T {
 		case TSKindId.StringLiteral:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.PreprocIfInExpression:
+		case TSKindId.InterpolatedStringExpressionRegular:
+		case TSKindId.InterpolatedStringExpressionVerbatim:
+		case TSKindId.InterpolatedStringExpressionRaw:
 			return (
 				recordBuilders<{ readonly buildTupleExpression: typeof buildTupleExpression }>()?.buildTupleExpression ??
 				buildTupleExpression
-			)(place19(value) as never) as T;
+			)(place18(value) as never) as T;
 		default:
 			return value;
 	}
@@ -3714,7 +3869,7 @@ export function place63<T>(value: T): T {
 			return (
 				recordBuilders<{ readonly buildEnumMemberDeclarationList: typeof buildEnumMemberDeclarationList }>()
 					?.buildEnumMemberDeclarationList ?? buildEnumMemberDeclarationList
-			)(place5(value) as never) as T;
+			)(place8(value) as never) as T;
 		default:
 			return value;
 	}
@@ -4694,7 +4849,9 @@ export function objectFileScopedNamespaceDeclaration$with$name(this: WithMembers
 export function buildClassDeclaration<
 	AttributeListsSlot extends T.ClassDeclaration.Config['attributeLists'],
 	NameSlot extends T.ClassDeclaration.Config['name'],
-	ElementsSlot extends T.ClassDeclaration.Config['elements'],
+	TypeParametersSlot extends T.ClassDeclaration.Config['typeParameters'],
+	ParametersSlot extends T.ClassDeclaration.Config['parameters'],
+	BaseListSlot extends T.ClassDeclaration.Config['baseList'],
 	TypeParameterConstraintsClausesSlot extends T.ClassDeclaration.Config['typeParameterConstraintsClauses'],
 	DeclarationListBodySlot extends T.ClassDeclaration.Config['declarationListBody']
 >(
@@ -4703,7 +4860,9 @@ export function buildClassDeclaration<
 		{
 			attributeLists: AttributeListsSlot;
 			name: NameSlot;
-			elements: ElementsSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
+			baseList: BaseListSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
 		},
@@ -4717,7 +4876,21 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 	);
 	const _modifier = listStorage<NonNullable<T.ClassDeclaration['_modifier']>>(config.modifiers ?? [], kindIdStorage);
 	const _name = config.name;
-	const _elements = listStorage<NonNullable<T.ClassDeclaration['_elements']>>(config.elements ?? []);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TypeParameterList
+	);
+	const _parameters = config.parameters;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.ClassDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -4730,7 +4903,9 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 			attributeLists: _attribute_lists,
 			modifiers: _modifier,
 			name: _name,
-			elements: _elements,
+			typeParameters: _type_parameters,
+			parameters: _parameters,
+			baseList: _base_list,
 			typeParameterConstraintsClauses: _type_parameter_constraints_clause,
 			declarationListBody: _declaration_list_body
 		});
@@ -4739,7 +4914,9 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 		_attribute_lists,
 		_modifier,
 		_name,
-		_elements,
+		_type_parameters,
+		_parameters,
+		_base_list,
 		_type_parameter_constraints_clause,
 		_declaration_list_body,
 		$_layout: undefined,
@@ -4747,7 +4924,9 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 		attributeLists: objectClassDeclaration$attributeLists,
 		modifiers: objectClassDeclaration$modifiers,
 		name: objectClassDeclaration$name,
-		elements: objectClassDeclaration$elements,
+		typeParameters: objectClassDeclaration$typeParameters,
+		parameters: objectClassDeclaration$parameters,
+		baseList: objectClassDeclaration$baseList,
 		typeParameterConstraintsClauses: objectClassDeclaration$typeParameterConstraintsClauses,
 		declarationListBody: objectClassDeclaration$declarationListBody,
 		$render: objectRender,
@@ -4766,7 +4945,9 @@ export function buildClassDeclaration(config: T.ClassDeclaration.Config): T.Clas
 		attributeLists: objectClassDeclaration$with$attributeLists,
 		modifiers: objectClassDeclaration$with$modifiers,
 		name: objectClassDeclaration$with$name,
-		elements: objectClassDeclaration$with$elements,
+		typeParameters: objectClassDeclaration$with$typeParameters,
+		parameters: objectClassDeclaration$with$parameters,
+		baseList: objectClassDeclaration$with$baseList,
 		typeParameterConstraintsClauses: objectClassDeclaration$with$typeParameterConstraintsClauses,
 		declarationListBody: objectClassDeclaration$with$declarationListBody,
 		[RECEIVER]: node
@@ -4796,9 +4977,106 @@ function buildClassDeclaration$with(node: Held, setter: string, args: readonly u
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildClassDeclaration({ ...config, name: value }))
 			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<(T.TypeParameterList | T.ParameterList | T.BaseList)[]>) =>
-				rebuilt(node, handle, () => buildClassDeclaration({ ...config, elements: restItems(values) }))
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'typeParameters',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
+								},
+								(value?: Admit<NonNullable<T.ClassDeclaration.Config>['typeParameters']>) =>
+									buildClassDeclaration({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
+				],
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
+			);
+		case 'parameters':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: (...items: never[]) =>
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16)),
+							alone: (kind) => kind === TSKindId.ParameterList
+						},
+						(value?: Admit<T.ParameterList>) => buildClassDeclaration({ ...config, parameters: place6(value) })
+					)
+				)
+			);
+		case 'baseList':
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.ClassDeclaration.Config>['baseList']>) =>
+									buildClassDeclaration({ ...config, baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				(kind) => kind === TSKindId.BaseList,
+				(kind) => kind === TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -4841,8 +5119,26 @@ export function objectClassDeclaration$modifiers(this: Held & Readonly<Record<st
 export function objectClassDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectClassDeclaration$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
+export function objectClassDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true);
+		},
+		true
+	);
+}
+export function objectClassDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_parameters');
+}
+export function objectClassDeclaration$baseList(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_base_list'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true);
+		},
+		true
+	);
 }
 export function objectClassDeclaration$typeParameterConstraintsClauses(
 	this: Held & Readonly<Record<string, unknown>>
@@ -4861,8 +5157,14 @@ export function objectClassDeclaration$with$modifiers(this: WithMembers, ...args
 export function objectClassDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectClassDeclaration$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+export function objectClassDeclaration$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
+}
+export function objectClassDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function objectClassDeclaration$with$baseList(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'baseList', args);
 }
 export function objectClassDeclaration$with$typeParameterConstraintsClauses(
 	this: WithMembers,
@@ -4877,7 +5179,9 @@ export function objectClassDeclaration$with$declarationListBody(this: WithMember
 export function buildStructDeclaration<
 	AttributeListsSlot extends T.StructDeclaration.Config['attributeLists'],
 	NameSlot extends T.StructDeclaration.Config['name'],
-	ElementsSlot extends T.StructDeclaration.Config['elements'],
+	TypeParametersSlot extends T.StructDeclaration.Config['typeParameters'],
+	ParametersSlot extends T.StructDeclaration.Config['parameters'],
+	BaseListSlot extends T.StructDeclaration.Config['baseList'],
 	TypeParameterConstraintsClausesSlot extends T.StructDeclaration.Config['typeParameterConstraintsClauses'],
 	DeclarationListBodySlot extends T.StructDeclaration.Config['declarationListBody']
 >(
@@ -4886,7 +5190,9 @@ export function buildStructDeclaration<
 		{
 			attributeLists: AttributeListsSlot;
 			name: NameSlot;
-			elements: ElementsSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
+			baseList: BaseListSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
 		},
@@ -4901,7 +5207,21 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 	const _modifier = listStorage<NonNullable<T.StructDeclaration['_modifier']>>(config.modifiers ?? [], kindIdStorage);
 	const _ref = strictBooleanStorage(config.ref);
 	const _name = config.name;
-	const _elements = listStorage<NonNullable<T.StructDeclaration['_elements']>>(config.elements ?? []);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TypeParameterList
+	);
+	const _parameters = config.parameters;
+	const _base_list = wrapHoisted(
+		config.baseList,
+		(v: readonly never[]) =>
+			v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.BaseList
+	);
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.StructDeclaration['_type_parameter_constraints_clause']>
 	>(config.typeParameterConstraintsClauses ?? []);
@@ -4915,7 +5235,9 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 			modifiers: _modifier,
 			ref: _ref,
 			name: _name,
-			elements: _elements,
+			typeParameters: _type_parameters,
+			parameters: _parameters,
+			baseList: _base_list,
 			typeParameterConstraintsClauses: _type_parameter_constraints_clause,
 			declarationListBody: _declaration_list_body
 		});
@@ -4925,7 +5247,9 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 		_modifier,
 		_ref,
 		_name,
-		_elements,
+		_type_parameters,
+		_parameters,
+		_base_list,
 		_type_parameter_constraints_clause,
 		_declaration_list_body,
 		$_layout: undefined,
@@ -4934,7 +5258,9 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 		modifiers: objectStructDeclaration$modifiers,
 		ref: objectStructDeclaration$ref,
 		name: objectStructDeclaration$name,
-		elements: objectStructDeclaration$elements,
+		typeParameters: objectStructDeclaration$typeParameters,
+		parameters: objectStructDeclaration$parameters,
+		baseList: objectStructDeclaration$baseList,
 		typeParameterConstraintsClauses: objectStructDeclaration$typeParameterConstraintsClauses,
 		declarationListBody: objectStructDeclaration$declarationListBody,
 		$render: objectRender,
@@ -4954,7 +5280,9 @@ export function buildStructDeclaration(config: T.StructDeclaration.Config): T.St
 		modifiers: objectStructDeclaration$with$modifiers,
 		ref: objectStructDeclaration$with$ref,
 		name: objectStructDeclaration$with$name,
-		elements: objectStructDeclaration$with$elements,
+		typeParameters: objectStructDeclaration$with$typeParameters,
+		parameters: objectStructDeclaration$with$parameters,
+		baseList: objectStructDeclaration$with$baseList,
 		typeParameterConstraintsClauses: objectStructDeclaration$with$typeParameterConstraintsClauses,
 		declarationListBody: objectStructDeclaration$with$declarationListBody,
 		[RECEIVER]: node
@@ -4988,9 +5316,106 @@ function buildStructDeclaration$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildStructDeclaration({ ...config, name: value }))
 			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<(T.TypeParameterList | T.ParameterList | T.BaseList)[]>) =>
-				rebuilt(node, handle, () => buildStructDeclaration({ ...config, elements: restItems(values) }))
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'typeParameters',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
+								},
+								(value?: Admit<NonNullable<T.StructDeclaration.Config>['typeParameters']>) =>
+									buildStructDeclaration({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
+				],
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
+			);
+		case 'parameters':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: (...items: never[]) =>
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16)),
+							alone: (kind) => kind === TSKindId.ParameterList
+						},
+						(value?: Admit<T.ParameterList>) => buildStructDeclaration({ ...config, parameters: place6(value) })
+					)
+				)
+			);
+		case 'baseList':
+			return hoistedWith(
+				node,
+				'baseList',
+				'_base_list',
+				'types',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'baseList',
+									kind: TSKindId.BaseList as const,
+									items: 'types',
+									optional: true,
+									make: buildBaseList
+								},
+								(value?: Admit<NonNullable<T.StructDeclaration.Config>['baseList']>) =>
+									buildStructDeclaration({ ...config, baseList: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0 ? undefined : (buildBaseList as unknown as (...items: never[]) => never)(...(v as never[])))(
+						args
+					)
+				],
+				(kind) => kind === TSKindId.BaseList,
+				(kind) => kind === TSKindId.BaseList
 			);
 		case 'typeParameterConstraintsClauses':
 			return applySetter(args, (...values: Admit<T.TypeParameterConstraintsClause[]>) =>
@@ -5036,8 +5461,26 @@ export function objectStructDeclaration$ref(this: Held & Readonly<Record<string,
 export function objectStructDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectStructDeclaration$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
+export function objectStructDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true);
+		},
+		true
+	);
+}
+export function objectStructDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_parameters');
+}
+export function objectStructDeclaration$baseList(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_base_list'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'types', '_type', true);
+		},
+		true
+	);
 }
 export function objectStructDeclaration$typeParameterConstraintsClauses(
 	this: Held & Readonly<Record<string, unknown>>
@@ -5059,8 +5502,14 @@ export function objectStructDeclaration$with$ref(this: WithMembers, ...args: unk
 export function objectStructDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectStructDeclaration$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+export function objectStructDeclaration$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
+}
+export function objectStructDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
+}
+export function objectStructDeclaration$with$baseList(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'baseList', args);
 }
 export function objectStructDeclaration$with$typeParameterConstraintsClauses(
 	this: WithMembers,
@@ -5839,7 +6288,7 @@ function buildDelegateDeclaration$with(node: Held, setter: string, args: readonl
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.DelegateDeclaration.Config>['parameters']>) =>
 									buildDelegateDeclaration({ ...config, parameters: value })
@@ -5851,7 +6300,7 @@ function buildDelegateDeclaration$with(node: Held, setter: string, args: readonl
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -5930,7 +6379,8 @@ export function objectDelegateDeclaration$with$typeParameterConstraintsClauses(
 export function buildRecordDeclaration<
 	AttributeListsSlot extends T.RecordDeclaration.Config['attributeLists'],
 	NameSlot extends T.RecordDeclaration.Config['name'],
-	ElementsSlot extends T.RecordDeclaration.Config['elements'],
+	TypeParametersSlot extends T.RecordDeclaration.Config['typeParameters'],
+	ParametersSlot extends T.RecordDeclaration.Config['parameters'],
 	RecordBaseSlot extends T.RecordDeclaration.Config['recordBase'],
 	TypeParameterConstraintsClausesSlot extends T.RecordDeclaration.Config['typeParameterConstraintsClauses'],
 	DeclarationListBodySlot extends T.RecordDeclaration.Config['declarationListBody']
@@ -5940,7 +6390,8 @@ export function buildRecordDeclaration<
 		{
 			attributeLists: AttributeListsSlot;
 			name: NameSlot;
-			elements: ElementsSlot;
+			typeParameters: TypeParametersSlot;
+			parameters: ParametersSlot;
 			recordBase: RecordBaseSlot;
 			typeParameterConstraintsClauses: TypeParameterConstraintsClausesSlot;
 			declarationListBody: DeclarationListBodySlot;
@@ -5956,7 +6407,15 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 	const _modifier = listStorage<NonNullable<T.RecordDeclaration['_modifier']>>(config.modifiers ?? [], kindIdStorage);
 	const _operator = kindIdStorage<NonNullable<T.RecordDeclaration['_operator']>>(config.operator);
 	const _name = config.name;
-	const _elements = listStorage<NonNullable<T.RecordDeclaration['_elements']>>(config.elements ?? []);
+	const _type_parameters = wrapHoisted(
+		config.typeParameters,
+		(v: readonly never[]) =>
+			v.length === 0
+				? undefined
+				: (buildTypeParameterList as unknown as (...items: never[]) => never)(...(v as never[])),
+		TSKindId.TypeParameterList
+	);
+	const _parameters = config.parameters;
 	const _record_base = config.recordBase;
 	const _type_parameter_constraints_clause = listStorage<
 		NonNullable<T.RecordDeclaration['_type_parameter_constraints_clause']>
@@ -5971,7 +6430,8 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 			modifiers: _modifier,
 			operator: _operator,
 			name: _name,
-			elements: _elements,
+			typeParameters: _type_parameters,
+			parameters: _parameters,
 			recordBase: _record_base,
 			typeParameterConstraintsClauses: _type_parameter_constraints_clause,
 			declarationListBody: _declaration_list_body
@@ -5982,7 +6442,8 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		_modifier,
 		_operator,
 		_name,
-		_elements,
+		_type_parameters,
+		_parameters,
 		_record_base,
 		_type_parameter_constraints_clause,
 		_declaration_list_body,
@@ -5992,7 +6453,8 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		modifiers: objectRecordDeclaration$modifiers,
 		operator: objectRecordDeclaration$operator,
 		name: objectRecordDeclaration$name,
-		elements: objectRecordDeclaration$elements,
+		typeParameters: objectRecordDeclaration$typeParameters,
+		parameters: objectRecordDeclaration$parameters,
 		recordBase: objectRecordDeclaration$recordBase,
 		typeParameterConstraintsClauses: objectRecordDeclaration$typeParameterConstraintsClauses,
 		declarationListBody: objectRecordDeclaration$declarationListBody,
@@ -6013,7 +6475,8 @@ export function buildRecordDeclaration(config: T.RecordDeclaration.Config): T.Re
 		modifiers: objectRecordDeclaration$with$modifiers,
 		operator: objectRecordDeclaration$with$operator,
 		name: objectRecordDeclaration$with$name,
-		elements: objectRecordDeclaration$with$elements,
+		typeParameters: objectRecordDeclaration$with$typeParameters,
+		parameters: objectRecordDeclaration$with$parameters,
 		recordBase: objectRecordDeclaration$with$recordBase,
 		typeParameterConstraintsClauses: objectRecordDeclaration$with$typeParameterConstraintsClauses,
 		declarationListBody: objectRecordDeclaration$with$declarationListBody,
@@ -6048,9 +6511,67 @@ function buildRecordDeclaration$with(node: Held, setter: string, args: readonly 
 			return applySetter(args, (value: Admit<T.Identifier>) =>
 				rebuilt(node, handle, () => buildRecordDeclaration({ ...config, name: value }))
 			);
-		case 'elements':
-			return applySetter(args, (...values: Admit<(T.TypeParameterList | T.ParameterList)[]>) =>
-				rebuilt(node, handle, () => buildRecordDeclaration({ ...config, elements: restItems(values) }))
+		case 'typeParameters':
+			return hoistedWith(
+				node,
+				'typeParameters',
+				'_type_parameters',
+				'typeParameters',
+				true,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'typeParameters',
+									kind: TSKindId.TypeParameterList as const,
+									items: 'typeParameters',
+									optional: true,
+									make: (...items: never[]) =>
+										(buildTypeParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place10))
+								},
+								(value?: Admit<NonNullable<T.RecordDeclaration.Config>['typeParameters']>) =>
+									buildRecordDeclaration({ ...config, typeParameters: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? undefined
+							: (buildTypeParameterList as unknown as (...items: never[]) => never)(
+									...(placeEach(v, place10) as never[])
+								))(args)
+				],
+				(kind) => kind === TSKindId.TypeParameterList,
+				(kind) => kind === TSKindId.TypeParameterList
+			);
+		case 'parameters':
+			return applySetter(args, (...args: unknown[]) =>
+				rebuilt(node, handle, () =>
+					listSlotWith(
+						node,
+						args,
+						{
+							slot: 'parameters',
+							kind: TSKindId.ParameterList as const,
+							items: 'elements',
+							optional: true,
+							empty: () => buildParameterList(),
+							make: (...items: never[]) =>
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16)),
+							alone: (kind) => kind === TSKindId.ParameterList
+						},
+						(value?: Admit<T.ParameterList>) => buildRecordDeclaration({ ...config, parameters: place6(value) })
+					)
+				)
 			);
 		case 'recordBase':
 			return applySetter(args, (value?: Admit<T.RecordBase>) =>
@@ -6100,8 +6621,17 @@ export function objectRecordDeclaration$operator(this: Held & Readonly<Record<st
 export function objectRecordDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_name');
 }
-export function objectRecordDeclaration$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
+export function objectRecordDeclaration$typeParameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_type_parameters'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'typeParameters', '_type_parameter', true);
+		},
+		true
+	);
+}
+export function objectRecordDeclaration$parameters(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_parameters');
 }
 export function objectRecordDeclaration$recordBase(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_record_base');
@@ -6126,8 +6656,11 @@ export function objectRecordDeclaration$with$operator(this: WithMembers, ...args
 export function objectRecordDeclaration$with$name(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'name', args);
 }
-export function objectRecordDeclaration$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+export function objectRecordDeclaration$with$typeParameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'typeParameters', args);
+}
+export function objectRecordDeclaration$with$parameters(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'parameters', args);
 }
 export function objectRecordDeclaration$with$recordBase(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'recordBase', args);
@@ -6231,7 +6764,7 @@ function buildPrimaryConstructorBaseType$with(node: Held, setter: string, args: 
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place18))
 								},
 								(value: Admit<NonNullable<T.PrimaryConstructorBaseType.Config>['argumentList']>) =>
 									buildPrimaryConstructorBaseType({ ...config, argumentList: value })
@@ -6243,7 +6776,7 @@ function buildPrimaryConstructorBaseType$with(node: Held, setter: string, args: 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(
 						args
 					)
 				],
@@ -6746,7 +7279,7 @@ function buildOperatorDeclaration$with(node: Held, setter: string, args: readonl
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.OperatorDeclaration.Config>['parameters']>) =>
 									buildOperatorDeclaration({ ...config, parameters: value })
@@ -6758,7 +7291,7 @@ function buildOperatorDeclaration$with(node: Held, setter: string, args: readonl
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -6840,7 +7373,7 @@ export function objectOperatorDeclaration$with$body(this: WithMembers, ...args: 
 
 export function buildConversionOperatorDeclaration<
 	AttributeListsSlot extends T.ConversionOperatorDeclaration.Config['attributeLists'],
-	ElementsSlot extends T.ConversionOperatorDeclaration.Config['elements'],
+	ExplicitInterfaceSpecifierSlot extends T.ConversionOperatorDeclaration.Config['explicitInterfaceSpecifier'],
 	TypeSlot extends T.ConversionOperatorDeclaration.Config['type'],
 	ParametersSlot extends T.ConversionOperatorDeclaration.Config['parameters'],
 	BodySlot extends T.ConversionOperatorDeclaration.Config['body']
@@ -6849,7 +7382,7 @@ export function buildConversionOperatorDeclaration<
 		T.ConversionOperatorDeclaration.Config,
 		{
 			attributeLists: AttributeListsSlot;
-			elements: ElementsSlot;
+			explicitInterfaceSpecifier: ExplicitInterfaceSpecifierSlot;
 			type: TypeSlot;
 			parameters: ParametersSlot;
 			body: BodySlot;
@@ -6869,10 +7402,12 @@ export function buildConversionOperatorDeclaration(
 		kindIdStorage
 	);
 	const _operator = kindIdStorage<NonNullable<T.ConversionOperatorDeclaration['_operator']>>(config.operator);
-	const _elements = listStorage<NonNullable<T.ConversionOperatorDeclaration['_elements']>>(
-		config.elements,
-		kindIdStorage
+	const _explicit_interface_specifier = wrapHoisted(
+		config.explicitInterfaceSpecifier,
+		(v: never) => buildExplicitInterfaceSpecifier(v),
+		TSKindId.ExplicitInterfaceSpecifier
 	);
+	const _checked = strictBooleanStorage(config.checked);
 	const _type = kindIdStorage<NonNullable<T.ConversionOperatorDeclaration['_type']>>(config.type);
 	const _parameters = orDefault(
 		wrapHoisted(
@@ -6892,7 +7427,8 @@ export function buildConversionOperatorDeclaration(
 			attributeLists: _attribute_lists,
 			modifiers: _modifier,
 			operator: _operator,
-			elements: _elements,
+			explicitInterfaceSpecifier: _explicit_interface_specifier,
+			checked: _checked,
 			type: _type,
 			parameters: _parameters,
 			body: _body
@@ -6902,7 +7438,8 @@ export function buildConversionOperatorDeclaration(
 		_attribute_lists,
 		_modifier,
 		_operator,
-		_elements,
+		_explicit_interface_specifier,
+		_checked,
 		_type,
 		_parameters,
 		_body,
@@ -6911,7 +7448,8 @@ export function buildConversionOperatorDeclaration(
 		attributeLists: objectConversionOperatorDeclaration$attributeLists,
 		modifiers: objectConversionOperatorDeclaration$modifiers,
 		operator: objectConversionOperatorDeclaration$operator,
-		elements: objectConversionOperatorDeclaration$elements,
+		explicitInterfaceSpecifier: objectConversionOperatorDeclaration$explicitInterfaceSpecifier,
+		checked: objectConversionOperatorDeclaration$checked,
 		type: objectConversionOperatorDeclaration$type,
 		parameters: objectConversionOperatorDeclaration$parameters,
 		body: objectConversionOperatorDeclaration$body,
@@ -6931,7 +7469,8 @@ export function buildConversionOperatorDeclaration(
 		attributeLists: objectConversionOperatorDeclaration$with$attributeLists,
 		modifiers: objectConversionOperatorDeclaration$with$modifiers,
 		operator: objectConversionOperatorDeclaration$with$operator,
-		elements: objectConversionOperatorDeclaration$with$elements,
+		explicitInterfaceSpecifier: objectConversionOperatorDeclaration$with$explicitInterfaceSpecifier,
+		checked: objectConversionOperatorDeclaration$with$checked,
 		type: objectConversionOperatorDeclaration$with$type,
 		parameters: objectConversionOperatorDeclaration$with$parameters,
 		body: objectConversionOperatorDeclaration$with$body,
@@ -6968,22 +7507,35 @@ function buildConversionOperatorDeclaration$with(node: Held, setter: string, arg
 			return applySetter(args, (value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['operator']>) =>
 				rebuilt(node, handle, () => buildConversionOperatorDeclaration({ ...config, operator: value }))
 			);
-		case 'elements':
-			return applySetter(
+		case 'explicitInterfaceSpecifier':
+			return hoistedWith(
+				node,
+				'explicitInterfaceSpecifier',
+				'_explicit_interface_specifier',
+				'name',
+				true,
+				false,
+				undefined,
+				handle,
 				args,
-				(
-					...values: Admit<
-						NonEmptyArray<
-							Extract<
-								NonNullable<NonNullable<T.ConversionOperatorDeclaration.Config>['elements']>,
-								readonly unknown[]
-							>[number]
-						>
-					>
-				) =>
-					rebuilt(node, handle, () =>
-						buildConversionOperatorDeclaration({ ...config, elements: placeEach(restItems(values), place13) })
-					)
+				(args) =>
+					applySetter(
+						args,
+						(value?: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['explicitInterfaceSpecifier']>) =>
+							rebuilt(node, handle, () =>
+								buildConversionOperatorDeclaration({ ...config, explicitInterfaceSpecifier: value })
+							)
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) =>
+						wrapHoisted(v, (v: never) => buildExplicitInterfaceSpecifier(v), TSKindId.ExplicitInterfaceSpecifier)
+					),
+				(kind) => kind === TSKindId.ExplicitInterfaceSpecifier
+			);
+		case 'checked':
+			return applySetter(args, (value?: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['checked']>) =>
+				rebuilt(node, handle, () => buildConversionOperatorDeclaration({ ...config, checked: value }))
 			);
 		case 'type':
 			return applySetter(args, (value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['type']>) =>
@@ -7012,7 +7564,7 @@ function buildConversionOperatorDeclaration$with(node: Held, setter: string, arg
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.ConversionOperatorDeclaration.Config>['parameters']>) =>
 									buildConversionOperatorDeclaration({ ...config, parameters: value })
@@ -7024,7 +7576,7 @@ function buildConversionOperatorDeclaration$with(node: Held, setter: string, arg
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -7049,8 +7601,19 @@ export function objectConversionOperatorDeclaration$modifiers(this: Held & Reado
 export function objectConversionOperatorDeclaration$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return this._operator;
 }
-export function objectConversionOperatorDeclaration$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
+export function objectConversionOperatorDeclaration$explicitInterfaceSpecifier(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return hoistRead(
+		objectSlot(this, '_explicit_interface_specifier'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'name', '_name', false);
+		},
+		false
+	);
+}
+export function objectConversionOperatorDeclaration$checked(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return this._checked;
 }
 export function objectConversionOperatorDeclaration$type(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_type');
@@ -7081,8 +7644,14 @@ export function objectConversionOperatorDeclaration$with$modifiers(this: WithMem
 export function objectConversionOperatorDeclaration$with$operator(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'operator', args);
 }
-export function objectConversionOperatorDeclaration$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+export function objectConversionOperatorDeclaration$with$explicitInterfaceSpecifier(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'explicitInterfaceSpecifier', args);
+}
+export function objectConversionOperatorDeclaration$with$checked(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'checked', args);
 }
 export function objectConversionOperatorDeclaration$with$type(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'type', args);
@@ -7384,7 +7953,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.ConstructorDeclaration.Config>['parameters']>) =>
 									buildConstructorDeclaration({ ...config, parameters: value })
@@ -7396,7 +7965,7 @@ function buildConstructorDeclaration$with(node: Held, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -7579,7 +8148,7 @@ function buildDestructorDeclaration$with(node: Held, setter: string, args: reado
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.DestructorDeclaration.Config>['parameters']>) =>
 									buildDestructorDeclaration({ ...config, parameters: value })
@@ -7591,7 +8160,7 @@ function buildDestructorDeclaration$with(node: Held, setter: string, args: reado
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -7878,7 +8447,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.MethodDeclaration.Config>['parameters']>) =>
 									buildMethodDeclaration({ ...config, parameters: value })
@@ -7890,7 +8459,7 @@ function buildMethodDeclaration$with(node: Held, setter: string, args: readonly 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -8025,7 +8594,17 @@ export function buildEventDeclaration(config: T.EventDeclaration.Config): T.Even
 		TSKindId.ExplicitInterfaceSpecifier
 	);
 	const _name = config.name;
-	const _accessors = config.accessors;
+	const _accessors = orDefault(
+		wrapHoisted(
+			config.accessors,
+			(v: readonly never[]) =>
+				v.length === 0
+					? buildAccessorList()
+					: (buildAccessorList as unknown as (...items: never[]) => never)(...(v as never[])),
+			TSKindId.AccessorList
+		),
+		() => buildAccessorList()
+	);
 	const handle = currentHandle();
 	if (handle !== undefined)
 		admitChildren(handle, 'event_declaration', {
@@ -8125,23 +8704,43 @@ function buildEventDeclaration$with(node: Held, setter: string, args: readonly u
 				rebuilt(node, handle, () => buildEventDeclaration({ ...config, name: value }))
 			);
 		case 'accessors':
-			return applySetter(args, (...args: unknown[]) =>
-				rebuilt(node, handle, () =>
-					listSlotWith(
-						node,
-						args,
-						{
-							slot: 'accessors',
-							kind: TSKindId.AccessorList as const,
-							items: 'accessorDeclarations',
-							optional: true,
-							empty: () => buildAccessorList(),
-							make: buildAccessorList,
-							alone: (kind) => kind === TSKindId.AccessorList
-						},
-						(value?: Admit<T.AccessorList>) => buildEventDeclaration({ ...config, accessors: place14(value) })
-					)
-				)
+			return hoistedWith(
+				node,
+				'accessors',
+				'_accessors',
+				'accessorDeclarations',
+				false,
+				true,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (...args: unknown[]) =>
+						rebuilt(node, handle, () =>
+							listSlotWith(
+								node,
+								args,
+								{
+									slot: 'accessors',
+									kind: TSKindId.AccessorList as const,
+									items: 'accessorDeclarations',
+									optional: false,
+									make: buildAccessorList
+								},
+								(value: Admit<NonNullable<T.EventDeclaration.Config>['accessors']>) =>
+									buildEventDeclaration({ ...config, accessors: value })
+							)
+						)
+					),
+				undefined,
+				(args: readonly never[]) => [
+					((v: readonly never[]) =>
+						v.length === 0
+							? buildAccessorList()
+							: (buildAccessorList as unknown as (...items: never[]) => never)(...(v as never[])))(args)
+				],
+				(kind) => kind === TSKindId.AccessorList,
+				(kind) => kind === TSKindId.AccessorList
 			);
 	}
 	throw new Error(`event_declaration has no $with.${setter}`);
@@ -8170,7 +8769,13 @@ export function objectEventDeclaration$name(this: Held & Readonly<Record<string,
 	return objectSlot(this, '_name');
 }
 export function objectEventDeclaration$accessors(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_accessors');
+	return hoistRead(
+		objectSlot(this, '_accessors'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'accessorDeclarations', '_accessor_declaration', true);
+		},
+		true
+	);
 }
 export function objectEventDeclaration$with$attributeLists(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'attributeLists', args);
@@ -8352,14 +8957,9 @@ export function objectAccessorList$with$accessorDeclarations(this: WithMembers, 
 
 export function buildAccessorDeclaration<
 	AttributeListsSlot extends T.AccessorDeclaration.Config['attributeLists'],
-	NameSlot extends T.AccessorDeclaration.Config['name'],
 	BodySlot extends T.AccessorDeclaration.Config['body']
 >(
-	config: RefusingConfig<
-		T.AccessorDeclaration.Config,
-		{ attributeLists: AttributeListsSlot; name: NameSlot; body: BodySlot },
-		T.AccessorDeclaration
-	>
+	config: RefusingConfig<T.AccessorDeclaration.Config, { attributeLists: AttributeListsSlot; body: BodySlot }>
 ): T.AccessorDeclaration.Bound;
 export function buildAccessorDeclaration(config: T.AccessorDeclaration.Config): T.AccessorDeclaration.Bound {
 	currentHandle()?.admit?.(TSKindId.AccessorDeclaration, [config]);
@@ -8447,7 +9047,7 @@ export function objectAccessorDeclaration$modifiers(this: Held & Readonly<Record
 	return this._modifier;
 }
 export function objectAccessorDeclaration$name(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_name');
+	return this._name;
 }
 export function objectAccessorDeclaration$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return objectSlot(this, '_body');
@@ -8633,7 +9233,7 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 									optional: false,
 									make: (...items: never[]) =>
 										(buildBracketedParameterList as unknown as (...items: never[]) => never)(
-											...placeEach(items, place17)
+											...placeEach(items, place16)
 										)
 								},
 								(value: Admit<NonNullable<T.IndexerDeclaration.Config>['parameters']>) =>
@@ -8647,7 +9247,7 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 						v.length === 0
 							? buildBracketedParameterList()
 							: (buildBracketedParameterList as unknown as (...items: never[]) => never)(
-									...(placeEach(v, place17) as never[])
+									...(placeEach(v, place16) as never[])
 								))(args)
 				],
 				(kind) => kind === TSKindId.BracketedParameterList,
@@ -8670,8 +9270,8 @@ function buildIndexerDeclaration$with(node: Held, setter: string, args: readonly
 						},
 						(value: Admit<T.AccessorList>) =>
 							fillsSlot(value)
-								? buildIndexerDeclaration({ ...config, value: undefined, accessors: place14(value) })
-								: buildIndexerDeclaration({ ...config, accessors: place14(value) })
+								? buildIndexerDeclaration({ ...config, value: undefined, accessors: place13(value) })
+								: buildIndexerDeclaration({ ...config, accessors: place13(value) })
 					)
 				)
 			);
@@ -8808,7 +9408,7 @@ function buildBracketedParameterList$with(node: Held, setter: string, args: read
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.Parameter | T.ParameterArray>[]) =>
-				rebuilt(node, handle, () => buildBracketedParameterList(...placeEach(restItems(vs), place17)))
+				rebuilt(node, handle, () => buildBracketedParameterList(...placeEach(restItems(vs), place16)))
 			);
 	}
 	throw new Error(`bracketed_parameter_list has no $with.${setter}`);
@@ -8953,7 +9553,7 @@ function buildPropertyDeclaration$with(node: Held, setter: string, args: readonl
 			);
 		case 'content':
 			return applySetter(args, (value: Admit<T.PropertyDeclarationArm | T.ArrowExpressionClause>) =>
-				rebuilt(node, handle, () => buildPropertyDeclaration({ ...config, content: place18(value) }))
+				rebuilt(node, handle, () => buildPropertyDeclaration({ ...config, content: place17(value) }))
 			);
 	}
 	throw new Error(`property_declaration has no $with.${setter}`);
@@ -9096,7 +9696,7 @@ function buildParameterList$with(node: Held, setter: string, args: readonly unkn
 	switch (setter) {
 		case 'elements':
 			return applySetter(args, (...vs: Admit<T.Parameter | T.ParameterArray>[]) =>
-				rebuilt(node, handle, () => buildParameterList(...placeEach(restItems(vs), place17)))
+				rebuilt(node, handle, () => buildParameterList(...placeEach(restItems(vs), place16)))
 			);
 	}
 	throw new Error(`parameter_list has no $with.${setter}`);
@@ -9431,7 +10031,7 @@ function buildConstructorInitializer$with(node: Held, setter: string, args: read
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place18))
 								},
 								(value: Admit<NonNullable<T.ConstructorInitializer.Config>['argumentList']>) =>
 									buildConstructorInitializer({ ...config, argumentList: value })
@@ -9443,7 +10043,7 @@ function buildConstructorInitializer$with(node: Held, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(
 						args
 					)
 				],
@@ -9512,7 +10112,7 @@ function buildArgumentList$with(node: Held, setter: string, args: readonly unkno
 	switch (setter) {
 		case 'arguments':
 			return applySetter(args, (...vs: Admit<T.Argument>[]) =>
-				rebuilt(node, handle, () => buildArgumentList(...placeEach(restItems(vs), place19)))
+				rebuilt(node, handle, () => buildArgumentList(...placeEach(restItems(vs), place18)))
 			);
 	}
 	throw new Error(`argument_list has no $with.${setter}`);
@@ -9811,7 +10411,7 @@ function buildVariableDeclaration$with(node: Held, setter: string, args: readonl
 		case 'variableDeclarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.VariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildVariableDeclaration({ ...config, variableDeclarators: placeEach(restItems(values), place20) })
+					buildVariableDeclaration({ ...config, variableDeclarators: placeEach(restItems(values), place19) })
 				)
 			);
 	}
@@ -9894,7 +10494,7 @@ function buildUsingVariableDeclaration$with(node: Held, setter: string, args: re
 		case 'usingVariableDeclarators':
 			return applySetter(args, (...values: Admit<NonEmptyArray<T.UsingVariableDeclarator>>) =>
 				rebuilt(node, handle, () =>
-					buildUsingVariableDeclaration({ ...config, usingVariableDeclarators: placeEach(restItems(values), place21) })
+					buildUsingVariableDeclaration({ ...config, usingVariableDeclarators: placeEach(restItems(values), place20) })
 				)
 			);
 	}
@@ -10004,7 +10604,7 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 							arrays: true
 						},
 						(value: Admit<T.TuplePattern | T.Identifier>) =>
-							buildVariableDeclarator({ ...config, content: place22(value) })
+							buildVariableDeclarator({ ...config, content: place21(value) })
 					)
 				)
 			);
@@ -10032,7 +10632,7 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 									optional: true,
 									make: (...items: never[]) =>
 										(buildBracketedArgumentList as unknown as (...items: never[]) => never)(
-											...placeEach(items, place19)
+											...placeEach(items, place18)
 										),
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 									inner: TSKindId.Arguments
@@ -10050,7 +10650,7 @@ function buildVariableDeclarator$with(node: Held, setter: string, args: readonly
 							: buildBracketedArgumentList(
 									isNodeOfKind(v, TSKindId.Arguments)
 										? (v as never)
-										: (buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[]))
+										: (buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[]))
 								))(wholeOr(args, (kind) => kind === TSKindId.Arguments))
 				],
 				(kind) => kind === TSKindId.BracketedArgumentList,
@@ -10302,7 +10902,7 @@ function buildBracketedArgumentList$with(node: Held, setter: string, args: reado
 									items: 'items',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place18)),
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
 								},
 								(value: Admit<NonNullable<T.Arguments>>) => _buildBracketedArgumentList(value)
@@ -10312,7 +10912,7 @@ function buildBracketedArgumentList$with(node: Held, setter: string, args: reado
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(args)
+						(buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(args)
 				],
 				(kind) => kind === TSKindId.Arguments,
 				(kind) => kind === TSKindId.Arguments
@@ -11057,14 +11657,14 @@ function buildFunctionPointerType$with(node: Held, setter: string, args: readonl
 							alone: (kind) => kind === TSKindId.CallingConventionArm
 						},
 						(value?: Admit<T.CallingConvention>) =>
-							buildFunctionPointerType({ ...config, callingConvention: place26(value) })
+							buildFunctionPointerType({ ...config, callingConvention: place25(value) })
 					)
 				)
 			);
 		case 'functionPointerParameters':
 			return applySetter(args, (...values: Admit<T.FunctionPointerParameter[]>) =>
 				rebuilt(node, handle, () =>
-					buildFunctionPointerType({ ...config, functionPointerParameters: placeEach(restItems(values), place27) })
+					buildFunctionPointerType({ ...config, functionPointerParameters: placeEach(restItems(values), place26) })
 				)
 			);
 		case 'returns':
@@ -11149,7 +11749,7 @@ function buildCallingConvention$with(node: Held, setter: string, args: readonly 
 							alone: (kind) => kind === TSKindId.CallingConventionArm
 						},
 						(value: Admit<NonNullable<TSKindId.ManagedKeyword | T.CallingConventionArm>>) =>
-							buildCallingConvention(place28(value))
+							buildCallingConvention(place27(value))
 					)
 				)
 			);
@@ -11382,7 +11982,7 @@ function buildTupleType$with(node: Held, setter: string, args: readonly unknown[
 	switch (setter) {
 		case 'tupleElements':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.TupleElement>>) =>
-				rebuilt(node, handle, () => buildTupleType(...placeEach(restItems(vs), place29)))
+				rebuilt(node, handle, () => buildTupleType(...placeEach(restItems(vs), place28)))
 			);
 	}
 	throw new Error(`tuple_type has no $with.${setter}`);
@@ -12092,53 +12692,6 @@ export function objectLockStatement$with$statement(this: WithMembers, ...args: u
 	return callSetter(this, 'statement', args);
 }
 
-export function buildYieldStatement(): T.EmptyYieldStatement;
-export function buildYieldStatement<V extends Admit<T.Expression>>(
-	...value: [value?: V] & RefuseUndeclared<V, RefusedWordsAt<T.YieldStatement, 'expression'>>
-): T.YieldStatement.Bound;
-export function buildYieldStatement(value?: Admit<T.Expression>): T.YieldStatement.Bound {
-	const _expression = kindIdStorage<NonNullable<T.YieldStatement['_expression']>>(value);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'yield_statement', { expression: _expression });
-	const node = {
-		$type: TSKindId.YieldStatement as const,
-		_expression,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		expression: objectYieldStatement$expression,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[WITH]: buildYieldStatement$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = { expression: objectYieldStatement$with$expression, [RECEIVER]: node };
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.YieldStatement.Bound;
-}
-
-function buildYieldStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	switch (setter) {
-		case 'expression':
-			return applySetter(args, (value?: Admit<NonNullable<T.Expression>>) =>
-				rebuilt(node, handle, () => buildYieldStatement(value))
-			);
-	}
-	throw new Error(`yield_statement has no $with.${setter}`);
-}
-export function objectYieldStatement$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_expression');
-}
-export function objectYieldStatement$with$expression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expression', args);
-}
-
 export function buildSwitchBody(): T.EmptySwitchBody;
 export function buildSwitchBody<A extends Admit<T.SwitchSection[]>>(
 	...children: A & RefuseUndeclared<A>
@@ -12462,7 +13015,7 @@ function buildTryStatement$with(node: Held, setter: string, args: readonly unkno
 							arrays: true,
 							inner: TSKindId.Block
 						},
-						(value?: Admit<T.FinallyClause>) => buildTryStatement({ ...config, finallyClause: place32(value) })
+						(value?: Admit<T.FinallyClause>) => buildTryStatement({ ...config, finallyClause: place31(value) })
 					)
 				)
 			);
@@ -12495,14 +13048,19 @@ export function objectTryStatement$with$finallyClause(this: WithMembers, ...args
 }
 
 export function buildCatchClause<
-	ElementsSlot extends T.CatchClause.Config['elements'],
+	DeclarationSlot extends T.CatchClause.Config['declaration'],
+	FilterSlot extends T.CatchClause.Config['filter'],
 	BodySlot extends T.CatchClause.Config['body']
 >(
-	config?: RefusingConfig<Partial<T.CatchClause.Config>, { elements: ElementsSlot; body: BodySlot }>
+	config?: RefusingConfig<
+		Partial<T.CatchClause.Config>,
+		{ declaration: DeclarationSlot; filter: FilterSlot; body: BodySlot }
+	>
 ): T.CatchClause.Bound;
 export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.CatchClause.Bound {
 	currentHandle()?.admit?.(TSKindId.CatchClause, [config]);
-	const _elements = listStorage<NonNullable<T.CatchClause['_elements']>>(config.elements ?? []);
+	const _declaration = config.declaration;
+	const _filter = wrapHoisted(config.filter, (v: never) => buildCatchFilterClause(v), TSKindId.CatchFilterClause);
 	const _body = orDefault(
 		wrapHoisted(
 			config.body,
@@ -12513,14 +13071,17 @@ export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.
 		() => buildBlock()
 	);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'catch_clause', { elements: _elements, body: _body });
+	if (handle !== undefined)
+		admitChildren(handle, 'catch_clause', { declaration: _declaration, filter: _filter, body: _body });
 	const node = {
 		$type: TSKindId.CatchClause as const,
-		_elements,
+		_declaration,
+		_filter,
 		_body,
 		$_layout: undefined,
 		$with: undefined as unknown as object,
-		elements: objectCatchClause$elements,
+		declaration: objectCatchClause$declaration,
+		filter: objectCatchClause$filter,
 		body: objectCatchClause$body,
 		$render: objectRender,
 		toString: handleToString,
@@ -12534,7 +13095,12 @@ export function buildCatchClause(config: Partial<T.CatchClause.Config> = {}): T.
 		[WITH]: buildCatchClause$with,
 		[Symbol.dispose]: releaseNothing
 	};
-	node.$with = { elements: objectCatchClause$with$elements, body: objectCatchClause$with$body, [RECEIVER]: node };
+	node.$with = {
+		declaration: objectCatchClause$with$declaration,
+		filter: objectCatchClause$with$filter,
+		body: objectCatchClause$with$body,
+		[RECEIVER]: node
+	};
 	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
 	return node as unknown as T.CatchClause.Bound;
 }
@@ -12543,9 +13109,29 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 	const handle = node[HANDLE];
 	const config = node[INPUT] as T.CatchClause.Config;
 	switch (setter) {
-		case 'elements':
-			return applySetter(args, (...values: Admit<(T.CatchDeclaration | T.CatchFilterClause)[]>) =>
-				rebuilt(node, handle, () => buildCatchClause({ ...config, elements: restItems(values) }))
+		case 'declaration':
+			return applySetter(args, (value?: Admit<T.CatchDeclaration>) =>
+				rebuilt(node, handle, () => buildCatchClause({ ...config, declaration: value }))
+			);
+		case 'filter':
+			return hoistedWith(
+				node,
+				'filter',
+				'_filter',
+				'expression',
+				true,
+				false,
+				undefined,
+				handle,
+				args,
+				(args) =>
+					applySetter(args, (value?: Admit<NonNullable<T.CatchClause.Config>['filter']>) =>
+						rebuilt(node, handle, () => buildCatchClause({ ...config, filter: value }))
+					),
+				undefined,
+				(args: readonly never[]) =>
+					args.map((v) => wrapHoisted(v, (v: never) => buildCatchFilterClause(v), TSKindId.CatchFilterClause)),
+				(kind) => kind === TSKindId.CatchFilterClause
 			);
 		case 'body':
 			return hoistedWith(
@@ -12595,8 +13181,17 @@ function buildCatchClause$with(node: Held, setter: string, args: readonly unknow
 	}
 	throw new Error(`catch_clause has no $with.${setter}`);
 }
-export function objectCatchClause$elements(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlots(this, '_elements');
+export function objectCatchClause$declaration(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_declaration');
+}
+export function objectCatchClause$filter(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return hoistRead(
+		objectSlot(this, '_filter'),
+		function (this: Held): unknown {
+			return storedSlotRead(this, 'expression', '_expression', false);
+		},
+		false
+	);
 }
 export function objectCatchClause$body(this: Held & Readonly<Record<string, unknown>>): unknown {
 	return hoistRead(
@@ -12607,8 +13202,11 @@ export function objectCatchClause$body(this: Held & Readonly<Record<string, unkn
 		true
 	);
 }
-export function objectCatchClause$with$elements(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'elements', args);
+export function objectCatchClause$with$declaration(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'declaration', args);
+}
+export function objectCatchClause$with$filter(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'filter', args);
 }
 export function objectCatchClause$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
@@ -13167,73 +13765,6 @@ export function objectForeachStatement$with$right(this: WithMembers, ...args: un
 }
 export function objectForeachStatement$with$body(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'body', args);
-}
-
-export function buildGotoStatement(): T.EmptyGotoStatement;
-export function buildGotoStatement<ExpressionSlot extends T.GotoStatement.Config['expression']>(
-	config?: RefusingConfig<Partial<T.GotoStatement.Config>, { expression: ExpressionSlot }, T.GotoStatement>
-): T.GotoStatement.Bound;
-export function buildGotoStatement(config: Partial<T.GotoStatement.Config> = {}): T.GotoStatement.Bound {
-	currentHandle()?.admit?.(TSKindId.GotoStatement, [config]);
-	const _operator = kindIdStorage<NonNullable<T.GotoStatement['_operator']>>(config.operator);
-	const _expression = kindIdStorage<NonNullable<T.GotoStatement['_expression']>>(config.expression);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'goto_statement', { operator: _operator, expression: _expression });
-	const node = {
-		$type: TSKindId.GotoStatement as const,
-		_operator,
-		_expression,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		operator: objectGotoStatement$operator,
-		expression: objectGotoStatement$expression,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildGotoStatement$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		operator: objectGotoStatement$with$operator,
-		expression: objectGotoStatement$with$expression,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, inner: objectInner, [RECEIVER]: node };
-	return node as unknown as T.GotoStatement.Bound;
-}
-
-function buildGotoStatement$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.GotoStatement.Config;
-	switch (setter) {
-		case 'operator':
-			return applySetter(args, (value?: Admit<NonNullable<T.GotoStatement.Config>['operator']>) =>
-				rebuilt(node, handle, () => buildGotoStatement({ ...config, operator: value }))
-			);
-		case 'expression':
-			return applySetter(args, (value?: Admit<NonNullable<T.GotoStatement.Config>['expression']>) =>
-				rebuilt(node, handle, () => buildGotoStatement({ ...config, expression: value }))
-			);
-	}
-	throw new Error(`goto_statement has no $with.${setter}`);
-}
-export function objectGotoStatement$operator(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return this._operator;
-}
-export function objectGotoStatement$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_expression');
-}
-export function objectGotoStatement$with$operator(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'operator', args);
-}
-export function objectGotoStatement$with$expression(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'expression', args);
 }
 
 export function buildLabeledStatement<
@@ -13801,7 +14332,7 @@ function buildLocalFunctionStatement$with(node: Held, setter: string, args: read
 									items: 'elements',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17))
+										(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16))
 								},
 								(value: Admit<NonNullable<T.LocalFunctionStatement.Config>['parameters']>) =>
 									buildLocalFunctionStatement({ ...config, parameters: value })
@@ -13813,7 +14344,7 @@ function buildLocalFunctionStatement$with(node: Held, setter: string, args: read
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildParameterList()
-							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place17) as never[])))(
+							: (buildParameterList as unknown as (...items: never[]) => never)(...(placeEach(v, place16) as never[])))(
 						args
 					)
 				],
@@ -17059,7 +17590,7 @@ function buildInvocationExpression$with(node: Held, setter: string, args: readon
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place18))
 								},
 								(value: Admit<NonNullable<T.InvocationExpression.Config>['arguments']>) =>
 									buildInvocationExpression({ ...config, arguments: value })
@@ -17071,7 +17602,7 @@ function buildInvocationExpression$with(node: Held, setter: string, args: readon
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(
 						args
 					)
 				],
@@ -17567,7 +18098,7 @@ function buildElementAccessExpression$with(node: Held, setter: string, args: rea
 									optional: false,
 									make: (...items: never[]) =>
 										(buildBracketedArgumentList as unknown as (...items: never[]) => never)(
-											...placeEach(items, place19)
+											...placeEach(items, place18)
 										),
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } },
 									inner: TSKindId.Arguments
@@ -17583,7 +18114,7 @@ function buildElementAccessExpression$with(node: Held, setter: string, args: rea
 						buildBracketedArgumentList(
 							isNodeOfKind(v, TSKindId.Arguments)
 								? (v as never)
-								: (buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[]))
+								: (buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[]))
 						))(wholeOr(args, (kind) => kind === TSKindId.Arguments))
 				],
 				(kind) => kind === TSKindId.BracketedArgumentList,
@@ -17609,332 +18140,6 @@ export function objectElementAccessExpression$with$expression(this: WithMembers,
 }
 export function objectElementAccessExpression$with$subscript(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'subscript', args);
-}
-
-export function buildInterpolatedStringExpression<
-	InterpolatedStringContentsSlot extends T.InterpolatedStringExpression.Config['interpolatedStringContents'],
-	InterpolatedVerbatimStringContentsSlot extends
-		T.InterpolatedStringExpression.Config['interpolatedVerbatimStringContents'],
-	InterpolatedRawStringContentsSlot extends T.InterpolatedStringExpression.Config['interpolatedRawStringContents'],
-	InterpolationRegularStartSlot extends T.InterpolatedStringExpression.Config['interpolationRegularStart'],
-	InterpolationVerbatimStartSlot extends T.InterpolatedStringExpression.Config['interpolationVerbatimStart'],
-	InterpolationRawStartSlot extends T.InterpolatedStringExpression.Config['interpolationRawStart'],
-	InterpolationStartQuoteSlot extends T.InterpolatedStringExpression.Config['interpolationStartQuote'],
-	InterpolationEndQuoteSlot extends T.InterpolatedStringExpression.Config['interpolationEndQuote']
->(
-	config?: RefusingConfig<
-		Partial<T.InterpolatedStringExpression.Config>,
-		{
-			interpolatedStringContents: InterpolatedStringContentsSlot;
-			interpolatedVerbatimStringContents: InterpolatedVerbatimStringContentsSlot;
-			interpolatedRawStringContents: InterpolatedRawStringContentsSlot;
-			interpolationRegularStart: InterpolationRegularStartSlot;
-			interpolationVerbatimStart: InterpolationVerbatimStartSlot;
-			interpolationRawStart: InterpolationRawStartSlot;
-			interpolationStartQuote: InterpolationStartQuoteSlot;
-			interpolationEndQuote: InterpolationEndQuoteSlot;
-		}
-	>
-): T.InterpolatedStringExpression.Bound;
-export function buildInterpolatedStringExpression(
-	config: Partial<T.InterpolatedStringExpression.Config> = {}
-): T.InterpolatedStringExpression.Bound {
-	currentHandle()?.admit?.(TSKindId.InterpolatedStringExpression, [config]);
-	const _interpolated_string_contents = listStorage<
-		NonNullable<T.InterpolatedStringExpression['_interpolated_string_contents']>
-	>(config.interpolatedStringContents ?? []);
-	const _interpolated_verbatim_string_contents = listStorage<
-		NonNullable<T.InterpolatedStringExpression['_interpolated_verbatim_string_contents']>
-	>(config.interpolatedVerbatimStringContents ?? []);
-	const _interpolated_raw_string_contents = listStorage<
-		NonNullable<T.InterpolatedStringExpression['_interpolated_raw_string_contents']>
-	>(config.interpolatedRawStringContents ?? []);
-	const _interpolation_regular_start = config.interpolationRegularStart;
-	const _interpolation_verbatim_start = config.interpolationVerbatimStart;
-	const _interpolation_raw_start = config.interpolationRawStart;
-	const _interpolation_start_quote = config.interpolationStartQuote;
-	const _interpolation_end_quote = config.interpolationEndQuote;
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'interpolated_string_expression', {
-			interpolatedStringContents: _interpolated_string_contents,
-			interpolatedVerbatimStringContents: _interpolated_verbatim_string_contents,
-			interpolatedRawStringContents: _interpolated_raw_string_contents,
-			interpolationRegularStart: _interpolation_regular_start,
-			interpolationVerbatimStart: _interpolation_verbatim_start,
-			interpolationRawStart: _interpolation_raw_start,
-			interpolationStartQuote: _interpolation_start_quote,
-			interpolationEndQuote: _interpolation_end_quote
-		});
-	const node = {
-		$type: TSKindId.InterpolatedStringExpression as const,
-		_interpolated_string_contents,
-		_interpolated_verbatim_string_contents,
-		_interpolated_raw_string_contents,
-		_interpolation_regular_start,
-		_interpolation_verbatim_start,
-		_interpolation_raw_start,
-		_interpolation_start_quote,
-		_interpolation_end_quote,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		interpolatedStringContents: objectInterpolatedStringExpression$interpolatedStringContents,
-		interpolatedVerbatimStringContents: objectInterpolatedStringExpression$interpolatedVerbatimStringContents,
-		interpolatedRawStringContents: objectInterpolatedStringExpression$interpolatedRawStringContents,
-		interpolationRegularStart: objectInterpolatedStringExpression$interpolationRegularStart,
-		interpolationVerbatimStart: objectInterpolatedStringExpression$interpolationVerbatimStart,
-		interpolationRawStart: objectInterpolatedStringExpression$interpolationRawStart,
-		interpolationStartQuote: objectInterpolatedStringExpression$interpolationStartQuote,
-		interpolationEndQuote: objectInterpolatedStringExpression$interpolationEndQuote,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildInterpolatedStringExpression$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		interpolatedStringContents: objectInterpolatedStringExpression$with$interpolatedStringContents,
-		interpolatedVerbatimStringContents: objectInterpolatedStringExpression$with$interpolatedVerbatimStringContents,
-		interpolatedRawStringContents: objectInterpolatedStringExpression$with$interpolatedRawStringContents,
-		interpolationRegularStart: objectInterpolatedStringExpression$with$interpolationRegularStart,
-		interpolationVerbatimStart: objectInterpolatedStringExpression$with$interpolationVerbatimStart,
-		interpolationRawStart: objectInterpolatedStringExpression$with$interpolationRawStart,
-		interpolationStartQuote: objectInterpolatedStringExpression$with$interpolationStartQuote,
-		interpolationEndQuote: objectInterpolatedStringExpression$with$interpolationEndQuote,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.InterpolatedStringExpression.Bound;
-}
-
-function buildInterpolatedStringExpression$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.InterpolatedStringExpression.Config;
-	switch (setter) {
-		case 'interpolatedStringContents':
-			return applySetter(args, (...values: Admit<(T.StringContent | T.EscapeSequence | T.Interpolation)[]>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(restItems(values))
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedVerbatimStringContents: undefined,
-								interpolatedRawStringContents: undefined,
-								interpolationVerbatimStart: undefined,
-								interpolationRawStart: undefined,
-								interpolationStartQuote: undefined,
-								interpolationEndQuote: undefined,
-								interpolatedStringContents: restItems(values)
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolatedStringContents: restItems(values) })
-				)
-			);
-		case 'interpolatedVerbatimStringContents':
-			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(restItems(values))
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedStringContents: undefined,
-								interpolatedRawStringContents: undefined,
-								interpolationRegularStart: undefined,
-								interpolationRawStart: undefined,
-								interpolationStartQuote: undefined,
-								interpolationEndQuote: undefined,
-								interpolatedVerbatimStringContents: restItems(values)
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolatedVerbatimStringContents: restItems(values) })
-				)
-			);
-		case 'interpolatedRawStringContents':
-			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(restItems(values))
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedStringContents: undefined,
-								interpolatedVerbatimStringContents: undefined,
-								interpolationRegularStart: undefined,
-								interpolationVerbatimStart: undefined,
-								interpolatedRawStringContents: restItems(values)
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolatedRawStringContents: restItems(values) })
-				)
-			);
-		case 'interpolationRegularStart':
-			return applySetter(args, (value: Admit<T.InterpolationRegularStart>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedVerbatimStringContents: undefined,
-								interpolatedRawStringContents: undefined,
-								interpolationVerbatimStart: undefined,
-								interpolationRawStart: undefined,
-								interpolationStartQuote: undefined,
-								interpolationEndQuote: undefined,
-								interpolationRegularStart: value
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolationRegularStart: value })
-				)
-			);
-		case 'interpolationVerbatimStart':
-			return applySetter(args, (value: Admit<T.InterpolationVerbatimStart>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedStringContents: undefined,
-								interpolatedRawStringContents: undefined,
-								interpolationRegularStart: undefined,
-								interpolationRawStart: undefined,
-								interpolationStartQuote: undefined,
-								interpolationEndQuote: undefined,
-								interpolationVerbatimStart: value
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolationVerbatimStart: value })
-				)
-			);
-		case 'interpolationRawStart':
-			return applySetter(args, (value: Admit<T.InterpolationRawStart>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedStringContents: undefined,
-								interpolatedVerbatimStringContents: undefined,
-								interpolationRegularStart: undefined,
-								interpolationVerbatimStart: undefined,
-								interpolationRawStart: value
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolationRawStart: value })
-				)
-			);
-		case 'interpolationStartQuote':
-			return applySetter(args, (value: Admit<T.InterpolationStartQuote>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedStringContents: undefined,
-								interpolatedVerbatimStringContents: undefined,
-								interpolationRegularStart: undefined,
-								interpolationVerbatimStart: undefined,
-								interpolationStartQuote: value
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolationStartQuote: value })
-				)
-			);
-		case 'interpolationEndQuote':
-			return applySetter(args, (value: Admit<T.InterpolationEndQuote>) =>
-				rebuilt(node, handle, () =>
-					fillsSlot(value)
-						? buildInterpolatedStringExpression({
-								...config,
-								interpolatedStringContents: undefined,
-								interpolatedVerbatimStringContents: undefined,
-								interpolationRegularStart: undefined,
-								interpolationVerbatimStart: undefined,
-								interpolationEndQuote: value
-							})
-						: buildInterpolatedStringExpression({ ...config, interpolationEndQuote: value })
-				)
-			);
-	}
-	throw new Error(`interpolated_string_expression has no $with.${setter}`);
-}
-export function objectInterpolatedStringExpression$interpolatedStringContents(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlots(this, '_interpolated_string_contents');
-}
-export function objectInterpolatedStringExpression$interpolatedVerbatimStringContents(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlots(this, '_interpolated_verbatim_string_contents');
-}
-export function objectInterpolatedStringExpression$interpolatedRawStringContents(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlots(this, '_interpolated_raw_string_contents');
-}
-export function objectInterpolatedStringExpression$interpolationRegularStart(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_interpolation_regular_start');
-}
-export function objectInterpolatedStringExpression$interpolationVerbatimStart(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_interpolation_verbatim_start');
-}
-export function objectInterpolatedStringExpression$interpolationRawStart(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_interpolation_raw_start');
-}
-export function objectInterpolatedStringExpression$interpolationStartQuote(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_interpolation_start_quote');
-}
-export function objectInterpolatedStringExpression$interpolationEndQuote(
-	this: Held & Readonly<Record<string, unknown>>
-): unknown {
-	return objectSlot(this, '_interpolation_end_quote');
-}
-export function objectInterpolatedStringExpression$with$interpolatedStringContents(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolatedStringContents', args);
-}
-export function objectInterpolatedStringExpression$with$interpolatedVerbatimStringContents(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolatedVerbatimStringContents', args);
-}
-export function objectInterpolatedStringExpression$with$interpolatedRawStringContents(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolatedRawStringContents', args);
-}
-export function objectInterpolatedStringExpression$with$interpolationRegularStart(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolationRegularStart', args);
-}
-export function objectInterpolatedStringExpression$with$interpolationVerbatimStart(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolationVerbatimStart', args);
-}
-export function objectInterpolatedStringExpression$with$interpolationRawStart(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolationRawStart', args);
-}
-export function objectInterpolatedStringExpression$with$interpolationStartQuote(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolationStartQuote', args);
-}
-export function objectInterpolatedStringExpression$with$interpolationEndQuote(
-	this: WithMembers,
-	...args: unknown[]
-): unknown {
-	return callSetter(this, 'interpolationEndQuote', args);
 }
 
 export function buildInterpolation<
@@ -18393,7 +18598,7 @@ function buildObjectCreationExpression$with(node: Held, setter: string, args: re
 							optional: true,
 							empty: () => buildArgumentList(),
 							make: (...items: never[]) =>
-								(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+								(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place18)),
 							alone: (kind) => kind === TSKindId.ArgumentList
 						},
 						(value?: Admit<T.ArgumentList>) => buildObjectCreationExpression({ ...config, arguments: place9(value) })
@@ -18652,7 +18857,7 @@ function buildLambdaExpression$with(node: Held, setter: string, args: readonly u
 							items: 'elements',
 							optional: false,
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16)),
 							arrays: true,
 							alone: (kind) => kind === TSKindId.ParameterList
 						},
@@ -18893,10 +19098,10 @@ function buildAnonymousMethodExpression$with(node: Held, setter: string, args: r
 							optional: true,
 							empty: () => buildParameterList(),
 							make: (...items: never[]) =>
-								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place17)),
+								(buildParameterList as unknown as (...items: never[]) => never)(...placeEach(items, place16)),
 							alone: (kind) => kind === TSKindId.ParameterList
 						},
-						(value?: Admit<T.ParameterList>) => buildAnonymousMethodExpression({ ...config, parameters: place8(value) })
+						(value?: Admit<T.ParameterList>) => buildAnonymousMethodExpression({ ...config, parameters: place6(value) })
 					)
 				)
 			);
@@ -19409,7 +19614,7 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 									items: 'arguments',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place19))
+										(buildArgumentList as unknown as (...items: never[]) => never)(...placeEach(items, place18))
 								},
 								(value: Admit<NonNullable<T.ImplicitObjectCreationExpression.Config>['argumentList']>) =>
 									buildImplicitObjectCreationExpression({ ...config, argumentList: value })
@@ -19421,7 +19626,7 @@ function buildImplicitObjectCreationExpression$with(node: Held, setter: string, 
 					((v: readonly never[]) =>
 						v.length === 0
 							? buildArgumentList()
-							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+							: (buildArgumentList as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(
 						args
 					)
 				],
@@ -20939,7 +21144,7 @@ function buildTupleExpression$with(node: Held, setter: string, args: readonly un
 	switch (setter) {
 		case 'arguments':
 			return applySetter(args, (...vs: TwoOrMoreArgs<Admit<T.Argument>>) =>
-				rebuilt(node, handle, () => buildTupleExpression(...placeEach(restItems(vs), place19)))
+				rebuilt(node, handle, () => buildTupleExpression(...placeEach(restItems(vs), place18)))
 			);
 	}
 	throw new Error(`tuple_expression has no $with.${setter}`);
@@ -24050,780 +24255,6 @@ export function objectShebangDirective$with$content(this: WithMembers, ...args: 
 	return callSetter(this, 'content', args);
 }
 
-export function buildIntegerLiteralArm1<const N extends string | NumberBeside<TSKindId> | bigint>(
-	text: N & NumericLiteral<N, true, TSKindId>
-): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']>;
-export function buildIntegerLiteralArm1(
-	text: string | NumberBeside<TSKindId> | bigint
-): LeafLiteral<T.IntegerLiteralArm1.Bound['$type']> {
-	text = numberText(10, '', text);
-	if (typeof text !== 'string') throw new Error(`integer_literal_arm1: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_literal_arm1: text must be non-empty`);
-	if (!_leafRe_buildIntegerLiteralArm1.test(text))
-		throw new Error(`integer_literal_arm1: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.IntegerLiteralArm1 as const,
-		text,
-		objectIntegerLiteralArm1$view
-	) as unknown as LeafLiteral<T.IntegerLiteralArm1.Bound['$type']>;
-}
-
-export function objectIntegerLiteralArm1$view(literal: Held, holder: Held): T.IntegerLiteralArm1.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.IntegerLiteralArm1 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IntegerLiteralArm1.Bound;
-}
-
-export function buildIntegerLiteralArm2<const N extends string | NumberBeside<TSKindId> | bigint>(
-	text: N & NumericLiteral<N, true, TSKindId>
-): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']>;
-export function buildIntegerLiteralArm2(
-	text: string | NumberBeside<TSKindId> | bigint
-): LeafLiteral<T.IntegerLiteralArm2.Bound['$type']> {
-	text = numberText(16, '0x', text);
-	if (typeof text !== 'string') throw new Error(`integer_literal_arm2: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_literal_arm2: text must be non-empty`);
-	if (!_leafRe_buildIntegerLiteralArm2.test(text))
-		throw new Error(`integer_literal_arm2: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.IntegerLiteralArm2 as const,
-		text,
-		objectIntegerLiteralArm2$view
-	) as unknown as LeafLiteral<T.IntegerLiteralArm2.Bound['$type']>;
-}
-
-export function objectIntegerLiteralArm2$view(literal: Held, holder: Held): T.IntegerLiteralArm2.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.IntegerLiteralArm2 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IntegerLiteralArm2.Bound;
-}
-
-export function buildIntegerLiteralArm3<const N extends string | NumberBeside<TSKindId> | bigint>(
-	text: N & NumericLiteral<N, true, TSKindId>
-): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']>;
-export function buildIntegerLiteralArm3(
-	text: string | NumberBeside<TSKindId> | bigint
-): LeafLiteral<T.IntegerLiteralArm3.Bound['$type']> {
-	text = numberText(2, '0b', text);
-	if (typeof text !== 'string') throw new Error(`integer_literal_arm3: text must be a string: ${describeValue(text)}`);
-	if (text.length === 0) throw new Error(`integer_literal_arm3: text must be non-empty`);
-	if (!_leafRe_buildIntegerLiteralArm3.test(text))
-		throw new Error(`integer_literal_arm3: text does not match pattern: ${describeValue(text)}`);
-	return leafLiteral(
-		TSKindId.IntegerLiteralArm3 as const,
-		text,
-		objectIntegerLiteralArm3$view
-	) as unknown as LeafLiteral<T.IntegerLiteralArm3.Bound['$type']>;
-}
-
-export function objectIntegerLiteralArm3$view(literal: Held, holder: Held): T.IntegerLiteralArm3.Bound {
-	const handle = holder[HANDLE];
-	const node = {
-		$type: TSKindId.IntegerLiteralArm3 as const,
-		[LEAF_LITERAL]: literal,
-		[LEAF_HOLDER]: holder,
-		$_layout: undefined,
-		$text: objectText,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.IntegerLiteralArm3.Bound;
-}
-
-export function buildRealLiteralArm1<
-	const C extends WidenSlots<
-		T.RealLiteralArm1.Config,
-		{
-			integer: NumberBeside<TSKindId> | bigint;
-			fraction: NumberBeside<TSKindId> | bigint;
-			exponent: NumberBeside<TSKindId> | bigint;
-		}
-	>,
-	IntegerSlot extends T.RealLiteralArm1.Config['integer'],
-	FractionSlot extends T.RealLiteralArm1.Config['fraction'],
-	MarkerSlot extends T.RealLiteralArm1.Config['marker'],
-	ExponentSignSlot extends T.RealLiteralArm1.Config['exponentSign'],
-	ExponentSlot extends T.RealLiteralArm1.Config['exponent'],
-	ContentSlot extends T.RealLiteralArm1.Config['content']
->(
-	config: C &
-		NumericConfig<C, { integer: true; fraction: true; exponent: true }> &
-		RefuseUndeclared<
-			C,
-			WidenSlots<
-				T.RealLiteralArm1.Config,
-				{
-					integer: NumberBeside<TSKindId> | bigint;
-					fraction: NumberBeside<TSKindId> | bigint;
-					exponent: NumberBeside<TSKindId> | bigint;
-				}
-			>
-		> &
-		RefusingConfig<
-			WidenSlots<
-				T.RealLiteralArm1.Config,
-				{
-					integer: NumberBeside<TSKindId> | bigint;
-					fraction: NumberBeside<TSKindId> | bigint;
-					exponent: NumberBeside<TSKindId> | bigint;
-				}
-			>,
-			{
-				integer: IntegerSlot;
-				fraction: FractionSlot;
-				marker: MarkerSlot;
-				exponentSign: ExponentSignSlot;
-				exponent: ExponentSlot;
-				content: ContentSlot;
-			}
-		>
-): T.RealLiteralArm1.Bound;
-export function buildRealLiteralArm1(
-	config: WidenSlots<
-		T.RealLiteralArm1.Config,
-		{
-			integer: NumberBeside<TSKindId> | bigint;
-			fraction: NumberBeside<TSKindId> | bigint;
-			exponent: NumberBeside<TSKindId> | bigint;
-		}
-	>
-): T.RealLiteralArm1.Bound {
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm1, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`real_literal_arm1.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildRealLiteralArm1_integer.test(_integer))
-		throw new Error(`real_literal_arm1.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _fraction = numberText(10, '', config.fraction);
-	if (typeof _fraction !== 'string')
-		throw new Error(`real_literal_arm1.fraction: text must be a string: ${describeValue(_fraction)}`);
-	if (!_slotRe_buildRealLiteralArm1_fraction.test(_fraction))
-		throw new Error(`real_literal_arm1.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker = config.marker;
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`real_literal_arm1.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildRealLiteralArm1_marker.test(_marker))
-		throw new Error(`real_literal_arm1.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`real_literal_arm1.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralArm1_exponent_sign.test(_exponent_sign))
-		throw new Error(`real_literal_arm1.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (_exponent !== undefined && typeof _exponent !== 'string')
-		throw new Error(`real_literal_arm1.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (_exponent !== undefined && !_slotRe_buildRealLiteralArm1_exponent.test(_exponent))
-		throw new Error(`real_literal_arm1.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`real_literal_arm1.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRealLiteralArm1_content.test(_content))
-		throw new Error(`real_literal_arm1.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'real_literal_arm1', {
-			integer: _integer,
-			fraction: _fraction,
-			marker: _marker,
-			exponentSign: _exponent_sign,
-			exponent: _exponent,
-			content: _content
-		});
-	const node = {
-		$type: TSKindId.RealLiteralArm1 as const,
-		_integer,
-		_fraction,
-		_marker,
-		_exponent_sign,
-		_exponent,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		integer: objectRealLiteralArm1$integer,
-		fraction: objectRealLiteralArm1$fraction,
-		marker: objectRealLiteralArm1$marker,
-		exponentSign: objectRealLiteralArm1$exponentSign,
-		exponent: objectRealLiteralArm1$exponent,
-		content: objectRealLiteralArm1$content,
-		$has: hasSlot,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildRealLiteralArm1$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		integer: objectRealLiteralArm1$with$integer,
-		fraction: objectRealLiteralArm1$with$fraction,
-		marker: objectRealLiteralArm1$with$marker,
-		exponentSign: objectRealLiteralArm1$with$exponentSign,
-		exponent: objectRealLiteralArm1$with$exponent,
-		content: objectRealLiteralArm1$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RealLiteralArm1.Bound;
-}
-
-function buildRealLiteralArm1$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RealLiteralArm1.Config;
-	switch (setter) {
-		case 'integer':
-			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, integer: value }))
-			);
-		case 'fraction':
-			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, fraction: value }))
-			);
-		case 'marker':
-			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () =>
-					value === undefined
-						? buildRealLiteralArm1({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
-						: buildRealLiteralArm1({ ...config, marker: value })
-				)
-			);
-		case 'exponentSign':
-			return applySetter(args, (value?: Admit<'-' | '+'>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, exponentSign: value }))
-			);
-		case 'exponent':
-			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () =>
-					value === undefined
-						? buildRealLiteralArm1({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
-						: buildRealLiteralArm1({ ...config, exponent: value })
-				)
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm1({ ...config, content: value }))
-			);
-	}
-	throw new Error(`real_literal_arm1 has no $with.${setter}`);
-}
-export function objectRealLiteralArm1$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_integer');
-}
-export function objectRealLiteralArm1$fraction(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_fraction');
-}
-export function objectRealLiteralArm1$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_marker');
-}
-export function objectRealLiteralArm1$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_exponent_sign');
-}
-export function objectRealLiteralArm1$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_exponent');
-}
-export function objectRealLiteralArm1$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRealLiteralArm1$with$integer(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'integer', args);
-}
-export function objectRealLiteralArm1$with$fraction(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'fraction', args);
-}
-export function objectRealLiteralArm1$with$marker(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'marker', args);
-}
-export function objectRealLiteralArm1$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponentSign', args);
-}
-export function objectRealLiteralArm1$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponent', args);
-}
-export function objectRealLiteralArm1$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRealLiteralArm2<
-	const C extends WidenSlots<
-		T.RealLiteralArm2.Config,
-		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>,
-	FractionSlot extends T.RealLiteralArm2.Config['fraction'],
-	MarkerSlot extends T.RealLiteralArm2.Config['marker'],
-	ExponentSignSlot extends T.RealLiteralArm2.Config['exponentSign'],
-	ExponentSlot extends T.RealLiteralArm2.Config['exponent'],
-	ContentSlot extends T.RealLiteralArm2.Config['content']
->(
-	config: C &
-		NumericConfig<C, { fraction: true; exponent: true }> &
-		RefuseUndeclared<
-			C,
-			WidenSlots<
-				T.RealLiteralArm2.Config,
-				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-			>
-		> &
-		RefusingConfig<
-			WidenSlots<
-				T.RealLiteralArm2.Config,
-				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-			>,
-			{
-				fraction: FractionSlot;
-				marker: MarkerSlot;
-				exponentSign: ExponentSignSlot;
-				exponent: ExponentSlot;
-				content: ContentSlot;
-			}
-		>
-): T.RealLiteralArm2.Bound;
-export function buildRealLiteralArm2(
-	config: WidenSlots<
-		T.RealLiteralArm2.Config,
-		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
-): T.RealLiteralArm2.Bound {
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm2, [config]);
-	const _fraction = numberText(10, '', config.fraction);
-	if (typeof _fraction !== 'string')
-		throw new Error(`real_literal_arm2.fraction: text must be a string: ${describeValue(_fraction)}`);
-	if (!_slotRe_buildRealLiteralArm2_fraction.test(_fraction))
-		throw new Error(`real_literal_arm2.fraction: text does not match pattern: ${describeValue(_fraction)}`);
-	const _marker = config.marker;
-	if (_marker !== undefined && typeof _marker !== 'string')
-		throw new Error(`real_literal_arm2.marker: text must be a string: ${describeValue(_marker)}`);
-	if (_marker !== undefined && !_slotRe_buildRealLiteralArm2_marker.test(_marker))
-		throw new Error(`real_literal_arm2.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`real_literal_arm2.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralArm2_exponent_sign.test(_exponent_sign))
-		throw new Error(`real_literal_arm2.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (_exponent !== undefined && typeof _exponent !== 'string')
-		throw new Error(`real_literal_arm2.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (_exponent !== undefined && !_slotRe_buildRealLiteralArm2_exponent.test(_exponent))
-		throw new Error(`real_literal_arm2.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`real_literal_arm2.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRealLiteralArm2_content.test(_content))
-		throw new Error(`real_literal_arm2.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'real_literal_arm2', {
-			fraction: _fraction,
-			marker: _marker,
-			exponentSign: _exponent_sign,
-			exponent: _exponent,
-			content: _content
-		});
-	const node = {
-		$type: TSKindId.RealLiteralArm2 as const,
-		_fraction,
-		_marker,
-		_exponent_sign,
-		_exponent,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		fraction: objectRealLiteralArm2$fraction,
-		marker: objectRealLiteralArm2$marker,
-		exponentSign: objectRealLiteralArm2$exponentSign,
-		exponent: objectRealLiteralArm2$exponent,
-		content: objectRealLiteralArm2$content,
-		$has: hasSlot,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildRealLiteralArm2$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		fraction: objectRealLiteralArm2$with$fraction,
-		marker: objectRealLiteralArm2$with$marker,
-		exponentSign: objectRealLiteralArm2$with$exponentSign,
-		exponent: objectRealLiteralArm2$with$exponent,
-		content: objectRealLiteralArm2$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RealLiteralArm2.Bound;
-}
-
-function buildRealLiteralArm2$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RealLiteralArm2.Config;
-	switch (setter) {
-		case 'fraction':
-			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm2({ ...config, fraction: value }))
-			);
-		case 'marker':
-			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () =>
-					value === undefined
-						? buildRealLiteralArm2({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
-						: buildRealLiteralArm2({ ...config, marker: value })
-				)
-			);
-		case 'exponentSign':
-			return applySetter(args, (value?: Admit<'-' | '+'>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm2({ ...config, exponentSign: value }))
-			);
-		case 'exponent':
-			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () =>
-					value === undefined
-						? buildRealLiteralArm2({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
-						: buildRealLiteralArm2({ ...config, exponent: value })
-				)
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm2({ ...config, content: value }))
-			);
-	}
-	throw new Error(`real_literal_arm2 has no $with.${setter}`);
-}
-export function objectRealLiteralArm2$fraction(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_fraction');
-}
-export function objectRealLiteralArm2$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_marker');
-}
-export function objectRealLiteralArm2$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_exponent_sign');
-}
-export function objectRealLiteralArm2$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_exponent');
-}
-export function objectRealLiteralArm2$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRealLiteralArm2$with$fraction(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'fraction', args);
-}
-export function objectRealLiteralArm2$with$marker(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'marker', args);
-}
-export function objectRealLiteralArm2$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponentSign', args);
-}
-export function objectRealLiteralArm2$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponent', args);
-}
-export function objectRealLiteralArm2$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRealLiteralArm3<
-	const C extends WidenSlots<
-		T.RealLiteralArm3.Config,
-		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>,
-	IntegerSlot extends T.RealLiteralArm3.Config['integer'],
-	MarkerSlot extends T.RealLiteralArm3.Config['marker'],
-	ExponentSignSlot extends T.RealLiteralArm3.Config['exponentSign'],
-	ExponentSlot extends T.RealLiteralArm3.Config['exponent'],
-	ContentSlot extends T.RealLiteralArm3.Config['content']
->(
-	config: C &
-		NumericConfig<C, { integer: true; exponent: true }> &
-		RefuseUndeclared<
-			C,
-			WidenSlots<
-				T.RealLiteralArm3.Config,
-				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-			>
-		> &
-		RefusingConfig<
-			WidenSlots<
-				T.RealLiteralArm3.Config,
-				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-			>,
-			{
-				integer: IntegerSlot;
-				marker: MarkerSlot;
-				exponentSign: ExponentSignSlot;
-				exponent: ExponentSlot;
-				content: ContentSlot;
-			}
-		>
-): T.RealLiteralArm3.Bound;
-export function buildRealLiteralArm3(
-	config: WidenSlots<
-		T.RealLiteralArm3.Config,
-		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
-	>
-): T.RealLiteralArm3.Bound {
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm3, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`real_literal_arm3.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildRealLiteralArm3_integer.test(_integer))
-		throw new Error(`real_literal_arm3.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _marker = config.marker;
-	if (typeof _marker !== 'string')
-		throw new Error(`real_literal_arm3.marker: text must be a string: ${describeValue(_marker)}`);
-	if (!_slotRe_buildRealLiteralArm3_marker.test(_marker))
-		throw new Error(`real_literal_arm3.marker: text does not match pattern: ${describeValue(_marker)}`);
-	const _exponent_sign = config.exponentSign;
-	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
-		throw new Error(`real_literal_arm3.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
-	if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralArm3_exponent_sign.test(_exponent_sign))
-		throw new Error(`real_literal_arm3.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
-	const _exponent = numberText(10, '', config.exponent);
-	if (typeof _exponent !== 'string')
-		throw new Error(`real_literal_arm3.exponent: text must be a string: ${describeValue(_exponent)}`);
-	if (!_slotRe_buildRealLiteralArm3_exponent.test(_exponent))
-		throw new Error(`real_literal_arm3.exponent: text does not match pattern: ${describeValue(_exponent)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`real_literal_arm3.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRealLiteralArm3_content.test(_content))
-		throw new Error(`real_literal_arm3.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined)
-		admitChildren(handle, 'real_literal_arm3', {
-			integer: _integer,
-			marker: _marker,
-			exponentSign: _exponent_sign,
-			exponent: _exponent,
-			content: _content
-		});
-	const node = {
-		$type: TSKindId.RealLiteralArm3 as const,
-		_integer,
-		_marker,
-		_exponent_sign,
-		_exponent,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		integer: objectRealLiteralArm3$integer,
-		marker: objectRealLiteralArm3$marker,
-		exponentSign: objectRealLiteralArm3$exponentSign,
-		exponent: objectRealLiteralArm3$exponent,
-		content: objectRealLiteralArm3$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildRealLiteralArm3$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		integer: objectRealLiteralArm3$with$integer,
-		marker: objectRealLiteralArm3$with$marker,
-		exponentSign: objectRealLiteralArm3$with$exponentSign,
-		exponent: objectRealLiteralArm3$with$exponent,
-		content: objectRealLiteralArm3$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RealLiteralArm3.Bound;
-}
-
-function buildRealLiteralArm3$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RealLiteralArm3.Config;
-	switch (setter) {
-		case 'integer':
-			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, integer: value }))
-			);
-		case 'marker':
-			return applySetter(args, (value: Admit<'e' | 'E'>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, marker: value }))
-			);
-		case 'exponentSign':
-			return applySetter(args, (value?: Admit<'-' | '+'>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, exponentSign: value }))
-			);
-		case 'exponent':
-			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, exponent: value }))
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm3({ ...config, content: value }))
-			);
-	}
-	throw new Error(`real_literal_arm3 has no $with.${setter}`);
-}
-export function objectRealLiteralArm3$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_integer');
-}
-export function objectRealLiteralArm3$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_marker');
-}
-export function objectRealLiteralArm3$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_exponent_sign');
-}
-export function objectRealLiteralArm3$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_exponent');
-}
-export function objectRealLiteralArm3$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRealLiteralArm3$with$integer(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'integer', args);
-}
-export function objectRealLiteralArm3$with$marker(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'marker', args);
-}
-export function objectRealLiteralArm3$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponentSign', args);
-}
-export function objectRealLiteralArm3$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'exponent', args);
-}
-export function objectRealLiteralArm3$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
-export function buildRealLiteralArm4<
-	const C extends WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>,
-	IntegerSlot extends T.RealLiteralArm4.Config['integer'],
-	ContentSlot extends T.RealLiteralArm4.Config['content']
->(
-	config: C &
-		NumericConfig<C, { integer: true }> &
-		RefuseUndeclared<C, WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>> &
-		RefusingConfig<
-			WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>,
-			{ integer: IntegerSlot; content: ContentSlot }
-		>
-): T.RealLiteralArm4.Bound;
-export function buildRealLiteralArm4(
-	config: WidenSlots<T.RealLiteralArm4.Config, { integer: NumberBeside<TSKindId> | bigint }>
-): T.RealLiteralArm4.Bound {
-	currentHandle()?.admit?.(TSKindId.RealLiteralArm4, [config]);
-	const _integer = numberText(10, '', config.integer);
-	if (typeof _integer !== 'string')
-		throw new Error(`real_literal_arm4.integer: text must be a string: ${describeValue(_integer)}`);
-	if (!_slotRe_buildRealLiteralArm4_integer.test(_integer))
-		throw new Error(`real_literal_arm4.integer: text does not match pattern: ${describeValue(_integer)}`);
-	const _content = config.content;
-	if (typeof _content !== 'string')
-		throw new Error(`real_literal_arm4.content: text must be a string: ${describeValue(_content)}`);
-	if (!_slotRe_buildRealLiteralArm4_content.test(_content))
-		throw new Error(`real_literal_arm4.content: text does not match pattern: ${describeValue(_content)}`);
-	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'real_literal_arm4', { integer: _integer, content: _content });
-	const node = {
-		$type: TSKindId.RealLiteralArm4 as const,
-		_integer,
-		_content,
-		$_layout: undefined,
-		$with: undefined as unknown as object,
-		integer: objectRealLiteralArm4$integer,
-		content: objectRealLiteralArm4$content,
-		$render: objectRender,
-		toString: handleToString,
-		toJSON: refuseJSON,
-		$equals: nodeEquals,
-		$trivia: undefined as unknown as object,
-		$engine: handle && objectEngine,
-		[SOURCE]: Source.Factory,
-		[HANDLE]: handle,
-		[INPUT]: config,
-		[WITH]: buildRealLiteralArm4$with,
-		[Symbol.dispose]: releaseNothing
-	};
-	node.$with = {
-		integer: objectRealLiteralArm4$with$integer,
-		content: objectRealLiteralArm4$with$content,
-		[RECEIVER]: node
-	};
-	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
-	return node as unknown as T.RealLiteralArm4.Bound;
-}
-
-function buildRealLiteralArm4$with(node: Held, setter: string, args: readonly unknown[]): unknown {
-	const handle = node[HANDLE];
-	const config = node[INPUT] as T.RealLiteralArm4.Config;
-	switch (setter) {
-		case 'integer':
-			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm4({ ...config, integer: value }))
-			);
-		case 'content':
-			return applySetter(args, (value: Admit<string>) =>
-				rebuilt(node, handle, () => buildRealLiteralArm4({ ...config, content: value }))
-			);
-	}
-	throw new Error(`real_literal_arm4 has no $with.${setter}`);
-}
-export function objectRealLiteralArm4$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_integer');
-}
-export function objectRealLiteralArm4$content(this: Held & Readonly<Record<string, unknown>>): unknown {
-	return objectSlot(this, '_content');
-}
-export function objectRealLiteralArm4$with$integer(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'integer', args);
-}
-export function objectRealLiteralArm4$with$content(this: WithMembers, ...args: unknown[]): unknown {
-	return callSetter(this, 'content', args);
-}
-
 export function buildEscapeSequenceArm1(text: string): LeafLiteral<T.EscapeSequenceArm1.Bound['$type']> {
 	if (typeof text !== 'string') throw new Error(`escape_sequence_arm1: text must be a string: ${describeValue(text)}`);
 	if (text.length === 0) throw new Error(`escape_sequence_arm1: text must be non-empty`);
@@ -25508,10 +24939,10 @@ function buildArguments$with(node: Held, setter: string, args: readonly unknown[
 							!('$type' in (vs[0] as object)) &&
 							Object.keys(vs[0] as object).every((key) => key === 'delimiter')
 								? withOptions(
-										buildArguments(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place19)),
+										buildArguments(options, ...placeEach(restItems(vs.slice(1)) as unknown as typeof vs, place18)),
 										vs[0] as object
 									)
-								: buildArguments(options, ...placeEach(restItems(vs), place19))
+								: buildArguments(options, ...placeEach(restItems(vs), place18))
 					)
 				)
 			);
@@ -27334,7 +26765,7 @@ function buildForeachStatementInitializerArm$with(node: Held, setter: string, ar
 							arrays: true
 						},
 						(value: Admit<T.Identifier | T.TuplePattern>) =>
-							buildForeachStatementInitializerArm({ ...config, left: place22(value) })
+							buildForeachStatementInitializerArm({ ...config, left: place21(value) })
 					)
 				)
 			);
@@ -27919,7 +27350,7 @@ function buildSwitchStatementTuple$with(node: Held, setter: string, args: readon
 									nests: true,
 									optional: false,
 									make: (...items: never[]) =>
-										(buildTupleExpression as unknown as (...items: never[]) => never)(...placeEach(items, place19))
+										(buildTupleExpression as unknown as (...items: never[]) => never)(...placeEach(items, place18))
 								},
 								(value: Admit<NonNullable<T.SwitchStatementTuple.Config>['value']>) =>
 									buildSwitchStatementTuple({ ...config, value: value })
@@ -27929,7 +27360,7 @@ function buildSwitchStatementTuple$with(node: Held, setter: string, args: readon
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildTupleExpression as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(
+						(buildTupleExpression as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(
 						args
 					)
 				],
@@ -28099,6 +27530,1390 @@ export function objectTypeParameterConstraintDefault$content(this: Held & Readon
 export function objectTypeParameterConstraintDefault$with$content(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'content', args);
 }
+
+export function buildIntegerLiteralDecimal<
+	const C extends WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	ContentSlot extends T.IntegerLiteralDecimal.Config['content'],
+	SuffixSlot extends T.IntegerLiteralDecimal.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { content: true }> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>> &
+		RefusingConfig<
+			WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>,
+			{ content: ContentSlot; suffix: SuffixSlot }
+		>
+): T.IntegerLiteralDecimal.Bound;
+export function buildIntegerLiteralDecimal(
+	config: WidenSlots<T.IntegerLiteralDecimal.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.IntegerLiteralDecimal.Bound {
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralDecimal, [config]);
+	const _content = numberText(10, '', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`integer_literal_decimal.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntegerLiteralDecimal_content.test(_content))
+		throw new Error(`integer_literal_decimal.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`integer_literal_decimal.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildIntegerLiteralDecimal_suffix.test(_suffix))
+		throw new Error(`integer_literal_decimal.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'integer_literal_decimal', { content: _content, suffix: _suffix });
+	const node = {
+		$type: TSKindId.IntegerLiteralDecimal as const,
+		_content,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectIntegerLiteralDecimal$content,
+		suffix: objectIntegerLiteralDecimal$suffix,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildIntegerLiteralDecimal$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		content: objectIntegerLiteralDecimal$with$content,
+		suffix: objectIntegerLiteralDecimal$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntegerLiteralDecimal.Bound;
+}
+
+function buildIntegerLiteralDecimal$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.IntegerLiteralDecimal.Config;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildIntegerLiteralDecimal({ ...config, content: value }))
+			);
+		case 'suffix':
+			return applySetter(
+				args,
+				(value?: Admit<'u' | 'U' | 'l' | 'L' | 'ul' | 'uL' | 'Ul' | 'UL' | 'lu' | 'lU' | 'Lu' | 'LU'>) =>
+					rebuilt(node, handle, () => buildIntegerLiteralDecimal({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`integer_literal_decimal has no $with.${setter}`);
+}
+export function objectIntegerLiteralDecimal$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectIntegerLiteralDecimal$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectIntegerLiteralDecimal$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+export function objectIntegerLiteralDecimal$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildIntegerLiteralHex<
+	const C extends WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	RadixPrefixSlot extends T.IntegerLiteralHex.Config['radixPrefix'],
+	ContentSlot extends T.IntegerLiteralHex.Config['content'],
+	SuffixSlot extends T.IntegerLiteralHex.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { content: true }> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>> &
+		RefusingConfig<
+			WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>,
+			{ radixPrefix: RadixPrefixSlot; content: ContentSlot; suffix: SuffixSlot }
+		>
+): T.IntegerLiteralHex.Bound;
+export function buildIntegerLiteralHex(
+	config: WidenSlots<T.IntegerLiteralHex.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.IntegerLiteralHex.Bound {
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [config]);
+	const _radix_prefix = config.radixPrefix;
+	if (typeof _radix_prefix !== 'string')
+		throw new Error(`integer_literal_hex.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (!_slotRe_buildIntegerLiteralHex_radix_prefix.test(_radix_prefix))
+		throw new Error(`integer_literal_hex.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`);
+	const _content = numberText(16, '', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`integer_literal_hex.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntegerLiteralHex_content.test(_content))
+		throw new Error(`integer_literal_hex.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`integer_literal_hex.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildIntegerLiteralHex_suffix.test(_suffix))
+		throw new Error(`integer_literal_hex.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'integer_literal_hex', { radixPrefix: _radix_prefix, content: _content, suffix: _suffix });
+	const node = {
+		$type: TSKindId.IntegerLiteralHex as const,
+		_radix_prefix,
+		_content,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		radixPrefix: objectIntegerLiteralHex$radixPrefix,
+		content: objectIntegerLiteralHex$content,
+		suffix: objectIntegerLiteralHex$suffix,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildIntegerLiteralHex$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: objectIntegerLiteralHex$with$radixPrefix,
+		content: objectIntegerLiteralHex$with$content,
+		suffix: objectIntegerLiteralHex$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntegerLiteralHex.Bound;
+}
+
+function buildIntegerLiteralHex$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.IntegerLiteralHex.Config;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (value: Admit<'0x' | '0X'>) =>
+				rebuilt(node, handle, () => buildIntegerLiteralHex({ ...config, radixPrefix: value }))
+			);
+		case 'content':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildIntegerLiteralHex({ ...config, content: value }))
+			);
+		case 'suffix':
+			return applySetter(
+				args,
+				(value?: Admit<'u' | 'U' | 'l' | 'L' | 'ul' | 'uL' | 'Ul' | 'UL' | 'lu' | 'lU' | 'Lu' | 'LU'>) =>
+					rebuilt(node, handle, () => buildIntegerLiteralHex({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`integer_literal_hex has no $with.${setter}`);
+}
+export function objectIntegerLiteralHex$radixPrefix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_radix_prefix');
+}
+export function objectIntegerLiteralHex$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectIntegerLiteralHex$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectIntegerLiteralHex$with$radixPrefix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'radixPrefix', args);
+}
+export function objectIntegerLiteralHex$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+export function objectIntegerLiteralHex$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildIntegerLiteralBinary<
+	const C extends WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	RadixPrefixSlot extends T.IntegerLiteralBinary.Config['radixPrefix'],
+	ContentSlot extends T.IntegerLiteralBinary.Config['content'],
+	SuffixSlot extends T.IntegerLiteralBinary.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { content: true }> &
+		RefuseUndeclared<C, WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>> &
+		RefusingConfig<
+			WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>,
+			{ radixPrefix: RadixPrefixSlot; content: ContentSlot; suffix: SuffixSlot }
+		>
+): T.IntegerLiteralBinary.Bound;
+export function buildIntegerLiteralBinary(
+	config: WidenSlots<T.IntegerLiteralBinary.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.IntegerLiteralBinary.Bound {
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [config]);
+	const _radix_prefix = config.radixPrefix;
+	if (typeof _radix_prefix !== 'string')
+		throw new Error(`integer_literal_binary.radix_prefix: text must be a string: ${describeValue(_radix_prefix)}`);
+	if (!_slotRe_buildIntegerLiteralBinary_radix_prefix.test(_radix_prefix))
+		throw new Error(
+			`integer_literal_binary.radix_prefix: text does not match pattern: ${describeValue(_radix_prefix)}`
+		);
+	const _content = numberText(2, '', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`integer_literal_binary.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildIntegerLiteralBinary_content.test(_content))
+		throw new Error(`integer_literal_binary.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`integer_literal_binary.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildIntegerLiteralBinary_suffix.test(_suffix))
+		throw new Error(`integer_literal_binary.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'integer_literal_binary', { radixPrefix: _radix_prefix, content: _content, suffix: _suffix });
+	const node = {
+		$type: TSKindId.IntegerLiteralBinary as const,
+		_radix_prefix,
+		_content,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		radixPrefix: objectIntegerLiteralBinary$radixPrefix,
+		content: objectIntegerLiteralBinary$content,
+		suffix: objectIntegerLiteralBinary$suffix,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildIntegerLiteralBinary$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		radixPrefix: objectIntegerLiteralBinary$with$radixPrefix,
+		content: objectIntegerLiteralBinary$with$content,
+		suffix: objectIntegerLiteralBinary$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.IntegerLiteralBinary.Bound;
+}
+
+function buildIntegerLiteralBinary$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.IntegerLiteralBinary.Config;
+	switch (setter) {
+		case 'radixPrefix':
+			return applySetter(args, (value: Admit<'0b' | '0B'>) =>
+				rebuilt(node, handle, () => buildIntegerLiteralBinary({ ...config, radixPrefix: value }))
+			);
+		case 'content':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildIntegerLiteralBinary({ ...config, content: value }))
+			);
+		case 'suffix':
+			return applySetter(
+				args,
+				(value?: Admit<'u' | 'U' | 'l' | 'L' | 'ul' | 'uL' | 'Ul' | 'UL' | 'lu' | 'lU' | 'Lu' | 'LU'>) =>
+					rebuilt(node, handle, () => buildIntegerLiteralBinary({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`integer_literal_binary has no $with.${setter}`);
+}
+export function objectIntegerLiteralBinary$radixPrefix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_radix_prefix');
+}
+export function objectIntegerLiteralBinary$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectIntegerLiteralBinary$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectIntegerLiteralBinary$with$radixPrefix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'radixPrefix', args);
+}
+export function objectIntegerLiteralBinary$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+export function objectIntegerLiteralBinary$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildRealLiteralPoint<
+	const C extends WidenSlots<
+		T.RealLiteralPoint.Config,
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
+	>,
+	IntegerSlot extends T.RealLiteralPoint.Config['integer'],
+	FractionSlot extends T.RealLiteralPoint.Config['fraction'],
+	MarkerSlot extends T.RealLiteralPoint.Config['marker'],
+	ExponentSignSlot extends T.RealLiteralPoint.Config['exponentSign'],
+	ExponentSlot extends T.RealLiteralPoint.Config['exponent'],
+	SuffixSlot extends T.RealLiteralPoint.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { integer: true; fraction: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.RealLiteralPoint.Config,
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
+			>
+		> &
+		RefusingConfig<
+			WidenSlots<
+				T.RealLiteralPoint.Config,
+				{
+					integer: NumberBeside<TSKindId> | bigint;
+					fraction: NumberBeside<TSKindId> | bigint;
+					exponent: NumberBeside<TSKindId> | bigint;
+				}
+			>,
+			{
+				integer: IntegerSlot;
+				fraction: FractionSlot;
+				marker: MarkerSlot;
+				exponentSign: ExponentSignSlot;
+				exponent: ExponentSlot;
+				suffix: SuffixSlot;
+			}
+		>
+): T.RealLiteralPoint.Bound;
+export function buildRealLiteralPoint(
+	config: WidenSlots<
+		T.RealLiteralPoint.Config,
+		{
+			integer: NumberBeside<TSKindId> | bigint;
+			fraction: NumberBeside<TSKindId> | bigint;
+			exponent: NumberBeside<TSKindId> | bigint;
+		}
+	>
+): T.RealLiteralPoint.Bound {
+	currentHandle()?.admit?.(TSKindId.RealLiteralPoint, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`real_literal_point.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildRealLiteralPoint_integer.test(_integer))
+		throw new Error(`real_literal_point.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
+		throw new Error(`real_literal_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (!_slotRe_buildRealLiteralPoint_fraction.test(_fraction))
+		throw new Error(`real_literal_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker = config.marker;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`real_literal_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildRealLiteralPoint_marker.test(_marker))
+		throw new Error(`real_literal_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(`real_literal_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
+	if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(`real_literal_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`real_literal_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildRealLiteralPoint_exponent.test(_exponent))
+		throw new Error(`real_literal_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`real_literal_point.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildRealLiteralPoint_suffix.test(_suffix))
+		throw new Error(`real_literal_point.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'real_literal_point', {
+			integer: _integer,
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent,
+			suffix: _suffix
+		});
+	const node = {
+		$type: TSKindId.RealLiteralPoint as const,
+		_integer,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		integer: objectRealLiteralPoint$integer,
+		fraction: objectRealLiteralPoint$fraction,
+		marker: objectRealLiteralPoint$marker,
+		exponentSign: objectRealLiteralPoint$exponentSign,
+		exponent: objectRealLiteralPoint$exponent,
+		suffix: objectRealLiteralPoint$suffix,
+		$has: hasSlot,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildRealLiteralPoint$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		integer: objectRealLiteralPoint$with$integer,
+		fraction: objectRealLiteralPoint$with$fraction,
+		marker: objectRealLiteralPoint$with$marker,
+		exponentSign: objectRealLiteralPoint$with$exponentSign,
+		exponent: objectRealLiteralPoint$with$exponent,
+		suffix: objectRealLiteralPoint$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RealLiteralPoint.Bound;
+}
+
+function buildRealLiteralPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.RealLiteralPoint.Config;
+	switch (setter) {
+		case 'integer':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildRealLiteralPoint({ ...config, integer: value }))
+			);
+		case 'fraction':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildRealLiteralPoint({ ...config, fraction: value }))
+			);
+		case 'marker':
+			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralPoint({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
+						: buildRealLiteralPoint({ ...config, marker: value })
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () => buildRealLiteralPoint({ ...config, exponentSign: value }))
+			);
+		case 'exponent':
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralPoint({ ...config, marker: undefined, exponentSign: undefined, exponent: undefined })
+						: buildRealLiteralPoint({ ...config, exponent: value })
+				)
+			);
+		case 'suffix':
+			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
+				rebuilt(node, handle, () => buildRealLiteralPoint({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`real_literal_point has no $with.${setter}`);
+}
+export function objectRealLiteralPoint$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_integer');
+}
+export function objectRealLiteralPoint$fraction(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_fraction');
+}
+export function objectRealLiteralPoint$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectRealLiteralPoint$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent_sign');
+}
+export function objectRealLiteralPoint$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent');
+}
+export function objectRealLiteralPoint$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectRealLiteralPoint$with$integer(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'integer', args);
+}
+export function objectRealLiteralPoint$with$fraction(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'fraction', args);
+}
+export function objectRealLiteralPoint$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
+}
+export function objectRealLiteralPoint$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponentSign', args);
+}
+export function objectRealLiteralPoint$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponent', args);
+}
+export function objectRealLiteralPoint$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildRealLiteralLeadingPoint<
+	const C extends WidenSlots<
+		T.RealLiteralLeadingPoint.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
+	FractionSlot extends T.RealLiteralLeadingPoint.Config['fraction'],
+	MarkerSlot extends T.RealLiteralLeadingPoint.Config['marker'],
+	ExponentSignSlot extends T.RealLiteralLeadingPoint.Config['exponentSign'],
+	ExponentSlot extends T.RealLiteralLeadingPoint.Config['exponent'],
+	SuffixSlot extends T.RealLiteralLeadingPoint.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { fraction: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.RealLiteralLeadingPoint.Config,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
+		> &
+		RefusingConfig<
+			WidenSlots<
+				T.RealLiteralLeadingPoint.Config,
+				{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
+			{
+				fraction: FractionSlot;
+				marker: MarkerSlot;
+				exponentSign: ExponentSignSlot;
+				exponent: ExponentSlot;
+				suffix: SuffixSlot;
+			}
+		>
+): T.RealLiteralLeadingPoint.Bound;
+export function buildRealLiteralLeadingPoint(
+	config: WidenSlots<
+		T.RealLiteralLeadingPoint.Config,
+		{ fraction: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
+): T.RealLiteralLeadingPoint.Bound {
+	currentHandle()?.admit?.(TSKindId.RealLiteralLeadingPoint, [config]);
+	const _fraction = numberText(10, '', config.fraction);
+	if (typeof _fraction !== 'string')
+		throw new Error(`real_literal_leading_point.fraction: text must be a string: ${describeValue(_fraction)}`);
+	if (!_slotRe_buildRealLiteralLeadingPoint_fraction.test(_fraction))
+		throw new Error(`real_literal_leading_point.fraction: text does not match pattern: ${describeValue(_fraction)}`);
+	const _marker = config.marker;
+	if (_marker !== undefined && typeof _marker !== 'string')
+		throw new Error(`real_literal_leading_point.marker: text must be a string: ${describeValue(_marker)}`);
+	if (_marker !== undefined && !_slotRe_buildRealLiteralLeadingPoint_marker.test(_marker))
+		throw new Error(`real_literal_leading_point.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(
+			`real_literal_leading_point.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`
+		);
+	if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralLeadingPoint_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`real_literal_leading_point.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (_exponent !== undefined && typeof _exponent !== 'string')
+		throw new Error(`real_literal_leading_point.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (_exponent !== undefined && !_slotRe_buildRealLiteralLeadingPoint_exponent.test(_exponent))
+		throw new Error(`real_literal_leading_point.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`real_literal_leading_point.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildRealLiteralLeadingPoint_suffix.test(_suffix))
+		throw new Error(`real_literal_leading_point.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'real_literal_leading_point', {
+			fraction: _fraction,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent,
+			suffix: _suffix
+		});
+	const node = {
+		$type: TSKindId.RealLiteralLeadingPoint as const,
+		_fraction,
+		_marker,
+		_exponent_sign,
+		_exponent,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		fraction: objectRealLiteralLeadingPoint$fraction,
+		marker: objectRealLiteralLeadingPoint$marker,
+		exponentSign: objectRealLiteralLeadingPoint$exponentSign,
+		exponent: objectRealLiteralLeadingPoint$exponent,
+		suffix: objectRealLiteralLeadingPoint$suffix,
+		$has: hasSlot,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildRealLiteralLeadingPoint$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		fraction: objectRealLiteralLeadingPoint$with$fraction,
+		marker: objectRealLiteralLeadingPoint$with$marker,
+		exponentSign: objectRealLiteralLeadingPoint$with$exponentSign,
+		exponent: objectRealLiteralLeadingPoint$with$exponent,
+		suffix: objectRealLiteralLeadingPoint$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RealLiteralLeadingPoint.Bound;
+}
+
+function buildRealLiteralLeadingPoint$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.RealLiteralLeadingPoint.Config;
+	switch (setter) {
+		case 'fraction':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildRealLiteralLeadingPoint({ ...config, fraction: value }))
+			);
+		case 'marker':
+			return applySetter(args, (value?: Admit<'e' | 'E'>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralLeadingPoint({
+								...config,
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralLeadingPoint({ ...config, marker: value })
+				)
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () => buildRealLiteralLeadingPoint({ ...config, exponentSign: value }))
+			);
+		case 'exponent':
+			return applySetter(args, (value?: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () =>
+					value === undefined
+						? buildRealLiteralLeadingPoint({
+								...config,
+								marker: undefined,
+								exponentSign: undefined,
+								exponent: undefined
+							})
+						: buildRealLiteralLeadingPoint({ ...config, exponent: value })
+				)
+			);
+		case 'suffix':
+			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
+				rebuilt(node, handle, () => buildRealLiteralLeadingPoint({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`real_literal_leading_point has no $with.${setter}`);
+}
+export function objectRealLiteralLeadingPoint$fraction(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_fraction');
+}
+export function objectRealLiteralLeadingPoint$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectRealLiteralLeadingPoint$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent_sign');
+}
+export function objectRealLiteralLeadingPoint$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent');
+}
+export function objectRealLiteralLeadingPoint$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectRealLiteralLeadingPoint$with$fraction(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'fraction', args);
+}
+export function objectRealLiteralLeadingPoint$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
+}
+export function objectRealLiteralLeadingPoint$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponentSign', args);
+}
+export function objectRealLiteralLeadingPoint$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponent', args);
+}
+export function objectRealLiteralLeadingPoint$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildRealLiteralScientific<
+	const C extends WidenSlots<
+		T.RealLiteralScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>,
+	IntegerSlot extends T.RealLiteralScientific.Config['integer'],
+	MarkerSlot extends T.RealLiteralScientific.Config['marker'],
+	ExponentSignSlot extends T.RealLiteralScientific.Config['exponentSign'],
+	ExponentSlot extends T.RealLiteralScientific.Config['exponent'],
+	SuffixSlot extends T.RealLiteralScientific.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { integer: true; exponent: true }> &
+		RefuseUndeclared<
+			C,
+			WidenSlots<
+				T.RealLiteralScientific.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>
+		> &
+		RefusingConfig<
+			WidenSlots<
+				T.RealLiteralScientific.Config,
+				{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+			>,
+			{
+				integer: IntegerSlot;
+				marker: MarkerSlot;
+				exponentSign: ExponentSignSlot;
+				exponent: ExponentSlot;
+				suffix: SuffixSlot;
+			}
+		>
+): T.RealLiteralScientific.Bound;
+export function buildRealLiteralScientific(
+	config: WidenSlots<
+		T.RealLiteralScientific.Config,
+		{ integer: NumberBeside<TSKindId> | bigint; exponent: NumberBeside<TSKindId> | bigint }
+	>
+): T.RealLiteralScientific.Bound {
+	currentHandle()?.admit?.(TSKindId.RealLiteralScientific, [config]);
+	const _integer = numberText(10, '', config.integer);
+	if (typeof _integer !== 'string')
+		throw new Error(`real_literal_scientific.integer: text must be a string: ${describeValue(_integer)}`);
+	if (!_slotRe_buildRealLiteralScientific_integer.test(_integer))
+		throw new Error(`real_literal_scientific.integer: text does not match pattern: ${describeValue(_integer)}`);
+	const _marker = config.marker;
+	if (typeof _marker !== 'string')
+		throw new Error(`real_literal_scientific.marker: text must be a string: ${describeValue(_marker)}`);
+	if (!_slotRe_buildRealLiteralScientific_marker.test(_marker))
+		throw new Error(`real_literal_scientific.marker: text does not match pattern: ${describeValue(_marker)}`);
+	const _exponent_sign = config.exponentSign;
+	if (_exponent_sign !== undefined && typeof _exponent_sign !== 'string')
+		throw new Error(`real_literal_scientific.exponent_sign: text must be a string: ${describeValue(_exponent_sign)}`);
+	if (_exponent_sign !== undefined && !_slotRe_buildRealLiteralScientific_exponent_sign.test(_exponent_sign))
+		throw new Error(
+			`real_literal_scientific.exponent_sign: text does not match pattern: ${describeValue(_exponent_sign)}`
+		);
+	const _exponent = numberText(10, '', config.exponent);
+	if (typeof _exponent !== 'string')
+		throw new Error(`real_literal_scientific.exponent: text must be a string: ${describeValue(_exponent)}`);
+	if (!_slotRe_buildRealLiteralScientific_exponent.test(_exponent))
+		throw new Error(`real_literal_scientific.exponent: text does not match pattern: ${describeValue(_exponent)}`);
+	const _suffix = config.suffix;
+	if (_suffix !== undefined && typeof _suffix !== 'string')
+		throw new Error(`real_literal_scientific.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (_suffix !== undefined && !_slotRe_buildRealLiteralScientific_suffix.test(_suffix))
+		throw new Error(`real_literal_scientific.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'real_literal_scientific', {
+			integer: _integer,
+			marker: _marker,
+			exponentSign: _exponent_sign,
+			exponent: _exponent,
+			suffix: _suffix
+		});
+	const node = {
+		$type: TSKindId.RealLiteralScientific as const,
+		_integer,
+		_marker,
+		_exponent_sign,
+		_exponent,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		integer: objectRealLiteralScientific$integer,
+		marker: objectRealLiteralScientific$marker,
+		exponentSign: objectRealLiteralScientific$exponentSign,
+		exponent: objectRealLiteralScientific$exponent,
+		suffix: objectRealLiteralScientific$suffix,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildRealLiteralScientific$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		integer: objectRealLiteralScientific$with$integer,
+		marker: objectRealLiteralScientific$with$marker,
+		exponentSign: objectRealLiteralScientific$with$exponentSign,
+		exponent: objectRealLiteralScientific$with$exponent,
+		suffix: objectRealLiteralScientific$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RealLiteralScientific.Bound;
+}
+
+function buildRealLiteralScientific$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.RealLiteralScientific.Config;
+	switch (setter) {
+		case 'integer':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildRealLiteralScientific({ ...config, integer: value }))
+			);
+		case 'marker':
+			return applySetter(args, (value: Admit<'e' | 'E'>) =>
+				rebuilt(node, handle, () => buildRealLiteralScientific({ ...config, marker: value }))
+			);
+		case 'exponentSign':
+			return applySetter(args, (value?: Admit<'-' | '+'>) =>
+				rebuilt(node, handle, () => buildRealLiteralScientific({ ...config, exponentSign: value }))
+			);
+		case 'exponent':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildRealLiteralScientific({ ...config, exponent: value }))
+			);
+		case 'suffix':
+			return applySetter(args, (value?: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
+				rebuilt(node, handle, () => buildRealLiteralScientific({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`real_literal_scientific has no $with.${setter}`);
+}
+export function objectRealLiteralScientific$integer(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_integer');
+}
+export function objectRealLiteralScientific$marker(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_marker');
+}
+export function objectRealLiteralScientific$exponentSign(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent_sign');
+}
+export function objectRealLiteralScientific$exponent(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_exponent');
+}
+export function objectRealLiteralScientific$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectRealLiteralScientific$with$integer(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'integer', args);
+}
+export function objectRealLiteralScientific$with$marker(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'marker', args);
+}
+export function objectRealLiteralScientific$with$exponentSign(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponentSign', args);
+}
+export function objectRealLiteralScientific$with$exponent(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'exponent', args);
+}
+export function objectRealLiteralScientific$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildRealLiteralSuffixed<
+	const C extends WidenSlots<T.RealLiteralSuffixed.Config, { content: NumberBeside<TSKindId> | bigint }>,
+	ContentSlot extends T.RealLiteralSuffixed.Config['content'],
+	SuffixSlot extends T.RealLiteralSuffixed.Config['suffix']
+>(
+	config: C &
+		NumericConfig<C, { content: true }> &
+		RefuseUndeclared<C, WidenSlots<T.RealLiteralSuffixed.Config, { content: NumberBeside<TSKindId> | bigint }>> &
+		RefusingConfig<
+			WidenSlots<T.RealLiteralSuffixed.Config, { content: NumberBeside<TSKindId> | bigint }>,
+			{ content: ContentSlot; suffix: SuffixSlot }
+		>
+): T.RealLiteralSuffixed.Bound;
+export function buildRealLiteralSuffixed(
+	config: WidenSlots<T.RealLiteralSuffixed.Config, { content: NumberBeside<TSKindId> | bigint }>
+): T.RealLiteralSuffixed.Bound {
+	currentHandle()?.admit?.(TSKindId.RealLiteralSuffixed, [config]);
+	const _content = numberText(10, '', config.content);
+	if (typeof _content !== 'string')
+		throw new Error(`real_literal_suffixed.content: text must be a string: ${describeValue(_content)}`);
+	if (!_slotRe_buildRealLiteralSuffixed_content.test(_content))
+		throw new Error(`real_literal_suffixed.content: text does not match pattern: ${describeValue(_content)}`);
+	const _suffix = config.suffix;
+	if (typeof _suffix !== 'string')
+		throw new Error(`real_literal_suffixed.suffix: text must be a string: ${describeValue(_suffix)}`);
+	if (!_slotRe_buildRealLiteralSuffixed_suffix.test(_suffix))
+		throw new Error(`real_literal_suffixed.suffix: text does not match pattern: ${describeValue(_suffix)}`);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'real_literal_suffixed', { content: _content, suffix: _suffix });
+	const node = {
+		$type: TSKindId.RealLiteralSuffixed as const,
+		_content,
+		_suffix,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		content: objectRealLiteralSuffixed$content,
+		suffix: objectRealLiteralSuffixed$suffix,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildRealLiteralSuffixed$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		content: objectRealLiteralSuffixed$with$content,
+		suffix: objectRealLiteralSuffixed$with$suffix,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.RealLiteralSuffixed.Bound;
+}
+
+function buildRealLiteralSuffixed$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.RealLiteralSuffixed.Config;
+	switch (setter) {
+		case 'content':
+			return applySetter(args, (value: Admit<string | NumberBeside<TSKindId> | bigint>) =>
+				rebuilt(node, handle, () => buildRealLiteralSuffixed({ ...config, content: value }))
+			);
+		case 'suffix':
+			return applySetter(args, (value: Admit<'f' | 'F' | 'd' | 'D' | 'm' | 'M'>) =>
+				rebuilt(node, handle, () => buildRealLiteralSuffixed({ ...config, suffix: value }))
+			);
+	}
+	throw new Error(`real_literal_suffixed has no $with.${setter}`);
+}
+export function objectRealLiteralSuffixed$content(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_content');
+}
+export function objectRealLiteralSuffixed$suffix(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_suffix');
+}
+export function objectRealLiteralSuffixed$with$content(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'content', args);
+}
+export function objectRealLiteralSuffixed$with$suffix(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'suffix', args);
+}
+
+export function buildInterpolatedStringExpressionRegular<
+	InterpolationRegularStartSlot extends T.InterpolatedStringExpressionRegular.Config['interpolationRegularStart'],
+	InterpolatedStringContentsSlot extends T.InterpolatedStringExpressionRegular.Config['interpolatedStringContents']
+>(
+	config: RefusingConfig<
+		T.InterpolatedStringExpressionRegular.Config,
+		{
+			interpolationRegularStart: InterpolationRegularStartSlot;
+			interpolatedStringContents: InterpolatedStringContentsSlot;
+		}
+	>
+): T.InterpolatedStringExpressionRegular.Bound;
+export function buildInterpolatedStringExpressionRegular(
+	config: T.InterpolatedStringExpressionRegular.Config
+): T.InterpolatedStringExpressionRegular.Bound {
+	currentHandle()?.admit?.(TSKindId.InterpolatedStringExpressionRegular, [config]);
+	const _interpolation_regular_start = config.interpolationRegularStart;
+	const _interpolated_string_contents = listStorage<
+		NonNullable<T.InterpolatedStringExpressionRegular['_interpolated_string_contents']>
+	>(config.interpolatedStringContents ?? []);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'interpolated_string_expression_regular', {
+			interpolationRegularStart: _interpolation_regular_start,
+			interpolatedStringContents: _interpolated_string_contents
+		});
+	const node = {
+		$type: TSKindId.InterpolatedStringExpressionRegular as const,
+		_interpolation_regular_start,
+		_interpolated_string_contents,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		interpolationRegularStart: objectInterpolatedStringExpressionRegular$interpolationRegularStart,
+		interpolatedStringContents: objectInterpolatedStringExpressionRegular$interpolatedStringContents,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildInterpolatedStringExpressionRegular$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		interpolationRegularStart: objectInterpolatedStringExpressionRegular$with$interpolationRegularStart,
+		interpolatedStringContents: objectInterpolatedStringExpressionRegular$with$interpolatedStringContents,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	checkDelimited(
+		handle,
+		node,
+		_delimited_buildInterpolatedStringExpressionRegular,
+		[_interpolated_string_contents],
+		_interpolation_regular_start
+	);
+	return node as unknown as T.InterpolatedStringExpressionRegular.Bound;
+}
+
+function buildInterpolatedStringExpressionRegular$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.InterpolatedStringExpressionRegular.Config;
+	switch (setter) {
+		case 'interpolationRegularStart':
+			return applySetter(args, (value: Admit<T.InterpolationRegularStart>) =>
+				rebuilt(node, handle, () =>
+					buildInterpolatedStringExpressionRegular({ ...config, interpolationRegularStart: value })
+				)
+			);
+		case 'interpolatedStringContents':
+			return applySetter(args, (...values: Admit<(T.StringContent | T.EscapeSequence | T.Interpolation)[]>) =>
+				rebuilt(node, handle, () =>
+					buildInterpolatedStringExpressionRegular({ ...config, interpolatedStringContents: restItems(values) })
+				)
+			);
+	}
+	throw new Error(`interpolated_string_expression_regular has no $with.${setter}`);
+}
+export function objectInterpolatedStringExpressionRegular$interpolationRegularStart(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_interpolation_regular_start');
+}
+export function objectInterpolatedStringExpressionRegular$interpolatedStringContents(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlots(this, '_interpolated_string_contents');
+}
+export function objectInterpolatedStringExpressionRegular$with$interpolationRegularStart(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolationRegularStart', args);
+}
+export function objectInterpolatedStringExpressionRegular$with$interpolatedStringContents(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolatedStringContents', args);
+}
+
+export function buildInterpolatedStringExpressionVerbatim<
+	InterpolationVerbatimStartSlot extends T.InterpolatedStringExpressionVerbatim.Config['interpolationVerbatimStart'],
+	InterpolatedVerbatimStringContentsSlot extends
+		T.InterpolatedStringExpressionVerbatim.Config['interpolatedVerbatimStringContents']
+>(
+	config: RefusingConfig<
+		T.InterpolatedStringExpressionVerbatim.Config,
+		{
+			interpolationVerbatimStart: InterpolationVerbatimStartSlot;
+			interpolatedVerbatimStringContents: InterpolatedVerbatimStringContentsSlot;
+		}
+	>
+): T.InterpolatedStringExpressionVerbatim.Bound;
+export function buildInterpolatedStringExpressionVerbatim(
+	config: T.InterpolatedStringExpressionVerbatim.Config
+): T.InterpolatedStringExpressionVerbatim.Bound {
+	currentHandle()?.admit?.(TSKindId.InterpolatedStringExpressionVerbatim, [config]);
+	const _interpolation_verbatim_start = config.interpolationVerbatimStart;
+	const _interpolated_verbatim_string_contents = listStorage<
+		NonNullable<T.InterpolatedStringExpressionVerbatim['_interpolated_verbatim_string_contents']>
+	>(config.interpolatedVerbatimStringContents ?? []);
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'interpolated_string_expression_verbatim', {
+			interpolationVerbatimStart: _interpolation_verbatim_start,
+			interpolatedVerbatimStringContents: _interpolated_verbatim_string_contents
+		});
+	const node = {
+		$type: TSKindId.InterpolatedStringExpressionVerbatim as const,
+		_interpolation_verbatim_start,
+		_interpolated_verbatim_string_contents,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		interpolationVerbatimStart: objectInterpolatedStringExpressionVerbatim$interpolationVerbatimStart,
+		interpolatedVerbatimStringContents: objectInterpolatedStringExpressionVerbatim$interpolatedVerbatimStringContents,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildInterpolatedStringExpressionVerbatim$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		interpolationVerbatimStart: objectInterpolatedStringExpressionVerbatim$with$interpolationVerbatimStart,
+		interpolatedVerbatimStringContents:
+			objectInterpolatedStringExpressionVerbatim$with$interpolatedVerbatimStringContents,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	checkDelimited(
+		handle,
+		node,
+		_delimited_buildInterpolatedStringExpressionVerbatim,
+		[_interpolated_verbatim_string_contents],
+		_interpolation_verbatim_start
+	);
+	return node as unknown as T.InterpolatedStringExpressionVerbatim.Bound;
+}
+
+function buildInterpolatedStringExpressionVerbatim$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.InterpolatedStringExpressionVerbatim.Config;
+	switch (setter) {
+		case 'interpolationVerbatimStart':
+			return applySetter(args, (value: Admit<T.InterpolationVerbatimStart>) =>
+				rebuilt(node, handle, () =>
+					buildInterpolatedStringExpressionVerbatim({ ...config, interpolationVerbatimStart: value })
+				)
+			);
+		case 'interpolatedVerbatimStringContents':
+			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
+				rebuilt(node, handle, () =>
+					buildInterpolatedStringExpressionVerbatim({
+						...config,
+						interpolatedVerbatimStringContents: restItems(values)
+					})
+				)
+			);
+	}
+	throw new Error(`interpolated_string_expression_verbatim has no $with.${setter}`);
+}
+export function objectInterpolatedStringExpressionVerbatim$interpolationVerbatimStart(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_interpolation_verbatim_start');
+}
+export function objectInterpolatedStringExpressionVerbatim$interpolatedVerbatimStringContents(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlots(this, '_interpolated_verbatim_string_contents');
+}
+export function objectInterpolatedStringExpressionVerbatim$with$interpolationVerbatimStart(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolationVerbatimStart', args);
+}
+export function objectInterpolatedStringExpressionVerbatim$with$interpolatedVerbatimStringContents(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolatedVerbatimStringContents', args);
+}
+
+export function buildInterpolatedStringExpressionRaw<
+	InterpolationRawStartSlot extends T.InterpolatedStringExpressionRaw.Config['interpolationRawStart'],
+	InterpolationStartQuoteSlot extends T.InterpolatedStringExpressionRaw.Config['interpolationStartQuote'],
+	InterpolatedRawStringContentsSlot extends T.InterpolatedStringExpressionRaw.Config['interpolatedRawStringContents'],
+	InterpolationEndQuoteSlot extends T.InterpolatedStringExpressionRaw.Config['interpolationEndQuote']
+>(
+	config: RefusingConfig<
+		T.InterpolatedStringExpressionRaw.Config,
+		{
+			interpolationRawStart: InterpolationRawStartSlot;
+			interpolationStartQuote: InterpolationStartQuoteSlot;
+			interpolatedRawStringContents: InterpolatedRawStringContentsSlot;
+			interpolationEndQuote: InterpolationEndQuoteSlot;
+		}
+	>
+): T.InterpolatedStringExpressionRaw.Bound;
+export function buildInterpolatedStringExpressionRaw(
+	config: T.InterpolatedStringExpressionRaw.Config
+): T.InterpolatedStringExpressionRaw.Bound {
+	currentHandle()?.admit?.(TSKindId.InterpolatedStringExpressionRaw, [config]);
+	const _interpolation_raw_start = config.interpolationRawStart;
+	const _interpolation_start_quote = config.interpolationStartQuote;
+	const _interpolated_raw_string_contents = listStorage<
+		NonNullable<T.InterpolatedStringExpressionRaw['_interpolated_raw_string_contents']>
+	>(config.interpolatedRawStringContents ?? []);
+	const _interpolation_end_quote = config.interpolationEndQuote;
+	const handle = currentHandle();
+	if (handle !== undefined)
+		admitChildren(handle, 'interpolated_string_expression_raw', {
+			interpolationRawStart: _interpolation_raw_start,
+			interpolationStartQuote: _interpolation_start_quote,
+			interpolatedRawStringContents: _interpolated_raw_string_contents,
+			interpolationEndQuote: _interpolation_end_quote
+		});
+	const node = {
+		$type: TSKindId.InterpolatedStringExpressionRaw as const,
+		_interpolation_raw_start,
+		_interpolation_start_quote,
+		_interpolated_raw_string_contents,
+		_interpolation_end_quote,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		interpolationRawStart: objectInterpolatedStringExpressionRaw$interpolationRawStart,
+		interpolationStartQuote: objectInterpolatedStringExpressionRaw$interpolationStartQuote,
+		interpolatedRawStringContents: objectInterpolatedStringExpressionRaw$interpolatedRawStringContents,
+		interpolationEndQuote: objectInterpolatedStringExpressionRaw$interpolationEndQuote,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[INPUT]: config,
+		[WITH]: buildInterpolatedStringExpressionRaw$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = {
+		interpolationRawStart: objectInterpolatedStringExpressionRaw$with$interpolationRawStart,
+		interpolationStartQuote: objectInterpolatedStringExpressionRaw$with$interpolationStartQuote,
+		interpolatedRawStringContents: objectInterpolatedStringExpressionRaw$with$interpolatedRawStringContents,
+		interpolationEndQuote: objectInterpolatedStringExpressionRaw$with$interpolationEndQuote,
+		[RECEIVER]: node
+	};
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	checkDelimited(
+		handle,
+		node,
+		_delimited_buildInterpolatedStringExpressionRaw,
+		[_interpolation_start_quote, _interpolated_raw_string_contents],
+		_interpolation_raw_start,
+		_interpolation_end_quote
+	);
+	return node as unknown as T.InterpolatedStringExpressionRaw.Bound;
+}
+
+function buildInterpolatedStringExpressionRaw$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	const config = node[INPUT] as T.InterpolatedStringExpressionRaw.Config;
+	switch (setter) {
+		case 'interpolationRawStart':
+			return applySetter(args, (value: Admit<T.InterpolationRawStart>) =>
+				rebuilt(node, handle, () => buildInterpolatedStringExpressionRaw({ ...config, interpolationRawStart: value }))
+			);
+		case 'interpolationStartQuote':
+			return applySetter(args, (value: Admit<T.InterpolationStartQuote>) =>
+				rebuilt(node, handle, () => buildInterpolatedStringExpressionRaw({ ...config, interpolationStartQuote: value }))
+			);
+		case 'interpolatedRawStringContents':
+			return applySetter(args, (...values: Admit<(T.StringContent | T.Interpolation)[]>) =>
+				rebuilt(node, handle, () =>
+					buildInterpolatedStringExpressionRaw({ ...config, interpolatedRawStringContents: restItems(values) })
+				)
+			);
+		case 'interpolationEndQuote':
+			return applySetter(args, (value: Admit<T.InterpolationEndQuote>) =>
+				rebuilt(node, handle, () => buildInterpolatedStringExpressionRaw({ ...config, interpolationEndQuote: value }))
+			);
+	}
+	throw new Error(`interpolated_string_expression_raw has no $with.${setter}`);
+}
+export function objectInterpolatedStringExpressionRaw$interpolationRawStart(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_interpolation_raw_start');
+}
+export function objectInterpolatedStringExpressionRaw$interpolationStartQuote(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_interpolation_start_quote');
+}
+export function objectInterpolatedStringExpressionRaw$interpolatedRawStringContents(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlots(this, '_interpolated_raw_string_contents');
+}
+export function objectInterpolatedStringExpressionRaw$interpolationEndQuote(
+	this: Held & Readonly<Record<string, unknown>>
+): unknown {
+	return objectSlot(this, '_interpolation_end_quote');
+}
+export function objectInterpolatedStringExpressionRaw$with$interpolationRawStart(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolationRawStart', args);
+}
+export function objectInterpolatedStringExpressionRaw$with$interpolationStartQuote(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolationStartQuote', args);
+}
+export function objectInterpolatedStringExpressionRaw$with$interpolatedRawStringContents(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolatedRawStringContents', args);
+}
+export function objectInterpolatedStringExpressionRaw$with$interpolationEndQuote(
+	this: WithMembers,
+	...args: unknown[]
+): unknown {
+	return callSetter(this, 'interpolationEndQuote', args);
+}
+
+export function buildYieldStatementReturn<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.YieldStatementReturn, 'expression'>>
+): T.YieldStatementReturn.Bound;
+export function buildYieldStatementReturn(value: Admit<T.Expression>): T.YieldStatementReturn.Bound {
+	const _expression = kindIdStorage<NonNullable<T.YieldStatementReturn['_expression']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'yield_statement_return', { expression: _expression });
+	const node = {
+		$type: TSKindId.YieldStatementReturn as const,
+		_expression,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		expression: objectYieldStatementReturn$expression,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildYieldStatementReturn$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { expression: objectYieldStatementReturn$with$expression, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.YieldStatementReturn.Bound;
+}
+
+function buildYieldStatementReturn$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'expression':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+				rebuilt(node, handle, () => buildYieldStatementReturn(value))
+			);
+	}
+	throw new Error(`yield_statement_return has no $with.${setter}`);
+}
+export function objectYieldStatementReturn$expression(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_expression');
+}
+export function objectYieldStatementReturn$with$expression(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'expression', args);
+}
+
+export const buildYieldStatementBreak: TSKindId.YieldStatementBreak = TSKindId.YieldStatementBreak;
 
 export function buildEnumDeclarationWithBody<
 	AttributeListsSlot extends T.EnumDeclarationWithBody.Config['attributeLists'],
@@ -29109,6 +29924,100 @@ export function objectSwitchSectionCase$with$whenClause(this: WithMembers, ...ar
 	return callSetter(this, 'whenClause', args);
 }
 
+export function buildGotoStatementLabel<V extends Admit<T.Identifier>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.GotoStatementLabel, 'label'>>
+): T.GotoStatementLabel.Bound;
+export function buildGotoStatementLabel(value: Admit<T.Identifier>): T.GotoStatementLabel.Bound {
+	const _label = value;
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'goto_statement_label', { label: _label });
+	const node = {
+		$type: TSKindId.GotoStatementLabel as const,
+		_label,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		label: objectGotoStatementLabel$label,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildGotoStatementLabel$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { label: objectGotoStatementLabel$with$label, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.GotoStatementLabel.Bound;
+}
+
+function buildGotoStatementLabel$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'label':
+			return applySetter(args, (value: Admit<T.Identifier>) =>
+				rebuilt(node, handle, () => buildGotoStatementLabel(value))
+			);
+	}
+	throw new Error(`goto_statement_label has no $with.${setter}`);
+}
+export function objectGotoStatementLabel$label(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_label');
+}
+export function objectGotoStatementLabel$with$label(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'label', args);
+}
+
+export function buildGotoStatementCase<V extends Admit<T.Expression>>(
+	value: V & RefuseUndeclared<V, RefusedWordsAt<T.GotoStatementCase, 'value'>>
+): T.GotoStatementCase.Bound;
+export function buildGotoStatementCase(value: Admit<T.Expression>): T.GotoStatementCase.Bound {
+	const _value = kindIdStorage<NonNullable<T.GotoStatementCase['_value']>>(value);
+	const handle = currentHandle();
+	if (handle !== undefined) admitChildren(handle, 'goto_statement_case', { value: _value });
+	const node = {
+		$type: TSKindId.GotoStatementCase as const,
+		_value,
+		$_layout: undefined,
+		$with: undefined as unknown as object,
+		value: objectGotoStatementCase$value,
+		$render: objectRender,
+		toString: handleToString,
+		toJSON: refuseJSON,
+		$equals: nodeEquals,
+		$trivia: undefined as unknown as object,
+		$engine: handle && objectEngine,
+		[SOURCE]: Source.Factory,
+		[HANDLE]: handle,
+		[WITH]: buildGotoStatementCase$with,
+		[Symbol.dispose]: releaseNothing
+	};
+	node.$with = { value: objectGotoStatementCase$with$value, [RECEIVER]: node };
+	node.$trivia = { leading: objectLeading, trailing: objectTrailing, [RECEIVER]: node };
+	return node as unknown as T.GotoStatementCase.Bound;
+}
+
+function buildGotoStatementCase$with(node: Held, setter: string, args: readonly unknown[]): unknown {
+	const handle = node[HANDLE];
+	switch (setter) {
+		case 'value':
+			return applySetter(args, (value: Admit<NonNullable<T.Expression>>) =>
+				rebuilt(node, handle, () => buildGotoStatementCase(value))
+			);
+	}
+	throw new Error(`goto_statement_case has no $with.${setter}`);
+}
+export function objectGotoStatementCase$value(this: Held & Readonly<Record<string, unknown>>): unknown {
+	return objectSlot(this, '_value');
+}
+export function objectGotoStatementCase$with$value(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'value', args);
+}
+
+export const buildGotoStatementDefault: TSKindId.GotoStatementDefault = TSKindId.GotoStatementDefault;
+
 export function buildInterpolationRegularStart(text: string): LeafLiteral<T.InterpolationRegularStart.Bound['$type']> {
 	if (typeof text !== 'string')
 		throw new Error(`interpolation_regular_start: text must be a string: ${describeValue(text)}`);
@@ -29603,7 +30512,7 @@ function buildElementBindingExpression$with(node: Held, setter: string, args: re
 									items: 'items',
 									optional: false,
 									make: (...items: never[]) =>
-										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place19)),
+										(buildArguments as unknown as (...items: never[]) => never)(...placeEach(items, place18)),
 									element: { make: buildArgument, wrapper: { kind: TSKindId.Argument, content: 'content' } }
 								},
 								(value: Admit<NonNullable<T.Arguments>>) => _buildElementBindingExpression(value)
@@ -29613,7 +30522,7 @@ function buildElementBindingExpression$with(node: Held, setter: string, args: re
 				undefined,
 				(args: readonly never[]) => [
 					((v: readonly never[]) =>
-						(buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place19) as never[])))(args)
+						(buildArguments as unknown as (...items: never[]) => never)(...(placeEach(v, place18) as never[])))(args)
 				],
 				(kind) => kind === TSKindId.Arguments,
 				(kind) => kind === TSKindId.Arguments
@@ -29714,7 +30623,6 @@ export type FluentKindMap = {
 	for_statement: T.ForStatement.Bound;
 	return_statement: T.ReturnStatement.Bound;
 	lock_statement: T.LockStatement.Bound;
-	yield_statement: T.YieldStatement.Bound;
 	switch_body: T.SwitchBody.Bound;
 	switch_section: T.SwitchSection.Bound;
 	throw_statement: T.ThrowStatement.Bound;
@@ -29726,7 +30634,6 @@ export type FluentKindMap = {
 	unsafe_statement: T.UnsafeStatement.Bound;
 	using_statement: T.UsingStatement.Bound;
 	foreach_statement: T.ForeachStatement.Bound;
-	goto_statement: T.GotoStatement.Bound;
 	labeled_statement: T.LabeledStatement.Bound;
 	if_statement: T.IfStatement.Bound;
 	while_statement: T.WhileStatement.Bound;
@@ -29778,7 +30685,6 @@ export type FluentKindMap = {
 	await_expression: T.AwaitExpression.Bound;
 	throw_expression: T.ThrowExpression.Bound;
 	element_access_expression: T.ElementAccessExpression.Bound;
-	interpolated_string_expression: T.InterpolatedStringExpression.Bound;
 	interpolation: T.Interpolation.Bound;
 	interpolation_alignment_clause: T.InterpolationAlignmentClause.Bound;
 	interpolation_format_clause: T.InterpolationFormatClause;
@@ -29852,13 +30758,6 @@ export type FluentKindMap = {
 	preproc_define: T.PreprocDefine.Bound;
 	preproc_undef: T.PreprocUndef.Bound;
 	shebang_directive: T.ShebangDirective.Bound;
-	integer_literal_arm1: T.IntegerLiteralArm1;
-	integer_literal_arm2: T.IntegerLiteralArm2;
-	integer_literal_arm3: T.IntegerLiteralArm3;
-	real_literal_arm1: T.RealLiteralArm1.Bound;
-	real_literal_arm2: T.RealLiteralArm2.Bound;
-	real_literal_arm3: T.RealLiteralArm3.Bound;
-	real_literal_arm4: T.RealLiteralArm4.Bound;
 	escape_sequence_arm1: T.EscapeSequenceArm1;
 	escape_sequence_arm2: T.EscapeSequenceArm2;
 	escape_sequence_arm3: T.EscapeSequenceArm3;
@@ -29897,6 +30796,18 @@ export type FluentKindMap = {
 	type_parameter_constraint_notnull: T.TypeParameterConstraintNotnull;
 	type_parameter_constraint_unmanaged: T.TypeParameterConstraintUnmanaged;
 	type_parameter_constraint_default: T.TypeParameterConstraintDefault.Bound;
+	integer_literal_decimal: T.IntegerLiteralDecimal.Bound;
+	integer_literal_hex: T.IntegerLiteralHex.Bound;
+	integer_literal_binary: T.IntegerLiteralBinary.Bound;
+	real_literal_point: T.RealLiteralPoint.Bound;
+	real_literal_leading_point: T.RealLiteralLeadingPoint.Bound;
+	real_literal_scientific: T.RealLiteralScientific.Bound;
+	real_literal_suffixed: T.RealLiteralSuffixed.Bound;
+	interpolated_string_expression_regular: T.InterpolatedStringExpressionRegular.Bound;
+	interpolated_string_expression_verbatim: T.InterpolatedStringExpressionVerbatim.Bound;
+	interpolated_string_expression_raw: T.InterpolatedStringExpressionRaw.Bound;
+	yield_statement_return: T.YieldStatementReturn.Bound;
+	yield_statement_break: T.YieldStatementBreak;
 	enum_declaration_with_body: T.EnumDeclarationWithBody.Bound;
 	enum_declaration_without_body: T.EnumDeclarationWithoutBody.Bound;
 	declaration_list_body_with_body: T.DeclarationListBodyWithBody.Bound;
@@ -29907,6 +30818,9 @@ export type FluentKindMap = {
 	record_base_primary_constructor: T.RecordBasePrimaryConstructor.Bound;
 	using_directive_alias: T.UsingDirectiveAlias.Bound;
 	switch_section_case: T.SwitchSectionCase.Bound;
+	goto_statement_label: T.GotoStatementLabel.Bound;
+	goto_statement_case: T.GotoStatementCase.Bound;
+	goto_statement_default: T.GotoStatementDefault;
 	interpolation_regular_start: T.InterpolationRegularStart;
 	interpolation_verbatim_start: T.InterpolationVerbatimStart;
 	interpolation_raw_start: T.InterpolationRawStart;
@@ -30009,7 +30923,6 @@ export const _factoryMap = {
 	for_statement: buildForStatement,
 	return_statement: buildReturnStatement,
 	lock_statement: buildLockStatement,
-	yield_statement: buildYieldStatement,
 	switch_body: buildSwitchBody,
 	switch_section: buildSwitchSection,
 	throw_statement: buildThrowStatement,
@@ -30021,7 +30934,6 @@ export const _factoryMap = {
 	unsafe_statement: buildUnsafeStatement,
 	using_statement: buildUsingStatement,
 	foreach_statement: buildForeachStatement,
-	goto_statement: buildGotoStatement,
 	labeled_statement: buildLabeledStatement,
 	if_statement: buildIfStatement,
 	while_statement: buildWhileStatement,
@@ -30073,7 +30985,6 @@ export const _factoryMap = {
 	await_expression: buildAwaitExpression,
 	throw_expression: buildThrowExpression,
 	element_access_expression: buildElementAccessExpression,
-	interpolated_string_expression: buildInterpolatedStringExpression,
 	interpolation: buildInterpolation,
 	interpolation_alignment_clause: buildInterpolationAlignmentClause,
 	interpolation_format_clause: buildInterpolationFormatClause,
@@ -30147,13 +31058,6 @@ export const _factoryMap = {
 	preproc_define: buildPreprocDefine,
 	preproc_undef: buildPreprocUndef,
 	shebang_directive: buildShebangDirective,
-	integer_literal_arm1: buildIntegerLiteralArm1,
-	integer_literal_arm2: buildIntegerLiteralArm2,
-	integer_literal_arm3: buildIntegerLiteralArm3,
-	real_literal_arm1: buildRealLiteralArm1,
-	real_literal_arm2: buildRealLiteralArm2,
-	real_literal_arm3: buildRealLiteralArm3,
-	real_literal_arm4: buildRealLiteralArm4,
 	escape_sequence_arm1: buildEscapeSequenceArm1,
 	escape_sequence_arm2: buildEscapeSequenceArm2,
 	escape_sequence_arm3: buildEscapeSequenceArm3,
@@ -30192,6 +31096,18 @@ export const _factoryMap = {
 	type_parameter_constraint_notnull: buildTypeParameterConstraintNotnull,
 	type_parameter_constraint_unmanaged: buildTypeParameterConstraintUnmanaged,
 	type_parameter_constraint_default: buildTypeParameterConstraintDefault,
+	integer_literal_decimal: buildIntegerLiteralDecimal,
+	integer_literal_hex: buildIntegerLiteralHex,
+	integer_literal_binary: buildIntegerLiteralBinary,
+	real_literal_point: buildRealLiteralPoint,
+	real_literal_leading_point: buildRealLiteralLeadingPoint,
+	real_literal_scientific: buildRealLiteralScientific,
+	real_literal_suffixed: buildRealLiteralSuffixed,
+	interpolated_string_expression_regular: buildInterpolatedStringExpressionRegular,
+	interpolated_string_expression_verbatim: buildInterpolatedStringExpressionVerbatim,
+	interpolated_string_expression_raw: buildInterpolatedStringExpressionRaw,
+	yield_statement_return: buildYieldStatementReturn,
+	yield_statement_break: buildYieldStatementBreak,
 	enum_declaration_with_body: buildEnumDeclarationWithBody,
 	enum_declaration_without_body: buildEnumDeclarationWithoutBody,
 	declaration_list_body_with_body: buildDeclarationListBodyWithBody,
@@ -30202,6 +31118,9 @@ export const _factoryMap = {
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
 	switch_section_case: buildSwitchSectionCase,
+	goto_statement_label: buildGotoStatementLabel,
+	goto_statement_case: buildGotoStatementCase,
+	goto_statement_default: buildGotoStatementDefault,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,

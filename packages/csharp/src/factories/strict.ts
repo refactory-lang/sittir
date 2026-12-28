@@ -84,7 +84,6 @@ export {
 	buildForStatement,
 	buildReturnStatement,
 	buildLockStatement,
-	buildYieldStatement,
 	buildSwitchBody,
 	buildSwitchSection,
 	buildThrowStatement,
@@ -96,7 +95,6 @@ export {
 	buildUnsafeStatement,
 	buildUsingStatement,
 	buildForeachStatement,
-	buildGotoStatement,
 	buildLabeledStatement,
 	buildIfStatement,
 	buildWhileStatement,
@@ -148,7 +146,6 @@ export {
 	buildAwaitExpression,
 	buildThrowExpression,
 	buildElementAccessExpression,
-	buildInterpolatedStringExpression,
 	buildInterpolation,
 	buildInterpolationAlignmentClause,
 	buildInterpolationFormatClause,
@@ -222,13 +219,6 @@ export {
 	buildPreprocDefine,
 	buildPreprocUndef,
 	buildShebangDirective,
-	buildIntegerLiteralArm1,
-	buildIntegerLiteralArm2,
-	buildIntegerLiteralArm3,
-	buildRealLiteralArm1,
-	buildRealLiteralArm2,
-	buildRealLiteralArm3,
-	buildRealLiteralArm4,
 	buildEscapeSequenceArm1,
 	buildEscapeSequenceArm2,
 	buildEscapeSequenceArm3,
@@ -267,6 +257,18 @@ export {
 	buildTypeParameterConstraintNotnull,
 	buildTypeParameterConstraintUnmanaged,
 	buildTypeParameterConstraintDefault,
+	buildIntegerLiteralDecimal,
+	buildIntegerLiteralHex,
+	buildIntegerLiteralBinary,
+	buildRealLiteralPoint,
+	buildRealLiteralLeadingPoint,
+	buildRealLiteralScientific,
+	buildRealLiteralSuffixed,
+	buildInterpolatedStringExpressionRegular,
+	buildInterpolatedStringExpressionVerbatim,
+	buildInterpolatedStringExpressionRaw,
+	buildYieldStatementReturn,
+	buildYieldStatementBreak,
 	buildEnumDeclarationWithBody,
 	buildEnumDeclarationWithoutBody,
 	buildDeclarationListBodyWithBody,
@@ -277,6 +279,9 @@ export {
 	buildRecordBasePrimaryConstructor,
 	buildUsingDirectiveAlias,
 	buildSwitchSectionCase,
+	buildGotoStatementLabel,
+	buildGotoStatementCase,
+	buildGotoStatementDefault,
 	buildInterpolationRegularStart,
 	buildInterpolationVerbatimStart,
 	buildInterpolationRawStart,
@@ -300,11 +305,6 @@ export const forStatement$seated: Seat<
 	T.ForStatement.BuildArgs,
 	ReturnType<typeof F.buildForStatement>
 > = K.forStatement$initializer(F.buildForStatement, F.buildForStatementConditionsInitializer);
-
-export const yieldStatement$seated: EmptyForm<
-	T.EmptyYieldStatement,
-	Seat<T.YieldStatement.BuildArgs, ReturnType<typeof F.buildYieldStatement>>
-> = withEmptyForm(K.yieldStatement$branch(F.buildYieldStatement));
 
 export const localFunctionStatement$seated: Seat<
 	T.LocalFunctionStatement.BuildArgs,
@@ -346,11 +346,6 @@ export const methodDeclaration$seated: Seat<
 	ReturnType<typeof F.buildMethodDeclaration>
 > = K.methodDeclaration$branch(F.buildMethodDeclaration);
 
-export const eventDeclaration$seated: Seat<
-	T.EventDeclaration.BuildArgs,
-	ReturnType<typeof F.buildEventDeclaration>
-> = K.eventDeclaration$branch(F.buildEventDeclaration);
-
 export const accessorDeclaration$seated: Seat<
 	T.AccessorDeclaration.BuildArgs,
 	ReturnType<typeof F.buildAccessorDeclaration>
@@ -386,11 +381,6 @@ export const switchExpression$seated: Seat<
 	ReturnType<typeof F.buildSwitchExpression>
 > = K.switchExpression$switchExpressionArms(F.buildSwitchExpression, F.buildSwitchExpressionArms);
 
-export const interpolatedStringExpression$seated: Seat<
-	T.InterpolatedStringExpression.BuildArgs,
-	ReturnType<typeof F.buildInterpolatedStringExpression>
-> = K.interpolatedStringExpression$branch(F.buildInterpolatedStringExpression);
-
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.BuildArgs,
 	ReturnType<typeof F.buildAnonymousObjectMemberDeclarators>
@@ -414,20 +404,20 @@ export const withExpression$seated: Seat<
 	ReturnType<typeof F.buildWithExpression>
 > = K.withExpression$withInitializers(F.buildWithExpression, F.buildWithInitializers);
 
-export const realLiteralArm1$seated: Seat<
-	T.RealLiteralArm1.BuildArgs,
-	ReturnType<typeof F.buildRealLiteralArm1>,
+export const realLiteralPoint$seated: Seat<
+	T.RealLiteralPoint.BuildArgs,
+	ReturnType<typeof F.buildRealLiteralPoint>,
 	false,
 	undefined,
 	{ integer: true; fraction: true; exponent: true },
 	'marker' | 'exponent'
-> = K.realLiteralArm1$branch(F.buildRealLiteralArm1);
+> = K.realLiteralPoint$branch(F.buildRealLiteralPoint);
 
-export const realLiteralArm2$seated: Seat<
-	T.RealLiteralArm2.BuildArgs,
-	ReturnType<typeof F.buildRealLiteralArm2>,
+export const realLiteralLeadingPoint$seated: Seat<
+	T.RealLiteralLeadingPoint.BuildArgs,
+	ReturnType<typeof F.buildRealLiteralLeadingPoint>,
 	false,
 	undefined,
 	{ fraction: true; exponent: true },
 	'marker' | 'exponent'
-> = K.realLiteralArm2$branch(F.buildRealLiteralArm2);
+> = K.realLiteralLeadingPoint$branch(F.buildRealLiteralLeadingPoint);

@@ -84,7 +84,6 @@ export {
 	coerceToForStatement as buildForStatement,
 	coerceToReturnStatement as buildReturnStatement,
 	coerceToLockStatement as buildLockStatement,
-	coerceToYieldStatement as buildYieldStatement,
 	coerceToSwitchBody as buildSwitchBody,
 	coerceToSwitchSection as buildSwitchSection,
 	coerceToThrowStatement as buildThrowStatement,
@@ -96,7 +95,6 @@ export {
 	coerceToUnsafeStatement as buildUnsafeStatement,
 	coerceToUsingStatement as buildUsingStatement,
 	coerceToForeachStatement as buildForeachStatement,
-	coerceToGotoStatement as buildGotoStatement,
 	coerceToLabeledStatement as buildLabeledStatement,
 	coerceToIfStatement as buildIfStatement,
 	coerceToWhileStatement as buildWhileStatement,
@@ -148,7 +146,6 @@ export {
 	coerceToAwaitExpression as buildAwaitExpression,
 	coerceToThrowExpression as buildThrowExpression,
 	coerceToElementAccessExpression as buildElementAccessExpression,
-	coerceToInterpolatedStringExpression as buildInterpolatedStringExpression,
 	coerceToInterpolation as buildInterpolation,
 	coerceToInterpolationAlignmentClause as buildInterpolationAlignmentClause,
 	coerceToInterpolationFormatClause as buildInterpolationFormatClause,
@@ -222,13 +219,6 @@ export {
 	coerceToPreprocDefine as buildPreprocDefine,
 	coerceToPreprocUndef as buildPreprocUndef,
 	coerceToShebangDirective as buildShebangDirective,
-	coerceToIntegerLiteralArm1 as buildIntegerLiteralArm1,
-	coerceToIntegerLiteralArm2 as buildIntegerLiteralArm2,
-	coerceToIntegerLiteralArm3 as buildIntegerLiteralArm3,
-	coerceToRealLiteralArm1 as buildRealLiteralArm1,
-	coerceToRealLiteralArm2 as buildRealLiteralArm2,
-	coerceToRealLiteralArm3 as buildRealLiteralArm3,
-	coerceToRealLiteralArm4 as buildRealLiteralArm4,
 	coerceToEscapeSequenceArm1 as buildEscapeSequenceArm1,
 	coerceToEscapeSequenceArm2 as buildEscapeSequenceArm2,
 	coerceToEscapeSequenceArm3 as buildEscapeSequenceArm3,
@@ -267,6 +257,18 @@ export {
 	coerceToTypeParameterConstraintNotnull as buildTypeParameterConstraintNotnull,
 	coerceToTypeParameterConstraintUnmanaged as buildTypeParameterConstraintUnmanaged,
 	coerceToTypeParameterConstraintDefault as buildTypeParameterConstraintDefault,
+	coerceToIntegerLiteralDecimal as buildIntegerLiteralDecimal,
+	coerceToIntegerLiteralHex as buildIntegerLiteralHex,
+	coerceToIntegerLiteralBinary as buildIntegerLiteralBinary,
+	coerceToRealLiteralPoint as buildRealLiteralPoint,
+	coerceToRealLiteralLeadingPoint as buildRealLiteralLeadingPoint,
+	coerceToRealLiteralScientific as buildRealLiteralScientific,
+	coerceToRealLiteralSuffixed as buildRealLiteralSuffixed,
+	coerceToInterpolatedStringExpressionRegular as buildInterpolatedStringExpressionRegular,
+	coerceToInterpolatedStringExpressionVerbatim as buildInterpolatedStringExpressionVerbatim,
+	coerceToInterpolatedStringExpressionRaw as buildInterpolatedStringExpressionRaw,
+	coerceToYieldStatementReturn as buildYieldStatementReturn,
+	coerceToYieldStatementBreak as buildYieldStatementBreak,
 	coerceToEnumDeclarationWithBody as buildEnumDeclarationWithBody,
 	coerceToEnumDeclarationWithoutBody as buildEnumDeclarationWithoutBody,
 	coerceToDeclarationListBodyWithBody as buildDeclarationListBodyWithBody,
@@ -277,6 +279,9 @@ export {
 	coerceToRecordBasePrimaryConstructor as buildRecordBasePrimaryConstructor,
 	coerceToUsingDirectiveAlias as buildUsingDirectiveAlias,
 	coerceToSwitchSectionCase as buildSwitchSectionCase,
+	coerceToGotoStatementLabel as buildGotoStatementLabel,
+	coerceToGotoStatementCase as buildGotoStatementCase,
+	coerceToGotoStatementDefault as buildGotoStatementDefault,
 	coerceToInterpolationRegularStart as buildInterpolationRegularStart,
 	coerceToInterpolationVerbatimStart as buildInterpolationVerbatimStart,
 	coerceToInterpolationRawStart as buildInterpolationRawStart,
@@ -300,19 +305,6 @@ export const forStatement$seated: Seat<
 	T.ForStatement.LooseArgs,
 	ReturnType<typeof C.coerceToForStatement>
 > = K.forStatement$initializer(C.coerceToForStatement, C.coerceToForStatementConditionsInitializer);
-
-export const yieldStatement$seated: EmptyForm<
-	T.EmptyYieldStatement,
-	Seat<
-		T.YieldStatement.LooseArgs,
-		ReturnType<typeof C.coerceToYieldStatement>,
-		false,
-		undefined,
-		{},
-		never,
-		ShadowedTextsAt<T.YieldStatement, 'expression'>
-	>
-> = withEmptyForm(K.yieldStatement$branch(C.coerceToYieldStatement));
 
 export const localFunctionStatement$seated: Seat<
 	T.LocalFunctionStatement.LooseArgs,
@@ -354,11 +346,6 @@ export const methodDeclaration$seated: Seat<
 	ReturnType<typeof C.coerceToMethodDeclaration>
 > = K.methodDeclaration$branch(C.coerceToMethodDeclaration);
 
-export const eventDeclaration$seated: Seat<
-	T.EventDeclaration.LooseArgs,
-	ReturnType<typeof C.coerceToEventDeclaration>
-> = K.eventDeclaration$branch(C.coerceToEventDeclaration);
-
 export const accessorDeclaration$seated: Seat<
 	T.AccessorDeclaration.LooseArgs,
 	ReturnType<typeof C.coerceToAccessorDeclaration>
@@ -393,11 +380,6 @@ export const switchExpression$seated: Seat<
 	T.SwitchExpression.LooseArgs,
 	ReturnType<typeof C.coerceToSwitchExpression>
 > = K.switchExpression$switchExpressionArms(C.coerceToSwitchExpression, C.coerceToSwitchExpressionArms);
-
-export const interpolatedStringExpression$seated: Seat<
-	T.InterpolatedStringExpression.LooseArgs,
-	ReturnType<typeof C.coerceToInterpolatedStringExpression>
-> = K.interpolatedStringExpression$branch(C.coerceToInterpolatedStringExpression);
 
 export const anonymousObjectMemberDeclarators$seated: Seat<
 	T.AnonymousObjectMemberDeclarators.LooseArgs,
@@ -435,20 +417,20 @@ export const withExpression$seated: Seat<
 	ReturnType<typeof C.coerceToWithExpression>
 > = K.withExpression$withInitializers(C.coerceToWithExpression, C.coerceToWithInitializers);
 
-export const realLiteralArm1$seated: Seat<
-	T.RealLiteralArm1.LooseArgs,
-	ReturnType<typeof C.coerceToRealLiteralArm1>,
+export const realLiteralPoint$seated: Seat<
+	T.RealLiteralPoint.LooseArgs,
+	ReturnType<typeof C.coerceToRealLiteralPoint>,
 	false,
 	false,
 	{ integer: true; fraction: true; exponent: true },
 	'marker' | 'exponent'
-> = K.realLiteralArm1$branch(C.coerceToRealLiteralArm1);
+> = K.realLiteralPoint$branch(C.coerceToRealLiteralPoint);
 
-export const realLiteralArm2$seated: Seat<
-	T.RealLiteralArm2.LooseArgs,
-	ReturnType<typeof C.coerceToRealLiteralArm2>,
+export const realLiteralLeadingPoint$seated: Seat<
+	T.RealLiteralLeadingPoint.LooseArgs,
+	ReturnType<typeof C.coerceToRealLiteralLeadingPoint>,
 	false,
 	false,
 	{ fraction: true; exponent: true },
 	'marker' | 'exponent'
-> = K.realLiteralArm2$branch(C.coerceToRealLiteralArm2);
+> = K.realLiteralLeadingPoint$branch(C.coerceToRealLiteralLeadingPoint);

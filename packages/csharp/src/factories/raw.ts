@@ -198,9 +198,6 @@ export const buildReturnStatement = /* @__PURE__ */ dispatched(
 export const buildLockStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildLockStatement ?? O.buildLockStatement
 );
-export const buildYieldStatement = /* @__PURE__ */ dispatched(
-	() => records()?.buildYieldStatement ?? O.buildYieldStatement
-);
 export const buildSwitchBody = /* @__PURE__ */ dispatched(() => records()?.buildSwitchBody ?? O.buildSwitchBody);
 export const buildSwitchSection = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchSection ?? O.buildSwitchSection
@@ -227,9 +224,6 @@ export const buildUsingStatement = /* @__PURE__ */ dispatched(
 );
 export const buildForeachStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildForeachStatement ?? O.buildForeachStatement
-);
-export const buildGotoStatement = /* @__PURE__ */ dispatched(
-	() => records()?.buildGotoStatement ?? O.buildGotoStatement
 );
 export const buildLabeledStatement = /* @__PURE__ */ dispatched(
 	() => records()?.buildLabeledStatement ?? O.buildLabeledStatement
@@ -349,9 +343,6 @@ export const buildThrowExpression = /* @__PURE__ */ dispatched(
 );
 export const buildElementAccessExpression = /* @__PURE__ */ dispatched(
 	() => records()?.buildElementAccessExpression ?? O.buildElementAccessExpression
-);
-export const buildInterpolatedStringExpression = /* @__PURE__ */ dispatched(
-	() => records()?.buildInterpolatedStringExpression ?? O.buildInterpolatedStringExpression
 );
 export const buildInterpolation = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpolation ?? O.buildInterpolation
@@ -557,27 +548,6 @@ export const buildPreprocUndef = /* @__PURE__ */ dispatched(() => records()?.bui
 export const buildShebangDirective = /* @__PURE__ */ dispatched(
 	() => records()?.buildShebangDirective ?? O.buildShebangDirective
 );
-export const buildIntegerLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntegerLiteralArm1 ?? O.buildIntegerLiteralArm1
-);
-export const buildIntegerLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntegerLiteralArm2 ?? O.buildIntegerLiteralArm2
-);
-export const buildIntegerLiteralArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildIntegerLiteralArm3 ?? O.buildIntegerLiteralArm3
-);
-export const buildRealLiteralArm1 = /* @__PURE__ */ dispatched(
-	() => records()?.buildRealLiteralArm1 ?? O.buildRealLiteralArm1
-);
-export const buildRealLiteralArm2 = /* @__PURE__ */ dispatched(
-	() => records()?.buildRealLiteralArm2 ?? O.buildRealLiteralArm2
-);
-export const buildRealLiteralArm3 = /* @__PURE__ */ dispatched(
-	() => records()?.buildRealLiteralArm3 ?? O.buildRealLiteralArm3
-);
-export const buildRealLiteralArm4 = /* @__PURE__ */ dispatched(
-	() => records()?.buildRealLiteralArm4 ?? O.buildRealLiteralArm4
-);
 export const buildEscapeSequenceArm1 = /* @__PURE__ */ dispatched(
 	() => records()?.buildEscapeSequenceArm1 ?? O.buildEscapeSequenceArm1
 );
@@ -668,6 +638,40 @@ export const buildTypeParameterConstraintUnmanaged = O.buildTypeParameterConstra
 export const buildTypeParameterConstraintDefault = /* @__PURE__ */ dispatched(
 	() => records()?.buildTypeParameterConstraintDefault ?? O.buildTypeParameterConstraintDefault
 );
+export const buildIntegerLiteralDecimal = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntegerLiteralDecimal ?? O.buildIntegerLiteralDecimal
+);
+export const buildIntegerLiteralHex = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntegerLiteralHex ?? O.buildIntegerLiteralHex
+);
+export const buildIntegerLiteralBinary = /* @__PURE__ */ dispatched(
+	() => records()?.buildIntegerLiteralBinary ?? O.buildIntegerLiteralBinary
+);
+export const buildRealLiteralPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildRealLiteralPoint ?? O.buildRealLiteralPoint
+);
+export const buildRealLiteralLeadingPoint = /* @__PURE__ */ dispatched(
+	() => records()?.buildRealLiteralLeadingPoint ?? O.buildRealLiteralLeadingPoint
+);
+export const buildRealLiteralScientific = /* @__PURE__ */ dispatched(
+	() => records()?.buildRealLiteralScientific ?? O.buildRealLiteralScientific
+);
+export const buildRealLiteralSuffixed = /* @__PURE__ */ dispatched(
+	() => records()?.buildRealLiteralSuffixed ?? O.buildRealLiteralSuffixed
+);
+export const buildInterpolatedStringExpressionRegular = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpolatedStringExpressionRegular ?? O.buildInterpolatedStringExpressionRegular
+);
+export const buildInterpolatedStringExpressionVerbatim = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpolatedStringExpressionVerbatim ?? O.buildInterpolatedStringExpressionVerbatim
+);
+export const buildInterpolatedStringExpressionRaw = /* @__PURE__ */ dispatched(
+	() => records()?.buildInterpolatedStringExpressionRaw ?? O.buildInterpolatedStringExpressionRaw
+);
+export const buildYieldStatementReturn = /* @__PURE__ */ dispatched(
+	() => records()?.buildYieldStatementReturn ?? O.buildYieldStatementReturn
+);
+export const buildYieldStatementBreak = O.buildYieldStatementBreak;
 export const buildEnumDeclarationWithBody = /* @__PURE__ */ dispatched(
 	() => records()?.buildEnumDeclarationWithBody ?? O.buildEnumDeclarationWithBody
 );
@@ -696,6 +700,13 @@ export const buildUsingDirectiveAlias = /* @__PURE__ */ dispatched(
 export const buildSwitchSectionCase = /* @__PURE__ */ dispatched(
 	() => records()?.buildSwitchSectionCase ?? O.buildSwitchSectionCase
 );
+export const buildGotoStatementLabel = /* @__PURE__ */ dispatched(
+	() => records()?.buildGotoStatementLabel ?? O.buildGotoStatementLabel
+);
+export const buildGotoStatementCase = /* @__PURE__ */ dispatched(
+	() => records()?.buildGotoStatementCase ?? O.buildGotoStatementCase
+);
+export const buildGotoStatementDefault = O.buildGotoStatementDefault;
 export const buildInterpolationRegularStart = /* @__PURE__ */ dispatched(
 	() => records()?.buildInterpolationRegularStart ?? O.buildInterpolationRegularStart
 );
@@ -819,7 +830,6 @@ export const _factoryMap = {
 	for_statement: buildForStatement,
 	return_statement: buildReturnStatement,
 	lock_statement: buildLockStatement,
-	yield_statement: buildYieldStatement,
 	switch_body: buildSwitchBody,
 	switch_section: buildSwitchSection,
 	throw_statement: buildThrowStatement,
@@ -831,7 +841,6 @@ export const _factoryMap = {
 	unsafe_statement: buildUnsafeStatement,
 	using_statement: buildUsingStatement,
 	foreach_statement: buildForeachStatement,
-	goto_statement: buildGotoStatement,
 	labeled_statement: buildLabeledStatement,
 	if_statement: buildIfStatement,
 	while_statement: buildWhileStatement,
@@ -883,7 +892,6 @@ export const _factoryMap = {
 	await_expression: buildAwaitExpression,
 	throw_expression: buildThrowExpression,
 	element_access_expression: buildElementAccessExpression,
-	interpolated_string_expression: buildInterpolatedStringExpression,
 	interpolation: buildInterpolation,
 	interpolation_alignment_clause: buildInterpolationAlignmentClause,
 	interpolation_format_clause: buildInterpolationFormatClause,
@@ -957,13 +965,6 @@ export const _factoryMap = {
 	preproc_define: buildPreprocDefine,
 	preproc_undef: buildPreprocUndef,
 	shebang_directive: buildShebangDirective,
-	integer_literal_arm1: buildIntegerLiteralArm1,
-	integer_literal_arm2: buildIntegerLiteralArm2,
-	integer_literal_arm3: buildIntegerLiteralArm3,
-	real_literal_arm1: buildRealLiteralArm1,
-	real_literal_arm2: buildRealLiteralArm2,
-	real_literal_arm3: buildRealLiteralArm3,
-	real_literal_arm4: buildRealLiteralArm4,
 	escape_sequence_arm1: buildEscapeSequenceArm1,
 	escape_sequence_arm2: buildEscapeSequenceArm2,
 	escape_sequence_arm3: buildEscapeSequenceArm3,
@@ -1002,6 +1003,18 @@ export const _factoryMap = {
 	type_parameter_constraint_notnull: buildTypeParameterConstraintNotnull,
 	type_parameter_constraint_unmanaged: buildTypeParameterConstraintUnmanaged,
 	type_parameter_constraint_default: buildTypeParameterConstraintDefault,
+	integer_literal_decimal: buildIntegerLiteralDecimal,
+	integer_literal_hex: buildIntegerLiteralHex,
+	integer_literal_binary: buildIntegerLiteralBinary,
+	real_literal_point: buildRealLiteralPoint,
+	real_literal_leading_point: buildRealLiteralLeadingPoint,
+	real_literal_scientific: buildRealLiteralScientific,
+	real_literal_suffixed: buildRealLiteralSuffixed,
+	interpolated_string_expression_regular: buildInterpolatedStringExpressionRegular,
+	interpolated_string_expression_verbatim: buildInterpolatedStringExpressionVerbatim,
+	interpolated_string_expression_raw: buildInterpolatedStringExpressionRaw,
+	yield_statement_return: buildYieldStatementReturn,
+	yield_statement_break: buildYieldStatementBreak,
 	enum_declaration_with_body: buildEnumDeclarationWithBody,
 	enum_declaration_without_body: buildEnumDeclarationWithoutBody,
 	declaration_list_body_with_body: buildDeclarationListBodyWithBody,
@@ -1012,6 +1025,9 @@ export const _factoryMap = {
 	record_base_primary_constructor: buildRecordBasePrimaryConstructor,
 	using_directive_alias: buildUsingDirectiveAlias,
 	switch_section_case: buildSwitchSectionCase,
+	goto_statement_label: buildGotoStatementLabel,
+	goto_statement_case: buildGotoStatementCase,
+	goto_statement_default: buildGotoStatementDefault,
 	interpolation_regular_start: buildInterpolationRegularStart,
 	interpolation_verbatim_start: buildInterpolationVerbatimStart,
 	interpolation_raw_start: buildInterpolationRawStart,

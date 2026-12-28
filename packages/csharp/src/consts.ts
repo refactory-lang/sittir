@@ -7,45 +7,69 @@ export const TOKEN_INTERIORS = {
 		regex: '^/\\*(?<content>(?:[^*]*\\*+(?:[^/*][^*]*\\*+)*))/$',
 		slots: [{ name: 'content', propertyName: 'content' }]
 	},
-	real_literal_arm1: {
+	integer_literal_binary: {
+		regex: '^(?<radix_prefix>0b|0B)(?<content>(?:[01_]*[01]))(?<suffix>ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)?$',
+		slots: [
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
+			{ name: 'content', propertyName: 'content' },
+			{ name: 'suffix', propertyName: 'suffix' }
+		]
+	},
+	integer_literal_decimal: {
+		regex: '^(?<content>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<suffix>ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)?$',
+		slots: [
+			{ name: 'content', propertyName: 'content' },
+			{ name: 'suffix', propertyName: 'suffix' }
+		]
+	},
+	integer_literal_hex: {
 		regex:
-			'^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$',
+			'^(?<radix_prefix>0x|0X)(?<content>(?:[0-9a-fA-F_]*[0-9a-fA-F]))(?<suffix>ul|uL|Ul|UL|lu|lU|Lu|LU|u|U|l|L)?$',
+		slots: [
+			{ name: 'radix_prefix', propertyName: 'radixPrefix' },
+			{ name: 'content', propertyName: 'content' },
+			{ name: 'suffix', propertyName: 'suffix' }
+		]
+	},
+	real_literal_leading_point: {
+		regex:
+			'^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<suffix>f|F|d|D|m|M)?$',
+		slots: [
+			{ name: 'fraction', propertyName: 'fraction' },
+			{ name: 'marker', propertyName: 'marker' },
+			{ name: 'exponent_sign', propertyName: 'exponentSign' },
+			{ name: 'exponent', propertyName: 'exponent' },
+			{ name: 'suffix', propertyName: 'suffix' }
+		]
+	},
+	real_literal_point: {
+		regex:
+			'^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<suffix>f|F|d|D|m|M)?$',
 		slots: [
 			{ name: 'integer', propertyName: 'integer' },
 			{ name: 'fraction', propertyName: 'fraction' },
 			{ name: 'marker', propertyName: 'marker' },
 			{ name: 'exponent_sign', propertyName: 'exponentSign' },
 			{ name: 'exponent', propertyName: 'exponent' },
-			{ name: 'content', propertyName: 'content' }
+			{ name: 'suffix', propertyName: 'suffix' }
 		]
 	},
-	real_literal_arm2: {
+	real_literal_scientific: {
 		regex:
-			'^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<content>(?:(?:[fFdDmM]))?)$',
-		slots: [
-			{ name: 'fraction', propertyName: 'fraction' },
-			{ name: 'marker', propertyName: 'marker' },
-			{ name: 'exponent_sign', propertyName: 'exponentSign' },
-			{ name: 'exponent', propertyName: 'exponent' },
-			{ name: 'content', propertyName: 'content' }
-		]
-	},
-	real_literal_arm3: {
-		regex:
-			'^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))(?<content>(?:(?:[fFdDmM]))?)$',
+			'^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))(?<suffix>f|F|d|D|m|M)?$',
 		slots: [
 			{ name: 'integer', propertyName: 'integer' },
 			{ name: 'marker', propertyName: 'marker' },
 			{ name: 'exponent_sign', propertyName: 'exponentSign' },
 			{ name: 'exponent', propertyName: 'exponent' },
-			{ name: 'content', propertyName: 'content' }
+			{ name: 'suffix', propertyName: 'suffix' }
 		]
 	},
-	real_literal_arm4: {
-		regex: '^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<content>(?:[fFdDmM]))$',
+	real_literal_suffixed: {
+		regex: '^(?<content>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?<suffix>f|F|d|D|m|M)$',
 		slots: [
-			{ name: 'integer', propertyName: 'integer' },
-			{ name: 'content', propertyName: 'content' }
+			{ name: 'content', propertyName: 'content' },
+			{ name: 'suffix', propertyName: 'suffix' }
 		]
 	},
 	shebang_directive: { regex: '^#!(?<content>(?:[^\\x0A]*))$', slots: [{ name: 'content', propertyName: 'content' }] },
@@ -73,7 +97,6 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'compilation_unit',
 	'declaration_list',
 	'enum_member_declaration_list',
-	'goto_statement',
 	'initializer_expression',
 	'list_pattern',
 	'parameter_list',
@@ -83,6 +106,5 @@ export const INNER_SITES: ReadonlySet<string> = new Set<string>([
 	'return_statement',
 	'switch_body',
 	'throw_statement',
-	'type_argument_list_unbound',
-	'yield_statement'
+	'type_argument_list_unbound'
 ]);

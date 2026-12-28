@@ -25,23 +25,27 @@ export const records = {
 	NamespaceDeclarationNode: { words: 5, name: { word: 2 }, body: { word: 3 }, terminator: { word: 4 } },
 	FileScopedNamespaceDeclarationNode: { words: 3, name: { word: 2 } },
 	ClassDeclarationNode: {
-		words: 8,
+		words: 10,
 		attribute_lists: { word: 2, run: true },
 		modifier: { word: 3, run: true },
 		name: { word: 4 },
-		elements: { word: 5, run: true },
-		type_parameter_constraints_clause: { word: 6, run: true },
-		declaration_list_body: { word: 7 }
+		type_parameters: { word: 5 },
+		parameters: { word: 6 },
+		base_list: { word: 7 },
+		type_parameter_constraints_clause: { word: 8, run: true },
+		declaration_list_body: { word: 9 }
 	},
 	StructDeclarationNode: {
-		words: 9,
+		words: 11,
 		attribute_lists: { word: 3, run: true },
 		modifier: { word: 4, run: true },
 		ref_: { word: 2, bit: 0 },
 		name: { word: 5 },
-		elements: { word: 6, run: true },
-		type_parameter_constraints_clause: { word: 7, run: true },
-		declaration_list_body: { word: 8 }
+		type_parameters: { word: 6 },
+		parameters: { word: 7 },
+		base_list: { word: 8 },
+		type_parameter_constraints_clause: { word: 9, run: true },
+		declaration_list_body: { word: 10 }
 	},
 	EnumMemberDeclarationListNode: { words: 3, elements: { word: 2 } },
 	EnumMemberDeclarationNode: {
@@ -71,15 +75,16 @@ export const records = {
 		type_parameter_constraints_clause: { word: 8, run: true }
 	},
 	RecordDeclarationNode: {
-		words: 10,
+		words: 11,
 		attribute_lists: { word: 2, run: true },
 		modifier: { word: 3, run: true },
 		operator: { word: 4 },
 		name: { word: 5 },
-		elements: { word: 6, run: true },
-		record_base: { word: 7 },
-		type_parameter_constraints_clause: { word: 8, run: true },
-		declaration_list_body: { word: 9 }
+		type_parameters: { word: 6 },
+		parameters: { word: 7 },
+		record_base: { word: 8 },
+		type_parameter_constraints_clause: { word: 9, run: true },
+		declaration_list_body: { word: 10 }
 	},
 	PrimaryConstructorBaseTypeNode: { words: 4, type_: { word: 2 }, argument_list: { word: 3 } },
 	TypeParameterListNode: { words: 3, type_parameter: { word: 2, run: true } },
@@ -102,14 +107,15 @@ export const records = {
 		body: { word: 9 }
 	},
 	ConversionOperatorDeclarationNode: {
-		words: 9,
-		attribute_lists: { word: 2, run: true },
-		modifier: { word: 3, run: true },
-		operator: { word: 4 },
-		elements: { word: 5, run: true },
-		type_: { word: 6 },
-		parameters: { word: 7 },
-		body: { word: 8 }
+		words: 10,
+		attribute_lists: { word: 3, run: true },
+		modifier: { word: 4, run: true },
+		operator: { word: 5 },
+		explicit_interface_specifier: { word: 6 },
+		checked: { word: 2, bit: 0 },
+		type_: { word: 7 },
+		parameters: { word: 8 },
+		body: { word: 9 }
 	},
 	DeclarationListNode: { words: 3, declarations: { word: 2, run: true } },
 	FieldDeclarationNode: {
@@ -251,12 +257,11 @@ export const records = {
 	},
 	ReturnStatementNode: { words: 3, expression: { word: 2 } },
 	LockStatementNode: { words: 4, expression: { word: 2 }, statement: { word: 3 } },
-	YieldStatementNode: { words: 3, expression: { word: 2 } },
 	SwitchBodyNode: { words: 3, switch_section: { word: 2, run: true } },
 	SwitchSectionNode: { words: 4, switch_section_case: { word: 2 }, statements: { word: 3, run: true } },
 	ThrowStatementNode: { words: 3, expression: { word: 2 } },
 	TryStatementNode: { words: 5, body: { word: 2 }, catch_clause: { word: 3, run: true }, finally_clause: { word: 4 } },
-	CatchClauseNode: { words: 4, elements: { word: 2, run: true }, body: { word: 3 } },
+	CatchClauseNode: { words: 5, declaration: { word: 2 }, filter: { word: 3 }, body: { word: 4 } },
 	CatchDeclarationNode: { words: 4, type_: { word: 2 }, name: { word: 3 } },
 	CatchFilterClauseNode: { words: 3, expression: { word: 2 } },
 	FinallyClauseNode: { words: 3, block: { word: 2 } },
@@ -269,7 +274,6 @@ export const records = {
 		right: { word: 4 },
 		body: { word: 5 }
 	},
-	GotoStatementNode: { words: 4, operator: { word: 2 }, expression: { word: 3 } },
 	LabeledStatementNode: { words: 4, identifier: { word: 2 }, statement: { word: 3 } },
 	IfStatementNode: { words: 5, condition: { word: 2 }, consequence: { word: 3 }, alternative: { word: 4 } },
 	WhileStatementNode: { words: 4, condition: { word: 2 }, body: { word: 3 } },
@@ -356,17 +360,6 @@ export const records = {
 	AwaitExpressionNode: { words: 3, expression: { word: 2 } },
 	ThrowExpressionNode: { words: 3, expression: { word: 2 } },
 	ElementAccessExpressionNode: { words: 4, expression: { word: 2 }, subscript: { word: 3 } },
-	InterpolatedStringExpressionNode: {
-		words: 10,
-		interpolated_string_contents: { word: 2, run: true },
-		interpolated_verbatim_string_contents: { word: 3, run: true },
-		interpolated_raw_string_contents: { word: 4, run: true },
-		interpolation_regular_start: { word: 5 },
-		interpolation_verbatim_start: { word: 6 },
-		interpolation_raw_start: { word: 7 },
-		interpolation_start_quote: { word: 8 },
-		interpolation_end_quote: { word: 9 }
-	},
 	InterpolationNode: {
 		words: 7,
 		interpolation_open_brace: { word: 2 },
@@ -530,38 +523,6 @@ export const records = {
 	PreprocDefineNode: { words: 4, preproc_arg: { word: 2 }, preproc_if_text2: { word: 3 } },
 	PreprocUndefNode: { words: 4, preproc_arg: { word: 2 }, preproc_if_text2: { word: 3 } },
 	ShebangDirectiveNode: { words: 4, content: { word: 2 }, verbatim: { word: 3 } },
-	IntegerLiteralArm1Node: { words: 2 },
-	IntegerLiteralArm2Node: { words: 2 },
-	IntegerLiteralArm3Node: { words: 2 },
-	RealLiteralArm1Node: {
-		words: 9,
-		integer: { word: 2 },
-		fraction: { word: 3 },
-		marker: { word: 4 },
-		exponent_sign: { word: 5 },
-		exponent: { word: 6 },
-		content: { word: 7 },
-		verbatim: { word: 8 }
-	},
-	RealLiteralArm2Node: {
-		words: 8,
-		fraction: { word: 2 },
-		marker: { word: 3 },
-		exponent_sign: { word: 4 },
-		exponent: { word: 5 },
-		content: { word: 6 },
-		verbatim: { word: 7 }
-	},
-	RealLiteralArm3Node: {
-		words: 8,
-		integer: { word: 2 },
-		marker: { word: 3 },
-		exponent_sign: { word: 4 },
-		exponent: { word: 5 },
-		content: { word: 6 },
-		verbatim: { word: 7 }
-	},
-	RealLiteralArm4Node: { words: 5, integer: { word: 2 }, content: { word: 3 }, verbatim: { word: 4 } },
 	EscapeSequenceArm1Node: { words: 2 },
 	EscapeSequenceArm2Node: { words: 2 },
 	EscapeSequenceArm3Node: { words: 2 },
@@ -609,6 +570,68 @@ export const records = {
 	SwitchStatementTupleNode: { words: 4, value: { word: 2 }, body: { word: 3 } },
 	TypeParameterConstraintClassNode: { words: 2 },
 	TypeParameterConstraintDefaultNode: { words: 3, content: { word: 2 } },
+	IntegerLiteralDecimalNode: { words: 5, content: { word: 2 }, suffix: { word: 3 }, verbatim: { word: 4 } },
+	IntegerLiteralHexNode: {
+		words: 6,
+		radix_prefix: { word: 2 },
+		content: { word: 3 },
+		suffix: { word: 4 },
+		verbatim: { word: 5 }
+	},
+	IntegerLiteralBinaryNode: {
+		words: 6,
+		radix_prefix: { word: 2 },
+		content: { word: 3 },
+		suffix: { word: 4 },
+		verbatim: { word: 5 }
+	},
+	RealLiteralPointNode: {
+		words: 9,
+		integer: { word: 2 },
+		fraction: { word: 3 },
+		marker: { word: 4 },
+		exponent_sign: { word: 5 },
+		exponent: { word: 6 },
+		suffix: { word: 7 },
+		verbatim: { word: 8 }
+	},
+	RealLiteralLeadingPointNode: {
+		words: 8,
+		fraction: { word: 2 },
+		marker: { word: 3 },
+		exponent_sign: { word: 4 },
+		exponent: { word: 5 },
+		suffix: { word: 6 },
+		verbatim: { word: 7 }
+	},
+	RealLiteralScientificNode: {
+		words: 8,
+		integer: { word: 2 },
+		marker: { word: 3 },
+		exponent_sign: { word: 4 },
+		exponent: { word: 5 },
+		suffix: { word: 6 },
+		verbatim: { word: 7 }
+	},
+	RealLiteralSuffixedNode: { words: 5, content: { word: 2 }, suffix: { word: 3 }, verbatim: { word: 4 } },
+	InterpolatedStringExpressionRegularNode: {
+		words: 4,
+		interpolation_regular_start: { word: 2 },
+		interpolated_string_contents: { word: 3, run: true }
+	},
+	InterpolatedStringExpressionVerbatimNode: {
+		words: 4,
+		interpolation_verbatim_start: { word: 2 },
+		interpolated_verbatim_string_contents: { word: 3, run: true }
+	},
+	InterpolatedStringExpressionRawNode: {
+		words: 6,
+		interpolation_raw_start: { word: 2 },
+		interpolation_start_quote: { word: 3 },
+		interpolated_raw_string_contents: { word: 4, run: true },
+		interpolation_end_quote: { word: 5 }
+	},
+	YieldStatementReturnNode: { words: 3, expression: { word: 2 } },
 	EnumDeclarationWithBodyNode: {
 		words: 8,
 		attribute_lists: { word: 2, run: true },
@@ -636,6 +659,8 @@ export const records = {
 	},
 	UsingDirectiveAliasNode: { words: 4, name: { word: 2 }, type_: { word: 3 } },
 	SwitchSectionCaseNode: { words: 4, pattern: { word: 2 }, when_clause: { word: 3 } },
+	GotoStatementLabelNode: { words: 3, label: { word: 2 } },
+	GotoStatementCaseNode: { words: 3, value: { word: 2 } },
 	InterpolationRegularStartNode: { words: 2 },
 	InterpolationVerbatimStartNode: { words: 2 },
 	InterpolationRawStartNode: { words: 2 },

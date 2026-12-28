@@ -120,6 +120,10 @@ const withOptionalSemicolon = (declaration: GrammarRule) => prec.right(seq(decla
 const identifierOrContextualKeyword: ReplacingFn = (_$, member) => replaceSymbols(member, (name) => (name === 'identifier' ? '_identifier' : name)) as RuntimeRule;
 
 const REAL_EXPONENT_DIGITS = /[0-9][0-9_]*/;
+const integerSuffix = () => field('suffix', optional(choice('u', 'U', 'l', 'L', 'ul', 'uL', 'Ul', 'UL', 'lu', 'lU', 'Lu', 'LU')));
+const REAL_SUFFIXES = ['f', 'F', 'd', 'D', 'm', 'M'] as const;
+const realSuffix = () => field('suffix', choice(...REAL_SUFFIXES));
+const optionalRealSuffix = () => field('suffix', optional(choice(...REAL_SUFFIXES)));
 
 export default grammar(enrich(base), wire({
 	resolutions,
@@ -239,7 +243,7 @@ export default grammar(enrich(base), wire({
 	},
 	expectDiagnostics: {
 		'token-interior-unstructurable': ['identifier'],
-		'unclassifiable-shape': ['interpolated_string_expression', 'lambda_expression', 'parameter', 'recursive_pattern'],
+		'unclassifiable-shape': ['lambda_expression', 'parameter', 'recursive_pattern'],
 		'union-slot-routed-repeated': ['for_statement_conditions_initializer']
 	},
 	renderAs: (_$) => ({
@@ -255,6 +259,11 @@ export default grammar(enrich(base), wire({
 		raw_string_end: /"{3,}/,
 		raw_string_content: /[\s\S]+/
 	}),
+	reparseHosts: {
+		hosts: {
+			expression: 'class _H { object _r = $r; }'
+		}
+	},
 	edits: {
 		base_list: {
 			'.': ($) => {
@@ -269,16 +278,34 @@ export default grammar(enrich(base), wire({
 		_select_or_group_clause: { '(select_clause)': arm.default },
 		switch_statement: { '1/0': variant('parenthesized'), '1/1': variant('tuple') },
 		type_parameter_constraint: { 0: variant('class'), 1: variant('struct'), 2: variant('notnull'), 3: variant('unmanaged'), '*': variant('', { default: true }) },
-		real_literal: {
-			'0/0/0': field('integer'),
-			'0/0/2': field('fraction'),
-			'0/0/3/0': decimalExponent(REAL_EXPONENT_DIGITS),
-			'1/0/1': field('fraction'),
-			'1/0/2/0': decimalExponent(REAL_EXPONENT_DIGITS),
-			'2/0/0': field('integer'),
-			'2/0/1': decimalExponent(REAL_EXPONENT_DIGITS),
-			'3/0/0': field('integer')
-		},
+		integer_literal: [
+			{
+				'0/0/1': integerSuffix,
+				'1/0/0': () => seq(field('radix_prefix', choice('0x', '0X')), /[0-9a-fA-F_]*[0-9a-fA-F]/),
+				'1/0/1': integerSuffix,
+				'2/0/0': () => seq(field('radix_prefix', choice('0b', '0B')), /[01_]*[01]/),
+				'2/0/1': integerSuffix
+			},
+			{ 0: variant('decimal', { default: true }), 1: variant('hex'), 2: variant('binary') }
+		],
+		real_literal: [
+			{
+				'0/0/0': field('integer'),
+				'0/0/2': field('fraction'),
+				'0/0/3/0': decimalExponent(REAL_EXPONENT_DIGITS),
+				'0/0/4': optionalRealSuffix,
+				'1/0/1': field('fraction'),
+				'1/0/2/0': decimalExponent(REAL_EXPONENT_DIGITS),
+				'1/0/3': optionalRealSuffix,
+				'2/0/0': field('integer'),
+				'2/0/1': decimalExponent(REAL_EXPONENT_DIGITS),
+				'2/0/2': optionalRealSuffix,
+				'3/0/1': realSuffix
+			},
+			{ 0: variant('point', { default: true }), 1: variant('leading_point'), 2: variant('scientific'), 3: variant('suffixed') }
+		],
+		interpolated_string_expression: { 0: variant('regular', { default: true }), 1: variant('verbatim'), 2: variant('raw') },
+		yield_statement: { '1/0': variant('return'), '1/1': variant('break') },
 		argument: { '0/0/0/0': identifierOrContextualKeyword },
 		object_creation_expression: { 'arguments:': ($) => optional(prec.dynamic(DECISIVE, $.argument_list)) },
 		character_literal: { 2: token.immediate("'") },
@@ -316,20 +343,26 @@ export default grammar(enrich(base), wire({
 		switch_section: [{ '0/0/1': ($) => seq($.pattern, optional($.when_clause)) }, { '0/0': variant('case') }],
 		extern_alias_directive: { '2/0': identifierOrContextualKeyword },
 		attribute_argument: { '0/0/0/0': identifierOrContextualKeyword },
-		_class_declaration_initializer: { '3/0': identifierOrContextualKeyword },
-		_struct_declaration_initializer: { '4/0': identifierOrContextualKeyword },
+		_class_declaration_initializer: { '3/0': identifierOrContextualKeyword, 4: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
+		_struct_declaration_initializer: { '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list)), optional(field('base_list', $.base_list))) },
 		_enum_declaration_initializer: { '3/0': identifierOrContextualKeyword },
 		enum_member_declaration: { '1/0': identifierOrContextualKeyword },
 		_interface_declaration_initializer: { '3/0': identifierOrContextualKeyword },
 		_delegate_declaration_initializer: { '4/0': identifierOrContextualKeyword },
-		_record_declaration_initializer: { '4/0': identifierOrContextualKeyword },
+		_record_declaration_initializer: { '4/0': identifierOrContextualKeyword, 5: ($) => seq(optional(field('type_parameters', $.type_parameter_list)), optional(field('parameters', $.parameter_list))) },
 		type_parameter: { '2/0': identifierOrContextualKeyword },
 		type_parameter_constraints_clause: { 1: identifierOrContextualKeyword },
 		_constructor_declaration_initializer: { '2/0': identifierOrContextualKeyword },
 		destructor_declaration: { '3/0': identifierOrContextualKeyword },
 		method_declaration: { '4/0': identifierOrContextualKeyword },
-		event_declaration: { '5/0': identifierOrContextualKeyword },
-		accessor_declaration: { '2/0/5': identifierOrContextualKeyword },
+		event_declaration: { '5/0': identifierOrContextualKeyword, 6: ($) => field('accessors', $.accessor_list) },
+		accessor_declaration: { 2: () => field('name', choice('get', 'set', 'init', 'add', 'remove')) },
+		conversion_operator_declaration: { 3: ($) => seq(optional(field('explicit_interface_specifier', $.explicit_interface_specifier)), 'operator', optional(field('checked', 'checked'))) },
+		catch_clause: { 1: ($) => seq(optional(field('declaration', $.catch_declaration)), optional(field('filter', $.catch_filter_clause))) },
+		goto_statement: [
+			{ '.': ($) => seq('goto', choice(field('label', $._identifier), seq('case', field('value', $.expression)), 'default'), ';') },
+			{ '1/0': variant('label', { default: true }), '1/1': variant('case'), '1/2': variant('default') }
+		],
 		property_declaration: { '4/0': identifierOrContextualKeyword, '5/1/0/0': arm.default },
 		_parameter_array: { '3/0': identifierOrContextualKeyword },
 		tuple_pattern: { '1/0/0/0': ($) => $._identifier },

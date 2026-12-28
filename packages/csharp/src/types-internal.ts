@@ -34,7 +34,6 @@ import type {
 	InvocationExpression,
 	AwaitExpression,
 	ElementAccessExpression,
-	InterpolatedStringExpression,
 	Interpolation,
 	MemberAccessExpression,
 	ObjectCreationExpression,
@@ -62,23 +61,24 @@ import type {
 	PreprocParenthesizedExpression,
 	UnaryExpression,
 	PreprocBinaryExpression,
-	RealLiteralArm1,
-	RealLiteralArm2,
-	RealLiteralArm3,
-	RealLiteralArm4,
 	AnonymousObjectMemberDeclaratorArm,
+	IntegerLiteralDecimal,
+	IntegerLiteralHex,
+	IntegerLiteralBinary,
+	RealLiteralPoint,
+	RealLiteralLeadingPoint,
+	RealLiteralScientific,
+	RealLiteralSuffixed,
 	ImplicitType,
 	PredefinedType,
 	BooleanLiteral,
 	Identifier,
-	IntegerLiteralArm1,
-	IntegerLiteralArm2,
-	IntegerLiteralArm3,
 	StringContent,
 	ThisKeyword,
 	BaseKeyword,
 	TypeDeclaration,
 	Expression,
+	InterpolatedStringExpression,
 	Literal,
 	IntegerLiteral,
 	EscapeSequence,
@@ -354,14 +354,14 @@ export interface FoldFacts {
 					readonly false: TSKindId.FalseKeyword;
 				};
 				readonly leaf:
-					| IntegerLiteralArm1
-					| IntegerLiteralArm2
-					| IntegerLiteralArm3
 					| Identifier
-					| RealLiteralArm1
-					| RealLiteralArm2
-					| RealLiteralArm3
-					| RealLiteralArm4
+					| IntegerLiteralDecimal
+					| IntegerLiteralHex
+					| IntegerLiteralBinary
+					| RealLiteralPoint
+					| RealLiteralLeadingPoint
+					| RealLiteralScientific
+					| RealLiteralSuffixed
 					| VerbatimStringLiteral;
 			};
 		};
@@ -401,10 +401,18 @@ export interface SubBuilderRowKind {
 	'escapeSequence.arm2': TSKindId.EscapeSequenceArm2;
 	'escapeSequence.arm3': TSKindId.EscapeSequenceArm3;
 	'escapeSequence.arm4': TSKindId.EscapeSequenceArm4;
-	integerLiteral: TSKindId.IntegerLiteralArm1;
-	'integerLiteral.arm1': TSKindId.IntegerLiteralArm1;
-	'integerLiteral.arm2': TSKindId.IntegerLiteralArm2;
-	'integerLiteral.arm3': TSKindId.IntegerLiteralArm3;
+	gotoStatement: TSKindId.GotoStatementLabel;
+	'gotoStatement.case': TSKindId.GotoStatementCase;
+	'gotoStatement.default': TSKindId.GotoStatementDefault;
+	'gotoStatement.label': TSKindId.GotoStatementLabel;
+	integerLiteral: TSKindId.IntegerLiteralDecimal;
+	'integerLiteral.binary': TSKindId.IntegerLiteralBinary;
+	'integerLiteral.decimal': TSKindId.IntegerLiteralDecimal;
+	'integerLiteral.hex': TSKindId.IntegerLiteralHex;
+	interpolatedStringExpression: TSKindId.InterpolatedStringExpressionRegular;
+	'interpolatedStringExpression.raw': TSKindId.InterpolatedStringExpressionRaw;
+	'interpolatedStringExpression.regular': TSKindId.InterpolatedStringExpressionRegular;
+	'interpolatedStringExpression.verbatim': TSKindId.InterpolatedStringExpressionVerbatim;
 	pattern: TSKindId.ConstantPattern;
 	'pattern.and': TSKindId.AndPattern;
 	'pattern.constant': TSKindId.ConstantPattern;
@@ -419,11 +427,11 @@ export interface SubBuilderRowKind {
 	'pattern.relational': TSKindId.RelationalPattern;
 	'pattern.type': TSKindId.TypePattern;
 	'pattern.var': TSKindId.VarPattern;
-	realLiteral: TSKindId.RealLiteralArm4;
-	'realLiteral.arm1': TSKindId.RealLiteralArm1;
-	'realLiteral.arm2': TSKindId.RealLiteralArm2;
-	'realLiteral.arm3': TSKindId.RealLiteralArm3;
-	'realLiteral.arm4': TSKindId.RealLiteralArm4;
+	realLiteral: TSKindId.RealLiteralPoint;
+	'realLiteral.leadingPoint': TSKindId.RealLiteralLeadingPoint;
+	'realLiteral.point': TSKindId.RealLiteralPoint;
+	'realLiteral.scientific': TSKindId.RealLiteralScientific;
+	'realLiteral.suffixed': TSKindId.RealLiteralSuffixed;
 	'recordBase.names': TSKindId.RecordBaseNames;
 	'recordBase.primaryConstructor': TSKindId.RecordBasePrimaryConstructor;
 	statement: TSKindId.ExpressionStatement;
@@ -437,7 +445,10 @@ export interface SubBuilderRowKind {
 	'statement.fixed': TSKindId.FixedStatement;
 	'statement.for': TSKindId.ForStatement;
 	'statement.foreach': TSKindId.ForeachStatement;
-	'statement.goto': TSKindId.GotoStatement;
+	'statement.goto': TSKindId.GotoStatementLabel;
+	'statement.goto.case': TSKindId.GotoStatementCase;
+	'statement.goto.default': TSKindId.GotoStatementDefault;
+	'statement.goto.label': TSKindId.GotoStatementLabel;
 	'statement.if': TSKindId.IfStatement;
 	'statement.labeled': TSKindId.LabeledStatement;
 	'statement.localDeclaration': TSKindId.LocalDeclarationStatement;
@@ -452,7 +463,8 @@ export interface SubBuilderRowKind {
 	'statement.unsafe': TSKindId.UnsafeStatement;
 	'statement.using': TSKindId.UsingStatement;
 	'statement.while': TSKindId.WhileStatement;
-	'statement.yield': TSKindId.YieldStatement;
+	'statement.yield.break': TSKindId.YieldStatementBreak;
+	'statement.yield.return': TSKindId.YieldStatementReturn;
 	'switchStatement.parenthesized': TSKindId.SwitchStatementParenthesized;
 	'switchStatement.tuple': TSKindId.SwitchStatementTuple;
 	'tuplePatternElement.discard': TSKindId.Discard;
@@ -472,4 +484,6 @@ export interface SubBuilderRowKind {
 	'typeParameterConstraint.notnull': TSKindId.TypeParameterConstraintNotnull;
 	'typeParameterConstraint.struct': TSKindId.TypeParameterConstraintStruct;
 	'typeParameterConstraint.unmanaged': TSKindId.TypeParameterConstraintUnmanaged;
+	'yieldStatement.break': TSKindId.YieldStatementBreak;
+	'yieldStatement.return': TSKindId.YieldStatementReturn;
 }
