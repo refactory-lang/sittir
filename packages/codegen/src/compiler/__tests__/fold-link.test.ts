@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import { emitReadyModel } from '../../__tests__/helpers/emit-ready-model.ts';
 import { assemblePredicted, assembleUnsurfaced, predictedRawGrammarOf } from '../../__tests__/helpers/linked.ts';
+import { join } from 'node:path';
+import { REPO_ROOT } from '../../grammars.ts';
+import { probeDiagnostics } from '../../typecheck.ts';
 import { evaluateTempGrammar } from '../../__tests__/helpers/temp-grammar.ts';
 import { slotModelOf } from '../../bindings/input.ts';
 import { RuleWalker } from '../../dsl/rule-walker.ts';
@@ -172,13 +175,54 @@ describe('a merge folds its kinds into one display node', () => {
 			} as RawGrammar);
 		const barred = SEQ(STRING('|'), FIELD('item', SYM('word')));
 
+		const under = (first: unknown, other: unknown, either: unknown = BOTH, nested: Record<string, unknown> = {}) => {
+			const { nodeMap, generatedIdTables } = assemblePredicted({
+				...predictedRawGrammarOf({ program: SYM('holder'), holder: SEQ(STRING('h'), FIELD('held', SYM('either'))), either, ...nested, first, other, word: PATTERN('[a-z]+'), type_word: PATTERN('[A-Z][a-z]*') }, ['either']),
+				bindingEffects: [{ kind: 'merge', name: 'path', kinds: ['first', 'other'], places: { first: 'First', other: 'Other' } }]
+			} as RawGrammar);
+			const supertype = storageNodeOf(nodeMap.nodes.get('either')!) as AssembledSupertype;
+			const { types, internal } = emitTypesModules({ grammar: 'demo', nodeMap, generatedIdTables } as never);
+			return {
+				modules: { types: printTypesInput(types), typesInternal: printTypesInput(internal) },
+				kinds: supertype.subtypes.flatMap((ref) => foldedKindOf(ref, nodeMap)?.kind ?? []),
+				type: printTypesInput(types).match(/export type Either = ([^;]*);/)?.[1],
+				refusals: compoundStructureRow(nodeMap.nodes.get('holder') as never, nodeMap, collectKindEntries(nodeMap, generatedIdTables))?.folds ?? []
+			};
+		};
+
 		it.each([
 			['directly', BOTH, {}],
 			['through a hidden choice', CHOICE(SYM('_nested'), SYM('word')), { _nested: BOTH }]
-		])('is refused when a slot of theirs admits different kinds, since the supertype holds the first alone: shown %s', (_label, either, nested) => {
-			expect(shown(qualified('::', 'word'), qualified('::', 'type_word'), either, nested)).toThrow(
-				"supertype-fold-kind-dropped: supertype 'either' shows 'first' and 'other' as 'path' and holds only 'first', but slot 'name' (required, one) admits word in 'first' and slot 'name' (required, one) admits type_word in 'other'"
-			);
+		])('holds both when a slot of theirs admits different kinds, so neither is refused where the supertype is held: shown %s', (_label, either, nested) => {
+			expect(under(qualified('::', 'word'), qualified('::', 'type_word'), either, nested)).toMatchObject({ kinds: ['first', 'other'], type: expect.stringMatching(/^Path\.First \| Path\.Other\b/), refusals: [] });
+		});
+
+		it('takes either of them by type where the supertype is held, strict and loose', () => {
+			const { modules } = under(qualified('::', 'word'), qualified('::', 'type_word'));
+			const flat = (text: string): string => text.replace(/from '\.\/([^']+)\.js'/g, "from './$1.ts'");
+			const members = new Set([...`${modules.types}${modules.typesInternal}`.matchAll(/TSKindId\.(\w+)/g)].map(([, member]) => member));
+			const probe = [
+				"import type * as T from './types.ts';",
+				'declare const first: T.Path.First.Bound;',
+				'declare const other: T.Path.Other.Bound;',
+				'declare const word: T.Word.Bound;',
+				'export const held: readonly T.Holder.Config[] = [{ held: first }, { held: other }];',
+				'export const loose: readonly T.Holder.Loose[] = [{ held: first }, { held: other }];',
+				'// @ts-expect-error a word is neither',
+				'export const refused: T.Holder.Config = { held: word };'
+			].join('\n');
+			const sources = {
+				'types.ts': flat(modules.types),
+				'types-internal.ts': flat(modules.typesInternal),
+				'kinds.ts': `export enum TSKindId { ${[...members].join(', ')} }`,
+				'is.ts': 'export interface KindMembers {}',
+				'probe.ts': probe
+			};
+			expect(probeDiagnostics({ extends: join(REPO_ROOT, 'tsconfig.json'), sources }, REPO_ROOT)).toEqual([]);
+		});
+
+		it('holds the first for both when every slot of theirs admits the same kinds', () => {
+			expect(under(SEQ(FIELD('item', SYM('word')), { type: 'REPEAT1', content: barred }), SEQ(STRING('|'), FIELD('item', SYM('word')), REPEAT(barred)))).toMatchObject({ kinds: ['first'], refusals: [] });
 		});
 
 		it('is taken when every slot of theirs admits the same kinds, however many items each kind needs', () => {

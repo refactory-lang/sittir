@@ -1047,6 +1047,10 @@ True when a slot's sole required value needs no input: a literal terminal, or a 
 
 The resolved subtype list: hidden names are expanded to their concrete kinds. This differs from `rule.subtypes`, which carries the raw names as the grammar declares them, so `subtypes` is not replaced with `rule.subtypes`. Each entry's `.node` starts as an `UnresolvedRef`, because a subtype's own node may not exist yet during the single forward-referencing pass in `assemble.ts`. `hydrateSlotRefs` hydrates it to the real node once the full node map exists, the same two-pass pattern branch and group slots use. `storageKindId` is read off each `SubtypeRef`; `assemble.ts` stamps it once, at discovery, and this constructor never re-derives it.
 
+### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::holdAlso`
+
+Adds one more kind of a fold to the subtypes, after those already held under the fold's name (`alias-envelopes.ts::holdDifferingFoldKinds`).
+
 ### `packages/codegen/src/compiler/model/node-map.ts::AssembledSupertype::subtypeParseNames`
 
 ```text
