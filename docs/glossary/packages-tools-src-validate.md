@@ -145,9 +145,9 @@ The kind view a validator crosses data through (`KindView`), built from the engi
 // undefined — tolerated.
 ```
 
-### `packages/tools/src/validate/common.ts::createPortableNativeEngine`
+### `packages/tools/src/validate/common.ts::loadPortableOn`
 
-A validator's portable engine, on the node storage and render options the run is given, with every built node's structure checked.
+A grammar's generated portable half on one strict engine: `project` reads that engine's nodes, and the functions of `build` build on it. A validator that keeps a node of a parse and builds with it needs both on the engine that parsed: under arena storage a built record holds only nodes of its own engine. It throws for a grammar without portable modules.
 
 ### `packages/tools/src/validate/common.ts::loadNativeRender`
 
@@ -1918,15 +1918,15 @@ The number of entries whose syntax tree matched.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::carried`
 
-The entries that carried something past the structure.
+The entries that carried something past the structure. The validation report has one row of code `portable-round-trip-carried`, at severity `info`, for each node an entry keeps, with its kind and, as the message, the reason. It holds the nodes a parse error keeps too, with the reason `error`.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::errors`
 
-The failures that stopped an entry.
+The failures that stopped an entry. Each is a `portable-round-trip-error` row of the validation report, labelled with the entry and the step it stopped at.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripResult::astMismatches`
 
-The entries whose syntax tree did not match.
+The entries whose syntax tree did not match. Each is a `portable-round-trip-ast-mismatch` row of the validation report.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 

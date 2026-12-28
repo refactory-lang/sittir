@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry } from './common.ts';
+import { createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, loadPortableOn, treeParser, type CorpusEntry } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -45,10 +45,10 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 	const pathOf = await loadPathReader(grammar);
 	if (pathOf === undefined) return undefined;
 	using engine = await createStrictNativeEngine(grammar);
-	using portable = await createPortableNativeEngine(grammar);
+	const portable = await loadPortableOn(engine);
 	const buildFile = (portable.build as { readonly file?: (structure: object) => AnyUntypedNode }).file;
 	using parser = treeParser(await loadLanguageForGrammar(grammar));
-	const ctx = await loadRenderReparseContext(grammar, parser, (node) => portable.render(node).toString());
+	const ctx = await loadRenderReparseContext(grammar, parser, (node) => engine.render(node as never).toString());
 	const { listSeparators, root } = await loadNodeModel(grammar);
 	if (root === undefined) throw new Error(`portable round trip: the ${grammar} node model names no root kind`);
 	let pass = 0;

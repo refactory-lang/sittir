@@ -62,7 +62,7 @@ import {
 import type * as TS from 'web-tree-sitter';
 import type { DisplayFamilies } from './display-families.ts';
 
-import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, Language, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, PortableEngine, PortableLanguageAPI, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
+import type { AnyUntypedNode, CreateEngineOptions, Engine, EngineDiagnostics, LanguageAPI, NativeLanguageEngine, NodeLayout, NodeStorage, NodeTrivia, ParseOptions, NodeCoordinate, QuerySlotEntry, QuerySlots, TriviaEntry } from '@sittir/types';
 import type { TriviaSides } from '@sittir/common';
 import type { TreeHandle } from '@sittir/common/utils';
 import { invoke, load } from '../codegen-surface.ts';
@@ -224,9 +224,11 @@ export async function createStrictNativeEngine(grammar: string): Promise<Engine<
 	return releaseEngine(grammar, await createEngine(await languageByName(grammar), { api: 'strict', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender }));
 }
 
-export async function createPortableNativeEngine(grammar: string): Promise<PortableEngine<PortableLanguageAPI>> {
-	const language = (await languageByName(grammar)) as Language<PortableLanguageAPI>;
-	return createEngine(language, { api: 'portable', verifyStructure: 'runtime', nodeStorage: validationNodeStorage, render: validationRender });
+export async function loadPortableOn(engine: Engine<LanguageAPI, 'strict'>) {
+	const { portableModules } = await engine.language.load();
+	if (portableModules === undefined) throw new Error(`language "${engine.language.name}" has no portable modules`);
+	const [table, project] = await Promise.all([portableModules.build(), portableModules.project()]);
+	return { build: scopeBuilders(engine, table), project };
 }
 
 export async function disposeNativeEngines(): Promise<void> {

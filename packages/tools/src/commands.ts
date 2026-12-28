@@ -12,7 +12,7 @@ import { join, resolve as resolvePath } from 'node:path';
 import { runFrom, runRt, runCoverage, runFactory, type Backend, type FactorySurface } from './run.ts';
 import { combineBuiltRender, type BuiltRenderResult } from './validate/built-render.ts';
 import { runStoredLayout, type StoredLayoutResult } from './validate/stored-layout.ts';
-import { runPortableRoundTrip, type PortableRoundTripResult } from './validate/portable-round-trip.ts';
+import { runPortableRoundTrip, type PortableRoundTripFailure, type PortableRoundTripResult } from './validate/portable-round-trip.ts';
 import { assertGrammar, stableGrammars } from '@sittir/codegen/grammars';
 import type { GrammarName } from '@sittir/model/grammars';
 import { appendHistory, commitHistory, readHistory, type ValidationRun } from './history.ts';
@@ -63,6 +63,8 @@ export function resolveBackends(mode: CliBackend): Backend[] {
 export function formatBackendLabel(backend: Backend): 'native' {
 	return backend;
 }
+
+const portableFailureLabel = ({ entry, stage }: PortableRoundTripFailure): string => `${entry} (${stage})`;
 
 export interface GrammarCounts {
 	readonly grammar: GrammarName;
@@ -180,7 +182,7 @@ export function formatGrammarCounts(counts: GrammarCounts): string {
 	if (layoutFails) lines.push(layoutFails);
 	const portableFails = formatFirstFailures(
 		'portable-round-trip',
-		[...(portableRoundTrip?.errors ?? []), ...(portableRoundTrip?.astMismatches ?? [])].map((e) => ({ label: `${e.entry} (${e.stage})`, message: e.message }))
+		[...(portableRoundTrip?.errors ?? []), ...(portableRoundTrip?.astMismatches ?? [])].map((e) => ({ label: portableFailureLabel(e), message: e.message }))
 	);
 	if (portableFails) lines.push(portableFails);
 	return lines.join('\n');
@@ -396,7 +398,7 @@ export async function spawnIsolatedGrammarWorker(
  * collector entirely.
  */
 export function collectValidatorFailuresForGrammar(counts: GrammarCounts): ValidatorDiagnostic[] {
-	const { from, coverage, readRenderParse, readRenderParseShallow, factoryStorage, irStorage, builtRenderParse, storedLayout } = counts;
+	const { from, coverage, readRenderParse, readRenderParseShallow, factoryStorage, irStorage, builtRenderParse, storedLayout, portableRoundTrip } = counts;
 	// Every push spreads the original validator-result object first — each
 	// source (read-render-parse errors/mismatches/accessor-throws, factory
 	// errors, coverage issues, …) carries its own extra fields (`input`,
@@ -506,6 +508,28 @@ export function collectValidatorFailuresForGrammar(counts: GrammarCounts): Valid
 
 	for (const r of storedLayout.refused)
 		failures.push({ ...r, stage: 'stored-layout', code: 'layout-refused', severity: 'error', label: r.entry });
+
+	for (const e of portableRoundTrip?.errors ?? [])
+		failures.push({ ...e, stage: 'portable-round-trip', code: 'portable-round-trip-error', severity: 'error', label: portableFailureLabel(e) });
+	for (const m of portableRoundTrip?.astMismatches ?? [])
+		failures.push({
+			...m,
+			stage: 'portable-round-trip-ast-mismatch',
+			code: 'portable-round-trip-ast-mismatch',
+			severity: 'error',
+			label: portableFailureLabel(m)
+		});
+	for (const { entry, carries } of [...(portableRoundTrip?.carried ?? []), ...(portableRoundTrip?.erred ?? [])])
+		for (const { reason, ...carry } of carries)
+			failures.push({
+				...carry,
+				entry,
+				stage: 'portable-round-trip-carried',
+				code: 'portable-round-trip-carried',
+				severity: 'info',
+				message: reason,
+				label: entryKindLabel({ entry, kind: carry.kind })
+			});
 
 	// `literal-leak` issues are a heuristic near-miss surfaced for visibility
 	// (a suspicious doubled-punctuation run), not a hard structural failure
