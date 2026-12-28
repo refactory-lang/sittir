@@ -637,7 +637,7 @@ describe('loadPackageIdTables', () => {
 			const copy = grammarPackage('scm', dir);
 			cpSync(sittirDirOf(grammarPackage('scm')), sittirDirOf(copy), { recursive: true });
 			rmSync(join(sittirDirOf(copy), 'parser.json'), { force: true });
-			await expect(loadPackageIdTables(copy)).rejects.toThrow(/stale-parser[\s\S]*parser\.json[\s\S]*--compile-parser/);
+			await expect(loadPackageIdTables(copy)).rejects.toThrow(/stale-parser[\s\S]*parser\.json[\s\S]*--all/);
 		} finally {
 			rmSync(dir, { recursive: true, force: true });
 		}
