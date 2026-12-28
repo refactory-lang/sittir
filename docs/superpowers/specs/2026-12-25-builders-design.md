@@ -117,7 +117,9 @@ The generator reads all of this from the grammar; no slot or kind is listed by n
 
 ### Texts, numbers and booleans
 
-A text goes where a node of the leaf it reads as would go: into the one kind that writes nothing (C#'s `collectionExpression('a', 'b')` is `[a, b]`), else into the default (typescript's `statementBlock('x')` is `{ x; }`). Rule 6 comes first, and otherwise the text is refused, as the node is. A number or a boolean goes where the literal it builds would go: typescript's `statementBlock(1)` is `{ 1; }`. At a slot that holds a name of its own, a text is one of the slot's own leaves or refused (typescript's `typeAnnotation('1')`), so what a built node reads there stays a name.
+A text goes into the one kind of the slot that writes nothing (C#'s `collectionExpression('a', 'b')` is `[a, b]`), else into the default (typescript's `statementBlock('x')` is `{ x; }`). Rule 6 comes first. Beyond that, a name goes where its node would go: java's `attributes: ['Override']` is `@Override`, go's `alternative: 'a'` is `else { a }`, and rust's `body: 'T'` on an enum variant is `(T)`. Any other text is refused there, also where its node would be taken (the user, 2026-12-28: only "Names in Go else, Rust variants"): rust's `block({ statements: ['1'] })`, python's `decorators: ['None']`, and the regex text `'alpha'` for `[:alpha:]`. A constant that could pass as a name, such as rust's `self`, is refused with them. A number or a boolean goes where the literal it builds would go: typescript's `statementBlock(1)` is `{ 1; }`. At a slot that holds a name of its own, a text is one of the slot's own leaves or refused (typescript's `typeAnnotation('1')`), so what a built node reads there stays a name.
+
+The types take any text at a slot only where a kind that the slot holds or takes bare is read from a text of its own choosing, such as a name or a number. So python's `dictionary('a')` doesn't compile.
 
 ### Arrays
 

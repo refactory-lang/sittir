@@ -20,3 +20,11 @@ describe.each(engines)('a name given as text goes where its node goes ($nodeStor
 		expect(String(build.stringLiteralLine(['a']))).toBe('"a"');
 	});
 });
+
+describe.each(engines)('a suffixed float ($nodeStorage storage)', ({ engine: { build } }) => {
+	it('takes its content and its suffix, and no lone text', () => {
+		expect(String(build.decimalFloatingPointLiteralSuffixed({ content: '5', suffix: 'f' }))).toBe('5f');
+		// @ts-expect-error the suffix decides the type, so nothing fills it in
+		expect(() => build.decimalFloatingPointLiteralSuffixed('5')).toThrow();
+	});
+});

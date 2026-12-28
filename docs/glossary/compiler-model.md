@@ -6832,7 +6832,7 @@ Whether a slot stores a list: a repeated slot whose encoding doesn't collapse th
 ### `packages/codegen/src/compiler/model/shared.ts::lexedContentSlot`
 
 ```text
-The sole required text slot of a lexed kind, or undefined. It is the slot a bare loose value stands for.
+The sole required text slot of a lexed kind, or undefined. A lone value stands for it where `bareTextSlot` says so.
 ```
 
 ### `packages/codegen/src/compiler/model/shared.ts::FactoryDispatchContext`
@@ -6842,6 +6842,10 @@ The context a factory dispatch runs in.
 ### `packages/codegen/src/compiler/model/shared.ts::FromDispatchContext`
 
 The context a from-dispatch runs in.
+
+### `packages/codegen/src/compiler/model/shared.ts::bareTextSlot`
+
+The slot of a lexed kind that a lone text fills: its content (`lexedContentSlot`), when every other part it needs has a declared preference. Python's long integer takes `'5'` and writes its preferred `L`. Java's suffixed float has none, since `f` and `d` are different types, so it takes its config only.
 
 ### `packages/codegen/src/compiler/model/shared.ts::OwnTextLeaf`
 

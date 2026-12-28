@@ -9014,22 +9014,17 @@ export function coerceToDecimalFloatingPointLiteralSuffixed<
 export function coerceToDecimalFloatingPointLiteralSuffixed(
 	input: T.DecimalFloatingPointLiteralSuffixed.Loose
 ): ReturnType<typeof F.buildDecimalFloatingPointLiteralSuffixed> {
-	if (
-		!_isLooseConfig<T.DecimalFloatingPointLiteralSuffixed.LooseConfig | string | NumberBeside<TSKindId> | bigint>(input)
-	) {
+	if (!_isLooseConfig<T.DecimalFloatingPointLiteralSuffixed.LooseConfig>(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.DecimalFloatingPointLiteralSuffixed, input);
 		return input as unknown as ReturnType<typeof F.buildDecimalFloatingPointLiteralSuffixed>;
 	}
-	const _cfg = (
-		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
-	) as T.DecimalFloatingPointLiteralSuffixed.LooseConfig;
-	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralSuffixed, [_cfg], undefined, true);
+	currentHandle()?.admit?.(TSKindId.DecimalFloatingPointLiteralSuffixed, [input], undefined, true);
 	return F.buildDecimalFloatingPointLiteralSuffixed({
 		content:
-			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
-				? numberText(10, '', _cfg.content)
-				: _resolve1(_cfg.content, 'DecimalFloatingPointLiteralSuffixed.content'),
-		suffix: _resolve1(_cfg.suffix, 'DecimalFloatingPointLiteralSuffixed.suffix')
+			typeof input.content === 'number' || typeof input.content === 'bigint'
+				? numberText(10, '', input.content)
+				: _resolve1(input.content, 'DecimalFloatingPointLiteralSuffixed.content'),
+		suffix: _resolve1(input.suffix, 'DecimalFloatingPointLiteralSuffixed.suffix')
 	});
 }
 

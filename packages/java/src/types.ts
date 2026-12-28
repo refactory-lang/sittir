@@ -16856,7 +16856,7 @@ export interface DecimalFloatingPointLiteralSuffixedNs extends NodeNs<
 	LeafStringMap,
 	NamespaceMap,
 	DecimalFloatingPointLiteralSuffixed.Bound,
-	'content',
+	never,
 	TSKindId.DecimalFloatingPointLiteralSuffixed,
 	DecimalFloatingPointLiteralSuffixed.Parsed,
 	never
@@ -22351,9 +22351,7 @@ export namespace DecimalFloatingPointLiteralSuffixed {
 				{
 					content: NumberBeside<TSKindId> | bigint;
 				}
-		  >
-		| NumberBeside<TSKindId>
-		| bigint;
+		  >;
 	export type LooseConfig = WidenSlots<
 		LooseConfigFor<TSKindId.DecimalFloatingPointLiteralSuffixed>,
 		{
