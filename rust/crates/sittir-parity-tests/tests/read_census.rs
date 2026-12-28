@@ -318,8 +318,8 @@ fn census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar: G, opt
         if !parsed.errors.is_empty() {
             tally.parse_errors += 1;
         }
-        let built = engine.written().built();
-        let arena: &dyn ArenaRead = &*built;
+        let built = engine.built();
+        let arena: &dyn ArenaRead = built;
         tally.allocated_bytes += built.allocated_bytes() as u64;
         tally.largest_read_bytes = tally.largest_read_bytes.max(built.allocated_bytes() as u64);
         tally.extents.clear();
@@ -815,8 +815,8 @@ fn chunk_numbers<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
         numbers.reads += 1;
         numbers.source_bytes += source.len() as u64;
     }
-    let built = engine.written().built();
-    let arena: &dyn ArenaRead = &*built;
+    let built = engine.built();
+    let arena: &dyn ArenaRead = built;
     for n in 1..MAX_CHUNKS {
         if let Some(chunk) = arena.chunk(n) {
             if arena.parsed_chunk(n) {
@@ -939,7 +939,7 @@ fn holder_census<G: RecordGrammar + Copy, N: HydrateNode + RecordCells>(grammar:
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let parsed = engine.parse_records::<N>(source).expect("a parsed tree");
         let Some(root) = parsed.root else { continue };
-        let mut built = engine.written().built_mut();
+        let built = engine.built_mut();
         let holders = holders_from::<N>(&*built, root);
         let read = parsed.read;
         let own = [Some(read), SideRecord::read(&*built, read).expect("the source side record").spans_and_positions];

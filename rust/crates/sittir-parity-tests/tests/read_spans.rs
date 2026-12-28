@@ -26,18 +26,18 @@ fn joined(n: usize) -> String {
 
 /// The records a read left under its root.
 fn records(engine: &Engine<RustGrammar>, root: Address) -> Vec<Address> {
-    sittir_parity_tests::records_under(&*engine.written().built(), root, AnyNode::shape)
+    sittir_parity_tests::records_under(engine.built(), root, AnyNode::shape)
 }
 
 /// The chunks the engine's reads wrote records, lists and side records in,
 /// in order.
 fn chunks_read(engine: &Engine<RustGrammar>) -> Vec<u32> {
-    let built = engine.written().built();
+    let built = engine.built();
     (1..64).filter(|&chunk| built.chunk_kind(chunk) == Some(ChunkKind::Words) && built.parsed_chunk(chunk)).collect()
 }
 
 fn spans(engine: &Engine<RustGrammar>, parsed: &ParsedRecords) -> Vec<Range<Address>> {
-    read_spans(&*engine.written().built(), parsed.read).expect("the read's spans")
+    read_spans(engine.built(), parsed.read).expect("the read's spans")
 }
 
 fn parse(engine: &mut Engine<RustGrammar>, source: &str) -> ParsedRecords {
@@ -67,7 +67,7 @@ fn a_read_s_spans_hold_its_records_one_for_each_run_of_its_chunks_numbered_in_tu
 fn a_chunk_a_build_took_between_a_read_s_chunks_parts_its_spans() {
     let mut engine = engine();
     let first = parse(&mut engine, "fn f() {}\n");
-    let built = engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk;
+    let built = engine.built_mut().alloc_words(16).expect("a builder's chunk").chunk;
     let second = parse(&mut engine, &joined(150));
     let spans = spans(&engine, &second);
     let chunks = chunks_read(&engine);
@@ -86,7 +86,7 @@ fn reads_between_builds_each_name_their_own_records_and_no_other() {
     let mut builds = Vec::new();
     for n in [40, 150, 60] {
         roots.push(parse(&mut engine, &joined(n)));
-        builds.push(engine.written().built_mut().alloc_words(16).expect("a builder's chunk").chunk);
+        builds.push(engine.built_mut().alloc_words(16).expect("a builder's chunk").chunk);
     }
     for (n, parsed) in roots.iter().enumerate() {
         let spans = spans(&engine, parsed);
@@ -110,13 +110,13 @@ fn every_record_of_a_read_is_a_slice_of_its_source_or_of_an_extra_s_own_text() {
     let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
     let root = parse.root.expect("a root");
     let found = records(&engine, root);
-    let built = engine.written().built();
+    let built = engine.built();
     assert!(found.len() > 2, "{found:?}");
-    let bytes: Vec<_> = found.iter().map(|&at| sittir_core::arena::record_bytes(&*built, at).expect("its bytes")).collect();
+    let bytes: Vec<_> = found.iter().map(|&at| sittir_core::arena::record_bytes(built, at).expect("its bytes")).collect();
     let (of_source, own): (Vec<_>, Vec<_>) = bytes.into_iter().partition(|bytes| bytes.entry == parse.source);
     assert!(of_source.len() > 2, "{of_source:?}");
     assert!(!own.is_empty(), "the comment's record");
-    assert!(own.iter().all(|bytes| built.entry_text(bytes.entry) == Ok(b"// c") && bytes.text(&*built) == Ok(b"// c")), "{own:?}");
+    assert!(own.iter().all(|bytes| built.entry_text(bytes.entry) == Ok(b"// c") && bytes.text(built) == Ok(b"// c")), "{own:?}");
 }
 
 #[test]
@@ -124,7 +124,7 @@ fn a_source_entry_is_its_length_and_its_bytes_and_names_no_read() {
     let mut engine = engine();
     let source = "fn f() {}\n";
     let parse = engine.parse_records::<AnyNode>(source).expect("a parse");
-    let built = engine.written().built();
+    let built = engine.built();
     let chunk = built.string_chunk(parse.source.chunk()).expect("the entry's chunk");
     let at = parse.source.word() as usize;
     assert_eq!(chunk[at..at + 4], u32::try_from(source.len()).expect("a length").to_le_bytes());
@@ -135,10 +135,10 @@ fn a_source_entry_is_its_length_and_its_bytes_and_names_no_read() {
 fn a_read_side_record_lies_in_its_reads_first_span_and_names_its_spans_and_positions() {
     let mut engine = engine();
     let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
-    let built = engine.written().built();
-    let spans = read_spans(&*built, parse.read).expect("the read's spans");
+    let built = engine.built();
+    let spans = read_spans(built, parse.read).expect("the read's spans");
     assert!(spans.first().is_some_and(|span| span.contains(&parse.read)), "{spans:?} {:?}", parse.read);
-    let positions = read_positions(&*built, parse.read).expect("the read's positions");
+    let positions = read_positions(built, parse.read).expect("the read's positions");
     assert!(positions.iter().any(|(_, span)| (span.start, span.end) == (13, 17)), "the read keeps its comment's position: {positions:?}");
 }
 
@@ -149,13 +149,13 @@ fn two_reads_of_one_text_are_two_reads_and_one_outlives_the_others_release() {
     let (one, two) = (engine.parse_records::<AnyNode>(source).expect("a parse"), engine.parse_records::<AnyNode>(source).expect("a parse"));
     assert_ne!(one.read, two.read);
     let (kept, positions) = {
-        let built = engine.written().built();
-        (read_spans(&*built, two.read).expect("its spans"), read_positions(&*built, two.read).expect("its positions"))
+        let built = engine.built();
+        (read_spans(built, two.read).expect("its spans"), read_positions(built, two.read).expect("its positions"))
     };
-    release_parsed(&engine, &one);
-    let built = engine.written().built();
-    assert_eq!(read_spans(&*built, two.read), Ok(kept));
-    assert_eq!(read_positions(&*built, two.read), Ok(positions));
+    release_parsed(&mut engine, &one);
+    let built = engine.built();
+    assert_eq!(read_spans(built, two.read), Ok(kept));
+    assert_eq!(read_positions(built, two.read), Ok(positions));
 }
 
 #[test]
@@ -163,12 +163,12 @@ fn releasing_a_read_releases_its_source_entry_with_its_own_side_record() {
     let mut engine = engine();
     let parse = engine.parse_records::<AnyNode>("fn f() {\n    // c\n    g(1);\n}\n").expect("a parse");
     {
-        let built = engine.written().built();
+        let built = engine.built();
         assert!(built.chunk(parse.read.chunk()).is_some(), "the chunk of its own side record is live with the read");
         assert!(built.string_chunk(parse.source.chunk()).is_some(), "the entry's chunk is live with the read");
     }
-    release_parsed(&engine, &parse);
-    let built = engine.written().built();
+    release_parsed(&mut engine, &parse);
+    let built = engine.built();
     assert!(built.chunk(parse.read.chunk()).is_none(), "the chunk of its own side record is freed with the read's records");
     assert!(built.string_chunk(parse.source.chunk()).is_none(), "the entry's chunk is freed once the read's own side record gives back its count");
 }
@@ -177,7 +177,7 @@ fn releasing_a_read_releases_its_source_entry_with_its_own_side_record() {
 fn a_small_read_in_a_new_engine_takes_less_memory_than_one_shared_chunk() {
     let mut engine = engine();
     engine.parse_records::<AnyNode>("fn f() {}\n").expect("a parse");
-    let allocated = engine.written().built().allocated_bytes();
+    let allocated = engine.built().allocated_bytes();
     assert!(allocated < sittir_core::arena::CHUNK_WORDS as usize * 4, "{allocated} bytes for one small read");
 }
 
@@ -189,7 +189,7 @@ fn a_small_read_in_a_new_engine_takes_less_memory_than_one_shared_chunk() {
 fn read_until_at(engine: &mut Engine<RustGrammar>, read: Address) -> sittir_core::engine::ParsedRecords {
     use sittir_core::arena::MAX_BUILT_CHUNKS;
     {
-        let mut built = engine.written().built_mut();
+        let built = engine.built_mut();
         while built.alloc_words(1).expect("a builder words chunk").chunk < MAX_BUILT_CHUNKS - 1 {}
     }
     for n in 0..200_000 {
@@ -213,7 +213,7 @@ fn a_released_read_s_name_refuses_even_once_another_read_sits_at_its_address() {
     let (read, root) = (one.identity(), one.root.expect("a root"));
     let name = NodeId::record(root.0);
     assert_eq!(engine.read_named(read, name, |_, index| index), Ok(Some(NodeIndex::ROOT)), "live");
-    release_parsed(&engine, &one);
+    release_parsed(&mut engine, &one);
     assert_eq!(engine.read_named(read, name, |_, index| index), Err(ArenaError::Released(one.read)), "released");
     let two = read_until_at(&mut engine, one.read);
     assert_eq!(two.root, Some(root), "the later read's root sits at the released root's address");
@@ -246,10 +246,10 @@ fn two_reads_in_one_chunk_each_refuse_once_released_in_either_order() {
         assert_eq!(reads[0].read.chunk(), reads[1].read.chunk(), "both directories lie in one chunk");
         let named = |engine: &Engine<RustGrammar>, n: usize| engine.read_named(reads[n].identity(), NodeId::record(reads[n].root.expect("a root").0), |_, index| index);
         let second = 1 - first;
-        release_parsed(&engine, &reads[first]);
+        release_parsed(&mut engine, &reads[first]);
         assert_eq!(named(&engine, first), Err(ArenaError::Released(reads[first].read)), "released first: read {first}");
         assert_eq!(named(&engine, second), Ok(Some(NodeIndex::ROOT)), "the other, read {second}, still answers");
-        release_parsed(&engine, &reads[second]);
+        release_parsed(&mut engine, &reads[second]);
         assert_eq!(named(&engine, second), Err(ArenaError::Released(reads[second].read)), "released second: read {second}");
     }
 }
@@ -261,14 +261,14 @@ fn a_released_read_s_slots_are_not_handed_out_again_while_its_chunk_lives() {
     let (one, held) = (parsed(&mut engine), parsed(&mut engine));
     let root = one.root.expect("a root");
     assert_eq!(one.read.chunk(), held.read.chunk(), "both reads lie in one chunk");
-    release_parsed(&engine, &one);
+    release_parsed(&mut engine, &one);
     let mut later = 0;
     loop {
         let next = parsed(&mut engine);
         let at = next.root.expect("a root");
         assert_ne!(at, root, "read {later} took the released root's slot");
         assert_ne!(next.read, one.read, "read {later} took the released directory's slot");
-        release_parsed(&engine, &next);
+        release_parsed(&mut engine, &next);
         if next.read.chunk() != one.read.chunk() {
             break;
         }

@@ -306,7 +306,7 @@ macro_rules! napi_engine {
                     Some(given) => given.resolve(&adopted).map_err(::napi::Error::from_reason)?,
                     None => adopted,
                 };
-                self.engine.try_borrow_mut().map_err(|_| ::napi::Error::from_reason("the engine is in use"))?.set_options(table);
+                engine_mut(self)?.set_options(table);
                 Ok(())
             }
         }
@@ -328,6 +328,12 @@ macro_rules! napi_engine {
             cell.try_borrow().map_err(|_| ::napi::Error::from_reason("the engine is in use"))
         }
 
+        /// The engine `cell` holds, borrowed for one call that changes its
+        /// options or its arena. Refuses an engine another call holds.
+        fn engine_mut(cell: &EngineHold) -> ::napi::Result<::std::cell::RefMut<'_, $crate::engine::Engine<$grammar>>> {
+            cell.try_borrow_mut().map_err(|_| ::napi::Error::from_reason("the engine is in use"))
+        }
+
         #[::napi_derive::napi]
         pub struct SittirEngine {
             engine: EngineCell,
@@ -343,9 +349,9 @@ macro_rules! napi_engine {
                     None => Ok(defaults.clone()),
                 })?;
                 let grammar = <$grammar as ::std::default::Default>::default();
-                let engine = $crate::engine::Engine::new(grammar, table)
+                let mut engine = $crate::engine::Engine::new(grammar, table)
                 .map_err(::napi::Error::from_reason)?;
-                engine.written().open_builder_chunks_in_javascript();
+                engine.arena_mut().open_builder_chunks_in_javascript();
                 Ok(Self { engine: ::std::rc::Rc::new(EngineHold { engine: HeldEngine::new(engine), given }) })
             }
 
@@ -385,9 +391,7 @@ macro_rules! napi_engine {
                 source: String,
                 pattern: String,
             ) -> ::napi::Result<String> {
-                self.engine
-                    .try_borrow_mut()
-                    .map_err(|_| ::napi::Error::from_reason("the engine is in use"))?
+                engine_mut(&self.engine)?
                     .find_and_read(source, pattern)
                     .map_err(::napi::Error::from_reason)
             }
@@ -415,10 +419,7 @@ macro_rules! napi_engine {
                 let source = $crate::napi_engine::parse_input(&mut source)?;
                 let claim = next_tree_id()?;
                 let tree_id = claim.id();
-                let parsed = self
-                    .engine
-                    .try_borrow_mut()
-                    .map_err(|_| ::napi::Error::from_reason("the engine is in use"))?
+                let parsed = engine_mut(&self.engine)?
                     .parse(&source, claim)
                     .map_err(::napi::Error::from_reason)?;
                 self.engine.adopt(&source, $crate::read::grammar_id(&parsed.tree().root_node()), options)?;
@@ -439,7 +440,7 @@ macro_rules! napi_engine {
             /// whoever still names them.
             #[::napi_derive::napi]
             pub fn dispose(&mut self, env: ::napi::Env) -> ::napi::Result<()> {
-                $crate::napi_engine::arena_release(&env, engine_of(&self.engine)?.written())
+                $crate::napi_engine::arena_release(&env, engine_mut(&self.engine)?.arena_mut())
             }
         }
 
@@ -966,12 +967,12 @@ macro_rules! napi_engine {
             #[::napi_derive::napi(ts_args_type = "engine: object, source: string")]
             pub fn backer_parity(engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, source: String) -> ::napi::Result<$crate::napi_engine::BackerParityRead> {
                 let parity = {
-                    let mut engine = engine.try_borrow_mut().map_err(|_| ::napi::Error::from_reason("the engine is in use"))?;
+                    let mut engine = engine_mut(engine)?;
                     ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| engine.backer_parity::<$any>(&source)))
                         .map_err(|payload| ::napi::Error::from_reason($crate::panic_msg(&*payload, "backer parity panicked")))?
                         .map_err(::napi::Error::from_reason)?
                 };
-                $crate::napi_engine::report_built(&env, engine_of(engine)?.written())?;
+                $crate::napi_engine::settle(&env, engine_mut(engine)?.arena_mut())?;
                 Ok($crate::napi_engine::BackerParityRead::new(parity))
             }
 
@@ -992,7 +993,7 @@ macro_rules! napi_engine {
                 let owner = engine_of(owner)?;
                 let at = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
                 let changed = $crate::slot::ChangedEdges { leading, trailing };
-                let chunks = owner.written().built();
+                let chunks = owner.built();
                 let built = chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
                 $crate::napi_engine::refuse_other_read(built, read, at)?;
                 let table = render_options(&engine, options)?;
@@ -1037,9 +1038,9 @@ macro_rules! napi_engine {
             pub fn arena_render_at(engine: &::napi::bindgen_prelude::External<EngineCell>, node: f64, leading: bool, trailing: bool, options: Option<$options>, templates: Option<bool>, read: $crate::napi_engine::RouteRead) -> ::napi::Result<$crate::boundary::RenderedText> {
                 let engine = engine_of(engine)?;
                 let name = $crate::napi_engine::named_key(node)?;
-                let built = engine.written().built();
+                let built = engine.built();
                 built.readable().map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
-                $crate::napi_engine::refuse_other_read(&built, read, $crate::arena::Address(name.address()))?;
+                $crate::napi_engine::refuse_other_read(built, read, $crate::arena::Address(name.address()))?;
                 let refused = |e: $crate::arena::ArenaError| ::napi::Error::from_reason(format!("render_at failed: {e}"));
                 let table = render_options(&engine, options)?;
                 let changed = $crate::slot::ChangedEdges { leading, trailing };
@@ -1161,9 +1162,9 @@ macro_rules! napi_engine {
             /// and a runtime that does not allow external array buffers.
             #[::napi_derive::napi(ts_return_type = "{ allocation: number; data: Uint32Array; meta: Uint8Array } | { allocation: number; refs: Uint32Array; meta: Uint8Array } | { allocation: number; meta: Uint8Array } | null")]
             pub fn read_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, chunk: f64) -> ::napi::Result<Option<$crate::napi_engine::Made>> {
-                let engine = engine_of(engine)?;
+                let mut engine = engine_mut(engine)?;
                 let chunk: u32 = $crate::napi_engine::checked_whole(chunk, "chunk")?;
-                $crate::napi_engine::read_chunk(&env, engine.written(), chunk)
+                $crate::napi_engine::read_chunk(&env, engine.arena_mut(), chunk)
             }
 
             /// The bytes of a built arena entry, optionally limited to a
@@ -1176,7 +1177,7 @@ macro_rules! napi_engine {
             pub fn read_entry_text(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, entry: f64, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
                 let entry = $crate::arena::Address($crate::napi_engine::checked_whole(entry, "entry")?);
-                $crate::napi_engine::entry_text(&env, engine.written(), entry, start, end, limit)
+                $crate::napi_engine::entry_text(&env, engine.built(), entry, start, end, limit)
             }
 
             /// Parse `source` with `engine` and keep no tree: the read
@@ -1191,21 +1192,18 @@ macro_rules! napi_engine {
             #[::napi_derive::napi]
             pub fn parse_records(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, #[napi(ts_arg_type = "string | object")] mut source: $crate::napi_engine::ParseInput, options: Option<NativeParseOptions>) -> ::napi::Result<String> {
                 let source = $crate::napi_engine::parse_input(&mut source)?;
-                let parsed = engine
-                    .try_borrow_mut()
-                    .map_err(|_| ::napi::Error::from_reason("the engine is in use"))?
+                let parsed = engine_mut(engine)?
                     .parse_records::<$any>(&source)
                     .map_err(::napi::Error::from_reason)?;
                 let root = match parsed.root {
                     Some(at) => {
                         let owner = engine_of(engine)?;
-                        let built = owner.written().built();
-                        $crate::arena::ArenaRead::header_kind(&*built, at).map_err(|e| ::napi::Error::from_reason(e.to_string()))?
+                        $crate::arena::ArenaRead::header_kind(owner.built(), at).map_err(|e| ::napi::Error::from_reason(e.to_string()))?
                     }
                     None => $crate::types::KindId::ERROR,
                 };
                 engine.adopt(&source, root, options)?;
-                $crate::napi_engine::report_built(&env, engine_of(engine)?.written())?;
+                $crate::napi_engine::settle(&env, engine_mut(engine)?.arena_mut())?;
                 Ok(::serde_json::json!({
                     "root": parsed.root.map(|at| at.0),
                     "source": parsed.source.0,
@@ -1254,9 +1252,9 @@ macro_rules! napi_engine {
                 let kind = $crate::types::KindId(u16::try_from(kind).map_err(|_| ::napi::Error::from_reason(format!("kind {kind} is wider than a kind")))?);
                 let table = render_options(&engine, options)?;
                 let sides = sides.into_iter().flatten().map(|(side, cells)| Ok(($crate::napi_engine::trivia_side_from_wire(&side)?, cells))).collect::<::napi::Result<Vec<_>>>()?;
-                let root = owner.written().root_leaf(sides).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+                let root = owner.written().root_leaf(owner.built(), sides).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
                 let canonical = {
-                    let chunks = owner.written().built();
+                    let chunks = owner.built();
                     chunks.readable().map_err(|e| ::napi::Error::from_reason(e.to_string())).and_then(|built| {
                         let changed = $crate::slot::ChangedEdges { leading, trailing };
                         ::std::panic::catch_unwind(::std::panic::AssertUnwindSafe(|| owner.render_built_leaf(built, kind, $crate::arena::Address(text), &root, changed, &table, $crate::napi_engine::admit_entry::<$grammar>)))
@@ -1304,9 +1302,9 @@ macro_rules! napi_engine {
             /// buffers.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[]; sealed?: { chunk: number; meta: Uint8Array } }")]
             pub fn arena_words(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, length: f64, own: bool) -> ::napi::Result<$crate::napi_engine::Made> {
-                let engine = engine_of(engine)?;
+                let mut engine = engine_mut(engine)?;
                 let length: u32 = $crate::napi_engine::checked_whole(length, "length")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Words, length, own)
+                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::Words, length, own)
             }
 
             /// The chunk of the built arena's strings that builders append
@@ -1317,9 +1315,9 @@ macro_rules! napi_engine {
             /// count, then the bytes written, where the next entry goes.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; allocation: number; data: Uint8Array; meta: Uint8Array; freed: number[] }")]
             pub fn arena_bytes(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
-                let engine = engine_of(engine)?;
+                let mut engine = engine_mut(engine)?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::Strings, least, false)
+                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::Strings, least, false)
             }
 
             /// The `TextRef` chunk builders append their leaves' whole
@@ -1330,9 +1328,9 @@ macro_rules! napi_engine {
             /// next `TextRef` goes.
             #[::napi_derive::napi(ts_return_type = "{ chunk: number; allocation: number; data: Uint32Array; meta: Uint8Array; freed: number[] }")]
             pub fn arena_text_refs(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, least: f64) -> ::napi::Result<$crate::napi_engine::Made> {
-                let engine = engine_of(engine)?;
+                let mut engine = engine_mut(engine)?;
                 let least: u32 = $crate::napi_engine::checked_whole(least, "least")?;
-                $crate::napi_engine::built_chunk(&env, engine.written(), $crate::arena::ChunkKind::TextRefs, least, false)
+                $crate::napi_engine::built_chunk(&env, engine.arena_mut(), $crate::arena::ChunkKind::TextRefs, least, false)
             }
 
             /// Takes `more` counts more of the built entry at `address`,
@@ -1340,10 +1338,10 @@ macro_rules! napi_engine {
             /// and a count that has not saturated.
             #[::napi_derive::napi]
             pub fn arena_bump(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, address: f64, more: f64) -> ::napi::Result<()> {
-                let engine = engine_of(engine)?;
+                let mut engine = engine_mut(engine)?;
                 let address = $crate::arena::Address($crate::napi_engine::checked_whole(address, "address")?);
                 let more = $crate::napi_engine::checked_whole(more, "count")?;
-                engine.written().built_mut().bump(address, more).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
+                engine.built_mut().bump(address, more).map_err(|e| ::napi::Error::from_reason(e.to_string()))?;
                 Ok(())
             }
 
@@ -1363,12 +1361,12 @@ macro_rules! napi_engine {
             /// batch answers none and leaves them to be told next.
             #[::napi_derive::napi]
             pub fn arena_release(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Float64Array) -> ::napi::Result<Option<Vec<u32>>> {
-                let engine = engine_of(engine)?;
+                let mut engine = engine_mut(engine)?;
                 let entries = $crate::napi_engine::released_entries(&batch)?;
-                let released = engine.written().release_batch(entries).map_err(|e| ::napi::Error::from_reason(e.to_string()));
-                $crate::napi_engine::settle(&env, engine.written())?;
+                let released = engine.built_mut().release_batch(entries).map_err(|e| ::napi::Error::from_reason(e.to_string()));
+                $crate::napi_engine::settle(&env, engine.arena_mut())?;
                 released?;
-                Ok($crate::napi_engine::take_freed(engine.written()))
+                Ok($crate::napi_engine::take_freed(engine.arena_mut()))
             }
 
             /// Copies what each pair of `batch` names, a cell and its form, a
@@ -1389,7 +1387,7 @@ macro_rules! napi_engine {
             /// left as it was.
             #[::napi_derive::napi]
             pub fn arena_copy(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env, batch: ::napi::bindgen_prelude::Uint32ArraySlice) -> ::napi::Result<u32> {
-                $crate::napi_engine::arena_copy(&env, engine_of(engine)?.written(), batch)
+                $crate::napi_engine::arena_copy(&env, engine_mut(engine)?.arena_mut(), batch)
             }
 
             /// The changed records the last batch of copies copied, each one's
@@ -1398,7 +1396,7 @@ macro_rules! napi_engine {
             /// copy.
             #[::napi_derive::napi]
             pub fn arena_copied_changed(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>) -> ::napi::Result<Vec<u32>> {
-                Ok($crate::napi_engine::arena_copied_changed(engine_of(engine)?.written()))
+                Ok($crate::napi_engine::arena_copied_changed(engine_of(engine)?.built()))
             }
 
             /// Where what the sides of the record at `at` hold stands in the
@@ -1422,7 +1420,7 @@ macro_rules! napi_engine {
             #[::napi_derive::napi(ts_return_type = "{ chunks: number; counts: number; live: number }")]
             pub fn arena_memory(#[napi(ts_arg_type = "object")] engine: &::napi::bindgen_prelude::External<EngineCell>, env: ::napi::Env) -> ::napi::Result<$crate::napi_engine::Made> {
                 let engine = engine_of(engine)?;
-                $crate::napi_engine::arena_memory(&env, engine.written())
+                $crate::napi_engine::arena_memory(&env, engine.built())
             }
 
             /// Refuses, by name, a runtime that does not allow external
@@ -2023,7 +2021,7 @@ impl napi::bindgen_prelude::TypeName for Made {
     }
 }
 
-/// A chunk of the built arena `store` holds, of `kind`: the string chunk
+/// A chunk of the arena's, of `kind`: the string chunk
 /// builders append text to with at least `length` bytes of room
 /// (`ArenaChunks::open_strings`), the `TextRef` chunk they append to with
 /// at least `length` words of room (`ArenaChunks::open_text_refs`), or a new
@@ -2032,7 +2030,7 @@ impl napi::bindgen_prelude::TypeName for Made {
 /// Answers `{ chunk, allocation, data, meta, freed, sealed }`: its number,
 /// the allocation identity that hand-out of the number took
 /// (`ArenaChunks::allocation`), the typed arrays over it and its meta, held
-/// weakly in the store's buffers and reported to V8, the chunks freed since
+/// weakly in the arena's buffers and reported to V8, the chunks freed since
 /// JavaScript was last told, and the word chunk it sealed with its new meta,
 /// the old one detached.
 ///
@@ -2041,29 +2039,29 @@ impl napi::bindgen_prelude::TypeName for Made {
 /// What `ArenaChunks` refuses, a chunk of units, which no builder opens,
 /// and what `Buffers::view` does.
 #[cfg(feature = "arena")]
-pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, kind: crate::arena::ChunkKind, length: u32, own: bool) -> napi::Result<Made> {
+pub fn built_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, kind: crate::arena::ChunkKind, length: u32, own: bool) -> napi::Result<Made> {
     use crate::arena::ChunkKind;
     use napi::JsValue;
     let refused = |e: crate::arena::ArenaError| napi::Error::from_reason(e.to_string());
-    let mut buffers = store.buffers();
+    let crate::engine::BuiltArena { chunks, buffers } = arena;
     let (chunk, data, meta, sealed) = match kind {
         ChunkKind::Strings => {
-            let made = store.built_mut().open_strings(length).map_err(refused)?;
+            let made = chunks.open_strings(length).map_err(refused)?;
             (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
         }
         ChunkKind::TextRefs => {
-            let made = store.built_mut().open_text_refs(length).map_err(refused)?;
+            let made = chunks.open_text_refs(length).map_err(refused)?;
             (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
         }
         ChunkKind::Words => {
-            let made = if own { store.built_mut().alloc_own_words(length) } else { store.built_mut().alloc_words(length) }.map_err(refused)?;
+            let made = if own { chunks.alloc_own_words(length) } else { chunks.alloc_words(length) }.map_err(refused)?;
             (made.chunk, buffers.view(env, made.chunk, false, made.mem)?, made.meta, made.sealed)
         }
         ChunkKind::Units => return Err(napi::Error::from_reason("no builder opens chunk 0, which holds no memory")),
     };
-    let allocation = store.built().allocation(chunk).ok_or_else(|| napi::Error::from_reason(format!("the built chunk {chunk} is not live")))?;
+    let allocation = chunks.allocation(chunk).ok_or_else(|| napi::Error::from_reason(format!("the built chunk {chunk} is not live")))?;
     let meta = buffers.view(env, chunk, true, meta)?;
-    settle_buffers(*env, &mut buffers, store)?;
+    settle_buffers(*env, chunks, buffers)?;
     let sealed = sealed
         .map(|(sealed, meta)| -> napi::Result<napi::bindgen_prelude::Object<'_>> {
             let meta = buffers.view(env, sealed, true, meta)?;
@@ -2085,7 +2083,7 @@ pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<
     Ok(Made(object.raw()))
 }
 
-/// `{ chunks, counts, live }`: the bytes the built arena `store` holds takes,
+/// `{ chunks, counts, live }`: the bytes the arena `built` takes,
 /// of them the bytes its counts take, and the entries it holds that are not
 /// yet released.
 ///
@@ -2093,9 +2091,8 @@ pub fn built_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<
 ///
 /// What making the object refuses.
 #[cfg(feature = "arena")]
-pub fn arena_memory<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<Made> {
+pub fn arena_memory(env: &napi::Env, built: &crate::arena::ArenaChunks) -> napi::Result<Made> {
     use napi::JsValue;
-    let built = store.built();
     let mut object = napi::bindgen_prelude::Object::new(env)?;
     #[allow(clippy::cast_precision_loss, reason = "a byte count well below 2^53")]
     let (chunks, counts, live) = (built.allocated_bytes() as f64, built.count_bytes() as f64, built.live_entries() as f64);
@@ -2105,7 +2102,7 @@ pub fn arena_memory<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore
     Ok(Made(object.raw()))
 }
 
-/// Detaches the buffers over each chunk the built arena `store` holds freed
+/// Detaches the buffers over each chunk `arena` freed
 /// since the last call, and reports its memory now to V8. Every call that
 /// can free a chunk ends here, so no buffer over a freed chunk outlives the
 /// call that freed it.
@@ -2114,15 +2111,14 @@ pub fn arena_memory<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore
 ///
 /// A status napi refuses with.
 #[cfg(feature = "arena")]
-pub fn settle<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
-    settle_buffers(*env, &mut store.buffers(), store)
+pub fn settle(env: &napi::Env, arena: &mut crate::engine::BuiltArena) -> napi::Result<()> {
+    settle_buffers(*env, &mut arena.chunks, &mut arena.buffers)
 }
 
 #[cfg(feature = "arena")]
-fn settle_buffers<T>(env: napi::Env, buffers: &mut Buffers, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
-    let freed = store.built_mut().take_freed();
-    freed.into_iter().try_for_each(|freed| buffers.detach_chunk(&env, freed, store.built_mut().spares()))?;
-    buffers.report(&env, store.built().allocated_bytes()).map(drop)
+fn settle_buffers(env: napi::Env, chunks: &mut crate::arena::ArenaChunks, buffers: &mut Buffers) -> napi::Result<()> {
+    chunks.take_freed().into_iter().try_for_each(|freed| buffers.detach_chunk(&env, freed, chunks.spares()))?;
+    buffers.report(&env, chunks.allocated_bytes()).map(drop)
 }
 
 /// Without the arena no chunk is freed.
@@ -2131,23 +2127,23 @@ fn settle_buffers<T>(env: napi::Env, buffers: &mut Buffers, store: &crate::trivi
 ///
 /// None.
 #[cfg(not(feature = "arena"))]
-pub fn settle<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
+pub fn settle(_env: &napi::Env, _arena: &mut crate::engine::BuiltArena) -> napi::Result<()> {
     Ok(())
 }
 
-/// The chunks `store` freed since JavaScript was last told, now told, or
+/// The chunks `arena` freed since JavaScript was last told, now told, or
 /// `None` when there are none.
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn take_freed<T>(store: &crate::trivia_store::TriviaStore<T>) -> Option<Vec<u32>> {
-    let freed = std::mem::take(&mut store.buffers().unreported);
+pub fn take_freed(arena: &mut crate::engine::BuiltArena) -> Option<Vec<u32>> {
+    let freed = std::mem::take(&mut arena.buffers.unreported);
     (!freed.is_empty()).then_some(freed)
 }
 
 /// Without the arena no chunk is freed.
 #[cfg(not(feature = "arena"))]
 #[must_use]
-pub fn take_freed<T>(_store: &crate::trivia_store::TriviaStore<T>) -> Option<Vec<u32>> {
+pub fn take_freed(_arena: &mut crate::engine::BuiltArena) -> Option<Vec<u32>> {
     None
 }
 
@@ -2181,22 +2177,22 @@ pub fn released_entries(batch: &[f64]) -> napi::Result<Vec<(crate::arena::count:
 /// and then its copy's (`ArenaChunks::copied_changed`).
 #[cfg(feature = "arena")]
 #[must_use]
-pub fn arena_copied_changed<T>(store: &crate::trivia_store::TriviaStore<T>) -> Vec<u32> {
-    store.built().copied_changed().iter().flat_map(|&(from, to)| [from.0, to.0]).collect()
+pub fn arena_copied_changed(built: &crate::arena::ArenaChunks) -> Vec<u32> {
+    built.copied_changed().iter().flat_map(|&(from, to)| [from.0, to.0]).collect()
 }
 
 /// Copies what the pairs of `batch` name (`ArenaChunks::copy_built`), its
 /// first four words `[chunk, word, ranked, resumes]`, of which it moves on
 /// the word and the ranked blocks, and of which the last answers how many
 /// changed records it copied (`arena_copied_changed`). A call that opened or
-/// freed a chunk of a read's records settles the store (`settle`).
+/// freed a chunk of a read's records settles the arena (`settle`).
 ///
 /// # Errors
 ///
 /// A batch without its first words, what `ArenaChunks::copy_built` refuses,
 /// and what `settle` does.
 #[cfg(feature = "arena")]
-pub fn arena_copy<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, mut batch: napi::bindgen_prelude::Uint32ArraySlice) -> napi::Result<u32> {
+pub fn arena_copy(env: &napi::Env, arena: &mut crate::engine::BuiltArena, mut batch: napi::bindgen_prelude::Uint32ArraySlice) -> napi::Result<u32> {
     let words = batch.len();
     // SAFETY: a native call runs no JavaScript, no other slice of the batch
     // is live, and JavaScript passes an array of its own, never a view of a
@@ -2206,7 +2202,7 @@ pub fn arena_copy<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     };
     let mut tail = crate::arena::Tail { chunk: *chunk, word: *word, ranked: *ranked };
     let (copied, changed) = {
-        let mut built = store.built_mut();
+        let built = &mut arena.chunks;
         let before = built.allocated_bytes();
         let copied = built.copy_built(pairs, &mut tail, *resumes != 0);
         *resumes = crate::types::narrow(built.copied_changed().len());
@@ -2214,21 +2210,21 @@ pub fn arena_copy<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     };
     (*word, *ranked) = (tail.word, tail.ranked);
     if changed {
-        settle(env, store)?;
+        settle(env, arena)?;
     }
     copied.map_err(|e| napi::Error::from_reason(e.to_string()))
 }
 
-/// Detaches every buffer over the built arena `store` holds, then frees its
+/// Detaches every buffer over `arena`, then frees its
 /// chunks (`ArenaChunks::release_all`).
 ///
 /// # Errors
 ///
 /// A status napi refuses with.
 #[cfg(feature = "arena")]
-pub fn arena_release<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
-    store.buffers().detach(env)?;
-    store.built_mut().release_all();
+pub fn arena_release(env: &napi::Env, arena: &mut crate::engine::BuiltArena) -> napi::Result<()> {
+    arena.buffers.detach(env)?;
+    arena.chunks.release_all();
     Ok(())
 }
 
@@ -2238,7 +2234,7 @@ pub fn arena_release<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStor
 ///
 /// None.
 #[cfg(not(feature = "arena"))]
-pub fn arena_release<T>(_env: &napi::Env, _store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
+pub fn arena_release(_env: &napi::Env, _arena: &mut crate::engine::BuiltArena) -> napi::Result<()> {
     Ok(())
 }
 
@@ -2376,10 +2372,9 @@ where
 ///
 /// What making the buffer refuses.
 #[cfg(feature = "arena")]
-pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, chunk: u32) -> napi::Result<Option<Made>> {
+pub fn read_chunk(env: &napi::Env, arena: &mut crate::engine::BuiltArena, chunk: u32) -> napi::Result<Option<Made>> {
     use napi::JsValue;
-    let built = store.built();
-    let mut buffers = store.buffers();
+    let crate::engine::BuiltArena { chunks: built, buffers } = arena;
     let (data, meta) = if let Some(read) = built.parsed_mem(chunk) {
         (Some(("data", buffers.view(env, chunk, false, read.mem)?)), read.meta)
     } else if let Some(read) = built.parsed_string_mem(chunk) {
@@ -2400,7 +2395,7 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
     Ok(Some(Made(object.raw())))
 }
 
-/// The text of the entry at `entry` of `store`'s built arena as one
+/// The text of the entry at `entry` of the arena `chunks` as one
 /// JavaScript string (`boundary::js_string`).
 ///
 /// # Errors
@@ -2408,8 +2403,7 @@ pub fn read_chunk<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T
 /// An address naming no entry the arena holds, and what making the string
 /// refuses.
 #[cfg(feature = "arena")]
-pub fn entry_text<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>, entry: crate::arena::Address, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> napi::Result<Made> {
-    let chunks = store.built();
+pub fn entry_text(env: &napi::Env, chunks: &crate::arena::ArenaChunks, entry: crate::arena::Address, start: Option<f64>, end: Option<f64>, limit: Option<f64>) -> napi::Result<Made> {
     let built = chunks.readable().map_err(|e| napi::Error::from_reason(e.to_string()))?;
     let text = crate::arena::ArenaRead::entry_text(built, entry).map_err(|e| napi::Error::from_reason(e.to_string()))?;
     let text = match (start, end) {
@@ -2504,12 +2498,12 @@ pub fn refuse_other_read(built: &crate::arena::ArenaChunks, RouteRead(read): Rou
 #[cfg(feature = "arena")]
 pub fn refuse_other_reads<G: crate::arena::RecordGrammar>(engine: &crate::engine::Engine<G>, reads: Option<&[Vec<f64>]>) -> napi::Result<()> {
     let Some(reads) = reads else { return Ok(()) };
-    let built = engine.written().built();
+    let built = engine.built();
     for named in reads {
         let (read, records) = named.split_at(named.len().min(2));
         let read = RouteRead(Some(read_key(read)?));
         for &record in records {
-            refuse_other_read(&built, read, crate::arena::Address(checked_whole(record, "record")?))?;
+            refuse_other_read(built, read, crate::arena::Address(checked_whole(record, "record")?))?;
         }
     }
     Ok(())
@@ -2545,17 +2539,6 @@ pub fn node_key<G: crate::arena::RecordGrammar>(tree: &crate::engine::Records<'_
     tree.name_at(index).map(crate::types::NodeId::key)
 }
 
-/// Reports to V8 what `store`'s built arena holds natively now, and detaches
-/// the buffers of the chunks freed since the last report.
-///
-/// # Errors
-///
-/// What detaching a buffer or the report refuses.
-#[cfg(feature = "arena")]
-pub fn report_built<T>(env: &napi::Env, store: &crate::trivia_store::TriviaStore<T>) -> napi::Result<()> {
-    settle_buffers(*env, &mut store.buffers(), store)
-}
-
 /// Whether a side may hold a built record of `kind`: `Ok` for a kind `G`'s
 /// trivia type decodes and for an `ERROR`, a read's record whose render
 /// writes its source text; else `ArenaError::UnknownKind` naming that type
@@ -2581,10 +2564,10 @@ pub fn entry_sources<G: crate::arena::RecordGrammar, R>(
 where
     G::Trivia: crate::boundary::DecodesKind,
 {
-    let built = engine.written().built();
-    let records = crate::engine::SourceRecords::new(engine, &built, admit_entry::<G>);
+    let built = engine.built();
+    let records = crate::engine::SourceRecords::new(engine, built, admit_entry::<G>);
     let read = crate::engine::ReadSources::over(&records);
-    f(&ArenaSources { grammar: engine.grammar(), trees, records: &read, built: &built, store: engine.written() })
+    f(&ArenaSources { grammar: engine.grammar(), trees, records: &read, built, store: engine.written() })
 }
 
 /// `f` over the table a call renders through: the live `trees`; without the

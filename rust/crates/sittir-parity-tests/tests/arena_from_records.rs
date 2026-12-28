@@ -217,8 +217,8 @@ fn children_follow_the_tree<G: RecordGrammar + Copy, N: HydrateNode + RecordCell
         let tree = parsed(grammar, options(), &source);
         let mut engine = shaped_engine(grammar, options());
         let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: {refusal}"))) else { continue };
-        let built = engine.written().built();
-        let records = sittir_parity_tests::records_of(&engine, &built, read, root).expect("a tree over the records");
+        let built = engine.built();
+        let records = sittir_parity_tests::records_of(&engine, built, read, root).expect("a tree over the records");
         let (mut ours, mut theirs) = (records.nodes(), tree.nodes());
         let mut pending = vec![(NodeIndex::ROOT, NodeIndex::ROOT)];
         while let Some((run, row)) = pending.pop() {
@@ -348,7 +348,7 @@ fn a_built_node_s_written_gap_members_render_from_its_record_as_natively() {
         rebuilt_layout(layout);
         layout.as_mut().expect("a read node names itself").trivia = trivia;
         let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
-        let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
+        let mut over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
         (over.render(&node, &options), native)
     };
     let written = sittir_core::trivia::NodeTrivia { leading: Some(entries(&[TriviaNode::Blankline, TriviaNode::Space, TriviaNode::Space, TriviaNode::Newline])), trailing: Some(entries(&[TriviaNode::Space])), ..Default::default() };
@@ -388,7 +388,7 @@ fn a_built_node_s_written_sides_units_and_slots_render_from_its_record_as_native
         written(layout);
         edit(layout);
         let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
-        let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
+        let mut over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
         let record = over.render(&node, &options);
         assert_eq!(record, native, "{kind}");
         assert!(record.contains("// node") && record.contains(expected), "{kind}: {record:?}");
@@ -412,22 +412,21 @@ fn a_built_empty_node_s_inner_side_is_kept_as_its_record_s_inner_row() {
     rebuilt_layout(layout);
     layout.as_mut().expect("a read node names itself").trivia = Some(sittir_core::trivia::NodeTrivia { inner: Some(line_comment("// inside")), ..Default::default() });
     let native = rendered_text(sittir_rust::render::render_node_parts(SlotValue::Node(node.clone()), &RenderContext::new(&options, &tree.seating())).expect("a native render").1);
-    let over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
+    let mut over = OverRead::of::<AnyNode>(sittir_rust::RustGrammar, &options, &tree);
     let at = {
         let mut link = |coord: &sittir_core::slot::NodeCoordinate| over.records.get(&coord.index).map(|&at| Linked::Record(at)).ok_or(sittir_core::arena::ArenaError::Unwritable("a child with no record"));
-        let store = over.engine.written();
-        let mut built = over.engine.written().built_mut();
-        let word = node.write_cell(&mut RecordSink::built(&mut built, store, &mut link)).expect("a built record");
+        let (built, store) = over.engine.writing();
+        let word = node.write_cell(&mut RecordSink::built(built, store, &mut link)).expect("a built record");
         match Cell::decode(word, &*built) {
             Ok(Cell::Child { at, .. }) => at,
             other => panic!("a built root: {other:?}"),
         }
     };
     {
-        let built = over.engine.written().built();
-        let rows = sittir_core::arena::RowFields::of_record(&*built, at).expect("its rows").2.expect("a side record of rows");
+        let built = over.engine.built();
+        let rows = sittir_core::arena::RowFields::of_record(built, at).expect("its rows").2.expect("a side record of rows");
         assert!(rows.inner.is_some() && rows.sites.is_empty(), "the record's own inner row keeps the comment, at no site: {rows:?}");
-        assert_eq!(over.engine.written().side(Place::record(at), TriviaSide::Inner, &*built).expect("a side").map(|entries| entries.len()), Some(line_comment("// inside").len()), "the record's inner side reads as its inner row");
+        assert_eq!(over.engine.written().side(Place::record(at), TriviaSide::Inner, built).expect("a side").map(|entries| entries.len()), Some(line_comment("// inside").len()), "the record's inner side reads as its inner row");
     }
     assert_eq!(over.render_at(at, sittir_core::slot::ChangedEdges::default(), &options, false).expect("a record render"), native);
     assert!(native.contains("// inside"), "{native:?}");

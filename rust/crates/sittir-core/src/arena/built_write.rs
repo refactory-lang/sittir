@@ -441,7 +441,7 @@ impl<'a> BuiltWriter<'a> {
         let at = if own || len > CHUNK_WORDS {
             self.chunks.refuse_native_open()?;
             let made = self.chunks.alloc_own_words(len)?;
-            // SAFETY: the writer holds the store's mutable borrow, so no
+            // SAFETY: the writer holds the arena's mutable borrow, so no
             // slice of the chunk is live, and a native call runs no
             // JavaScript.
             unsafe { made.mem.slice_mut() }.copy_from_slice(words);

@@ -2541,6 +2541,26 @@ impl<G: EngineGrammar, B: Backing<G>> SourceTable for Seating<'_, G, B> {
 
 // ─── Engine ──────────────────────────────────────────────────────────────────
 
+/// The arena an engine's reads and builders write, and the buffers JavaScript
+/// reads its chunks through: whatever frees a chunk detaches its buffers in
+/// the same call. The engine alone owns both.
+pub struct BuiltArena {
+    #[cfg(feature = "arena")]
+    pub(crate) chunks: crate::arena::ArenaChunks,
+    #[cfg(all(feature = "arena", feature = "napi-bindings"))]
+    pub(crate) buffers: crate::napi_engine::Buffers,
+}
+
+impl BuiltArena {
+    /// Marks the arena as one whose builder chunks JavaScript opens
+    /// (`ArenaChunks::open_builder_chunks_in_javascript`), as the addon does
+    /// for each engine it constructs.
+    pub fn open_builder_chunks_in_javascript(&mut self) {
+        #[cfg(feature = "arena")]
+        self.chunks.open_builder_chunks_in_javascript();
+    }
+}
+
 /// Stateless native engine — parser + grammar config + render options.
 ///
 /// The engine owns the parser (which is mutable for `parse` calls) and its
@@ -2552,8 +2572,9 @@ pub struct Engine<G: EngineGrammar> {
     /// The render options: resolved at construction, replaced by
     /// `set_options`; a render call may resolve another table over them.
     options: ResolvedOptions,
-    /// The built arena and the sides its records hold.
+    /// How the sides of the arena's records are kept.
     written: TriviaStore<G::Trivia>,
+    arena: BuiltArena,
     /// The room each read's hydration reuses from the reads before it.
     #[cfg(feature = "arena")]
     room: crate::arena::HydrationRoom,
@@ -2568,8 +2589,8 @@ impl<G: EngineGrammar> Engine<G> {
         Self::with_store(grammar, options, written)
     }
 
-    /// An engine whose store of sides, and the built arena it holds, is
-    /// `written`.
+    /// An engine whose arena keeps the sides of its records as `written`
+    /// does.
     ///
     /// # Errors
     ///
@@ -2581,6 +2602,10 @@ impl<G: EngineGrammar> Engine<G> {
             grammar,
             parser,
             options,
+            #[cfg(feature = "arena")]
+            arena: BuiltArena { chunks: crate::arena::ArenaChunks::new(written.shape()), #[cfg(feature = "napi-bindings")] buffers: crate::napi_engine::Buffers::default() },
+            #[cfg(not(feature = "arena"))]
+            arena: BuiltArena {},
             written,
             #[cfg(feature = "arena")]
             room: crate::arena::HydrationRoom::default(),
@@ -2603,9 +2628,33 @@ impl<G: EngineGrammar> Engine<G> {
         self.grammar
     }
 
-    /// The built arena and the sides its records hold.
+    /// How the sides of the arena's records are kept.
     pub fn written(&self) -> &TriviaStore<G::Trivia> {
         &self.written
+    }
+
+    /// The arena the engine's reads and builders write, to change.
+    pub fn arena_mut(&mut self) -> &mut BuiltArena {
+        &mut self.arena
+    }
+
+    /// The chunks of the engine's arena.
+    #[cfg(feature = "arena")]
+    pub fn built(&self) -> &crate::arena::ArenaChunks {
+        &self.arena.chunks
+    }
+
+    /// The chunks of the engine's arena, to add to or release.
+    #[cfg(feature = "arena")]
+    pub fn built_mut(&mut self) -> &mut crate::arena::ArenaChunks {
+        &mut self.arena.chunks
+    }
+
+    /// The chunks of the engine's arena to write a record into, and how the
+    /// sides of its records are kept.
+    #[cfg(feature = "arena")]
+    pub fn writing(&mut self) -> (&mut crate::arena::ArenaChunks, &TriviaStore<G::Trivia>) {
+        (&mut self.arena.chunks, &self.written)
     }
 
     pub fn render_module_hash(&self) -> &'static str {
@@ -2662,10 +2711,10 @@ impl<G: EngineGrammar> Engine<G> {
     /// the blank-line kind it set it apart with comes last. Each side is
     /// written through the read's `writer`, before the read finishes
     /// (`TriviaStore::write_read_sides`).
-    fn place_extras(&self, writer: &mut crate::arena::ParsedWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
+    fn place_extras(grammar: G, options: &ResolvedOptions, written: &TriviaStore<G::Trivia>, writer: &mut crate::arena::ParsedWriter<'_>, placed: Vec<crate::arena::Placed>, apart: Vec<(crate::arena::NodeSite, crate::layout_kinds::LayoutKinds)>) -> Result<(), crate::arena::ArenaError> {
         use crate::layout_kinds::LayoutKinds;
         use crate::trivia_store::CompactEntry;
-        let gaps = self.grammar.whitespace().0;
+        let gaps = grammar.whitespace().0;
         let member = |gap| gaps.gap_kind(gap).map(|kind| CompactEntry::Layout { kind });
         let mut met: Vec<((crate::arena::NodeSite, TriviaSide), Result<crate::arena::Placed, LayoutKinds>)> = Vec::with_capacity(placed.len() + apart.len());
         met.extend(apart.into_iter().map(|(site, kind)| ((site, TriviaSide::Trailing), Err(kind))));
@@ -2679,14 +2728,14 @@ impl<G: EngineGrammar> Engine<G> {
                 (crate::arena::NodeSite::Record(at), TriviaSide::Trailing) => Some(crate::arena::cell::HeaderLayout::of(crate::arena::ArenaRead::word(&*writer, at)?)?.trailing).filter(|kind| [LayoutKinds::BLANKLINE, LayoutKinds::DOUBLE_BLANKLINE].contains(kind)),
                 _ => None,
             };
-            let extras = run.iter().filter_map(|&(_, met)| met.ok()).map(|extra| (CompactEntry::Record { kind: extra.kind, at: extra.extra }, (extra.before, crate::trivia_table::beyond_own_break(extra.after, self.options.ends_line(extra.kind)))));
+            let extras = run.iter().filter_map(|&(_, met)| met.ok()).map(|extra| (CompactEntry::Record { kind: extra.kind, at: extra.extra }, (extra.before, crate::trivia_table::beyond_own_break(extra.after, options.ends_line(extra.kind)))));
             crate::trivia_table::with_line_breaks(side, extras, member, &mut kept);
             if let Some(kind) = header_apart.or_else(|| run.iter().find_map(|(_, met)| met.err())) {
                 kept.extend(member(kind));
             }
             sides.push((site, side, kept));
         }
-        self.written.write_read_sides(writer, sides)
+        written.write_read_sides(writer, sides)
     }
 
     #[cfg(feature = "arena")]
@@ -2727,9 +2776,9 @@ impl<G: EngineGrammar> Engine<G> {
         let errors = error_regions(&mut TreeNodes::new(&tree, source.as_bytes(), &work));
         let missing = missing_in(&errors);
         let grammar = self.grammar;
-        let mut built = self.written.built_mut();
+        let built = &mut self.arena.chunks;
         let entry = built.intern(source).map_err(|refusal| refusal.to_string())?;
-        let mut writer = crate::arena::ParsedWriter::new(&mut built);
+        let mut writer = crate::arena::ParsedWriter::new(built);
         let read = match writer.open_read(entry) {
             Ok(read) => read,
             Err(refusal) => return Err(Self::given_back(refusal.to_string(), writer.abandon(entry))),
@@ -2755,7 +2804,7 @@ impl<G: EngineGrammar> Engine<G> {
             if let Some(kept) = kept {
                 kept.extend_from_slice(&placed);
             }
-            if let Err(refusal) = self.place_extras(&mut writer, placed, apart) {
+            if let Err(refusal) = Self::place_extras(grammar, &self.options, &self.written, &mut writer, placed, apart) {
                 return Err(Self::given_back(refusal.to_string(), writer.abandon(entry)));
             }
             writer.finish(entry, root).map_err(|refusal| refusal.to_string())?;

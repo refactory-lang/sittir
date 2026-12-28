@@ -38,13 +38,13 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
         let mut engine = Engine::new(grammar, options()).expect("an engine");
         let Some((read, root)) = sittir_parity_tests::rooted(&engine.parse_records::<N>(&source).unwrap_or_else(|refusal| panic!("{name} {source:?}: a read: {refusal}"))) else { continue };
         let leaves: Vec<(NodeCoordinate, Address, KindId)> = {
-            let built = engine.written().built();
-            sittir_parity_tests::records_under(&*built, root, N::shape)
+            let built = engine.built();
+            sittir_parity_tests::records_under(built, root, N::shape)
                 .into_iter()
-                .flat_map(|holder| cells_of::<N>(&*built, holder).into_iter().map(move |(word, item, cell)| (holder, word, item, cell)))
+                .flat_map(|holder| cells_of::<N>(built, holder).into_iter().map(move |(word, item, cell)| (holder, word, item, cell)))
                 .filter_map(|(holder, word, item, cell)| match cell {
                     Cell::Leaf { kind, text, .. } => {
-                        let span = sittir_parity_tests::leaf_stood(&*built, read, text);
+                        let span = sittir_parity_tests::leaf_stood(built, read, text);
                         let name = NodeId::leaf(holder.0, word, item);
                         Some((NodeCoordinate { kind: Some(kind), ..NodeCoordinate::new(TreeId(0), NodeIndex(0), NodeIndex(0), span) }.named(Some(name)), text, kind))
                     }
@@ -52,8 +52,7 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
                 })
                 .collect()
         };
-        let store = engine.written();
-        let mut chunks = engine.written().built_mut();
+        let (chunks, store) = engine.writing();
         for (coordinate, own_text, held_kind) in leaves {
             let leaf = coordinate.name().expect("a name");
             let sides = store.sides(Place::Node(leaf), &*chunks).expect("the leaf's sides").unwrap_or_default();
@@ -61,12 +60,12 @@ fn placed_leaves<G: RecordGrammar + EngineGrammar + Copy, N: HydrateNode + Recor
             let kind = header_of(chunks.words(Address(leaf.address()), 1).expect("a header")[0]).0;
             let value = SlotValue::<N>::Coord(coordinate.clone());
             let mut unlinked = |_: &NodeCoordinate| Err(ArenaError::Unwritable("a node no link names"));
-            let record = write_record(&mut RecordSink::built(&mut chunks, store, &mut unlinked), kind, 3, None, |_, item| Some((2, item)), |sink, words, _| {
+            let record = write_record(&mut RecordSink::built(chunks, store, &mut unlinked), kind, 3, None, |_, item| Some((2, item)), |sink, words, _| {
                 words[2] = write_slot(sink, &value, "_placed")?.0;
                 Ok(())
             })
             .expect("a built record placing the leaf");
-            let arena: &ArenaChunks = &chunks;
+            let arena: &ArenaChunks = chunks;
             let Cell::Child { at, .. } = Cell::decode(record, arena).expect("a cell") else { panic!("a built record") };
             let wrote = (coordinate.kind.expect("a kind"), coordinate.span, leaf);
             placed += 1;

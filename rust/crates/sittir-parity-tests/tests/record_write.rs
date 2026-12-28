@@ -10,7 +10,7 @@ use sittir_parity_tests::{load_fixtures, ParityFixture};
 
 /// The entries reads wrote in `engine`'s arena.
 fn written<G: EngineGrammar>(engine: &Engine<G>) -> usize {
-    let built = engine.written().built();
+    let built = engine.built();
     (1..MAX_CHUNKS)
         .filter(|&n| built.parsed_chunk(n))
         .filter_map(|n| Some((n, u32::try_from(built.chunk(n)?.len()).ok()?)))

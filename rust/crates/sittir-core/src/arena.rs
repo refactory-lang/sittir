@@ -1098,8 +1098,8 @@ impl ArenaRead for ArenaChunks {
 
     fn chunk(&self, n: u32) -> Option<&[u32]> {
         match self.chunks.get(n as usize)? {
-            // SAFETY: the store's shared borrow is held for the slice's life;
-            // native code writes a built chunk only through the store's
+            // SAFETY: the arena's shared borrow is held for the slice's life;
+            // native code writes a built chunk only through the arena's
             // mutable borrow (`BuiltWriter`), and a native call runs no
             // JavaScript.
             Some(ArenaChunk::Words { mem, .. }) => Some(unsafe { mem.slice() }),
