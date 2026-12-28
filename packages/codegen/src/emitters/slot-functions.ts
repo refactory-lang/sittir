@@ -3,7 +3,7 @@ import { textCheckAccepts, type TextKindCheck } from '@sittir/model/from';
 import type { NodeMap } from '../compiler/types.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
 import type { KindRefInput } from './inputs/guards.ts';
-import type { CoerceHelper, CoerceHelperItem, CoerceItem, CoercerCall, FixedText, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, ListCall, ListTestInput, NumberFunctionInput, PatternText, RefusedText, ScalarResult, SlotFunctionInput, SpellingPattern, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from './inputs/coerce.ts';
+import type { CoerceHelper, CoerceHelperItem, CoerceItem, CoercerCall, FixedText, ItemFunctionInput, LeadFunctionInput, LexedFunctionInput, ListCall, ListTestInput, NumberFunctionInput, PatternText, RefusedText, ScalarResult, SlotFunctionInput, SpellingPattern, StoredSlot, TaggedCall, TaggedFunctionInput, TaggedResult, TextResult } from './inputs/coerce.ts';
 import { AssembledList, hasOptionalElements, isFoldedCopy, isMultiple, isNamelessCopy, storageNodeOf, type AssembledNonterminal } from '../compiler/model/node-map.ts';
 import { arrayKindAt, armsOf, heldContentSlot, kindsTakenAlone, kindsTakenAsItem, kindsTakenByDefault, nodePlacementsAt, slotResolverKinds, type ResolvedArms } from '../compiler/model/from.ts';
 import { bareTextTables, keywordAliasContent, listViewTarget, rankedTextChecks } from '../compiler/model/bare-text.ts';
@@ -18,6 +18,8 @@ import { numericLeafFacts } from './interior.ts';
 import { takenKeywordEntries, wordMakerOf, wordSiteOf } from './factories.ts';
 import { emptyArrayIsAbsent, fixedTextEntryOf, isWrapChildrenKind, kindEnumSpelledEntries, kindEnumTextEntries, scalarLeafKinds, shadowedTextIdPairs, slotStoredIds, storedIdsOf } from './shared.ts';
 import { placerAt } from './place.ts';
+import { storedElementType } from './types.ts';
+import { printTypeExpression } from './type-expression.ts';
 import { asciiJson } from '../util/generated-source.ts';
 import { quoteKey } from '../util/identifier-shape.ts';
 import { escapeRegexLiteral } from '../util/word-matcher.ts';
@@ -32,6 +34,8 @@ interface TextRule {
 const REFUSED: RefusedText = { result: 'refused' };
 
 const inFront = (kind: string): string => kind.replace(/^_+/, '').replace(/[^\w]/g, '_');
+
+export const storedSlotOf = (slot: AssembledNonterminal, owner: string): StoredSlot => ({ owner, key: slot.storageKey, many: isMultiple(slot) });
 
 export class SlotFunctions {
 	readonly #ctx: InnerSideCtx;
@@ -48,6 +52,7 @@ export class SlotFunctions {
 	readonly #booleanIds: readonly number[];
 	readonly #booleans: readonly [whenTrue: KindRefInput, whenFalse: KindRefInput] | undefined;
 	readonly #slots = new Map<string, SlotFunctionInput>();
+	readonly #stated = new Map<string, string>();
 	readonly #tagged = new Map<string, TaggedFunctionInput>();
 	readonly #items = new Map<string, ItemFunctionInput>();
 	readonly #listTests = new Map<string, ListTestInput>();
@@ -117,7 +122,7 @@ export class SlotFunctions {
 		return this.#withoutCoercer;
 	}
 
-	slot(slot: AssembledNonterminal, wrapsLone = false): SlotFunctionInput {
+	slot(slot: AssembledNonterminal, owner?: string, wrapsLone = false): SlotFunctionInput {
 		const { nodeMap } = this.#ctx;
 		const storage = resolveFieldStorageInfo(slot, nodeMap);
 		const enumerated = storage.kind === 'kindEnum' || storage.kind === 'mixedEnum' ? storage : undefined;
@@ -142,7 +147,7 @@ export class SlotFunctions {
 		const number: ScalarResult = branch !== undefined || this.#numbers.length === 0 ? elsewhere : this.#numbers.some(([kind]) => taken.has(kind)) ? 'literal' : 'refused';
 		const boolean: ScalarResult = branch !== undefined || this.#booleans === undefined ? elsewhere : this.#booleanIds.some((id) => ids.includes(id)) ? 'kindId' : 'refused';
 		const { fixed, patterns, text } = this.#textsOf(slot, arms, { spelled, refusedMembers, words, enumOnly });
-		return this.#shared(slot, {
+		return this.#shared(slot, owner, {
 			absent: enumerated === undefined || (isMultiple(slot) && hasOptionalElements(slot)) ? 'given' : 'undefined',
 			emptyIsAbsent: emptyArrayIsAbsent(slot, this.#ctx, this.#kindEntries),
 			nodes: !enumOnly,
@@ -178,8 +183,8 @@ export class SlotFunctions {
 		return shared.name;
 	}
 
-	element(list: string, wrapper: string | undefined, slot: AssembledNonterminal, resolves: boolean): string | undefined {
-		const held = resolves ? this.slot(slot).name : undefined;
+	element(list: string, wrapper: string | undefined, slot: AssembledNonterminal, resolves: boolean, fills: StoredSlot): string | undefined {
+		const held = resolves ? this.slot(slot, wrapper === undefined ? fills.owner : this.#nodeMap.nodes.get(wrapper)!.typeName).name : undefined;
 		if (wrapper === undefined || !this.#hasCoercer(wrapper)) return held;
 		const input = {
 			kind: 'itemFunction' as const,
@@ -189,7 +194,7 @@ export class SlotFunctions {
 			...(held === undefined ? {} : { slot: held })
 		};
 		const sharing = asciiJson(input);
-		const shared = this.#items.get(sharing) ?? { ...input, name: this.#name(`_item_${inFront(list)}`) };
+		const shared = this.#items.get(sharing) ?? { ...input, fills, name: this.#name(`_item_${inFront(list)}`) };
 		this.#items.set(sharing, shared);
 		return shared.name;
 	}
@@ -231,6 +236,7 @@ export class SlotFunctions {
 				'TSKindId',
 				'isNodeValue',
 				'describeValue',
+				...(functions.some((item) => (item.kind === 'slotFunction' || item.kind === 'itemFunction') && item.fills !== undefined) ? ['Admit', 'T'] : []),
 				...(verifies ? ['currentHandle'] : []),
 				...(refusingReads.length > 0 ? ['isWrapperConfig'] : []),
 				...(refusesKeys ? ['configFieldOr'] : []),
@@ -297,7 +303,7 @@ export class SlotFunctions {
 		return name;
 	}
 
-	#shared(slot: AssembledNonterminal, input: Omit<SlotFunctionInput, 'kind' | 'name'>): SlotFunctionInput {
+	#shared(slot: AssembledNonterminal, owner: string | undefined, input: Omit<SlotFunctionInput, 'kind' | 'name' | 'fills'>): SlotFunctionInput {
 		const key = asciiJson(input);
 		const held = this.#slots.get(key);
 		if (held !== undefined) return held;
@@ -305,9 +311,18 @@ export class SlotFunctions {
 		const node = kind === undefined ? undefined : this.#nodeMap.nodes.get(kind);
 		const named = node !== undefined && !isNamelessCopy(node);
 		const numbered = [...this.#slots.values()].filter(({ name }) => /^_resolve\d+$/.test(name)).length;
-		const result: SlotFunctionInput = { kind: 'slotFunction', name: this.#name(named ? `_resolve_${inFront(this.#sourceOf(kind!))}` : `_resolve${numbered}`), ...input };
+		const result: SlotFunctionInput = { kind: 'slotFunction', name: this.#name(named ? `_resolve_${inFront(this.#sourceOf(kind!))}` : `_resolve${numbered}`), ...(owner === undefined ? {} : { fills: storedSlotOf(slot, owner) }), ...input };
 		this.#slots.set(key, result);
+		this.#stated.set(result.name, this.storedText(slot));
 		return result;
+	}
+
+	states(name: string, slot: AssembledNonterminal): boolean {
+		return this.#stated.get(name) === this.storedText(slot);
+	}
+
+	storedText(slot: AssembledNonterminal): string {
+		return printTypeExpression(storedElementType(slot, this.#nodeMap, this.#kindEntries));
 	}
 
 	#sourceOf(kind: string): string {

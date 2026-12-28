@@ -159,7 +159,7 @@ describe.each(storages)("a callback's builders, in %s storage", (nodeStorage) =>
 
 	it("are refused by the engine's own builders, setters, render and query", () => {
 		const { build } = draftOf(engine);
-		const word = build.identifier('x');
+		const word: ReturnType<typeof engine.build.identifier> = build.identifier('x');
 		const parameter = build.parameter({ name: 'a', type: 'A' });
 		const ordinary = engine.build.parameter({ name: 'n', type: 'N' });
 		expect(() => engine.build.parameter({ name: word, type: 'T' })).toThrow(OUTSIDE);

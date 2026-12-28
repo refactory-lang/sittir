@@ -6,6 +6,7 @@ import { TSKindId } from '../kinds.js';
 import { Delimiter } from '@sittir/common/utils';
 import type {
 	AnyUntypedNode,
+	Admit,
 	RefusedWordsAt,
 	ShadowedTextsAt,
 	NumberBeside,
@@ -80,6 +81,12 @@ function _only(items: readonly unknown[]): unknown {
 	return items.length === 1 && isNodeValue(items[0]) ? items[0] : items;
 }
 
+function _each<Item>(
+	v: unknown,
+	one: (item: unknown, where: string) => Item,
+	where: string,
+	takesList?: (kind: unknown) => boolean
+): readonly Item[];
 function _each(
 	v: unknown,
 	one: (item: unknown, where: string) => any,
@@ -455,6 +462,7 @@ function _takesList25(kind: unknown): boolean {
 	return false;
 }
 
+function _resolve_hash_bang_line(v: unknown, where: string): Admit<NonNullable<T.Program['_shebang']>>;
 function _resolve_hash_bang_line(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -477,6 +485,7 @@ function _resolve_hash_bang_line(v: unknown, where: string): any {
 	return _refuse(v, where, 'hash_bang_line');
 }
 
+function _resolve_statement(v: unknown, where: string): Admit<NonNullable<T.Program['_statements']>[number]>;
 function _resolve_statement(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -543,6 +552,7 @@ function _resolve_statement(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement');
 }
 
+function _resolve0(v: unknown, where: string): Admit<NonNullable<T.HashBangLine['_content']>>;
 function _resolve0(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -553,6 +563,7 @@ function _resolve0(v: unknown, where: string): any {
 	return _refuse(v, where, 'text');
 }
 
+function _resolve1(v: unknown, where: string): Admit<NonNullable<T.NamespaceExport['_module_export_name']>>;
 function _resolve1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -584,6 +595,10 @@ function _resolve1(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, string');
 }
 
+function _resolve_export_specifiers(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ExportClause['_export_specifiers']>>;
 function _resolve_export_specifiers(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -614,6 +629,7 @@ function _resolve_export_specifiers(v: unknown, where: string): any {
 	return _refuse(v, where, 'export_specifiers');
 }
 
+function _resolve2(v: unknown, where: string): Admit<NonNullable<T.ImportStatement['_module_specifier']>>;
 function _resolve2(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -635,6 +651,7 @@ function _resolve2(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_statement_clause, string');
 }
 
+function _resolve_import_attribute(v: unknown, where: string): Admit<NonNullable<T.ImportStatement['_attributes']>>;
 function _resolve_import_attribute(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -657,6 +674,7 @@ function _resolve_import_attribute(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_attribute');
 }
 
+function _resolve3(v: unknown, where: string): Admit<NonNullable<T.ImportClause['_content']>>;
 function _resolve3(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -678,6 +696,7 @@ function _resolve3(v: unknown, where: string): any {
 	return _refuse(v, where, 'namespace_import, named_imports, import_clause_default_import');
 }
 
+function _resolve_identifier(v: unknown, where: string): Admit<NonNullable<T.NamespaceImport['_name']>>;
 function _resolve_identifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -695,6 +714,10 @@ function _resolve_identifier(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier');
 }
 
+function _resolve_import_specifiers(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.NamedImports['_import_specifiers']>>;
 function _resolve_import_specifiers(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -720,6 +743,7 @@ function _resolve_import_specifiers(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_specifiers');
 }
 
+function _resolve4(v: unknown, where: string): Admit<NonNullable<T.ImportAttribute['_operator']>>;
 function _resolve4(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -737,6 +761,10 @@ function _resolve4(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "with", "assert"');
 }
 
+function _resolve_import_attribute_elements(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ImportAttribute['_elements']>>;
 function _resolve_import_attribute_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -765,6 +793,7 @@ function _resolve_import_attribute_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_attribute_elements');
 }
 
+function _resolve5(v: unknown, where: string): Admit<NonNullable<T.ExpressionStatement['_expression']>>;
 function _resolve5(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -827,6 +856,10 @@ function _resolve5(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression, sequence_expression');
 }
 
+function _resolve_variable_declarator(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.VariableDeclaration['_declarators']>[number]>;
 function _resolve_variable_declarator(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placeVariableDeclarator(v);
@@ -845,6 +878,7 @@ function _resolve_variable_declarator(v: unknown, where: string): any {
 	return _refuse(v, where, 'variable_declarator');
 }
 
+function _resolve6(v: unknown, where: string): Admit<NonNullable<T.LexicalDeclaration['_kind']>>;
 function _resolve6(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -862,6 +896,7 @@ function _resolve6(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "let", "const"');
 }
 
+function _resolve7(v: unknown, where: string): Admit<NonNullable<T.ElseClause['_body']>>;
 function _resolve7(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -928,6 +963,7 @@ function _resolve7(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement');
 }
 
+function _resolve_parenthesized_expression(v: unknown, where: string): Admit<NonNullable<T.IfStatement['_condition']>>;
 function _resolve_parenthesized_expression(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -964,6 +1000,7 @@ function _resolve_parenthesized_expression(v: unknown, where: string): any {
 	return _refuse(v, where, 'parenthesized_expression');
 }
 
+function _resolve8(v: unknown, where: string): Admit<NonNullable<T.IfStatement['_consequence']>>;
 function _resolve8(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1027,6 +1064,7 @@ function _resolve8(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement');
 }
 
+function _resolve_else_clause(v: unknown, where: string): Admit<NonNullable<T.IfStatement['_alternative']>>;
 function _resolve_else_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1065,6 +1103,7 @@ function _resolve_else_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'else_clause');
 }
 
+function _resolve_switch_body(v: unknown, where: string): Admit<NonNullable<T.SwitchStatement['_body']>>;
 function _resolve_switch_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1090,6 +1129,7 @@ function _resolve_switch_body(v: unknown, where: string): any {
 	return _refuse(v, where, 'switch_body');
 }
 
+function _resolve9(v: unknown, where: string): Admit<NonNullable<T.ForStatement['_initializer']>>;
 function _resolve9(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1155,6 +1195,7 @@ function _resolve9(v: unknown, where: string): any {
 	return _refuse(v, where, '_for_initializer, expression, sequence_expression, empty_statement');
 }
 
+function _resolve10(v: unknown, where: string): Admit<NonNullable<T.ForStatement['_condition']>>;
 function _resolve10(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1220,6 +1261,7 @@ function _resolve10(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression, sequence_expression, empty_statement');
 }
 
+function _resolve11(v: unknown, where: string): Admit<NonNullable<T.ForInStatement['_target']>>;
 function _resolve11(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place11(v);
@@ -1249,6 +1291,7 @@ function _resolve11(v: unknown, where: string): any {
 	return _refuse(v, where, '_lhs_expression, parenthesized_expression, for_declaration');
 }
 
+function _resolve12(v: unknown, where: string): Admit<NonNullable<T.ForInStatement['_operator']>>;
 function _resolve12(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -1266,6 +1309,7 @@ function _resolve12(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "in", "of"');
 }
 
+function _resolve_statement_block(v: unknown, where: string): Admit<NonNullable<T.TryStatement['_body']>>;
 function _resolve_statement_block(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1303,6 +1347,7 @@ function _resolve_statement_block(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement_block');
 }
 
+function _resolve_catch_clause(v: unknown, where: string): Admit<NonNullable<T.TryStatement['_handlers']>>;
 function _resolve_catch_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1325,6 +1370,7 @@ function _resolve_catch_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'catch_clause');
 }
 
+function _resolve_finally_clause(v: unknown, where: string): Admit<NonNullable<T.TryStatement['_finalizer']>>;
 function _resolve_finally_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1363,6 +1409,7 @@ function _resolve_finally_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'finally_clause');
 }
 
+function _resolve13(v: unknown, where: string): Admit<NonNullable<T.LabeledStatement['_body']>>;
 function _resolve13(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -1429,6 +1476,7 @@ function _resolve13(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement');
 }
 
+function _resolve14(v: unknown, where: string): Admit<NonNullable<T.SwitchBody['_cases']>[number]>;
 function _resolve14(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1444,6 +1492,7 @@ function _resolve14(v: unknown, where: string): any {
 	return _refuse(v, where, 'switch_case, switch_default');
 }
 
+function _resolve15(v: unknown, where: string): Admit<NonNullable<T.SwitchCase['_statements']>[number]>;
 function _resolve15(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -1510,6 +1559,10 @@ function _resolve15(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement');
 }
 
+function _resolve_catch_clause_group(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.CatchClause['_catch_clause_group']>>;
 function _resolve_catch_clause_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1532,6 +1585,7 @@ function _resolve_catch_clause_group(v: unknown, where: string): any {
 	return _refuse(v, where, 'catch_clause_group');
 }
 
+function _resolve16(v: unknown, where: string): Admit<NonNullable<T.YieldExpression['_expression']>>;
 function _resolve16(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1594,6 +1648,7 @@ function _resolve16(v: unknown, where: string): any {
 	return _refuse(v, where, 'yield_expression_delegate, expression');
 }
 
+function _resolve_object_properties(v: unknown, where: string): Admit<NonNullable<T.Object['_properties']>>;
 function _resolve_object_properties(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1619,6 +1674,10 @@ function _resolve_object_properties(v: unknown, where: string): any {
 	return _refuse(v, where, 'object_properties');
 }
 
+function _resolve_object_pattern_properties(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ObjectPattern['_properties']>>;
 function _resolve_object_pattern_properties(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1644,6 +1703,7 @@ function _resolve_object_pattern_properties(v: unknown, where: string): any {
 	return _refuse(v, where, 'object_pattern_properties');
 }
 
+function _resolve_pattern(v: unknown, where: string): Admit<NonNullable<T.AssignmentPattern['_name']>>;
 function _resolve_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placePattern(v);
@@ -1673,6 +1733,7 @@ function _resolve_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, 'pattern');
 }
 
+function _resolve_expression(v: unknown, where: string): Admit<NonNullable<T.AssignmentPattern['_default']>>;
 function _resolve_expression(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -1735,6 +1796,7 @@ function _resolve_expression(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression');
 }
 
+function _resolve17(v: unknown, where: string): Admit<NonNullable<T.ObjectAssignmentPattern['_name']>>;
 function _resolve17(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place18(v);
@@ -1753,6 +1815,7 @@ function _resolve17(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, object_pattern, array_pattern');
 }
 
+function _resolve18(v: unknown, where: string): Admit<NonNullable<T.Array['_elements']>[number]>;
 function _resolve18(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -1815,6 +1878,7 @@ function _resolve18(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression, spread_element');
 }
 
+function _resolve19(v: unknown, where: string): Admit<NonNullable<T.ArrayPattern['_elements']>[number]>;
 function _resolve19(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place19(v);
@@ -1844,6 +1908,7 @@ function _resolve19(v: unknown, where: string): any {
 	return _refuse(v, where, 'pattern, assignment_pattern');
 }
 
+function _resolve_decorator(v: unknown, where: string): Admit<NonNullable<T.Class['_attributes']>[number]>;
 function _resolve_decorator(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1880,6 +1945,7 @@ function _resolve_decorator(v: unknown, where: string): any {
 	return _refuse(v, where, 'decorator');
 }
 
+function _resolve_type_parameters(v: unknown, where: string): Admit<NonNullable<T.Class['_type_parameters']>>;
 function _resolve_type_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1906,6 +1972,7 @@ function _resolve_type_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameters');
 }
 
+function _resolve_class_heritage(v: unknown, where: string): Admit<NonNullable<T.Class['_heritage']>>;
 function _resolve_class_heritage(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1931,6 +1998,7 @@ function _resolve_class_heritage(v: unknown, where: string): any {
 	return _refuse(v, where, 'class_heritage');
 }
 
+function _resolve_class_body(v: unknown, where: string): Admit<NonNullable<T.Class['_body']>>;
 function _resolve_class_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -1961,6 +2029,7 @@ function _resolve_class_body(v: unknown, where: string): any {
 	return _refuse(v, where, 'class_body');
 }
 
+function _resolve20(v: unknown, where: string): Admit<NonNullable<T.ClassHeritage['_content']>>;
 function _resolve20(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place24(v);
@@ -1976,6 +2045,7 @@ function _resolve20(v: unknown, where: string): any {
 	return _refuse(v, where, 'class_heritage_extends_clause, implements_clause');
 }
 
+function _resolve_formal_parameters(v: unknown, where: string): Admit<NonNullable<T.FunctionExpression['_parameters']>>;
 function _resolve_formal_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2006,6 +2076,7 @@ function _resolve_formal_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'formal_parameters');
 }
 
+function _resolve21(v: unknown, where: string): Admit<NonNullable<T.FunctionExpression['_return_type']>>;
 function _resolve21(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place26(v);
@@ -2047,6 +2118,7 @@ function _resolve21(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_annotation, asserts_annotation, type_predicate_annotation');
 }
 
+function _resolve22(v: unknown, where: string): Admit<NonNullable<T.ArrowFunction['_content']>>;
 function _resolve22(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place27(v);
@@ -2065,6 +2137,7 @@ function _resolve22(v: unknown, where: string): any {
 	return _refuse(v, where, 'arrow_function_parameter, call_signature');
 }
 
+function _resolve23(v: unknown, where: string): Admit<NonNullable<T.ArrowFunction['_body']>>;
 function _resolve23(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2127,6 +2200,7 @@ function _resolve23(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression, statement_block');
 }
 
+function _resolve24(v: unknown, where: string): Admit<NonNullable<T.NewExpression['_callee']>>;
 function _resolve24(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2189,6 +2263,7 @@ function _resolve24(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_expression, new_expression');
 }
 
+function _resolve_type_arguments(v: unknown, where: string): Admit<NonNullable<T.NewExpression['_type_arguments']>>;
 function _resolve_type_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2236,6 +2311,7 @@ function _resolve_type_arguments(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_arguments');
 }
 
+function _resolve_arguments(v: unknown, where: string): Admit<NonNullable<T.NewExpression['_arguments']>>;
 function _resolve_arguments(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2272,6 +2348,7 @@ function _resolve_arguments(v: unknown, where: string): any {
 	return _refuse(v, where, 'arguments');
 }
 
+function _resolve25(v: unknown, where: string): Admit<NonNullable<T.MemberExpression['_object']>>;
 function _resolve25(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2337,6 +2414,7 @@ function _resolve25(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_expression, new_expression, import');
 }
 
+function _resolve26(v: unknown, where: string): Admit<NonNullable<T.MemberExpression['_property']>>;
 function _resolve26(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2358,6 +2436,7 @@ function _resolve26(v: unknown, where: string): any {
 	return _refuse(v, where, 'private_property_identifier, identifier');
 }
 
+function _resolve27(v: unknown, where: string): Admit<NonNullable<T.MemberExpression['_operator']>>;
 function _resolve27(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -2382,6 +2461,7 @@ function _resolve27(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of ".", "?."');
 }
 
+function _resolve28(v: unknown, where: string): Admit<NonNullable<T.LhsExpression['_content']>>;
 function _resolve28(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place30(v);
@@ -2414,6 +2494,7 @@ function _resolve28(v: unknown, where: string): any {
 	);
 }
 
+function _resolve29(v: unknown, where: string): Admit<NonNullable<T.AssignmentExpression['_left']>>;
 function _resolve29(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place31(v);
@@ -2443,6 +2524,7 @@ function _resolve29(v: unknown, where: string): any {
 	return _refuse(v, where, 'parenthesized_expression, _lhs_expression');
 }
 
+function _resolve30(v: unknown, where: string): Admit<NonNullable<T.AugmentedAssignmentExpression['_left']>>;
 function _resolve30(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2465,6 +2547,7 @@ function _resolve30(v: unknown, where: string): any {
 	);
 }
 
+function _resolve31(v: unknown, where: string): Admit<NonNullable<T.AugmentedAssignmentExpression['_operator']>>;
 function _resolve31(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -2512,6 +2595,7 @@ function _resolve31(v: unknown, where: string): any {
 	);
 }
 
+function _resolve32(v: unknown, where: string): Admit<NonNullable<T.UnaryExpression['_operator']>>;
 function _resolve32(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -2539,6 +2623,7 @@ function _resolve32(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "!", "~", "-", "+", "typeof", "void", "delete"');
 }
 
+function _resolve33(v: unknown, where: string): Admit<NonNullable<T.TemplateString['_elements']>[number]>;
 function _resolve33(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place32(v);
@@ -2574,6 +2659,7 @@ function _resolve33(v: unknown, where: string): any {
 	return _refuse(v, where, '_template_chars, escape_sequence, template_substitution');
 }
 
+function _resolve_regex_pattern(v: unknown, where: string): Admit<NonNullable<T.Regex['_pattern']>>;
 function _resolve_regex_pattern(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2591,6 +2677,7 @@ function _resolve_regex_pattern(v: unknown, where: string): any {
 	return _refuse(v, where, 'regex_pattern');
 }
 
+function _resolve_regex_flags(v: unknown, where: string): Admit<NonNullable<T.Regex['_flags']>>;
 function _resolve_regex_flags(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2608,6 +2695,7 @@ function _resolve_regex_flags(v: unknown, where: string): any {
 	return _refuse(v, where, 'regex_flags');
 }
 
+function _resolve34(v: unknown, where: string): Admit<NonNullable<T.Decorator['_expression']>>;
 function _resolve34(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place33(v);
@@ -2643,6 +2731,7 @@ function _resolve34(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, decorator_call_expression, parenthesized_expression');
 }
 
+function _resolve35(v: unknown, where: string): Admit<NonNullable<T.DecoratorCallExpression['_function']>>;
 function _resolve35(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -2662,6 +2751,7 @@ function _resolve35(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier');
 }
 
+function _resolve_arguments1(v: unknown, where: string): Admit<NonNullable<T.DecoratorCallExpression['_arguments']>>;
 function _resolve_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2699,6 +2789,7 @@ function _resolve_arguments1(v: unknown, where: string): any {
 	return _refuse(v, where, 'arguments');
 }
 
+function _resolve_class_body_member(v: unknown, where: string): Admit<NonNullable<T.ClassBody['_members']>[number]>;
 function _resolve_class_body_member(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placeClassBodyMember(v);
@@ -2726,6 +2817,7 @@ function _resolve_class_body_member(v: unknown, where: string): any {
 	return _refuse(v, where, '_class_body_member');
 }
 
+function _resolve36(v: unknown, where: string): Admit<NonNullable<T.FormalParameters['_elements']>>;
 function _resolve36(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2758,6 +2850,7 @@ function _resolve36(v: unknown, where: string): any {
 	return _refuse(v, where, 'formal_parameters_elements, formal_parameters_elements_receiver');
 }
 
+function _resolve37(v: unknown, where: string): Admit<NonNullable<T.Pair['_key']>>;
 function _resolve37(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -2805,6 +2898,7 @@ function _resolve37(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, private_property_identifier, string, number, computed_property_name');
 }
 
+function _resolve38(v: unknown, where: string): Admit<NonNullable<T.NonNullExpression['_expression']>>;
 function _resolve38(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -2867,6 +2961,7 @@ function _resolve38(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_expression, new_expression, instantiation_expression');
 }
 
+function _resolve_type(v: unknown, where: string): Admit<NonNullable<T.TypeAssertion['_type']>>;
 function _resolve_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placeType(v);
@@ -2946,6 +3041,7 @@ function _resolve_type(v: unknown, where: string): any {
 	return _refuse(v, where, 'type');
 }
 
+function _resolve39(v: unknown, where: string): Admit<NonNullable<T.AsExpression['_type']>>;
 function _resolve39(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placeType(v);
@@ -3027,6 +3123,10 @@ function _resolve39(v: unknown, where: string): any {
 	return _refuse(v, where, 'type');
 }
 
+function _resolve_type_arguments1(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.InstantiationExpression['_type_arguments']>>;
 function _resolve_type_arguments1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3073,6 +3173,10 @@ function _resolve_type_arguments1(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_arguments');
 }
 
+function _resolve_extends_clause_single(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ExtendsClause['_types']>[number]>;
 function _resolve_extends_clause_single(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place36(v);
@@ -3106,6 +3210,7 @@ function _resolve_extends_clause_single(v: unknown, where: string): any {
 	return _refuse(v, where, 'extends_clause_single');
 }
 
+function _resolve40(v: unknown, where: string): Admit<NonNullable<T.AmbientDeclaration['_content']>>;
 function _resolve40(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3121,6 +3226,7 @@ function _resolve40(v: unknown, where: string): any {
 	return _refuse(v, where, 'declaration, global_module_declaration');
 }
 
+function _resolve41(v: unknown, where: string): Admit<NonNullable<T.Module['_name']>>;
 function _resolve41(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3142,6 +3248,7 @@ function _resolve41(v: unknown, where: string): any {
 	return _refuse(v, where, 'string, identifier, qualified_identifier');
 }
 
+function _resolve_module_block(v: unknown, where: string): Admit<NonNullable<T.Module['_body']>>;
 function _resolve_module_block(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3179,6 +3286,10 @@ function _resolve_module_block(v: unknown, where: string): any {
 	return _refuse(v, where, 'module_block');
 }
 
+function _resolve_extends_type_clause(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.InterfaceDeclaration['_extends_type_clause']>>;
 function _resolve_extends_type_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3205,6 +3316,7 @@ function _resolve_extends_type_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'extends_type_clause');
 }
 
+function _resolve_interface_body(v: unknown, where: string): Admit<NonNullable<T.InterfaceDeclaration['_body']>>;
 function _resolve_interface_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3230,6 +3342,7 @@ function _resolve_interface_body(v: unknown, where: string): any {
 	return _refuse(v, where, 'interface_body');
 }
 
+function _resolve42(v: unknown, where: string): Admit<NonNullable<T.ExtendsTypeClause['_type']>[number]>;
 function _resolve42(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3248,6 +3361,7 @@ function _resolve42(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier, generic_type');
 }
 
+function _resolve_enum_body(v: unknown, where: string): Admit<NonNullable<T.EnumDeclaration['_body']>>;
 function _resolve_enum_body(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3285,6 +3399,7 @@ function _resolve_enum_body(v: unknown, where: string): any {
 	return _refuse(v, where, 'enum_body');
 }
 
+function _resolve_enum_body_elements(v: unknown, where: string): Admit<NonNullable<T.EnumBody['_elements']>>;
 function _resolve_enum_body_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3322,6 +3437,10 @@ function _resolve_enum_body_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'enum_body_elements');
 }
 
+function _resolve_accessibility_modifier(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.RequiredParameter['_accessibility_modifier']>>;
 function _resolve_accessibility_modifier(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -3331,6 +3450,7 @@ function _resolve_accessibility_modifier(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of kinds.PublicKeyword, kinds.PrivateKeyword, kinds.ProtectedKeyword');
 }
 
+function _resolve_type_annotation(v: unknown, where: string): Admit<NonNullable<T.RequiredParameter['_type']>>;
 function _resolve_type_annotation(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3377,6 +3497,7 @@ function _resolve_type_annotation(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_annotation');
 }
 
+function _resolve43(v: unknown, where: string): Admit<NonNullable<T.Asserts['_content']>>;
 function _resolve43(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3406,6 +3527,7 @@ function _resolve43(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_predicate, identifier, this');
 }
 
+function _resolve_asserts(v: unknown, where: string): Admit<NonNullable<T.AssertsAnnotation['_asserts']>>;
 function _resolve_asserts(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3435,6 +3557,7 @@ function _resolve_asserts(v: unknown, where: string): any {
 	return _refuse(v, where, 'asserts');
 }
 
+function _resolve44(v: unknown, where: string): Admit<NonNullable<T.TupleParameter['_name']>>;
 function _resolve44(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3457,6 +3580,7 @@ function _resolve44(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, rest_pattern');
 }
 
+function _resolve_type_annotation1(v: unknown, where: string): Admit<NonNullable<T.TupleParameter['_type']>>;
 function _resolve_type_annotation1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3502,6 +3626,7 @@ function _resolve_type_annotation1(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_annotation');
 }
 
+function _resolve_formal_parameters1(v: unknown, where: string): Admit<NonNullable<T.ConstructorType['_parameters']>>;
 function _resolve_formal_parameters1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -3532,6 +3657,7 @@ function _resolve_formal_parameters1(v: unknown, where: string): any {
 	return _refuse(v, where, 'formal_parameters');
 }
 
+function _resolve45(v: unknown, where: string): Admit<NonNullable<T.TemplateLiteralType['_elements']>[number]>;
 function _resolve45(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place46(v);
@@ -3576,6 +3702,7 @@ function _resolve45(v: unknown, where: string): any {
 	return _refuse(v, where, '_template_chars, escape_sequence, template_type');
 }
 
+function _resolve46(v: unknown, where: string): Admit<NonNullable<T.TypePredicate['_parameter']>>;
 function _resolve46(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3637,6 +3764,10 @@ function _resolve46(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, this, predefined_type');
 }
 
+function _resolve_type_predicate(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.TypePredicateAnnotation['_type_predicate']>>;
 function _resolve_type_predicate(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3658,6 +3789,7 @@ function _resolve_type_predicate(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_predicate');
 }
 
+function _resolve47(v: unknown, where: string): Admit<NonNullable<T.TypeQueryMemberExpression['_object']>>;
 function _resolve47(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3686,6 +3818,7 @@ function _resolve47(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, this, type_query_subscript_expression, type_query_member_expression');
 }
 
+function _resolve48(v: unknown, where: string): Admit<NonNullable<T.TypeQueryMemberExpression['_operator']>>;
 function _resolve48(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -3703,6 +3836,7 @@ function _resolve48(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of ".", "?."');
 }
 
+function _resolve49(v: unknown, where: string): Admit<NonNullable<T.TypeQuerySubscriptExpression['_index']>>;
 function _resolve49(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -3776,6 +3910,7 @@ function _resolve49(v: unknown, where: string): any {
 	return _refuse(v, where, 'predefined_type, string, number');
 }
 
+function _resolve50(v: unknown, where: string): Admit<NonNullable<T.TypeQueryInstantiationExpression['_function']>>;
 function _resolve50(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -3794,6 +3929,7 @@ function _resolve50(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, type_query_member_expression, type_query_subscript_expression');
 }
 
+function _resolve51(v: unknown, where: string): Admit<NonNullable<T.TypeQuery['_expression']>>;
 function _resolve51(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -3826,6 +3962,7 @@ function _resolve51(v: unknown, where: string): any {
 	);
 }
 
+function _resolve52(v: unknown, where: string): Admit<NonNullable<T.IndexTypeQuery['_type']>>;
 function _resolve52(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place48(v);
@@ -3905,6 +4042,7 @@ function _resolve52(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_type, readonly_type, infer_type');
 }
 
+function _resolve_primary_type(v: unknown, where: string): Admit<NonNullable<T.LookupType['_object_type']>>;
 function _resolve_primary_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.placePrimaryType(v);
@@ -3984,6 +4122,7 @@ function _resolve_primary_type(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_type');
 }
 
+function _resolve53(v: unknown, where: string): Admit<NonNullable<T.LiteralType['_content']>>;
 function _resolve53(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -4037,6 +4176,7 @@ function _resolve53(v: unknown, where: string): any {
 	return _refuse(v, where, 'literal_type_negative_number, number, string, true, false, null, undefined');
 }
 
+function _resolve_types(v: unknown, where: string): Admit<NonNullable<T.TypeArguments['_types']>>;
 function _resolve_types(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4082,6 +4222,7 @@ function _resolve_types(v: unknown, where: string): any {
 	return _refuse(v, where, 'types');
 }
 
+function _resolve_object_type_content(v: unknown, where: string): Admit<NonNullable<T.ObjectType['_members']>>;
 function _resolve_object_type_content(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4107,6 +4248,10 @@ function _resolve_object_type_content(v: unknown, where: string): any {
 	return _refuse(v, where, 'object_type_content');
 }
 
+function _resolve_type_parameters_elements(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.TypeParameters['_elements']>>;
 function _resolve_type_parameters_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4131,6 +4276,7 @@ function _resolve_type_parameters_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'type_parameters_elements');
 }
 
+function _resolve_constraint(v: unknown, where: string): Admit<NonNullable<T.TypeParameter['_constraint']>>;
 function _resolve_constraint(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4177,6 +4323,7 @@ function _resolve_constraint(v: unknown, where: string): any {
 	return _refuse(v, where, 'constraint');
 }
 
+function _resolve_default_type(v: unknown, where: string): Admit<NonNullable<T.TypeParameter['_default']>>;
 function _resolve_default_type(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4223,6 +4370,7 @@ function _resolve_default_type(v: unknown, where: string): any {
 	return _refuse(v, where, 'default_type');
 }
 
+function _resolve_tuple_type_members(v: unknown, where: string): Admit<NonNullable<T.TupleType['_tuple_type_members']>>;
 function _resolve_tuple_type_members(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4269,6 +4417,7 @@ function _resolve_tuple_type_members(v: unknown, where: string): any {
 	return _refuse(v, where, 'tuple_type_members');
 }
 
+function _resolve54(v: unknown, where: string): Admit<NonNullable<T.FunctionType['_return_type']>>;
 function _resolve54(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place56(v);
@@ -4348,6 +4497,7 @@ function _resolve54(v: unknown, where: string): any {
 	return _refuse(v, where, 'type, asserts, type_predicate');
 }
 
+function _resolve55(v: unknown, where: string): Admit<NonNullable<T.FormalParametersElements['_item']>[number]>;
 function _resolve55(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place59(v);
@@ -4376,6 +4526,7 @@ function _resolve55(v: unknown, where: string): any {
 	return _refuse(v, where, 'required_parameter, optional_parameter');
 }
 
+function _resolve_enum_body_element(v: unknown, where: string): Admit<NonNullable<T.EnumBodyElements['_item']>[number]>;
 function _resolve_enum_body_element(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.placeEnumBodyElement(v);
@@ -4418,6 +4569,7 @@ function _resolve_enum_body_element(v: unknown, where: string): any {
 	return _refuse(v, where, '_enum_body_element');
 }
 
+function _resolve56(v: unknown, where: string): Admit<NonNullable<T.TupleTypeMembers['_item']>[number]>;
 function _resolve56(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place61(v);
@@ -4497,6 +4649,7 @@ function _resolve56(v: unknown, where: string): any {
 	return _refuse(v, where, 'tuple_parameter, optional_tuple_parameter, optional_type, rest_type, type');
 }
 
+function _resolve57(v: unknown, where: string): Admit<NonNullable<T.ImportClauseGroup['_content']>>;
 function _resolve57(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4518,6 +4671,7 @@ function _resolve57(v: unknown, where: string): any {
 	return _refuse(v, where, 'namespace_import, named_imports');
 }
 
+function _resolve58(v: unknown, where: string): Admit<NonNullable<T.ModuleBlock['_statements']>[number]>;
 function _resolve58(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -4584,6 +4738,7 @@ function _resolve58(v: unknown, where: string): any {
 	return _refuse(v, where, 'statement, global_module_declaration');
 }
 
+function _resolve_pair(v: unknown, where: string): Admit<NonNullable<T.ImportAttributeElements['_item']>[number]>;
 function _resolve_pair(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4605,6 +4760,7 @@ function _resolve_pair(v: unknown, where: string): any {
 	return _refuse(v, where, 'pair');
 }
 
+function _resolve_reexport_specifiers(v: unknown, where: string): Admit<NonNullable<T.ReexportClause['_specifiers']>>;
 function _resolve_reexport_specifiers(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4635,6 +4791,10 @@ function _resolve_reexport_specifiers(v: unknown, where: string): any {
 	return _refuse(v, where, 'reexport_specifiers');
 }
 
+function _resolve_import_attribute_elements1(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ImportTypeAttributes['_elements']>>;
 function _resolve_import_attribute_elements1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4660,6 +4820,7 @@ function _resolve_import_attribute_elements1(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_attribute_elements');
 }
 
+function _resolve_string(v: unknown, where: string): Admit<NonNullable<T.ImportType['_source']>>;
 function _resolve_string(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4681,6 +4842,7 @@ function _resolve_string(v: unknown, where: string): any {
 	return _refuse(v, where, 'string');
 }
 
+function _resolve_import_type_attributes(v: unknown, where: string): Admit<NonNullable<T.ImportType['_attributes']>>;
 function _resolve_import_type_attributes(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4705,6 +4867,7 @@ function _resolve_import_type_attributes(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_type_attributes');
 }
 
+function _resolve59(v: unknown, where: string): Admit<NonNullable<T.ImportType['_qualifier']>>;
 function _resolve59(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4724,6 +4887,7 @@ function _resolve59(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, qualified_identifier');
 }
 
+function _resolve60(v: unknown, where: string): Admit<NonNullable<T.MappedTypeReadonlyToken['_sign']>>;
 function _resolve60(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -4741,6 +4905,10 @@ function _resolve60(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "-", "+"');
 }
 
+function _resolve_mapped_type_readonly_token(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.MappedType['_readonly_token']>>;
 function _resolve_mapped_type_readonly_token(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4763,6 +4931,10 @@ function _resolve_mapped_type_readonly_token(v: unknown, where: string): any {
 	return _refuse(v, where, 'mapped_type_readonly_token');
 }
 
+function _resolve_mapped_type_type_parameter(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.MappedType['_type_parameter']>>;
 function _resolve_mapped_type_type_parameter(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4784,6 +4956,10 @@ function _resolve_mapped_type_type_parameter(v: unknown, where: string): any {
 	return _refuse(v, where, 'mapped_type_type_parameter');
 }
 
+function _resolve_mapped_type_question_token(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.MappedType['_question_token']>>;
 function _resolve_mapped_type_question_token(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place67(v);
@@ -4812,6 +4988,7 @@ function _resolve_mapped_type_question_token(v: unknown, where: string): any {
 	return _refuse(v, where, 'mapped_type_question_token');
 }
 
+function _resolve_object_type_content1(v: unknown, where: string): Admit<NonNullable<T.MappedType['_members']>>;
 function _resolve_object_type_content1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -4838,6 +5015,7 @@ function _resolve_object_type_content1(v: unknown, where: string): any {
 	return _refuse(v, where, 'object_type_content');
 }
 
+function _resolve61(v: unknown, where: string): Admit<NonNullable<T.ObjectTypeContent['_item']>[number]>;
 function _resolve61(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place68(v);
@@ -4870,6 +5048,7 @@ function _resolve61(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_number(v: unknown, where: string): Admit<NonNullable<T.LiteralTypeNegativeNumber['_value']>>;
 function _resolve_number(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -4899,6 +5078,7 @@ function _resolve_number(v: unknown, where: string): any {
 	return _refuse(v, where, 'number');
 }
 
+function _resolve62(v: unknown, where: string): Admit<NonNullable<T.BinaryExpressionIn['_left']>>;
 function _resolve62(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -4961,6 +5141,7 @@ function _resolve62(v: unknown, where: string): any {
 	return _refuse(v, where, 'expression, private_property_identifier');
 }
 
+function _resolve63(v: unknown, where: string): Admit<NonNullable<T.BinaryExpressionDefault['_operator']>>;
 function _resolve63(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5026,6 +5207,10 @@ function _resolve63(v: unknown, where: string): any {
 	);
 }
 
+function _resolve_method_definition(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ClassBodyMemberMethod['_method_definition']>>;
 function _resolve_method_definition(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5041,6 +5226,10 @@ function _resolve_method_definition(v: unknown, where: string): any {
 	return _refuse(v, where, 'method_definition');
 }
 
+function _resolve_method_signature(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ClassBodyMemberMethodSig['_method_signature']>>;
 function _resolve_method_signature(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5056,6 +5245,7 @@ function _resolve_method_signature(v: unknown, where: string): any {
 	return _refuse(v, where, 'method_signature');
 }
 
+function _resolve64(v: unknown, where: string): Admit<NonNullable<T.ClassBodyMemberDeclaration['_member']>>;
 function _resolve64(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place69(v);
@@ -5086,6 +5276,10 @@ function _resolve64(v: unknown, where: string): any {
 	return _refuse(v, where, 'abstract_method_signature, index_signature, method_signature, public_field_definition');
 }
 
+function _resolve_import_clause(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ImportStatementClause['_import_clause']>>;
 function _resolve_import_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5111,6 +5305,10 @@ function _resolve_import_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_clause');
 }
 
+function _resolve_template_string(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.CallExpressionTemplateCall['_arguments']>>;
 function _resolve_template_string(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5148,6 +5346,7 @@ function _resolve_template_string(v: unknown, where: string): any {
 	return _refuse(v, where, 'template_string');
 }
 
+function _resolve_primary_expression(v: unknown, where: string): Admit<NonNullable<T.CallExpressionMember['_callee']>>;
 function _resolve_primary_expression(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return v;
@@ -5210,6 +5409,7 @@ function _resolve_primary_expression(v: unknown, where: string): any {
 	return _refuse(v, where, 'primary_expression');
 }
 
+function _resolve65(v: unknown, where: string): Admit<NonNullable<T.StringDouble['_elements']>[number]>;
 function _resolve65(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5229,6 +5429,7 @@ function _resolve65(v: unknown, where: string): any {
 	return _refuse(v, where, 'unescaped_double_string_fragment, escape_sequence');
 }
 
+function _resolve66(v: unknown, where: string): Admit<NonNullable<T.StringSingle['_elements']>[number]>;
 function _resolve66(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5248,6 +5449,7 @@ function _resolve66(v: unknown, where: string): any {
 	return _refuse(v, where, 'unescaped_single_string_fragment, escape_sequence');
 }
 
+function _resolve67(v: unknown, where: string): Admit<NonNullable<T.UpdateExpressionPostfix['_operator']>>;
 function _resolve67(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5265,6 +5467,10 @@ function _resolve67(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "++", "--"');
 }
 
+function _resolve_extends_clause(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ClassHeritageExtendsClause['_extends_clause']>>;
 function _resolve_extends_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5302,6 +5508,10 @@ function _resolve_extends_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'extends_clause');
 }
 
+function _resolve_implements_clause(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ClassHeritageExtendsClause['_implements_clause']>>;
 function _resolve_implements_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5349,6 +5559,10 @@ function _resolve_implements_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'implements_clause');
 }
 
+function _resolve_import_clause_group(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ImportClauseDefaultImport['_import_clause_group']>>;
 function _resolve_import_clause_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5375,6 +5589,10 @@ function _resolve_import_clause_group(v: unknown, where: string): any {
 	return _refuse(v, where, 'import_clause_group');
 }
 
+function _resolve_for_binding(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ForDeclarationFunctionScoped['_declarators']>>;
 function _resolve_for_binding(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5399,6 +5617,7 @@ function _resolve_for_binding(v: unknown, where: string): any {
 	return _refuse(v, where, 'for_binding');
 }
 
+function _resolve_setter_parameter(v: unknown, where: string): Admit<NonNullable<T.SetterParameters['_parameter']>>;
 function _resolve_setter_parameter(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return F.place77(v);
@@ -5426,6 +5645,7 @@ function _resolve_setter_parameter(v: unknown, where: string): any {
 	return _refuse(v, where, 'setter_parameter');
 }
 
+function _resolve68(v: unknown, where: string): Admit<NonNullable<T.SetterParameter['_pattern']>>;
 function _resolve68(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) {
@@ -5461,6 +5681,10 @@ function _resolve68(v: unknown, where: string): any {
 	return _refuse(v, where, '_lhs_expression, this');
 }
 
+function _resolve_setter_parameters(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.MethodDefinitionSetter['_parameter']>>;
 function _resolve_setter_parameters(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5491,6 +5715,7 @@ function _resolve_setter_parameters(v: unknown, where: string): any {
 	return _refuse(v, where, 'setter_parameters');
 }
 
+function _resolve69(v: unknown, where: string): Admit<NonNullable<T.AbstractMethodSignaturePlain['_name']>>;
 function _resolve69(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5538,6 +5763,7 @@ function _resolve69(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier, string, number, computed_property_name');
 }
 
+function _resolve70(v: unknown, where: string): Admit<NonNullable<T.PublicFieldDefinitionPlain['_operator']>>;
 function _resolve70(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	switch (typeof v) {
@@ -5555,6 +5781,7 @@ function _resolve70(v: unknown, where: string): any {
 	return _refuse(v, where, 'one of "?", "!"');
 }
 
+function _resolve71(v: unknown, where: string): Admit<NonNullable<T.ObjectProperties['_item']>[number]>;
 function _resolve71(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5573,6 +5800,7 @@ function _resolve71(v: unknown, where: string): any {
 	return _refuse(v, where, 'pair, spread_element, method_definition, identifier');
 }
 
+function _resolve72(v: unknown, where: string): Admit<NonNullable<T.ObjectPatternProperties['_item']>[number]>;
 function _resolve72(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5591,6 +5819,10 @@ function _resolve72(v: unknown, where: string): any {
 	return _refuse(v, where, 'pair_pattern, rest_pattern, object_assignment_pattern, identifier');
 }
 
+function _resolve_export_clause(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ExportDeclarationNamed['_export_clause']>>;
 function _resolve_export_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5621,6 +5853,10 @@ function _resolve_export_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'export_clause');
 }
 
+function _resolve_reexport_clause(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ExportDeclarationFrom['_export_clause']>>;
 function _resolve_reexport_clause(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5651,6 +5887,10 @@ function _resolve_reexport_clause(v: unknown, where: string): any {
 	return _refuse(v, where, 'reexport_clause');
 }
 
+function _resolve_namespace_export(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ExportDeclarationNamespace['_names']>>;
 function _resolve_namespace_export(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5680,6 +5920,7 @@ function _resolve_namespace_export(v: unknown, where: string): any {
 	return _refuse(v, where, 'namespace_export');
 }
 
+function _resolve73(v: unknown, where: string): Admit<NonNullable<T.ExportedDeclarationPlain['_declaration']>>;
 function _resolve73(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5695,6 +5936,7 @@ function _resolve73(v: unknown, where: string): any {
 	return _refuse(v, where, 'declaration');
 }
 
+function _resolve74(v: unknown, where: string): Admit<NonNullable<T.ExportedDeclarationDefault['_declaration']>>;
 function _resolve74(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5710,6 +5952,10 @@ function _resolve74(v: unknown, where: string): any {
 	return _refuse(v, where, 'declaration');
 }
 
+function _resolve_receiver_parameter_declaration(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.FormalParametersElementsReceiver['_receiver']>>;
 function _resolve_receiver_parameter_declaration(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5731,6 +5977,10 @@ function _resolve_receiver_parameter_declaration(v: unknown, where: string): any
 	return _refuse(v, where, 'receiver_parameter_declaration');
 }
 
+function _resolve_formal_parameters_elements_receiver_group(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.FormalParametersElementsReceiver['_formal_parameters_elements_receiver_group']>>;
 function _resolve_formal_parameters_elements_receiver_group(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5762,6 +6012,10 @@ function _resolve_formal_parameters_elements_receiver_group(v: unknown, where: s
 	return _refuse(v, where, 'formal_parameters_elements_receiver_group');
 }
 
+function _resolve_formal_parameters_elements(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.FormalParametersElementsReceiverGroup['_elements']>>;
 function _resolve_formal_parameters_elements(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) {
@@ -5792,6 +6046,7 @@ function _resolve_formal_parameters_elements(v: unknown, where: string): any {
 	return _refuse(v, where, 'formal_parameters_elements');
 }
 
+function _resolve_identifier1(v: unknown, where: string): Admit<NonNullable<T.QualifiedIdentifier['_name']>>;
 function _resolve_identifier1(v: unknown, where: string): any {
 	if (v === undefined || v === null) return v;
 	if (isNodeValue(v)) return v;
@@ -5809,6 +6064,7 @@ function _resolve_identifier1(v: unknown, where: string): any {
 	return _refuse(v, where, 'identifier');
 }
 
+function _resolve75(v: unknown, where: string): Admit<NonNullable<T.OrTypeExpression['_types']>[number]>;
 function _resolve75(v: unknown, where: string): any {
 	if (v === undefined || v === null) return undefined;
 	if (isNodeValue(v)) return F.place76(v);
@@ -9102,6 +9358,7 @@ function _tagged135(
 	}
 }
 
+function _item_export_specifiers(v: unknown, where: string): Admit<NonNullable<T.ExportSpecifiers['_item']>[number]>;
 function _item_export_specifiers(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.ExportSpecifier)) return v;
 	if (_isConfig(v)) {
@@ -9111,6 +9368,7 @@ function _item_export_specifiers(v: unknown, where: string): any {
 	return _resolve1(v, where);
 }
 
+function _item_import_specifiers(v: unknown, where: string): Admit<NonNullable<T.ImportSpecifiers['_item']>[number]>;
 function _item_import_specifiers(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.ImportSpecifier)) return v;
 	if (_isConfig(v)) {
@@ -9119,6 +9377,10 @@ function _item_import_specifiers(v: unknown, where: string): any {
 	return _resolve_identifier(v, where);
 }
 
+function _item_type_parameters_elements(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.TypeParametersElements['_item']>[number]>;
 function _item_type_parameters_elements(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.TypeParameter)) return v;
 	if (_isConfig(v)) {
@@ -9127,6 +9389,10 @@ function _item_type_parameters_elements(v: unknown, where: string): any {
 	return _resolve_identifier(v, where);
 }
 
+function _item_reexport_specifiers(
+	v: unknown,
+	where: string
+): Admit<NonNullable<T.ReexportSpecifiers['_item']>[number]>;
 function _item_reexport_specifiers(v: unknown, where: string): any {
 	if (isNodeOfKind(v, TSKindId.ReexportSpecifier)) return v;
 	if (_isConfig(v)) {
@@ -9160,7 +9426,11 @@ export function coerceToProgram(input?: T.Program.Loose): ReturnType<typeof F.bu
 	currentHandle()?.admit?.(TSKindId.Program, [input], undefined, true);
 	return F.buildProgram({
 		shebang: _resolve_hash_bang_line(input?.shebang, 'Program.shebang'),
-		statements: listStorage<any>(_each(input?.statements, _resolve_statement, 'Program.statements', _takesList0))
+		statements: listStorage<Admit<NonNullable<T.Program['_statements']>>>(
+			_each(input?.statements, _resolve_statement, 'Program.statements', _takesList0) as Admit<
+				NonNullable<T.Program['_statements']>
+			>
+		)
 	});
 }
 
@@ -9463,7 +9733,9 @@ export function coerceToVariableDeclaration(
 	const _elems = restItems(_rest);
 	return F.buildVariableDeclaration(
 		options,
-		..._each(_elems, _resolve_variable_declarator, 'VariableDeclaration.declarators', _takesList5)
+		...(_each(_elems, _resolve_variable_declarator, 'VariableDeclaration.declarators', _takesList5) as Admit<
+			NonNullable<T.VariableDeclaration['_declarators']>
+		>)
 	);
 }
 
@@ -9492,7 +9764,12 @@ export function coerceToLexicalDeclaration(
 	return F.buildLexicalDeclaration(
 		{
 			kind: _resolve6(input.kind, 'LexicalDeclaration.kind'),
-			declarators: _each(input.declarators, _resolve_variable_declarator, 'LexicalDeclaration.declarators', _takesList5)
+			declarators: _each(
+				input.declarators,
+				_resolve_variable_declarator,
+				'LexicalDeclaration.declarators',
+				_takesList5
+			) as Admit<NonNullable<T.LexicalDeclaration['_declarators']>>
 		},
 		options
 	);
@@ -9525,7 +9802,12 @@ export function coerceToUsingDeclaration(
 	return F.buildUsingDeclaration(
 		{
 			async: typeof _cfg.async === 'string' ? true : _cfg.async,
-			declarators: _each(_cfg.declarators, _resolve_variable_declarator, 'UsingDeclaration.declarators', _takesList5)
+			declarators: _each(
+				_cfg.declarators,
+				_resolve_variable_declarator,
+				'UsingDeclaration.declarators',
+				_takesList5
+			) as Admit<NonNullable<T.UsingDeclaration['_declarators']>>
 		},
 		options
 	);
@@ -9563,7 +9845,11 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 	const _elems = restItems(_rest);
 	return F.buildStatementBlock(
 		options,
-		...listStorage<any>(_each(_elems, _resolve_statement, 'StatementBlock.statements', _takesList0))
+		...listStorage<Admit<NonNullable<T.StatementBlock['_statements']>>>(
+			_each(_elems, _resolve_statement, 'StatementBlock.statements', _takesList0) as Admit<
+				NonNullable<T.StatementBlock['_statements']>
+			>
+		)
 	);
 }
 
@@ -9944,7 +10230,11 @@ export function coerceToSwitchCase(input: T.SwitchCase.Loose): ReturnType<typeof
 	currentHandle()?.admit?.(TSKindId.SwitchCase, [_cfg], undefined, true);
 	return F.buildSwitchCase({
 		labels: _resolve5(_cfg.labels, 'SwitchCase.labels'),
-		statements: listStorage<any>(_each(_cfg.statements, _resolve15, 'SwitchCase.statements', _takesList0))
+		statements: listStorage<Admit<NonNullable<T.SwitchCase['_statements']>>>(
+			_each(_cfg.statements, _resolve15, 'SwitchCase.statements', _takesList0) as Admit<
+				NonNullable<T.SwitchCase['_statements']>
+			>
+		)
 	});
 }
 
@@ -9961,7 +10251,13 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 			...configArguments(input[0], 'statements')
 		);
 	const _elems = restItems(input);
-	return F.buildSwitchDefault(...listStorage<any>(_each(_elems, _resolve15, 'SwitchDefault.statements', _takesList0)));
+	return F.buildSwitchDefault(
+		...listStorage<Admit<NonNullable<T.SwitchDefault['_statements']>>>(
+			_each(_elems, _resolve15, 'SwitchDefault.statements', _takesList0) as Admit<
+				NonNullable<T.SwitchDefault['_statements']>
+			>
+		)
+	);
 }
 
 export function coerceToCatchClause<const I extends T.CatchClause.Loose | undefined>(
@@ -10639,7 +10935,11 @@ export function coerceToSequenceExpression(
 		)(...configArguments(input[0], 'expressions'));
 	const _elems = restItems(input);
 	return F.buildSequenceExpression(
-		...listStorage<any>(_each(_elems, _resolve_expression, 'SequenceExpression.expressions', _takesList0))
+		...listStorage<Admit<NonNullable<T.SequenceExpression['_expression']>>>(
+			_each(_elems, _resolve_expression, 'SequenceExpression.expressions', _takesList0) as Admit<
+				NonNullable<T.SequenceExpression['_expression']>
+			>
+		)
 	);
 }
 
@@ -10916,7 +11216,11 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 			...configArguments(input[0], 'members')
 		);
 	const _elems = restItems(input);
-	return F.buildClassBody(...listStorage<any>(_each(_elems, _resolve_class_body_member, 'ClassBody.members')));
+	return F.buildClassBody(
+		...listStorage<Admit<NonNullable<T.ClassBody['_members']>>>(
+			_each(_elems, _resolve_class_body_member, 'ClassBody.members') as Admit<NonNullable<T.ClassBody['_members']>>
+		)
+	);
 }
 
 export function coerceToFormalParameters(): T.EmptyFormalParameters;
@@ -11017,7 +11321,7 @@ export function coerceToPairPattern(input: T.PairPattern.Loose): ReturnType<type
 	currentHandle()?.admit?.(TSKindId.PairPattern, [input], undefined, true);
 	return F.buildPairPattern({
 		key: _resolve37(input.key, 'PairPattern.key'),
-		value: _resolve19(input.value, 'PairPattern.value')
+		value: _resolve19(input.value, 'PairPattern.value') as Admit<NonNullable<T.PairPattern['_value']>>
 	});
 }
 
@@ -11186,7 +11490,11 @@ export function coerceToExtendsClause(...input: T.ExtendsClause.LooseArgs): Retu
 			...configArguments(input[0], 'types')
 		);
 	const _elems = restItems(input);
-	return F.buildExtendsClause(..._each(_elems, _resolve_extends_clause_single, 'ExtendsClause.types', _takesList0));
+	return F.buildExtendsClause(
+		...(_each(_elems, _resolve_extends_clause_single, 'ExtendsClause.types', _takesList0) as Admit<
+			NonNullable<T.ExtendsClause['_types']>
+		>)
+	);
 }
 
 export function coerceToExtendsClauseSingle<const I extends T.ExtendsClauseSingle.Loose>(
@@ -11227,7 +11535,11 @@ export function coerceToImplementsClause(
 		);
 	const _elems = restItems(input);
 	return F.buildImplementsClause(
-		...listStorage<any>(_each(_elems, _resolve_type, 'ImplementsClause.types', _takesList11))
+		...listStorage<Admit<NonNullable<T.ImplementsClause['_type']>>>(
+			_each(_elems, _resolve_type, 'ImplementsClause.types', _takesList11) as Admit<
+				NonNullable<T.ImplementsClause['_type']>
+			>
+		)
 	);
 }
 
@@ -11363,7 +11675,9 @@ export function coerceToExtendsTypeClause(
 			...configArguments(input[0], 'types')
 		);
 	const _elems = restItems(input);
-	return F.buildExtendsTypeClause(..._each(_elems, _resolve42, 'ExtendsTypeClause.types'));
+	return F.buildExtendsTypeClause(
+		...(_each(_elems, _resolve42, 'ExtendsTypeClause.types') as Admit<NonNullable<T.ExtendsTypeClause['_type']>>)
+	);
 }
 
 export function coerceToEnumDeclaration<const I extends T.EnumDeclaration.Loose>(
@@ -11670,11 +11984,11 @@ export function coerceToConstructorType(input: T.ConstructorType.Loose): ReturnT
 				)
 			: _resolve_type_parameters(input.typeParameters, 'ConstructorType.typeParameters'),
 		parameters: _hasItems(input.parameters)
-			? F.buildFormalParameters(
+			? (F.buildFormalParameters(
 					coerceToFormalParametersElements(
 						...(input.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
 					)
-				)
+				) as Admit<NonNullable<T.ConstructorType['_parameters']>>)
 			: _resolve_formal_parameters1(
 					taggedContent(input.parameters, 'elements', TSKindId.FormalParameters, TSKindId.FormalParametersElements),
 					'ConstructorType.parameters'
@@ -12187,11 +12501,11 @@ export function coerceToConstructSignature(
 				)
 			: _resolve_type_parameters(_cfg?.typeParameters, 'ConstructSignature.typeParameters'),
 		parameters: _hasItems(_cfg?.parameters)
-			? F.buildFormalParameters(
+			? (F.buildFormalParameters(
 					coerceToFormalParametersElements(
 						...(_cfg?.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
 					)
-				)
+				) as Admit<NonNullable<T.ConstructSignature['_parameters']>>)
 			: _resolve_formal_parameters1(
 					taggedContent(_cfg?.parameters, 'elements', TSKindId.FormalParameters, TSKindId.FormalParametersElements),
 					'ConstructSignature.parameters'
@@ -12346,7 +12660,12 @@ export function coerceToExportSpecifiers(
 		if (_rest[0].$type === TSKindId.ExportSpecifiers) _refuseUndeclaredKey(_strays, 'items', TSKindId.ExportSpecifiers);
 	}
 	const _elems = restItems(_rest);
-	return F.buildExportSpecifiers(options, ..._each(_elems, _item_export_specifiers, 'ExportSpecifiers.items'));
+	return F.buildExportSpecifiers(
+		options,
+		...(_each(_elems, _item_export_specifiers, 'ExportSpecifiers.items') as Admit<
+			NonNullable<T.ExportSpecifiers['_item']>
+		>)
+	);
 }
 
 export function coerceToImportSpecifiers<const A extends T.ImportSpecifiers.LooseArgs>(
@@ -12381,7 +12700,12 @@ export function coerceToImportSpecifiers(
 		if (_rest[0].$type === TSKindId.ImportSpecifiers) _refuseUndeclaredKey(_strays, 'items', TSKindId.ImportSpecifiers);
 	}
 	const _elems = restItems(_rest);
-	return F.buildImportSpecifiers(options, ..._each(_elems, _item_import_specifiers, 'ImportSpecifiers.items'));
+	return F.buildImportSpecifiers(
+		options,
+		...(_each(_elems, _item_import_specifiers, 'ImportSpecifiers.items') as Admit<
+			NonNullable<T.ImportSpecifiers['_item']>
+		>)
+	);
 }
 
 export function coerceToFormalParametersElements<const A extends T.FormalParametersElements.LooseArgs>(
@@ -12423,7 +12747,9 @@ export function coerceToFormalParametersElements(
 	const _elems = restItems(_rest);
 	return F.buildFormalParametersElements(
 		options,
-		..._each(_elems, _resolve55, 'FormalParametersElements.items', _takesList5)
+		...(_each(_elems, _resolve55, 'FormalParametersElements.items', _takesList5) as Admit<
+			NonNullable<T.FormalParametersElements['_item']>
+		>)
 	) as unknown as T.FormalParametersElements.Bound;
 }
 
@@ -12480,7 +12806,9 @@ export function coerceToEnumBodyElements(
 	const _elems = restItems(_rest);
 	return F.buildEnumBodyElements(
 		options,
-		..._each(_elems, _resolve_enum_body_element, 'EnumBodyElements.items', _takesList0)
+		...(_each(_elems, _resolve_enum_body_element, 'EnumBodyElements.items', _takesList0) as Admit<
+			NonNullable<T.EnumBodyElements['_item']>
+		>)
 	);
 }
 
@@ -12514,7 +12842,10 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 		if (_tag === TSKindId.Types) _refuseUndeclaredKey(_strays, 'items', TSKindId.Types);
 	}
 	const _elems = restItems(_rest);
-	return F.buildTypes(options, ..._each(_elems, _resolve_type, 'Types.items', _takesList11));
+	return F.buildTypes(
+		options,
+		...(_each(_elems, _resolve_type, 'Types.items', _takesList11) as Admit<NonNullable<T.Types['_item']>>)
+	);
 }
 
 export function coerceToTypeParametersElements<const A extends T.TypeParametersElements.LooseArgs>(
@@ -12556,7 +12887,9 @@ export function coerceToTypeParametersElements(
 	const _elems = restItems(_rest);
 	return F.buildTypeParametersElements(
 		options,
-		..._each(_elems, _item_type_parameters_elements, 'TypeParametersElements.items')
+		...(_each(_elems, _item_type_parameters_elements, 'TypeParametersElements.items') as Admit<
+			NonNullable<T.TypeParametersElements['_item']>
+		>)
 	);
 }
 
@@ -12592,7 +12925,12 @@ export function coerceToTupleTypeMembers(
 		if (_tag === TSKindId.TupleTypeMembers) _refuseUndeclaredKey(_strays, 'items', TSKindId.TupleTypeMembers);
 	}
 	const _elems = restItems(_rest);
-	return F.buildTupleTypeMembers(options, ..._each(_elems, _resolve56, 'TupleTypeMembers.items', _takesList11));
+	return F.buildTupleTypeMembers(
+		options,
+		...(_each(_elems, _resolve56, 'TupleTypeMembers.items', _takesList11) as Admit<
+			NonNullable<T.TupleTypeMembers['_item']>
+		>)
+	);
 }
 
 export function coerceToImportClauseGroup<const I extends T.ImportClauseGroup.Loose>(
@@ -12694,7 +13032,11 @@ export function coerceToModuleBlock(...input: T.ModuleBlock.LooseArgs): ReturnTy
 	const _elems = restItems(_rest);
 	return F.buildModuleBlock(
 		options,
-		...listStorage<any>(_each(_elems, _resolve58, 'ModuleBlock.statements', _takesList0))
+		...listStorage<Admit<NonNullable<T.ModuleBlock['_statements']>>>(
+			_each(_elems, _resolve58, 'ModuleBlock.statements', _takesList0) as Admit<
+				NonNullable<T.ModuleBlock['_statements']>
+			>
+		)
 	);
 }
 
@@ -12735,7 +13077,12 @@ export function coerceToImportAttributeElements(
 			_refuseUndeclaredKey(_strays, 'items', TSKindId.ImportAttributeElements);
 	}
 	const _elems = restItems(_rest);
-	return F.buildImportAttributeElements(options, ..._each(_elems, _resolve_pair, 'ImportAttributeElements.items'));
+	return F.buildImportAttributeElements(
+		options,
+		...(_each(_elems, _resolve_pair, 'ImportAttributeElements.items') as Admit<
+			NonNullable<T.ImportAttributeElements['_item']>
+		>)
+	);
 }
 
 export function coerceToReexportSpecifier<const I extends T.ReexportSpecifier.Loose>(
@@ -12794,7 +13141,12 @@ export function coerceToReexportSpecifiers(
 			_refuseUndeclaredKey(_strays, 'items', TSKindId.ReexportSpecifiers);
 	}
 	const _elems = restItems(_rest);
-	return F.buildReexportSpecifiers(options, ..._each(_elems, _item_reexport_specifiers, 'ReexportSpecifiers.items'));
+	return F.buildReexportSpecifiers(
+		options,
+		...(_each(_elems, _item_reexport_specifiers, 'ReexportSpecifiers.items') as Admit<
+			NonNullable<T.ReexportSpecifiers['_item']>
+		>)
+	);
 }
 
 export function coerceToReexportClause(): T.EmptyReexportClause;
@@ -13004,11 +13356,11 @@ export function coerceToConstructorDeclaration(
 			'ConstructorDeclaration.accessibilityModifier'
 		),
 		parameters: _hasItems(input?.parameters)
-			? F.buildFormalParameters(
+			? (F.buildFormalParameters(
 					coerceToFormalParametersElements(
 						...(input?.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
 					)
-				)
+				) as Admit<NonNullable<T.ConstructorDeclaration['_parameters']>>)
 			: _resolve_formal_parameters1(
 					taggedContent(input?.parameters, 'elements', TSKindId.FormalParameters, TSKindId.FormalParametersElements),
 					'ConstructorDeclaration.parameters'
@@ -13048,11 +13400,11 @@ export function coerceToConstructorSignature(
 				'ConstructorSignature.accessibilityModifier'
 			),
 			parameters: _hasItems(_cfg?.parameters)
-				? F.buildFormalParameters(
+				? (F.buildFormalParameters(
 						coerceToFormalParametersElements(
 							...(_cfg?.parameters as unknown as Parameters<typeof coerceToFormalParametersElements>)
 						)
-					)
+					) as Admit<NonNullable<T.ConstructorSignature['_parameters']>>)
 				: _resolve_formal_parameters1(
 						taggedContent(_cfg?.parameters, 'elements', TSKindId.FormalParameters, TSKindId.FormalParametersElements),
 						'ConstructorSignature.parameters'
@@ -13126,7 +13478,10 @@ export function coerceToObjectTypeContent(
 		if (_tag === TSKindId.ObjectTypeContent) _refuseUndeclaredKey(_strays, 'items', TSKindId.ObjectTypeContent);
 	}
 	const _elems = restItems(_rest);
-	return F.buildObjectTypeContent(options, ..._each(_elems, _resolve61, 'ObjectTypeContent.items'));
+	return F.buildObjectTypeContent(
+		options,
+		...(_each(_elems, _resolve61, 'ObjectTypeContent.items') as Admit<NonNullable<T.ObjectTypeContent['_item']>>)
+	);
 }
 
 export function coerceToCommentLine<const I extends T.CommentLine.Loose>(
@@ -13363,7 +13718,9 @@ export function coerceToNumberFloatPoint(
 				typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
 					? numberText(10, '', _cfg.fraction)
 					: _resolve0(_cfg.fraction, 'NumberFloatPoint.fraction'),
-			exponentSign: _resolve0(_cfg.exponentSign, 'NumberFloatPoint.exponentSign'),
+			exponentSign: _resolve0(_cfg.exponentSign, 'NumberFloatPoint.exponentSign') as Admit<
+				NonNullable<T.NumberFloatPoint['_exponent_sign']>
+			>,
 			exponent:
 				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 					? numberText(10, '', _cfg.exponent)
@@ -13415,7 +13772,9 @@ export function coerceToNumberFloatLeadingPoint(
 				typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
 					? numberText(10, '', _cfg.fraction)
 					: _resolve0(_cfg.fraction, 'NumberFloatLeadingPoint.fraction'),
-			exponentSign: _resolve0(_cfg.exponentSign, 'NumberFloatLeadingPoint.exponentSign'),
+			exponentSign: _resolve0(_cfg.exponentSign, 'NumberFloatLeadingPoint.exponentSign') as Admit<
+				NonNullable<T.NumberFloatLeadingPoint['_exponent_sign']>
+			>,
 			exponent:
 				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 					? numberText(10, '', _cfg.exponent)
@@ -13467,7 +13826,9 @@ export function coerceToNumberFloatScientific(
 				typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
 					? numberText(10, '', _cfg.integer)
 					: _resolve0(_cfg.integer, 'NumberFloatScientific.integer'),
-			exponentSign: _resolve0(_cfg.exponentSign, 'NumberFloatScientific.exponentSign'),
+			exponentSign: _resolve0(_cfg.exponentSign, 'NumberFloatScientific.exponentSign') as Admit<
+				NonNullable<T.NumberFloatScientific['_exponent_sign']>
+			>,
 			exponent:
 				typeof _cfg.exponent === 'number' || typeof _cfg.exponent === 'bigint'
 					? numberText(10, '', _cfg.exponent)
@@ -14511,7 +14872,7 @@ export function coerceToForInitializerBlockScoped(
 			_resolve_variable_declarator,
 			'ForInitializerBlockScoped.declarators',
 			_takesList5
-		)
+		) as Admit<NonNullable<T.ForInitializerBlockScoped['_declarators']>>
 	});
 }
 
@@ -14533,7 +14894,9 @@ export function coerceToForInitializerFunctionScoped(
 		)(...configArguments(input[0], 'declarators'));
 	const _elems = restItems(input);
 	return F.buildForInitializerFunctionScoped(
-		..._each(_elems, _resolve_variable_declarator, 'ForInitializerFunctionScoped.declarators', _takesList5)
+		...(_each(_elems, _resolve_variable_declarator, 'ForInitializerFunctionScoped.declarators', _takesList5) as Admit<
+			NonNullable<T.ForInitializerFunctionScoped['_declarators']>
+		>)
 	);
 }
 
@@ -14558,7 +14921,7 @@ export function coerceToForInitializerDisposable(
 			_resolve_variable_declarator,
 			'ForInitializerDisposable.declarators',
 			_takesList5
-		)
+		) as Admit<NonNullable<T.ForInitializerDisposable['_declarators']>>
 	});
 }
 
@@ -15084,7 +15447,10 @@ export function coerceToObjectProperties(
 		if (_tag === TSKindId.ObjectProperties) _refuseUndeclaredKey(_strays, 'items', TSKindId.ObjectProperties);
 	}
 	const _elems = restItems(_rest);
-	return F.buildObjectProperties(options, ..._each(_elems, _resolve71, 'ObjectProperties.items'));
+	return F.buildObjectProperties(
+		options,
+		...(_each(_elems, _resolve71, 'ObjectProperties.items') as Admit<NonNullable<T.ObjectProperties['_item']>>)
+	);
 }
 
 export function coerceToObjectPatternProperties<const A extends T.ObjectPatternProperties.LooseArgs>(
@@ -15124,7 +15490,12 @@ export function coerceToObjectPatternProperties(
 			_refuseUndeclaredKey(_strays, 'items', TSKindId.ObjectPatternProperties);
 	}
 	const _elems = restItems(_rest);
-	return F.buildObjectPatternProperties(options, ..._each(_elems, _resolve72, 'ObjectPatternProperties.items'));
+	return F.buildObjectPatternProperties(
+		options,
+		...(_each(_elems, _resolve72, 'ObjectPatternProperties.items') as Admit<
+			NonNullable<T.ObjectPatternProperties['_item']>
+		>)
+	);
 }
 
 export function coerceToExportDeclarationNamed<const I extends T.ExportDeclarationNamed.Loose>(
@@ -15637,7 +16008,9 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 	const _elems = restItems(_rest);
 	return F.buildOrTypeExpression(
 		options,
-		..._each(_elems, _resolve75, 'OrTypeExpression.types', _takesList24)
+		...(_each(_elems, _resolve75, 'OrTypeExpression.types', _takesList24) as Admit<
+			NonNullable<T.OrTypeExpression['_types']>
+		>)
 	) as unknown as T.OrTypeExpression.Bound;
 }
 
@@ -15673,7 +16046,9 @@ export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArg
 	const _elems = restItems(_rest);
 	return F.buildAndTypeExpression(
 		options,
-		..._each(_elems, _resolve52, 'AndTypeExpression.types', _takesList25)
+		...(_each(_elems, _resolve52, 'AndTypeExpression.types', _takesList25) as Admit<
+			NonNullable<T.AndTypeExpression['_types']>
+		>)
 	) as unknown as T.AndTypeExpression.Bound;
 }
 
@@ -15686,7 +16061,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'shebang':
 					return _resolve_hash_bang_line(value, where);
 				case 'statements':
-					return listStorage<any>(_each(value, _resolve_statement, where, _takesList0));
+					return listStorage(_each(value, _resolve_statement, where, _takesList0));
 			}
 			break;
 		case TSKindId.HashBangLine:
@@ -15812,7 +16187,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'StatementBlock.' + slot;
 			switch (slot) {
 				case 'statements':
-					return listStorage<any>(_each(value, _resolve_statement, where, _takesList0));
+					return listStorage(_each(value, _resolve_statement, where, _takesList0));
 			}
 			break;
 		case TSKindId.ElseClause:
@@ -15964,14 +16339,14 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 				case 'labels':
 					return _resolve5(value, where);
 				case 'statements':
-					return listStorage<any>(_each(value, _resolve15, where, _takesList0));
+					return listStorage(_each(value, _resolve15, where, _takesList0));
 			}
 			break;
 		case TSKindId.SwitchDefault:
 			where = 'SwitchDefault.' + slot;
 			switch (slot) {
 				case 'statements':
-					return listStorage<any>(_each(value, _resolve15, where, _takesList0));
+					return listStorage(_each(value, _resolve15, where, _takesList0));
 			}
 			break;
 		case TSKindId.CatchClause:
@@ -16328,7 +16703,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'SequenceExpression.' + slot;
 			switch (slot) {
 				case 'expressions':
-					return listStorage<any>(_each(value, _resolve_expression, where, _takesList0));
+					return listStorage(_each(value, _resolve_expression, where, _takesList0));
 			}
 			break;
 		case TSKindId.EscapeSequence:
@@ -16403,7 +16778,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'ClassBody.' + slot;
 			switch (slot) {
 				case 'members':
-					return listStorage<any>(_each(value, _resolve_class_body_member, where));
+					return listStorage(_each(value, _resolve_class_body_member, where));
 			}
 			break;
 		case TSKindId.FormalParameters:
@@ -16546,7 +16921,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'ImplementsClause.' + slot;
 			switch (slot) {
 				case 'types':
-					return listStorage<any>(_each(value, _resolve_type, where, _takesList11));
+					return listStorage(_each(value, _resolve_type, where, _takesList11));
 			}
 			break;
 		case TSKindId.AmbientDeclaration:
@@ -17181,7 +17556,7 @@ export function resolveSlot(kind: number, slot: string, value: unknown): unknown
 			where = 'ModuleBlock.' + slot;
 			switch (slot) {
 				case 'statements':
-					return listStorage<any>(_each(value, _resolve58, where, _takesList0));
+					return listStorage(_each(value, _resolve58, where, _takesList0));
 			}
 			break;
 		case TSKindId.ImportAttributeElements:
