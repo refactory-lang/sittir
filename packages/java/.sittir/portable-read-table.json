@@ -160,7 +160,8 @@
 				277
 			],
 			"targets": [
-				"declaration.constant"
+				"declaration.constant",
+				"declaration.type"
 			]
 		},
 		"declaration.constant": {
@@ -180,18 +181,24 @@
 		},
 		"declaration.member": {
 			"ids": [
+				268,
 				270,
+				250,
 				297,
 				275,
 				261,
 				249,
+				246,
 				266,
+				272,
 				296,
+				267,
 				260
 			],
 			"namespace": true,
 			"targets": [
-				"declaration.constant"
+				"declaration.constant",
+				"declaration.type"
 			]
 		},
 		"declaration.member.constant": {
@@ -416,6 +423,19 @@
 		"declaration.member.static_block": {
 			"ids": [
 				260
+			]
+		},
+		"declaration.member.type": {
+			"ids": [
+				268,
+				250,
+				246,
+				272,
+				267
+			],
+			"namespace": true,
+			"targets": [
+				"declaration.type"
 			]
 		},
 		"declaration.module": {
@@ -1460,6 +1480,7 @@
 			"targets": [
 				"declaration",
 				"declaration.constant",
+				"declaration.type",
 				"expression",
 				"identifier",
 				"literal"
@@ -1514,7 +1535,8 @@
 			"namespace": true,
 			"targets": [
 				"declaration",
-				"declaration.constant"
+				"declaration.constant",
+				"declaration.type"
 			]
 		},
 		"statement.empty": {

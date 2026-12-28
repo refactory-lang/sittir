@@ -350,7 +350,7 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.constant.public':
 			return { kinds: [275], reads: reads2 };
 		case 'declaration.member':
-			return { kinds: [249, 260, 261, 266, 270, 275, 296, 297] };
+			return { kinds: [246, 249, 250, 260, 261, 266, 267, 268, 270, 272, 275, 296, 297] };
 		case 'declaration.member.constant':
 			return { kinds: [275] };
 		case 'declaration.member.constructor':
@@ -435,6 +435,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [296], reads: reads37 };
 		case 'declaration.member.static_block':
 			return { kinds: [260] };
+		case 'declaration.member.type':
+			return { kinds: [246, 250, 267, 268, 272] };
 		case 'declaration.module':
 			return { kinds: [234] };
 		case 'declaration.parameter':

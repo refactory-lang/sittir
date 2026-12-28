@@ -77,13 +77,18 @@ export interface PortableIds {
 	'declaration.constant.private': TSKindId.ConstantDeclaration;
 	'declaration.constant.public': TSKindId.ConstantDeclaration;
 	'declaration.member':
+		| TSKindId.AnnotationTypeDeclaration
 		| TSKindId.AnnotationTypeElementDeclaration
+		| TSKindId.ClassDeclaration
 		| TSKindId.CompactConstructorDeclaration
 		| TSKindId.ConstantDeclaration
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.EnumConstant
+		| TSKindId.EnumDeclaration
 		| TSKindId.FieldDeclaration
+		| TSKindId.InterfaceDeclaration
 		| TSKindId.MethodDeclaration
+		| TSKindId.RecordDeclaration
 		| TSKindId.StaticInitializer;
 	'declaration.member.constant': TSKindId.ConstantDeclaration;
 	'declaration.member.constructor': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
@@ -131,6 +136,12 @@ export interface PortableIds {
 	'declaration.member.method.static.protected': TSKindId.MethodDeclaration;
 	'declaration.member.method.static.public': TSKindId.MethodDeclaration;
 	'declaration.member.static_block': TSKindId.StaticInitializer;
+	'declaration.member.type':
+		| TSKindId.AnnotationTypeDeclaration
+		| TSKindId.ClassDeclaration
+		| TSKindId.EnumDeclaration
+		| TSKindId.InterfaceDeclaration
+		| TSKindId.RecordDeclaration;
 	'declaration.module': TSKindId.ModuleDeclaration;
 	'declaration.parameter': TSKindId.FormalParameter | TSKindId.ReceiverParameter | TSKindId.SpreadParameter;
 	'declaration.parameter.constant': TSKindId.FormalParameter | TSKindId.SpreadParameter;
@@ -914,6 +925,7 @@ export interface PortableTexts {
 	'declaration.member.method.static.protected': never;
 	'declaration.member.method.static.public': never;
 	'declaration.member.static_block': never;
+	'declaration.member.type': never;
 	'declaration.module': never;
 	'declaration.parameter': never;
 	'declaration.parameter.constant': never;
@@ -1174,6 +1186,7 @@ export interface PortableKindsAt {
 		readonly field: PortableKindsAt['declaration.member.field'];
 		readonly method: PortableKindsAt['declaration.member.method'];
 		readonly static_block: PortableKindsAt['declaration.member.static_block'];
+		readonly type: PortableKindsAt['declaration.member.type'];
 	};
 	'declaration.member.constant': { readonly $namespace: 'declaration.member.constant' };
 	'declaration.member.constructor': {
@@ -1299,6 +1312,7 @@ export interface PortableKindsAt {
 	'declaration.member.method.static.protected': { readonly $path: 'declaration.member.method.static.protected' };
 	'declaration.member.method.static.public': { readonly $path: 'declaration.member.method.static.public' };
 	'declaration.member.static_block': { readonly $path: 'declaration.member.static_block' };
+	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.module': { readonly $path: 'declaration.module' };
 	'declaration.parameter': {
 		readonly $path: 'declaration.parameter';
@@ -1901,6 +1915,7 @@ export interface PortableIsAt {
 		readonly field: PortableIsAt['declaration.member.field'];
 		readonly method: PortableIsAt['declaration.member.method'];
 		readonly static_block: PortableIsAt['declaration.member.static_block'];
+		readonly type: PortableIsAt['declaration.member.type'];
 	};
 	'declaration.member.constant': PortableGuard<
 		PortableIds['declaration.member.constant'],
@@ -2199,6 +2214,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.static_block']
+	> & {};
+	'declaration.member.type': PortableGuard<
+		PortableIds['declaration.member.type'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.type']
 	> & {};
 	'declaration.module': PortableGuard<
 		PortableIds['declaration.module'],

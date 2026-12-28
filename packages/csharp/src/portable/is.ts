@@ -84,7 +84,11 @@ const kinds0 = (kind: number): any => {
 };
 const kinds1 = (kind: number): any => {
 	switch (kind) {
+		case 270:
+		case 272:
 		case 277:
+		case 278:
+		case 280:
 		case 292:
 		case 293:
 		case 296:
@@ -92,6 +96,10 @@ const kinds1 = (kind: number): any => {
 		case 301:
 		case 302:
 		case 307:
+		case 571:
+		case 572:
+		case 575:
+		case 576:
 			return true;
 		default:
 			return false;
@@ -4212,7 +4220,8 @@ const tree = (path: any, namespace: any) => ({
 						})
 					})
 				})
-			})
+			}),
+			type: namespace('declaration.member.type', kinds11)
 		}),
 		module: path('declaration.module', (kind: number) => kind === 267 || kind === 268, {
 			file_scoped: path('declaration.module.file_scoped', (kind: number) => kind === 268)

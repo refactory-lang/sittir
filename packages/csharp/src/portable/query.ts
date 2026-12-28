@@ -883,7 +883,10 @@ export const queryPaths: QueryPaths = (path: string) => {
 		case 'declaration.import.specifier':
 			return { kinds: [547] };
 		case 'declaration.member':
-			return { kinds: [277, 292, 293, 296, 297, 299, 300, 301, 302, 304, 305, 307], reads: reads17 };
+			return {
+				kinds: [270, 272, 277, 278, 280, 292, 293, 296, 297, 299, 300, 301, 302, 304, 305, 307, 571, 572, 575, 576],
+				reads: reads17
+			};
 		case 'declaration.member.accessor':
 			return { kinds: [304], reads: reads18 };
 		case 'declaration.member.accessor.adder':
@@ -1466,6 +1469,8 @@ export const queryPaths: QueryPaths = (path: string) => {
 			return { kinds: [307], reads: reads286 };
 		case 'declaration.member.property.signature.abstract.public.internal':
 			return { kinds: [307], reads: reads287 };
+		case 'declaration.member.type':
+			return { kinds: [270, 272, 278, 280, 571, 572, 575, 576] };
 		case 'declaration.module':
 			return { kinds: [267, 268] };
 		case 'declaration.module.file_scoped':

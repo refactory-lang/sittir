@@ -132,17 +132,25 @@ export interface PortableIds {
 	'declaration.import.specifier': TSKindId.UsingDirectiveAlias;
 	'declaration.member':
 		| TSKindId.AccessorDeclaration
+		| TSKindId.ClassDeclaration
 		| TSKindId.ConstructorDeclaration
 		| TSKindId.ConversionOperatorDeclaration
+		| TSKindId.DelegateDeclaration
 		| TSKindId.DestructorDeclaration
+		| TSKindId.EnumDeclarationWithBody
+		| TSKindId.EnumDeclarationWithoutBody
 		| TSKindId.EnumMemberDeclaration
 		| TSKindId.EventDeclaration
 		| TSKindId.EventFieldDeclaration
 		| TSKindId.FieldDeclaration
 		| TSKindId.IndexerDeclaration
+		| TSKindId.InterfaceDeclaration
 		| TSKindId.MethodDeclaration
 		| TSKindId.OperatorDeclaration
-		| TSKindId.PropertyDeclaration;
+		| TSKindId.PropertyDeclaration
+		| TSKindId.RecordDeclarationClass
+		| TSKindId.RecordDeclarationStruct
+		| TSKindId.StructDeclaration;
 	'declaration.member.accessor': TSKindId.AccessorDeclaration;
 	'declaration.member.accessor.adder': TSKindId.AccessorDeclaration;
 	'declaration.member.accessor.adder.private': TSKindId.AccessorDeclaration;
@@ -434,6 +442,15 @@ export interface PortableIds {
 	'declaration.member.property.signature.abstract.protected.internal': TSKindId.PropertyDeclaration;
 	'declaration.member.property.signature.abstract.public': TSKindId.PropertyDeclaration;
 	'declaration.member.property.signature.abstract.public.internal': TSKindId.PropertyDeclaration;
+	'declaration.member.type':
+		| TSKindId.ClassDeclaration
+		| TSKindId.DelegateDeclaration
+		| TSKindId.EnumDeclarationWithBody
+		| TSKindId.EnumDeclarationWithoutBody
+		| TSKindId.InterfaceDeclaration
+		| TSKindId.RecordDeclarationClass
+		| TSKindId.RecordDeclarationStruct
+		| TSKindId.StructDeclaration;
 	'declaration.module': TSKindId.FileScopedNamespaceDeclaration | TSKindId.NamespaceDeclaration;
 	'declaration.module.file_scoped': TSKindId.FileScopedNamespaceDeclaration;
 	'declaration.parameter': TSKindId.FunctionPointerParameter | TSKindId.Parameter | TSKindId.ParameterArray;
@@ -1988,6 +2005,7 @@ export interface PortableTexts {
 	'declaration.member.property.signature.abstract.protected.internal': never;
 	'declaration.member.property.signature.abstract.public': never;
 	'declaration.member.property.signature.abstract.public.internal': never;
+	'declaration.member.type': never;
 	'declaration.module': never;
 	'declaration.module.file_scoped': never;
 	'declaration.parameter': never;
@@ -2483,6 +2501,7 @@ export interface PortableKindsAt {
 		readonly method: PortableKindsAt['declaration.member.method'];
 		readonly operator: PortableKindsAt['declaration.member.operator'];
 		readonly property: PortableKindsAt['declaration.member.property'];
+		readonly type: PortableKindsAt['declaration.member.type'];
 	};
 	'declaration.member.accessor': {
 		readonly $namespace: 'declaration.member.accessor';
@@ -3597,6 +3616,7 @@ export interface PortableKindsAt {
 	'declaration.member.property.signature.abstract.public.internal': {
 		readonly $path: 'declaration.member.property.signature.abstract.public.internal';
 	};
+	'declaration.member.type': { readonly $namespace: 'declaration.member.type' };
 	'declaration.module': {
 		readonly $path: 'declaration.module';
 		readonly file_scoped: PortableKindsAt['declaration.module.file_scoped'];
@@ -4719,6 +4739,7 @@ export interface PortableIsAt {
 		readonly method: PortableIsAt['declaration.member.method'];
 		readonly operator: PortableIsAt['declaration.member.operator'];
 		readonly property: PortableIsAt['declaration.member.property'];
+		readonly type: PortableIsAt['declaration.member.type'];
 	};
 	'declaration.member.accessor': PortableGuard<
 		PortableIds['declaration.member.accessor'],
@@ -6662,6 +6683,12 @@ export interface PortableIsAt {
 		CsharpNode,
 		TSKindId,
 		PortableTexts['declaration.member.property.signature.abstract.public.internal']
+	> & {};
+	'declaration.member.type': PortableGuard<
+		PortableIds['declaration.member.type'],
+		CsharpNode,
+		TSKindId,
+		PortableTexts['declaration.member.type']
 	> & {};
 	'declaration.module': PortableGuard<
 		PortableIds['declaration.module'],

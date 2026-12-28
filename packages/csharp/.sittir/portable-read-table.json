@@ -261,6 +261,7 @@
 			],
 			"targets": [
 				"declaration.constant",
+				"declaration.type",
 				"expression.function"
 			]
 		},
@@ -342,21 +343,30 @@
 		"declaration.member": {
 			"ids": [
 				304,
+				270,
 				297,
 				293,
+				280,
 				299,
+				571,
+				572,
 				277,
 				301,
 				302,
 				296,
 				305,
+				278,
 				300,
 				292,
-				307
+				307,
+				575,
+				576,
+				272
 			],
 			"namespace": true,
 			"targets": [
-				"declaration.constant"
+				"declaration.constant",
+				"declaration.type"
 			]
 		},
 		"declaration.member.accessor": {
@@ -1834,6 +1844,22 @@
 		"declaration.member.property.signature.abstract.public.internal": {
 			"ids": [
 				307
+			]
+		},
+		"declaration.member.type": {
+			"ids": [
+				270,
+				280,
+				571,
+				572,
+				278,
+				575,
+				576,
+				272
+			],
+			"namespace": true,
+			"targets": [
+				"declaration.type"
 			]
 		},
 		"declaration.module": {
@@ -3759,6 +3785,7 @@
 				"attribute",
 				"declaration",
 				"declaration.constant",
+				"declaration.type",
 				"expression",
 				"expression.function",
 				"identifier",
@@ -3852,6 +3879,7 @@
 			"targets": [
 				"declaration",
 				"declaration.constant",
+				"declaration.type",
 				"expression.function"
 			]
 		},
