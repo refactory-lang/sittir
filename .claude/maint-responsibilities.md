@@ -20,7 +20,7 @@ When maint sees one of these fall behind (a merged PR whose task isn't ticked, a
 - **A session that still polls:** a `gh pr checks` or `gh run watch` loop, or a wait script around `gh`, in a peer's processes is reported to brainstorm.
 - **Every open PR, each time its state is read:** required checks, review threads (Copilot's included) and conflicts.
   - **Red:** tell the Owner line's session, naming the failing test and its first error, not just the job.
-  - **Green with no open threads:** tell brainstorm `#N green on <sha>`, only once Copilot has reviewed the PR. A PR Copilot never reviewed has no threads because nobody read it. Tell its owner to request the review instead.
+  - **Green with no open threads:** tell brainstorm `#N green on <sha>`, with whether any review exists on the PR. Copilot reviews come unrequested or not at all, and a request for one does nothing (the user, 2026-11-17: "Copilot doesn't work anymore"), so nobody waits for one or asks for one. A PR with no review has no threads because nobody but its own session's reviews read it; say so in the message.
 - **A failure that may be a flake:** gather the proof and send it to brainstorm, who decides whether the merge goes ahead ("If something is provably a flake we can merge it", the user, 2026-11-12). The proof needs all three:
   1. the failing test passes at the same head, in another leg of the same run or in a re-run;
   2. it failed by timeout or a runner fault, not by an assertion or a wrong value;
