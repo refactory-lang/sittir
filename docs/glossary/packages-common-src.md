@@ -2377,7 +2377,7 @@ The texts of the content tokens among a node's items, in order: `closer` is the 
 
 ### `packages/common/src/portable/project-values.ts::lostIn`
 
-Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text is not empty, or a kind id where the path's other claims test the slot. `meaning` is the generated function that gives the text of a kind's meaning facets; a kind it answers `undefined` for, and every kind where it is left out, counts by the node's own text.
+Whether the items of a slot an arm did not read hold meaning the read would drop: a node whose meaningful text is not empty, or, where the path's other claims test the slot (`numbered`), a kind id or the `true` of a slot that holds one optional token. `meaning` is the generated function that gives the text of a kind's meaning facets; a kind it answers `undefined` for, and every kind where it is left out, counts by the node's own text.
 
 ### `packages/common/src/portable/slot-values.ts::Carrying`
 
