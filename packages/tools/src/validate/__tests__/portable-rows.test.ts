@@ -1,10 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { collectValidatorFailuresForGrammar, type GrammarCounts } from '../../commands.ts';
+import { collectValidatorFailuresForGrammar, toValidationRun, type GrammarCounts } from '../../commands.ts';
 import { buildValidationReport } from '../validation-report.ts';
 import { diffValidationReports } from '../report-diff.ts';
 import type { PortableRoundTripResult } from '../portable-round-trip.ts';
 
-const none = { errors: [], astMismatches: [], foldedMismatches: [], excluded: [], refused: [], issues: [] };
+const none = {
+	errors: [],
+	astMismatches: [],
+	foldedMismatches: [],
+	excluded: [],
+	refused: [],
+	issues: [],
+	trivia: [],
+	spellingNormalized: [],
+	flagReordered: [],
+	stored: { slots: 0 }
+};
 
 const clean: PortableRoundTripResult = {
 	total: 4,
@@ -20,8 +31,8 @@ const clean: PortableRoundTripResult = {
 	astMismatches: []
 };
 
-const rowsOf = (portableRoundTrip: PortableRoundTripResult | undefined) =>
-	collectValidatorFailuresForGrammar({
+const countsOf = (portableRoundTrip: PortableRoundTripResult | undefined) =>
+	({
 		grammar: 'python',
 		backend: 'native',
 		from: none,
@@ -33,7 +44,9 @@ const rowsOf = (portableRoundTrip: PortableRoundTripResult | undefined) =>
 		builtRenderParse: none,
 		storedLayout: none,
 		portableRoundTrip
-	} as unknown as GrammarCounts);
+	}) as unknown as GrammarCounts;
+
+const rowsOf = (portableRoundTrip: PortableRoundTripResult | undefined) => collectValidatorFailuresForGrammar(countsOf(portableRoundTrip));
 
 describe('the validation report rows of the portable round trip', () => {
 	it('has none for a clean round trip, nor for a grammar without a portable surface', () => {
@@ -81,6 +94,25 @@ describe('the validation report rows of the portable round trip', () => {
 			{ entry: 'Broken', kind: 'call', code: 'portable-round-trip-carried', severity: 'info', message: 'error' }
 		]);
 		expect(rows[0]).toMatchObject({ modifiers: ['debug'] });
+	});
+
+	it('records in the history the nodes kept whole, not the entries that keep one, and none a parse error forces', () => {
+		const run = toValidationRun(
+			countsOf({
+				...clean,
+				carried: [
+					{
+						entry: 'Strings',
+						carries: [
+							{ kind: 'interpolation', reason: 'modifiers', modifiers: ['debug'] },
+							{ kind: 'string', reason: 'readOnly' }
+						]
+					}
+				],
+				erred: [{ entry: 'Broken', carries: [{ kind: 'call', reason: 'error' }] }]
+			})
+		);
+		expect(run.portableRoundTripCarriedNodes).toBe(2);
 	});
 
 	it('has one info row for the entries whose source does not parse cleanly, with their count, and none under a ceiling', () => {

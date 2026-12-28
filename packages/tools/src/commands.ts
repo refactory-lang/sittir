@@ -66,6 +66,8 @@ export function formatBackendLabel(backend: Backend): 'native' {
 
 const portableFailureLabel = ({ entry, stage }: PortableRoundTripFailure): string => `${entry} (${stage})`;
 
+const carriedNodes = ({ carried }: PortableRoundTripResult): number => carried.reduce((count, { carries }) => count + carries.length, 0);
+
 export interface GrammarCounts {
 	readonly grammar: GrammarName;
 	readonly backend: Backend;
@@ -128,7 +130,7 @@ export function formatGrammarCounts(counts: GrammarCounts): string {
 		...(portableRoundTrip === undefined
 			? []
 			: [
-					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarried=${portableRoundTrip.carried.length}    portable-round-tripExcluded=${portableRoundTrip.excluded.length}`
+					`  portable-round-tripPass=${portableRoundTrip.pass}    portable-round-tripTotal=${portableRoundTrip.total}    portable-round-tripAstMatchPass=${portableRoundTrip.astMatchPass}    portable-round-tripFlagReordered=${portableRoundTrip.flagReordered}    portable-round-tripCarriedNodes=${carriedNodes(portableRoundTrip)}    portable-round-tripExcluded=${portableRoundTrip.excluded.length}`
 				])
 	];
 	const rtFails = formatFirstFailures(
@@ -252,7 +254,7 @@ export function toValidationRun(counts: GrammarCounts): ValidationRun {
 					portableRoundTripPass: portableRoundTrip.pass,
 					portableRoundTripTotal: portableRoundTrip.total,
 					portableRoundTripAstMatchPass: portableRoundTrip.astMatchPass,
-					portableRoundTripCarried: portableRoundTrip.carried.length
+					portableRoundTripCarriedNodes: carriedNodes(portableRoundTrip)
 				})
 	};
 }
