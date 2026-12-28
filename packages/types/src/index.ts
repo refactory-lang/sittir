@@ -234,15 +234,17 @@ export interface Terminal<ID extends number = number, V extends string = string>
  * whose lists one list takes, such as `(x)`, `(x, o: O)` and `(x, o?: O)`,
  * spread as that one list, and an `any` covers or is covered only by `any`.
  */
-export type ArgsOf<F> = F extends {
-	(...a: infer A extends readonly unknown[]): unknown;
-	(...b: infer B extends readonly unknown[]): unknown;
-	(...c: infer C extends readonly unknown[]): unknown;
-	(...d: infer D extends readonly unknown[]): unknown;
-	(...e: infer E extends readonly unknown[]): unknown;
-	(...f: infer G extends readonly unknown[]): unknown;
-	(...g: infer H extends readonly unknown[]): unknown;
-	(...h: infer I extends readonly unknown[]): unknown;
+export type ArgsOf<F> = F extends unknown ? SignaturesOf<{ readonly of: F }> : never;
+
+type SignaturesOf<Holder> = Holder extends {
+	of(...a: infer A extends readonly unknown[]): unknown;
+	of(...b: infer B extends readonly unknown[]): unknown;
+	of(...c: infer C extends readonly unknown[]): unknown;
+	of(...d: infer D extends readonly unknown[]): unknown;
+	of(...e: infer E extends readonly unknown[]): unknown;
+	of(...f: infer G extends readonly unknown[]): unknown;
+	of(...g: infer H extends readonly unknown[]): unknown;
+	of(...h: infer I extends readonly unknown[]): unknown;
 }
 	? Uncovered<
 			| UnlessRestated<MutableRest<A>, MutableRest<B> | MutableRest<C> | MutableRest<D> | MutableRest<E> | MutableRest<G> | MutableRest<H> | MutableRest<I>>
@@ -254,10 +256,7 @@ export type ArgsOf<F> = F extends {
 			| UnlessRestated<MutableRest<H>, MutableRest<I>>
 			| MutableRest<I>
 		>
-	: F extends (...args: infer Last extends readonly unknown[]) => unknown
-		? MutableRest<Last>
-		: never;
-
+	: never;
 
 type AnyBuilderFn = (...args: never[]) => unknown;
 
