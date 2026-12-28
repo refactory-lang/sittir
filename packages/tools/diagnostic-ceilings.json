@@ -1,4 +1,5 @@
 {
-	"rust": { "portable-integer-partial": 3 },
-	"typescript": { "accessor-class-clash": 1, "read-render-parse-folded-mismatch": 3, "regex-pattern-rewritten": 1 }
+	"python": { "portable-round-trip-ast-mismatch": 38, "portable-round-trip-error": 3 },
+	"rust": { "portable-integer-partial": 3, "portable-round-trip-ast-mismatch": 35, "portable-round-trip-error": 9 },
+	"typescript": { "accessor-class-clash": 1, "portable-round-trip-ast-mismatch": 86, "portable-round-trip-error": 11, "read-render-parse-folded-mismatch": 3, "regex-pattern-rewritten": 1 }
 }
