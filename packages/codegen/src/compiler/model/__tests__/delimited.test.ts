@@ -119,6 +119,22 @@ describe('the content a closer holds', () => {
 	}, COMPILE_TIMEOUT);
 });
 
+describe('the run of a delimiter', () => {
+	it('is counted from the content of a string, whose text can hold the closer, and not from the code in an interpolation', async () => {
+		const { nodes } = (await emitReadyModel('csharp')).nodeMap;
+		const runOf = (kind: string) => {
+			const storage = storageNodeOf(nodes.get(kind));
+			if (!(storage instanceof AbstractAssembledCompound)) throw new Error(`${kind} is not a compound`);
+			return { delimited: storage.delimiterFacets !== undefined, run: storage.delimiterFacets?.run };
+		};
+		expect(['raw_string_literal', 'interpolated_string_expression_raw', 'interpolation'].map(runOf)).toEqual([
+			{ delimited: true, run: '"' },
+			{ delimited: true, run: '"' },
+			{ delimited: true, run: undefined }
+		]);
+	}, COMPILE_TIMEOUT);
+});
+
 describe('the facets of a delimiter token', () => {
 	const rolesOf = (nodes: ReadonlyMap<string, unknown>, kind: string) => {
 		const token = nodes.get(kind);

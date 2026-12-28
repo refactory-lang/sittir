@@ -268,6 +268,18 @@ export function freeTextOf(node: AbstractAssembledCompound, { nodes, rules }: Mo
 	return { leaves, excluded: otherLeaders.ranges, opened };
 }
 
+export function textCanClose(node: AbstractAssembledCompound, tokens: readonly [open: string, close: string], { nodes, rules }: ModelTrees): boolean {
+	const facts = new DelimitedFacts(nodes, rules);
+	const rule = rules[node.kind]!;
+	const members = rule.type === SEQ ? rule.members : [];
+	const [open, close] = tokens.map((kind) => members.findIndex((member) => member.type === SYMBOL && member.name === kind)) as [number, number];
+	const closing = facts.leadersOfKind(tokens[1]);
+	return members
+		.slice(open + 1, close)
+		.flatMap((member) => facts.alternatives(member))
+		.some((arm) => facts.isText(arm) && facts.variableLeaves(arm) > 0 && facts.leadersOfRule(arm).meets(closing));
+}
+
 export function contentLeavesOf(node: AbstractAssembledCompound, { nodes, rules }: ModelTrees, pattern: string): readonly string[] {
 	const facts = new DelimitedFacts(nodes, rules);
 	const content = contentArmsOf(node, facts, nodes);

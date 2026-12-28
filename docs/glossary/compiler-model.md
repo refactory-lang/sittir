@@ -4984,6 +4984,10 @@ The grammar-wide facts a leaf verdict reads beyond the node map: the `word` rule
 
 The content leaves of a delimited compound: the leaves its pattern reads as content, given the node map.
 
+### `packages/codegen/src/compiler/model/delimited.ts::textCanClose`
+
+Whether the content between a compound's two delimiter tokens holds variable text that can begin with a character its closer begins with, as a raw string's content can hold quotes. Only then is a delimiter's run counted from the content. C#'s `interpolation` holds code between its braces, so the braces in that code say nothing about its own: `$"{f(new A { X = 1 })}"` keeps one on each side.
+
 ### `packages/codegen/src/compiler/model/delimited.ts::freeTextOf`
 
 The free-text facet of a delimited compound, derived from its content and escape text, or undefined when it has none.

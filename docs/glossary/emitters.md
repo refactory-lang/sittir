@@ -10439,7 +10439,8 @@ The delimiter a list takes when unset: its site, and whether its trailing delimi
 The facts a delimited kind's delimiters are chosen by when its content changes
 (`sittir_core::delimiters::fill`): the slots that hold them, the content slots the
 choice reads, and the kind's delimiter spec from its model facets. A facet kind
-with no kind id, or a run or escape that is not one character, fails codegen.
+with no kind id, or a run or escape that is not one character, fails codegen. A
+kind whose facets name neither arms nor a run chooses nothing, so it has none.
 
 ### `packages/codegen/src/emitters/render-module.ts::prepareFunctionOf`
 

@@ -1,7 +1,7 @@
 import { SEQ, STRING, SYMBOL } from '@sittir/model/rule-types'; // @rule-type-consts
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import type { RenderRule } from '@sittir/model/rule';
-import { contentLeavesOf, freeTextOf, type ModelTrees, type RenderTable } from './delimited.ts';
+import { contentLeavesOf, freeTextOf, textCanClose, type ModelTrees, type RenderTable } from './delimited.ts';
 import { storageNodeOf, AbstractAssembledCompound, AssembledLeaf, AssembledLexedPattern, isNodeRef, isPatternValue, isTerminalValue, memberOf, storageKindOfRef, type AssembledNode, type AssembledNonterminal, type DelimiterPreference, type FreeTextGate } from './node-map.ts';
 import { type DelimiterArm, type DelimiterFacetRole, type DelimiterFacets } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../types.ts';
@@ -136,11 +136,11 @@ function stampContentLeaves(node: AbstractAssembledCompound, close: AssembledLex
 	}
 }
 
-function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, close: AssembledLexedPattern, rules: RenderTable): DelimiterFacets {
+function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, close: AssembledLexedPattern, trees: ModelTrees): DelimiterFacets {
 	const [openSlot, closeSlot] = slotsOf(node, open, close);
 	const facet = derivedFacetOf(node.kind, open);
 	const mirror = derivedFacetOf(node.kind, close);
-	const run = runOf(node.kind, facet);
+	const run = textCanClose(node, [open.kind, close.kind], trees) ? runOf(node.kind, facet) : undefined;
 	const escape = escapeOf(facet);
 	return {
 		open: openSlot.name,
@@ -148,7 +148,7 @@ function factsOf(node: AbstractAssembledCompound, open: AssembledLexedPattern, c
 		arms: armsOf(node.kind, facet),
 		...(run === undefined ? {} : { run: run.char }),
 		...(run?.max === undefined ? {} : { maxRun: run.max }),
-		closeLead: leadOf(close, mirror, rules),
+		closeLead: leadOf(close, mirror, trees.rules),
 		...(escape === undefined ? {} : { escape })
 	};
 }
@@ -197,7 +197,7 @@ export function stampDelimiterFacets(nodeMap: NodeMap): void {
 		claim(node.kind, close);
 		stampRoles(node.kind, open, (slot) => openRole(slot, close));
 		stampRoles(node.kind, close, (slot) => closeRole(slot, open));
-		node.delimiterFacets = factsOf(node, open, close, trees.rules);
+		node.delimiterFacets = factsOf(node, open, close, trees);
 		node.delimiterPreference = preferenceOf(slotsOf(node, open, close)[0], open);
 		stampContentLeaves(node, close, trees);
 		const freeText = freeTextOf(node, trees, node.delimiterFacets.escape);

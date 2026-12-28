@@ -31643,20 +31643,20 @@ pub struct InterpolationNode {
     #[height]
     height: u16,
     #[wire(key = "_interpolation_open_brace")]
-    #[slot(number = 0, word = 2, delimiter)]
+    #[slot(number = 0, word = 2)]
     pub interpolation_open_brace: ::sittir_core::SlotValue<InterpolationOpenBraceNode, true>,
     #[wire(key = "_expression")]
-    #[slot(number = 1, field = field::EXPRESSION, word = 3, bounded)]
+    #[slot(number = 1, field = field::EXPRESSION, word = 3)]
     pub expression: ::sittir_core::SlotValue<ExpressionNode>,
     #[wire(key = "_interpolation_alignment_clause")]
-    #[slot(number = 2, field = field::INTERPOLATION_ALIGNMENT_CLAUSE, word = 4, bounded)]
+    #[slot(number = 2, field = field::INTERPOLATION_ALIGNMENT_CLAUSE, word = 4)]
     pub interpolation_alignment_clause: Option<::sittir_core::SlotValue<InterpolationAlignmentClauseNode>>,
     #[wire(key = "_format_spec")]
-    #[slot(number = 3, field = field::FORMAT_SPEC, word = 5, bounded)]
+    #[slot(number = 3, field = field::FORMAT_SPEC, word = 5)]
     pub format_spec: Option<::sittir_core::SlotValue<InterpolationFormatClauseNode>>,
     #[wire(key = "_interpolation_close_brace")]
-    #[slot(number = 4, word = 6, delimiter)]
-    pub interpolation_close_brace: ::sittir_core::SlotValue<InterpolationCloseBraceNode>,
+    #[slot(number = 4, word = 6)]
+    pub interpolation_close_brace: ::sittir_core::SlotValue<InterpolationCloseBraceNode, true>,
 }
 
 impl ::sittir_core::view::KindOf for InterpolationNode {
@@ -31723,20 +31723,6 @@ fn prepare_interpolation<N: InterpolationPrepare + ?Sized>(node: &mut N, overlay
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.interpolation_alignment_clause, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.format_spec, overlay, ctx)?;
     ::sittir_core::prepare::SlotTarget::prepare(&mut parts.interpolation_close_brace, overlay, ctx)?;
-    ::sittir_core::delimiters::fill(
-        &mut parts.layout,
-        &mut parts.interpolation_open_brace,
-        &mut parts.interpolation_close_brace,
-        overlay,
-        &::sittir_core::delimiters::DelimiterSpec { kind: "interpolation", arms: &[], run: Some('{'), max_run: None, close_lead: "}", escape: None, id: ::sittir_core::types::KindId(439), free_text: &[], excluded: &[], opened: &[], gate: None, whitespace: &options::WHITESPACE },
-        ctx,
-        |overlay: &N::Overlay, w: &mut dyn ::sittir_core::render::RenderSink| {
-            ::sittir_core::prepare::RenderSlot::render_slot(&parts.expression, overlay, ctx, w)?;
-            ::sittir_core::prepare::RenderSlot::render_slot(&parts.interpolation_alignment_clause, overlay, ctx, w)?;
-            ::sittir_core::prepare::RenderSlot::render_slot(&parts.format_spec, overlay, ctx, w)?;
-            Ok(())
-        },
-    )?;
     Ok(())
 }
 
@@ -58343,9 +58329,14 @@ fn render_interpolation<N: InterpolationFields + ?Sized>(node: &N, w: &mut dyn :
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_alignment_clause", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_alignment_clause.render(w))?;
     if format_spec.is_present() {
-        w.join_arm(::sittir_core::render::JoinArm::NEXT.ending(":"));
+        if format_spec.is_present() {
+            w.join_arm(::sittir_core::render::JoinArm::NEXT.ending(":"));
+        }
+        ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_format_spec", ::sittir_core::types::ItemIndex(0), w, |w| format_spec.render(w))?;
+        if format_spec.is_present() {
+            w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+        }
     }
-    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_format_spec", ::sittir_core::types::ItemIndex(0), w, |w| format_spec.render(w))?;
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_interpolation_close_brace", ::sittir_core::types::ItemIndex(0), w, |w| interpolation_close_brace.render(w))?;
     Ok(())
 }
@@ -58357,7 +58348,6 @@ fn render_interpolation_alignment_clause<N: InterpolationAlignmentClauseFields +
     w.site_at(options::SITE_INTERPOLATION_ALIGNMENT_CLAUSE_COMMA_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
-    w.edge(::sittir_core::types::KindId(440), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 
@@ -58368,7 +58358,6 @@ fn render_interpolation_format_clause<N: InterpolationFormatClauseFields + ?Size
     w.site_at(options::SITE_INTERPOLATION_FORMAT_CLAUSE_COLON_AFTER);
     w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_elements", ::sittir_core::types::ItemIndex(0), w, |w| elements.render(w))?;
-    w.edge(::sittir_core::types::KindId(441), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
 }
 

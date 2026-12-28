@@ -39,7 +39,7 @@ import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
 import type { AssembledNode, RenderTemplateSurface, AssembledNonterminal, StorageNode } from '../compiler/model/node-map.ts';
-import type { ModelType } from '@sittir/model/node-model-members';
+import type { DelimiterFacets, ModelType } from '@sittir/model/node-model-members';
 import {
 	AbstractAssembledCompound,
 	AssembledPolymorph,
@@ -2978,10 +2978,16 @@ function renderNodeDataStruct(
 	};
 }
 
+function chosenDelimitersOf(node: StorageNode | undefined): DelimiterFacets | undefined {
+	const facets = node instanceof AbstractAssembledCompound ? node.delimiterFacets : undefined;
+	return facets !== undefined && (facets.arms.length > 0 || facets.run !== undefined) ? facets : undefined;
+}
+
 function delimitersOf(node: AssembledNode, kindEntries: readonly KindEnumEntry[]): PrepareFunctionInput['delimiters'] {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimiterFacets === undefined) return undefined;
-	const { arms, run, maxRun, closeLead, escape } = nodeStorage.delimiterFacets;
+	const chosen = chosenDelimitersOf(nodeStorage);
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || chosen === undefined) return undefined;
+	const { arms, run, maxRun, closeLead, escape } = chosen;
 	const { freeText } = nodeStorage;
 	const kindIdOf = (kind: string, role: string): number => {
 		const id = findKindEntry(kindEntries, kind)?.id;
@@ -3033,7 +3039,7 @@ function delimitedSlotsOf(node: AbstractAssembledCompound): DelimitedSlots {
 
 function delimitedPrepareFlags(node: AssembledNode, slot: AssembledNonterminal): Pick<PrepareFlags, 'delimiter' | 'bounded'> {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimiterFacets === undefined) return { delimiter: false, bounded: false };
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || chosenDelimitersOf(nodeStorage) === undefined) return { delimiter: false, bounded: false };
 	const { open, close, content } = delimitedSlotsOf(nodeStorage);
 	return { delimiter: slot === open || slot === close, bounded: content.includes(slot) };
 }

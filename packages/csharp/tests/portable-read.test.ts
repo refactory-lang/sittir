@@ -75,6 +75,11 @@ describe.each(Object.entries(engines))("C#'s portable reading, in %s storage", (
 		expect(rebuilt).toBe('x = $"{a}{b}";\n');
 	});
 
+	it.each(['$"{f(new A { X = 1 })}"', '$"{f($"{a}")}"', '$"{f("}")}"', '$"{new A { X = 1 }}"', '$"""{f(new A { X = 1 })}"""', '$"{f(y)}"'])('builds one brace on each side of %s, whatever braces its expression holds', async (expression) => {
+		const { elements } = await valueOf(expression);
+		expect(elements).toMatchObject([{ $path: 'expression.interpolation' }]);
+	});
+
 	it('keeps the quotes of each interpolated string', async () => {
 		expect(await valueOf('$"a{b}"')).toMatchObject({ $path: 'literal.string.interpolated' });
 		expect(await valueOf('$@"a{b}"')).toMatchObject({ $path: 'literal.string.interpolated.verbatim' });

@@ -234,7 +234,7 @@ The opening text of the delimiter.
 
 ### `packages/model/src/node-model-members.ts::DelimiterFacets::run`
 
-The repeated-character text a delimiter run is made of, when the delimiter is a run.
+The repeated-character text a delimiter run is made of, when the delimiter is a run counted from the content. Absent for a run around content whose text can't hold the closer (`compiler/model/delimited.ts::textCanClose`): that one is written at its shortest.
 
 ### `packages/model/src/node-model-members.ts::Seat`
 
