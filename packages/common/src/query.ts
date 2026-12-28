@@ -33,7 +33,7 @@ import { handleArenaOf } from './built-ref.ts';
 import { coordinateAddress, hydrateWith, nodeAddressOf, type NodeAddress } from './utils.ts';
 import { linkUnder, routeReadOf } from './record-view.ts';
 import { nodeEquals } from './equals.ts';
-import { slotItems } from './record-view.ts';
+import { getterItems } from './record-view.ts';
 import { patternRefusal } from './query-pattern.ts';
 import { kindOf, type KindTest } from './language.ts';
 
@@ -432,7 +432,7 @@ function* slotEntries(
 }
 
 function viewedItems(context: Context, { slot, node }: { readonly slot: string; readonly node: object }): readonly unknown[] {
-	const items = slotItems(node, slot);
+	const items = getterItems(node, slot);
 	const held = slotsOf(context.hooks, (node as AnyUntypedNode).$type as number).get(slot);
 	return held?.keyword === undefined ? items : items.flatMap((item) => (typeof item === 'number' ? Array.from({ length: item }, () => held.keywordKind) : [item]));
 }
