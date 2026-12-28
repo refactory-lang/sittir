@@ -32,4 +32,14 @@ describe.each(runtimes)('an empty list in the portable api, in $nodeStorage stor
 	it.each(['function f() {}', 'class A {}', 'new Foo', 'new Foo()'])('builds %s back from what it read', (source) => {
 		expect(String(engine.render(runtime.build(read(source) as never) as never)).replace(/;?\s*$/, '')).toBe(source);
 	});
+
+	it('reads the attributes of a method as none, in a class and in an object literal', () => {
+		const [inClass, inObject] = [
+			(read('class A { m() {} }') as { readonly members: readonly unknown[] }).members[0],
+			(read('({ m() {} })') as { readonly expression: { readonly properties: readonly unknown[] } }).expression.properties[0]
+		];
+		for (const method of [inClass, inObject]) expect(method).toMatchObject({ $path: 'declaration.member.method', attributes: [] });
+		expect(engine.render(runtime.build(read('({ m() {} })') as never) as never).toString().replace(/\s+/g, ' ')).toContain('m() {}');
+		expect(read('export { a }')).not.toHaveProperty('attributes');
+	});
 });

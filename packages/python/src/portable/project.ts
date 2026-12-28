@@ -12,6 +12,7 @@ import {
 	facetText,
 	factAt,
 	handed,
+	heldItems,
 	integerFrom,
 	isNode,
 	joinedText,
@@ -40,7 +41,6 @@ import {
 	unfit,
 	valueKind,
 	valueText,
-	withHeld,
 	withRead
 } from '@sittir/common/portable/utils';
 import { nativeSlots } from '../wrap.js';
@@ -4558,13 +4558,14 @@ const declaration_function$335 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		name: '__init__'
+		name: '__init__',
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_function$171 = (
 	node: any,
@@ -4603,13 +4604,14 @@ const declaration_function$171 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_function$380 = (
 	node: any,
@@ -4649,13 +4651,14 @@ const declaration_function$380 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_import_namespace$311 = (
 	node: any,
@@ -4741,13 +4744,14 @@ const declaration_member_accessor_getter$380 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_accessor_setter$380 = (
 	node: any,
@@ -4797,13 +4801,14 @@ const declaration_member_accessor_setter$380 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) })
+		...(parameter_seated === undefined ? {} : { parameter: read(parameter_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_constructor$335 = (
 	node: any,
@@ -4847,13 +4852,14 @@ const declaration_member_constructor$335 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method$380 = (
 	node: any,
@@ -4903,13 +4909,14 @@ const declaration_member_method$380 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_class$380 = (
 	node: any,
@@ -4959,13 +4966,14 @@ const declaration_member_method_class$380 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_class_private_name$380 = (
 	node: any,
@@ -5016,7 +5024,10 @@ const declaration_member_method_class_private_name$380 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const structure1 = templated(
 		structure0,
@@ -5027,9 +5038,7 @@ const declaration_member_method_class_private_name$380 = (
 	);
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure1;
 };
 const declaration_member_method_private_name$380 = (
 	node: any,
@@ -5079,7 +5088,10 @@ const declaration_member_method_private_name$380 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const structure1 = templated(
 		structure0,
@@ -5090,9 +5102,7 @@ const declaration_member_method_private_name$380 = (
 	);
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure1;
 };
 const declaration_member_method_special$380$picked0 = (
 	node: any,
@@ -5135,13 +5145,14 @@ const declaration_member_method_special$380$picked0 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_special$380 = (
 	node: any,
@@ -5191,13 +5202,14 @@ const declaration_member_method_special$380 = (
 						1
 					),
 		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
-		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1)
+		parameters: parameters_seated === undefined ? [] : read(parameters_seated, carried, 1),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_static$380 = (
 	node: any,
@@ -5240,13 +5252,14 @@ const declaration_member_method_static$380 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_member_method_static_private_name$380 = (
 	node: any,
@@ -5290,7 +5303,10 @@ const declaration_member_method_static_private_name$380 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
 	const structure1 = templated(
 		structure0,
@@ -5301,9 +5317,7 @@ const declaration_member_method_static_private_name$380 = (
 	);
 	const unread = lostIn(node_async, false, meaning0) && !flags.includes('async') ? 'async' : undefined;
 	if (unread !== undefined) return kept(node, { reason: 'unread', slot: unread }, carried);
-	return withHeld(structure1, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure1;
 };
 const declaration_parameter$228 = (
 	node: any,
@@ -5392,11 +5406,12 @@ const declaration_type_class$180 = (
 						carried,
 						1
 					),
-		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) })
+		...(doc_seated === undefined ? {} : { doc: read(doc_seated, carried, 1) }),
+		attributes: heldItems(held, 'attributes', placed === undefined ? undefined : placed.taken, (item: any) =>
+			read(item, carried, 1)
+		)
 	};
-	return withHeld(structure0, held, placed === undefined ? undefined : placed.taken, (item: any) =>
-		read(item, carried, 1)
-	);
+	return structure0;
 };
 const declaration_type_type_alias$179 = (
 	node: any,

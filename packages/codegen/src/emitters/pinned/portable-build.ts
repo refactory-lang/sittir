@@ -1,5 +1,5 @@
 import { GENERATED_HEADER_TEXT, asciiJson } from '../../util/generated-source.ts';
-import { foldedKindsOf, holeTakerOf, leftOutWhenEmpty, refusedWordsOf, writtenModifiers } from '@sittir/model/portable-table';
+import { containerLists, foldedKindsOf, holeTakerOf, leftOutWhenEmpty, refusedWordsOf, writtenModifiers } from '@sittir/model/portable-table';
 import type { PortableBuildArm, PortableBuildPath, PortableBuildTable, PortableContainer, PortablePickTest, PortablePreset, PortableReadTexts, PortableSeat, PortableSlotRoute, PortableSlotStep, PortableSlotText, PortableSpelledFact, PortableTemplate, PortableValueBuild } from '@sittir/model/portable-table';
 import { Frame, buildText, containerSteps, descend, leavesOut, place, writeFlat, writeFrame, type FrameCode, type Given, type Part } from './portable-frames.ts';
 import { InternedUnions } from '../interned-unions.ts';
@@ -705,7 +705,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const testOf = (test: PortablePickTest, path: string, arm: PortableBuildArm, value: Primary, structure: boolean): Operand | undefined => {
 		const stated = (names: readonly string[]) => names.filter((name) => statesName(path, name));
 		if ('absent' in test)
-			return and([...stated(neededOf(path, test)).map((name) => binary(statedValue(path, value, name, structure), '!==', id('undefined'))), ...stated(test.absent).map((name) => binary(statedValue(path, value, name, structure), '===', id('undefined')))]);
+			return and([...stated(neededOf(path, test)).map((name) => binary(statedValue(path, value, name, structure), '!==', id('undefined'))), ...stated(test.absent).map((name) => {
+					const held = statedValue(path, value, name, structure);
+					return heldLists(path).includes(name) ? holdsItems(held, '===') : binary(held, '===', id('undefined'));
+				})]);
 		if ('empty' in test) return and(stated(test.empty).map((name) => binary(dot(listOf(dot(value, name)), 'length'), '===', num(0))));
 		if ('modifier' in test) return test.set ? flagged(value, test.modifier) : t.unaryExpression({ operator: '!', argument: flagged(value, test.modifier) });
 		if ('text' in test) return statesText(path, structure) ? binary(statedValue(path, value, '$value', structure), '===', str(test.text)) : fail(`${path} picks its arms by a text its input does not state`);
@@ -877,10 +880,15 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 	const or = (parts: readonly Operand[]): Operand | undefined => (parts.length === 0 ? undefined : parts.reduce((left, right) => binary(left, '||', right)));
 	const not = (operand: Operand): Operand => t.unaryExpression({ operator: '!', argument: operand });
 	const flagsOf = (facts: readonly PortableSpelledFact[]): readonly string[] => facts.flatMap((fact) => (fact.modifier === undefined ? [] : [fact.modifier]));
-	const holdsIn = (arm: PortableBuildArm, name: string, value: Primary, none: '===' | '!=='): Operand => {
-		const [held, absent] = [dot(value, name), binary(dot(value, name), none, id('undefined'))];
-		return ownedBy(arm.kind, name).some(isListed) ? paren(ternary(call(dot(id('Array'), 'isArray'), held), binary(dot(held, 'length'), none, num(0)), absent)) : absent;
+	const holdsItems = (held: Primary, none: '===' | '!=='): Operand =>
+		paren(ternary(call(dot(id('Array'), 'isArray'), held), binary(dot(held, 'length'), none, num(0)), binary(held, none, id('undefined'))));
+	const listsByKind = containerLists(table);
+	const heldLists = (path: string): readonly string[] => {
+		const row = rowOf(path);
+		return (row?.heldSlots ?? []).filter((name) => row!.arms.some((arm) => listsByKind.get(arm.kind)?.has(name) === true));
 	};
+	const holdsIn = (arm: PortableBuildArm, name: string, value: Primary, none: '===' | '!=='): Operand =>
+		ownedBy(arm.kind, name).some(isListed) ? holdsItems(dot(value, name), none) : binary(dot(value, name), none, id('undefined'));
 	const unstatedOf = (path: string, arm: PortableBuildArm, name: string, value: Primary): Operand | false | undefined => {
 		const facts = factsIn(arm, name);
 		if (facts.some((fact) => fact.modifier === undefined)) return false;
@@ -2148,8 +2156,10 @@ export function emitPortableModule(builders: B, input: PortableEmitInput<Portabl
 		const modifiers = writtenModifiers(arm);
 		const facts = sorted(arm.facts ?? [], (fact) => fact.name);
 		const own = arm.when.some((test) => 'literal' in test) ? undefined : (arm.literal?.value ?? arm.fixedText);
+		const unheld = heldLists(path).filter((name) => !slots.has(name));
 		return [
-			unheldGuard(path, value, [...slots], modifiers, facts.map((fact) => fact.name)),
+			...unheld.map((name) => when(holdsItems(dot(value, name), '!=='), ret(call(id(uses('unrouted')), str(path), str(name))))),
+			unheldGuard(path, value, [...slots, ...unheld], modifiers, facts.map((fact) => fact.name)),
 			...neededGuards(path, neededBy(path, arm), value),
 			...(own === undefined ? [] : [t.expressionStatement(call(id(uses('refuseOtherValue')), str(path), value, literalOf(own)))]),
 			...facts.flatMap(({ name, modifier }) => (modifier === undefined ? [] : [when(and([binary(atOf(value, name), '!==', id('undefined')), not(flagged(value, modifier))])!, ret(call(id(uses('unset')), str(path), str(name))))]))

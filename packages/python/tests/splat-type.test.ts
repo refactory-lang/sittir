@@ -19,7 +19,7 @@ describe('a starred type is the rest type, and only * stars a type, as CPython r
 
 	it('reads a starred parameter annotation as type.element.spread', () => {
 		expect(readOf('def f(*args: *Ts): pass\n')).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.function","name":"f","typeParameters":[],"parameters":[{"$path":"declaration.parameter","name":{"$path":"pattern.element.spread","pattern":"args"},"type":{"$path":"type.element.spread","type":"Ts"}}],"statements":["pass"]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.function","name":"f","typeParameters":[],"parameters":[{"$path":"declaration.parameter","name":{"$path":"pattern.element.spread","pattern":"args"},"type":{"$path":"type.element.spread","type":"Ts"}}],"statements":["pass"],"attributes":[]}]}'
 		);
 	});
 

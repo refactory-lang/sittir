@@ -2841,6 +2841,10 @@ Whether a slot route seats a list that takes holes, given the grammar's holed se
 
 Every seat of every slot in a build table, of slots a read alone fills too.
 
+### `packages/model/src/portable-table.ts::containerLists`
+
+For each kind, the lists a container holds for a node of that kind: rust's `attributes`, python's decorators. The build and the grammar map ask it over all the kinds of a path, since a list the path declares reads `[]` also at a kind no container ever holds, such as rust's closure parameter without a type. There the build counts `[]` as left out when it picks a form, and the map types the slot as an empty list.
+
 ### `packages/model/src/portable-table.ts::containerSetModifiers`
 
 The modifiers a container sets on the node it holds, by the node's kind: rust's `pub` is written by the item, but python's `static` by the decorator around a method. A build gives such a modifier to the seat, and the arm it places is built without it.
@@ -2879,7 +2883,7 @@ Set on a path some arm of which reads its `$value` as a number (`PortableBuildAr
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::heldSlots`
 
-The path's slots that a container of its node holds, not the node itself: rust's `attributes`, held by the node that wraps an attributed item, or python's decorators, read as `attributes`. A read adds what the container holds only to a path that states its slots (`withHeld`); any other path in such a container keeps the container whole when it holds something (`keptWhole`), so nothing written there is dropped without a report. A list the container holds reads `[]` when it holds no items, and the path's own build function, which builds no container, takes that `[]` and refuses a list with items.
+The path's slots that a container of its node holds, not the node itself: rust's `attributes`, held by the node that wraps an attributed item, or python's decorators, read as `attributes`. A read adds what the container holds only to a path that states its slots (`withHeld`); any other path in such a container keeps the container whole when it holds something (`keptWhole`), so nothing written there is dropped without a report. A list among them reads `[]` in every form of the path, whether the container holds no items or the node stands without one: rust's parameter of a closure, typescript's method in an object literal, python's undecorated function. The path's own build function, which builds no container, takes that `[]` and refuses a list with items.
 
 ### `packages/model/src/portable-table.ts::PortableBuildPath::root`
 

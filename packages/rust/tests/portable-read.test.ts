@@ -131,6 +131,19 @@ describe('the portable read', () => {
 		for (const malformed of ['', { length: 0, name: 'lost' }]) expect(() => runtime.build({ ...variant, attributes: malformed } as never)).toThrow('declaration.member.enum_member has no slot attributes');
 	});
 
+	it.each([['|x: u8| x;', '|x: u8| x;\n'], ['|x| x;', '|x| x;\n']])('reads the attributes of the parameter in %j as none, and builds it back', (source, rendered) => {
+		const [held] = readFirst(source).parameters as readonly unknown[];
+		if (typeof held === 'object') expect(held).toMatchObject({ $path: 'declaration.parameter', name: 'x', attributes: [] });
+		expect(roundTrip(source)).toBe(rendered);
+	});
+
+	it('refuses attributes on a closure parameter, which nothing there can hold', () => {
+		const attribute = ((readFirst('fn g(#[a] y: u8) {}').parameters as readonly Read[])[0]!.attributes as readonly unknown[])[0];
+		const lambda = (attributes: unknown) => ({ $path: 'expression.lambda', parameters: [{ $path: 'declaration.parameter', name: 'x', attributes }], body: 'x' });
+		expect(String(runtime.engine.render(runtime.build(lambda([]) as never) as never))).toBe('|x| x');
+		expect(() => runtime.build(lambda([attribute]) as never)).toThrow('declaration.parameter has no slot attributes');
+	});
+
 	it('reads a list slot no route finds as an empty list, parsed and built alike', () => {
 		expect(readFirst('fn f() {}')).toEqual({ $path: 'declaration.function', name: 'f', typeParameters: [], parameters: [], statements: [], bounds: [] });
 		const built = runtime.build(readFirst('fn f() {}')) as { readonly $type: number };

@@ -147700,7 +147700,11 @@ const expression_lambda$381_parameters = (value: expression_lambda$Slots['parame
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+			if (
+				value.name !== undefined &&
+				(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+				value.type === undefined
+			)
 				return b.closureParameters(b.closureParametersElements(declaration_parameter$496(value)));
 			{
 				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
@@ -147733,7 +147737,11 @@ const expression_lambda$381_parameters$item = (value: expression_lambda$Slots['p
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+			if (
+				value.name !== undefined &&
+				(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+				value.type === undefined
+			)
 				return declaration_parameter$496(value);
 			{
 				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
@@ -149332,7 +149340,11 @@ const expression_lambda$382_parameters = (value: expression_lambda$Slots['parame
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+			if (
+				value.name !== undefined &&
+				(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+				value.type === undefined
+			)
 				return b.closureParameters(b.closureParametersElements(declaration_parameter$496(value)));
 			{
 				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
@@ -149365,7 +149377,11 @@ const expression_lambda$382_parameters$item = (value: expression_lambda$Slots['p
 				throw new Error(
 					'portable build: declaration.parameter\'s name "self" builds only in its holder\'s receiver slot'
 				);
-			if (value.name !== undefined && value.attributes === undefined && value.type === undefined)
+			if (
+				value.name !== undefined &&
+				(Array.isArray(value.attributes) ? value.attributes.length === 0 : value.attributes === undefined) &&
+				value.type === undefined
+			)
 				return declaration_parameter$496(value);
 			{
 				if (Array.isArray(value.attributes) ? value.attributes.length !== 0 : value.attributes !== undefined)
@@ -203512,7 +203528,9 @@ const declaration_parameter$449 = (
 const declaration_parameter$496 = (
 	input: ArmInput<PathInput<RustMap, 'declaration.parameter', 'parameter'>, declaration_parameter$496_235_377_449$Slots>
 ) => {
-	refuseUnheld('declaration.parameter', input, ['name']);
+	if (Array.isArray(input.attributes) ? input.attributes.length !== 0 : input.attributes !== undefined)
+		return unrouted('declaration.parameter', 'attributes');
+	refuseUnheld('declaration.parameter', input, ['attributes', 'name']);
 	return input.name === undefined ? missing('declaration.parameter.name') : declaration_parameter$496_name(input.name);
 };
 const declaration_parameter_receiver$233 = (

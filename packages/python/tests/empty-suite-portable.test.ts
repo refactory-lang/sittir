@@ -12,7 +12,7 @@ const bodyOf = (statements?: readonly unknown[]) => runtime.build({ $path: 'decl
 describe('an empty suite reads as no statements, and builds back', () => {
 	it('reads an empty function body as no statements', () => {
 		expect(JSON.stringify(runtime.read(runtime.engine.parse('def f():\n')))).toBe(
-			'{"$path":"file","statements":[{"$path":"declaration.function","name":"f","typeParameters":[],"parameters":[],"statements":[]}]}'
+			'{"$path":"file","statements":[{"$path":"declaration.function","name":"f","typeParameters":[],"parameters":[],"statements":[],"attributes":[]}]}'
 		);
 	});
 

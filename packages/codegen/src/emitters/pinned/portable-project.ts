@@ -22,6 +22,8 @@ interface RouteMember {
 
 const isDecimalParts = (numeric: readonly string[] | PortableDecimalParts): numeric is PortableDecimalParts => !Array.isArray(numeric);
 
+const readsList = (route: PortableSlotRoute): boolean => (route.list ?? route.multiple) === true && !keptApart([route]);
+
 export function emitPortableProjection(builders: B, input: ProjectionEmitInput, pin: string, kinds: PinnedKinds): EmitBuilt {
 	const {
 		t, id, dot, call, str, num, binary, paren, ternary, ret, block, when, constant, constantOf, lambda, not, or, and, value, fromPaths, fixed, kindIn, valueKind, valueIn, kindSetFunctions, kindsReading, rowOf, slotFacts, single, directRead, scoped,
@@ -278,6 +280,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			foldFunctions.push(constant(name, lambda(redirects.reduceRight<Expression>((otherwise, [kind, member]) => ternary(binary(id('kind'), '===', num(kind)), num(member), otherwise), id('undefined')), 'kind')));
 		}
 		return [id(name)];
+	};
+	const listsHeldFor = (path: string): ReadonlySet<string> => {
+		const kinds = new Set(input.arms.flatMap((arm) => (arm.path === path ? [arm.kind] : [])));
+		return new Set(input.containers.flatMap((container) => (container.kinds.some((kind) => kinds.has(kind)) ? container.held.filter(readsList).map((route) => route.name) : [])));
 	};
 	const readItem = (held: Expression, mode: number, route?: Seated) => call(id('read'), held, id('carried'), num(mode), ...(route === undefined ? [] : foldOf(route)));
 
@@ -725,6 +731,10 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 			else members.push(optional(member.name, member.seated, member.held));
 		}
 		for (const test of built.when) if ('spelled' in test) members.push(pair(test.spelled, test.list === true ? strings([test.value]) : str(test.value)));
+		const taken = ternary(placedFlags, id('undefined'), dot(id('placed'), 'taken'));
+		const heldReader = lambda(readItem(id('item'), 1), 'item');
+		const listsHeld = arm.heldSlots.filter((name) => !routeMembers.some((member) => member.name === name) && listsHeldFor(arm.path).has(name));
+		for (const name of listsHeld) members.push(pair(name, call(value('heldItems'), id('held'), str(name), taken, heldReader)));
 		body.push(constant('structure0', object(...members)));
 		const spelledTemplates: { readonly label: string; readonly template: PortableTemplate; readonly flag?: string }[] = [
 			...arm.readable.flatMap((flag) => (built.modifiers[flag]?.template === undefined ? [] : [{ label: flag, template: built.modifiers[flag]!.template!, flag }])),
@@ -758,13 +768,13 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				body.push(when(binary(id('unread'), '!==', id('undefined')), ret(keep(object(pair('reason', str('unread')), pair('slot', id('unread')))))));
 			}
 		}
-		if (arm.heldSlots.length === 0) {
+		if (arm.heldSlots.length === listsHeld.length) {
 			body.push(ret(id(`structure${spelledTemplates.length}`)));
 			return;
 		}
 		if (input.containers.some((container) => container.kinds.includes(arm.kind) && container.held.some((route) => arm.heldSlots.includes(route.name)) && !container.held.every((route) => arm.heldSlots.includes(route.name))))
 			throw new Error(`portable projection: ${arm.path} states only some slots of its container, which the reader doesn't generate yet`);
-		body.push(ret(call(value('withHeld'), id(`structure${spelledTemplates.length}`), id('held'), ternary(placedFlags, id('undefined'), dot(id('placed'), 'taken')), lambda(readItem(id('item'), 1), 'item'))));
+		body.push(ret(call(value('withHeld'), id(`structure${spelledTemplates.length}`), id('held'), taken, heldReader)));
 	}
 
 	const opaqueMessage = (named: Expression): Expression =>
@@ -786,7 +796,7 @@ export function emitPortableProjection(builders: B, input: ProjectionEmitInput, 
 				body.push(...statements);
 				const raw = call(value('presentValue'), id(last));
 				const listed = (route.list ?? route.multiple) === true;
-				const seated = ternary(binary(raw, '===', id('undefined')), listed && !keptApart([route]) ? t.array() : id('undefined'), call(value('slotValue'), raw, seatOf(route, container.kind), listed ? t.true : t.false, route.list === false ? t.false : t.true, t.false));
+				const seated = ternary(binary(raw, '===', id('undefined')), readsList(route) ? t.array() : id('undefined'), call(value('slotValue'), raw, seatOf(route, container.kind), listed ? t.true : t.false, route.list === false ? t.false : t.true, t.false));
 				return t.array(str(route.name), seated, str(route.steps[0]!.key));
 			});
 			const spelled = Object.entries(container.tokens).reduce<Primary>((text, [kind, spelling]) => call(value('spelledToken'), text, num(Number(kind)), str(spelling)), element);

@@ -323,6 +323,14 @@ export const containerSetModifiers = (table: PortableBuildTable): ReadonlyMap<nu
 	return out;
 };
 
+export const containerLists = (table: PortableBuildTable): ReadonlyMap<number, ReadonlySet<string>> => {
+	const out = new Map<number, Set<string>>();
+	for (const seat of tableSeats(table))
+		for (const route of (seat.within ?? []).flatMap((container) => container.slots ?? []))
+			if (route.multiple || route.list === true) for (const kind of seat.kinds) (out.get(kind) ?? out.set(kind, new Set()).get(kind)!).add(route.name);
+	return out;
+};
+
 export const containerSlots = (table: PortableBuildTable): ReadonlyMap<number, readonly PortableSlotRoute[]> => {
 	const out = new Map<number, Set<PortableSlotRoute>>();
 	for (const slot of tableSlots(table))
