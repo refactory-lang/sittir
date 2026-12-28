@@ -51,7 +51,6 @@ import {
 	materializeShallow,
 	type SlotAccessorOf,
 	loadSlotAccessorOf,
-	writtenByTemplate,
 	emitValidatorMetrics,
 	loadNodeModel,
 	dedupeMismatchesByContainment,
@@ -994,7 +993,6 @@ export async function validateReadRenderParse(
 
 	const kindNameFromId = await loadKindNameFromId(grammar);
 	const accessorOf = await loadSlotAccessorOf(grammar);
-	const detaches = writtenByTemplate(accessorOf);
 	const { backend } = options;
 	const nativeEngine = await loadAdoptingEngine(grammar);
 	const renderReparseContext = await loadRenderReparseContext(grammar, parser, (node) => nativeEngine.render(node).toString(), options.profile);
@@ -1162,7 +1160,7 @@ export async function validateReadRenderParse(
 							data = measureRoundtrip(options.profile, 'copy', () =>
 								recursive !== true && at !== undefined
 									? materializeShallow(cand.node, accessorOf, onAccessorThrow)
-									: (materializeDetached(cand.node, accessorOf, onAccessorThrow, detaches) as AnyUntypedNode)
+									: (materializeDetached(cand.node, accessorOf, onAccessorThrow) as AnyUntypedNode)
 							);
 					} catch (e) {
 						reportThrown({

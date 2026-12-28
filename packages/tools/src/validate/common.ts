@@ -915,15 +915,10 @@ export function builtStorageOf(node: unknown, accessorOf: SlotAccessorOf): unkno
 export function materializeDetached(
 	root: unknown,
 	accessorOf: SlotAccessorOf,
-	onAccessorThrow?: (rec: AccessorThrowRecord) => void,
-	detaches: (node: TypedNode) => boolean = holdsSlots
+	onAccessorThrow?: (rec: AccessorThrowRecord) => void
 ): AnyUntypedNode {
 	const token = root !== null && typeof root === 'object' ? treeTokenOf(root) : undefined;
-	return readStored(() => materializeValue(root, accessorOf, onAccessorThrow, undefined, token, detaches)) as AnyUntypedNode;
-}
-
-export function writtenByTemplate(accessorOf: SlotAccessorOf): (node: TypedNode) => boolean {
-	return (node) => holdsSlots(node) || accessorOf(node.$type).nullary;
+	return readStored(() => materializeValue(root, accessorOf, onAccessorThrow, undefined, token, true)) as AnyUntypedNode;
 }
 
 export function materializeShallow(
@@ -983,15 +978,15 @@ function materializeValue(
 	value: unknown,
 	accessorOf: SlotAccessorOf,
 	onAccessorThrow?: (rec: AccessorThrowRecord) => void,
-	slotValue: (value: unknown) => unknown = (inner) => materializeValue(inner, accessorOf, onAccessorThrow, undefined, token, detaches),
+	slotValue: (value: unknown) => unknown = (inner) => materializeValue(inner, accessorOf, onAccessorThrow, undefined, token, detached),
 	token?: TreeToken,
-	detaches?: (node: TypedNode) => boolean
+	detached = false
 ): unknown {
 	if (Array.isArray(value)) {
-		return value.map((entry) => materializeValue(entry, accessorOf, onAccessorThrow, slotValue, token, detaches));
+		return value.map((entry) => materializeValue(entry, accessorOf, onAccessorThrow, slotValue, token, detached));
 	}
 	if (!hasNumericType(value)) return value;
-	const { accessors } = accessorOf(value.$type);
+	const { accessors, nullary } = accessorOf(value.$type);
 	const materialized: Record<string, unknown> = {};
 	for (const key of Object.keys(value)) {
 		if (!isDataKey(key)) continue;
@@ -1015,7 +1010,7 @@ function materializeValue(
 			continue;
 		}
 		if (key.startsWith('_') && accessors[key] !== undefined) continue;
-		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, isStorageKey(key) ? detaches : undefined);
+		materialized[key] = materializeValue(raw, accessorOf, onAccessorThrow, undefined, token, detached && isStorageKey(key));
 	}
 	const read = slotValuesOf(value, accessorOf, onAccessorThrow);
 	const empty = materialized.$text === undefined && read.every(([, resolved]) => resolved === undefined);
@@ -1025,7 +1020,7 @@ function materializeValue(
 	carryPlace(value, materialized);
 	const source = sourceOf(value);
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
-	if (detaches?.(materialized as TypedNode) === true) detachCoordinate(materialized);
+	if (detached && (nullary || holdsSlots(materialized))) detachCoordinate(materialized);
 	if (token !== undefined) holdTreeOn(materialized, token);
 	return carryParsed(value, materialized);
 }
