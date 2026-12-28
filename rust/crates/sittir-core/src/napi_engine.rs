@@ -1616,17 +1616,6 @@ pub const fn gap_kind_word<G: crate::engine::EngineGrammar>(gap: crate::layout_k
     }
 }
 
-/// A trivia side's wire name (`trivia_side_from_wire`).
-#[must_use]
-pub fn trivia_side_to_wire(side: crate::trivia_table::TriviaSide) -> &'static str {
-    use crate::trivia_table::TriviaSide;
-    match side {
-        TriviaSide::Leading => "leading",
-        TriviaSide::Trailing => "trailing",
-        TriviaSide::Inner => "inner",
-    }
-}
-
 /// A trivia side from its wire name: `leading`, `trailing` or `inner`.
 pub fn trivia_side_from_wire(side: &str) -> napi::Result<crate::trivia_table::TriviaSide> {
     use crate::trivia_table::TriviaSide;

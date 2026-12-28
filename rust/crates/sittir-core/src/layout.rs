@@ -239,17 +239,6 @@ pub fn slot_layout<'a, T>(layout: Option<&'a NodeLayout<T>>, slot: &str) -> Opti
     layout?.slots.iter().find(|entry| entry.slot == slot)
 }
 
-/// The entry for the list slot `slot` in `layout`, made with the layout when
-/// either is absent.
-pub fn slot_entry<'a, T>(layout: &'a mut Option<Box<NodeLayout<T>>>, slot: &str) -> &'a mut SlotLayout {
-    let slots = &mut layout.get_or_insert_with(Default::default).slots;
-    let at = if let Some(at) = slots.iter().position(|entry| entry.slot == slot) { at } else {
-        slots.push(SlotLayout { slot: slot.to_string(), ..SlotLayout::default() });
-        slots.len() - 1
-    };
-    &mut slots[at]
-}
-
 /// What a changed node keeps, beside its values, of the text it had: the
 /// ranges of its base slice, the source bytes of the node it was changed
 /// from, that its edits replaced, each by what fills it now. Every byte

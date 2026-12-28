@@ -1611,12 +1611,6 @@ impl<G: EngineGrammar> ParsedTree<G> {
         Ok(index)
     }
 
-    /// Whether this tree minted `handle`.
-    #[must_use]
-    pub fn owns_handle(&self, handle: TreeHandle) -> bool {
-        decode_handle(handle).0 == self.tree_id
-    }
-
     /// Whether each node `addresses` names satisfies `plan`, in order. An
     /// address that names no node of this tree is refused.
     ///
@@ -1684,13 +1678,6 @@ impl<G: EngineGrammar> ParsedTree<G> {
     #[must_use]
     pub fn names(&self, index: NodeIndex) -> bool {
         index.index() < self.nodes as usize
-    }
-
-    /// How many steps the tree's placement has taken so far
-    /// (`Placement::steps`), placing nothing.
-    #[must_use]
-    pub fn placement_steps(&self) -> u64 {
-        self.trivia.steps()
     }
 
     /// The tree's trivia with every layout owner placed.
