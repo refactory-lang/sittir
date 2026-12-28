@@ -75,7 +75,8 @@ export async function builtText(root, grammar, engine, nodeStorage) {
   const scopeBuilders = await exportOf(common + 'engine-boundary.js', 'scopeBuilders');
   const storedSlotValues = await exportOf(common + 'utils.js', 'storedSlotValues');
   const treeOf = await exportOf(common + 'tree-token.js', 'treeOf');
-  const factoryMap = await exportOf(root + '/packages/' + grammar + '/dist/factories/raw.js', '_factoryMap');
+  const { loadBuilders } = await import(tools + 'validate/common.js');
+  const factoryMap = loadBuilders === undefined ? await exportOf(root + '/packages/' + grammar + '/dist/factories/raw.js', '_factoryMap') : await loadBuilders(grammar);
   const { factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants } = await loadNodeModel(grammar);
   const artifacts = { factoryMap: scopeBuilders(engine, factoryMap), factoryShapes, fieldAliasMap, factoryFields, factorySlots, polymorphVariants };
   const nodesUnder = (value) => storedSlotValues(value).flatMap(([, held]) => (Array.isArray(held) ? held : [held])).filter((held) => held !== null && typeof held === 'object' && typeof held.$type === 'number');

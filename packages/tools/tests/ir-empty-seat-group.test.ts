@@ -4,7 +4,7 @@ import {
 	buildReadHandle,
 	loadIrSurface,
 	loadNodeModel,
-	loadScopedFactoryMap,
+	loadScopedBuilders,
 	loadSlotAccessorOf,
 	loadStorageKindNameFromId,
 	materialize,
@@ -13,14 +13,13 @@ import {
 	type TypedNode,
 	disposeNativeEngines
 } from '../src/validate/common.ts';
-import { requireGrammarModule } from '../src/grammar-internals.ts';
 
 afterAll(disposeNativeEngines);
 
 async function irBuild(grammar: string, source: string, rootKind: string) {
 	const kindNameFromId = await loadStorageKindNameFromId(grammar);
 	const model = await loadNodeModel(grammar);
-	const factoryMap = await loadScopedFactoryMap(grammar, (await requireGrammarModule(grammar, 'factories/raw.ts'))._factoryMap);
+	const factoryMap = await loadScopedBuilders(grammar);
 	const surface = await loadIrSurface(grammar);
 	const accessorOf = await loadSlotAccessorOf(grammar);
 	const readNode = await readNodeOf(grammar);

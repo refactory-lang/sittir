@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import { scopeBuilders } from '@sittir/common/engine';
-import { _factoryMap } from '../src/factories/raw.ts';
+import * as raw from '../src/factories/raw.ts';
 import rust from '../src/index.ts';
 
 const trusting = await createEngine(rust);
@@ -32,13 +32,13 @@ describe('verifyStructure', () => {
 
 	it("scopes a table of builders to an engine, so they settle as that engine's own builders do", () => {
 		const emptyStatement = (engine: typeof trusting) =>
-			(scopeBuilders(engine, _factoryMap).expression_statement as unknown as () => unknown)();
+			(scopeBuilders(engine, raw).buildExpressionStatement as unknown as () => unknown)();
 		expect(() => emptyStatement(verifying)).toThrow("Missing required slot 'content' on expression_statement");
 		expect(() => emptyStatement(trusting)).not.toThrow();
 	});
 
 	it('refuses to scope builders to an object createEngine did not make', () => {
-		expect(() => scopeBuilders({}, _factoryMap)).toThrow('scopeBuilders: the engine was not made by createEngine');
+		expect(() => scopeBuilders({}, raw)).toThrow('scopeBuilders: the engine was not made by createEngine');
 	});
 });
 

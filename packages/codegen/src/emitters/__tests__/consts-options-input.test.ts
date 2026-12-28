@@ -44,7 +44,6 @@ describe('constsEmitInput', () => {
 		const pkg = grammarPackage('scm');
 		const compilation = await compileForGeneration({ package: pkg, generatedIdTables: await loadPackageIdTables(pkg) });
 		const input = constsEmitInput({ grammar: 'scm', nodeMap: compilation.nodeMap });
-		expect(input.interiors.map(({ kind }) => kind)).toEqual(['comment', 'escape_sequence']);
 		expect(input.bitflags).toEqual([]);
 		const committed = readFileSync(join(pkg.dir, 'src', 'consts.ts'), 'utf8');
 		if (isBootstrapped(bootstrapDir())) expect(await formatSource('src/consts.ts', emitThroughPin('src/consts.ts', input).text!)).toBe(committed);

@@ -24,7 +24,7 @@ describe("upstream's parser, which judges a grammar's rejected-syntax witnesses"
 	it('refuses a package whose upstream.wasm is absent, naming the gen command', async () => {
 		const empty = mkdtempSync(join(tmpdir(), 'sittir-upstream-absent-'));
 		try {
-			await expect(upstreamLanguageOf({ dir: empty, name: 'typescript' })).rejects.toThrow(/--compile-parser/);
+			await expect(upstreamLanguageOf({ dir: empty, name: 'typescript' })).rejects.toThrow(/sittir gen --grammar typescript --all/);
 		} finally {
 			rmSync(empty, { recursive: true, force: true });
 		}

@@ -19,6 +19,7 @@ import type { AssembledNode, AssembledNonterminal, NodeOrTerminal } from '../com
 import { isNodeRef, type NodeBackedRef, storageKindOfValue } from '../compiler/model/node-map.ts';
 import type { GeneratedIdTables } from '../dsl/symbol-table.ts';
 import type { NodeMap } from '../compiler/types.ts';
+import { classifyFactoryEmission } from '../compiler/model/shared.ts';
 import { optionDefaultOf } from '../compiler/model/factory-map.ts';
 import { armIdOf } from '../compiler/model/render-options-rs.ts';
 import { shownAsOf } from '../compiler/model/node-model.ts';
@@ -73,6 +74,7 @@ const WRITERS: Readonly<Record<string, Writer>> = {
 	nodes: ((nodes: ReadonlyMap<string, AssembledNode>, _map: unknown, context: Context) =>
 		[...nodes].sort(([a], [b]) => compareOrdinal(a, b)).map(([, node]) => writeMembers(KEYS_BY_MODEL_TYPE[node.modelType], node, context))) as Writer,
 	displayUnions: ((unions: ReadonlyMap<string, unknown>) => Object.fromEntries([...unions].sort(([a], [b]) => compareOrdinal(a, b)))) as Writer,
+	rawFactoryName: ((name: string, node: AssembledNode, context: Context) => (classifyFactoryEmission(node.kind, node, context) === 'emit' ? name : undefined)) as Writer,
 	foldedKinds: ((nodes: readonly AssembledNode[]) => sorted(nodes.map(({ kind }) => kind))) as Writer,
 	bareAccepts: ((accepts: ReadonlySet<string>) => sorted(accepts)) as Writer,
 	storageNode: ((node: AssembledNode) => node.kind) as Writer,

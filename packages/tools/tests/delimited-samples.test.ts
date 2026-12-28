@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createEngine, hostTemplateFor, applyHost } from '@sittir/common';
 import { spanOf } from '@sittir/common/utils';
-import { requireGrammarModule } from '../src/grammar-internals.ts';
+import { loadNodeModel } from '../src/validate/common.ts';
 import { compileGrammar } from '../../codegen/src/compiler/compile.ts';
 import { grammarPackage } from '@sittir/codegen/grammars';
 import { AbstractAssembledCompound, AssembledPattern, AssembledSupertype, storageNodeOf } from '../../codegen/src/compiler/model/node-map.ts';
@@ -18,7 +18,7 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 	it('shows the kind spanning the whole sample', async () => {
 		const { nodeMap } = await compileGrammar({ package: grammarPackage(grammar) });
 		const engine: any = await createEngine((await import(`@sittir/${grammar}`)).default);
-		const { REPARSE_HOSTS } = await requireGrammarModule(grammar, 'reparse-hosts.ts');
+		const { reparseHosts } = await loadNodeModel(grammar);
 		const supertypes = new Map<string, string[]>();
 		for (const node of nodeMap.nodes.values()) {
 			const nodeStorage = storageNodeOf(node);
@@ -37,7 +37,7 @@ describe.each(['rust', 'typescript'])('%s: every delimited kind, written with it
 			if (delimited === undefined) continue;
 			const members = (nodeMap.normalizedRules[nodeStorage.kind] as { members: unknown[] }).members;
 			const text = `${sampleOf(delimited.open, members[0])}test${sampleOf(delimited.close, members.at(-1))}`;
-			const template = hostTemplateFor(kind, REPARSE_HOSTS, supertypes, { root: nodeMap.root ?? undefined }) ?? '$r';
+			const template = hostTemplateFor(kind, reparseHosts, supertypes, { root: nodeMap.root ?? undefined }) ?? '$r';
 			const hosted = applyHost(template, text);
 			const root = engine.parse(hosted.text);
 			expect(root.$errors, `${kind}: ${JSON.stringify(hosted.text)}`).toHaveLength(0);

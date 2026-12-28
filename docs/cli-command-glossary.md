@@ -21,8 +21,8 @@ Generate typed factories, templates, and native bindings from a grammar
 - `--tests-dir <dir>` — Output directory for test files
 - `--transpile` — Transpile grammar.sittir.ts → .sittir/grammar.js
 - `--compile-parser` — Compile override grammar to .sittir/parser.wasm
-- `--ts-generate` — Run 'tree-sitter generate' in .sittir/
-- `--skip-ts-chain` — Skip the auto transpile + tree-sitter generate chain
+- `--ts-generate` — Transpile, then run 'tree-sitter generate' in .sittir/
+- `--skip-ts-chain` — Skip the auto transpile + tree-sitter generate chain; refused where the grammar has changed since the parser was generated
 - `--roundtrip` — Run validator probes after generation
 - `--post-generate-only` — Run only the post-generate fixtures and probes
 - `--native-only` — Rebuild only the N-API binding from the generated sources, then run post-generate

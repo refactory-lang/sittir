@@ -1,10 +1,14 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createEngine } from '@sittir/common';
 import { sharedEngine } from '@sittir/common/testing';
 import java from '../src/index.ts';
 import * as raw from '../src/factories/raw.ts';
-import { TOKEN_INTERIORS } from '../src/consts.ts';
-import { interiorPattern, type TokenInterior } from '@sittir/common/utils';
+import type { NodeModelRecord } from '@sittir/model/node-model';
+import { interiorPattern } from '@sittir/common/utils';
+
+const model = JSON.parse(readFileSync(new URL('../.sittir/node-model.json5', import.meta.url), 'utf8')) as NodeModelRecord;
+const interiorOf = (kind: string) => model.nodes.flatMap((node) => ('tokenInterior' in node && node.kind === kind ? [node.tokenInterior!] : []))[0]!;
 
 const e = await sharedEngine(() => createEngine(java));
 
@@ -97,6 +101,6 @@ describe('the matcher of each literal form refuses a separator where the grammar
 	];
 
 	it.each(REFUSED.flatMap(([kind, texts]) => texts.map((text) => [kind, text] as const)))('%s refuses %s', (kind, text) => {
-		expect(interiorPattern((TOKEN_INTERIORS as unknown as Record<string, TokenInterior>)[kind]!).test(text)).toBe(false);
+		expect(interiorPattern(interiorOf(kind)).test(text)).toBe(false);
 	});
 });

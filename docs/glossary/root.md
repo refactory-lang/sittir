@@ -73,7 +73,7 @@ The write is content-aware: it is skipped when the file already holds identical 
  */
 ```
 
-It first refuses a `node` or `bun` on `PATH` below its floor (`transpile/tree-sitter-cli.ts::assertGrammarRuntime`). It generates through the conflict loop (`transpile/conflict-driver.ts::generateWithDerivedConflicts`): the grammar's conflicts are derived by generating until tree-sitter reports none, and the last, clean run is the generate whose outputs are kept. An unchanged grammar reuses its saved resolutions in a single run.
+It first refuses a `node` or `bun` on `PATH` below its floor (`transpile/tree-sitter-cli.ts::assertGrammarRuntime`). Then it transpiles, so the parser is never generated from an entry or a scanner of an earlier state. It generates through the conflict loop (`transpile/conflict-driver.ts::generateWithDerivedConflicts`): the grammar's conflicts are derived by generating until tree-sitter reports none, and the last, clean run is the generate whose outputs are kept. An unchanged grammar reuses its saved resolutions in a single run.
 
 ### `packages/codegen/src/run-codegen.ts::runStandaloneSteps`
 
@@ -527,13 +527,13 @@ The regen's wasm step: sittir's `parser.wasm` from the sources `generate` just w
 ### `packages/codegen/src/run-codegen.ts::tsGenerate`
 
 ```text
-/** Run 'tree-sitter generate' in .sittir/ (standalone step). */
+/** Transpile, then run 'tree-sitter generate' in .sittir/ (standalone step). */
 ```
 
 ### `packages/codegen/src/run-codegen.ts::skipTsChain`
 
 ```text
-/** Skip the auto transpile + tree-sitter generate chain that --all normally runs. */
+/** Skip the auto transpile + tree-sitter generate chain that --all normally runs. Refused where the grammar has changed since the parser was generated. */
 ```
 
 ### `packages/codegen/src/run-codegen.ts::buildNative`

@@ -3,17 +3,15 @@ import { isListKind, itemsSlotOf, listViewTarget } from '../compiler/model/bare-
 import type { StructureRow } from '@sittir/types';
 import { emitShapeFailure } from '../compiler/diagnostics/emit-diagnostics.ts';
 import { LIST_VIEW_MEMBERS } from '@sittir/common/utils';
-import { hostTemplateFor } from '@sittir/common';
+import { NO_REPARSE_HOSTS, hostTemplateFor } from '@sittir/common';
 import { armsAfter, armsRequireSlot } from '@sittir/model/arms';
-import type { ReparseHostsConfig } from '@sittir/model/reparse-hosts';
-import { REPARSE_HOST_PRIORITY } from '../dsl/wire/reparse-hosts.ts';
 import { withHoists, groupSeatReaders, triviaPositionsOf, listSelfViewParts, ObjectViewTable, ownerViewParts, seatedSetters, triviaInnerImports, appliedSetter, hoistedArgsWrap, type HeldRead, type SetterEntry, type StoredAccessor, type StoredHoist } from './node-members.ts';
 import { viewedKinds } from './viewed-kinds.ts';
 import { findOwnKindEntry } from '@sittir/model/symbol-table';
 import type { AssembledAlias, AuthoredCompound, NodesCtx, StorageNode } from '../compiler/model/node-map.ts';
 import type { ModelType } from '@sittir/model/node-model-members';
 import type { NodeMap } from '../compiler/types.ts';
-import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, isHiddenPresenceMarker, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isNamelessCopy, isFoldedCopy, surfaceNodeOf } from '../compiler/model/node-map.ts';
+import { buildableMembersOf, delimiterPreferenceOf, holdsFixedText, isBuilderTextLeaf, isPatternValue, separatorRequired, slotFilledWhenOmitted, storesNodes, spelledReadOf, storageNodeOf, nodeOfRef, isFoldedCopy, surfaceNodeOf } from '../compiler/model/node-map.ts';
 import { BLANK_KIND_ID } from '@sittir/model/blank-arm';
 import { hasBlankArm } from '../compiler/model/site-preferences.ts';
 import type { InnerSideCtx } from '../compiler/model/trivia.ts';
@@ -60,7 +58,7 @@ import type { TypeParameter } from './inputs/types.ts';
 import { soleSlotFacts, type SoleSlotFacts } from '../compiler/model/shared.ts';
 import { transparentWrapperContentSlot, transparentContentKindNames } from '../compiler/model/shared.ts';
 import { forwardsTargetArguments, registeredSlots } from '../compiler/model/shared.ts';
-import { isHiddenStructuralFactoryKind, slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
+import { slotLiteralValues, classifyFactoryShape, isSlotBearingCompound, classifyFactoryEmission, forwardedTargetKind, ownTextLeaf, type OwnTextLeaf, isListStorage } from '../compiler/model/shared.ts';
 import { childBuildersIn, DataConstructors, type DataParam } from './data-constructors.ts';
 import { DraftKindTable, triviaInteriorLines, type DraftFacts, type DraftGroupKey, type DraftItems } from './draft-kinds.ts';
 import { defaultFormOf, formDefinedProperties, pinnedPropertiesOf, type BuilderForm } from '../compiler/model/refine-forms.ts';
@@ -125,7 +123,6 @@ export interface EmitFactoriesConfig extends InnerSideCtx {
 	inlineKinds?: readonly string[];
 	synthesizedKinds?: ReadonlySet<string>;
 	triviaKinds?: readonly string[];
-	reparseHosts?: ReparseHostsConfig;
 }
 
 function collectStorageCoercionImports(nodeMap: NodeMap, kindEntries: readonly KindEnumEntry[]): string[] {
@@ -194,11 +191,9 @@ function kindToSupertypes(nodeMap: NodeMap): Map<string, string[]> {
 function delimitedHost(
 	kind: string,
 	nodeMap: NodeMap,
-	hosts: ReparseHostsConfig | undefined,
 	triviaKinds: ReadonlySet<string>
 ): string {
-	const table = { hosts: hosts?.hosts ?? {}, priority: hosts?.priority ?? REPARSE_HOST_PRIORITY, gated: hosts?.gated ?? [] };
-	const host = hostTemplateFor(kind, table, kindToSupertypes(nodeMap), { root: nodeMap.root ?? undefined });
+	const host = hostTemplateFor(kind, nodeMap.reparseHosts ?? NO_REPARSE_HOSTS, kindToSupertypes(nodeMap), { root: nodeMap.root ?? undefined });
 	if (host !== undefined) return host;
 	if (triviaKinds.has(kind)) return '$r';
 	throw emitShapeFailure({
@@ -212,7 +207,6 @@ function delimitedHost(
 function buildDelimitedConsts(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[],
-	hosts: ReparseHostsConfig | undefined,
 	triviaKinds: ReadonlySet<string>,
 	leafReConsts: Map<string, string>,
 	lines: string[]
@@ -229,7 +223,7 @@ function buildDelimitedConsts(
 			`excluded: /[${charClassSource(excluded)}]/u`,
 			...(open.text === undefined ? [] : [`open: ${asciiJson(open.text)}`]),
 			...(close.text === undefined ? [] : [`close: ${asciiJson(close.text)}`]),
-			`host: ${asciiJson(delimitedHost(kind, nodeMap, hosts, triviaKinds))}`,
+			`host: ${asciiJson(delimitedHost(kind, nodeMap, triviaKinds))}`,
 			...(nodeKinds.length === 0 ? [] : [`nodeKinds: ${oneOfTest('kind', nodeKinds.map((name) => factoryTypeDiscriminant(name, nodeMap, kindEntries)))}`])
 		];
 		lines.push(`export const ${constName}: DelimitedSpec = { ${fields.join(', ')} };`);
@@ -417,35 +411,27 @@ function factoryTypeDiscriminant(
 	return `${kindDiscriminantExpr(kind, nodeMap, kindEntries)} as const`;
 }
 
-function buildFactoryMapEntries(
+function buildFluentKindEntries(
 	nodeMap: NodeMap,
 	kindEntries: readonly KindEnumEntry[]
-): MapEntry[] {
-	const mapEntries: MapEntry[] = [];
+): FluentKindEntry[] {
+	const entries: FluentKindEntry[] = [];
 	for (const [kind, node] of nodeMap.nodes) {
-		if (!node.userFacing && !isHiddenStructuralFactoryKind(node)) continue;
-		if (!node.rawFactoryName) continue;
-		if (isHiddenPresenceMarker(node) || isNamelessCopy(node)) continue;
-		if (!hasCatalogEntry(kindEntries, kind)) continue;
+		if (classifyFactoryEmission(kind, node, { nodeMap, kindEntries }) !== 'emit') continue;
 		const fluent = emitsPlainBuiltAlias(kind, node, { nodeMap, kindEntries });
-		const classified = classifyFactoryShape(node, nodeMap, { includeTokenText: true });
-		if (!classified) continue;
-		const shape = classified === 'spread' || classified === 'elements' ? 'children' : classified;
-		mapEntries.push({
+		entries.push({
 			kind,
-			factory: node.rawFactoryName,
 			typeName: node.typeName,
-			fluent,
-			shape
+			fluent
 		});
 	}
-	return mapEntries;
+	return entries;
 }
 
-function emitFluentKindMap(mapEntries: MapEntry[]): string[] {
+function emitFluentKindMap(entries: FluentKindEntry[]): string[] {
 	const lines: string[] = [];
 	lines.push('export type FluentKindMap = {');
-	for (const { kind, typeName, fluent } of mapEntries) {
+	for (const { kind, typeName, fluent } of entries) {
 		if (fluent) {
 			lines.push(`  ${asciiJson(kind)}: T.${typeName}.Bound;`);
 		} else {
@@ -453,17 +439,6 @@ function emitFluentKindMap(mapEntries: MapEntry[]): string[] {
 		}
 	}
 	lines.push('};');
-	return lines;
-}
-
-function emitFactoryMapConst(mapEntries: MapEntry[]): string[] {
-	const lines: string[] = [];
-	lines.push('export const _factoryMap = {');
-	for (const { kind, factory } of mapEntries) {
-		lines.push(`  ${asciiJson(kind)}: ${factory},`);
-	}
-	lines.push('} as const;');
-	lines.push('export type _FactoryMap = typeof _factoryMap;');
 	return lines;
 }
 
@@ -4076,12 +4051,10 @@ function leafLiteralTypeOf(typeName: string, text?: string): string {
 	return `LeafLiteral<T.${typeName}.Bound['$type']${text === undefined ? '' : `, ${text}`}>`;
 }
 
-interface MapEntry {
+interface FluentKindEntry {
 	kind: string;
-	factory: string;
 	typeName: string;
 	fluent: boolean;
-	shape: 'config' | 'children' | 'text' | 'constant' | 'nullary' | 'direct' | 'forwarded';
 }
 
 export class FactoryEmitter implements CodegenEmitter<string> {
@@ -4130,7 +4103,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 
 		const sharedFrom = lines.length;
 		const leafReConsts = buildLeafReConsts(nodeMap, kindEntries, lines);
-		buildDelimitedConsts(nodeMap, kindEntries, config.reparseHosts, new Set(config.triviaKinds ?? []), leafReConsts, lines);
+		buildDelimitedConsts(nodeMap, kindEntries, new Set(config.triviaKinds ?? []), leafReConsts, lines);
 		const shared = lines.slice(sharedFrom);
 		if (leafReConsts.size > 0) lines.push('');
 
@@ -4282,8 +4255,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			'',
 			...[...dispatched].map(([name, isFunction]) => (isFunction ? `export const ${name} = /* @__PURE__ */ dispatched(() => records()?.${name} ?? O.${name});` : `export const ${name} = O.${name};`)),
 			'',
-			...placers.flatMap((placer) => [placer, '']),
-			...emitFactoryMapConst(buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries))
+			...placers.flatMap((placer) => [placer, ''])
 		];
 		return lines.join('\n');
 	}
@@ -4308,10 +4280,7 @@ export class FactoryEmitter implements CodegenEmitter<string> {
 			lines.push(source);
 			lines.push('');
 		}
-		if (module === 'objects' || module === 'records') {
-			const mapEntries = buildFactoryMapEntries(this.#ctx.nodeMap, this.#kindEntries);
-			lines.push(...emitFluentKindMap(mapEntries), '', ...emitFactoryMapConst(mapEntries), '');
-		}
+		if (module === 'objects' || module === 'records') lines.push(...emitFluentKindMap(buildFluentKindEntries(this.#ctx.nodeMap, this.#kindEntries)), '');
 		if (module === 'objects') lines.push(...this.#objectViews.lines(viewedKinds(this.#ctx, this.#kindEntries, this.#objectViews)), '');
 		if (module === 'records') lines.push(...this.#views.tableLines(), '');
 		if (module === 'setters') lines.push(...this.#views.withNodeLines(), '');

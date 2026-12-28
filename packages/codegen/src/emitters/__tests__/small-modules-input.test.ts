@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { configEmitInput } from '../config.ts';
 import { descriptorEmitInput, indexEmitInput } from '../index-file.ts';
-import { reparseHostsEmitInput } from '../reparse-hosts.ts';
-import { REPARSE_HOST_PRIORITY } from '../../dsl/wire/reparse-hosts.ts';
+import { REPARSE_HOST_PRIORITY, resolvedReparseHosts } from '../../dsl/wire/reparse-hosts.ts';
 
 describe('configEmitInput', () => {
 	it.each([true, false])('states whether the grammar is stable: %s', (stable) => {
@@ -30,16 +29,16 @@ describe('descriptorEmitInput', () => {
 	});
 });
 
-describe('reparseHostsEmitInput', () => {
+describe('resolvedReparseHosts', () => {
 	it('is absent for a grammar without reparse hosts', () => {
-		expect(reparseHostsEmitInput(undefined)).toBeUndefined();
+		expect(resolvedReparseHosts(undefined)).toBeNull();
 	});
 
 	it('states the hosts, with the default priority and no gated kinds', () => {
-		expect(reparseHostsEmitInput({ hosts: { block: 'fn f() $0' } })).toEqual({ hosts: { block: 'fn f() $0' }, priority: REPARSE_HOST_PRIORITY, gated: [] });
+		expect(resolvedReparseHosts({ hosts: { block: 'fn f() $0' } })).toEqual({ hosts: { block: 'fn f() $0' }, priority: REPARSE_HOST_PRIORITY, gated: [] });
 	});
 
 	it("keeps the grammar's own priority and gated kinds", () => {
-		expect(reparseHostsEmitInput({ hosts: {}, priority: ['block'], gated: ['match_arm'] })).toEqual({ hosts: {}, priority: ['block'], gated: ['match_arm'] });
+		expect(resolvedReparseHosts({ hosts: {}, priority: ['block'], gated: ['match_arm'] })).toEqual({ hosts: {}, priority: ['block'], gated: ['match_arm'] });
 	});
 });
