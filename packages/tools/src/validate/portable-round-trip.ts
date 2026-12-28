@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, PortableCarry } from '@sittir/types';
-import { createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, loadPortableOn, treeParser, type CorpusEntry, type ValidatorSkip } from './common.ts';
+import { createPortableNativeEngine, createStrictNativeEngine, loadCorpusEntries, loadDelimiterSpellings, loadFlagTokens, loadLanguageForGrammar, loadNodeModel, loadPathReader, treeParser, type CorpusEntry, type ValidatorSkip } from './common.ts';
 import { loadRenderReparseContext, renderReparse } from './read-render-parse.ts';
 
 export type PortableRoundTripStage = 'read' | 'build' | 'render' | 'reparse' | 'ast';
@@ -40,16 +40,14 @@ export interface PortableRoundTripResult {
 
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
-const isStructure = (value: unknown): value is { readonly $path: string } => typeof value === 'object' && value !== null && typeof (value as { readonly $path?: unknown }).$path === 'string';
-
 export async function runPortableRoundTrip(grammar: string, entries: readonly CorpusEntry[] = loadCorpusEntries(grammar)): Promise<PortableRoundTripResult | undefined> {
 	const pathOf = await loadPathReader(grammar);
 	if (pathOf === undefined) return undefined;
 	using engine = await createStrictNativeEngine(grammar);
-	const portable = await loadPortableOn(engine);
+	using portable = await createPortableNativeEngine(grammar);
 	const buildFile = (portable.build as { readonly file?: (structure: object) => AnyUntypedNode }).file;
 	using parser = treeParser(await loadLanguageForGrammar(grammar));
-	const ctx = await loadRenderReparseContext(grammar, parser, (node) => engine.render(node as never).toString());
+	const ctx = await loadRenderReparseContext(grammar, parser, (node) => portable.render(node).toString());
 	const { listSeparators, root } = await loadNodeModel(grammar);
 	if (root === undefined) throw new Error(`portable round trip: the ${grammar} node model names no root kind`);
 	let pass = 0;
@@ -68,7 +66,7 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 		const carries: PortableRoundTripCarry[] = [];
 		const faults: PortableRoundTripCarry[] = [];
 		const parsed = engine.parse(source);
-		const structure = portable.project(parsed, (node, carry) => {
+		portable.project(parsed, (node, carry) => {
 			const kind = engine.trivia.kindName(node.$type);
 			if (kind === undefined) throw new Error(`portable round trip: ${name} carries a node of kind ${node.$type}, which has no name`);
 			(carry.reason === 'error' ? faults : carries).push({ kind, ...carry });
@@ -81,8 +79,11 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 			excluded.push({ entry: name, reason: 'parse-error', input: source });
 			continue;
 		}
-		if (!isStructure(structure)) {
-			errors.push({ entry: name, stage: 'read', message: 'the root reads as no vocabulary path' });
+		let structure: object;
+		try {
+			structure = portable.parse(source);
+		} catch (error) {
+			errors.push({ entry: name, stage: 'read', message: messageOf(error) });
 			continue;
 		}
 		let built: AnyUntypedNode;

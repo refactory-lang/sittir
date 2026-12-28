@@ -145,9 +145,9 @@ The kind view a validator crosses data through (`KindView`), built from the engi
 // undefined — tolerated.
 ```
 
-### `packages/tools/src/validate/common.ts::loadPortableOn`
+### `packages/tools/src/validate/common.ts::createPortableNativeEngine`
 
-A grammar's generated portable half on one strict engine: `project` reads that engine's nodes, and the functions of `build` build on it. A validator that keeps a node of a parse and builds with it needs both on the engine that parsed: under arena storage a built record holds only nodes of its own engine. It throws for a grammar without portable modules.
+A validator's portable engine, on the node storage and render options the run is given, with every built node's structure checked.
 
 ### `packages/tools/src/validate/common.ts::loadNativeRender`
 
@@ -1934,7 +1934,7 @@ The entries whose syntax tree did not match. Each is a `portable-round-trip-ast-
 
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 
-Runs the round trip over a grammar's corpus entries and returns the result.
+Runs the round trip over a grammar's corpus entries and returns the result. The portable engine parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripArmless`
 

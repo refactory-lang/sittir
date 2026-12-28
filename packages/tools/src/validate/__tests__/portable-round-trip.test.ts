@@ -4,9 +4,9 @@ import { runPortableRoundTrip } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
 	java: 0,
-	python: 4,
+	python: 6,
 	rust: 0,
-	typescript: 6
+	typescript: 13
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
@@ -76,7 +76,7 @@ describe('the portable round trip', () => {
 });
 
 describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the %s corpus', (grammar, ceiling) => {
-	it(`carries ${ceiling} entries whole, by a fixed set of kinds and reasons: a new carry or a new carried kind is a regression, and both only shrink as the bindings claim the kinds and modifiers carried; no node a path claims is carried as unclaimed`, async () => {
+	it(`carries ${ceiling} nodes whole, by a fixed set of kinds and reasons: a new carry or a new carried kind is a regression, and both only shrink as the bindings claim the kinds and modifiers carried; no node a path claims is carried as unclaimed`, async () => {
 		const result = await runPortableRoundTrip(grammar);
 		const pairs = [
 			...new Set(
@@ -84,7 +84,7 @@ describe.each(Object.entries(CARRIED_CEILING))('the portable round trip over the
 			)
 		].sort();
 		expect(pairs).toEqual(CARRIED_PAIRS[grammar as keyof typeof CARRIED_CEILING]);
-		expect(result?.carried.length).toBe(ceiling);
+		expect(result?.carried.flatMap(({ carries }) => carries).length).toBe(ceiling);
 		expect(result?.armless).toEqual([]);
 		expect(result?.excluded.map(({ reason }) => reason)).toEqual(Array(PARSE_ERRORS[grammar as keyof typeof CARRIED_CEILING]).fill('parse-error'));
 	}, 300_000);
