@@ -14,7 +14,7 @@ const BUILDERS = 'F';
 
 export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kinds: PinnedKinds, read: PinnedRead): EmitBuilt {
 	const t = pinnedGapsOf(builders, pin);
-	const { id, dot, call, str, num, binary, and, paren, typeIs, ternary, ret, block, when, constant, union, raise, imported, specifier, typeRef } = codeKit(t, kinds);
+	const { id, dot, call, str, num, binary, and, paren, typeIs, ternary, ret, block, when, constant, union, raise, imported, specifier, typeRef, lambda, objectOf } = codeKit(t, kinds);
 	const v = id('v');
 	const where = id('where');
 	const stringType: TypeNode = kinds.StringKeyword as never;
@@ -245,6 +245,11 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 	};
 
 	const recordType = typeRef('Record', stringType, unknownType);
+	const config = id('input');
+	const own = id('own');
+	const tag = dot(config, '$type');
+	const orRefused = (name: CoerceHelper, isOwn: Expression) =>
+		declared(name, [['input', unknownType], ['key', stringType], ['own', unknownType]], t.typePredicateAnnotation(t.typePredicate({ parameter: 'input', type: recordType })), ret(binary(call(id('_isConfig' satisfies CoerceHelper), config), '&&', paren(binary(call(id('isWrapperConfig'), as(config, unknownType) as never, id('key'), own), '||', paren(binary(isOwn as never, '&&', call(id('_refuseUndeclaredKey' satisfies CoerceHelper), config, id('key'), own))))))));
 	const helpers: { readonly [N in CoerceHelper]: () => unknown } = {
 		_led: () => declared('_led', [['text', stringType], ['builder', stringType]], kinds.NeverKeyword as never, raise(text(call(dot(id('JSON'), 'stringify'), id('text')), ' starts the way ', id('builder'), ' does, so it would not read back as this arm; build it with ', id('builder')))),
 		_refuse: () => declared('_refuse', [['v', unknownType], ['where', stringType], ['takes', stringType]], kinds.NeverKeyword as never, raise(text(where, ': takes ', id('takes'), ', not ', ternary(typeIs(v, 'string'), call(dot(id('JSON'), 'stringify'), v), call(id('describeValue'), v))))),
@@ -264,6 +269,9 @@ export function emitCoerce(builders: B, input: CoerceEmitInput, pin: string, kin
 			return declared('_each', [['v', unknownType], ['one', itemType], ['where', stringType]], anyType, when(binary(binary(v, '===', id('undefined')), '||', binary(v, '===', t.null)), ret(t.array())), constant('items', ternary(call(dot(id('Array'), 'isArray'), v), v, t.array(v))), ret(mapped));
 		},
 		_isConfig: () => declared('_isConfig', [['v', unknownType]], t.typePredicateAnnotation(t.typePredicate({ parameter: 'v', type: recordType })), ret(and([typeIs(v, 'object'), binary(v, '!==', t.null), t.unaryExpression({ operator: '!', argument: call(dot(id('Array'), 'isArray'), v) }), t.unaryExpression({ operator: '!', argument: call(id('isNodeValue'), v) })])!)),
+		_refuseUndeclaredKey: () => declared('_refuseUndeclaredKey', [['config', recordType], ['key', stringType], ['own', unknownType]], kinds.NeverKeyword as never, t.throwStatement(call(id('configFieldOr'), objectOf([t.spreadElement(id('config')), t.pair({ key: '$type', value: own as never })]) as never, id('key'), lambda([], id('undefined')) as never, own) as never)),
+		_isWrapperConfigOrRefuse: () => orRefused('_isWrapperConfigOrRefuse', binary(tag, '===', own)),
+		_isOwnConfigOrRefuse: () => orRefused('_isOwnConfigOrRefuse', paren(binary(t.unaryExpression({ operator: '!', argument: paren(t.binaryExpression.in({ left: str('$type'), right: config })) as never }), '||', binary(tag, '===', own))))
 	};
 
 	const statementsOf = (item: SlotItem): readonly unknown[] => {

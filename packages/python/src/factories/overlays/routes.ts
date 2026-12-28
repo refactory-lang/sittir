@@ -3627,6 +3627,8 @@ export const string$flatten$stringStart =
 			if (key === 'prefix') inner[key] = value;
 			else rest[key] = value;
 		}
+		if (rest['stringStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("string: undeclared config key 'stringStart'");
 		return _fwd<ReturnType<PF>>(
 			parent,
 			{
@@ -3652,6 +3654,8 @@ export const string$flatten$stringEnd =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['stringEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("string: undeclared config key 'stringEnd'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, stringEnd: _c(child)(inner) }, options);
 	};
 

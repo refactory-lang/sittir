@@ -1,7 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, slotsOf, written, type Builder, type Node, type Root } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, isNode, slotsOf, takenSlots, written, type Builder, type Node, type Root } from './typed-calls.ts';
 
 const holding = (value: unknown, given: Node): readonly Node[] | undefined => {
 	for (const held of Array.isArray(value) ? value : [value]) {
@@ -20,7 +20,7 @@ const WRITING: Readonly<Record<string, readonly string[]>> = {
 	go: ['Block: {…}', 'PackageClause: package…', 'ElidedLiteralValue: {…}', 'RangeClauseBare: range…', 'RawStringLiteral: `…`', 'ParameterList: (…)', 'InterpretedStringLiteral: "…"'],
 	python: ['BareTuplePattern: …,', 'SliceGroup: :…', 'ArgumentList: (…)', 'TuplePattern: (…,)', 'DecoratorPlain: @…', 'DecoratorExpression: @…', 'FormatSpecifier: :…', 'PrintStatementPlain: print…', 'ElseClause: else:…', 'ElseClause: …else:', 'ListSplat: *…'],
 	typescript: ['ExpressionStatement: …;', 'NamespaceExport: *as…', 'ClassBodyMemberDeclaration: …;', 'ComputedPropertyName: […]', 'ObjectPattern: {…}', 'TypeAnnotation: :…', 'AssertsAnnotation: :…', 'TypePredicateAnnotation: :…', 'StatementBlock: {…}', 'ModuleBlock: {…}', 'ParenthesizedExpression: (…)', 'TemplateType: ${…}', 'Constraint: extends…', 'Arguments: (…)', 'FormalParametersElementsReceiverGroup: ,…', 'NamedImports: {…}', 'Asserts: asserts…', 'TemplateSubstitution: ${…}', 'StringDouble: "…"'],
-	rust: ['ExpressionStatementTerminated: …;', 'TypeArguments: <…>', 'Lifetime: \'…', 'ExternModifier: extern…', 'OrderedFieldDeclarationList: (…)', 'FieldDeclarationList: {…,}', 'ParametersElementsReceiverGroup: ,…', 'WhereClause: where…', 'ImplItemPositiveClause: …for', 'Label: \'…', 'DelimTokenTreeParen: (…)', 'ParenTokenTreeMacro: (…)', 'AttributeItem: #[…]'],
+	rust: ['ExpressionStatementTerminated: …;', 'UseWildcardGroup: …::', 'TypeArguments: <…>', 'Lifetime: \'…', 'ExternModifier: extern…', 'OrderedFieldDeclarationList: (…)', 'FieldDeclarationList: {…,}', 'ParametersElementsReceiverGroup: ,…', 'WhereClause: where…', 'ImplItemPositiveClause: …for', 'Label: \'…', 'DelimTokenTreeParen: (…)', 'ParenTokenTreeMacro: (…)', 'AttributeItem: #[…]'],
 	csharp: ['ExpressionStatement: …;', 'AttributeArgumentList: (…)', 'ArrowExpressionClause: =>…', 'AccessorList: {…}', 'InitializerExpression: {…}', 'ArgumentList: (…)', 'ParameterList: (…)', 'PositionalPatternClause: (…)', 'PropertyPatternClause: {…}', 'ElementBindingExpression: […]', 'SelectClause: select…', 'FinallyClause: finally{…}', 'CallingConventionArm: unmanaged[…]', 'DeclarationListBodyWithBody: {…}', 'AttributeListPlain: […]', 'InterpolatedStringExpressionRegular: $"…"', 'ArrayRankSpecifier: […]', 'InterpolationFormatClause: :…'],
 	java: ['ExpressionStatement: …;', 'MarkerAnnotation: @…', 'FormalParameters: (…)', 'Block: {…}', 'Dimension: …[]', 'StringInterpolation: \\{…}', 'ParenthesizedExpression: (…)', 'ArgumentList: (…)', 'TypeArguments: <…>', 'StringLiteralLine: "…"'],
 	scm: ['String: "…"', 'ImmediateString: "…"'],
@@ -42,7 +42,7 @@ describe.each(GRAMMARS)('a node given where its wrapper goes (%s)', (grammar) =>
 				if (!nodes.has(name)) nodes.set(name, node);
 				const build = builders[calleeOf(name)];
 				if (typeof build !== 'function') continue;
-				for (const [key] of slotsOf(node)) if (!slots.has(`${name}.${key}`)) slots.set(`${name}.${key}`, () => [build, key, Object.fromEntries(slotsOf(node))]);
+				for (const [key] of slotsOf(node)) if (!slots.has(`${name}.${key}`)) slots.set(`${name}.${key}`, () => [build, key, Object.fromEntries(takenSlots(build, slotsOf(node), key))]);
 			}
 		}
 		const found = new Map<string, string>();

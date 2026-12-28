@@ -1,7 +1,7 @@
 import { createEngine } from '@sittir/common';
 import { describe, expect, it } from 'vitest';
 import { loadCorpusEntries } from '../../src/validate/common.ts';
-import { calleeOf, GRAMMARS, isNode, outcomeOf, refusals, slotsBeside, slotsOf, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
+import { calleeOf, GRAMMARS, isNode, outcomeOf, refusals, slotsBeside, slotsOf, takenSlots, type Builder, type Call, type Node, type Root } from './typed-calls.ts';
 
 interface Filled {
 	readonly name: string;
@@ -35,7 +35,7 @@ function corpusOf(grammar: string, engine: Engine): Corpus {
 			const build = builders[calleeOf(name)];
 			if (typeof build !== 'function') continue;
 			const filled = slotsOf(holder);
-			for (const [key, value] of filled) if (!Array.isArray(value) && !slots.has(`${name}.${key}`)) slots.set(`${name}.${key}`, { name, key, build, given: Object.fromEntries(slotsBeside(filled, key)) });
+			for (const [key, value] of filled) if (!Array.isArray(value) && !slots.has(`${name}.${key}`)) slots.set(`${name}.${key}`, { name, key, build, given: Object.fromEntries(takenSlots(build, slotsBeside(filled, key), key)) });
 		}
 	}
 	return { slots, nodes };
@@ -67,6 +67,19 @@ function takenByTypes(grammar: string, { slots }: Corpus, offers: readonly Offer
 /** Slots that take the item itself, but only in a narrower form than the one offered: a go result without parentheses is a parameter declaration without names, so one with names stands only in the list an array builds. */
 const TAKEN_NARROWER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = {
 	go: ['FunctionDeclaration', 'MethodDeclaration', 'FunctionType', 'FuncLiteral', 'MethodElem'].map((name) => `${name}.results: ParameterDeclaration`)
+};
+
+/** Slots a kind's config type has and its builder fills itself, so the builder's own input type refuses what the config type takes: python's `string` builds its start and end from `prefix` and the quote, and C#'s raw strings and interpolations write as many quotes and braces as their content asks for. */
+const FILLED_BY_BUILDER: { readonly [Grammar in (typeof GRAMMARS)[number]]?: readonly string[] } = {
+	python: ['String.stringStart: StringStart', 'String.stringEnd: StringEnd'],
+	csharp: [
+		'Interpolation.interpolationOpenBrace: InterpolationOpenBrace',
+		'Interpolation.interpolationCloseBrace: InterpolationCloseBrace',
+		'RawStringLiteral.rawStringStart: RawStringStart',
+		'RawStringLiteral.rawStringEnd: RawStringEnd',
+		'InterpolatedStringExpressionRaw.interpolationStartQuote: InterpolationStartQuote',
+		'InterpolatedStringExpressionRaw.interpolationEndQuote: InterpolationEndQuote'
+	]
 };
 
 describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
@@ -101,7 +114,7 @@ describe.each(GRAMMARS)('a node alone in a slot (%s)', (grammar) => {
 				refused.push({ slot, what: `${slot}: ${item} ${outcome}`, value: `T.${item}.Bound` });
 			}
 		}
-		expect(takenByTypes(grammar, checked, refused)).toEqual([]);
+		expect(takenByTypes(grammar, checked, refused).map((what) => what.split(' throws: ')[0])).toEqual(FILLED_BY_BUILDER[grammar] ?? []);
 	}, 240_000);
 });
 

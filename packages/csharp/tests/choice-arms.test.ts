@@ -22,13 +22,14 @@ describe.each(Object.entries(engines))("a subpattern's member, in %s storage", (
 	});
 });
 
-const stringSlots = ['interpolationVerbatimStart', 'interpolationRawStart', 'interpolationStartQuote', 'elements', 'interpolationEndQuote'];
+const stringSlots = ['interpolationVerbatimStart', 'interpolationRawStart', 'elements'];
 
 describe.each(Object.entries(engines))("an interpolated string's arms, in %s storage", (_, engine) => {
 	it.each([
 		['regular', '$"a{b}"'],
 		['verbatim', '@$"c{d}"'],
-		['raw', '$"""e{f}"""']
+		['raw', '$"""e{f}"""'],
+		['raw', '$"""""g""""h{i}"""""']
 	])("rebuilds a %s string from its parse in 'runtime' mode", (form, text) => {
 		const parsed = engine.parse(`var s = ${text};\n`);
 		const [string] = [...parsed.$query().$descendants.ofType(engine.kinds.InterpolatedStringExpression)] as unknown as Read[];

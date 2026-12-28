@@ -74,7 +74,7 @@ const configReads = (config: string, own: string, key: string, value: string, op
 
 function wrapperConfigReads(owner: string, key: string, keys: readonly string[], own: string): string[] {
 	const [reads, wraps] = configReads('_config', own, key, '_value', keys);
-	return ['  let _content: unknown;', '  let _wraps = false;', '  const _config: unknown = input;', '  if (_isConfig(_config)) {', `    ${reads}`, `    if (${wraps}) {`, '      _content = _value;', '      _wraps = true;', ...mergedOptions(owner, keys, '      '), '    }', '  }'];
+	return ['  let _content: unknown;', '  let _wraps = false;', '  const _config: unknown = input;', '  if (_isConfig(_config)) {', `    ${reads}`, `    if (${wraps}) {`, '      _content = _value;', '      _wraps = true;', ...mergedOptions(owner, keys, '      '), `    } else if (_config.$type === ${own}) _refuseUndeclaredKey(_strays, ${asciiJson(key)}, ${own});`, '  }'];
 }
 
 function emptyOptionalListTest(value: string): string {
@@ -636,7 +636,12 @@ function leadingOptionReads({ type, keys }: LeadingOptions): string[] {
 	];
 }
 
-function listConfigReads(owner: string, key: string, keys: readonly string[], own: string, again: string): string[] {
+function takesOtherConfig(kind: string, slot: AssembledNonterminal, nodeMap: NodeMap): boolean {
+	const { branchKinds } = slotResolverKinds(slot, nodeMap);
+	return branchKinds.length === 1 && branchKinds[0] !== kind;
+}
+
+function listConfigReads(owner: string, key: string, keys: readonly string[], own: string, again: string, ownConfigOnly: boolean): string[] {
 	const [reads, wraps] = configReads('_rest[0]', own, key, '_items', keys);
 	return [
 		'  if (_rest.length === 1 && _isConfig(_rest[0])) {',
@@ -645,6 +650,7 @@ function listConfigReads(owner: string, key: string, keys: readonly string[], ow
 		...keys.map((name, at) => `      ${givenTwice(owner, name, `_own${at}`, optionOf(name))}`),
 		`      return ${again}({ ${keys.map((name, at) => `${quoteKey(name)}: ${ownOr(at, optionOf(name))}`).join(', ')} }, _items === undefined ? [] : Array.isArray(_items) ? _items : [_items]);`,
 		'    }',
+		`    if (${ownConfigOnly ? '_tag' : '_rest[0].$type'} === ${own}) _refuseUndeclaredKey(_strays, ${asciiJson(key)}, ${own});`,
 		'  }'
 	];
 }
@@ -658,6 +664,7 @@ function emitRestParamFromResolver(
 	ctx: InnerSideCtx,
 	listKey: string,
 	itemSlot: AssembledNonterminal | undefined,
+	ownConfigOnly: boolean,
 	buildCallExpr: (varExpr: string) => string,
 	leadingOptions?: LeadingOptions
 ): CoercerBlock {
@@ -682,8 +689,8 @@ function emitRestParamFromResolver(
 	const again = `(${fn} as (...args: readonly unknown[]) => ${returnType})`;
 	const items = [
 		...(leadingOptions === undefined
-			? [`  if (input.length === 1 && isWrapperConfig(input[0], ${listKeyArg}, ${typeCheck})) return ${again}(...configArguments(input[0], ${listKeyArg}));`]
-			: listConfigReads(kind, listKey, leadingOptions.keys, typeCheck, again)),
+			? [`  if (input.length === 1 && ${ownConfigOnly ? '_isOwnConfigOrRefuse' : '_isWrapperConfigOrRefuse'}(input[0], ${listKeyArg}, ${typeCheck})) return ${again}(...configArguments(input[0], ${listKeyArg}));`]
+			: listConfigReads(kind, listKey, leadingOptions.keys, typeCheck, again, ownConfigOnly)),
 		`  const _elems = restItems(${source});`
 	];
 	const listShadow = node === undefined ? undefined : shadowedWordsAt(node, itemSlot, nodeMap, kindEntries, false);
@@ -745,6 +752,7 @@ function emitRepeatedChildrenFrom(
 		ctx,
 		slot.propertyName,
 		slot,
+		resolvable && !takesOtherConfig(kind, slot, nodeMap),
 		(varExpr) => `${factory}(${leadingOptions === undefined ? '' : 'options, '}...${items(varExpr)})`,
 		leadingOptions
 	);
@@ -888,6 +896,7 @@ function emitSeparatedListFrom(
 		ctx,
 		contentSlot.propertyName,
 		nodeStorage instanceof AssembledList && nodeStorage.slots.length === 1 ? nodeStorage.slots[0] : undefined,
+		resolvable && !takesOtherConfig(node.kind, contentSlot, nodeMap),
 		(varExpr) => `${factory}(${leadingOptions === undefined ? '' : 'options, '}${elements(varExpr)})`,
 		leadingOptions
 	)];

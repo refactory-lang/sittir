@@ -2180,6 +2180,8 @@ export const interpolation$flatten$interpolationOpenBrace =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['interpolationOpenBrace'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolation: undeclared config key 'interpolationOpenBrace'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationOpenBrace: _c(child)(inner) }, options);
 	};
 
@@ -2198,6 +2200,8 @@ export const interpolation$flatten$interpolationCloseBrace =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['interpolationCloseBrace'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolation: undeclared config key 'interpolationCloseBrace'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationCloseBrace: _c(child)(inner) }, options);
 	};
 
@@ -2335,6 +2339,8 @@ export const rawStringLiteral$flatten$rawStringStart =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['rawStringStart'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringStart'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringStart: _c(child)(inner) }, options);
 	};
 
@@ -2353,6 +2359,8 @@ export const rawStringLiteral$flatten$rawStringEnd =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['rawStringEnd'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("raw_string_literal: undeclared config key 'rawStringEnd'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, rawStringEnd: _c(child)(inner) }, options);
 	};
 
@@ -2622,6 +2630,8 @@ export const interpolatedStringExpressionRaw$flatten$interpolationStartQuote =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['interpolationStartQuote'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationStartQuote'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationStartQuote: _c(child)(inner) }, options);
 	};
 
@@ -2640,6 +2650,8 @@ export const interpolatedStringExpressionRaw$flatten$interpolationEndQuote =
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
 			rest[key] = value;
 		}
+		if (rest['interpolationEndQuote'] !== undefined && currentHandle()?.admit !== undefined)
+			throw new TypeError("interpolated_string_expression_raw: undeclared config key 'interpolationEndQuote'");
 		return _fwd<ReturnType<PF>>(parent, { ...rest, interpolationEndQuote: _c(child)(inner) }, options);
 	};
 
