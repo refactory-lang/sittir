@@ -30,7 +30,10 @@
 // packed, which <inbox>/<tree> holds for each tree that job built, the inbox
 // being the directory BUILD_STORE_INBOX names; it exits 1 when nothing is
 // stored under the label. upload puts the manifest last, since it marks the
-// bundle complete. Each fetched bundle leaves a directory named by its label
+// bundle complete. A label names what its bundle was built from, so a complete
+// bundle is never written again, and of two runs that store one label at the
+// same time the first to add the archive stores the bundle and the other waits
+// for its manifest (storeBundle). Each fetched bundle leaves a directory named by its label
 // in <scratch-dir>.
 // prune deletes the assets older than <days> days whose label no directory in
 // <kept-dir> names.
@@ -40,6 +43,7 @@ import { copyFileSync, createWriteStream, existsSync, mkdirSync, readFileSync, r
 import { dirname, join, relative } from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import { setTimeout } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { pack, restore } from '../arena-benchmark-runtime.mjs';
 
@@ -102,6 +106,34 @@ export function uploadable(outboxes: Readonly<Record<string, readonly string[]>>
 	});
 }
 
+export interface BundleStore {
+	has(name: string): Promise<boolean>;
+	add(name: string): void;
+	replace(name: string): void;
+	wait(ms: number): Promise<unknown>;
+}
+
+const WAIT_STEP_MS = 10_000;
+const WAIT_STEPS = 18;
+
+export async function storeBundle(label: string, store: BundleStore): Promise<'stored' | 'already stored' | 'stored by another run'> {
+	const archive = `${label}.tar.gz`;
+	const manifest = `${label}.manifest.json`;
+	if ((await store.has(manifest)) && (await store.has(archive))) return 'already stored';
+	try {
+		store.add(archive);
+	} catch (err) {
+		console.log(`${archive} was not added, waiting for another run to complete it: ${err instanceof Error ? err.message : err}`);
+		for (let step = 0; step < WAIT_STEPS; step++) {
+			await store.wait(WAIT_STEP_MS);
+			if (await store.has(manifest)) return 'stored by another run';
+		}
+		store.replace(archive);
+	}
+	store.replace(manifest);
+	return 'stored';
+}
+
 export function readScopes(context: StoreContext, tree: string | undefined): ReadScope[] {
 	if (isMasterPush(context) || headOf(context) === undefined) return [{ scope: '', tree: null }];
 	const trees = [...new Set([tree, ...TRUSTED])];
@@ -146,12 +178,19 @@ function deleteAsset(asset: string, name: string): void {
 	console.log(`pruned ${name}`);
 }
 
-async function downloaded(name: string, directory: string): Promise<boolean> {
+async function assetResponse(name: string, method: 'GET' | 'HEAD'): Promise<Response | undefined> {
 	const repository = process.env.GITHUB_REPOSITORY;
 	if (!repository) throw new Error('the build store is read in a GitHub run, which names its repository (GITHUB_REPOSITORY)');
-	const response = await fetch(`https://github.com/${repository}/releases/download/${RELEASE}/${name}`);
-	if (response.status === 404) return false;
-	if (!response.ok || !response.body) throw new Error(`${name}: HTTP ${response.status}`);
+	const response = await fetch(`https://github.com/${repository}/releases/download/${RELEASE}/${name}`, { method });
+	if (response.status === 404) return undefined;
+	if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+	return response;
+}
+
+async function downloaded(name: string, directory: string): Promise<boolean> {
+	const response = await assetResponse(name, 'GET');
+	if (response === undefined) return false;
+	if (!response.body) throw new Error(`${name}: an empty response`);
 	await pipeline(Readable.fromWeb(response.body), createWriteStream(join(directory, name)));
 	return true;
 }
@@ -251,9 +290,14 @@ async function main(action: string | undefined, args: string[]): Promise<void> {
 		const bundles = uploadable(Object.fromEntries(trees.map((tree) => [tree, existsSync(join(outbox, tree)) ? readdirSync(join(outbox, tree)) : []])), context);
 		if (!bundles.length) console.log('nothing to store');
 		for (const { tree, label } of bundles) {
-			gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, `${label}.tar.gz`), '--clobber']);
-			gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, `${label}.manifest.json`), '--clobber']);
-			console.log(`stored ${label}`);
+			const upload = (name: string, ...flags: string[]) => void gh(['release', 'upload', RELEASE, ...repo, join(outbox, tree, name), ...flags]);
+			const outcome = await storeBundle(label, {
+				has: async (name) => (await assetResponse(name, 'HEAD')) !== undefined,
+				add: (name) => upload(name),
+				replace: (name) => upload(name, '--clobber'),
+				wait: setTimeout
+			});
+			console.log(`${outcome}: ${label}`);
 		}
 	} else if (action === 'compiled-paths') {
 		console.log(compiledPaths().join('\n'));

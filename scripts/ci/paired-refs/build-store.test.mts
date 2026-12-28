@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readScopes, uploadable, writableLabel, writeScope, type StoreContext } from './build-store.mts';
+import { readScopes, storeBundle, uploadable, writableLabel, writeScope, type BundleStore, type StoreContext } from './build-store.mts';
 
 const LABEL = 'rust-release-linux-arm64-0123456789abcdef0123456789abcdef';
 const masterPush: StoreContext = { eventName: 'push', ref: 'refs/heads/master', sha: 'a'.repeat(40), pullRequestHead: undefined };
@@ -57,6 +57,72 @@ test("the store uploads every tree's bundles under that tree's scope, each as it
 		{ tree: 'feature', label: scope('feature') + LABEL }
 	]);
 	assert.deepEqual(uploadable({ feature: [] }, dispatch), []);
+});
+
+class Release implements BundleStore {
+	readonly assets = new Map<string, string>();
+	readonly waits: number[] = [];
+	readonly run: string;
+	onWait: () => void = () => undefined;
+	beforeAdd: () => void = () => undefined;
+	constructor(run: string) {
+		this.run = run;
+	}
+	async has(name: string) {
+		return this.assets.has(name);
+	}
+	add(name: string) {
+		this.beforeAdd();
+		if (this.assets.has(name)) throw new Error('HTTP 404');
+		this.assets.set(name, this.run);
+	}
+	replace(name: string) {
+		this.assets.set(name, this.run);
+	}
+	async wait(ms: number) {
+		this.waits.push(ms);
+		this.onWait();
+	}
+}
+const [archive, manifest] = bundle(LABEL);
+
+test('a bundle nothing has stored is stored, and one already complete is left as it is', async () => {
+	const release = new Release('mine');
+	assert.equal(await storeBundle(LABEL, release), 'stored');
+	assert.deepEqual([...release.assets], [[archive, 'mine'], [manifest, 'mine']]);
+	const later = new Release('later');
+	for (const [name, run] of release.assets) later.assets.set(name, run);
+	assert.equal(await storeBundle(LABEL, later), 'already stored');
+	assert.deepEqual([...later.assets], [[archive, 'mine'], [manifest, 'mine']]);
+	assert.deepEqual([...release.waits, ...later.waits], []);
+	const pruned = new Release('mine');
+	pruned.assets.set(manifest, 'old');
+	assert.equal(await storeBundle(LABEL, pruned), 'stored');
+	assert.deepEqual(Object.fromEntries(pruned.assets), { [archive]: 'mine', [manifest]: 'mine' });
+});
+
+test('a run whose upload meets another run storing the same bundle waits for it, and mixes no halves with it', async () => {
+	const release = new Release('mine');
+	release.beforeAdd = () => void release.assets.set(archive, 'other');
+	release.onWait = () => {
+		if (release.waits.length === 3) release.assets.set(manifest, 'other');
+	};
+	assert.equal(await storeBundle(LABEL, release), 'stored by another run');
+	assert.deepEqual([...release.assets], [[archive, 'other'], [manifest, 'other']]);
+	assert.equal(release.waits.length, 3);
+});
+
+test('an archive a run left without its manifest is replaced once the wait is over, and a failure then is the run\'s own', async () => {
+	const release = new Release('mine');
+	release.assets.set(archive, 'dead');
+	assert.equal(await storeBundle(LABEL, release), 'stored');
+	assert.deepEqual([...release.assets], [[archive, 'mine'], [manifest, 'mine']]);
+	const refused = new Release('mine');
+	refused.assets.set(archive, 'dead');
+	refused.replace = () => {
+		throw new Error('HTTP 403');
+	};
+	await assert.rejects(storeBundle(LABEL, refused), /HTTP 403/);
 });
 
 test("the store refuses the whole lot for one bundle outside its tree's scope, a lone half or a stray file", () => {
