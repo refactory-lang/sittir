@@ -288,7 +288,7 @@ export default grammar(enrich(base), wire({
 		interpolation_start_quote: token.immediate(seq('"""', field('quotes', /"*/))),
 		interpolation_end_quote: token.immediate(seq('"""', field('quotes', /"*/))),
 		interpolation_open_brace: token.immediate(seq('{', field('braces', /\{*/))),
-		interpolation_close_brace: token(seq('}', field('braces', /\}*/))),
+		interpolation_close_brace: token(seq(field('whitespace', /\s*/), '}', field('braces', /\}*/))),
 		interpolation_string_content: /[\s\S]+/,
 		raw_string_start: token(seq('"""', field('quotes', /"*/))),
 		raw_string_end: token.immediate(seq('"""', field('quotes', /"*/))),

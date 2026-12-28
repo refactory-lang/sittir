@@ -15,7 +15,6 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 		'constructor_declaration unread',
 		'function_pointer_type unread',
 		'interpolated_string_expression_raw unread',
-		'interpolation opaque',
 		'operator_declaration unread',
 		'preproc_if_in_top_level unclaimed'
 	],

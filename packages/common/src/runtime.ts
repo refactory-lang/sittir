@@ -1,5 +1,5 @@
 import type { AnyUntypedNode, EmptyForm, GrammarTypeMap } from '@sittir/types';
-import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere, nodeText } from './utils.ts';
+import { describeValue, isNode as isAnyNode, isNodeValue, isNodeWhere } from './utils.ts';
 import { draftInScope } from './draft.ts';
 import { sidesOf, slotOf } from './node-data.ts';
 import { checkedKindId } from './kind-id.ts';

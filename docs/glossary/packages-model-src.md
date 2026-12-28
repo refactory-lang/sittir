@@ -3031,7 +3031,7 @@ The delimiter's content facet: its facet name, and the kind of the content leaf 
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken::meaning`
 
-The facets of the delimiter token that carry meaning.
+The facets of the delimiter token that carry meaning. One whose pattern admits only the grammar's whitespace carries none: C#'s `interpolation_close_brace` holds the blanks before its `}`, so `$"{ a }"` reads as `$"{a}"` does.
 
 ### `packages/model/src/portable-table.ts::PortableDelimiterToken::readOnly`
 

@@ -297,11 +297,14 @@ const kinds5 = (kind: number): any => {
 };
 const kinds6 = (kind: number): any => {
 	switch (kind) {
-		case 246:
-		case 250:
-		case 267:
-		case 268:
-		case 272:
+		case 249:
+		case 260:
+		case 261:
+		case 266:
+		case 270:
+		case 275:
+		case 296:
+		case 297:
 			return true;
 		default:
 			return false;
@@ -310,18 +313,10 @@ const kinds6 = (kind: number): any => {
 const kinds7 = (kind: number): any => {
 	switch (kind) {
 		case 246:
-		case 249:
 		case 250:
-		case 260:
-		case 261:
-		case 266:
 		case 267:
 		case 268:
-		case 270:
 		case 272:
-		case 275:
-		case 296:
-		case 297:
 			return true;
 		default:
 			return false;
@@ -1385,7 +1380,7 @@ const tree = (path: any, namespace: any) => ({
 			private: path('declaration.constant.private', reads1),
 			public: path('declaration.constant.public', reads2)
 		}),
-		member: namespace('declaration.member', kinds7, {
+		member: namespace('declaration.member', kinds6, {
 			constant: namespace('declaration.member.constant', (kind: number) => kind === 275),
 			constructor: path('declaration.member.constructor', (kind: number) => kind === 261 || kind === 297, {
 				compact: path('declaration.member.constructor.compact', (kind: number) => kind === 297, {
@@ -1437,8 +1432,7 @@ const tree = (path: any, namespace: any) => ({
 					public: path('declaration.member.method.static.public', reads37)
 				})
 			}),
-			static_block: path('declaration.member.static_block', (kind: number) => kind === 260),
-			type: namespace('declaration.member.type', kinds6)
+			static_block: path('declaration.member.static_block', (kind: number) => kind === 260)
 		}),
 		module: path('declaration.module', (kind: number) => kind === 234),
 		parameter: path('declaration.parameter', (kind: number) => kind === 291 || kind === 292 || kind === 293, {
@@ -1448,7 +1442,7 @@ const tree = (path: any, namespace: any) => ({
 				constant: path('declaration.parameter.variadic.constant', reads39)
 			})
 		}),
-		type: namespace('declaration.type', kinds6, {
+		type: namespace('declaration.type', kinds7, {
 			class: path('declaration.type.class', (kind: number) => kind === 250 || kind === 267, {
 				private: path('declaration.type.class.private', reads40),
 				protected: path('declaration.type.class.protected', reads41),

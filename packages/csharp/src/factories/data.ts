@@ -249,6 +249,7 @@ export const _slotRe_buildInterpolationRawStart_dollars = /^(?:(?:\$+))$/u;
 export const _slotRe_buildInterpolationStartQuote_quotes = /^(?:(?:"*))$/u;
 export const _slotRe_buildInterpolationEndQuote_quotes = _slotRe_buildInterpolationStartQuote_quotes;
 export const _slotRe_buildInterpolationOpenBrace_braces = /^(?:(?:\{*))$/u;
+export const _slotRe_buildInterpolationCloseBrace_whitespace = /^(?:(?:[\x09-\x0D\x20]*))$/u;
 export const _slotRe_buildInterpolationCloseBrace_braces = /^(?:(?:\}*))$/u;
 export const _slotRe_buildRawStringStart_quotes = _slotRe_buildInterpolationStartQuote_quotes;
 export const _slotRe_buildRawStringEnd_quotes = _slotRe_buildInterpolationStartQuote_quotes;
@@ -4033,13 +4034,18 @@ export function buildInterpolationOpenBrace$data(
 
 export function buildInterpolationCloseBrace$data(
 	options: T.InterpolationCloseBrace.Options | undefined
-): Pick<T.InterpolationCloseBrace, '_braces'> {
+): Pick<T.InterpolationCloseBrace, '_whitespace' | '_braces'> {
+	const _whitespace = options?.whitespace;
+	if (_whitespace !== undefined && typeof _whitespace !== 'string')
+		throw new Error(`interpolation_close_brace.whitespace: text must be a string: ${describeValue(_whitespace)}`);
+	if (_whitespace !== undefined && !_slotRe_buildInterpolationCloseBrace_whitespace.test(_whitespace))
+		throw new Error(`interpolation_close_brace.whitespace: text does not match pattern: ${describeValue(_whitespace)}`);
 	const _braces = options?.braces;
 	if (_braces !== undefined && typeof _braces !== 'string')
 		throw new Error(`interpolation_close_brace.braces: text must be a string: ${describeValue(_braces)}`);
 	if (_braces !== undefined && !_slotRe_buildInterpolationCloseBrace_braces.test(_braces))
 		throw new Error(`interpolation_close_brace.braces: text does not match pattern: ${describeValue(_braces)}`);
-	return { _braces } as unknown as Pick<T.InterpolationCloseBrace, '_braces'>;
+	return { _whitespace, _braces } as unknown as Pick<T.InterpolationCloseBrace, '_whitespace' | '_braces'>;
 }
 
 export function buildStringContent$text(text: string): string {

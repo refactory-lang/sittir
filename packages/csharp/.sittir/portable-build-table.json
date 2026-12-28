@@ -219288,8 +219288,12 @@
 			}
 		},
 		"243": {
-			"braces": {
+			"whitespace": {
 				"number": 0,
+				"kinds": []
+			},
+			"braces": {
+				"number": 1,
 				"kinds": []
 			}
 		},

@@ -133,6 +133,7 @@ import {
 	_slotRe_buildInterpolationStartQuote_quotes,
 	_slotRe_buildInterpolationEndQuote_quotes,
 	_slotRe_buildInterpolationOpenBrace_braces,
+	_slotRe_buildInterpolationCloseBrace_whitespace,
 	_slotRe_buildInterpolationCloseBrace_braces,
 	_slotRe_buildRawStringStart_quotes,
 	_slotRe_buildRawStringEnd_quotes,
@@ -200,6 +201,7 @@ export {
 	_slotRe_buildInterpolationStartQuote_quotes,
 	_slotRe_buildInterpolationEndQuote_quotes,
 	_slotRe_buildInterpolationOpenBrace_braces,
+	_slotRe_buildInterpolationCloseBrace_whitespace,
 	_slotRe_buildInterpolationCloseBrace_braces,
 	_slotRe_buildRawStringStart_quotes,
 	_slotRe_buildRawStringEnd_quotes,
@@ -20150,12 +20152,13 @@ export function buildInterpolationCloseBrace(
 	options?: T.InterpolationCloseBrace.Options
 ): T.InterpolationCloseBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.InterpolationCloseBrace, [config]);
-	const { _braces } = D.buildInterpolationCloseBrace$data(options);
+	const { _whitespace, _braces } = D.buildInterpolationCloseBrace$data(options);
 	const handle = currentHandle();
 	const start = startOf(handle);
 	return objectInterpolationCloseBrace$view(
 		{
 			$type: TSKindId.InterpolationCloseBrace as const,
+			_whitespace: placeSlot(handle, 'interpolation_close_brace', 'whitespace', start, '_whitespace', _whitespace),
 			_braces: placeSlot(handle, 'interpolation_close_brace', 'braces', start, '_braces', _braces),
 			$_layout: undefined
 		},
@@ -20164,6 +20167,9 @@ export function buildInterpolationCloseBrace(
 	) as unknown as T.InterpolationCloseBrace.Bound;
 }
 
+function objectInterpolationCloseBrace$whitespace(this: Held): unknown {
+	return readInterior(this, 'whitespace', objectSlot(this, '_whitespace', viewNode));
+}
 function objectInterpolationCloseBrace$braces(this: Held): unknown {
 	return readInterior(this, 'braces', objectSlot(this, '_braces', viewNode));
 }
@@ -20177,6 +20183,7 @@ function objectInterpolationCloseBrace$view(
 		$link: route,
 		$verbatim: data.$verbatim,
 		$with: undefined as unknown as object,
+		whitespace: objectInterpolationCloseBrace$whitespace,
 		braces: objectInterpolationCloseBrace$braces,
 		$render: objectRender,
 		toString: handleToString,
@@ -20190,7 +20197,7 @@ function objectInterpolationCloseBrace$view(
 		[INPUT]: data,
 		[Symbol.dispose]: objectDispose
 	};
-	node.$with = { braces: $with$braces, [RECEIVER]: node };
+	node.$with = { whitespace: $with$whitespace, braces: $with$braces, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	if (data.$_layout?.at !== undefined) showPosition(node);
 	return node;
@@ -21303,6 +21310,9 @@ export function $with$variableDesignation(this: WithMembers, ...args: unknown[])
 }
 export function $with$whenClause(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'whenClause', args);
+}
+export function $with$whitespace(this: WithMembers, ...args: unknown[]): unknown {
+	return callSetter(this, 'whitespace', args);
 }
 export function $with$withInitializers(this: WithMembers, ...args: unknown[]): unknown {
 	return callSetter(this, 'withInitializers', args);

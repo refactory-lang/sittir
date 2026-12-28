@@ -19291,14 +19291,18 @@ export interface InterpolationOpenBrace {
 
 export interface InterpolationCloseBrace {
 	readonly $type: TSKindId.InterpolationCloseBrace;
+	readonly _whitespace: string;
 	readonly _braces: string;
 	readonly __slotNames__?: {
+		readonly _whitespace: 'whitespace';
 		readonly _braces: 'braces';
 	};
 	readonly __slotHints__?: {
+		readonly whitespace: SlotHint<string>;
 		readonly braces: SlotHint<string>;
 	};
 	readonly __draftSlots__?: DraftSlots<InterpolationCloseBrace>;
+	readonly whitespace: () => string;
 	readonly braces: () => string;
 }
 
@@ -42227,8 +42231,9 @@ export namespace InterpolationOpenBrace {
 }
 
 export namespace InterpolationCloseBrace {
-	export type Config = OmitEach<ConfigFor<TSKindId.InterpolationCloseBrace>, 'braces'>;
+	export type Config = OmitEach<ConfigFor<TSKindId.InterpolationCloseBrace>, 'whitespace' | 'braces'>;
 	export type Options = {
+		readonly whitespace?: string;
 		readonly braces?: string;
 	};
 	export interface Bound extends BoundOf<T.InterpolationCloseBrace, BoundByKindId>, NodeMethodsOf, NodeMarker {
@@ -42245,7 +42250,7 @@ export namespace InterpolationCloseBrace {
 	export type Loose = LooseFor<TSKindId.InterpolationCloseBrace>;
 	export type LooseConfig = LooseConfigFor<TSKindId.InterpolationCloseBrace>;
 	export type BuildArgs = [
-		config?: Partial<OmitRegistered<ConfigOf<T.InterpolationCloseBrace>, 'braces'>>,
+		config?: Partial<OmitRegistered<ConfigOf<T.InterpolationCloseBrace>, 'whitespace' | 'braces'>>,
 		options?: T.InterpolationCloseBrace.Options
 	];
 	export type LooseArgs = [config?: T.InterpolationCloseBrace.Loose, options?: T.InterpolationCloseBrace.Options];
@@ -43693,6 +43698,10 @@ export interface DraftSlots<N> {
 	readonly whenClause: {
 		get whenClause(): DraftRead<N, 'whenClause'>;
 		set whenClause(value: DraftWrite<N, 'whenClause'>);
+	};
+	readonly whitespace: {
+		get whitespace(): DraftRead<N, 'whitespace'>;
+		set whitespace(value: DraftWrite<N, 'whitespace'>);
 	};
 	readonly withInitializers: {
 		get withInitializers(): DraftRead<N, 'withInitializers'>;

@@ -9891,8 +9891,8 @@ function _coerceToInterpolationOpenBrace(input: unknown): unknown {
 
 function _coerceToInterpolationCloseBrace(input: unknown): unknown {
 	if (!_isConfig(input)) return F.buildInterpolationCloseBrace({} as never, {} as never);
-	const { braces: _own0 } = input;
-	return F.buildInterpolationCloseBrace(input as never, { braces: _own0 } as never);
+	const { whitespace: _own0, braces: _own1 } = input;
+	return F.buildInterpolationCloseBrace(input as never, { whitespace: _own0, braces: _own1 } as never);
 }
 
 function _coerceToRawStringStart(input: unknown): unknown {

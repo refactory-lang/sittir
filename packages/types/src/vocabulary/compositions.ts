@@ -1437,7 +1437,6 @@ export interface JavaFeatures
 		MultilineStrings,
 		MultiwayBranch,
 		NamedArguments,
-		NestedTypes,
 		NewExpressions,
 		OctalSuffixes,
 		OpenModules,

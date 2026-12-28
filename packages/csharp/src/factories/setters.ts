@@ -191,6 +191,7 @@ import {
 	_slotRe_buildInterpolationStartQuote_quotes,
 	_slotRe_buildInterpolationEndQuote_quotes,
 	_slotRe_buildInterpolationOpenBrace_braces,
+	_slotRe_buildInterpolationCloseBrace_whitespace,
 	_slotRe_buildInterpolationCloseBrace_braces,
 	_slotRe_buildRawStringStart_quotes,
 	_slotRe_buildRawStringEnd_quotes,
@@ -23739,20 +23740,25 @@ function buildInterpolationCloseBrace$patch(
 	options?: T.InterpolationCloseBrace.Options
 ): T.InterpolationCloseBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.InterpolationCloseBrace, [config]);
-	const { _braces } = D.buildInterpolationCloseBrace$data(options);
+	const { _whitespace, _braces } = D.buildInterpolationCloseBrace$data(options);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'interpolation_close_brace', { braces: _braces });
-	handle?.verifyStored?.(TSKindId.InterpolationCloseBrace as const, { _braces });
-	const node = setSlots(source, TSKindId.InterpolationCloseBrace as const, [{ at: 0, key: '_braces', value: _braces }]);
+	if (handle !== undefined)
+		admitChildren(handle, 'interpolation_close_brace', { whitespace: _whitespace, braces: _braces });
+	handle?.verifyStored?.(TSKindId.InterpolationCloseBrace as const, { _whitespace, _braces });
+	const node = setSlots(source, TSKindId.InterpolationCloseBrace as const, [
+		{ at: 0, key: '_whitespace', value: _whitespace },
+		{ at: 1, key: '_braces', value: _braces }
+	]);
 	return node as unknown as T.InterpolationCloseBrace.Bound;
 }
 function buildInterpolationCloseBrace$set(
 	source: object,
-	...[slot, input]: ['braces', T.InterpolationCloseBrace.Options]
+	...[slot, input]: ['whitespace', T.InterpolationCloseBrace.Options] | ['braces', T.InterpolationCloseBrace.Options]
 ): T.InterpolationCloseBrace.Bound {
 	if (!patchesByCopy(source)) {
 		const inputs = builtInputs(source);
 		switch (slot) {
+			case 'whitespace':
 			case 'braces':
 				return buildInterpolationCloseBrace$patch(source, inputs.config as T.InterpolationCloseBrace.Config, {
 					...(inputs.options as T.InterpolationCloseBrace.Options),
@@ -23761,6 +23767,25 @@ function buildInterpolationCloseBrace$set(
 		}
 	}
 	switch (slot) {
+		case 'whitespace': {
+			const options = input;
+			const _whitespace = options?.whitespace;
+			if (_whitespace !== undefined && typeof _whitespace !== 'string')
+				throw new Error(`interpolation_close_brace.whitespace: text must be a string: ${describeValue(_whitespace)}`);
+			if (_whitespace !== undefined && !_slotRe_buildInterpolationCloseBrace_whitespace.test(_whitespace))
+				throw new Error(
+					`interpolation_close_brace.whitespace: text does not match pattern: ${describeValue(_whitespace)}`
+				);
+			return setSlot(
+				source,
+				TSKindId.InterpolationCloseBrace as const,
+				'interpolation_close_brace',
+				0,
+				'whitespace',
+				'_whitespace',
+				_whitespace
+			) as unknown as T.InterpolationCloseBrace.Bound;
+		}
 		case 'braces': {
 			const options = input;
 			const _braces = options?.braces;
@@ -23772,7 +23797,7 @@ function buildInterpolationCloseBrace$set(
 				source,
 				TSKindId.InterpolationCloseBrace as const,
 				'interpolation_close_brace',
-				0,
+				1,
 				'braces',
 				'_braces',
 				_braces
@@ -23783,6 +23808,10 @@ function buildInterpolationCloseBrace$set(
 function withInterpolationCloseBrace(node: object, setter: string, args: readonly unknown[]): unknown {
 	const handle = handleOf(node as RecordHandle);
 	switch (setter) {
+		case 'whitespace':
+			return applySetter(args, (spelling: string) =>
+				rebuilt(node, handle, () => buildInterpolationCloseBrace$set(node, 'whitespace', { whitespace: spelling }))
+			);
 		case 'braces':
 			return applySetter(args, (spelling: string) =>
 				rebuilt(node, handle, () => buildInterpolationCloseBrace$set(node, 'braces', { braces: spelling }))

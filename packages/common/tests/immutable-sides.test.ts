@@ -146,13 +146,13 @@ describe.each(['object', 'arena'] as const)('what a parse could not read between
 	const unread = (node: any): string[] => node.$trivia.inner().filter((entry: unknown) => typeof entry === 'object').map(String);
 
 	it.each([
-		['a setter', (node: any, value: any) => node.$with.expression(value)],
-		['a draft', (node: any, value: any) => node.$withEdits((draft: any) => (draft.expression = value))]
+		['a setter', (node: any) => node.$with.cases(...node.cases().slice(1))],
+		['a draft', (node: any) => node.$withEdits((draft: any) => void draft.cases.shift())]
 	] as const)('stays in the node through %s, and through a second one', async (_, edit) => {
-		using engine: any = await csharp.createEngine({ nodeStorage });
-		const once = edit(nodeOf(engine, 'class A { IEnumerable<int> M() { yield $$$ return x; } }', csharp.kinds.YieldStatement), engine.build.identifier('y'));
-		const twice = edit(once, engine.build.identifier('z'));
-		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['yield $$$ return y;', ['$$$']], ['yield $$$ return z;', ['$$$']]]);
+		using engine: any = await go.createEngine({ nodeStorage });
+		const once = edit(nodeOf(engine, 'package p\n\nfunc f() {\n\tselect $$$ {\n\tcase <-a:\n\tcase <-b:\n\tcase <-c:\n\t}\n}\n', go.kinds.SelectStatement));
+		const twice = edit(once);
+		expect([once, twice].map((made) => [String(made), unread(made)])).toEqual([['select $$$ {\ncase <-b:\ncase <-c:\n}', ['$$$']], ['select $$$ {\ncase <-c:\n}', ['$$$']]]);
 	});
 
 	it('goes inside the brackets of a list set with items', async () => {

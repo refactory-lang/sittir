@@ -12766,8 +12766,11 @@ function viewInterpolationOpenBrace(data: RecordPosition, tree: TreeHandle): T.I
 	return node as unknown as T.InterpolationOpenBrace.Parsed;
 }
 
+function viewInterpolationCloseBrace$whitespace(this: RecordHandle) {
+	return readInterior(this, 'whitespace', viewSlot<string>(this, 2));
+}
 function viewInterpolationCloseBrace$braces(this: RecordHandle) {
-	return readInterior(this, 'braces', viewSlot<string>(this, 2));
+	return readInterior(this, 'braces', viewSlot<string>(this, 3));
 }
 function viewInterpolationCloseBrace(data: RecordPosition, tree: TreeHandle): T.InterpolationCloseBrace.Parsed {
 	const node = {
@@ -12781,6 +12784,7 @@ function viewInterpolationCloseBrace(data: RecordPosition, tree: TreeHandle): T.
 		$cache: undefined as Record<number, unknown> | undefined,
 		$_layout: data.$_layout,
 		$verbatim: undefined as string | undefined,
+		whitespace: viewInterpolationCloseBrace$whitespace,
 		braces: viewInterpolationCloseBrace$braces,
 		$with: undefined as unknown as object,
 		$render: handleRender,
@@ -12795,7 +12799,7 @@ function viewInterpolationCloseBrace(data: RecordPosition, tree: TreeHandle): T.
 		$withEdits: handleWithEdits,
 		[Symbol.dispose]: handleDispose
 	};
-	node.$with = { braces: O.$with$braces, [RECEIVER]: node };
+	node.$with = { whitespace: O.$with$whitespace, braces: O.$with$braces, [RECEIVER]: node };
 	node.$trivia = { leading: triviaLeading, trailing: triviaTrailing, with: triviaWith, [RECEIVER]: node };
 	node.$verbatim = opaqueTextOf(node, 2);
 	return node as unknown as T.InterpolationCloseBrace.Parsed;

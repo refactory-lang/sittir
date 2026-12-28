@@ -4390,6 +4390,13 @@
 	],
 	"interpolation_close_brace": [
 		{
+			"kind": "slot",
+			"name": "whitespace"
+		},
+		{
+			"kind": "adjacent"
+		},
+		{
 			"kind": "text",
 			"text": "}"
 		},

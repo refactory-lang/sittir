@@ -69,6 +69,12 @@ describe.each(Object.entries(engines))("C#'s portable reading, in %s storage", (
 		expect(await valueOf(source)).toMatchObject({ elements: [{ $path: 'literal.string.escape', $value: escape }] });
 	});
 
+	it('reads an interpolation the same with blanks inside its braces, which are layout', async () => {
+		const { statement, rebuilt } = await readOf('x = $"{ a }{\n b\n}";');
+		expect((statement.right as Read).elements).toEqual([{ $path: 'expression.interpolation', expression: 'a' }, { $path: 'expression.interpolation', expression: 'b' }]);
+		expect(rebuilt).toBe('x = $"{a}{b}";\n');
+	});
+
 	it('keeps the quotes of each interpolated string', async () => {
 		expect(await valueOf('$"a{b}"')).toMatchObject({ $path: 'literal.string.interpolated' });
 		expect(await valueOf('$@"a{b}"')).toMatchObject({ $path: 'literal.string.interpolated.verbatim' });

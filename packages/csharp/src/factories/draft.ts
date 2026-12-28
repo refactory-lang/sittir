@@ -3144,8 +3144,9 @@ export function buildInterpolationCloseBrace(
 	_config: Partial<T.InterpolationCloseBrace.Config> = {},
 	options?: T.InterpolationCloseBrace.Options
 ): T.InterpolationCloseBrace.Bound {
-	const { _braces } = D.buildInterpolationCloseBrace$data(options);
+	const { _whitespace, _braces } = D.buildInterpolationCloseBrace$data(options);
 	return stageNode(TSKindId.InterpolationCloseBrace as const, {
+		_whitespace,
 		_braces
 	}) as unknown as T.InterpolationCloseBrace.Bound;
 }
@@ -4255,7 +4256,10 @@ export function fromSlots(kind: number, slots: Readonly<Record<string, unknown>>
 		case 242 /* InterpolationOpenBrace */:
 			return R.buildInterpolationOpenBrace({} as never, { braces: slots._braces, ...options } as never);
 		case 243 /* InterpolationCloseBrace */:
-			return R.buildInterpolationCloseBrace({} as never, { braces: slots._braces, ...options } as never);
+			return R.buildInterpolationCloseBrace(
+				{} as never,
+				{ whitespace: slots._whitespace, braces: slots._braces, ...options } as never
+			);
 		case 245 /* RawStringStart */:
 			return R.buildRawStringStart({} as never, { quotes: slots._quotes, ...options } as never);
 		case 246 /* RawStringEnd */:
@@ -4930,8 +4934,9 @@ export function holdsText(kind: number, slot: string): boolean {
 		case 246 /* RawStringEnd */:
 			return slot === 'quotes';
 		case 242 /* InterpolationOpenBrace */:
-		case 243 /* InterpolationCloseBrace */:
 			return slot === 'braces';
+		case 243 /* InterpolationCloseBrace */:
+			return slot === 'whitespace' || slot === 'braces';
 	}
 	return false;
 }
@@ -5007,7 +5012,10 @@ export function restaged(kind: number, again: (slot: string) => void): void {
 			again('quotes');
 			return;
 		case 242 /* InterpolationOpenBrace */:
+			again('braces');
+			return;
 		case 243 /* InterpolationCloseBrace */:
+			again('whitespace');
 			again('braces');
 			return;
 	}

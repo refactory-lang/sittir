@@ -96,7 +96,7 @@ These build back as written and have no portable reading of their own yet: an el
 
 - **Four defaults that take a bare node:** go's `import_spec` module, go's `field_declaration` tag, a rust match arm's `attributes`, and the content of python's `parenthesized_list_splat`.
 - **A TypeScript return type takes a bare type,** as a parameter's does: `returnType: 'A'` is an annotation, never `asserts x` or `x is T`.
-- **Nested types in Java.** Java and C# compose `nested-types`, so a query for `declaration.member` finds a type declared in a class. Both also compose `overloading`.
+- **Nested types and overloading.** C# composes `nested-types`, so a query for `declaration.member` finds a type declared in a class. The alias goes by kind alone, so the query also finds a type declared at the top level; Java stays without the feature until a query can tell the two apart. Java and C# both compose `overloading`.
 
 ## Checks
 

@@ -143,7 +143,10 @@ export const querySlots: QuerySlots = Object.freeze({
 	240: [['quotes', 0, undefined, '_quotes']],
 	241: [['quotes', 0, undefined, '_quotes']],
 	242: [['braces', 0, undefined, '_braces']],
-	243: [['braces', 0, undefined, '_braces']],
+	243: [
+		['whitespace', 0, undefined, '_whitespace'],
+		['braces', 1, undefined, '_braces']
+	],
 	245: [['quotes', 0, undefined, '_quotes']],
 	246: [['quotes', 0, undefined, '_quotes']],
 	256: [
@@ -3755,9 +3758,12 @@ export const structure: StructureTable = Object.freeze({
 	},
 	243: {
 		kind: 'interpolation_close_brace',
-		single: [['_braces', 'InterpolationCloseBrace.braces']],
-		config: ['braces'],
-		options: ['braces']
+		single: [
+			['_whitespace', 'InterpolationCloseBrace.whitespace'],
+			['_braces', 'InterpolationCloseBrace.braces']
+		],
+		config: ['whitespace', 'braces'],
+		options: ['whitespace', 'braces']
 	},
 	245: {
 		kind: 'raw_string_start',

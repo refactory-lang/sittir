@@ -338,20 +338,20 @@ describe.each(['object', 'arena'] as const)('items of an edited list, in %s stor
 			using parsed = await open(LOOP, 'csharp');
 			const { engine, root } = parsed;
 			const loop = loopOf(root);
-			const [a, b] = loop.updates();
+			const [a, b] = loop.increments();
 			const x = engine.build.identifier('x');
 			const header = (text: unknown): string => String(text).split(')')[0]!;
-			expect(header(loop.$with.updates(x, b))).toBe('for ( ; ; x, /* 4 */ b');
-			expect(header(loop.$with.updates(b))).toBe('for (;; /* 4 */ b');
-			expect(header(loop.$with.updates(x, a, b))).toBe('for (;; x, /* 1 */ /* 2 */ /* 3 */ a, /* 4 */ b');
-			expect(header(loop.$with.updates(a, x))).toBe('for ( /* 1 */; /* 2 */; /* 3 */ a, x');
+			expect(header(loop.$with.increments(x, b))).toBe('for ( ; ; x, /* 4 */ b');
+			expect(header(loop.$with.increments(b))).toBe('for (;; /* 4 */ b');
+			expect(header(loop.$with.increments(x, a, b))).toBe('for (;; x, /* 1 */ /* 2 */ /* 3 */ a, /* 4 */ b');
+			expect(header(loop.$with.increments(a, x))).toBe('for ( /* 1 */; /* 2 */; /* 3 */ a, x');
 		});
 
 		it('leave it there when the comments of one are written, also after an edit inside it', async () => {
 			using parsed = await open(LOOP.replace('a,', 'a(1),'), 'csharp');
 			const { engine, root } = parsed;
 			const update = (edit: (item: any) => void): string => {
-				loopOf(root).updates()[0].$update(edit);
+				loopOf(root).increments()[0].$update(edit);
 				return String(root).split('\n')[0]!;
 			};
 			expect(update((item) => void (item.function = engine.build.identifier('c')))).toBe('for ( /* 1 */; /* 2 */; /* 3 */ c(1), /* 4 */ b) { }');
@@ -359,11 +359,11 @@ describe.each(['object', 'arena'] as const)('items of an edited list, in %s stor
 			expect(update((item) => item.$trivia.with({ leading: [] }))).toBe('for ( ; ; c(1), /* 4 */ b) { }');
 		});
 
-		it('end the line of a line comment before one that brings its own', async () => {
-			using parsed = await open('for ( // 0\n i = 0, // 1\n j = 9; i < j; i++) { }\n', 'csharp');
-			const loop = loopOf(parsed.root);
-			const [, second] = loop.initializer();
-			expect(String(loop.$with.initializer(second, second))).toBe('for ( // 0\n // 1\n j = 9, // 1\n j = 9; i < j; i++) { }');
+		it('end the line of a line comment no node holds before one that brings its own', async () => {
+			using parsed = await open('int // 0\n a = 0, // 1\n b = 9;\n', 'csharp');
+			const declaration = parsed.root.statements()[0].statement().variableDeclaration();
+			const [, second] = declaration.declarators();
+			expect(String(declaration.$with.declarators(second, second))).toBe('int // 0\n // 1\n b = 9, // 1\n b = 9');
 		});
 	});
 });

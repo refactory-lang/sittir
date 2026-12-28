@@ -44573,7 +44573,7 @@ impl ::sittir_core::delimiters::DelimiterToken for InterpolationOpenBraceNodeRec
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::INTERPOLATION_CLOSE_BRACE, interior = "^\\}(?<braces>(?:\\}*))$", words = 3, fields = InterpolationCloseBraceFields, prepare = InterpolationCloseBracePrepare, view = InterpolationCloseBraceNodeRecord, prepare_fn = prepare_interpolation_close_brace, facet = braces)]
+#[node(kind = kind::INTERPOLATION_CLOSE_BRACE, interior = "^(?<whitespace>(?:[\\x09-\\x0D\\x20]*))\\}(?<braces>(?:\\}*))$", words = 4, fields = InterpolationCloseBraceFields, prepare = InterpolationCloseBracePrepare, view = InterpolationCloseBraceNodeRecord, prepare_fn = prepare_interpolation_close_brace, facet = braces)]
 pub struct InterpolationCloseBraceNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -44581,8 +44581,11 @@ pub struct InterpolationCloseBraceNode {
     #[wire(key = "$verbatim")]
     #[verbatim]
     pub verbatim: Option<String>,
+    #[wire(key = "_whitespace")]
+    #[slot(number = 0, capture = "whitespace", word = 2)]
+    pub whitespace: Option<String>,
     #[wire(key = "_braces")]
-    #[slot(number = 0, capture = "braces", word = 2)]
+    #[slot(number = 1, capture = "braces", word = 3)]
     pub braces: Option<String>,
 }
 
@@ -44658,6 +44661,9 @@ impl ::sittir_core::delimiters::DelimiterToken for InterpolationCloseBraceNode {
     fn facet(&self) -> Option<::sittir_core::utf8::Text<'_>> {
         InterpolationCloseBraceFields::braces(self)
     }
+    fn content(&self) -> Option<::sittir_core::utf8::Text<'_>> {
+        InterpolationCloseBraceFields::whitespace(self)
+    }
     fn opaque(&self) -> bool {
         InterpolationCloseBraceFields::verbatim(self).is_some()
     }
@@ -44676,6 +44682,9 @@ impl ::sittir_core::delimiters::SetFacet for InterpolationCloseBraceNode {
 impl ::sittir_core::delimiters::DelimiterToken for InterpolationCloseBraceNodeRecord<'_> {
     fn facet(&self) -> Option<::sittir_core::utf8::Text<'_>> {
         InterpolationCloseBraceFields::braces(self)
+    }
+    fn content(&self) -> Option<::sittir_core::utf8::Text<'_>> {
+        InterpolationCloseBraceFields::whitespace(self)
     }
     fn opaque(&self) -> bool {
         InterpolationCloseBraceFields::verbatim(self).is_some()
@@ -60760,6 +60769,11 @@ fn render_interpolation_open_brace<N: InterpolationOpenBraceFields + ?Sized>(nod
 
 fn render_interpolation_close_brace<N: InterpolationCloseBraceFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
     let braces = View::new(node.braces(), "{}");
+    let whitespace = View::new(node.whitespace(), "{}");
+    ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_whitespace", ::sittir_core::types::ItemIndex(0), w, |w| whitespace.render(w))?;
+    if whitespace.is_present() {
+        w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
+    }
     w.text("}")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_braces", ::sittir_core::types::ItemIndex(0), w, |w| braces.render(w))?;
@@ -65592,7 +65606,7 @@ const _: () = assert!(::core::mem::size_of::<InterpolatedStringExpressionVerbati
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolationAlignmentClauseNode>() == 248, "InterpolationAlignmentClauseNode is not the 248 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<InterpolationCloseBraceNode>() == 56, "InterpolationCloseBraceNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<InterpolationCloseBraceNode>() == 80, "InterpolationCloseBraceNode is not the 80 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolationEndQuoteNode>() == 56, "InterpolationEndQuoteNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
@@ -65600,7 +65614,7 @@ const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseNode>() ==
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolationFormatClauseTextNode>() == 32, "InterpolationFormatClauseTextNode is not the 32 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
-const _: () = assert!(::core::mem::size_of::<InterpolationNode>() == 664, "InterpolationNode is not the 664 bytes the byte rule in boxed-payloads.ts sizes it");
+const _: () = assert!(::core::mem::size_of::<InterpolationNode>() == 688, "InterpolationNode is not the 688 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]
 const _: () = assert!(::core::mem::size_of::<InterpolationOpenBraceNode>() == 56, "InterpolationOpenBraceNode is not the 56 bytes the byte rule in boxed-payloads.ts sizes it");
 #[cfg(target_pointer_width = "64")]

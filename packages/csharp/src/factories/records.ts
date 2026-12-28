@@ -9000,14 +9000,16 @@ export function buildInterpolationCloseBrace(
 	options?: T.InterpolationCloseBrace.Options
 ): T.InterpolationCloseBrace.Bound {
 	currentHandle()?.admit?.(TSKindId.InterpolationCloseBrace, [config]);
-	const { _braces } = D.buildInterpolationCloseBrace$data(options);
+	const { _whitespace, _braces } = D.buildInterpolationCloseBrace$data(options);
 	const handle = currentHandle();
-	if (handle !== undefined) admitChildren(handle, 'interpolation_close_brace', { braces: _braces });
+	if (handle !== undefined)
+		admitChildren(handle, 'interpolation_close_brace', { whitespace: _whitespace, braces: _braces });
 	const arena = engineArenaOf(handle);
-	handle?.verifyStored?.(TSKindId.InterpolationCloseBrace as const, { _braces });
+	handle?.verifyStored?.(TSKindId.InterpolationCloseBrace as const, { _whitespace, _braces });
 	return arena.scope(() => {
 		const record = arena.record(TSKindId.InterpolationCloseBrace as const);
-		storeCell(arena, record, 2, _braces);
+		storeCell(arena, record, 2, _whitespace);
+		storeCell(arena, record, 3, _braces);
 		const node = arena.view(record);
 		return node as unknown as T.InterpolationCloseBrace.Bound;
 	});
@@ -9584,7 +9586,7 @@ export const builtViews: BuiltViews = Object.freeze({
 		240: 3,
 		241: 3,
 		242: 3,
-		243: 3,
+		243: 4,
 		245: 3,
 		246: 3,
 		256: 4,
@@ -9895,7 +9897,10 @@ export const builtViews: BuiltViews = Object.freeze({
 		240: [[2, false, '_quotes']],
 		241: [[2, false, '_quotes']],
 		242: [[2, false, '_braces']],
-		243: [[2, false, '_braces']],
+		243: [
+			[2, false, '_whitespace'],
+			[3, false, '_braces']
+		],
 		245: [[2, false, '_quotes']],
 		246: [[2, false, '_quotes']],
 		256: [

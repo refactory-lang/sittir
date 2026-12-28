@@ -27,7 +27,7 @@ import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isPatternValue, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
@@ -43,6 +43,7 @@ import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf } from '../../shared.ts';
 import { registeredSlots } from '../../../compiler/model/shared.ts';
 import { coOptionalBranchOfNode } from '../../../compiler/model/factories.ts';
+import { admitsOnlyWhitespace, lineEndingsOf } from '../../../compiler/model/line-endings.ts';
 import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';
@@ -2166,12 +2167,15 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		if (id !== undefined && accessors.length > 0) tokens.set(id, accessors);
 	}
 	const spellsOnly = (node: AssembledNode): node is AssembledLexedPattern => node.modelType === 'lexedPattern' && node.slots.length > 0 && node.slots.every((slot) => slot.registeredOption !== undefined || !isRequired(slot)) && !routes.readEntries.has(node.kind);
+	const { whitespace } = lineEndingsOf(nodeMap);
+	const holdsOnlyWhitespace = (slot: AssembledNonterminal): boolean => slot.values.length > 0 && slot.values.every((value) => isPatternValue(value) && admitsOnlyWhitespace(value.pattern, whitespace));
 	const delimiters = [...nodeMap.nodes.values()]
 		.filter((node) => isDelimiterToken(node) || spellsOnly(node))
 		.flatMap((token) => {
 			const id = typeOf(token.kind);
-			const meaning = token.slots.filter((slot) => (isDelimiterToken(token) ? slot.delimiterRole === 'input' || slot.delimiterRole === 'content' : slot.registeredOption === undefined)).map((slot) => slot.propertyName);
-			const facet = token.slots.find((slot) => slot.contentLeaf !== undefined);
+			const telling = token.slots.filter((slot) => !holdsOnlyWhitespace(slot));
+			const meaning = telling.filter((slot) => (isDelimiterToken(token) ? slot.delimiterRole === 'input' || slot.delimiterRole === 'content' : slot.registeredOption === undefined)).map((slot) => slot.propertyName);
+			const facet = telling.find((slot) => slot.contentLeaf !== undefined);
 			const reads = facet?.contentLeaf === undefined ? undefined : typeOf(facet.contentLeaf);
 			if (facet !== undefined && reads === undefined) throw new Error(`portable build: '${token.kind}' holds content its leaf '${facet.contentLeaf}' reads, which has no kind id`);
 			const spelledFacets = token.slots.filter((slot) => slot.delimiterRole === 'input' || slot.delimiterRole === 'preferred');
@@ -2199,7 +2203,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return id === undefined ? [] : [[id, entry] as const];
 		})
 		.sort(([a], [b]) => a - b);
-	const admitsOnlyWhitespace = sortedIds([...nodeMap.nodes.values()].flatMap((node) => (node.admitsOnlyWhitespace ? (typeOf(node.kind) ?? []) : [])));
+	const whitespaceKinds = sortedIds([...nodeMap.nodes.values()].flatMap((node) => (node.admitsOnlyWhitespace ? (typeOf(node.kind) ?? []) : [])));
 	const folds = [...nodeMap.nodes.values()]
 		.flatMap((node) => {
 			const members = [...new Set((node.foldedKinds ?? []).flatMap((member) => (member.kindId === undefined || member.kindId === node.kindId ? [] : [member.kindId])))].sort((a, b) => a - b);
@@ -2239,7 +2243,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		...(Object.keys(values).length === 0 ? {} : { values }),
 		...(tokens.size === 0 ? {} : { tokens: Object.fromEntries([...tokens].sort(([a], [b]) => a - b)) }),
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
-		...(admitsOnlyWhitespace.length === 0 ? {} : { admitsOnlyWhitespace }),
+		...(whitespaceKinds.length === 0 ? {} : { admitsOnlyWhitespace: whitespaceKinds }),
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
 		slots,
