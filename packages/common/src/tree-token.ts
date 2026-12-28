@@ -84,6 +84,11 @@ function treeOfToken(token: TreeToken): TreeHandle | undefined {
 	return copy;
 }
 
+export function parsedTreeOf(node: object): TreeHandle | undefined {
+	const token = treeTokenOf(node) as HeldToken | undefined;
+	return token === undefined ? undefined : trees.get(token.from ?? token);
+}
+
 export function holdsTree(node: object): boolean {
 	const token = treeTokenOf(node);
 	return token !== undefined && namesTree(token);

@@ -8,6 +8,7 @@ import { forEachTriviaList, mapTriviaEntries, TRIVIA_SIDES, type TriviaSides } f
 import { arenaRefOf, handleArenaOf, refuseReleasedLeaf, siteOf, type ArenaRef } from './built-ref.ts';
 import { refuseOtherEngine, type Arena } from './built-arena.ts';
 import { dataOf, HANDLE_FIELDS, hasHolder, isLeafHandle, isRecordPosition, LINK, RELEASE_COUNT, resolveRoot, type LeafHandle, type RecordHandle, type Routed, type RoutedCoordinate } from './handle.ts';
+import { DATA_READ } from './data-read.ts';
 import { hydrateStored, ownerOf } from './engine-scope.ts';
 import { routeReadOf, storedSlotValues } from './record-view.ts';
 import { readStored } from './spelled.ts';
@@ -183,7 +184,7 @@ export function copiedPosition(data: object, tokens = new CopyTokens()): object 
 	const at = coordinateOf(data);
 	const token = at?.$treeHandle === undefined ? undefined : treeTokenOf(data);
 	if (token === undefined) return data;
-	const copy = isCoordinate(data) || holdsSlots(data) ? { ...at } : { ...data };
+	const copy = isCoordinate(data) ? { ...at } : holdsSlots(data) ? { ...at, [DATA_READ]: { owner: data, data } } : { ...data };
 	holdTreeOn(copy, tokens.of(token));
 	return copy;
 }

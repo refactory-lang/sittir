@@ -228,9 +228,8 @@ export function editorsOf(handle: EngineHandle | undefined): DraftEditors {
 	return handle.editors;
 }
 
-export function liveTreeOf(coordinate: NodeCoordinate): TreeHandle {
+export function liveTreeOf(coordinate: NodeCoordinate, tree = treeOf(coordinate)): TreeHandle {
 	assertHoldsTree(coordinate);
-	const tree = treeOf(coordinate);
 	const current = tree === undefined ? undefined : treeHandles.get(tree)?.current;
 	if (tree === undefined || current === undefined || !isLive(current)) {
 		throw new Error(`this coordinate names tree ${decodeTree(coordinate.$treeHandle)}, which is no longer live: its engine was disposed or its tree released`);

@@ -180,7 +180,7 @@ A coordinate a built node stores, as the parsed node it names: the coordinate's 
 
 ### `packages/common/src/engine-scope.ts::liveTreeOf`
 
-The tree a coordinate names. Refused when the coordinate holds no token (`assertHoldsTree`), and when the tree was released or its engine disposed; the message names the tree.
+The tree a coordinate names: the one its token stands for, or the handle a caller found for it. Refused when the coordinate holds no token (`assertHoldsTree`), and when the tree was released or its engine disposed; the message names the tree.
 
 ### `packages/common/src/utils.ts::isNodeValue`
 
@@ -196,7 +196,23 @@ The link one step below `link`: item `item` of `key`, -1 in a slot of one value.
 
 ### `packages/common/src/stored-slot.ts::readChild`
 
-What a stored coordinate names, read from its live tree (`liveTreeOf`): the native read's data in object storage, a view in arena storage. Object storage keeps the data with the coordinate object, which stays in its holder's data as long as nothing takes its place. So an update, which ends every view of its tree, has only what it changed read again: the next read of a list costs a view for each item and no native call. Nothing writes into data that was read: a node that changes gets data of its own.
+What a stored coordinate names, read from its live tree (`liveTreeOf`): the native read's data in object storage, a view in arena storage. Object storage keeps the data with the coordinate object (`keepDataRead`), which stays in its holder's data as long as nothing takes its place. So an update, which ends every view of its tree, has only what it changed read again: the next read of a list costs a view for each item and no native call. A copy of the coordinate finds the data there too (`dataReadAt`), and whether its tree is live is asked of the parsed tree's own handle (`parsedTreeOf`), so that it takes no handle of its own before it has something to read. Nothing writes into data that was read: a node that changes gets data of its own.
+
+### `packages/common/src/data-read.ts::DATA_READ`
+
+The member of a stored coordinate that holds the data read through it, and the object the data was read for. A symbol, so native code, which takes a coordinate's fields by name, never sees it, and a member of the coordinate rather than an entry of a map, so that a copy by spread carries it at no cost: a list given whole copies thousands of coordinates, and most of them are never read. The owner tells a coordinate that read its data from a copy that only carries it.
+
+### `packages/common/src/data-read.ts::keepDataRead`
+
+Keeps the data a native read gave with the coordinate it was read through.
+
+### `packages/common/src/data-read.ts::dataReadAt`
+
+The data already read through a coordinate, or none. A coordinate that carries the data of the node it was copied from gets a copy of it the first time, under its own token (`copyUnder`), and keeps that: what a native read through it would give, without the call. The copy is its own because the two nodes are: each is told apart, edited and released by its token.
+
+### `packages/common/src/data-read.ts::copyUnder`
+
+A copy of data that was read, each part that holds its tree holding it through `token` instead. A coordinate in it is copied with what was read there, so the levels below are copied when they are read in turn.
 
 ### `packages/common/src/stored-slot.ts::childView`
 
@@ -233,6 +249,10 @@ Whether the tree a node stands in is as its read left it, which is what gives th
 ### `packages/common/src/tree-token.ts::nodeNameOf`
 
 What names a parsed node of object storage among all nodes: its handle, and for a copy the number of its token. Two copies of one node, and a copy and its original, have the same handle and are different nodes.
+
+### `packages/common/src/tree-token.ts::parsedTreeOf`
+
+The handle of the parsed tree a node's token stands for, a copy's token too. `treeOf` answers a copy with a handle of its own, made the first time it is asked for: a dozen functions bound to the copy's token, which only a native read through the copy needs.
 
 ### `packages/common/src/tree-token.ts::holdsTree`
 
@@ -803,7 +823,7 @@ The token for copies of nodes that hold `token`: the same one at each call. Near
 
 ### `packages/common/src/node-data.ts::copiedPosition`
 
-A copy of a parsed node as object storage keeps it in a slot. It is the node's coordinate under a token of its own (`copyTreeToken`), and it reads on from the parsed tree, so a copy costs the same whatever lies below the node. A leaf brings the text it read along. A node with no coordinate has nothing to be told apart by and is answered as it is, and so is a node of arena storage: an engine's own builders copy its record, and a builder outside any engine goes on naming it.
+A copy of a parsed node as object storage keeps it in a slot. It is the node's coordinate under a token of its own (`copyTreeToken`), and it reads on from the parsed tree, so a copy costs the same whatever lies below the node. It carries what was already read there (`DATA_READ`), so only the rest is read again. A leaf brings the text it read along. A node with no coordinate has nothing to be told apart by and is answered as it is, and so is a node of arena storage: an engine's own builders copy its record, and a builder outside any engine goes on naming it.
 
 ### `packages/common/src/utils.ts::NodeAddress`
 

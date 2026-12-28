@@ -1,11 +1,12 @@
 import type { NodeCoordinate } from '@sittir/types';
+import { dataReadAt, keepDataRead } from './data-read.ts';
 import { engineOf, hydrateStored, liveTreeOf, NO_ENGINE, treeEngineHandle, type EngineHandle, type TreeEngineHandle, type ViewNode } from './engine-scope.ts';
 import { HANDLE, INPUT, isObjectNode, isRecordPosition, resolveRoot, type Held, type ObjectLink } from './handle.ts';
 import { undoIfFillFails } from './list-fills.ts';
 import type { NodeData } from './object-storage.ts';
 import { isCoordinate, readNode, type TreeHandle } from './read.ts';
 import { nativeSlotReader } from './record-view.ts';
-import { treeOf } from './tree-token.ts';
+import { parsedTreeOf, treeOf } from './tree-token.ts';
 
 type Members = Readonly<Record<string, unknown>>;
 
@@ -22,15 +23,12 @@ export function linkOf(node: Held): ObjectLink | null {
 	return link;
 }
 
-const dataRead = new WeakMap<NodeCoordinate, object>();
-
 export function readChild(coordinate: NodeCoordinate): unknown {
-	const tree = liveTreeOf(coordinate);
-	if (tree.arena !== undefined) return hydrateStored(coordinate);
-	const known = dataRead.get(coordinate);
+	if (liveTreeOf(coordinate, parsedTreeOf(coordinate)).arena !== undefined) return hydrateStored(coordinate);
+	const known = dataReadAt(coordinate);
 	if (known !== undefined) return known;
-	const data = readNode(tree, coordinate);
-	if (isHeld(data)) dataRead.set(coordinate, data);
+	const data = readNode(liveTreeOf(coordinate), coordinate);
+	if (isHeld(data)) keepDataRead(coordinate, data);
 	return data;
 }
 
