@@ -66,6 +66,7 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 	const py = await portableOn(await sharedEngine(() => createEngine(python, { api: 'strict', nodeStorage })));
 	const rs = await portableOn(await sharedEngine(() => createEngine(rust, { api: 'strict', nodeStorage })));
 	const ts = await portableOn(await sharedEngine(() => createEngine(typescript, { api: 'strict', nodeStorage })));
+	const portableRs = await sharedEngine(() => createEngine(rust, { api: 'portable', nodeStorage }));
 	const roundTrip: Record<Grammar, (source: string) => RoundTrip> = {
 		python: roundTripThrough(py, (source) => py.engine.parse(source), (node) => py.engine.render(node as never)),
 		rust: roundTripThrough(rs, (source) => rs.engine.parse(source), (node) => rs.engine.render(node as never)),
@@ -76,6 +77,11 @@ describe.each(['object', 'arena'] as const)('a read never drops an ERROR, in %s 
 		const { carried, built } = roundTrip[grammar](source);
 		expect(carried.filter(([, carry]) => carry.reason === 'error')).toEqual([[kind, { reason: 'error' }]]);
 		expect(built).toBe(source);
+	});
+
+	it.each(['fn f() {\n    let @ mut x = 1;\n}\n', 'static @ mut X: i32 = 1;\n'])('%j builds its source back through the public portable engine', (source) => {
+		const file = portableRs.build.file(portableRs.parse(source) as never);
+		expect(String(portableRs.render(file))).toBe(source);
 	});
 
 	it.each(MOVED)('%j carries the identifier after the fixed tokens, and builds the ERROR back after them', (source, _name, built) => {
