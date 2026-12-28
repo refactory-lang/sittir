@@ -16,6 +16,7 @@
 		{"seam":"_literal_value_literal_element:members.1/members.0/members.0/members.0","next":"proven","ends":"&+-"},
 		{"seam":"_range_clause_optional1:members.1","next":"proven","ends":"&+-"},
 		{"seam":"_type_switch_header:members.2","next":"proven","ends":"&+-"},
+		{"seam":"_type_switch_header:members.3","previous":"proven"},
 		{"seam":"_var_spec_optional1:members.1","next":"proven","ends":"&+-"},
 		{"seam":"argument_list:members.1","next":"proven","ends":"&+-"},
 		{"seam":"argument_list:members.1/members.0","next":"proven","ends":"&+-"},
@@ -85,6 +86,7 @@
 		{"seam":"receive_statement_define:members.2","next":"proven","ends":"&+-"},
 		{"seam":"return_statement:members.1","next":"proven","ends":"&+-"},
 		{"seam":"return_statement:members.1/members.0","next":"proven","ends":"&+-"},
+		{"seam":"selector_expression:members.1","previous":"proven"},
 		{"seam":"send_statement:members.2","next":"proven","ends":"&+-"},
 		{"seam":"short_var_declaration:members.2","next":"proven","ends":"&+-"},
 		{"seam":"slice_expression_full:members.2","next":"proven","ends":"&+-"},
@@ -103,6 +105,7 @@
 		{"seam":"source_file_statements:members.1/content/members.1/members.0","next":"proven","ends":"&+-"},
 		{"seam":"special_argument_list_group:members.1/content/members.1","next":"unproven","ends":"&+-"},
 		{"seam":"statement_list:members.0/members.1/content/members.1","next":"proven","ends":"&+-"},
+		{"seam":"type_assertion_expression:members.1","previous":"proven"},
 		{"seam":"type_case:members.3","next":"proven","ends":"&+-"},
 		{"seam":"type_case:members.3/members.0","next":"proven","ends":"&+-"},
 		{"seam":"type_conversion_expression:members.2","next":"proven","ends":"&+-"},
@@ -113,19 +116,36 @@
 		{"seam":"unary_expression:members.0/members.0/members.1","next":"proven","ends":"-"},
 		{"seam":"unary_expression:members.0/members.0/members.5","next":"proven","ends":"&"},
 		{"seam":"unary_expression:members.1","previous":"proven","next":"proven","ends":"&+-"},
-		{"seam":"var_spec_inferred:members.1/members.1","next":"proven","ends":"&+-"}
+		{"seam":"var_spec_inferred:members.1/members.1","next":"proven","ends":"&+-"},
+		{"seam":"variadic_argument:members.1","previous":"proven"}
 	],
 	"pairs": [
 		{"pair":"&&","proof":"proven"},
 		{"pair":"&^","proof":"proven"},
 		{"pair":"++","proof":"proven"},
 		{"pair":"--","proof":"proven"},
+		{"pair":"0.","proof":"proven"},
+		{"pair":"1.","proof":"proven"},
+		{"pair":"2.","proof":"proven"},
+		{"pair":"3.","proof":"proven"},
+		{"pair":"4.","proof":"proven"},
+		{"pair":"5.","proof":"proven"},
+		{"pair":"6.","proof":"proven"},
+		{"pair":"7.","proof":"proven"},
+		{"pair":"8.","proof":"proven"},
+		{"pair":"9.","proof":"proven"},
 		{"pair":"<-","proof":"proven"},
 		{"pair":"<<","proof":"proven"}
+	],
+	"tokens": [
+		{"token":"int_literal_decimal","proof":"proven"},
+		{"token":"int_literal_octal_legacy","proof":"proven"}
 	],
 	"joinsNextKinds": [
 		"amp",
 		"dash",
+		"int_literal_decimal",
+		"int_literal_octal_legacy",
 		"lt",
 		"plus"
 	],

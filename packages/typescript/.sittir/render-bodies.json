@@ -40,11 +40,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "if",
@@ -1263,11 +1259,7 @@
 					"body": [
 						{
 							"kind": "slot",
-							"name": "name",
-							"join": {
-								"previous": true,
-								"next": false
-							}
+							"name": "name"
 						}
 					]
 				}
@@ -1431,11 +1423,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "if",
@@ -1822,9 +1810,6 @@
 			"text": "constructor"
 		},
 		{
-			"kind": "adjacent"
-		},
-		{
 			"kind": "slot",
 			"name": "parameters"
 		},
@@ -1871,9 +1856,6 @@
 		{
 			"kind": "text",
 			"text": "constructor"
-		},
-		{
-			"kind": "adjacent"
 		},
 		{
 			"kind": "slot",
@@ -4136,11 +4118,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "type",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "type"
 		},
 		{
 			"kind": "slot",
@@ -5045,11 +5023,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "if",
@@ -5170,11 +5144,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "if",
@@ -5606,11 +5576,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "seam",
@@ -5644,7 +5610,11 @@
 		},
 		{
 			"kind": "slot",
-			"name": "operator"
+			"name": "operator",
+			"join": {
+				"previous": true,
+				"next": false
+			}
 		},
 		{
 			"kind": "slot",
@@ -9703,11 +9673,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "if",
@@ -9930,11 +9896,7 @@
 		},
 		{
 			"kind": "slot",
-			"name": "name",
-			"join": {
-				"previous": true,
-				"next": false
-			}
+			"name": "name"
 		},
 		{
 			"kind": "if",

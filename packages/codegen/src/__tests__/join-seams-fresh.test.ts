@@ -9,8 +9,9 @@ import { collectKindEntries } from '../compiler/model/kind-discriminant.ts';
 import { isMultiple } from '../compiler/model/node-map.ts';
 import { resolveRenderRules, whitespaceTextOf } from '../compiler/model/render-rules.ts';
 import { ruleIdsWithin } from '../dsl/rule-attrs.ts';
+import { renderModuleSrcDir } from '../emitters/render-module-paths.ts';
 import { runTemplateEmitter, stampStaticSpacing } from '../emitters/templates.ts';
-import { allGrammars, grammarPackage, sittirDirOf } from '../grammars.ts';
+import { allGrammars, grammarPackage, REPO_ROOT, sittirDirOf } from '../grammars.ts';
 import { JOIN_DERIVATION_TIMEOUT } from './helpers/timeouts.ts';
 
 describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
@@ -59,4 +60,11 @@ describe.each(allGrammars())('the committed join seams of %s', (grammar) => {
 		},
 		JOIN_DERIVATION_TIMEOUT
 	);
+
+	it('mark the tokens whose writer says they join what follows, and no other', () => {
+		const source = readFileSync(join(REPO_ROOT, renderModuleSrcDir(grammar), 'node.rs'), 'utf8');
+		const saying = source.split(/^fn /m).flatMap((fn) => (fn.includes('w.joins_next();') ? [/^\w+/.exec(fn)![0]] : []));
+		const marked = readJoinSeams(sittirDirOf(pkg))!.tokens.map(({ token }) => `render_${token.replace(/^_/, '')}`);
+		expect(saying.sort()).toEqual(marked.sort());
+	});
 });

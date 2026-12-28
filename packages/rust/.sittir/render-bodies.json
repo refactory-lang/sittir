@@ -6526,7 +6526,7 @@
 			"kind": "slot",
 			"name": "operator",
 			"join": {
-				"previous": false,
+				"previous": true,
 				"next": true,
 				"ends": "."
 			}
@@ -6557,7 +6557,7 @@
 			"kind": "text",
 			"text": "..",
 			"join": {
-				"previous": false,
+				"previous": true,
 				"next": true
 			}
 		},

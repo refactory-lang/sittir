@@ -9,6 +9,7 @@ use sittir_core::types::{KindId, SiteId};
 struct Recorder {
     pending: JoinArm,
     writes: Vec<(String, JoinArm)>,
+    joins_after: Option<usize>,
 }
 
 impl RenderSink for Recorder {
@@ -21,6 +22,9 @@ impl RenderSink for Recorder {
     }
     fn join_arm(&mut self, arm: JoinArm) {
         self.pending = self.pending.or(arm);
+    }
+    fn joins_next(&mut self) {
+        self.joins_after = Some(self.writes.len());
     }
     fn site(&mut self, _: KindId) {}
     fn site_at(&mut self, _: SiteId) {}
@@ -41,16 +45,18 @@ impl RenderSink for Recorder {
 }
 
 #[test]
-fn a_verbatim_write_arms_its_last_token_to_join_what_follows() {
+fn a_verbatim_write_says_its_last_token_joins_what_follows() {
     let mut sink = Recorder::default();
     sink.verbatim(Some(b" "), b"a+", Some(b"")).unwrap();
-    assert_eq!(sink.writes, vec![(" a+".to_owned(), JoinArm::NEXT)]);
+    assert_eq!(sink.writes, vec![(" a+".to_owned(), JoinArm::NONE)]);
+    assert_eq!(sink.joins_after, Some(1));
 }
 
 #[test]
-fn an_empty_verbatim_write_leaves_no_arm_for_the_write_after_it() {
+fn an_empty_verbatim_write_says_nothing_about_the_write_after_it() {
     let mut sink = Recorder::default();
     sink.verbatim(None, b"", None).unwrap();
     sink.text_bytes(b"+").unwrap();
     assert_eq!(sink.writes, vec![("+".to_owned(), JoinArm::NONE)]);
+    assert_eq!(sink.joins_after, None);
 }

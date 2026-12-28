@@ -28685,6 +28685,7 @@ fn render_type_switch_statement<N: TypeSwitchStatementFields + ?Sized>(node: &N,
     w.join_arm(::sittir_core::render::JoinArm::NEXT.ending("&+-"));
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_value", ::sittir_core::types::ItemIndex(0), w, |w| value.render(w))?;
     w.site_at(options::SITE_TYPE_SWITCH_STATEMENT_DOT_PUNCTUATION_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_TYPE_SWITCH_STATEMENT_DOT_PUNCTUATION_AFTER);
     w.site_at(options::SITE_TYPE_SWITCH_STATEMENT_LPAREN_BEFORE);
@@ -28801,6 +28802,7 @@ fn render_variadic_argument<N: VariadicArgumentFields + ?Sized>(node: &N, w: &mu
     w.edge(::sittir_core::types::KindId(222), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_VARIADIC_ARGUMENT_DOT_DOT_DOT_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text("...")?;
     w.edge(::sittir_core::types::KindId(222), ::sittir_core::options::Side::After, ::sittir_core::layout::BodyLayout::edges(node.layout()).after);
     Ok(())
@@ -28841,6 +28843,7 @@ fn render_selector_expression<N: SelectorExpressionFields + ?Sized>(node: &N, w:
     w.edge(::sittir_core::types::KindId(225), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_object", ::sittir_core::types::ItemIndex(0), w, |w| object.render(w))?;
     w.site_at(options::SITE_SELECTOR_EXPRESSION_DOT_PUNCTUATION_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_SELECTOR_EXPRESSION_DOT_PUNCTUATION_AFTER);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_property", ::sittir_core::types::ItemIndex(0), w, |w| property.render(w))?;
@@ -28870,6 +28873,7 @@ fn render_type_assertion_expression<N: TypeAssertionExpressionFields + ?Sized>(n
     w.edge(::sittir_core::types::KindId(228), ::sittir_core::options::Side::Before, ::sittir_core::layout::BodyLayout::edges(node.layout()).before);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_expression", ::sittir_core::types::ItemIndex(0), w, |w| expression.render(w))?;
     w.site_at(options::SITE_TYPE_ASSERTION_EXPRESSION_DOT_PUNCTUATION_BEFORE);
+    w.join_arm(::sittir_core::render::JoinArm::PREVIOUS);
     w.text(".")?;
     w.site_at(options::SITE_TYPE_ASSERTION_EXPRESSION_DOT_PUNCTUATION_AFTER);
     w.site_at(options::SITE_TYPE_ASSERTION_EXPRESSION_LPAREN_BEFORE);
@@ -29953,7 +29957,9 @@ fn render_imaginary_literal_float_hex<N: ImaginaryLiteralFloatHexFields + ?Sized
 }
 
 fn render_int_literal_decimal<N: IntLiteralDecimalFields + ?Sized>(t: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
-    w.text(t.text())
+    w.text(t.text())?;
+    w.joins_next();
+    Ok(())
 }
 
 fn render_int_literal_binary<N: IntLiteralBinaryFields + ?Sized>(node: &N, w: &mut dyn ::sittir_core::render::RenderSink) -> ::sittir_core::render::RenderResult {
@@ -29988,6 +29994,7 @@ fn render_int_literal_octal_legacy<N: IntLiteralOctalLegacyFields + ?Sized>(node
     w.text("0")?;
     w.seam(::sittir_core::layout_kinds::LayoutKinds::TIGHT);
     ::sittir_core::layout::BodyLayout::render_unit(node.layout(), "_content", ::sittir_core::types::ItemIndex(0), w, |w| content.render(w))?;
+    w.joins_next();
     Ok(())
 }
 
@@ -31408,7 +31415,7 @@ static GRAMMAR_WORD_MATCHER: ::sittir_core::spacing::WordMatcher = ::sittir_core
         false,
     ],
     char::is_alphanumeric,
-).with_join_pairs(&[(38, 38), (38, 94), (43, 43), (45, 45), (60, 45), (60, 60)]); // "&&" "&^" "++" "--" "<-" "<<"
+).with_join_pairs(&[(38, 38), (38, 94), (43, 43), (45, 45), (48, 46), (49, 46), (50, 46), (51, 46), (52, 46), (53, 46), (54, 46), (55, 46), (56, 46), (57, 46), (60, 45), (60, 60)]); // "&&" "&^" "++" "--" "0." "1." "2." "3." "4." "5." "6." "7." "8." "9." "<-" "<<"
 
 /// Render a node tree to text. Takes the root's own `SlotValue`
 /// carrier, so the root renders through the SAME single `SpacingWriter`

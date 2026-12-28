@@ -51,6 +51,30 @@ describe('the kinds whose last token can join what is written after them', () =>
 		expect(file?.seams.find(({ seam }) => seam === 'range_expression_lower_bounded:members.1')?.ends).toBe('.');
 	});
 
+	it('marks by its own kind a token that joins with some of its texts: a whole number before a `.`, and no other number', () => {
+		const tokensOf = (grammar: string) => readJoinSeams(sittirDirOf(grammarPackage(grammar)))!.tokens.map(({ token }) => token);
+		expect(tokensOf('typescript')).toEqual(['number_decimal', 'number_legacy_octal']);
+		expect(tokensOf('python')).toEqual(['integer_decimal_plain', 'integer_legacy_octal_plain']);
+		expect(tokensOf('java')).toEqual(['decimal_integer_literal', 'octal_integer_literal']);
+		expect(tokensOf('go')).toEqual(['int_literal_decimal', 'int_literal_octal_legacy']);
+		expect(tokensOf('csharp')).toEqual([]);
+	});
+
+	it('rust: a float joins the `..` after it, which its scanner reads as `...`, and `b` or `c` a quote', () => {
+		const file = readJoinSeams(sittirDirOf(grammarPackage('rust')))!;
+		expect(file.tokens.map(({ token }) => token)).toEqual(['float_literal', 'identifier']);
+		const pairs = file.pairs.map(({ pair }) => pair);
+		for (const pair of ['..', 'b"', "b'", 'c"']) expect(pairs, pair).toContain(pair);
+		expect(file.seams.find(({ seam }) => seam === 'range_pattern_bounded:members.1')).toMatchObject({ previous: 'proven', next: 'proven' });
+	});
+
+	it('leaves the place before a `.` unmarked, since a name can stand there too', () => {
+		const seams = (grammar: string) => readJoinSeams(sittirDirOf(grammarPackage(grammar)))!.seams;
+		expect(seams('typescript')).toContainEqual({ seam: 'member_expression:members.1', previous: 'proven' });
+		for (const [grammar, place] of [['typescript', 'member_expression:members.0'], ['java', 'field_access:members.0'], ['go', 'selector_expression:members.0'], ['python', 'attribute:members.0']] as const)
+			expect(seams(grammar).map(({ seam }) => seam), place).not.toContain(place);
+	});
+
 	it('rust: a range pattern open on the right ends in a `..` that joins a following `=`', () => {
 		const kinds = kindsJoiningNext('rust');
 		for (const kind of ['range_pattern_lower_bounded', 'dot_dot']) expect(kinds.has(kind), kind).toBe(true);
