@@ -40,18 +40,10 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 		expect(result.wallMs).toBeLessThan(900);
 	});
 
-	it.each([
-		['corpus', 'regex'],
-		['built', 'typescript']
-	] as const)('gives the same identity in both node storages for the %s kind of %s', (kind, grammar) => {
-		const object = run({ kind, grammar, storage: 'object', warmupMs: 0, count: 1 });
-		const arena = run({ kind, grammar, storage: 'arena', warmupMs: 0, count: 1 });
+	it('gives the same identity in both node storages', () => {
+		const object = run({ kind: 'corpus', grammar: 'regex', storage: 'object', warmupMs: 0, count: 1 });
+		const arena = run({ kind: 'corpus', grammar: 'regex', storage: 'arena', warmupMs: 0, count: 1 });
 		expect(arena.signature).toBe(object.signature);
-	});
-
-	it.each(['object', 'arena'] as const)('reads the leaves of built trees in %s storage', (storage) => {
-		const { facts } = run({ kind: 'built', grammar: 'regex', storage, warmupMs: 0, count: 1 });
-		expect(Number(facts?.['leaves'])).toBeGreaterThan(0);
 	});
 
 	it('times the corpus pipeline again after forced collection only when asked', () => {
@@ -188,9 +180,18 @@ describe('the paired worker', { timeout: 120_000 }, () => {
 
 	// `tool paired-refs` needs Node. Bun applies this repository's tsconfig paths to built files too, so the worker
 	// would load the engine once from `dist` and once from `src`.
-	it.skipIf(process.versions.bun !== undefined)('times the built side in its own kind', () => {
-		const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
-		expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
-		expect(result.count).toBe(2);
+	describe.skipIf(process.versions.bun !== undefined)('on the built side', () => {
+		it('times it in its own kind', () => {
+			const result = run({ kind: 'built', grammar: 'regex', storage: 'object', warmupMs: 0, count: 2 });
+			expect(Object.keys(result.rows).every((row) => row.startsWith('built.'))).toBe(true);
+			expect(result.count).toBe(2);
+		});
+
+		it('gives the same identity in both node storages', () => {
+			const object = run({ kind: 'built', grammar: 'typescript', storage: 'object', warmupMs: 0, count: 1 });
+			const arena = run({ kind: 'built', grammar: 'typescript', storage: 'arena', warmupMs: 0, count: 1 });
+			expect(arena.signature).toBe(object.signature);
+			expect(Number(object.facts['leaves'])).toBeGreaterThan(0);
+		});
 	});
 });
