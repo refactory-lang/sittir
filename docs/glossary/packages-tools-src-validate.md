@@ -1278,7 +1278,7 @@ The run's node storage. `runCountsCli` records validation history only for objec
 
 ### `packages/tools/src/validate/common.ts::slotValuesOf`
 
-A wrapped node's slot values, one `[storageKey, value]` entry per slot its kind has in the model (`slotAccessorOf`), each read by calling the accessor the model names for it (`storedSlotReader`) and never from the node's `_` storage. An object node and a record view expose the same accessors, so the same call reads a node on either wire. A list whose delimiter is chosen per instance (`KindSlots.delimiter`) adds its public `delimiter` value under `_delimiter` when it is a number.
+A wrapped node's slot values, one `[storageKey, value]` entry per slot its kind has in the model (`slotAccessorOf`), each read by calling the accessor the model names for it (`storedSlotReader`) and never from the node's `_` storage. An object node and a record view expose the same accessors, so the same call reads a node on either wire. A built object node's accessor gives `[]` for a list whose wrapper is left out; such a slot, for which the node stores nothing, is `undefined` here, as a parsed node's stored read gives it. A list whose delimiter is chosen per instance (`KindSlots.delimiter`) adds its public `delimiter` value under `_delimiter` when it is a number.
 
 A slot the node neither stores nor has a reader for gives no entry. A slot it stores but has no reader for is refused, naming the kind, the storage key and the accessor: the model and the generated node disagree. An accessor that throws gives no entry either, rather than a fall back to raw storage; the throw goes to stderr and to `onAccessorThrow` (`AccessorThrowRecord`), and `validateReadRenderParse` fails the entry on it.
 
