@@ -986,7 +986,7 @@ function materializeValue(
 		return value.map((entry) => materializeValue(entry, accessorOf, onAccessorThrow, slotValue, token, detached));
 	}
 	if (!hasNumericType(value)) return value;
-	const { accessors } = accessorOf(value.$type);
+	const { accessors, nullary } = accessorOf(value.$type);
 	const materialized: Record<string, unknown> = {};
 	for (const key of Object.keys(value)) {
 		if (!isDataKey(key)) continue;
@@ -1020,7 +1020,7 @@ function materializeValue(
 	carryPlace(value, materialized);
 	const source = sourceOf(value);
 	if (source !== undefined) (materialized as { [SOURCE]?: Source })[SOURCE] = source;
-	if (detached && holdsSlots(materialized)) detachCoordinate(materialized);
+	if (detached && (nullary || holdsSlots(materialized))) detachCoordinate(materialized);
 	if (token !== undefined) holdTreeOn(materialized, token);
 	return carryParsed(value, materialized);
 }
@@ -1049,6 +1049,7 @@ export interface KindSlots {
 	readonly slots: readonly QuerySlotEntry[];
 	readonly accessors: Readonly<Record<string, string>>;
 	readonly separator: boolean;
+	readonly nullary: boolean;
 }
 
 /** A kind's slots, by the node's stamped kind id. */
@@ -1056,7 +1057,7 @@ export type SlotAccessorOf = (typeId: number) => KindSlots;
 
 export function slotAccessorOf(
 	table: QuerySlots,
-	model: Pick<LoadedNodeModel, 'listSeparators'>,
+	model: Pick<LoadedNodeModel, 'factoryShapes' | 'listSeparators'>,
 	kindNameFromId: (id: number) => string | undefined
 ): SlotAccessorOf {
 	const known = new Map<number, KindSlots>();
@@ -1067,7 +1068,7 @@ export function slotAccessorOf(
 		if (kind === undefined) throw new Error(`slotAccessorOf: kind id ${typeId} is not in the node model`);
 		const slots = table[typeId] ?? [];
 		const accessors = Object.fromEntries(slots.map(([accessor, , , storageKey]) => [storageKey, accessor]));
-		const read: KindSlots = { kind, slots, accessors, separator: model.listSeparators[kind] !== undefined };
+		const read: KindSlots = { kind, slots, accessors, separator: model.listSeparators[kind] !== undefined, nullary: model.factoryShapes[kind] === 'nullary' };
 		known.set(typeId, read);
 		return read;
 	};

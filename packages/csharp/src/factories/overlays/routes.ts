@@ -12,7 +12,15 @@ import type {
 	Seat,
 	ShadowedTextsAt
 } from '@sittir/types';
-import { formArgument, formConfig, isFormConfig, isGroupConfig, isNodeValue, restItems } from '@sittir/common/utils';
+import {
+	currentHandle,
+	formArgument,
+	formConfig,
+	isFormConfig,
+	isGroupConfig,
+	isNodeValue,
+	restItems
+} from '@sittir/common/utils';
 import type * as T from '../../types-internal.js';
 import type * as Overlay from './groups.js';
 import type * as LooseBuilders from '../loose.js';
@@ -2209,7 +2217,13 @@ export const elementAccessExpression$this =
 export const interpolation$flatten$interpolationOpenBrace =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
@@ -2221,7 +2235,13 @@ export const interpolation$flatten$interpolationOpenBrace =
 export const interpolation$flatten$interpolationCloseBrace =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
@@ -2352,7 +2372,13 @@ export const rangeExpression$this =
 export const rawStringLiteral$flatten$rawStringStart =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
@@ -2364,7 +2390,13 @@ export const rawStringLiteral$flatten$rawStringStart =
 export const rawStringLiteral$flatten$rawStringEnd =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
@@ -2627,7 +2659,13 @@ export const realLiteralLeadingPoint$branch =
 export const interpolatedStringExpressionRaw$flatten$interpolationStartQuote =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {
@@ -2639,7 +2677,13 @@ export const interpolatedStringExpressionRaw$flatten$interpolationStartQuote =
 export const interpolatedStringExpressionRaw$flatten$interpolationEndQuote =
 	<PF extends (config: never) => unknown, CF extends (...args: never[]) => unknown>(parent: PF, child: CF) =>
 	(config?: unknown, options?: unknown): ReturnType<PF> => {
-		if (isNodeValue(config)) return _fwd<ReturnType<PF>>(parent, config, options);
+		if (
+			isNodeValue(config) ||
+			((typeof config !== 'object' || Array.isArray(config)) &&
+				config !== undefined &&
+				currentHandle()?.admit !== undefined)
+		)
+			return _fwd<ReturnType<PF>>(parent, config, options);
 		const rest: Record<string, unknown> = {};
 		const inner: Record<string, unknown> = {};
 		for (const [key, value] of Object.entries(_o(config ?? {}))) {

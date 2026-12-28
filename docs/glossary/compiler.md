@@ -1899,6 +1899,10 @@ A copy's merge shape read as its source holds it. A slot the copy requires and t
 
 Whether a layout (`layoutOf`) is one slot and nothing else: a field, or a choice whose arms all write the same one.
 
+### `packages/codegen/src/compiler/merge-shape.ts::isSymbolLayout`
+
+Whether a layout (`layoutOf`) is one symbol outside any slot and nothing else, as the template of a kind that writes one layout token alone.
+
 ### `packages/codegen/src/compiler/merge-shape.ts::oneSlotOf`
 
 The one slot a choice writes when each of its arms is that slot alone, or `undefined` when an arm writes anything else. A choice of a list of two or more bounds and one lone bound, all in `item`, is such a slot. It is a list when any arm is one, and may be empty when any arm may; arms that are lists must be separated alike, or the choice stays a choice.
@@ -3712,12 +3716,10 @@ The test for a reference whose text is fixed: one single-cardinality symbol that
  */
 ```
 
-A rule whose whole body is one reference to a layout member (a symbol the
-grammar's `_layout` supertype lists, read with `supertypeArmsOf`) is left
-untouched: the token's bytes come from the source or the engine's layout, so
-it is not template text. Beside other parts it is still stamped and stripped,
-since the engine writes it as the gap between them; as the whole body there is
-no other part, and the token stays the kind's own child.
+A reference to a layout token (a line break, an indent, a dedent) is stamped
+like any other, also where it is a rule's whole body: a token that is always
+written is no slot. It stays a reference, and the template writes it as the gap
+the engine lays out, never as its marker text.
 
 The literal test joins a fixed SEQ with the grammar's own word matcher
 (`flattenRules` hands `linked.wordMatcher` through), so a grammar whose word

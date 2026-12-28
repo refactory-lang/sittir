@@ -13341,10 +13341,10 @@ export function coerceToIntegerLiteralDecimal(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralDecimal, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralDecimal>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralDecimal, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralDecimal.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralDecimal, [_cfg], undefined, true);
 	return F.buildIntegerLiteralDecimal({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -13373,10 +13373,10 @@ export function coerceToIntegerLiteralHex(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralHex, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralHex>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralHex.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [_cfg], undefined, true);
 	return F.buildIntegerLiteralHex({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -13405,10 +13405,10 @@ export function coerceToIntegerLiteralBinary(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralBinary, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralBinary>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralBinary.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [_cfg], undefined, true);
 	return F.buildIntegerLiteralBinary({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -13437,10 +13437,10 @@ export function coerceToIntegerLiteralOctal(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralOctal, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralOctal>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralOctal, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralOctal.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralOctal, [_cfg], undefined, true);
 	return F.buildIntegerLiteralOctal({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -13459,8 +13459,8 @@ export function coerceToCharLiteralPlain(input: T.CharLiteralPlain.Loose): Retur
 		currentHandle()?.admitOwn?.(TSKindId.CharLiteralPlain, input);
 		return input as unknown as ReturnType<typeof F.buildCharLiteralPlain>;
 	}
-	currentHandle()?.admit?.(TSKindId.CharLiteralPlain, [input], undefined, true);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.CharLiteralPlain.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CharLiteralPlain, [_cfg], undefined, true);
 	return F.buildCharLiteralPlain({
 		byte: typeof _cfg.byte === 'string' ? true : _cfg.byte,
 		content: _resolve36(_cfg.content, 'CharLiteralPlain.content')
@@ -13490,8 +13490,8 @@ export function coerceToCharLiteralEscapedSimple(
 		currentHandle()?.admitOwn?.(TSKindId.CharLiteralEscapedSimple, input);
 		return input as unknown as ReturnType<typeof F.buildCharLiteralEscapedSimple>;
 	}
-	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedSimple, [input], undefined, true);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.CharLiteralEscapedSimple.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedSimple, [_cfg], undefined, true);
 	return F.buildCharLiteralEscapedSimple({
 		byte: typeof _cfg.byte === 'string' ? true : _cfg.byte,
 		content: _resolve36(_cfg.content, 'CharLiteralEscapedSimple.content')
@@ -13509,8 +13509,8 @@ export function coerceToCharLiteralEscapedUnicodeFixed(
 		currentHandle()?.admitOwn?.(TSKindId.CharLiteralEscapedUnicodeFixed, input);
 		return input as unknown as ReturnType<typeof F.buildCharLiteralEscapedUnicodeFixed>;
 	}
-	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedUnicodeFixed, [input], undefined, true);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.CharLiteralEscapedUnicodeFixed.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedUnicodeFixed, [_cfg], undefined, true);
 	return F.buildCharLiteralEscapedUnicodeFixed({
 		byte: typeof _cfg.byte === 'string' ? true : _cfg.byte,
 		content: _resolve36(_cfg.content, 'CharLiteralEscapedUnicodeFixed.content')
@@ -13528,10 +13528,10 @@ export function coerceToCharLiteralEscapedUnicodeBraced(
 		currentHandle()?.admitOwn?.(TSKindId.CharLiteralEscapedUnicodeBraced, input);
 		return input as unknown as ReturnType<typeof F.buildCharLiteralEscapedUnicodeBraced>;
 	}
-	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedUnicodeBraced, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' ? { content: input } : input
 	) as T.CharLiteralEscapedUnicodeBraced.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedUnicodeBraced, [_cfg], undefined, true);
 	return F.buildCharLiteralEscapedUnicodeBraced({
 		byte: typeof _cfg.byte === 'string' ? true : _cfg.byte,
 		content: _resolve36(_cfg.content, 'CharLiteralEscapedUnicodeBraced.content')
@@ -13549,8 +13549,8 @@ export function coerceToCharLiteralEscapedHex(
 		currentHandle()?.admitOwn?.(TSKindId.CharLiteralEscapedHex, input);
 		return input as unknown as ReturnType<typeof F.buildCharLiteralEscapedHex>;
 	}
-	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedHex, [input], undefined, true);
 	const _cfg = (typeof input === 'string' ? { content: input } : input) as T.CharLiteralEscapedHex.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.CharLiteralEscapedHex, [_cfg], undefined, true);
 	return F.buildCharLiteralEscapedHex({
 		byte: typeof _cfg.byte === 'string' ? true : _cfg.byte,
 		content: _resolve36(_cfg.content, 'CharLiteralEscapedHex.content')
@@ -14231,6 +14231,7 @@ export function coerceToRangeExpressionUnbounded(
 		currentHandle()?.admitOwn?.(TSKindId.RangeExpressionUnbounded, input);
 		return input as unknown as ReturnType<typeof F.buildRangeExpressionUnbounded>;
 	}
+	if (input !== undefined) currentHandle()?.admit?.(TSKindId.RangeExpressionUnbounded, [input], undefined, true);
 	return F.buildRangeExpressionUnbounded();
 }
 
@@ -15116,12 +15117,12 @@ export function coerceToFloatLiteral(input: T.FloatLiteral.Loose): ReturnType<ty
 		currentHandle()?.admitOwn?.(TSKindId.FloatLiteral, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLiteral>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatLiteral, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_literal(numberText('float', '.0', input)) ?? _refuse(input, 'FloatLiteral', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatLiteral.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatLiteral, [_cfg], undefined, true);
 	return F.buildFloatLiteral({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'

@@ -767,7 +767,7 @@ function alwaysFlattenShape(k: string, keys: readonly FlattenKey[], m: string, d
 		method: [
 			`export const ${m} = <${PF}, ${CF}>(parent: PF, child: CF) =>`,
 			`	(config?: unknown, ${OPTS}): ReturnType<PF> => {`,
-			`		if (isNodeValue(config)) return ${CALL_PO('config')};`,
+			`		if (isNodeValue(config) || ((typeof config !== 'object' || Array.isArray(config)) && config !== undefined && currentHandle()?.admit !== undefined)) return ${CALL_PO('config')};`,
 			`		const rest: Record<string, unknown> = {};`,
 			`		const inner: Record<string, unknown> = {};`,
 			`		for (const [key, value] of Object.entries(_o(config ?? {}))) {`,

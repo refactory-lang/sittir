@@ -8133,13 +8133,13 @@ export function coerceToFloatLiteralPoint(
 		currentHandle()?.admitOwn?.(TSKindId.FloatLiteralPoint, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatLiteralPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_literal_point(numberText('float', '.0', input), options) ??
 			_refuse(input, 'FloatLiteralPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatLiteralPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatLiteralPoint, [_cfg], undefined, true);
 	return F.buildFloatLiteralPoint(
 		{
 			integer:
@@ -8189,13 +8189,13 @@ export function coerceToFloatLiteralLeadingPoint(
 		currentHandle()?.admitOwn?.(TSKindId.FloatLiteralLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralLeadingPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatLiteralLeadingPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_literal_leading_point(numberText('float', '', input), options) ??
 			_refuse(input, 'FloatLiteralLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatLiteralLeadingPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatLiteralLeadingPoint, [_cfg], undefined, true);
 	return F.buildFloatLiteralLeadingPoint(
 		{
 			fraction:
@@ -8241,13 +8241,13 @@ export function coerceToFloatLiteralScientific(
 		currentHandle()?.admitOwn?.(TSKindId.FloatLiteralScientific, input);
 		return input as unknown as ReturnType<typeof F.buildFloatLiteralScientific>;
 	}
-	currentHandle()?.admit?.(TSKindId.FloatLiteralScientific, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_float_literal_scientific(numberText('float', 'e0', input), options) ??
 			_refuse(input, 'FloatLiteralScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.FloatLiteralScientific.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.FloatLiteralScientific, [_cfg], undefined, true);
 	return F.buildFloatLiteralScientific(
 		{
 			integer:
@@ -8787,13 +8787,13 @@ export function coerceToImaginaryLiteralFloatPoint(
 		currentHandle()?.admitOwn?.(TSKindId.ImaginaryLiteralFloatPoint, input);
 		return input as unknown as ReturnType<typeof F.buildImaginaryLiteralFloatPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatPoint, [input], undefined, true);
 	if (typeof input === 'string')
 		return (
 			_lexed_imaginary_literal_float_point(input, options) ??
 			_refuse(input, 'ImaginaryLiteralFloatPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.ImaginaryLiteralFloatPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatPoint, [_cfg], undefined, true);
 	return F.buildImaginaryLiteralFloatPoint(
 		{
 			integer:
@@ -8845,13 +8845,13 @@ export function coerceToImaginaryLiteralFloatLeadingPoint(
 		currentHandle()?.admitOwn?.(TSKindId.ImaginaryLiteralFloatLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildImaginaryLiteralFloatLeadingPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatLeadingPoint, [input], undefined, true);
 	if (typeof input === 'string')
 		return (
 			_lexed_imaginary_literal_float_leading_point(input, options) ??
 			_refuse(input, 'ImaginaryLiteralFloatLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.ImaginaryLiteralFloatLeadingPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatLeadingPoint, [_cfg], undefined, true);
 	return F.buildImaginaryLiteralFloatLeadingPoint(
 		{
 			fraction:
@@ -8897,13 +8897,13 @@ export function coerceToImaginaryLiteralFloatScientific(
 		currentHandle()?.admitOwn?.(TSKindId.ImaginaryLiteralFloatScientific, input);
 		return input as unknown as ReturnType<typeof F.buildImaginaryLiteralFloatScientific>;
 	}
-	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatScientific, [input], undefined, true);
 	if (typeof input === 'string')
 		return (
 			_lexed_imaginary_literal_float_scientific(input, options) ??
 			_refuse(input, 'ImaginaryLiteralFloatScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.ImaginaryLiteralFloatScientific.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.ImaginaryLiteralFloatScientific, [_cfg], undefined, true);
 	return F.buildImaginaryLiteralFloatScientific(
 		{
 			integer:

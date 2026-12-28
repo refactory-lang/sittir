@@ -14599,10 +14599,10 @@ export function coerceToIntegerLiteralDecimal(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralDecimal, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralDecimal>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralDecimal, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralDecimal.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralDecimal, [_cfg], undefined, true);
 	return F.buildIntegerLiteralDecimal({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'
@@ -14631,10 +14631,10 @@ export function coerceToIntegerLiteralHex(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralHex, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralHex>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralHex.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralHex, [_cfg], undefined, true);
 	return F.buildIntegerLiteralHex({
 		radixPrefix: _resolve60(_cfg.radixPrefix, 'IntegerLiteralHex.radixPrefix'),
 		content:
@@ -14664,10 +14664,10 @@ export function coerceToIntegerLiteralBinary(
 		currentHandle()?.admitOwn?.(TSKindId.IntegerLiteralBinary, input);
 		return input as unknown as ReturnType<typeof F.buildIntegerLiteralBinary>;
 	}
-	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.IntegerLiteralBinary.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.IntegerLiteralBinary, [_cfg], undefined, true);
 	return F.buildIntegerLiteralBinary({
 		radixPrefix: _resolve60(_cfg.radixPrefix, 'IntegerLiteralBinary.radixPrefix'),
 		content:
@@ -14697,13 +14697,13 @@ export function coerceToRealLiteralPoint(input: T.RealLiteralPoint.Loose): Retur
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralPoint, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_point(numberText('float', '.0', input)) ??
 			_refuse(input, 'RealLiteralPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralPoint, [_cfg], undefined, true);
 	return F.buildRealLiteralPoint({
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
@@ -14743,13 +14743,13 @@ export function coerceToRealLiteralLeadingPoint(
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralLeadingPoint, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralLeadingPoint>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralLeadingPoint, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_leading_point(numberText('float', '', input)) ??
 			_refuse(input, 'RealLiteralLeadingPoint', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralLeadingPoint.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralLeadingPoint, [_cfg], undefined, true);
 	return F.buildRealLiteralLeadingPoint({
 		fraction:
 			typeof _cfg.fraction === 'number' || typeof _cfg.fraction === 'bigint'
@@ -14785,13 +14785,13 @@ export function coerceToRealLiteralScientific(
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralScientific, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralScientific>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralScientific, [input], undefined, true);
 	if (typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint')
 		return (
 			_lexed_real_literal_scientific(numberText('float', 'e0', input)) ??
 			_refuse(input, 'RealLiteralScientific', 'the text of its kind')
 		);
 	const _cfg = input as T.RealLiteralScientific.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralScientific, [_cfg], undefined, true);
 	return F.buildRealLiteralScientific({
 		integer:
 			typeof _cfg.integer === 'number' || typeof _cfg.integer === 'bigint'
@@ -14826,10 +14826,10 @@ export function coerceToRealLiteralSuffixed(
 		currentHandle()?.admitOwn?.(TSKindId.RealLiteralSuffixed, input);
 		return input as unknown as ReturnType<typeof F.buildRealLiteralSuffixed>;
 	}
-	currentHandle()?.admit?.(TSKindId.RealLiteralSuffixed, [input], undefined, true);
 	const _cfg = (
 		typeof input === 'string' || typeof input === 'number' || typeof input === 'bigint' ? { content: input } : input
 	) as T.RealLiteralSuffixed.LooseConfig;
+	currentHandle()?.admit?.(TSKindId.RealLiteralSuffixed, [_cfg], undefined, true);
 	return F.buildRealLiteralSuffixed({
 		content:
 			typeof _cfg.content === 'number' || typeof _cfg.content === 'bigint'

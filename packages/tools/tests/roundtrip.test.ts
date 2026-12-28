@@ -12,7 +12,7 @@ const kindNameFromId = (kindId: number): string => {
 	if (kind === undefined) throw new Error(`fixture: kind id ${kindId} has no name`);
 	return kind;
 };
-const noSlots: common.SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false });
+const noSlots: common.SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 
 describe('exercise roundtrip helpers', () => {
 	afterEach(() => {

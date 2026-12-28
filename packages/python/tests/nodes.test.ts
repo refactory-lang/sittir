@@ -4378,12 +4378,12 @@ describe.each(Object.entries(engines))('%s construction', (_, { build: ir }) => 
 
 	describe('suite_empty', () => {
 		it('factory produces correct type', () => {
-			const node = ir.suiteEmpty(TSKindId.Newline as never);
+			const node = ir.suiteEmpty({});
 			expect(node.$type).toBe(TSKindId.SuiteEmpty);
 			expectBuiltNode(node);
 		});
 		it('render does not throw on minimal config', () => {
-			const node = ir.suiteEmpty(TSKindId.Newline as never);
+			const node = ir.suiteEmpty({});
 			expect(() => node.$render!()).not.toThrow();
 		});
 	});

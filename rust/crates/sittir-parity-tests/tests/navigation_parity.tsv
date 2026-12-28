@@ -6,13 +6,13 @@ java	lines	2b1bc3e18a921939
 java	placed	646e22da48c64907
 java	queries	747224d793cb9804
 java	node-facts	6eb98713290cfc44
-python	nodes	2e16749036bc0b68
-python	edges	cd2702e980386e14
-python	depth	7b3a8fcf1453e17a
-python	lists	e42b269da7b75e4f
-python	lines	f532d9479d4d942f
+python	nodes	343561dd467881b8
+python	edges	86c34447ffc49da0
+python	depth	40070333ca88930a
+python	lists	637af3a854c3236f
+python	lines	8dda3781232d2b47
 python	placed	5dafba3b23fc5a3d
-python	queries	1036c183be85ef73
+python	queries	4eefc0a85bb1e58a
 python	node-facts	8dc3be9618d84264
 regex	nodes	40c07884205f1a1d
 regex	edges	62ea763597888cb1
@@ -154,7 +154,7 @@ python	a1b2f8d3988b293d	931d6d35f33e024d
 python	0608293bd260328c	5b25afacea5c1ac6
 python	e042bc184b1391f8	9b538d3e79c473e0
 python	46accf5366e69f5c	d4aacc84e8ad68df
-python	924dd25015f110ad	3c6075ee9f372b83
+python	924dd25015f110ad	d8cfe23ff75514fe
 python	3087060e9b0fdd8b	684619ba40a2548a
 python	eef763d42e0a3e60	c9513c96335dc05a
 python	d625e382039b248b	9c46718340d79b71
@@ -167,7 +167,7 @@ python	a8c6ada94d5814df	19570626ba1f82fb
 python	6f5dc2095e0d6e7f	1702f06e4a1bef9f
 python	9c24ebd9534b4f75	a9ddfdea5bf450ac
 python	4d0fdc15aab1ab91	700e5f8c01e24ff8
-python	23f43af3b5d9ce04	16959a9881299fca
+python	23f43af3b5d9ce04	a6df9b7a2faa6b12
 python	a14d2c5417c83498	49d8c54fc52b24d4
 python	cd3f10e8b95083d9	30d2867471fc5d27
 python	0cc46b1b9286ae8b	dd61903167eeec27
@@ -1071,7 +1071,7 @@ python	3efbbbd4db973fb5	96ee65ad95261fec
 python	d3fc2dc5d1467665	d2fd460573e3a41a
 python	4c7fd1695b930ecb	a005b052153a2ff1
 python	8b097e44f43eecf3	5ebd7e98eef66376
-python	2352ae600f375105	e93c0d51b3ad2f2b
+python	2352ae600f375105	b294d67fef53351e
 python	b9090047de1c0afb	4c77e384f003e4f0
 python	b02b0b9ae671bbb5	cdf03e417e7dfaac
 python	6e73072f7cb75c70	2e1e87a879cc7c92
@@ -1274,7 +1274,7 @@ python	a634293ef2ab51ae	956c70d3c7d3ab9d
 python	db29309f29b98efe	035924d5ca626eb8
 python	01e584b473de3c22	6be9d35ffdbaf79f
 python	f888c4ae96dc09db	3e63405ee892e570
-python	2e91f19bfabdb926	a3ade0d7351b1481
+python	2e91f19bfabdb926	e1debe0f82c27edd
 python	9de82ec0953267b1	b5d15b1f910f028c
 python	a4f2322a8ce207c4	2b8d949891967621
 python	2a2b04087e197213	cd9e9fbbb54aa095
@@ -1393,7 +1393,7 @@ python	3c7ceed864c20543	9702c5e057afc89a
 python	784a7c686d041241	8772fa3c5ed4b96d
 python	c02130e0a0186817	50acadcff93fba94
 python	784a7e686d0415a7	8772fa3c5ed4b96d
-python	7722eb8cb49282ad	e3a064ca13087ae4
+python	7722eb8cb49282ad	eeb30e8f98c8e269
 python	7e377da53e984d42	1f34b3b442f7576a
 python	085a62c3f0df3f8b	e21cdad44774a744
 python	cb6120286c661ce7	0e560606b801daef
@@ -1511,7 +1511,7 @@ python	1dff4ef544ff719c	959e3faca63f187d
 python	91f8ef851ea7d0bc	71e2cf9733d01cb8
 python	e16f0413c7442b91	3debe4797d80045d
 python	33576fb21ebaa14f	177ca2d795419d12
-python	10af70a5c4175997	0546297ced9b0639
+python	10af70a5c4175997	029da28c9b75e439
 python	c53ac248a558b87d	dbddd69d7c96dd06
 python	19911ece93397457	16e928934d897dad
 python	cc1a2a817fdf4992	c8d20500dfdd3520
@@ -1619,7 +1619,7 @@ python	e3466ef2c62118c1	660240e5dd9b6243
 python	6c363465c2229ffb	e0ece5a980c27d92
 python	d843978be0398cdb	d9d6bb6c73825042
 python	2ea2dfae3efce2bc	d6c0fb94b85b5971
-python	eb0f8f0fc35d9a6f	641f6e982d55112a
+python	eb0f8f0fc35d9a6f	e23c1727a45239e2
 python	3db692b6af2be90c	74daac9e7911bb61
 python	2c3e520f213fa1e4	35f96caada4b03d9
 python	d945381810940262	d121de5bc4a11bf3
