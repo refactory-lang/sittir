@@ -497,7 +497,7 @@ Whether a value is a node, a coordinate included (`isNodeValue`), whose kind id 
 
 ### `packages/common/src/utils.ts::isWrapperConfig`
 
-Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. A list's coercer asks it of a sole argument, with the list's items key. An object that fails it is the child's config, and the child's own admission checks it.
+Whether an input is read as a wrapper-shaped config for the key `key`: a config object (not a node, not an array, and carrying no `$type` unless it is the owner's own) that holds the key or is empty. It is the one condition behind `configFieldOr`'s choice between reading the key and falling back to treating the input as the child's own config, and the guard under which a single-slot coercer admits the input against its own row first. A list's coercer asks it of a sole argument, with the list's items key. An object that fails it is the child's config, and the child's own admission checks it. It only answers. `configFieldOr` and a list's coercer also refuse a config that can be no one else's.
 
 ### `packages/common/src/utils.ts::configArguments`
 
@@ -521,7 +521,7 @@ The value a form whose one slot holds one kind was given: a node of that kind, o
 
 ### `packages/common/src/utils.ts::configFieldOr`
 
-The value of the key `key` when the input is a config object (not a node, not an array) that carries it, else `orElse()`. An empty object is a config too, one that leaves the slot out (`undefined`), never the slot's content: `build.parameters({})` is `build.parameters()`. The fallback is a thunk so it runs only when no config was given, which keeps a bare-input refusal from firing for a config. It takes and returns `unknown` for the reason `isNodeOfKind` never narrows: the `in` and `!isNode` narrowing it replaces relates the members of a `.Bound`-bearing union. A coordinate is a node value, never a config (`isNodeValue`).
+The value of the key `key` when the input is a config object (not a node, not an array) that carries it, else `orElse()`. An empty object is a config too, one that leaves the slot out (`undefined`), never the slot's content: `build.parameters({})` is `build.parameters()`. The fallback is a thunk so it runs only when no config was given, which keeps a bare-input refusal from firing for a config. A config tagged with the owner's own kind that lacks the key and holds another is refused: the message names the owner by its kind, the first key that is neither the owner's nor one of its options, and the key the owner takes. Such a config can't be content, and a kind that can hold itself would hand it back to its own coercer without end. The refusal sits where the answer was already no, so every other input is asked the same questions in the same order. It takes and returns `unknown` for the reason `isNodeOfKind` never narrows: the `in` and `!isNode` narrowing it replaces relates the members of a `.Bound`-bearing union. A coordinate is a node value, never a config (`isNodeValue`).
 
 ### `packages/common/src/utils.ts::orDefault`
 

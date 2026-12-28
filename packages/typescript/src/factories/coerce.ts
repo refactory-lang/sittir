@@ -89,6 +89,25 @@ function _isConfig(v: unknown): v is Record<string, unknown> {
 	return typeof v === 'object' && v !== null && !Array.isArray(v) && !isNodeValue(v);
 }
 
+function _refuseUndeclaredKey(config: Record<string, unknown>, key: string, own: unknown): never {
+	throw configFieldOr({ ...config, $type: own }, key, () => undefined, own);
+}
+
+function _isWrapperConfigOrRefuse(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
+	return (
+		_isConfig(input) &&
+		(isWrapperConfig(input as unknown, key, own) || (input.$type === own && _refuseUndeclaredKey(input, key, own)))
+	);
+}
+
+function _isOwnConfigOrRefuse(input: unknown, key: string, own: unknown): input is Record<string, unknown> {
+	return (
+		_isConfig(input) &&
+		(isWrapperConfig(input as unknown, key, own) ||
+			((!('$type' in input) || input.$type === own) && _refuseUndeclaredKey(input, key, own)))
+	);
+}
+
 function _number(v: number | bigint, where: string): any {
 	const text = String(v);
 	if (F._leafRe_buildNumberDecimal.test(text)) {
@@ -8981,7 +9000,8 @@ export function coerceToExpressionStatement(
 				throw new TypeError('expression_statement: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ExpressionStatement)
+			_refuseUndeclaredKey(_strays, 'expression', TSKindId.ExpressionStatement);
 	}
 	if (isNodeOfKind(input, TSKindId.ExpressionStatement) && options !== undefined)
 		throw new TypeError('ExpressionStatement: a built node carries its own options; pass them when the node is built');
@@ -9026,6 +9046,8 @@ export function coerceToVariableDeclaration(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.VariableDeclaration)
+			_refuseUndeclaredKey(_strays, 'declarators', TSKindId.VariableDeclaration);
 	}
 	const _elems = restItems(_rest);
 	return F.buildVariableDeclaration(
@@ -9125,6 +9147,7 @@ export function coerceToStatementBlock(...input: T.StatementBlock.LooseArgs): Re
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.StatementBlock) _refuseUndeclaredKey(_strays, 'statements', TSKindId.StatementBlock);
 	}
 	const _elems = restItems(_rest);
 	return F.buildStatementBlock(
@@ -9330,7 +9353,8 @@ export function coerceToBreakStatement(
 				throw new TypeError('break_statement: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.BreakStatement)
+			_refuseUndeclaredKey(_strays, 'label', TSKindId.BreakStatement);
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.BreakStatement) && options !== undefined)
 		throw new TypeError('BreakStatement: a built node carries its own options; pass them when the node is built');
@@ -9361,7 +9385,8 @@ export function coerceToContinueStatement(
 				throw new TypeError('continue_statement: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ContinueStatement)
+			_refuseUndeclaredKey(_strays, 'label', TSKindId.ContinueStatement);
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ContinueStatement) && options !== undefined)
 		throw new TypeError('ContinueStatement: a built node carries its own options; pass them when the node is built');
@@ -9415,7 +9440,8 @@ export function coerceToReturnStatement(
 				throw new TypeError('return_statement: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ReturnStatement)
+			_refuseUndeclaredKey(_strays, 'expression', TSKindId.ReturnStatement);
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ReturnStatement) && options !== undefined)
 		throw new TypeError('ReturnStatement: a built node carries its own options; pass them when the node is built');
@@ -9447,7 +9473,8 @@ export function coerceToThrowStatement(
 				throw new TypeError('throw_statement: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ThrowStatement)
+			_refuseUndeclaredKey(_strays, 'expression', TSKindId.ThrowStatement);
 	}
 	if (isNodeOfKind(input, TSKindId.ThrowStatement) && options !== undefined)
 		throw new TypeError('ThrowStatement: a built node carries its own options; pass them when the node is built');
@@ -9487,7 +9514,7 @@ export function coerceToSwitchBody(...input: T.SwitchBody.LooseArgs): ReturnType
 	currentHandle()?.admit?.(TSKindId.SwitchBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchBody))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'cases', TSKindId.SwitchBody))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'cases', TSKindId.SwitchBody))
 		return (coerceToSwitchBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildSwitchBody>)(
 			...configArguments(input[0], 'cases')
 		);
@@ -9520,7 +9547,7 @@ export function coerceToSwitchDefault(...input: T.SwitchDefault.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.SwitchDefault, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SwitchDefault))
 		return input[0] as unknown as ReturnType<typeof F.buildSwitchDefault>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'statements', TSKindId.SwitchDefault))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'statements', TSKindId.SwitchDefault))
 		return (coerceToSwitchDefault as (...args: readonly unknown[]) => ReturnType<typeof F.buildSwitchDefault>)(
 			...configArguments(input[0], 'statements')
 		);
@@ -9709,7 +9736,7 @@ export function coerceToArray<const A extends T.Array.LooseArgs>(
 
 export function coerceToArray(...input: T.Array.LooseArgs): ReturnType<typeof F.buildArray> {
 	currentHandle()?.admit?.(TSKindId.Array, input, undefined, true);
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.Array))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.Array))
 		return (coerceToArray as (...args: readonly unknown[]) => ReturnType<typeof F.buildArray>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -9727,7 +9754,7 @@ export function coerceToArrayPattern(...input: T.ArrayPattern.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.ArrayPattern, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ArrayPattern))
 		return input[0] as unknown as ReturnType<typeof F.buildArrayPattern>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.ArrayPattern))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.ArrayPattern))
 		return (coerceToArrayPattern as (...args: readonly unknown[]) => ReturnType<typeof F.buildArrayPattern>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -10210,7 +10237,7 @@ export function coerceToSequenceExpression(
 	currentHandle()?.admit?.(TSKindId.SequenceExpression, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.SequenceExpression))
 		return input[0] as unknown as ReturnType<typeof F.buildSequenceExpression>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'expressions', TSKindId.SequenceExpression))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'expressions', TSKindId.SequenceExpression))
 		return (
 			coerceToSequenceExpression as (...args: readonly unknown[]) => ReturnType<typeof F.buildSequenceExpression>
 		)(...configArguments(input[0], 'expressions'));
@@ -10288,7 +10315,7 @@ export function coerceToTemplateString(...input: T.TemplateString.LooseArgs): Re
 	currentHandle()?.admit?.(TSKindId.TemplateString, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TemplateString))
 		return input[0] as unknown as ReturnType<typeof F.buildTemplateString>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.TemplateString))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.TemplateString))
 		return (coerceToTemplateString as (...args: readonly unknown[]) => ReturnType<typeof F.buildTemplateString>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -10431,7 +10458,7 @@ export function coerceToArguments(...input: T.Arguments.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.Arguments, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.Arguments))
 		return input[0] as unknown as ReturnType<typeof F.buildArguments>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.Arguments))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.Arguments))
 		return (coerceToArguments as (...args: readonly unknown[]) => ReturnType<typeof F.buildArguments>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -10490,7 +10517,7 @@ export function coerceToClassBody(...input: T.ClassBody.LooseArgs): ReturnType<t
 	currentHandle()?.admit?.(TSKindId.ClassBody, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ClassBody))
 		return input[0] as unknown as ReturnType<typeof F.buildClassBody>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'members', TSKindId.ClassBody))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'members', TSKindId.ClassBody))
 		return (coerceToClassBody as (...args: readonly unknown[]) => ReturnType<typeof F.buildClassBody>)(
 			...configArguments(input[0], 'members')
 		);
@@ -10537,7 +10564,8 @@ export function coerceToClassStaticBlock(
 				throw new TypeError('class_static_block: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ClassStaticBlock)
+			_refuseUndeclaredKey(_strays, 'body', TSKindId.ClassStaticBlock);
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ClassStaticBlock) && options !== undefined)
 		throw new TypeError('ClassStaticBlock: a built node carries its own options; pass them when the node is built');
@@ -10762,7 +10790,7 @@ export function coerceToExtendsClause(...input: T.ExtendsClause.LooseArgs): Retu
 	currentHandle()?.admit?.(TSKindId.ExtendsClause, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExtendsClause))
 		return input[0] as unknown as ReturnType<typeof F.buildExtendsClause>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.ExtendsClause))
+	if (input.length === 1 && _isWrapperConfigOrRefuse(input[0], 'types', TSKindId.ExtendsClause))
 		return (coerceToExtendsClause as (...args: readonly unknown[]) => ReturnType<typeof F.buildExtendsClause>)(
 			...configArguments(input[0], 'types')
 		);
@@ -10803,7 +10831,7 @@ export function coerceToImplementsClause(
 	currentHandle()?.admit?.(TSKindId.ImplementsClause, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ImplementsClause))
 		return input[0] as unknown as ReturnType<typeof F.buildImplementsClause>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.ImplementsClause))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'types', TSKindId.ImplementsClause))
 		return (coerceToImplementsClause as (...args: readonly unknown[]) => ReturnType<typeof F.buildImplementsClause>)(
 			...configArguments(input[0], 'types')
 		);
@@ -10943,7 +10971,7 @@ export function coerceToExtendsTypeClause(
 	currentHandle()?.admit?.(TSKindId.ExtendsTypeClause, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ExtendsTypeClause))
 		return input[0] as unknown as ReturnType<typeof F.buildExtendsTypeClause>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'types', TSKindId.ExtendsTypeClause))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'types', TSKindId.ExtendsTypeClause))
 		return (coerceToExtendsTypeClause as (...args: readonly unknown[]) => ReturnType<typeof F.buildExtendsTypeClause>)(
 			...configArguments(input[0], 'types')
 		);
@@ -11301,7 +11329,7 @@ export function coerceToTemplateLiteralType(
 	currentHandle()?.admit?.(TSKindId.TemplateLiteralType, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.TemplateLiteralType))
 		return input[0] as unknown as ReturnType<typeof F.buildTemplateLiteralType>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.TemplateLiteralType))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'elements', TSKindId.TemplateLiteralType))
 		return (
 			coerceToTemplateLiteralType as (...args: readonly unknown[]) => ReturnType<typeof F.buildTemplateLiteralType>
 		)(...configArguments(input[0], 'elements'));
@@ -11744,7 +11772,7 @@ export function coerceToConstraint(
 				throw new TypeError('constraint: operator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { operator: _own0 === undefined ? options?.operator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.Constraint) _refuseUndeclaredKey(_strays, 'type', TSKindId.Constraint);
 	}
 	if (isNodeOfKind(input, TSKindId.Constraint) && options !== undefined)
 		throw new TypeError('Constraint: a built node carries its own options; pass them when the node is built');
@@ -11943,6 +11971,7 @@ export function coerceToExportSpecifiers(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_rest[0].$type === TSKindId.ExportSpecifiers) _refuseUndeclaredKey(_strays, 'items', TSKindId.ExportSpecifiers);
 	}
 	const _elems = restItems(_rest);
 	return F.buildExportSpecifiers(options, ..._each(_elems, _item_export_specifiers, 'ExportSpecifiers.items'));
@@ -11980,6 +12009,7 @@ export function coerceToImportSpecifiers(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_rest[0].$type === TSKindId.ImportSpecifiers) _refuseUndeclaredKey(_strays, 'items', TSKindId.ImportSpecifiers);
 	}
 	const _elems = restItems(_rest);
 	return F.buildImportSpecifiers(options, ..._each(_elems, _item_import_specifiers, 'ImportSpecifiers.items'));
@@ -12021,6 +12051,8 @@ export function coerceToFormalParametersElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.FormalParametersElements)
+			_refuseUndeclaredKey(_strays, 'items', TSKindId.FormalParametersElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildFormalParametersElements(
@@ -12080,6 +12112,7 @@ export function coerceToEnumBodyElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.EnumBodyElements) _refuseUndeclaredKey(_strays, 'items', TSKindId.EnumBodyElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildEnumBodyElements(options, ..._each(_elems, _resolve_enum_body_element, 'EnumBodyElements.items'));
@@ -12115,6 +12148,7 @@ export function coerceToTypes(...input: T.Types.LooseArgs): ReturnType<typeof F.
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.Types) _refuseUndeclaredKey(_strays, 'items', TSKindId.Types);
 	}
 	const _elems = restItems(_rest);
 	return F.buildTypes(options, ..._each(_elems, _resolve_type, 'Types.items'));
@@ -12156,6 +12190,8 @@ export function coerceToTypeParametersElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_rest[0].$type === TSKindId.TypeParametersElements)
+			_refuseUndeclaredKey(_strays, 'items', TSKindId.TypeParametersElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildTypeParametersElements(
@@ -12196,6 +12232,7 @@ export function coerceToTupleTypeMembers(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.TupleTypeMembers) _refuseUndeclaredKey(_strays, 'items', TSKindId.TupleTypeMembers);
 	}
 	const _elems = restItems(_rest);
 	return F.buildTupleTypeMembers(options, ..._each(_elems, _resolve56, 'TupleTypeMembers.items'));
@@ -12298,6 +12335,7 @@ export function coerceToModuleBlock(...input: T.ModuleBlock.LooseArgs): ReturnTy
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ModuleBlock) _refuseUndeclaredKey(_strays, 'statements', TSKindId.ModuleBlock);
 	}
 	const _elems = restItems(_rest);
 	return F.buildModuleBlock(options, ...listStorage<any>(_each(_elems, _resolve58, 'ModuleBlock.statements')));
@@ -12339,6 +12377,8 @@ export function coerceToImportAttributeElements(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_rest[0].$type === TSKindId.ImportAttributeElements)
+			_refuseUndeclaredKey(_strays, 'items', TSKindId.ImportAttributeElements);
 	}
 	const _elems = restItems(_rest);
 	return F.buildImportAttributeElements(options, ..._each(_elems, _resolve_pair, 'ImportAttributeElements.items'));
@@ -12399,6 +12439,8 @@ export function coerceToReexportSpecifiers(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_rest[0].$type === TSKindId.ReexportSpecifiers)
+			_refuseUndeclaredKey(_strays, 'items', TSKindId.ReexportSpecifiers);
 	}
 	const _elems = restItems(_rest);
 	return F.buildReexportSpecifiers(options, ..._each(_elems, _item_reexport_specifiers, 'ReexportSpecifiers.items'));
@@ -12456,7 +12498,8 @@ export function coerceToImportTypeAttributes(
 				throw new TypeError('import_type_attributes: trailingComma given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ImportTypeAttributes)
+			_refuseUndeclaredKey(_strays, 'elements', TSKindId.ImportTypeAttributes);
 	}
 	if (input !== undefined && isNodeOfKind(input, TSKindId.ImportTypeAttributes) && options !== undefined)
 		throw new TypeError('ImportTypeAttributes: a built node carries its own options; pass them when the node is built');
@@ -12739,6 +12782,7 @@ export function coerceToObjectTypeContent(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ObjectTypeContent) _refuseUndeclaredKey(_strays, 'items', TSKindId.ObjectTypeContent);
 	}
 	const _elems = restItems(_rest);
 	return F.buildObjectTypeContent(options, ..._each(_elems, _resolve61, 'ObjectTypeContent.items'));
@@ -12903,7 +12947,7 @@ export function coerceToNumberHex<
 				throw new TypeError('number_hex: radixPrefix given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { radixPrefix: _own0 === undefined ? options?.radixPrefix : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.NumberHex) _refuseUndeclaredKey(_strays, 'content', TSKindId.NumberHex);
 	}
 	if (isNodeValue(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.NumberHex, input);
@@ -13229,7 +13273,7 @@ export function coerceToNumberBinary<
 				throw new TypeError('number_binary: radixPrefix given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { radixPrefix: _own0 === undefined ? options?.radixPrefix : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.NumberBinary) _refuseUndeclaredKey(_strays, 'content', TSKindId.NumberBinary);
 	}
 	if (isNodeValue(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.NumberBinary, input);
@@ -13347,7 +13391,7 @@ export function coerceToNumberOctal<
 				throw new TypeError('number_octal: radixPrefix given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { radixPrefix: _own0 === undefined ? options?.radixPrefix : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.NumberOctal) _refuseUndeclaredKey(_strays, 'content', TSKindId.NumberOctal);
 	}
 	if (isNodeValue(input)) {
 		currentHandle()?.admitOwn?.(TSKindId.NumberOctal, input);
@@ -13619,7 +13663,8 @@ export function coerceToClassBodyMemberMethodSig(
 				throw new TypeError('class_body_member_method_sig: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ClassBodyMemberMethodSig)
+			_refuseUndeclaredKey(_strays, 'methodSignature', TSKindId.ClassBodyMemberMethodSig);
 	}
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberMethodSig) && options !== undefined)
 		throw new TypeError(
@@ -13661,7 +13706,8 @@ export function coerceToClassBodyMemberDeclaration(
 				throw new TypeError('class_body_member_declaration: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ClassBodyMemberDeclaration)
+			_refuseUndeclaredKey(_strays, 'member', TSKindId.ClassBodyMemberDeclaration);
 	}
 	if (isNodeOfKind(input, TSKindId.ClassBodyMemberDeclaration) && options !== undefined)
 		throw new TypeError(
@@ -13751,7 +13797,8 @@ export function coerceToExportStatementNamespaceExport(
 				);
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ExportStatementNamespaceExport)
+			_refuseUndeclaredKey(_strays, 'name', TSKindId.ExportStatementNamespaceExport);
 	}
 	if (isNodeOfKind(input, TSKindId.ExportStatementNamespaceExport) && options !== undefined)
 		throw new TypeError(
@@ -13846,7 +13893,7 @@ export function coerceToStringDouble(...input: T.StringDouble.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.StringDouble, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringDouble))
 		return input[0] as unknown as ReturnType<typeof F.buildStringDouble>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.StringDouble))
+	if (input.length === 1 && _isWrapperConfigOrRefuse(input[0], 'elements', TSKindId.StringDouble))
 		return (coerceToStringDouble as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringDouble>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -13862,7 +13909,7 @@ export function coerceToStringSingle(...input: T.StringSingle.LooseArgs): Return
 	currentHandle()?.admit?.(TSKindId.StringSingle, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.StringSingle))
 		return input[0] as unknown as ReturnType<typeof F.buildStringSingle>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'elements', TSKindId.StringSingle))
+	if (input.length === 1 && _isWrapperConfigOrRefuse(input[0], 'elements', TSKindId.StringSingle))
 		return (coerceToStringSingle as (...args: readonly unknown[]) => ReturnType<typeof F.buildStringSingle>)(
 			...configArguments(input[0], 'elements')
 		);
@@ -14141,7 +14188,7 @@ export function coerceToForInitializerFunctionScoped(
 	currentHandle()?.admit?.(TSKindId.ForInitializerFunctionScoped, input, undefined, true);
 	if (input.length === 1 && isNodeOfKind(input[0], TSKindId.ForInitializerFunctionScoped))
 		return input[0] as unknown as ReturnType<typeof F.buildForInitializerFunctionScoped>;
-	if (input.length === 1 && isWrapperConfig(input[0], 'declarators', TSKindId.ForInitializerFunctionScoped))
+	if (input.length === 1 && _isOwnConfigOrRefuse(input[0], 'declarators', TSKindId.ForInitializerFunctionScoped))
 		return (
 			coerceToForInitializerFunctionScoped as (
 				...args: readonly unknown[]
@@ -14194,7 +14241,8 @@ export function coerceToSetterParameters(
 				throw new TypeError('setter_parameters: trailingComma given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { trailingComma: _own0 === undefined ? options?.trailingComma : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.SetterParameters)
+			_refuseUndeclaredKey(_strays, 'parameter', TSKindId.SetterParameters);
 	}
 	if (isNodeOfKind(input, TSKindId.SetterParameters) && options !== undefined)
 		throw new TypeError('SetterParameters: a built node carries its own options; pass them when the node is built');
@@ -14695,6 +14743,7 @@ export function coerceToObjectProperties(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ObjectProperties) _refuseUndeclaredKey(_strays, 'items', TSKindId.ObjectProperties);
 	}
 	const _elems = restItems(_rest);
 	return F.buildObjectProperties(options, ..._each(_elems, _resolve71, 'ObjectProperties.items'));
@@ -14736,6 +14785,8 @@ export function coerceToObjectPatternProperties(
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.ObjectPatternProperties)
+			_refuseUndeclaredKey(_strays, 'items', TSKindId.ObjectPatternProperties);
 	}
 	const _elems = restItems(_rest);
 	return F.buildObjectPatternProperties(options, ..._each(_elems, _resolve72, 'ObjectPatternProperties.items'));
@@ -14939,7 +14990,8 @@ export function coerceToExportAssignmentEquals(
 				throw new TypeError('export_assignment_equals: terminator given twice, in the options and in the config');
 			if (_own0 !== undefined)
 				options = { terminator: _own0 === undefined ? options?.terminator : _own0 } as typeof options;
-		}
+		} else if (_config.$type === TSKindId.ExportAssignmentEquals)
+			_refuseUndeclaredKey(_strays, 'value', TSKindId.ExportAssignmentEquals);
 	}
 	if (isNodeOfKind(input, TSKindId.ExportAssignmentEquals) && options !== undefined)
 		throw new TypeError(
@@ -15252,6 +15304,7 @@ export function coerceToOrTypeExpression(...input: T.OrTypeExpression.LooseArgs)
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.OrTypeExpression) _refuseUndeclaredKey(_strays, 'types', TSKindId.OrTypeExpression);
 	}
 	const _elems = restItems(_rest);
 	return F.buildOrTypeExpression(
@@ -15290,6 +15343,7 @@ export function coerceToAndTypeExpression(...input: T.AndTypeExpression.LooseArg
 				_items === undefined ? [] : Array.isArray(_items) ? _items : [_items]
 			);
 		}
+		if (_tag === TSKindId.AndTypeExpression) _refuseUndeclaredKey(_strays, 'types', TSKindId.AndTypeExpression);
 	}
 	const _elems = restItems(_rest);
 	return F.buildAndTypeExpression(
