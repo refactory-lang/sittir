@@ -8,7 +8,7 @@ import {
 	type SlotAccessorOf
 } from '../validate/common.ts';
 
-const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false });
+const accessorOf: SlotAccessorOf = (typeId) => ({ kind: String(typeId), slots: [], accessors: {}, separator: false, nullary: false });
 
 const KINDS = [
 	'clause',

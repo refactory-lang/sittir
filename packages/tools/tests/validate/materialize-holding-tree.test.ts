@@ -4,9 +4,10 @@
 // corpus entry of every grammar. That holds for the build input, for the
 // shallow copy (one level, children as coordinates) and for the detached copy
 // (no coordinate a render would slice, and each slot as it is stored), which
-// also equals the copy detached after it was made.
+// also equals the copy detached after it was made, with a node its template
+// alone writes detached as well.
 import { afterAll, describe, expect, it } from 'vitest';
-import { detachCoordinates } from '@sittir/common';
+import { detachCoordinate, detachCoordinates } from '@sittir/common';
 import { readStored, TREE, treeTokenOf, type TreeToken } from '@sittir/common/utils';
 import { FULL_PIPELINE_TIMEOUT } from '@sittir/model/timeouts';
 import {
@@ -23,6 +24,7 @@ import {
 	readNodeOf,
 	useValidationNodeStorage,
 	walkWrappedTree,
+	type SlotAccessorOf,
 	type TypedNode
 } from '../../src/validate/common.ts';
 
@@ -50,6 +52,16 @@ function withoutWalkedHolds<T>(value: T): T {
 		for (const key of Object.keys(node)) if (key.startsWith('_')) withoutWalkedHolds(node[key]);
 		const trivia = node.$_layout?.trivia;
 		if (trivia != null) for (const side of [trivia.leading, trivia.trailing, trivia.inner]) if (side) withoutWalkedHolds(side);
+	}
+	return value;
+}
+
+function withoutPlacesOfTemplates<T>(value: T, accessorOf: SlotAccessorOf): T {
+	if (Array.isArray(value)) for (const entry of value) withoutPlacesOfTemplates(entry, accessorOf);
+	else if (value !== null && typeof value === 'object') {
+		const node = value as Walked;
+		if (typeof node.$type === 'number' && accessorOf(node.$type).nullary) detachCoordinate(node);
+		for (const key of Object.keys(node)) if (key.startsWith('_')) withoutPlacesOfTemplates(node[key], accessorOf);
 	}
 	return value;
 }
@@ -113,7 +125,7 @@ describe.each(['rust', 'typescript', 'python', 'regex', 'scm'])('the %s corpus, 
 			let held = 0;
 			for await (const { name, root, token } of roots()) {
 				const made = materializeDetached(root, accessorOf);
-				const walked = holdingTreeOf(root, detachCoordinates(readStored(() => materialize(root, accessorOf))));
+				const walked = holdingTreeOf(root, withoutPlacesOfTemplates(detachCoordinates(readStored(() => materialize(root, accessorOf))), accessorOf));
 				expect(JSON.stringify(made), name).toBe(JSON.stringify(walked));
 				const madeHolds = holds(made, token);
 				expect(madeHolds, name).toEqual(holds(walked, token));
