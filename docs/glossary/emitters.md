@@ -8822,7 +8822,7 @@ One list of refused words: each word with the reason it is refused.
 
 Writes a loose-builder module through the pinned TypeScript builders. Each `CoerceItem` becomes a declaration. A slot's function is one `switch` over `typeof v`; types with the same statements share a case, and a type nothing takes falls through to the refusal at the end.
 
-A function whose result fills a slot is declared twice: a signature that states what the slot stores (`StoredSlot`, written `Admit<NonNullable<T.<Kind>['_<slot>']>>`), which callers see, over a body that returns `any`. A strict builder refuses an `any` inside its config, and an `any` in one branch of an expression hides the other branch from the check. The signature adds nothing at run time. It claims a present value: a required slot's missing value is what the run-time structure check refuses. The functions only these call (a tagged config, a lexed text, a number) return `any` as their bodies do.
+A function whose result fills a slot is declared twice: a signature that states what the slot stores (`StoredSlot`, written `Admit<NonNullable<T.<Kind>['_<slot>']>>`), which callers see, over a body that returns `any`. A strict builder refuses an `any` inside its config, and an `any` in one branch of an expression hides the other branch from the check. The signature adds nothing at run time. It claims more than the code guarantees: it says the value is present, and with the run-time structure check off a required slot's missing value still comes back as `undefined`. The check refuses it. The functions only these call (a tagged config, a lexed text, a number) return `any` as their bodies do.
 
 ### `packages/codegen/src/emitters/inputs/coerce.ts::CoerceEmitInput`
 
