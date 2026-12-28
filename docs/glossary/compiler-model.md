@@ -8901,6 +8901,14 @@ The kinds a bare text may build at a slot: the leaves it reaches and the transpa
 
 Derives `SlotTextKinds` from the facts the bare routes read, and picks `arm` by the same rule (`textArmOf`), so the types say of a text what the resolver does with it. The routes answer for one given text; this answers for the slot, before any text is known. `textKinds` are the kinds that have a text check. A keyword branch whose text the slot reserves is left out, since the resolver refuses that text there.
 
+### `packages/codegen/src/compiler/model/bare-text.ts::TextRoute`
+
+Where a slot sends one given text: the kind that takes it, and whether the text goes on into that kind's own slot (`via`) or is what that kind, a leaf or a keyword branch of the slot, is built from.
+
+### `packages/codegen/src/compiler/model/bare-text.ts::textRoutesAt`
+
+The route of each given text at a slot, by the steps the generated resolver takes (`stampBareRoutes` lists them). A text no kind of the slot takes has no entry. The bare routes read it for member texts, and `reservedTextsOf` for reserved words, so both follow one rule.
+
 ### `packages/codegen/src/compiler/model/bare-text.ts::stampBareRoutes`
 
 Stamps the bare routes of each slot it is given once, at the end of the surface pass. `deriveSurface` gives it every node's slots and the slots of every wrapper chain, because a chain that holds two copies of one kind has a slot of its own, joined from theirs (`heldSlotOf`). Each slot derives its routes on first read, from the facts the pass has stamped by then, so a model whose catalog carries no lexical ranks fails when its routes are read rather than when it is surfaced. For each slot it replays, for the member texts of the enums its wrapper kinds reach, the steps the generated resolver takes for a bare string: a slot with one branch kind hands every string to that kind; otherwise the first leaf in rank order whose check accepts the text claims it (direct, or through a transparent envelope that wraps it), then a keyword branch of the slot, then the one string-capable branch or the declared default arm, then the one kind that takes the leaf the text reads as and writes nothing of its own (`kindsTakenAlone`), else the default when it takes that leaf (`kindsTakenByDefault`). A text that ends in a wrapper kind is recorded as text to that kind; a text a leaf or a keyword branch builds is not. The guard on a slot's loose input reads these routes to refuse the member texts a wrapper would build as the wrong arm, so the refusal and the resolver cannot disagree.

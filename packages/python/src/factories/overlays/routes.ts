@@ -9,7 +9,8 @@ import type {
 	OmitEach,
 	OptionsArg,
 	RefuseUndeclared,
-	Seat
+	Seat,
+	ShadowedTextsAt
 } from '@sittir/types';
 import {
 	currentHandle,
@@ -29,11 +30,21 @@ export type AnyBuilders = typeof LooseBuilders | typeof StrictBuilders;
 export interface Routes<Builders extends AnyBuilders> {
 	readonly futureImportStatement$importList: Seat<
 		ArgsOf<Builders['buildImportList']>,
-		ReturnType<typeof F.buildFutureImportStatement>
+		ReturnType<typeof F.buildFutureImportStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ImportList, 'names'>
 	>;
 	readonly futureImportStatement$parenthesizedImportList: Seat<
 		ArgsOf<Builders['buildParenthesizedImportList']>,
-		ReturnType<typeof F.buildFutureImportStatement>
+		ReturnType<typeof F.buildFutureImportStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedImportList, 'importList'>
 	>;
 	readonly futureImportStatement: Builders['buildFutureImportStatement'] & {
 		readonly importList: Overlay.Routes<Builders>['futureImportStatement$importList'];
@@ -84,7 +95,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly printStatement$plain: Seat<
 		ArgsOf<Builders['buildPrintStatementPlain']>,
-		ReturnType<typeof F.buildPrintStatement>
+		ReturnType<typeof F.buildPrintStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.PrintStatementPlain, 'arguments'>
 	>;
 	readonly printStatement: Builders['buildPrintStatement'] & {
 		readonly chevron: Overlay.Routes<Builders>['printStatement$chevron'];
@@ -114,7 +130,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly exceptClauseException$list: Seat<
 		ArgsOf<Builders['buildExceptClauseExceptionList']>,
-		ReturnType<typeof F.buildExceptClauseException>
+		ReturnType<typeof F.buildExceptClauseException>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExceptClauseExceptionList, 'values'>
 	>;
 	readonly exceptClauseException: {
 		readonly named: Overlay.Routes<Builders>['exceptClauseException$named'];
@@ -750,15 +771,30 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly simplePattern$unionPattern: Seat<
 		ArgsOf<Builders['buildUnionPattern']>,
-		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnionPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnionPattern']> }, TSKindId.SimplePattern, T.FoldFacts>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.UnionPattern, 'patterns'>
 	>;
 	readonly simplePattern$caseListPattern: Seat<
 		ArgsOf<Builders['buildCaseListPattern']>,
-		FoldBuilt<{ readonly content: ReturnType<Builders['buildCaseListPattern']> }, TSKindId.SimplePattern, T.FoldFacts>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildCaseListPattern']> }, TSKindId.SimplePattern, T.FoldFacts>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CaseListPattern, 'elements'>
 	>;
 	readonly simplePattern$caseTuplePattern: Seat<
 		ArgsOf<Builders['buildCaseTuplePattern']>,
-		FoldBuilt<{ readonly content: ReturnType<Builders['buildCaseTuplePattern']> }, TSKindId.SimplePattern, T.FoldFacts>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildCaseTuplePattern']> }, TSKindId.SimplePattern, T.FoldFacts>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CaseTuplePattern, 'elements'>
 	>;
 	readonly simplePattern$dictPattern: Seat<
 		ArgsOf<Builders['buildDictPattern']>,
@@ -870,7 +906,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			{ readonly content: ReturnType<Builders['buildCaseParenthesizedPattern']> },
 			TSKindId.SimplePattern,
 			T.FoldFacts
-		>
+		>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CaseParenthesizedPattern, 'pattern'>
 	>;
 	readonly simplePattern$hex$long: Seat<
 		ArgsOf<Builders['buildIntegerHexLong']>,
@@ -991,7 +1032,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly casePattern$simplePattern: Seat<
 		ArgsOf<Builders['buildSimplePattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$keywordPattern$classPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['keywordPattern$classPattern']>,
@@ -1157,43 +1203,93 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly casePattern$simplePattern$classPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$classPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$unionPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$unionPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$caseListPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$caseListPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$caseTuplePattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$caseTuplePattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$dictPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$dictPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$string: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$string']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$concatenatedString: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$concatenatedString']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$true: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$true']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$false: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$false']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$none: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$none']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$hex: Seat<
 		ArgsOf<
@@ -1202,7 +1298,12 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly plain: Overlay.Routes<Builders>['simplePattern$hex$plain'];
 			}
 		>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$octal: Seat<
 		ArgsOf<
@@ -1211,7 +1312,12 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly plain: Overlay.Routes<Builders>['simplePattern$octal$plain'];
 			}
 		>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$binary: Seat<
 		ArgsOf<
@@ -1220,7 +1326,12 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly plain: Overlay.Routes<Builders>['simplePattern$binary$plain'];
 			}
 		>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$legacyOctal: Seat<
 		ArgsOf<
@@ -1229,7 +1340,12 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly plain: Overlay.Routes<Builders>['simplePattern$legacyOctal$plain'];
 			}
 		>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$decimal: Seat<
 		ArgsOf<
@@ -1239,83 +1355,183 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly plain: Overlay.Routes<Builders>['simplePattern$decimal$plain'];
 			}
 		>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$point: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$point']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$leadingPoint: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$leadingPoint']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$scientific: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$scientific']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$negative: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$negative']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$complexPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$complexPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$dottedName: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$dottedName']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$wildcardPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$wildcardPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$caseParenthesizedPattern: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$caseParenthesizedPattern']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$hex$long: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$hex$long']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$hex$plain: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$hex$plain']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$octal$long: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$octal$long']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$octal$plain: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$octal$plain']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$binary$long: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$binary$long']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$binary$plain: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$binary$plain']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$legacyOctal$long: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$legacyOctal$long']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$legacyOctal$plain: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$legacyOctal$plain']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$decimal$long: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$decimal$long']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$decimal$imaginary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$decimal$imaginary']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern$simplePattern$decimal$plain: Seat<
 		ArgsOf<Overlay.Routes<Builders>['simplePattern$decimal$plain']>,
-		ReturnType<typeof F.buildCasePattern>
+		ReturnType<typeof F.buildCasePattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SimplePattern, 'content'>
 	>;
 	readonly casePattern: Builders['buildCasePattern'] & {
 		readonly caseAsPattern: Overlay.Routes<Builders>['casePattern$caseAsPattern'];
@@ -1435,7 +1651,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildCasePattern']>,
 			false
 		>,
-		ReturnType<Builders['buildKeyValuePattern']>
+		ReturnType<Builders['buildKeyValuePattern']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CasePattern, 'content'>
 	>;
 	readonly keyValuePattern$false: Seat<
 		FormArgs<
@@ -1444,7 +1665,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildCasePattern']>,
 			false
 		>,
-		ReturnType<Builders['buildKeyValuePattern']>
+		ReturnType<Builders['buildKeyValuePattern']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CasePattern, 'content'>
 	>;
 	readonly keyValuePattern$none: Seat<
 		FormArgs<
@@ -1453,7 +1679,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildCasePattern']>,
 			false
 		>,
-		ReturnType<Builders['buildKeyValuePattern']>
+		ReturnType<Builders['buildKeyValuePattern']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CasePattern, 'content'>
 	>;
 	readonly keyValuePattern$hex: <
 		const V extends OmitEach<ArgsOf<Builders['buildKeyValuePattern']>[0], 'key'> & {
@@ -1820,7 +2051,15 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
 	>;
-	readonly yieldFromClause$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildYieldFromClause>>;
+	readonly yieldFromClause$not: Seat<
+		ArgsOf<Builders['buildNotOperator']>,
+		ReturnType<typeof F.buildYieldFromClause>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NotOperator, 'argument'>
+	>;
 	readonly yieldFromClause$boolean: Seat<
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildYieldFromClause>
@@ -1941,36 +2180,85 @@ export interface Routes<Builders extends AnyBuilders> {
 			readonly identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'];
 		};
 	};
-	readonly yield_$fromClause: Seat<ArgsOf<Builders['buildYieldFromClause']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$fromClause: Seat<
+		ArgsOf<Builders['buildYieldFromClause']>,
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
+	>;
 	readonly yield_$comparison: Seat<
 		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildYield>
 	>;
-	readonly yield_$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$not: Seat<
+		ArgsOf<Builders['buildNotOperator']>,
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NotOperator, 'argument'>
+	>;
 	readonly yield_$boolean: Seat<ArgsOf<Builders['buildBooleanOperator']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$lambda: Seat<ArgsOf<Builders['buildLambda']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$conditional: Seat<ArgsOf<Builders['buildConditionalExpression']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$named: Seat<ArgsOf<Builders['buildNamedExpression']>, ReturnType<typeof F.buildYield>>;
-	readonly yield_$expressionList: Seat<ArgsOf<Builders['buildExpressionList']>, ReturnType<typeof F.buildYield>>;
+	readonly yield_$expressionList: Seat<
+		ArgsOf<Builders['buildExpressionList']>,
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExpressionList, 'elements'>
+	>;
 	readonly yield_$fromClause$comparison: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$comparison']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$not: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$not']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$boolean: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$boolean']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$lambda: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$lambda']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$conditional: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$conditional']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$named: Seat<
 		ArgsOf<
@@ -1978,91 +2266,201 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly identifier: Overlay.Routes<Builders>['yieldFromClause$named$identifier'];
 			}
 		>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$await: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$await']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$binary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$binary']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$identifier']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$string: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$string']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$concatenatedString: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$concatenatedString']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$integer: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$integer']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$float: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$float']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$unary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$unary']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$attribute: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$attribute']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$subscript: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$subscript']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$call: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$call']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$list: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$list']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$listComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$listComprehension']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$dictionary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$dictionary']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$dictionaryComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$dictionaryComprehension']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$set: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$set']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$setComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$setComprehension']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$tuple: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$tuple']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$parenthesized: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$parenthesized']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$primary$generator: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$primary$generator']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$fromClause$named$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yieldFromClause$named$identifier']>,
-		ReturnType<typeof F.buildYield>
+		ReturnType<typeof F.buildYield>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.YieldFromClause, 'expression'>
 	>;
 	readonly yield_$primary$await: Seat<ArgsOf<Builders['buildAwait']>, ReturnType<typeof F.buildYield>>;
 	readonly yield_$primary$binary: Seat<ArgsOf<Builders['buildBinaryOperator']>, ReturnType<typeof F.buildYield>>;
@@ -2180,7 +2578,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly expressionStatement$not: Seat<
 		ArgsOf<Builders['buildNotOperator']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NotOperator, 'argument'>
 	>;
 	readonly expressionStatement$boolean: Seat<
 		ArgsOf<Builders['buildBooleanOperator']>,
@@ -2200,7 +2603,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly expressionStatement$tuple: Seat<
 		ArgsOf<Builders['buildExpressionStatementTuple']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExpressionStatementTuple, 'elements'>
 	>;
 	readonly expressionStatement$untyped: Seat<
 		ArgsOf<Builders['buildAssignmentUntyped']>,
@@ -2220,7 +2628,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly expressionStatement$yield: Seat<
 		ArgsOf<Builders['buildYield']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$primary$await: Seat<
 		ArgsOf<Builders['buildAwait']>,
@@ -2341,27 +2754,57 @@ export interface Routes<Builders extends AnyBuilders> {
 				};
 			}
 		>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$comparison: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$comparison']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$not: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$not']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$boolean: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$boolean']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$lambda: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$lambda']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$conditional: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$conditional']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$named: Seat<
 		ArgsOf<
@@ -2369,31 +2812,66 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly identifier: Overlay.Routes<Builders>['yield_$named$identifier'];
 			}
 		>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$expressionList: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$expressionList']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$comparison: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$comparison']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$not: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$not']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$boolean: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$boolean']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$lambda: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$lambda']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$conditional: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$conditional']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$named: Seat<
 		ArgsOf<
@@ -2401,175 +2879,390 @@ export interface Routes<Builders extends AnyBuilders> {
 				readonly identifier: Overlay.Routes<Builders>['yield_$fromClause$named$identifier'];
 			}
 		>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$await: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$await']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$binary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$binary']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$string: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$string']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$concatenatedString: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$concatenatedString']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$integer: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$integer']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$float: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$float']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$unary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$unary']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$attribute: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$attribute']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$subscript: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$subscript']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$call: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$call']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$list: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$list']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$listComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$listComprehension']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$dictionary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$dictionary']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$dictionaryComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$dictionaryComprehension']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$set: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$set']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$setComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$setComprehension']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$tuple: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$tuple']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$parenthesized: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$parenthesized']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$primary$generator: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$primary$generator']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$fromClause$named$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$fromClause$named$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$await: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$await']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$binary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$binary']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$string: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$string']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$concatenatedString: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$concatenatedString']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$integer: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$integer']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$float: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$float']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$unary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$unary']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$attribute: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$attribute']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$subscript: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$subscript']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$call: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$call']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$list: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$list']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$listComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$listComprehension']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$dictionary: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$dictionary']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$dictionaryComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$dictionaryComprehension']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$set: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$set']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$setComprehension: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$setComprehension']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$tuple: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$tuple']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$parenthesized: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$parenthesized']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$primary$generator: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$primary$generator']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement$yield$named$identifier: Seat<
 		ArgsOf<Overlay.Routes<Builders>['yield_$named$identifier']>,
-		ReturnType<typeof F.buildExpressionStatement>
+		ReturnType<typeof F.buildExpressionStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Yield, 'content'>
 	>;
 	readonly expressionStatement: Builders['buildExpressionStatement'] & {
 		readonly comparison: Overlay.Routes<Builders>['expressionStatement$comparison'];
@@ -2677,7 +3370,15 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
 	>;
-	readonly returnStatement$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildReturnStatement>>;
+	readonly returnStatement$not: Seat<
+		ArgsOf<Builders['buildNotOperator']>,
+		ReturnType<typeof F.buildReturnStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NotOperator, 'argument'>
+	>;
 	readonly returnStatement$boolean: Seat<
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildReturnStatement>
@@ -2693,7 +3394,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly returnStatement$expressionList: Seat<
 		ArgsOf<Builders['buildExpressionList']>,
-		ReturnType<typeof F.buildReturnStatement>
+		ReturnType<typeof F.buildReturnStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExpressionList, 'elements'>
 	>;
 	readonly returnStatement$primary$await: Seat<
 		ArgsOf<Builders['buildAwait']>,
@@ -2807,7 +3513,15 @@ export interface Routes<Builders extends AnyBuilders> {
 		ArgsOf<Overlay.Routes<Builders>['comparisonOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
 	>;
-	readonly deleteStatement$not: Seat<ArgsOf<Builders['buildNotOperator']>, ReturnType<typeof F.buildDeleteStatement>>;
+	readonly deleteStatement$not: Seat<
+		ArgsOf<Builders['buildNotOperator']>,
+		ReturnType<typeof F.buildDeleteStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NotOperator, 'argument'>
+	>;
 	readonly deleteStatement$boolean: Seat<
 		ArgsOf<Builders['buildBooleanOperator']>,
 		ReturnType<typeof F.buildDeleteStatement>
@@ -2823,7 +3537,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly deleteStatement$expressionList: Seat<
 		ArgsOf<Builders['buildExpressionList']>,
-		ReturnType<typeof F.buildDeleteStatement>
+		ReturnType<typeof F.buildDeleteStatement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ExpressionList, 'elements'>
 	>;
 	readonly deleteStatement$primary$await: Seat<
 		ArgsOf<Builders['buildAwait']>,
@@ -3358,7 +4077,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly type$not: Seat<
 		ArgsOf<Builders['buildNotOperator']>,
-		FoldBuilt<{ readonly content: ReturnType<Builders['buildNotOperator']> }, TSKindId.Type, T.FoldFacts>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildNotOperator']> }, TSKindId.Type, T.FoldFacts>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.NotOperator, 'argument'>
 	>;
 	readonly type$boolean: Seat<
 		ArgsOf<Builders['buildBooleanOperator']>,
@@ -3378,7 +4102,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly type$splatType: Seat<
 		ArgsOf<Builders['buildSplatType']>,
-		FoldBuilt<{ readonly content: ReturnType<Builders['buildSplatType']> }, TSKindId.Type, T.FoldFacts>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildSplatType']> }, TSKindId.Type, T.FoldFacts>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.SplatType, 'type'>
 	>;
 	readonly type$genericType: Seat<
 		ArgsOf<Builders['buildGenericType']>,
@@ -3386,7 +4115,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	>;
 	readonly type$unionType: Seat<
 		ArgsOf<Builders['buildUnionType']>,
-		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnionType']> }, TSKindId.Type, T.FoldFacts>
+		FoldBuilt<{ readonly content: ReturnType<Builders['buildUnionType']> }, TSKindId.Type, T.FoldFacts>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.UnionType, 'types'>
 	>;
 	readonly type$constrainedType: Seat<
 		ArgsOf<Builders['buildConstrainedType']>,

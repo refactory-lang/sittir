@@ -115,7 +115,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildAttributes']>,
 			false
 		>,
-		ReturnType<Builders['globalAttribute$seated']>
+		ReturnType<Builders['globalAttribute$seated']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Attributes, 'items'>
 	>;
 	readonly globalAttribute$module: Seat<
 		FormArgs<
@@ -124,7 +129,12 @@ export interface Routes<Builders extends AnyBuilders> {
 			ArgsOf<Builders['buildAttributes']>,
 			false
 		>,
-		ReturnType<Builders['globalAttribute$seated']>
+		ReturnType<Builders['globalAttribute$seated']>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.Attributes, 'items'>
 	>;
 	readonly globalAttribute: Builders['globalAttribute$seated'] & {
 		readonly assembly: Overlay.Routes<Builders>['globalAttribute$assembly'];
@@ -446,7 +456,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildCallingConvention']>;
 	readonly callingConvention$arm: Seat<
 		ArgsOf<Builders['buildCallingConventionArm']>,
-		ReturnType<typeof F.buildCallingConvention>
+		ReturnType<typeof F.buildCallingConvention>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.CallingConventionArm, 'elements'>
 	>;
 	readonly callingConvention: Builders['buildCallingConvention'] & {
 		readonly managed: Overlay.Routes<Builders>['callingConvention$managed'];
@@ -574,7 +589,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildVarPattern']>;
 	readonly varPattern$parenthesizedVariableDesignation: Seat<
 		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
-		ReturnType<typeof F.buildVarPattern>
+		ReturnType<typeof F.buildVarPattern>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'variableDesignations'>
 	>;
 	readonly varPattern$identifier: Seat<ArgsOf<Builders['buildIdentifier']>, ReturnType<typeof F.buildVarPattern>>;
 	readonly varPattern: Builders['buildVarPattern'] & {
@@ -1484,7 +1504,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	) => ReturnType<Builders['buildVariableDesignation']>;
 	readonly variableDesignation$parenthesizedVariableDesignation: Seat<
 		ArgsOf<Builders['buildParenthesizedVariableDesignation']>,
-		ReturnType<typeof F.buildVariableDesignation>
+		ReturnType<typeof F.buildVariableDesignation>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ParenthesizedVariableDesignation, 'variableDesignations'>
 	>;
 	readonly variableDesignation$identifier: Seat<
 		ArgsOf<Builders['buildIdentifier']>,
