@@ -153,7 +153,7 @@ const SLOT_SATURATED = 0x7fff;
 const SECOND_WORD = 0x8000;
 const TEXT_REF_BITS_WORD = 2;
 const ENTRY_MIN_BYTES = 8;
-const LONGEST_TEXT_ENCODED_BY_UNIT = 32;
+const LONGEST_TEXT_BY_UNIT = 32;
 const COPIED_AT = 4;
 const SHORTEST_SLICED_STRING = process.versions.bun === undefined ? 13 : 2;
 const SPACE = 0x20;
@@ -201,7 +201,7 @@ function units(size: number, least: number): void {
 function encodedInto(text: string, data: Uint8Array, at: number): number | undefined {
 	const length = text.length;
 	if (((at + length + 3) & ~3) > data.length) return undefined;
-	if (length <= LONGEST_TEXT_ENCODED_BY_UNIT) {
+	if (length <= LONGEST_TEXT_BY_UNIT) {
 		let index = 0;
 		for (; index < length; index++) {
 			const unit = text.charCodeAt(index);
@@ -212,6 +212,27 @@ function encodedInto(text: string, data: Uint8Array, at: number): number | undef
 	}
 	const { read, written } = encoder.encodeInto(text, data.subarray(at));
 	return read === length && ((at + written + 3) & ~3) <= data.length ? written : undefined;
+}
+
+/** The text of the `length` bytes at `at`, or undefined for bytes only native code decodes: more than `encodedInto` writes by unit, or any outside ASCII. */
+function decodedFrom(data: Uint8Array, at: number, length: number): string | undefined {
+	if (length > LONGEST_TEXT_BY_UNIT) return undefined;
+	const end = at + length;
+	let text = '';
+	for (; at + 4 <= end; at += 4) {
+		const a = data[at]!;
+		const b = data[at + 1]!;
+		const c = data[at + 2]!;
+		const d = data[at + 3]!;
+		if ((a | b | c | d) >= 0x80) return undefined;
+		text += String.fromCharCode(a, b, c, d);
+	}
+	for (; at < end; at++) {
+		const unit = data[at]!;
+		if (unit >= 0x80) return undefined;
+		text += String.fromCharCode(unit);
+	}
+	return text;
 }
 
 interface Marks {
@@ -3484,11 +3505,13 @@ export class Arena {
 	#wholeText(source: SourceText, node: number): string {
 		const built = this.#entryChunk(chunkOf(source.at, this.format), node);
 		const raw = source.raw ?? source.native?.file.text;
-		const text = typeof raw === 'string' ? raw.toWellFormed() : this.#entryText(source.at);
+		const word = wordOf(source.at, this.format);
+		const known = typeof raw === 'string' ? raw.toWellFormed() : built && decodedFrom(built, word + this.format.sourceEntry.headBytes, byteWord(built, word));
+		const text = known ?? this.#entryText(source.at);
 		source.native = undefined;
 		source.raw = null;
 		source.text = text;
-		if (built !== undefined) source.length = byteWord(built, wordOf(source.at, this.format));
+		if (built !== undefined) source.length = byteWord(built, word);
 		else if (typeof raw !== 'string') {
 			const table = byteIndexTable(text);
 			source.table = table;
