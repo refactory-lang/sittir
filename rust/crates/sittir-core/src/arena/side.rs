@@ -1553,6 +1553,25 @@ pub(super) fn position_of(arena: &dyn ArenaRead, read: Address, at: Address) -> 
     positions_of(arena, read)?.map_or(Ok(None), |positions| positions.of(arena, at))?.ok_or(malformed("a value with no position in its source", at.0))
 }
 
+/// Where the span of the side record at `at` lies, by its `TextRef`'s first
+/// word, with the span and whether the record is a changed one, whose span
+/// is a base slice (`SideRecord::table`); none for a side record with no
+/// span.
+///
+/// # Errors
+///
+/// What reading the side record refuses.
+pub(super) fn span_place(arena: &dyn ArenaRead, at: Address) -> Result<Option<(Address, TextRef, bool)>, ArenaError> {
+    let Some((mut fields, under, flags)) = SideFacts::fields_at(arena, at)? else { return Ok(None) };
+    if flags & mask::AT == 0 {
+        return Ok(None);
+    }
+    pass_fields_before(&mut fields, flags, mask::AT)?;
+    let place = Address::new(under.chunk(), under.word() + fields.offset).ok_or(malformed("side record span", under.0))?;
+    let head = fields.head()?;
+    Ok(Some((place, read_span(fields.take(TextRef::words_of(head))?)?, flags & mask::TABLE != 0)))
+}
+
 /// The bytes a record or a leaf is: `span` of the text of the pool entry at
 /// `entry`, the source it was read from or a text of its own.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

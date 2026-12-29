@@ -32,6 +32,7 @@ pub mod memory;
 mod parsed;
 mod prep;
 mod prepared;
+mod publish;
 pub mod replacement;
 #[cfg(test)]
 mod read_copies;
@@ -595,6 +596,9 @@ pub struct ArenaChunks {
     spare: Spares,
     /// How often the spare memory was settled (`settle_spares`).
     calls: Box<Calls>,
+    /// The output the last print that was kept left (`keep_output`), and
+    /// what that print copied into it.
+    placed: Option<(Address, crate::spacing::Placed)>,
 }
 
 /// The spare memory of an arena, by what it holds.
@@ -608,7 +612,7 @@ impl ArenaChunks {
     /// An arena whose records' shapes are `shape`'s: the grammar's stamps.
     #[must_use]
     pub fn new(shape: ShapeOf) -> Self {
-        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default() }
+        Self { chunks: vec![None], shape, released: false, open: [None; 3], free: std::collections::VecDeque::new(), freed: Vec::new(), overflow: HashMap::default(), sources: None, reads: None, text_refs: None, pool: hashbrown::HashTable::new(), facts: HashMap::default(), pool_hasher: std::hash::RandomState::new(), bytes: 0, javascript_opens_builder_chunks: false, allocations: vec![AllocationIdentity(0)], next_allocation: 1, copying: copy::Copying::default(), spare: Spares::default(), calls: Box::default(), placed: None }
     }
 
     /// A new shared words chunk of `len` words, zeroed, which builders
@@ -816,6 +820,38 @@ impl ArenaChunks {
     pub(crate) fn write_text_ref(&mut self, text: &TextRef) -> Result<Address, ArenaError> {
         self.hold_text(text.entry())?;
         self.put_text_ref(text).or_else(|refused| self.release(count::Held::Text(text.entry()), false).and(Err(refused)))
+    }
+
+    /// Writes `text` over the `TextRef` whose words start at `at`, a leaf's
+    /// in a `TextRef` chunk or a span in a side record, which takes as many
+    /// words, and answers the one that stood there. No hold moves.
+    ///
+    /// # Errors
+    ///
+    /// What reading the `TextRef` there refuses, and `ArenaError::Malformed`
+    /// for one of another length.
+    pub(super) fn rewrite_text_ref(&mut self, at: Address, text: &TextRef) -> Result<TextRef, ArenaError> {
+        let words = text.words();
+        let Some(Some(ArenaChunk::TextRefs { mem, .. })) = self.chunks.get(at.chunk() as usize) else {
+            let out = self.words_mut(at, words)?;
+            let old = TextRef::read(out)?;
+            if old.words() != words {
+                return Err(ArenaError::Malformed { what: "rewritten span", word: at.0 });
+            }
+            text.write(out);
+            return Ok(old);
+        };
+        let mem = mem.at();
+        let old = self.text_ref_at(at)?;
+        if old.words() != words {
+            return Err(ArenaError::Malformed { what: "rewritten TextRef", word: at.0 });
+        }
+        // SAFETY: the arena's mutable borrow is held, so no other slice of
+        // the chunk is live, and a native call runs no JavaScript.
+        let out = unsafe { mem.slice_mut() };
+        let start = at.word() as usize;
+        text.write(out.get_mut(start..start + words as usize).ok_or(ArenaError::OutOfBounds { chunk: at.chunk(), word: at.word(), len: words })?);
+        Ok(old)
     }
 
     /// Writes `text` into the open `TextRef` chunk, or a new one when it has

@@ -443,3 +443,50 @@ fn a_batch_copies_records_of_several_trees_and_one_asked_for_twice_twice() {
     assert_eq!(items[1].edges(), 2, "the edges its holder changed");
     assert_ne!(copies[0], copies[3]);
 }
+
+/// What a print that copied the `len` bytes at `from` of the text at
+/// `source` to `out` of its output leaves.
+fn copied_to(arena: &ArenaChunks, source: Address, pieces: &[(usize, usize, usize)]) -> crate::spacing::Placed {
+    let text = arena.entry_text(source).expect("the source").as_ptr() as usize;
+    crate::spacing::Placed { copies: pieces.iter().map(|&(from, out, len)| crate::spacing::Copied { from: text + from, out, len }).collect(), ..crate::spacing::Placed::default() }
+}
+
+#[test]
+fn a_copy_s_spans_and_leaves_move_onto_an_output_that_copied_its_bytes() {
+    let mut arena = Builder::new().arena;
+    let tree = parsed(&mut arena);
+    let source = read_source(&arena, tree.side).expect("its source");
+    let read_holds = arena.text_holds(source).expect("its holds");
+    let copy = copy_all(&mut arena, &[tree.records[NODE]]).expect("copied")[0];
+    let copy_holds = arena.text_holds(source).expect("its holds") - read_holds;
+    let out = format!("xx{}yy", &TEXT[..30]);
+    let placed = copied_to(&arena, source, &[(0, 2, 30)]);
+    let to = arena.keep_output(out.as_bytes(), placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
+    assert_eq!(arena.move_to_output(to, &[copy], &[]), Ok(true));
+    let bytes = super::side::record_bytes(&arena, copy).expect("its bytes");
+    assert_eq!((bytes.entry, bytes.span, bytes.text(&arena)), (to, Span { start: 2, end: 32 }, Ok(&TEXT.as_bytes()[..30])));
+    assert_eq!((arena.text_holds(source), arena.text_holds(to)), (Ok(read_holds), Ok(copy_holds + 1)), "each span and leaf gave its hold of the source for one of the output");
+    assert_eq!(arena.move_to_output(to, &[copy], &[]), Ok(true), "a subtree already there moves nothing");
+    assert_eq!(arena.text_holds(to), Ok(copy_holds + 1));
+    arena.release(Held::Record(copy), false).expect("released");
+    arena.release(Held::Text(to), false).expect("the caller's hold");
+    assert!(arena.text_holds(to).is_err(), "the output gone with the last that names it");
+    tree.release(&mut arena);
+    assert_eq!(live(&arena), (0, 0, 0));
+}
+
+#[test]
+fn a_subtree_an_output_copied_in_two_pieces_or_not_at_all_stays_where_it_is() {
+    for pieces in [&[(0, 2, 12), (12, 20, 18)][..], &[(31, 0, 13)]] {
+        let mut arena = Builder::new().arena;
+        let tree = parsed(&mut arena);
+        let source = read_source(&arena, tree.side).expect("its source");
+        let copy = copy_all(&mut arena, &[tree.records[NODE]]).expect("copied")[0];
+        let (holds, spelling) = (arena.text_holds(source), spelled(&arena, copy).0);
+        let placed = copied_to(&arena, source, pieces);
+        let to = arena.keep_output(&[b'x'; 64], placed, crate::line_endings::BreakSpelling::Lf).expect("room").expect("kept");
+        assert_eq!(arena.move_to_output(to, &[copy], &[]), Ok(false));
+        assert_eq!((arena.text_holds(source), spelled(&arena, copy).0), (holds, spelling));
+        assert_eq!(arena.move_to_output(Address(to.0 + 4), &[copy], &[]), Ok(false), "an output that is not the last one kept");
+    }
+}

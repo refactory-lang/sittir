@@ -648,6 +648,9 @@ pub struct Placed {
     pub copies: Vec<Copied>,
     pub values: Vec<WrittenValue>,
     pub frames: Vec<WrittenNode>,
+    /// Whether the print wrote a line break inside a token whose bytes it
+    /// copied from no source: the facts of those bytes are nowhere kept.
+    pub token_breaks: bool,
 }
 
 impl Placed {
@@ -1555,7 +1558,14 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
                 self.mark_first(None);
                 self.note_end(None);
             }
+            if let Some(placed) = self.copies.as_mut() {
+                placed.token_breaks |= s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
+            }
         } else {
+            if let Some(placed) = self.copies.as_mut() {
+                let copied = self.copying.is_some_and(|(_, at, len)| at == s.as_ptr() as usize && len == s.len());
+                placed.token_breaks |= !copied && s.iter().any(|&byte| matches!(byte, b'\n' | b'\r'));
+            }
             let at = self.inner.written();
             if let Some((first, _)) = own {
                 self.mark_first(at.map(|at| at + first));
@@ -4868,7 +4878,7 @@ mod placed_tests {
     use super::{Copied, Placed};
 
     fn placed(copies: &[(usize, usize, usize)]) -> Placed {
-        let mut placed = Placed { copies: copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect(), values: Vec::new(), frames: Vec::new() };
+        let mut placed = Placed { copies: copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect(), values: Vec::new(), frames: Vec::new(), token_breaks: false };
         placed.sort();
         placed
     }
