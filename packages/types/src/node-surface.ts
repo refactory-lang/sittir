@@ -497,13 +497,14 @@ export interface RefusesWords<Words extends string> {
 }
 
 /**
- * The texts a slot's enum arms spell, carried by the slot's declared type under an optional key no value holds, as
- * {@link RefusesWords} carries words. A text that is also the text of another arm of the slot, a word leaf such as an
- * identifier, builds that arm, which parses back as the enum's member; a builder's parameter refuses such a string
- * literal ({@link RefuseUndeclared}) and takes the member's kind id instead. A leaf node is not refused, and nor is a
- * value typed `string`.
+ * The texts a slot refuses by name, carried by the slot's declared type under an optional key no value holds, as
+ * {@link RefusesWords} carries words: the texts its enum arms spell, and the reserved words that build nothing there.
+ * An enum member's text that is also the text of another arm of the slot, a word leaf such as an identifier, builds
+ * that arm, which parses back as the enum's member. A builder's parameter refuses such a string literal
+ * ({@link RefuseUndeclared}); the member is given by its kind id. A leaf node is not refused, and nor is a value typed
+ * `string`.
  *
- * @typeParam Texts - the member texts the slot's enum arms spell.
+ * @typeParam Texts - the refused texts: the slot's enum members and the reserved words that build nothing there.
  */
 export interface ShadowsTexts<Texts extends string> {
 	readonly [shadowedTexts]?: Texts;
@@ -560,8 +561,8 @@ type SharedWordsAt<N, Key> = Key extends keyof RefusedWordsOf<N> ? RefusedWordsO
 type RefusingWords<Words> = [Words] extends [never] ? never : RefusesWords<Words & string>;
 
 /**
- * The member texts node `N` shadows at slot `Key`, read from the node's `__shadowedTexts__` table as the
- * {@link ShadowsTexts} a refusal reads; `never` when the slot shadows none. A coercer's declared input and the loose
+ * The texts node `N` refuses by name at slot `Key`, read from the node's `__shadowedTexts__` table as the
+ * {@link ShadowsTexts} a refusal reads; `never` when the slot refuses none. A coercer's declared input and the loose
  * bag's string arms carry it; the strict builders and the setters read the words alone.
  *
  * @typeParam N - the node type that holds the slot.
