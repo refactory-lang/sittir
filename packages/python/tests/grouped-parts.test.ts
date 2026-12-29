@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import python from '../src/index.ts';
 
@@ -34,6 +34,15 @@ describe.each(['object', 'arena'] as const)('the locals of an exec, in %s storag
 				expect(cleared.locals()).toBeUndefined();
 			}
 		}
+	});
+
+	it('reads no part of an exec when a setter is given a value', () => {
+		const node = both(plain);
+		const read = vi.spyOn(node, 'code');
+		node.$with.globals(named(plain, 'c'));
+		expect(read).not.toHaveBeenCalled();
+		node.$with.globals(undefined);
+		expect(read).toHaveBeenCalled();
 	});
 
 	it('refuses a float sign without an exponent under the runtime check', () => {

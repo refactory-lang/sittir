@@ -2652,10 +2652,10 @@ function fieldCarryingFactoryText(
 		setters = [];
 		const optionsArg = registered.length === 0 && preference === undefined ? '' : ', options';
 		const branch = coOptionalBranchOf(node, slots);
-		const withoutBranch = (): string => {
+		const withoutBranch = (config: string, options: string): string => {
 			const cleared = (keys: readonly string[]): string => keys.map((key) => `${key}: undefined`).join(', ');
-			const options = branch!.options.length === 0 ? '' : `, { ...options, ${cleared(branch!.options)} }`;
-			return call(fn, `{ ...${configAccess}, ${cleared(branch!.keys)} }${options}`);
+			const givenOptions = branch!.options.length === 0 ? '' : `, { ...${options}, ${cleared(branch!.options)} }`;
+			return call(fn, `{ ...${config}, ${cleared(branch!.keys)} }${givenOptions}`);
 		};
 		const slotSet = (f: AssembledNonterminal, value: string): Pick<SetterEntry, 'body' | 'reads'> => {
 			const placed = placedAt(node, f, value, nodeMap);
@@ -2663,11 +2663,12 @@ function fieldCarryingFactoryText(
 			const filled = setAcrossArms(node, slots, f, value, setOf);
 			const reads = optionsArg === '' ? [configAccess] : [configAccess, 'options'];
 			const needed = branch?.needed.includes(f.propertyName) === true;
-			const orAbsent = (body: string): string => (needed ? `${value} === undefined ? ${withoutBranch()} : ${body}` : body);
-			const full = { body: orAbsent(filled), reads };
+			const orAbsent = (body: string, config: string, options: string): string => (needed ? `${value} === undefined ? ${withoutBranch(config, options)} : ${body}` : body);
+			const full = { body: orAbsent(filled, configAccess, 'options'), reads };
 			if (armCrossingClears(node, slots, f).length > 0) return full;
 			const set = setBy(f, { local: configAccess, input: `Partial<${configType}>`, partial: true }, `{ ${f.propertyName}: ${placed} }`, full);
-			return needed && set !== full ? { body: orAbsent(set.body), reads } : set;
+			if (set === full) return set;
+			return { ...set, body: orAbsent(set.body, `(builtInputs(node).config as ${configType})`, `(builtInputs(node).options as ${optionsType})`) };
 		};
 		const formDefined = formDefinedProperties(node, nodeMap);
 		for (const f of slots) {

@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { createEngine } from '@sittir/common';
 import csharp from '../src/index.ts';
 
@@ -19,6 +19,18 @@ describe.each(['object', 'arena'] as const)('the exponent parts of a real litera
 	it('refuses a sign or a marker without an exponent', () => {
 		expect(() => checked.build.realLiteralArm1({ integer: '1', fraction: '2', exponentSign: '+', content: 'f' })).toThrow('real_literal_arm1: "1.2+f" is not the text of a real_literal_arm1');
 		expect(() => checked.build.realLiteralArm1({ integer: '1', fraction: '2', marker: 'e', content: 'f' })).toThrow('real_literal_arm1: "1.2ef" is not the text of a real_literal_arm1');
+	});
+
+	it.each([
+		['marker', 'E'],
+		['exponent', '4']
+	])('reads no part of a real literal when the %s setter is given a value', (slot, value) => {
+		const node = plain.build.realLiteralArm1(parts);
+		const read = vi.spyOn(node, 'fraction');
+		node.$with[slot](value);
+		expect(read).not.toHaveBeenCalled();
+		node.$with[slot](undefined);
+		expect(read).toHaveBeenCalled();
 	});
 
 	it('clears the whole exponent where a setter or a draft clears the marker or the exponent', () => {
