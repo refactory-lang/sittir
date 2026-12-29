@@ -1356,6 +1356,10 @@ export class Arena {
 		if (exchanged && result !== undefined) this.#refresh(result);
 	}
 
+	refreshRoot(root: object): void {
+		this.#refresh(root as RecordHandle);
+	}
+
 	#refresh(view: RecordHandle): void {
 		view.$cache = undefined;
 		takeMembers(view, this.node(view.$at, view.$link, view.$cellWord, view.$item));

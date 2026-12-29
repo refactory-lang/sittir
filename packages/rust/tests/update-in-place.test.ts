@@ -846,3 +846,24 @@ describe('an $update in arena storage that puts a node back where it stood while
 		expect(released(rs, root)).toEqual(EMPTY);
 	});
 });
+
+describe.each(['object', 'arena'] as const)('an $update of a list that is its own root, in %s storage', (nodeStorage) => {
+	const LIST_EDITS: readonly (readonly [string, Callback, readonly string[]])[] = [
+		['is reversed', (draft) => void draft.reverse(), ['c', 'b', 'a']],
+		['loses its first item', (draft) => void draft.shift(), ['b', 'c']],
+		['gains an item', (draft, build) => void draft.push(build.identifier('d')), ['a', 'b', 'c', 'd']],
+		['has an item replaced', (draft, build) => void (draft[1] = build.identifier('x')), ['a', 'x', 'c']]
+	];
+
+	it.each(LIST_EDITS)('reads by index and by iteration what it renders, once it %s, and again after a second update', async (_, edit, items) => {
+		using rs = (await createEngine(rust, { nodeStorage })) as any;
+		const b = rs.build;
+		const list = b.arguments(b.identifier('a'), b.identifier('b'), b.identifier('c'));
+		const read = (): unknown[] => [String(list), Array.from({ length: items.length + 1 }, (_, n) => (list[n] === undefined ? undefined : String(list[n]))), [...list].map(String)];
+		update(list, edit);
+		expect(read()).toEqual([`(${items.join(', ')})`, [...items, undefined], items]);
+		update(list, (draft) => void draft.reverse());
+		const reversed = items.toReversed();
+		expect(read()).toEqual([`(${reversed.join(', ')})`, [...reversed, undefined], reversed]);
+	});
+});

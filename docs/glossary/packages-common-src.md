@@ -2061,6 +2061,10 @@ Makes `made`, the root an edit rebuilt, what its owner holds: the owner takes it
 
 When `made` stands for the live root (`BuiltDraft.live`), nothing is released yet: the start gets an owner if it has none, the placements still open settle, the cells the items left are found, the words the commit writes in the live side records are noted, and the release queue is reserved for every record the update writes over (`ArenaRecords::reserve`). The commit follows when the update's scope ends (`updating`).
 
+### `packages/common/src/built-arena.ts::Arena::refreshRoot`
+
+Gives `root`, the handle an update was called on, the members its record has once the update is committed: its cache is dropped and each member is read again from the record at its address. It runs after `updating` returns, because until then the record the draft built is a temporary one: a list that is its own root holds its items as members by index, and items taken from the temporary record would name a record the commit releases.
+
 ### `packages/common/src/built-arena.ts::Arena::refuseUpdateInBuild`
 
 Refuses an `$update` while a build runs: a builder, or a `render` or `create` callback. When one fails, everything made since it began is released, and an update made inside it could not be undone with the rest.
@@ -4171,6 +4175,10 @@ Refuses what `routeTo` refuses.
 ### `packages/common/src/object-storage.ts::ObjectStorage::rootOf`
 
 The root of a route, as an edit reads it.
+
+### `packages/common/src/object-storage.ts::ObjectStorage::refreshRoot`
+
+Gives `root`, the handle an update was called on, the members a fresh view of its data has, so a list that is its own root reads its new items by index. The arena's `refreshRoot` does the same from its record.
 
 ### `packages/common/src/object-storage.ts::ObjectStorage::replaceRoot`
 
