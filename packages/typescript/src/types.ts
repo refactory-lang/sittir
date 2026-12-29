@@ -4272,6 +4272,7 @@ export interface TryStatement {
 	};
 	readonly __shadowedTexts__?: {
 		readonly body: _W0;
+		readonly handlers: _W0;
 		readonly finalizer: _W0;
 	};
 	readonly __slotHints__?: {
