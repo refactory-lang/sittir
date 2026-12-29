@@ -52,7 +52,7 @@ A conditional may therefore stand anywhere that leaves valid code: around a para
 
 An edit never changes, moves or drops text that wasn't read.
 
-*Awaiting the user's confirmation:* the user chose "Outside the tree, edits refused", and the example with that choice was "adding a member to that class". The rule below is narrower: it refuses such an edit only beside the conditional. Nothing is built on it before the answer.
+The user chose "Outside the tree, edits refused", and on how far the refusal reaches "confirmed for narrow" (2026-12-29): only inserting, removing or reordering items beside the conditional is refused. Adding a member elsewhere in the class and renaming go through.
 
 - **An edit that would print the place of a conditional anew is refused,** and the error names its line. That is inserting, removing or reordering items on the two sides of it: whether a new member belongs before or after the `#if` isn't said by the tree.
 - **Every other edit goes through,** and the conditional is copied from the source with the text around it: a rename inside a method, a changed member, a member added elsewhere in the class. A parent of the changed node is printed anew only where it changed ([rendered text](2026-12-16-textref-rendered-text-design.md#formatting-the-changed-region)).
