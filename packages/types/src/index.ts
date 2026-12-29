@@ -1285,13 +1285,14 @@ export interface BareArray<T, Key extends PropertyKey> {
 	readonly __bareArraySlot__: Key;
 }
 
-/** @internal — the arrays of the kinds a slot names by {@link BareArray}: those of the slot it names. A node or a tagged
+/** @internal — the arrays of the kinds a slot names by {@link BareArray}: those of the slot it names, whose items refuse
+ *  the words that slot refuses. A node or a tagged
  *  bag alone is such an array's only item, where its kind is one of `Nodes`. A list may hold its own kind, so a kind
  *  entered before is entered again, up to {@link MaxBareHops} hops. */
 type WidenBareArrays<T, Scalars, Strings, Depth extends number[], NsMap, Hops extends number[], Nodes> = Hops['length'] extends MaxBareHops
 	? never
 	: T extends BareArray<infer K extends { readonly $type: number }, infer Key>
-		? ArrayOrItem<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Hops, 0]>, Nodes>
+		? ArrayOrItem<WithRefusedWords<BareLoose<K, Key, Scalars, Strings, Depth, NsMap, [...Hops, 0]>, K, SlotKey<K, Key & string>>, Nodes>
 		: never;
 
 /** @internal — the arrays in `V`, and the nodes, tagged bags and kind ids in it whose kind is one of `Nodes` ({@link BareNodesAt}). */
