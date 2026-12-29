@@ -1,6 +1,6 @@
 import type * as V from '../src/vocabulary/index.ts';
 import type * as Read from '../src/vocabulary/read/index.ts';
-import type { BoundTo, HasModule, Named } from '../src/vocabulary/read/fields.ts';
+import type { BoundTo, HasModule, Name, Named } from '../src/vocabulary/read/fields.ts';
 
 type Check<T extends true> = T;
 type Same<A, B> = [A, B] extends [B, A] ? true : false;
@@ -40,3 +40,15 @@ type ShiftMap = Omit<Core, 'overrides'> & {
 type Shift = Read.Expression.Binary.Shift.Left<ShiftMap>;
 export type OperandPreserved = Check<Same<Shift['operand'], 'x' | undefined>>;
 export type CountPreserved = Check<Same<Shift['count'], 'n' | undefined>>;
+
+type ReceiverName = Read.Declaration.Parameter.Receiver<Core>['name'];
+type LambdaName = Read.Expression.Lambda<Core>['name'];
+export type ReceiverMeaning = Check<Same<ReceiverName, Name.Receiver>>;
+export type LambdaMeaning = Check<Same<LambdaName, Name.Anonymous>>;
+export type NotReceiverText = Check<ReceiverName extends string ? false : true>;
+export type NoReceiverInput = Check<'name' extends keyof V.Declaration.Parameter.Receiver<Core> ? false : true>;
+export type NoLambdaInput = Check<'name' extends keyof V.Expression.Lambda<Core> ? false : true>;
+// @ts-expect-error a receiver is distinct from an anonymous form
+export type DifferentMeanings = Check<Same<ReceiverName, LambdaName>>;
+// @ts-expect-error a keyword spelling is not the receiver marker
+export const receiverText: ReceiverName = 'this';

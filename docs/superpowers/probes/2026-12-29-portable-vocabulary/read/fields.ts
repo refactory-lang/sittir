@@ -17,6 +17,14 @@ export type BoundTo<
 
 export type Declared<T> = T | BoundTo<string>;
 
+declare const anonymous: unique symbol;
+declare const receiver: unique symbol;
+
+export namespace Name {
+	export type Anonymous = typeof anonymous;
+	export type Receiver = typeof receiver;
+}
+
 export interface Named<T = unknown> {
 	readonly name?: T;
 }

@@ -809,7 +809,7 @@ The parent form of `BoundTo` is shorthand for the existing `Slot` contract in §
 
 ##### Inheritance audit
 
-The audit compared compiled base and feature declarations, including restatements supplied in another feature. Count each `SubKindOf` edge once, each key in its restatement argument once, and a blocked key once where the composed declaration gives it `?: never`. The separate 269 and 699 generated `RefinedBy` edges for visibility and `extern` introduce no further renames.
+These counts describe the original declarations before the [typed name proposal](#when-a-name-has-no-identifier). The audit compared compiled base and feature declarations, including restatements supplied in another feature. Count each `SubKindOf` edge once, each key in its restatement argument once, and a blocked key once where the composed declaration gives it `?: never`. The separate 269 and 699 generated `RefinedBy` edges for visibility and `extern` introduce no further renames.
 
 | Vocabulary snapshot | Parent edges | Children restating keys | Restated keys | Blocked | Kept at the same spelling |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -918,14 +918,14 @@ interface ApplicationWithName<G extends V.GrammarMap>
 - Inherit without a second declaration on `Macro.{Brace,Bracket,Paren}`, `Type.Class.Record`, `Type.Interface.Annotation`, `Type.Struct.{Tuple,Unit}`, `Module.{Foreign,Global}` and the constant and variadic parameter forms. `Variable.Constant`, `Variable.Reassignable` and its `FunctionScoped` child inherit, as does `Pattern.Declaration.Variable.Constant`. All retain the parent’s feature and presence constraints. A grouped declaration with only `names` or `declarators` has no singular name. Its individual items remain queryable.
 - Within `Declaration.Member`, the getter and setter `Signature` and `Signature.Abstract`, `Constructor.{Compact,Signature}`, `Field.{Definite,Optional}`, `Method.Signature.Static` and `Property.{Definite,Signature,Signature.Abstract}` inherit the source. `Method.Special` supplies the original spelling, for example `__init__`, even when a capture also exposes the stem.
 - In `import { B as C } from "m"` the specifier supplies `C`. In `export { B as C }` the exported identity is also `C`. The referenced `export` or `local` remains `B`. Never infer a missing binding from a module, path or wildcard. A blank import supplies no declared identity. A default binding on an import clause never searches its specifiers.
-- With no source the item is unnamed. This includes ordinary and macro invocations in all positions, construction, subscripts, casts, function and class expressions, nullable wrappers, receiver parameters and `Declaration.Variable.Pattern`. Resolve aliases to their underlying form first. In particular, `Declaration.Member.Macro` aliases a macro invocation. A macro definition uses `name`, while an invocation has a separately testable `callee`.
+- With no identifier source the item supplies no identifier text. This includes ordinary and macro invocations in all positions, construction, subscripts, casts, function and class expressions, nullable wrappers, receiver parameters and `Declaration.Variable.Pattern`. Resolve aliases to their underlying form first. In particular, `Declaration.Member.Macro` aliases a macro invocation. A macro definition uses `name`, while an invocation has a separately testable `callee`.
 
 **Coverage check.** In the [compiled vocabulary snapshot](https://github.com/refactory-lang/sittir/actions/runs/52430358626) 74 distinct interfaces directly declare or restate `name`, counting the owning declarations once and excluding generated augmentations. The 45 entries above and `Identifier.Qualified` account for 46. The remaining 28 keep their physical fields outside the shared `Named` contract.
 
 | Excluded interfaces | Reason |
 | --- | --- |
 | `Declaration.Member.Signature.Index`, `Clause.Catch`, `Statement.Switch.Type`, `Statement.Export`, `Element.Struct.Field`, `Pattern.Expression.Assignment`, `Type.Element.Tuple.Member` and `Type.Element.Tuple.Member.Optional` | A parameter, binding, label or key inside the construct does not identify the enclosing construct. |
-| `Declaration.Variable.Pattern`, `Declaration.Parameter.Receiver`, `Expression.Class`, `Expression.Function` | Keep patterns structural, respect the blocked receiver slot and leave expression values unnamed even if they contain a local binding. |
+| `Declaration.Variable.Pattern`, `Declaration.Parameter.Receiver`, `Expression.Class`, `Expression.Function` | Keep patterns structural, preserve the [receiver meaning](#when-a-name-has-no-identifier) and leave expression values unnamed even if they contain a local binding. |
 | `Identifier.Label`, `Identifier.Lifetime`, `Declaration.TypeParameter.Lifetime` | Leave label and lifetime syntax to their own features. |
 | All 13 `Macro.Identifier.Metavariable` forms declaring `name` | Macro pattern syntax cannot supply an ordinary identifier by searching its tokens. |
 
@@ -934,6 +934,29 @@ interface ApplicationWithName<G extends V.GrammarMap>
 - `Declaration.Type.Delegate`, `Declaration.Member.Event` and `Declaration.Member.Destructor` take their written identifier through `Declaration.Named`. A field-like event with only a declarator list has no singular name.
 - `Expression.Declaration` and `Clause.Comprehension.Let` implement `Named` on forms that supply the one identifier they introduce. Exclude pattern arms. A designation on `Pattern.Expression.Call.Construct` or `Pattern.Expression.Collection.List` identifies a binding inside the pattern. Keep the containing pattern unnamed.
 - The getter and setter features now also admit forms without an explicit name. Require `Declaration.Named` only on the named forms. The accessor with no name never takes one from an enclosing property.
+
+##### When a name has no identifier
+
+Keep the slot in the vocabulary and let its type describe the form. A fixed receiver and an anonymous expression have different meanings even though neither supplies identifier text. The [declarations](../probes/2026-12-29-portable-vocabulary/read/index.ts) use two distinct [unique symbol types](../probes/2026-12-29-portable-vocabulary/read/fields.ts). The relevant members are shown here.
+
+```ts
+interface ReceiverName { readonly name: Name.Receiver }
+interface LambdaName { readonly name: Name.Anonymous }
+```
+
+Both members are required in the authoring declaration. Neither accepts an identifier or a string. The types describe the meaning of the slot, so a caller cannot turn a missing property into an anonymous declaration by testing for absence.
+
+| Form | What the vocabulary knows | What the parse retains |
+| --- | --- | --- |
+| Java `void f(A this) {}` and Rust `fn f(&self) {}` | `Declaration.Parameter.Receiver.name` has type `Name.Receiver`. The language fixes the receiver. | Both methods have a receiver outside the parameter list. Its type or reference modifier survives. Neither keyword is an identifier to rename. |
+| Python `f = lambda x: x` | `Expression.Lambda.name` has type `Name.Anonymous`. | The variable owns `f`. The lambda retains its parameters and body. |
+| TypeScript `function() {}` versus `function inner() {}` in expression position | This form permits an optional local name. Preserve its existing slot and test the active arm. | Only the second expression has a physical `name`. Neither inherits the enclosing variable's identifier. |
+| Go `import "fmt"` versus `import _ "m"` | An implicit package binding and a blank import are distinct. Neither denotes anonymity. | The first omits `name`. The second stores `_`. An import's package name cannot be inferred reliably from the last path component. |
+| `f()` | A call has no name role of its own. | The callee supplies the written identifier. |
+
+A feature or a grammar that distinguishes forms selects the applicable declaration. Never assign a meaning to every missing name in a grammar. Preserve written text such as `_` and structure such as a pattern. Reserve `Name.Anonymous` for a construct that can have an identity but has no declared name on that form. This proposal adds only the receiver and lambda markers. It does not classify every optional slot or introduce a new predicate.
+
+**Composition.** The current reader checks every key restated in `SubKindOf` against the child's declarations. Today `Receiver` writes `name?: never` and the reader treats that as a blocked slot. Simply deleting it fails the restatement check. In the proposal, compose the `read` declaration with its owner **before** that check. The typed `name` satisfies the restatement and stops the parent identifier from leaking through. Keep the marker in the compiled declaration. A consumer of identifier text gets no identifier, even if the source contains `this` or `self`. No symbol is stored in a node, sent across the native boundary, serialized, traversed or accepted as builder input. A marker cannot back a rename. Other blocked slots in the audit are not implicitly anonymous.
 
 ##### Other shared interfaces
 

@@ -158,6 +158,8 @@ On a projected read of this value called `app`, the following hold when the [exa
 | `signature.result` on `new (): T` | `BoundTo<'type'>` | The construct signature's written type when present |
 | `ctor.result` on `new () => T` | `BoundTo<'type'>` | The constructor function type's required output `T` |
 
+**Typed names.** A [receiver or anonymous form](2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier) has a required semantic `name` in its vocabulary declaration. The marker carries no identifier, consumes no physical slot and adds no symbol value to the portable object. Keep any written keyword on the original grammar route.
+
 **Canonical module.** The live portable type import still uses `source`. The proposed vocabulary declares `Type.Expression.Call.Import.module` and the TypeScript binding captures the grammar's `source` as `@module`. For `type T = import("m").Foo`, a regenerated portable read uses `typeImport.module` as ordinary data in enumeration, JSON, builder input and editing. Migrate portable inputs from `source` to `module`. There is no forwarding alias. `qualifier` remains `Foo`. The root path `file` and the result of resolving a module are independent of this field.
 
 A simple identifier represented as `"f"` stays a string. The generated path step can terminate on the token itself. It never reads `"f".name`. Preserve the active form's proof of the identifier arm when projecting compact data. Do not guess from text. On a mutable structure, read the current canonical value and recheck eligibility where needed. A missing intermediate component gives `undefined`. No path can read unrelated siblings to recover a missing name.

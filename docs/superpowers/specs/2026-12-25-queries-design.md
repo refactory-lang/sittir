@@ -144,6 +144,8 @@ portableCalls.where(c => c.callee.some(t => t.name.eq('f')).not())
 
 The first two find `f()`, `o.f()` and `get().f()`. They miss `f.g()`, `o["f"]()` and the outer call of `f()()`. The third asks whether **no** callee item has the name `f`. Moving `not()` inside `some` would ask a different question.
 
+**Names without identifier text.** The [typed name markers](2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier) preserve why a form has no identifier. Neither marker is text. In a mixed selection, the receiver and lambda arms cannot satisfy an identifier name comparison. Negating a comparison does not test for anonymity. Preserve the distinction when compiling the same condition for JavaScript and Rust.
+
 **Invocations have targets.** A call or macro invocation does not itself implement `Named`. The ordinary grammar slots in Rust are `CallExpression.function` and `MacroInvocation.callee`. Today one can test their exact spelling with the following.
 
 ```ts

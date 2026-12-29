@@ -1,7 +1,7 @@
 import type * as V from '../index.ts';
 import type { GrammarMap, Slot } from '../map.ts';
 import type { SubKindOf } from '../utils.ts';
-import type { BoundTo, Declared, HasGenericTarget, HasResult, Named } from './fields.ts';
+import type { BoundTo, Declared, HasGenericTarget, HasResult, Name, Named } from './fields.ts';
 
 type WrittenName = Named<Declared<V.Identifier<GrammarMap> | string>>;
 
@@ -34,6 +34,7 @@ export namespace Expression {
 
 	export interface Lambda<G extends GrammarMap>
 		extends V.Expression.Lambda<G>, HasResult<V.Expression.Lambda<G>['returnType']> {
+		readonly name: Name.Anonymous;
 		readonly result?: BoundTo<'returnType'>;
 	}
 
@@ -127,6 +128,12 @@ export namespace Pattern {
 }
 
 export namespace Declaration {
+	export namespace Parameter {
+		export interface Receiver<G extends GrammarMap> extends V.Declaration.Parameter.Receiver<G> {
+			readonly name: Name.Receiver;
+		}
+	}
+
 	export namespace Type {
 		export interface Delegate<G extends GrammarMap>
 			extends V.Declaration.Type.Delegate<G>, HasResult<V.Declaration.Type.Delegate<G>['returnType']> {

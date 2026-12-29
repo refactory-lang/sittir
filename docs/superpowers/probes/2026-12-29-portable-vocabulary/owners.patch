@@ -1,8 +1,8 @@
 diff --git a/docs/glossary/packages-types-src.md b/docs/glossary/packages-types-src.md
-index f4b5ab8..919d796 100644
+index f4b5ab8..5ef8e06 100644
 --- a/docs/glossary/packages-types-src.md
 +++ b/docs/glossary/packages-types-src.md
-@@ -5369,3 +5369,203 @@ The verbatim-strings literal of the vocabulary.
+@@ -5369,3 +5369,223 @@ The verbatim-strings literal of the vocabulary.
  ### `packages/types/src/vocabulary/features/verbatim-strings/literal.ts::Literal::String`
  
  The `String` namespace of verbatim strings: `literal.string.bytes.verbatim` is a kind of its own, with no `elements`; `literal.string.interpolated.verbatim` is a kind of its own; `literal.string.verbatim` is a kind of its own, with no `elements`. They are C#'s `@"a\b"`, `$@"{x}"` and `@"a"u8`, where a backslash is text.
@@ -206,6 +206,26 @@ index f4b5ab8..919d796 100644
 +### `packages/types/src/vocabulary/read/index.ts::Declaration::Member::Accessor::Setter`
 +
 +An explicit return type on Declaration.Member.Accessor.Setter supplies its result when that feature and arm are present. The spelling and edit location come from returnType.
++
++### `packages/types/src/vocabulary/read/fields.ts::Name`
++
++The semantic alternatives for an owner whose name has no identifier payload.
++
++### `packages/types/src/vocabulary/read/fields.ts::Name::Anonymous`
++
++The form itself has no declared identity. A surrounding binding does not name it.
++
++### `packages/types/src/vocabulary/read/fields.ts::Name::Receiver`
++
++An explicit receiver takes the language’s fixed receiver spelling. It has no identifier to choose or rename.
++
++### `packages/types/src/vocabulary/read/index.ts::Declaration::Parameter`
++
++The read declarations for parameter forms.
++
++### `packages/types/src/vocabulary/read/index.ts::Declaration::Parameter::Receiver`
++
++Retains the inherited name role with the receiver meaning. It contributes no physical identifier or additional child.
 diff --git a/packages/types/src/vocabulary/declaration.ts b/packages/types/src/vocabulary/declaration.ts
 index a272efc..456d80d 100644
 --- a/packages/types/src/vocabulary/declaration.ts
@@ -381,6 +401,18 @@ index 5b365df..a4bb779 100644
  			// claimed by rt
  			readonly $path: K;
  			readonly fields?: Slot<
+diff --git a/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts b/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts
+index a528705..27f6a28 100644
+--- a/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts
++++ b/packages/types/src/vocabulary/features/explicit-receivers/receiver-parameters/declaration.ts
+@@ -6,7 +6,6 @@ export namespace Declaration {
+ 		export interface Receiver<G extends GrammarMap, K extends Under<'declaration.parameter.receiver'> = 'declaration.parameter.receiver'> extends SubKindOf<V.Declaration.Parameter<G, K>, 'mutable' | 'name'> {
+ 			// claimed by rt
+ 			readonly $path: K;
+-			readonly name?: never;
+ 		}
+ 	}
+ }
 diff --git a/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts b/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts
 index e7e088d..530e179 100644
 --- a/packages/types/src/vocabulary/features/fields-and-modifiers/declaration.ts

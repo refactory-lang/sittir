@@ -6,8 +6,12 @@ Try the revised vocabulary without changing a working tree. The [slot audit](../
 | --- | --- |
 | [Field contracts](read/fields.ts) | `Named` permits absence. `Declaration.Named` requires a name. `HasModule`, `HasResult` and `HasGenericTarget` describe different facts. |
 | [Revised interfaces](read/index.ts) | Follow an existing slot with `BoundTo<'property'>`, retain an inherited spelling with `BoundTo<'left', Parent>` or narrow it with a third type argument. The names of the interfaces identify their owners in the vocabulary. |
-| [Owner and binding changes](owners.patch) | Edits to 50 handwritten vocabulary files, the TypeScript binding, two TypeScript test files and the glossary. The patch contains only changes to existing files. It preserves the original feature locations. [Browse the full proposed owner files](https://github.com/refactory-lang/sittir/tree/3983340ed56cd7c2b396df746fd449a64fb53991/packages/types/src/vocabulary). |
+| [Owner and binding changes](owners.patch) | Edits to 51 handwritten vocabulary files, the TypeScript binding, two TypeScript test files and the glossary. The patch contains only changes to existing files. It preserves the original feature locations. [Browse the initial 50 owner edits before the receiver change](https://github.com/refactory-lang/sittir/tree/3983340ed56cd7c2b396df746fd449a64fb53991/packages/types/src/vocabulary). |
 | [Declaration checks](vocabulary-read-fields.test-d.ts) | Verify the module key, the shared field paths, the result annotations, invalid parent keys, invalid widening and grammar-specific shift payloads. |
+
+## Why keep the name slot
+
+A receiver and a lambda have different [name semantics](../../specs/2026-09-13-bindings-and-vocabulary-design.md#when-a-name-has-no-identifier). The proposed receiver drops its physical `name?: never` and retains `name: Name.Receiver` in the declaration. A lambda declares `name: Name.Anonymous`. These unique symbol types are authoring information. The tests keep them distinct and reject a keyword string as a receiver marker. The implementation must compose these declarations before validating inherited slots.
 
 ## Run the check
 
