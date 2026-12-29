@@ -121,36 +121,48 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 
 ### The name of an item
 
-**Planned.** *The spelling `isNamed` is a proposal; the user ruled that this condition has a name of its own (2026-12-29) and hasn't chosen it.* `isNamed` tests the written name of a slot item. It is separate from `eq` and `match`, which test the text of the entire item.
+**Planned.** `isNamed` is the chosen spelling for a test of a slot item's written name. `eq` and `match` continue to compare the whole getter item. The name test is available on the same slot in grammar and portable selections. It makes no change to the item, its getter or its edit route.
 
-| test | holds when |
+| Test | Holds when |
 | --- | --- |
 | `n.slot.isNamed('f')` | Some item has the name `f`. |
 | `n.slot.isNamed(/^get/)` | Some item has a name that matches the [pattern](#patterns). |
 | `n.slot.at(i).isNamed('f')` | The item at that place has the name `f`. This also takes a pattern. |
 
-The item's kind determines its name. The spelling of the slot and the path used to select its owner make no difference. An identifier in a type slot follows the same rule as one in a call. An item with an unrelated slot called `name` gets no name from that alone.
+The [handwritten vocabulary](2026-09-13-bindings-and-vocabulary-design.md#written-names-and-other-slot-roles) owns the answer. A simple identifier supplies its spelling. For any other item the active form's `NameFrom<S>` says which single child to follow. Stop at an eligible identifier. A missing source or an unnamed child gives no name. The [complete set of uses](2026-09-13-bindings-and-vocabulary-design.md#where-namefrom-applies) includes the inherited declaration cases and the forms that stop inheritance. The selector, the slot holding the item and project resolution have no say in this test.
 
-| Item | Name | Example |
+For a Python call `o.f(2)`, `callee()` gives `o.f`. These examples use today's recorded-condition verb `where` until it moves to `filter`. The last line needs the planned name test.
+
+```ts
+const calls = root.$query().$descendants.ofType(py.kinds.Call)
+calls.where(c => c.callee.eq('o.f'))    // matches today
+calls.where(c => c.callee.match(/^f$/)) // misses today
+calls.where(c => c.callee.isNamed('f')) // planned, matches the call
+```
+
+**Invocations have targets.** Neither an ordinary call nor a macro invocation takes its own name from its callee. This replaces the earlier macro exception in expression, pattern and type positions. A macro definition still has its declared name. The following planned conditions use Rust's existing grammar slots.
+
+```ts
+const nodes = root.$query().$descendants
+const calls = nodes.ofType(rs.kinds.CallExpression)
+const macros = nodes.ofType(rs.kinds.MacroInvocation)
+calls.where(c => c.function.isNamed('f'))
+macros.where(m => m.callee.isNamed('f'))
+```
+
+| Rust input | Calls selected | Macro invocations selected |
 | --- | --- | --- |
-| Identifier | Its text as written | The callee of `f(1)` has name `f`. |
-| Qualified identifier | The name of its `name` item | `a::f` gives `f`. `f::g` gives `g`. |
-| Member expression | The identifier in `property`, including an explicitly applied generic name where the kind allows one | Both `o.f` and `get().f` give `f`. Neither a numeric field nor a computed key gives a name. |
-| Function or type with explicit type arguments | The name of the item to which the arguments apply | Both `f::<T>` and `a::f::<T>` give `f`. A subscript alone does not establish type arguments. |
-| Macro definition | Its declared `name` | The definition in `macro_rules! f { () => {} }` has name `f`. |
-| Macro invocation in an expression, pattern or type | The name of its `callee` | `f!()` and `crate::f!(g)` have name `f`. The qualifier, `!` and tokens inside the delimiters contribute nothing. |
-| Keyword | None | `super` supplies no name, even when its portable path is `identifier`. |
-| Ordinary call, subscript, literal, function expression or other unnamed item | None | The outer callee in `f(8)(9)` and the callee in `o["f"](4)` have no name. |
+| `f()()` | Inner `f()` only | None |
+| `f!()()` | None | Inner `f!()` only |
+| `super::f!(g)` | None | `super::f!(g)` |
+| `f::g!(f)` | None | None |
+| `a::f::<T>()` | `a::f::<T>()` | None |
 
-In Python the getter `callee()` of `o.f(2)` gives the member expression `o.f`. Today, `calls.where(c => c.callee.eq('o.f'))` finds that call. Neither `c.callee.eq('f')` nor `c.callee.match(/^f$/)` does. With `isNamed`, `calls.where(c => c.callee.isNamed('f'))` finds it. For Rust's `CallExpression` the corresponding condition is `c.function.isNamed('f')`. The result is still the call, in its original place.
+The walk visits the inner invocation independently. No name test searches arguments, type arguments, qualifiers, token groups or expansions. The final identifier in `super::f` is eligible even though `super` is a keyword. A keyword alone gives no name. A raw identifier such as `r#type` keeps its spelling.
 
-A text compares with the entire name. A pattern tests that same name. The condition fails on an unnamed item, an empty slot or a place past either end. `not()` reverses the finished test. On a list, `isNamed('f').not()` means that no item has that name. If none of the kinds the slot can hold can supply a name, the condition is refused even under negation.
+A string tests the whole name. A pattern tests that same spelling. An empty slot, a hole, an unnamed item or a place past either end fails the positive test. Index before testing names. On a list `isNamed('f').not()` means that no item has that name. If none of the kinds the slot can hold can supply a name, refuse the condition even under negation.
 
 The existing rules for which slots a condition can mention still apply. Today a `where` over several kinds requires a shared slot. Only with narrowing by the condition can a slot on some of those kinds be used and the positive test fail on the other kinds. Today an inner test in `some` skips an item without the slot it reads, even under an inner `not()`. That case differs from a present slot whose item has no name. Changing the former depends on the same narrowing work.
-
-An invocation takes the macro name written in the source. It says nothing about the expansion or the name of a generated value. When a slot holds a macro invocation, the test on that item follows its callee. When selecting the invocation itself, the planned Rust condition `m.callee.isNamed('f')` tests the same identifier. For `make!()()`, the outer call's `function` item is the invocation `make!()`, so `c.function.isNamed('make')` holds. The outer call itself remains unnamed. No test searches a token group for an identifier.
-
-A keyword used as a qualifier does not disqualify the final identifier. For example, `super::f!()` has name `f`. A raw identifier such as Rust's `r#type` keeps its spelling. The distinction follows the grammar kind at the name, so a word used as an identifier remains eligible even if it is a keyword elsewhere.
 
 ### Keywords, and slots a form doesn't have
 
@@ -302,7 +314,7 @@ Rust tests conditions for code that was read. The portable guards test the same 
 
 On a native walk Rust tests the portable path and its condition together before returning hits. A count returns just the number. The guard, the portable read and the walk agree on which form holds, including the required enclosing node once upward steps are available. The same agreement on built and edited trees depends on queries over those live trees and their incoming paths.
 
-For `isNamed`, both evaluators compare the same written name. Qualification, member access, generic applications and macros contribute only the steps their kinds declare. Both evaluators exclude keywords even when the portable read also claims an identifier. On a slot holding an identifier, a test of that item can use its text through the slot. Testing an item's own text without such a slot depends on whole-text conditions. A kind test alone cannot compare text.
+For `isNamed`, compile the vocabulary's declared sources through the same winning bindings as the portable read. Generate the recorder's alternatives, the JavaScript checks and the Rust plan from that one result. Keep each item's kind, guard and spelling together. Test the original token even if a capture projects only part of it. Reject a keyword by grammar kind even when claimed as an identifier. A compact value needs the same proof. Neither evaluator consults a runtime name table. A slot can supply its identifier's text directly. Testing the current item's own text still needs the whole-text operation.
 
 Where the two still differ, each stated in `query-open-differences.test.ts`:
 

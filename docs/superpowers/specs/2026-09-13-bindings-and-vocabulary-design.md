@@ -730,6 +730,81 @@ The maintainer, 2026-11-21: "The vocabulary should be content based by default",
   - No grammar has a rule for the member kind-set: rust's trait and impl lists reuse the module's `_declaration_statement`, typescript's class body spells its members in place, and python's class body is a block. A grammar gains `_member_declaration` where its layer writes the rule, which is where rust's trait and impl lists are narrowed to what rustc accepts.
   - How a slot's own rule references its kind-set's rule is the rule library's.
 
+#### Written names and other slot roles
+
+**Planned · 2026-12-29.** The handwritten vocabulary says which slot supplies a semantic role. The [query condition](2026-12-25-queries-design.md#the-name-of-an-item) asks for one such role, the written name of an item. It works without a project. The separate [reference target](#declarations-and-reference-bearing-slots) describes what a use could denote. A call can refer to a function while the result of the call has no written name.
+
+Use one compile-time declaration, `From<Role, S>`, where `S` is a single literal portable slot on the declaring interface. Give the name role the spelling `NameFrom<S>`. These are proposed vocabulary types.
+
+```ts
+interface From<Role extends string, S extends string> {}
+type NameFrom<S extends string> = From<'name', S>
+```
+
+The empty interface has no structural effect in TypeScript. The vocabulary reader must resolve its symbol and literal arguments in the heritage clause before type erasure. It cannot discover a role with a structural `extends` test. Check the slot on the composed owner and allow at most one source per role on each form. Different roles may use the same slot. Bindings locate the chosen child in each grammar. They need no new annotation.
+
+An interface lists the trait alongside its existing kind parent. For example, `Expression.Member` adds `NameFrom<'property'>`. A pathless `Declaration.Named` owns one required `name` and extends `NameFrom<'name'>`. Keep its concrete owner's path parameter and slot domain so a function and a method can restrict their names differently. A form with an optional name may use `NameFrom<'name'>` directly without promising a required slot. The trait declares how to read an existing slot. It adds no path, getter, stored field, grammar claim or builder input.
+
+**Which slot supplies a written name?** Start at the actual item, after selecting its most specific form. A simple identifier supplies its original spelling directly. A compound follows exactly its declared source and applies the same rule to that child. Stop at the first eligible identifier or fail if a step is absent or unnamed. An identifier is itself a name, so the identifier family stays outside `Declaration.Named`. Neither sharing a path prefix nor having a field called `name` selects a source.
+
+##### Where NameFrom applies
+
+These are the initial declarations to put on the owning interfaces. The compiler reads those declarations once. The examples specify expected answers for tests. Evaluators maintain no parallel list of kinds.
+
+| Vocabulary owner | Source | Consequence |
+| --- | --- | --- |
+| Simple identifier (today's leaf `identifier`) | Intrinsic, no trait | Compare the token as written, including `r#type`. The grammar must establish an identifier even for a compact string. Keywords, receivers and literals do not qualify. |
+| `Identifier.Qualified` and its dotted, nested, scoped and path spellings | `NameFrom<'segment'>` | In `a::b::c`, `qualifier` holds `a::b` and `segment` holds `c`. Ignore the qualifier even when it is a keyword. |
+| `Expression.Member` (also attribute, field and property spellings) | `NameFrom<'property'>` | `get().f` gives `f`. Neither `o.0` nor a computed key supplies an identifier. |
+| `Expression.MemberReference` | `NameFrom<'method'>` | Java `C::f` gives `f`. The keyword in `C::new` supplies none. |
+| `Expression.Instantiation` | `NameFrom<'function'>` | `a::f::<T>` gives `f` through the qualified target. |
+| `Type.Expression.Instantiation`, its `Turbofish` refinement and `Pattern.Expression.Instantiation` | `NameFrom<'type'>` | `Ns.Box<T>` gives `Box`. Follow the applied type, never an argument. `Turbofish` restates the slot and repeats the trait. |
+| `Type.Element.Attributed` | `NameFrom<'type'>` | Java `Outer.@A Inner` gives `Inner` through the annotated segment. Never inspect the attributes. |
+| `Declaration.Named` and the single-name forms below | `NameFrom<'name'>` | A declaration supplies its own identifier. `type C = Box<T>` declares `C`. The type on the right separately gives `Box`. |
+
+**Qualified identifiers.** For the portable vocabulary, `segment` replaces `Identifier.Qualified.name` and supersedes the earlier choice of `qualifier` and `name` for that pair in [the slot census](../plans/2026-12-03-vocabulary-compiler-names.md#d-a-slots-name-says-its-role-the-user-2026-12-10). Reserve `name` for declared identity when authoring these interfaces. Keep `qualifier` optional and preserve the existing domain and grammar overrides for the last component, including generic and attributed segments. A one-component dotted identifier still has a segment. The portable slot change leaves the grammar getters intact. Until that migration the trait names the existing portable slot `name`. Change the trait and the portable slot together, with no fallback between spellings. This does not require splitting the leaf into a new `identifier.simple` path.
+
+**Single-name declarations.** Read the names relative to the namespace in the first column. The 45 entries include optional and restated sources. The right column marks direct use on the eligible arm only. A refinement inherits the source while it retains the slot. Removing, disabling or restating that slot ends inheritance. A refinement can declare the source again. For instance, `Type.Expression.Instantiation.Nullable` gives `type` a different meaning and omits the trait. In Python’s `Optional[T]` that slot holds the wrapped `T`. The wrapper supplies no name. Only a proven identifier arm participates. An absent name, a literal key, a computed declaration, a pattern or a grouped list cannot supply one by accident.
+
+| Namespace | Required identity via `Declaration.Named` | Optional or form-dependent `NameFrom<'name'>` |
+| --- | --- | --- |
+| `Declaration` | `Function`, `Function.Signature`, `Macro` | `Constant`, `Variable`, `Parameter`, `Module`, `TypeParameter` |
+| `Declaration.Type` | `Class`, `Definition`, `Enum`, `Interface`, `Interface.Trait`, `Struct`, `TypeAlias.Associated`, `Union` | `TypeAlias` |
+| `Declaration.Member` | `Accessor.Getter`, `Accessor.Setter`, `EnumMember`, `EnumMember.Struct`, `EnumMember.Tuple`, `Field.Signature`, `Property` | `Constructor` where a name is written, `Field` |
+| `Declaration.Member` (methods) | `Method`, `Method.Class`, `Method.Static`, `Method.Special`, `Method.Signature`, `Method.Signature.Abstract` | — |
+| `Declaration` (further refinements) | `Module.External`, `TypeParameter.Parameters`, `TypeParameter.Value`, `TypeParameter.Variadic` | — |
+| `Declaration.Import` | `Alias`, `Specifier` | `Clause` for its explicit default binding, `Namespace`, `Package` for an explicit name |
+| `Declaration.Export` | `Namespace`, `Specifier` | — |
+| Other namespaces | `Pattern.Declaration.Variable`, `Type.Declaration.TypeParameter` | — |
+
+- Inherit without a second declaration on `Macro.{Brace,Bracket,Paren}`, `Type.Class.Record`, `Type.Interface.Annotation`, `Type.Struct.{Tuple,Unit}`, `Module.{Foreign,Global}` and the constant and variadic parameter forms. `Variable.Constant`, `Variable.Reassignable` and its `FunctionScoped` child inherit, as does `Pattern.Declaration.Variable.Constant`. All retain the parent’s feature and presence constraints. A grouped declaration with only `names` or `declarators` has no singular name. Its individual items remain queryable.
+- Within `Declaration.Member`, the getter and setter `Signature` and `Signature.Abstract`, `Constructor.{Compact,Signature}`, `Field.{Definite,Optional}`, `Method.Signature.Static` and `Property.{Definite,Signature,Signature.Abstract}` inherit the source. `Method.Special` supplies the original spelling, for example `__init__`, even when a capture also exposes the stem.
+- In `import { B as C } from "m"` the specifier supplies `C`. In `export { B as C }` the exported identity is also `C`. The referenced `export` or `local` remains `B`. Never infer a missing binding from a module, path or wildcard. A blank import supplies no declared identity. A default binding on an import clause never searches its specifiers.
+- With no source the item is unnamed. This includes ordinary and macro invocations in all positions, construction, subscripts, casts, function and class expressions, nullable wrappers, receiver parameters and `Declaration.Variable.Pattern`. Resolve aliases to their underlying form first. In particular, `Declaration.Member.Macro` aliases a macro invocation. A macro definition uses `name`, while an invocation has a separately testable `callee`.
+**Coverage check.** In the [compiled vocabulary snapshot](https://github.com/refactory-lang/sittir/actions/runs/52430358626) 74 distinct interfaces directly declare or restate `name`, counting the owning declarations once and excluding generated augmentations. The 45 entries above and `Identifier.Qualified` account for 46. The remaining 28 deliberately supply no name in this design.
+
+| Excluded interfaces | Reason |
+| --- | --- |
+| `Declaration.Member.Signature.Index`, `Clause.Catch`, `Statement.Switch.Type`, `Statement.Export`, `Element.Struct.Field`, `Pattern.Expression.Assignment`, `Type.Element.Tuple.Member` and `Type.Element.Tuple.Member.Optional` | A parameter, binding, label or key inside the construct does not identify the enclosing construct. |
+| `Declaration.Variable.Pattern`, `Declaration.Parameter.Receiver`, `Expression.Class`, `Expression.Function` | Keep patterns structural, respect the blocked receiver slot and leave expression values unnamed even if they contain a local binding. |
+| `Identifier.Label`, `Identifier.Lifetime`, `Declaration.TypeParameter.Lifetime` | Leave label and lifetime syntax to their own features. |
+| All 13 `Macro.Identifier.Metavariable` forms declaring `name` | Macro pattern syntax cannot supply an ordinary identifier by searching its tokens. |
+
+##### Other uses of the same declaration
+
+**Design candidates.** Only the name role is required for the first query change. A role chooses one slot on one active form. Its consumer decides what to do with that slot. Following successive sources to an identifier is specific to written names. Other roles can return the immediate syntax intact. These candidates introduce no query methods. Prefer a role when different slots answer exactly the same question and one slot on each form suffices.
+
+| Question | Candidate portable sources | Boundary |
+| --- | --- | --- |
+| What received explicit type arguments? | `From<'genericTarget', 'function'>` on expression instantiation and `From<'genericTarget', 'type'>` on type and pattern instantiation | `a::f::<T>` yields the whole `a::f`. If adopted, a shared instantiation interface can take the slot once and supply both roles. Exclude nullable wrappers, ordinary calls and subscripts. |
+| What module was written? | `From<'moduleSource', 'module'>` on imports, from-imports and re-exports with a module, `From<'moduleSource', 'source'>` on `Type.Expression.Call.Import` | Preserve a string, relative module or expression as written. Keep the qualifier, imported binding and resolved file separate. |
+| What single result annotation was written? | `From<'resultAnnotation', 'returnType'>` on functions, methods and call signatures, `From<'resultAnnotation', 'type'>` on a getter | An omitted annotation stays absent. Do not infer a type from the body, collapse Go's `results` list or follow a cast. |
+| Which operands form a binary expression? | Left and right roles could use `left` and `right` on ordinary binaries and `operand` and `count` on shifts | Read each side independently and preserve the shift count's specific meaning. Exclude comparison chains and assignment targets. |
+
+Start with the generic target when a second role is needed. A single feature interface parameterized by `S` could extend both `From<'genericTarget', S>` and `NameFrom<S>`. This would preserve the different outcomes for `a::f::<T>` without renaming `function` or `type` to `target`.
+
+Prefer a shared interface when the role already has a common slot, as with callable `parameters`, access `object` or declaration `type`. A single source cannot choose between `local`, `export` and `name` by context, expand grouped names or destructuring, or count arguments through different wrappers. Keep those questions separate. This facility has no arbitrary callbacks, path strings, fallback lists or language-specific semantics.
+
 #### Declarations and reference-bearing slots
 
 **Project amendment · 2026-12-23.** The vocabulary owns the possible sites and the rules for binding them. A path and its holding slots specify candidate names, namespaces, scope, visibility and repetition rules. Follow roles through transparent wrappers and qualified names. The [resolver](2026-12-25-projects-design.md#the-facts) decides which sites actually declare and refer in a given project.
