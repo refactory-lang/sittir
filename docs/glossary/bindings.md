@@ -2499,11 +2499,11 @@ The paths of the kind's other read entries this one refines: where both hold, th
 
 ### `packages/codegen/src/bindings/plan-holds.ts::holds`
 
-The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when its subject reads any text: a child sits in the slot. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
+The JavaScript evaluation of a plan over what its `PlanSubjects` read: the texts, the node types for an `is` leaf, and the child subjects for a `child` step. A presence leaf (`present`) holds when the slot holds any item, by the caller's `count`, or by its texts for a caller that counts none. An absence leaf (`absent`) holds when a reached node has the slot and the slot holds nothing, so on a node without the slot both fail. A `child` step takes the nodes and units its slot holds, narrows them by its anchor (`anchoredValues`), and holds when its condition holds on one of them, evaluated with that child as the node. A hole of a list keeps its place among them, and no condition holds on it; an anchor skips it, as tree-sitter's names a node. It is the oracle the native evaluator is tested against. The classifier runs a portable read test's plans, whose subject may be the node itself, through it; the reader codegen generates for a grammar evaluates the same plans in its own code.
 
 ### `packages/codegen/src/bindings/plan-holds.ts::PlanSubjects`
 
-What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the values a slot holds, nodes and units. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
+What a caller of `holds` reads for a node: the texts a subject holds, the node types (`$type`) it holds, and the subjects of the values a slot holds, nodes and units, `undefined` for a hole of a list. A caller that reads no types or no children leaves them out, and an `is` leaf or a `child` step is refused there (`NO_TYPES`, `NO_CHILDREN`).
 
 ### `packages/codegen/src/bindings/plan-holds.ts::NO_TYPES`
 
@@ -2539,7 +2539,7 @@ A slot's values as a text comparison at a place reads them (`ItemPlace`): the on
 
 ### `packages/codegen/src/bindings/read-entries.ts::planSubjects`
 
-The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read; the delimiter flags are the reached items' own.
+The `PlanSubjects` of reached items, read through `PlanItems`: a subject reads the items themselves (`self`) or the items of the slot it numbers on each reached node, and from those their texts, their node types, the subjects of each node or unit a `child` step reaches, and how many there are, over the reached nodes that have the slot; a `child` step does not reach the part of a token (`PlanItems.isChild`), which `eq`, `match` and `present` read, and a hole of a list (`null`) counts as an item and keeps its place, with no text, no type and no subject; the delimiter flags are the reached items' own.
 
 ### `packages/codegen/src/bindings/read-entries.ts::conditionHolds`
 
