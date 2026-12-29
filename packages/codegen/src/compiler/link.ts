@@ -393,7 +393,7 @@ function withoutReferences(raw: RawGrammar, zeroWidth: ReadonlySet<string>, sent
 		if (kept.length === members.length && kept.every((member, i) => member === members[i])) return rule;
 		if (kept.length === 0) return undefined;
 		const pruning = { ...rule, members: kept } as Rule<'evaluate'>;
-		const lostAnEmptyArm = rule.type === CHOICE && members.some((member) => (member.type === OPTIONAL || member.type === REPEAT) && pruned(member) === undefined);
+		const lostAnEmptyArm = rule.type === CHOICE && members.some((member) => pruned(member) === undefined && !needsSentinel(member, sentinels));
 		return lostAnEmptyArm ? ({ type: OPTIONAL, content: pruning } as Rule<'evaluate'>) : pruning;
 	};
 	const rules = Object.fromEntries(

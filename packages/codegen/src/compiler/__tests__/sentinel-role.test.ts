@@ -64,4 +64,18 @@ describe('the zero-width externals: a sentinel the scanner never emits, and a lo
 		expect(linked).not.toContain('"+"');
 		expect(linked).toContain('"OPTIONAL"');
 	}, 60_000);
+
+	it('keeps the empty match of a choice arm that is a lookahead alone, which the scanner emits over no text, and none for a sentinel arm, which no parse takes', async () => {
+		const groupWith = async (role: string): Promise<string> => {
+			const raw = await evaluateTempGrammar(
+				{ extras: '/\\s/', externals: '$._mark', rules: "source: ($) => repeat(choice($.word, $.group)), group: ($) => seq('(', $.word, ')')" },
+				`externals: ($, previous) => { role($._mark, '${role}'); return previous; }, rules: { group: ($) => seq('(', choice($._mark, $.word), ')') }`
+			);
+			return JSON.stringify(diagnosePredicted(raw).linked.rules['group']);
+		};
+		const [ahead, never] = [await groupWith('lookahead'), await groupWith('sentinel')];
+
+		expect([ahead.includes('_mark'), ahead.includes('"OPTIONAL"')]).toEqual([false, true]);
+		expect([never.includes('_mark'), never.includes('"OPTIONAL"')]).toEqual([false, false]);
+	}, 60_000);
 });
