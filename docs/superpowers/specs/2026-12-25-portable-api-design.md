@@ -63,7 +63,7 @@ The same `getter({ … })` on a typescript engine writes `get x() {⏎  return 1
 		  statements: [{ $path: 'statement.return', expression: { $path: 'literal.number.integer', $value: 1 } }] }] }] }
 ```
 
-**The whole file, at once, as plain data.** Every slot is materialized by the time the read returns. The [planned inherited and projected fields](#reading-an-inherited-slot) can forward to data already present on the structure.
+**The whole file, at once, as plain data.** Every slot is materialized by the time the read returns. [Inherited spellings and projected fields](#reading-an-inherited-slot) are available to query conditions only. A structure has no forwarding getters, proxies or hidden alias state.
 
 - **Every root reads as `file`,** whatever its grammar calls it. A grammar whose root has no such path isn't generated.
 - **What the vocabulary can't express stays in its slot as the node itself:** a kind no path claims, a node a syntax error sits on, a modifier no form builds. A build passes it through. In python's `x = = 1` the `1` stays a node. So does whatever holds a token that the parser only made up, such as a missing `)`: it is never read as if it stood there (the user, 2026-11-08).
@@ -116,24 +116,21 @@ An `else` that holds one `if` is written as the language writes it, `else if (d)
 
 ### Reading an inherited slot
 
-**Staged in the vocabulary proposal.** The parent form of a [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot on a portable read. For `x << n`, the complete data still has three keys.
+**Staged in the vocabulary proposal.** The parent form of a [`BoundTo` declaration](2026-09-13-bindings-and-vocabulary-design.md#inherited-slots-with-boundto) allows two names for one slot in a portable condition. For `x << n`, the complete data still has three keys.
 
 ```json
 {"$path":"expression.binary.shift.left","operand":"x","count":"n"}
 ```
 
-On that read, `shift.left === shift.operand` and `shift.right === shift.count`. This is identity even when the item is an object. An absent optional slot gives `undefined` through either spelling. A missing slot on a form has no alias. Physical slot presence is checked on the canonical member.
+For the condition parameter `s`, `s.left.eq('x')` and `s.operand.eq('x')` address the same occurrence. The same holds for `s.right.eq('n')` and `s.count.eq('n')`. Resolve the names when compiling the condition for the selected owner. Their presence, narrowed type and comparison must agree.
 
-- Only `operand` and `count` are data slots. On portable structures returned by parsing or projection, provide `left` and `right` as read-only, non-enumerable forwarding properties. Both see the current value. This is a narrow exception to the plain-data rule in §2. It needs no deferred tree reads, proxy, second storage location or live engine. Projecting equivalent parsed and built nodes must give the same result.
-- Enumerate only canonical slots for child walks, comparison, JSON and edits. `Object.keys` and a spread omit forwarding properties. A spread is shallow. Nested reads can still carry their own getters. A JSON round trip drops them all. A new projection restores them.
-- Accept the original read as input. For each forwarding key inspect its **own property descriptor** without invoking it. Ignore only the original non-enumerable, getter-only descriptor issued for that object and key. For example, a private weak map can associate reads with their installed getters. Reject caller data or accessors even when non-enumerable, equal to the canonical value or copied from a genuine read. Reject alias keys in edits, including an edit containing both spellings. Use the canonical route when navigating through a read alias.
-- Derive `BuildInput<G, P>` from canonical members before adding read fields, excluding the old blockers for forwarded keys. A read remains assignable. TypeScript cannot express enumerability and can retain a missing getter in the inferred type of a spread. Give copies a canonical input annotation at the boundary, for example `const data: V.BuildInput<G, 'expression.binary.shift.left'> = { ...shift }` for a compatible grammar map `G`. Validate decoded JSON as canonical data. Re-project to access aliases. Preserve the source's presence and narrowed value type on each spelling.
+Only `operand` and `count` are data keys. This holds for parsed and built projections, copies, spreads, nested structures and JSON. Both builds and edits use the canonical keys. A supplied `left` or `right` on a shift is invalid. A walk visits each physical child once. No per-object alias install, descriptor check or re-projection is needed. This decision supersedes the proposed forwarding getters (user, 2026-12-29).
 
 ### Reading a projected field
 
-**Proposed declarations.** The [revised vocabulary](../probes/2026-12-29-portable-vocabulary/README.md) contains the handwritten contracts. The fields in `read/fields.ts` and their applications in `read/index.ts` describe which fields a portable read will expose. The owner or its eligible path refinement explicitly extends the shared interface. These interfaces add no kind or child. The `BoundTo` declarations for projected fields, including `HasResult.result` and `HasGenericTarget.genericTarget`, are separate from the physical inputs. Portable read generation and query recording still need to consume them.
+**Proposed declarations.** The [revised vocabulary](../probes/2026-12-29-portable-vocabulary/README.md) contains the handwritten contracts. The fields in `read/fields.ts` and their applications in `read/index.ts` describe which fields a portable condition can use. The owner or its eligible path refinement explicitly extends the shared interface. These interfaces add no kind or child. The `BoundTo` declarations for projected fields, including `HasResult.result` and `HasGenericTarget.genericTarget`, are separate from the physical inputs. The recorder and both evaluators still need implementation.
 
-The [one-argument binding](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields) adds a read-only field. Follow its path from the owner to one canonical location. For an unchanged terminal return the identical value, including object identity. For a partial capture the binding also specifies how to recover the written value. For a wrapper it selects the relevant child. These rules apply equally to direct and nested reads. Use the same forwarding and validation rules as for an inherited spelling.
+The [one-argument binding](2026-09-13-bindings-and-vocabulary-design.md#shared-interfaces-and-projected-fields) declares a condition field. Follow its path from the owner to one canonical location. Test the value at that occurrence. For a partial capture the binding also specifies how to recover the written value. For a wrapper it selects the relevant child. These rules apply equally to top-level and nested conditions.
 
 For Rust `let g = a::f::<T>`, the following is the relevant part of the proposed portable **data** after migrating the last component of a qualified identifier to `segment`.
 
@@ -145,11 +142,11 @@ For Rust `let g = a::f::<T>`, the following is the relevant part of the proposed
 }
 ```
 
-On a projected read of this value called `app`, the following hold when the [example contracts](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) are enabled.
+In the following table `app`, `member` and the other variables are **condition parameters**. The [example contracts](2026-09-13-bindings-and-vocabulary-design.md#other-shared-interfaces) give these meanings to tests on the fields.
 
-| Read | Binding | Result |
+| Condition field | Binding | Comparison value |
 | --- | --- | --- |
-| `app.genericTarget` | `BoundTo<'function'>` | The very same object as `app.function` |
+| `app.genericTarget` | `BoundTo<'function'>` | The complete `function` occurrence |
 | `app.name` | `BoundTo<'function.name'>` | `"f"`, the identifier supplied by the target |
 | `app.function.name` | `BoundTo<'segment.name'>` on the general qualified form | `"f"`, here the simple `segment` itself |
 | `member.name` on `o.f` | `BoundTo<'property'>` | The same `"f"` as `member.property` |
@@ -164,7 +161,7 @@ On a projected read of this value called `app`, the following hold when the [exa
 
 **Canonical module.** The live portable type import still uses `source`. The proposed vocabulary declares `Type.Expression.Call.Import.module` and the TypeScript binding captures the grammar's `source` as `@module`. For `type T = import("m").Foo`, a regenerated portable read uses `typeImport.module` as ordinary data in enumeration, JSON, builder input and editing. Migrate portable inputs from `source` to `module`. There is no forwarding alias. `qualifier` remains `Foo`. The root path `file` and the result of resolving a module are independent of this field.
 
-A compact identifier stays a string. A terminal step returns the identifier itself. The winning binding proves the identifier role before compaction. Never infer the role from a string. A missing step gives `undefined`.
+A compact identifier stays a string. The winning binding selects `identifier.simple` and its `$value` before compaction. Never infer the role from a string. A missing step fails a positive condition.
 
 **Declared keys.** `declaration.function` and the ordinary `declaration.member.method` need no `.named` suffix. The former inherits the contract directly and the latter has an unmarked default. A portable `name` remains the physical identifier, literal or expression in its original representation. For `"f"() {}` the method path ends in `.literal.string` and `name` holds the string literal. For `["f"]() {}` it ends in `.computed.literal` with the same child shape. Both [name comparisons](2026-12-25-queries-design.md#declared-member-keys) see `f`. A literal number retains its numeric `$value`. The physical child and path preserve the distinction between `0`, `"0"` and `[0]`.
 
@@ -172,7 +169,7 @@ Rebuild from the selected form and that one child. With the ordinary method buil
 
 **After edits or parser disposal.** Compute a partial spelling from the current canonical data using the binding's template. For Python `o.__f`, changing the property to `g` gives `__g`. Removing `privateName` gives `g`. Never cache an obsolete token, retain the parser or hard-code a Python rule in the recorder. A physical private method `name` remains the enumerable stem. Do not install a second getter over it. Its shared identifier test uses the full written spelling. A special method stores `__len__` in full. The winning `__init__` constructor has no identifier. A form-changing edit must reclassify the occurrence before the next projection.
 
-The portable type helpers must separate the canonical members used by `FormsRead` and the input mappings from the validated fields added to the public `Structure` and `Read`. Apply this throughout nested structures. An existing physical `name` (for example a function declaration's) stays enumerable and buildable. A derived `name` is never an independent input or edit location. An existing unrelated field such as a function expression's local `name` remains physical. It does not implement `Named`. [Portable conditions](2026-12-25-queries-design.md#the-name-of-an-item) use the same declarations without constructing these objects.
+`FormsRead`, `Structure`, `Read` and input mappings describe canonical members only. Keep physical fields even when they do not implement a role, such as a function expression's local `name`. Derive the [portable condition](2026-12-25-queries-design.md#the-name-of-an-item) type separately and resolve its fields before evaluation.
 
 ## 4. What a build takes
 
@@ -242,7 +239,7 @@ typescript.build.declaration.function(one);   // function one() {⏎  return 1;�
 
 A language's package exports its map under its name (the user, 2026-12-26), for lines such as `V.BuildInput<PythonMap, 'clause.catch'>`: `import type { PythonMap } from '@sittir/python'`.
 
-- **A read type and an input type.** Only the read type is written. The input type is derived from its canonical slots, so everything that can be read can be built. Inherited read aliases share the value type of the specialized slot and introduce no extra input.
+- **A read type and an input type.** Only the read type is written. The input type is derived from its canonical slots, so everything that can be read can be built. An inherited condition spelling introduces no data key or extra input.
 - **A map may narrow, never widen, and never take away.** One that is wider than the vocabulary doesn't compile. What a language lacks is a feature it doesn't have, and the error names that feature.
 - **Features are the unit.** A language that has a feature has all of it. Where a language would have only a part, the feature is split. Features extend each other without limit, and a feature that only combines others is a *composition*, such as c-like or object-oriented. There is no language that has everything.
 - **What one language has alone** is a feature of its own area, written by hand in the vocabulary (`PythonStatements`). When a second language needs it, it becomes a shared one.

@@ -7,7 +7,7 @@ type Check<T extends true> = T;
 type Same<A, B> = [A, B] extends [B, A] ? true : false;
 type Core = V.Contract<{}>;
 type TypeImport = V.Type.Expression.Call.Import<Core>;
-type Member = Read.Expression.Member.Named<Core>;
+type Member = Read.Expression.Member.Default<Core>;
 type App = Read.Expression.Instantiation<Core>;
 type FunctionResult = Read.Declaration.Function<Core>['result'];
 type GetterResult = Read.Declaration.Member.Accessor.Getter<Core>['result'];
@@ -60,20 +60,35 @@ export const receiverText: ReceiverName = 'this';
 type Binary = V.Expression.Binary<ShiftMap, 'expression.binary.shift.left'>;
 export type DirectLeft = Check<Same<BoundTo<'left', Binary>, 'x'>>;
 export type DirectRight = Check<Same<BoundTo<'right', Binary>, 'n'>>;
-type ReadShift = Omit<Shift, 'left' | 'right'> & Pick<Binary, 'left' | 'right'>;
-export type LeftRead = Check<Same<ReadShift['left'], ReadShift['operand']>>;
-export type RightRead = Check<Same<ReadShift['right'], ReadShift['count']>>;
+type ConditionShift = Omit<Shift, 'left' | 'right'> & Pick<Binary, 'left' | 'right'>;
+export type LeftRead = Check<Same<ConditionShift['left'], ConditionShift['operand']>>;
+export type RightRead = Check<Same<ConditionShift['right'], ConditionShift['count']>>;
 export type Isolated = Check<Same<V.Expression.Binary<ShiftMap>['left'], 'other' | undefined>>;
 type ShiftInput = V.BuildInput<ShiftMap, 'expression.binary.shift.left'>;
 export type NoInheritedInput = Check<Same<ShiftInput['left' | 'right'], undefined>>;
-type CanonicalInput = Omit<ShiftInput, 'left' | 'right'>;
-export type Reusable = Check<ReadShift extends CanonicalInput ? true : false>;
+export type Reusable = Check<Shift extends ShiftInput ? true : false>;
 // @ts-expect-error the original blocker cannot take a value
 export const aliasOnly: ShiftInput = { $path: 'expression.binary.shift.left', left: 'x' };
 type Qualified = V.BuildInput<Core, 'identifier.qualified'>;
 export type PhysicalSegment = Check<'segment' extends keyof Qualified ? true : false>;
 export type NoNameInput = Check<'name' extends keyof Qualified ? false : true>;
 export type LastSegment = Check<Same<Read.Identifier.Qualified<Core>['name'], BoundTo<'segment.name'> | undefined>>;
+
+export type IdentifierFamily = Check<Same<keyof Read.Identifier, '$path'>>;
+export type NoHeadRole = Check<Same<SuppliesName<Read.Identifier>, false>>;
+export type NoValueOnQualified = Check<'$value' extends keyof Read.Identifier.Qualified<Core> ? false : true>;
+export type SimpleName = Check<Same<Read.Identifier.Simple['name'], BoundTo<'$value'>>>;
+export type SimpleText = Check<Same<Read.Identifier.Simple['$value'], string>>;
+export type SimpleRole = Check<SuppliesName<Read.Identifier.Simple>>;
+export type QualifiedRole = Check<SuppliesName<Read.Identifier.Qualified<Core>>>;
+export type NoLabelRole = Check<Same<SuppliesName<Read.Identifier<'identifier.label'>>, false>>;
+export type NoLifetimeRole = Check<Same<SuppliesName<Read.Identifier<'identifier.lifetime'>>, false>>;
+export type OrdinaryMember = Check<Same<Member['$path'], 'expression.member'>>;
+export type OrdinaryReference = Check<
+	Same<Read.Expression.MemberReference.Default<Core>['$path'], 'expression.member_reference'>
+>;
+export type NoTupleRole = Check<Same<SuppliesName<Read.Expression.Member.Indexed<Core>>, false>>;
+export type NoConstructorRole = Check<Same<SuppliesName<Read.Expression.MemberReference.Constructor<Core>>, false>>;
 
 type Method = V.Declaration.Member.Method<Core>;
 type Form<K extends string, T> = RefinedBy<Method, { readonly $path: K } & T>;
@@ -111,7 +126,7 @@ export type NonParticipants = Check<
 >;
 
 export type NamedMember = Check<SuppliesName<Member>>;
-export type NamedReference = Check<SuppliesName<Read.Expression.MemberReference.Named<Core>>>;
+export type NamedReference = Check<SuppliesName<Read.Expression.MemberReference.Default<Core>>>;
 export type ActualDeclaration = Check<SuppliesName<V.Declaration.Function<Core>>>;
 export type NoStructuralOptIn = Check<Same<SuppliesName<{ readonly name: 'f' }>, false>>;
 
@@ -139,4 +154,4 @@ export type LocalCycle = Check<Resolves<{ name: BoundTo<'alias'>; alias: BoundTo
 // @ts-expect-error a number key cannot be backed by a string literal
 export type WrongKeyKind = NameForm.Literal.Number<TextKey>;
 // @ts-expect-error an identifier expression in brackets requires evaluation
-export type UnresolvedKey = NameForm.Computed.Literal<{ readonly $path: 'identifier'; readonly $value: 'f' }>;
+export type UnresolvedKey = NameForm.Computed.Literal<{ readonly $path: 'identifier.simple'; readonly $value: 'f' }>;

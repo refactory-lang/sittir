@@ -49,58 +49,24 @@ function inheritedKeys(file) {
 	for (const direction of ['left', 'right', 'right_unsigned']) {
 		const links = paths['expression.binary.shift.' + direction];
 		assert.deepEqual({ ...links }, { left: 'operand', right: 'count' });
-		checkForwarding(links);
+		checkConditions(links);
 	}
 	return "import '../map.ts';\ndeclare module '../map.ts' { interface InheritedSlots " + JSON.stringify(paths) + ' }\n';
 }
 
-function checkForwarding(links) {
-	const issued = new WeakMap();
-	function project(input) {
-		const read = { ...input };
-		const getters = new Map();
-		for (const [alias, key] of Object.entries(links)) {
-			const get = () => read[key];
-			Object.defineProperty(read, alias, { get });
-			getters.set(alias, get);
-		}
-		issued.set(read, getters);
-		return read;
+function checkConditions(links) {
+	const data = { operand: { text: 'x' }, count: 'n' };
+	const key = (name) => (Object.hasOwn(links, name) ? links[name] : name);
+	for (const form of [data, { ...data }, JSON.parse(JSON.stringify(data))]) {
+		assert.deepEqual(Object.getOwnPropertyNames(form), ['operand', 'count']);
+		assert.equal(form[key('left')], form.operand);
+		assert.equal(form[key('right')], form.count);
+		assert.equal(key('operand'), 'operand');
+		assert.equal(key('count'), 'count');
+		assert.equal({}[key('left')], undefined);
 	}
-	function data(read) {
-		for (const key of Object.keys(links)) {
-			const d = Object.getOwnPropertyDescriptor(read, key);
-			if (d && (d.enumerable || d.set || !d.get || d.get !== issued.get(read)?.get(key))) {
-				throw new Error('Unexpected input ' + key);
-			}
-		}
-		return { ...read };
-	}
-	const input = { operand: { text: 'x' }, count: 'n' };
-	const shift = project(input);
-	assert.deepEqual(Object.keys(shift), ['operand', 'count']);
-	assert.equal(shift.left, input.operand);
-	assert.equal(shift.right, input.count);
-	assert.equal(project({}).left, undefined);
-	assert.deepEqual(data(shift), input);
-	for (const copy of [{ ...shift }, JSON.parse(JSON.stringify(shift))]) {
-		assert.equal(Object.hasOwn(copy, 'left'), false);
-		assert.deepEqual(data(copy), input);
-		assert.equal(project(copy).left, copy.operand);
-	}
-	assert.throws(() => data({ left: input.operand }), /Unexpected input left/);
-	assert.throws(() => data({ ...input, left: input.operand }), /Unexpected input left/);
-	assert.throws(() => data(Object.defineProperty({}, 'left', { value: 'x' })), /Unexpected input left/);
-	const copied = Object.defineProperty({}, 'left', Object.getOwnPropertyDescriptor(shift, 'left'));
-	assert.throws(() => data(copied), /Unexpected input left/);
-	const custom = Object.defineProperty({}, 'left', {
-		get() {
-			throw Error('Do not invoke');
-		}
-	});
-	assert.throws(() => data(custom), /Unexpected input left/);
-	shift.operand = { text: 'y' };
-	assert.equal(shift.left, shift.operand);
+	data.operand = { text: 'y' };
+	assert.equal(data[key('left')].text, 'y');
 }
 
 function checkMethodKeyExamples() {
@@ -159,6 +125,7 @@ try {
 	const cfg = {
 		compilerOptions: {
 			module: 'nodenext',
+			lib: ['es2025', 'esnext.disposable'],
 			noEmit: true,
 			strict: true,
 			noUncheckedIndexedAccess: true,

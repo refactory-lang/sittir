@@ -4,24 +4,32 @@ import type { BoundTo, Declared, HasGenericTarget, HasResult, Name, Named } from
 
 type WrittenName = Named<Declared<V.Identifier<GrammarMap> | string>>;
 
+export interface Identifier<K extends 'identifier' | `identifier.${string}` = 'identifier'> {
+	readonly $path: K;
+}
+
 export namespace Identifier {
-	export interface Qualified<G extends GrammarMap> extends V.Identifier.Qualified<G>, WrittenName {
+	export interface Simple extends Identifier<'identifier.simple'>, WrittenName {
+		readonly $value: string;
+		readonly name: BoundTo<'$value'>;
+	}
+
+	export interface Qualified<G extends GrammarMap>
+		extends Identifier<'identifier.qualified'>, Pick<V.Identifier.Qualified<G>, 'segment' | 'qualifier'>, WrittenName {
 		readonly name?: BoundTo<'segment.name'>;
 	}
 }
 
 export namespace Expression {
 	export namespace Member {
-		export interface Named<G extends GrammarMap>
-			extends V.Expression.Member<G, 'expression.member.named'>, WrittenName {
+		export interface Default<G extends GrammarMap> extends V.Expression.Member<G>, WrittenName {
 			readonly name: BoundTo<'property'>;
 		}
 		export interface Indexed<G extends GrammarMap> extends V.Expression.Member<G, 'expression.member.indexed'> {}
 	}
 
 	export namespace MemberReference {
-		export interface Named<G extends GrammarMap>
-			extends V.Expression.MemberReference<G, 'expression.member_reference.named'>, WrittenName {
+		export interface Default<G extends GrammarMap> extends V.Expression.MemberReference<G>, WrittenName {
 			readonly name: BoundTo<'method'>;
 		}
 		export interface Constructor<G extends GrammarMap> extends V.Expression.MemberReference<
