@@ -423,7 +423,7 @@ function whereStep(context: Context, steps: readonly Step[], condition: Where): 
 function* run(context: Context, source: Source, steps: readonly Step[]): Iterable<unknown> {
 	const { early, late } = splitPlan(steps);
 	const entries = 'slot' in source ? slotEntries(context, source, early) : walkEntries(context, source, early);
-	let items: Iterable<unknown> = hydrated(entries);
+	let items: Iterable<unknown> = hydrated(entries, context.start);
 	for (const step of late) items = applyStep(step, items, context);
 	yield* items;
 }
@@ -433,6 +433,7 @@ function* slotEntries(
 	source: { readonly slot: string; readonly node: object },
 	early: readonly Declarative[]
 ): Iterable<readonly Entry[]> {
+	refuseExpiredLink(context.start.link);
 	yield* declarativeSteps([viewedItems(context, source).map(entryOfItem)], early, context);
 }
 
@@ -487,7 +488,7 @@ function* batches(
 	let from = source.from;
 	let resume: readonly number[] | undefined;
 	for (let limit = 1; ; limit = Math.min(limit * BATCH_GROWTH, LARGEST_BATCH)) {
-		if (start.arena !== undefined) refuseExpiredLink(start.link);
+		refuseExpiredLink(start.link);
 		const batch = query.descendants(
 			{
 				from,
@@ -642,8 +643,12 @@ function routeLinks<L>(start: L, prefixes: readonly number[], next: (link: L, st
 	};
 }
 
-function* hydrated(batches: Iterable<readonly Entry[]>): Iterable<unknown> {
-	for (const batch of batches) for (const entry of batch) yield entry.hydrate();
+function* hydrated(batches: Iterable<readonly Entry[]>, start: Start): Iterable<unknown> {
+	for (const batch of batches)
+		for (const entry of batch) {
+			refuseExpiredLink(start.link);
+			yield entry.hydrate();
+		}
 }
 
 function* declarativeSteps(
