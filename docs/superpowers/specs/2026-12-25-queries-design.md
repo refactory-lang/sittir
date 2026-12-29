@@ -62,16 +62,7 @@ Rules:
 - **A union of kinds** has the slots that all of them have.
 - **A built or edited tree can be searched as it stands** (the user, 2026-12-28: "Approve the target; mechanism proposed first"), with no render and no parse in between, in both storages, with the same views, conditions and order of hits. This replaces the rule of 2026-12-25 that only code that was read can be searched. A built node, the copy that `$with` returns, a tree after `$update` and every part of them offer `$query()`. How it is done is in [section 9](#code-that-was-built-or-changed). *Not built. Today only code that was read can be searched, and one edit takes `$query` from every node of its tree.* A leaf has no children and no descendants; `$query()` on it isn't built, and until it is, a leaf is asked through `engine.query(leaf)`. A snapshot and a bare kind number are not nodes of a tree and have no `$query()`.
 - **By type,** every built node with slots has `$query`, as a read one does, and its views hold built nodes. The empty form of a kind has the views of the full kind, so an empty block can still stand wherever a block can. *Not built.*
-- **A draft that is part of a tree can be searched too** (the user, 2026-12-29: "after a draft is part of a tree, yes"; *that it reads as follows is being confirmed. Not built*). It is the draft that `$update` or `$withEdits` hands its function, and every part of it. A part made by the function's builders can be searched once it is put into that draft, and not while it stands alone. `draft.$query()` searches the draft as it stands when the loop begins, with the writes made so far. A hit is the part of the draft that stands there, so the loop can change it. What the loop writes adds no hit and takes none away, as in [section 8](#8-edits-in-a-loop):
-
-  ```ts
-  fn.$update(draft => {
-  	for (const call of draft.$query(py.kinds.Call)) call.callee = 'traced';
-  });
-  ```
-
-  Without it a callback can search `fn` itself, which stays as it was until the callback ends, but it can't change what it finds there.
-  By type, the hits of such a query are parts of the draft, while its conditions see the slots of the node. **This changes what the documentation of `Draft` promises:** today `render` and `query` refuse a part of a draft at all times. That ends for `query` and stays for `render`.
+- **A draft that is still open has no `$query()`** (the user, 2026-12-29: "why would I want a, say I were transforming a node, I would be querying the prior state...."). Inside a function given to `$update` or `$withEdits` the caller searches the node itself: `fn.$query()` finds the code as it was, and `fn` stays so until the function ends. Hits are edited through the loop of [section 8](#8-edits-in-a-loop). Once the edit has returned, the tree it made can be searched.
 - **`$update` ends the queries made before it** on that tree. A view, or a walk that was begun, refuses its next step in both storages: "this node was read before an edit changed its tree: read it again from its root". An `$update` that fails or writes nothing ends none.
 - **`$with` and `$withEdits` end none.** They return a copy and leave the receiver as it was, so a view over the receiver goes on.
 - **An unknown name** on `$query()` is refused, and so is writing to it. Symbols and `then` read as `undefined`, so nothing breaks when JavaScript itself looks for them.
