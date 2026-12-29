@@ -1067,12 +1067,12 @@ pub(super) fn adds_to_line(rows: &ReplacedRows, source: &[u8], span: Span) -> bo
 /// its leaf edges. The rest goes to the writer.
 impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
     fn splice(&mut self, base: BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
-        self.w.item_spliced();
         let mut adds_lines = false;
         if let Phase::Fill { part: ReplacedPart::Node, reached: false, breaks: on_own_line, .. } = self.phase {
             if !base.rows.whole && self.value.as_ref().is_some_and(|value| value.joins) {
                 adds_lines = adds_to_line(base.rows, self.source, base.span) && self.w.adds_lines(self.sources, self.levels.armed(), (base.at, self.source, base.span), body)?;
                 if !adds_lines {
+                    self.w.item_spliced();
                     return self.join(base, body);
                 }
                 self.break_from_line();
