@@ -37,7 +37,7 @@ describe.each(['object', 'arena'] as const)('a directive beside a member, in %s 
 			draft.$trivia.with({ leading: [region as never] });
 		});
 		const [declared] = other.statements() as readonly any[];
-		expect([print(region), print(declared.members()[0]), print(other)]).toEqual([
+		expect([print(region), print(declared.members().body()[0]), print(other)]).toEqual([
 			lines(newline, '#region Foo bar', ''),
 			lines(newline, '#region Foo bar', 'int z;'),
 			lines(newline, 'class B', '{', '    #region Foo bar', '    int z;', '}', '')

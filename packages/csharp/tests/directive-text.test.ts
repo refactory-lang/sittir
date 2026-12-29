@@ -52,7 +52,7 @@ describe.each(['object', 'arena'] as const)('the text of a directive, in %s stor
 			return String(root);
 		};
 		expect([
-			edit((directive) => directive.content().integerLiteral().$update((draft: any) => void (draft.text = '9'))),
+			edit((directive) => directive.content().integerLiteral().$update((draft: any) => void (draft.content = '9'))),
 			edit((directive) => directive.content().$update((draft: any) => void (draft.integerLiteral = '9'))),
 			edit((directive) => directive.$update((draft: any) => void (draft.content.integerLiteral = '9'))),
 			edit((directive) => directive.$update(() => {}))
