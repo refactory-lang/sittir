@@ -40739,7 +40739,7 @@ fn prepare_integer_literal_binary<N: IntegerLiteralBinaryPrepare + ?Sized>(node:
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_POINT, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<suffix>f|F|d|D|m|M)?$", words = 8, fields = RealLiteralPointFields, prepare = RealLiteralPointPrepare, view = RealLiteralPointNodeRecord, prepare_fn = prepare_real_literal_point)]
+#[node(kind = kind::REAL_LITERAL_POINT, interior = "^(?<integer>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<suffix>f|F|d|D|m|M)?$", words = 8, fields = RealLiteralPointFields, prepare = RealLiteralPointPrepare, view = RealLiteralPointNodeRecord, prepare_fn = prepare_real_literal_point)]
 pub struct RealLiteralPointNode {
     #[wire(key = "$_layout")]
     #[layout]
@@ -40836,7 +40836,7 @@ fn prepare_real_literal_point<N: RealLiteralPointPrepare + ?Sized>(node: &mut N,
 }
 
 #[derive(Debug, Clone, PartialEq,::sittir_core::Node)]
-#[node(kind = kind::REAL_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)?(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*))?)?(?<suffix>f|F|d|D|m|M)?$", words = 7, fields = RealLiteralLeadingPointFields, prepare = RealLiteralLeadingPointPrepare, view = RealLiteralLeadingPointNodeRecord, prepare_fn = prepare_real_literal_leading_point)]
+#[node(kind = kind::REAL_LITERAL_LEADING_POINT, interior = "^\\.(?<fraction>(?:(?:[0-9][0-9_]*[0-9]|[0-9])))(?:(?<marker>e|E)(?<exponent_sign>-|\\+)?(?<exponent>(?:[0-9][0-9_]*)))?(?<suffix>f|F|d|D|m|M)?$", words = 7, fields = RealLiteralLeadingPointFields, prepare = RealLiteralLeadingPointPrepare, view = RealLiteralLeadingPointNodeRecord, prepare_fn = prepare_real_literal_leading_point)]
 pub struct RealLiteralLeadingPointNode {
     #[wire(key = "$_layout")]
     #[layout]

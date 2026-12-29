@@ -2391,15 +2391,15 @@ export function taggedLiteralsOf(rule: RenderRule): ReadonlyMap<string, readonly
 export type InteriorMember =
 	| { readonly lit: string }
 	| { readonly group: readonly InteriorMember[] }
-	| { readonly field: string; readonly type: RenderRule['type']; readonly value?: string }
+	| { readonly field: string; readonly type: RenderRule['type']; readonly value?: string; readonly coOptional?: RenderRule['coOptional'] }
 	| { readonly type: RenderRule['type'] };
 
 export type InteriorTree = readonly InteriorMember[] | { readonly rootType: RenderRule['type'] };
 
 function interiorMembersOf(members: readonly RenderRule[]): readonly InteriorMember[] {
 	return members.map((member): InteriorMember => {
-		const { fieldName, value } = member as { readonly fieldName?: string; readonly value?: string };
-		if (fieldName !== undefined) return { field: fieldName, type: member.type, ...(value === undefined ? {} : { value }) };
+		const { fieldName, value, coOptional } = member as { readonly fieldName?: string; readonly value?: string; readonly coOptional?: RenderRule['coOptional'] };
+		if (fieldName !== undefined) return { field: fieldName, type: member.type, ...(value === undefined ? {} : { value }), ...(coOptional === undefined ? {} : { coOptional }) };
 		if (member.type === STRING && value !== undefined) return { lit: value };
 		return member.type === SEQ ? { group: interiorMembersOf(member.members) } : { type: member.type };
 	});
