@@ -18,7 +18,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	};
 	readonly fieldDeclarationList$fieldDeclarations: Seat<
 		ArgsOf<Builders['buildFieldDeclarations']>,
-		ReturnType<typeof F.buildFieldDeclarationList>
+		ReturnType<typeof F.buildFieldDeclarationList>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.FieldDeclarations, 'items'>
 	>;
 	readonly fieldDeclarationList: Builders['buildFieldDeclarationList'] & {
 		readonly fieldDeclarations: Overlay.Routes<Builders>['fieldDeclarationList$fieldDeclarations'];
@@ -74,7 +79,12 @@ export interface Routes<Builders extends AnyBuilders> {
 	readonly typeInstantiationExpression: Builders['typeInstantiationExpression$seated'];
 	readonly literalElement$elidedLiteralValue: Seat<
 		ArgsOf<Builders['buildElidedLiteralValue']>,
-		ReturnType<typeof F.buildLiteralElement>
+		ReturnType<typeof F.buildLiteralElement>,
+		false,
+		undefined,
+		{},
+		never,
+		ShadowedTextsAt<T.ElidedLiteralValue, 'elements'>
 	>;
 	readonly literalElement: Builders['buildLiteralElement'] & {
 		readonly elidedLiteralValue: Overlay.Routes<Builders>['literalElement$elidedLiteralValue'];

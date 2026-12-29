@@ -5279,7 +5279,15 @@ Each shadowed member text of a slot with that member's kind id. `slot-functions.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedSlotTexts`
 
-The shadowed member texts a holder's slot refuses, read where the slot's value is held: a slot whose input is hoisted through a wrapper chain takes the texts of the chain's last slot, because that slot's enum arms are what a bare text builds; any other slot takes its own, plus the texts its bare routes (`AssembledNonterminal::bareRoutes`) send into a wrapper kind whose own bare slot shadows them, so a list that admits two item kinds, one of which wraps a bare value, refuses what the wrapper would build as the wrong arm. A slot whose only admitted kind is one built from bare text (`fromFunctionName`) takes, as well, the texts that kind's own slot shadows, since the coercer hands the bare text to that kind and the slot refuses it there; the `typeArguments` slot of a java method reference refuses `byte` as the type arguments' elements do. A text the slot's own keyword route builds is never added, since that route claims it before the resolver runs. The `__shadowedTexts__` table and every coercer carrier read it by the holder's slot key, so the loose config's hoisted field and the wrapper's own field refuse the same texts.
+The texts a holder's slot refuses by name: its shadowed member texts, and the reserved words that build nothing there (`reservedTextsOf`). They are read where the slot's value is held: a slot whose input is hoisted through a wrapper chain takes the texts of the chain's last slot, because that slot's enum arms are what a bare text builds; any other slot takes its own, plus the texts its bare routes (`AssembledNonterminal::bareRoutes`) send into a wrapper kind whose own bare slot shadows them, so a list that admits two item kinds, one of which wraps a bare value, refuses what the wrapper would build as the wrong arm. A slot whose only admitted kind is one built from bare text (`fromFunctionName`) takes, as well, the texts that kind's own slot shadows, since the coercer hands the bare text to that kind and the slot refuses it there; the `typeArguments` slot of a java method reference refuses `byte` as the type arguments' elements do. A text the slot's own keyword route builds is never added, since that route claims it before the resolver runs. The `__shadowedTexts__` table and every coercer carrier read it by the holder's slot key, so the loose config's hoisted field and the wrapper's own field refuse the same texts.
+
+### `packages/codegen/src/emitters/shared.ts::reservedTextEnds`
+
+What becomes of each reserved word given as text at a slot: `built`, `reserved` where it reaches a word leaf whose slot reserves it, or `untaken` where no kind takes it. A word is followed through the kinds it is sent on to (`textRoutesAt`), and a slot's own keyword claims its text first. A word whose way ends in a kind with no content slot to follow counts as built, so an unknown end refuses nothing.
+
+### `packages/codegen/src/emitters/shared.ts::reservedTextsOf`
+
+The reserved words a slot refuses as text. A slot has some only where a name given as text would reach a word leaf; its untaken words are then refused with the reserved ones, because the builder refuses both with run-time checks on or off. A reserved word that builds, such as typescript's `this` as a type, is not among them.
 
 ### `packages/codegen/src/emitters/shared.ts::shadowedWordsAt`
 
@@ -11984,7 +11992,7 @@ Returns an interface's input-hint members, each present only when some slot has 
 - `__placedIds__`: for each slot, the kind ids it takes besides those it stores (`placedIdsAt`, given alone). The type `PlacedIdsAt` reads it.
 - `__refusedWords__`: the node's words table, each word slot's key mapped to the interned union of the words it refuses.
 - `__foldKeywords__`: on a fold, the keywords only some kinds under it refuse (`foldKeywordEntries`), each text with its kind id.
-- `__shadowedTexts__`: the member texts each slot shadows (`shadowedSlotTexts`).
+- `__shadowedTexts__`: the texts each slot refuses by name, its shadowed member texts and the reserved words that build nothing there (`shadowedSlotTexts`).
 
 The words table comes from `wordSiteOf`, the same site map the run-time check reads. Unlike the hints, the three tables are keyed by the slot's key (`propertyName`), the name every surface looks it up by: config key, setter name and loose key alike.
 
