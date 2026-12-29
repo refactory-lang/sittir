@@ -101,7 +101,7 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | --- | --- |
 | `where('x')`, the same as `where(n => n.$text.eq('x'))` | the node's whole text is `x`. *Not built* |
 | `where(/p/)`, the same as `where(n => n.$text.match(/p/))` | the node's whole text matches. *Not built* |
-| `n.slot.eq('x')`, `n.slot.match(/p/)` | some item of the slot has that text, or matches |
+| `n.slot.eq('x')`, `n.slot.match(/p/)` | some item of the slot has that text, or matches. See the [proposed portable callee exception](#5-portable-paths) for string equality. |
 | `n.slot.eq(true)`, `n.slot.eq(false)` | the keyword is there, or isn't |
 | `n.is('async')`, `n.slot.is('async')` | the node, or some item of the slot, has that modifier |
 | `n.slot.some()`, `n.slot.some(p => …)` | the slot has an item; it has one item for which all of this holds |
@@ -147,6 +147,12 @@ A pattern means what JavaScript means by it with the flag `u`, whether or not th
 
 - **Some paths are decided by the kind alone.** Others need a look at the node: `declaration.member.method.public` is a method with the modifier. *Today those run in JavaScript after the kinds are found; they are to run in Rust with the rest.*
 - **A node is judged by itself.** A python method under `@staticmethod` reads as a function, because the decorator stands around the `def`. That stays until the walk can ask the enclosing node (the user, 2026-12-23: "Accept for now"). Then `ofType`, the guard and the portable read have to agree.
+
+**Proposed extension.** [Native portable query predicates](2026-12-28-native-portable-predicates-design.md) defines how the recorded condition uses the selected path. Compile the winning binding guard together with the condition, including required context. Only the surviving occurrences cross the native boundary. Keep the ordinary node and its edit route.
+
+On a portable call, `callee.eq('f')` would match either the exact text or a proven terminal identifier, so it includes `o.f()` and excludes `f.g()`. Negate the complete alternative within the selection. Today this test still compares exact text where it records. Grammar-only equality and regex keep their current meaning.
+
+A grammar query can opt in by selecting the portable path too. Retain its roles through compatible numeric narrowing. Record each test in the scope where it was written. A later portable selection cannot broaden an earlier comparison. The [examples and migration](2026-12-28-native-portable-predicates-design.md#choosing-the-comparison) distinguish today's recorded `where` from a future declarative `filter`.
 
 ## 6. In a project
 
@@ -287,6 +293,7 @@ In one case both differ from the getter: **a hole in a list,** as in typescript'
 ## 12. What must hold
 
 - `x.slot()` and `[...x.$query().slot]` have the same items. Only for a repeated keyword the accessor gives their number instead.
+- For a portable condition, test the selection, its guards and the comparison together. Preserve the numeric selector's exact text behavior and the written order of intervening windows.
 - A condition selects the same nodes in Rust and in JavaScript.
 - A hit is the same node, at the same place, as one reached by hand, whatever the batch size.
 - A function of the caller sees the items and numbers of the view as written. No step is moved past it.

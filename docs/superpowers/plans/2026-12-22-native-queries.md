@@ -43,7 +43,7 @@ Expect all seven occurrences of `x` in structural order, including the three dec
 | Shared facts and providers | Baseline, generated model numbers | Identical values, kinds, availability and pattern semantics |
 | Native transport | Providers and generated bindings | Bounded compiled plans and typed results |
 | Traversal | Native transport and live routes | One call per batch with a continuation by value |
-| Typed selection | Traversal | Whole-text shorthand, portable refinements and compound conditions |
+| Typed selection | Traversal and generated binding projections | Whole-text shorthand, [native portable selectors and predicates](../specs/2026-12-28-native-portable-predicates-design.md), compound conditions |
 | Windows and terminals | Typed selection | Only requested items or aggregates cross |
 | [Batched iteration](#batching-node-edits) | Query terminals and existing routed drafts | Synchronous per-hit callbacks and one ordinary root update for a changed tree |
 | Project queries and edits | Project register for predicates and private candidate for writes | Shared selection and atomic multi-root publication |
@@ -65,6 +65,8 @@ Paths below use **types** for `packages/types/src/`, **common** for `packages/co
   - **Written 2026-12-24, except the new native path**, which joins the comparison when it lands. `query-conformance.test.ts` holds the labelled fixtures, and compares the accessors, today's walk and both evaluators on them in both storages. `packages/tools/tests/query-walk-corpus.test.ts` compares the walk with the accessors at every node of every grammar's corpus, and names the one kind whose accessors list its nodes in another order. The array's slot order puts its commas last, though the form writes them first, and no walk returns those commas.
 - [ ] Add test-only counters at the walker, encoder, adapter and wrapper. Count visits, sibling scans, plan and regex compilations, resume operations, crossings, candidate and output records, route words, result bytes, source reads, wrapper creations and native walk allocations remaining at call return. Establish zeroes with an empty query and positive controls with a consuming callback. A guard that misses an intentionally leaked rejected record fails.
 - [ ] Run the probe corpus on the same pinned inputs in both checkouts. Record the original 20 conditions over Python `argparse.py` and `json/decoder.py`, TypeScript `wrap.ts` and `engine.ts`, and Rust `read_untyped_node.rs` and `render.rs`. Save input revisions or hashes separately from the code under test. Adapt the driver to current public APIs. Never apply the historical span patch to production.
+
+- [ ] Pin the [portable predicate cases](../specs/2026-12-28-native-portable-predicates-design.md#acceptance) before changing the recorder. Measure the base call, guarded member and mixed grammar/portable selections separately. Count candidates delivered, wrappers and late address checks. Compare the forward facts and proposed kind index before choosing any representation that depends on the index. Record independent decisions for type checking and runtime lookup.
 
 **Exit** — A wrong order, missing duplicate, wrong spelling or unrequested payload independently turns a test red. Preserve the baseline for the final comparison.
 
@@ -92,6 +94,8 @@ Paths below use **types** for `packages/types/src/`, **common** for `packages/co
   - **Node differs from the standard on `\B`.** Its engine also tries the middle of a surrogate pair, where `\B` holds, so `/\B/u` matches `a🎉b` in Node's own `RegExp`. Bun and the native evaluator follow the standard, which tries whole characters alone. No plan a grammar emits uses `\B`.
   - **Why no library that speaks ECMAScript:** `regress` 0.12.0 was tested on 2026-12-24. It loses the count of an inner loop on backtracking, so `(?:(?:a?a){2})+a` doesn't match `aaa` (its issue 219), and `(?:(?:a?)*)*?z` on `a` takes all the memory there is.
 
+- [ ] In the binding compiler and portable emitters generate executable projections from winning rows before pruning placed rows. Preserve precedence, holder tests, constants, forwarded slots, item boundaries, holes and available-empty versus unavailable forms. Require the same choice in the guard, read and selector. Keep handwritten feature rules portable and builder coercions separate. No new runtime lookup table.
+
 **Exit** — The direct guard, native evaluator and independent oracle agree on shared predicate fixtures. The integrated walk follows after transport lands. Record changes from the old Rust dialect and boolean lowering separately. A disagreement with JavaScript on an accepted pattern blocks the change.
 
 ## 3. Compile and move only the requested data
@@ -104,6 +108,8 @@ Paths below use **types** for `packages/types/src/`, **common** for `packages/co
 - [ ] Bound the cache by entries and retained bytes. Measure chosen limits and document eviction. Refuse stale or foreign handles. Run another query inside a callback with cache capacity one. Verify that the original view can recompile from its immutable description and resume at the right item. No persistent entry owns a source, receiver, closure, JS node or continuation.
 - [ ] Define the batch interface with a start site, plan handle, requested limit and optional continuation by value. Use a synthetic producer until the walker is integrated. Return aggregate data or compact batches of items with route indices where applicable. Remove repeated JSON parsing, regex compilation and address serialization. No function body or user callback crosses. Leave no native walk or borrow open at call return.
 - [ ] Update the crossing guard with `caller input` for supplied operands and `query results` for requested outputs. Delete `legacy query JSON` entries as `descendants` and `planHolds` migrate. If the guard lands later, supply payload assertions here and port the signature entries when integrating. Inspect actual payloads even when types hide object members. When the walker and file verbs are integrated, test `read(path)` with a multibyte file, no interceptor and a selective query. Assert no source fetch, rejected address, candidate text, subject span report or full input string.
+
+- [ ] Carry the portable scope, ordered selector guards and complete predicate in the compiled description and cache identity. Verify native self-text capability independently of self-kind checks. Test colliding grammar IDs, the same kind with different winning forms, and portable versus literal comparisons sharing the same operand. Preserve the existing bounds on the engine cache.
 
 **Exit** — A synthetic count reply round-trips as one number without a candidate batch. Verify this end to end when terminals land. Evicting every reusable plan and releasing the engine returns retained allocations to baseline.
 
@@ -132,6 +138,15 @@ Both object and arena walks on `feat/textref-switch` [already return per-hit rou
 - [ ] Lower `slot.some(cond)`, `slot.at(i)` and `slot.count()` comparisons. On two parameters with facts `(x, required)` and `(y, optional)`, require “some x” and “some optional” to hold independently while “some optional x” fails. Include a nested child, negated existential, empty reach, first, last, only, rest, out-of-range index, delimiter flags and count thresholds around zero. Test boolean accessor values separately from keyword hits.
 - [ ] Extend `compileFor`, `sharedPlan` and `pushdown` for per-kind dispatch. Keep differently numbered fields and genuinely different predicates in one ordered scan. Exercise two colliding grammar ids, an empty intersection and a later condition after a type guard. Count zero hydrations for rejected entries even when their kinds take different branches.
 
+### Native portable predicates
+
+Follow the [comparison and execution contract](../specs/2026-12-28-native-portable-predicates-design.md). Land generated projections with the forms that provide them. Keep the vocabulary migration independently reviewable. Use the current recorded `where` or its declarative `filter` successor as appropriate to the integrated baseline.
+
+- [ ] Give `View` and the recorded selection a portable scope. In `ofTypeSteps`, `whereStep` and the recorder, preserve it until predicates are bound. Validate operations across the reachable union and project possible matches back onto the input. Apply the unified Boolean and narrowing rules when they land. Check type errors, erased information, missing roles, unavailable context and selector intersections before exposing a role.
+- [ ] Expand terminal identifiers and ordinary callee equality inside the recorder. Test exact OR terminal under one negation. Add parameter names, scalar argument handling and alternate specifier names only with their feature contracts. Compile the winning guard and predicate as one per-kind plan. Use generated access paths through generic and list wrappers. Keep the selector outside negation. Verify the Rust generic guard excludes the outer invocation in `f(8)(9)`.
+- [ ] Exercise the low-level opt-in using the existing second `ofType`. Test Python's shared spelling and Rust's distinct `function` slot. Preserve numeric-only equality, both compatible selector orders, earlier recorded comparisons and a window between selectors. Keep the grammar getter and builder surfaces unchanged.
+- [ ] Require the native walk, generated evaluator and independent expectations to agree. Assert zero late checks for the supported prefix. Fail any attempt to apply a partial negation or an aggregate ahead of a required residual. For enclosing facts, coordinate with occurrence navigation and test nested declarations separately from top-level ones.
+
 **Exit** — Type errors are matched by runtime diagnostics where observable. Every supported refinement and recorded condition stays native until a user callback. The older explicit traversal remains equivalent.
 
 ## 6. Windows and terminals
@@ -141,7 +156,7 @@ Both object and arena walks on `feat/textref-switch` [already return per-hit rou
 - [ ] Preserve source order in `splitPlan` and the runner. Make `slice` a real native step. On `[a, x, x, b]` the first-item window followed by a test for `x` is empty. Filtering first and then taking that window yields one `x`. Check chained slices and compare against Array for omitted bounds, fractions, negative zero, `NaN`, infinities, oversized indices and negative start/end combinations.
 - [ ] Implement terminal demand before iteration. `some()` stops at the first survivor. `count()` counts all survivors up to an upstream limit. `find()` and nonnegative `at` stop at the requested item. Negative `at` and end-relative windows retain only necessary suffix state. Test `at(-1)` and an index larger than the input without preallocating by index. Check last-item behavior on zero, one and many matches.
 - [ ] For paged end-relative slices, test native counting of each slice's input to normalize its bounds. Pass only numeric bounds and counters alongside the resume route. Test a selective predicate between two windows and several pages. No candidate reports cross. Keep any single-call trailing buffer local to that call.
-- [ ] Send `filter`, `map`, `flatMap` and callback terminals through the ordered JavaScript suffix. Test indices, side effects, a type guard, an element from another language, a thrown error, nested traversal and early return. A callback before a slice sees its original inputs. A callback after the slice sees only the window. Compare the recorded call trace to the existing lazy runner. Run no callback twice for a negative index.
+- [ ] Send arbitrary callbacks, including today's JavaScript `filter`, `map`, `flatMap` and callback terminals, through the ordered JavaScript suffix. A future declarative `filter` stays with the recorded prefix wherever `where` does today. Test indices, side effects, a type guard, an element from another language, a thrown error, nested traversal and early return. A callback before a slice sees its original inputs. A callback after the slice sees only the window. Compare the recorded call trace to the existing lazy runner. Run no callback twice for a negative index.
 - [ ] Run the payload matrix below on each applicable source and storage, including a matching last item and no matches. Check both ordinary parsing and native file input when available. Verify `map(f => f.name())` reads only the definitions that pass the native predicate.
 
 | Declarative case | Returned node routes | Materialized JS nodes | Other returned data |
@@ -183,6 +198,8 @@ The [evaluator](../specs/2026-12-25-queries-design.md#6-in-a-project) handles se
 - [ ] Run the conformance, terminal, project and type fixtures and both parity configurations below for each applicable increment. A missing optional feature is a tested refusal.
 
 ## 7. Cutover and release evidence
+
+- [ ] Run the [portable acceptance matrix](../specs/2026-12-28-native-portable-predicates-design.md#acceptance) in both storages across supported contracts. Require only hits or requested aggregates to cross for supported native prefixes, including the guarded member case. Record predicate expansion cost, plan size, crossings, cache reuse and end-to-end timings separately. Document the added portable equality matches and their negation, and verify grammar-only compatibility.
 
 - [ ] Run the targeted checks as their suites land. Use the existing [TextRef verification](2026-12-18-textref-rendered-text.md) for ownership and route tests. Regenerate before testing changed native signatures. Run the complete repository gates below for each pipeline-changing commit. Save separate baseline and candidate validation reports for both storage modes before the next run overwrites them.
 
