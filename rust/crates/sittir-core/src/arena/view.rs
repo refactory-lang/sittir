@@ -443,6 +443,10 @@ impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
     pub fn render(self, kind: Option<KindId>, role: TriviaRole, w: &mut dyn RenderSink, body: impl Fn(&mut dyn RenderSink) -> RenderResult) -> RenderResult {
         let origin = self.origin();
         let origin = origin.as_ref().map(NodeIdOrOwnedCoordinate::at);
+        let record = match self.place {
+            PrepPlace::Stored(crate::trivia_store::Place::Node(id)) if id.as_record().is_some() => Some(id),
+            _ => None,
+        };
         if let Some(kind) = kind.filter(|&kind| w.kind_has(kind, crate::options::KindFlags::KEEPS_TEXT)) {
             if let Some(text) = self.kept_text().map_err(crate::render::RenderError::Record)? {
                 return render_framed(self.trivia(), self.edges, Some(kind), origin, role, w, |w| crate::layout::write_kept_text(kind, self.edges, text, w));
@@ -452,7 +456,12 @@ impl<T: Render + TriviaSeam + Clone> RecordLayout<'_, T> {
         if let Some(base) = base {
             w.splice_sides(base);
         }
-        let body = |w: &mut dyn RenderSink| crate::layout::render_over(base, w, body);
+        let body = |w: &mut dyn RenderSink| {
+            if let Some(record) = record {
+                w.name_frame(record);
+            }
+            crate::layout::render_over(base, w, body)
+        };
         crate::stack::grown(|| match self.trivia() {
             Some(trivia) if self.changed.leading || self.changed.trailing => {
                 let mut trimmed = trivia.clone();

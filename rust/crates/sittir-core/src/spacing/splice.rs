@@ -1073,6 +1073,7 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
                 adds_lines = adds_to_line(base.rows, self.source, base.span) && self.w.adds_lines(self.sources, self.levels.armed(), (base.at, self.source, base.span), body)?;
                 if !adds_lines {
                     self.w.item_spliced();
+                    self.w.item_live(false);
                     return self.join(base, body);
                 }
                 self.break_from_line();
@@ -1118,6 +1119,10 @@ impl<O: Output + ?Sized> RenderSink for Splice<'_, '_, O> {
             value.in_side = begins;
         }
         self.w.within_side(begins);
+    }
+
+    fn name_frame(&mut self, node: crate::types::NodeId) {
+        self.w.name_frame(node);
     }
 
     fn open_frame(&mut self, origin: Option<NodeIdOrCoordinate<'_>>) {

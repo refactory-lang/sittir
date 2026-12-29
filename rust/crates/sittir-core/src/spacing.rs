@@ -206,6 +206,17 @@ struct Frame {
     origin: Option<Result<crate::types::NodeId, crate::types::TreeHandle>>,
     kind: Option<crate::types::KindId>,
     excess: i32,
+    /// Where its first byte stands in the output, once it is written, for a
+    /// render that asks where nodes land (`Placed::frames`).
+    start: Option<usize>,
+    /// Whether what it writes reaches the output.
+    live: bool,
+    /// The record it is the frame of (`RenderSink::name_frame`).
+    named: Option<crate::types::NodeId>,
+    /// The changed nodes that were being written over their base slices
+    /// when it opened (`SpacingWriter::over`): a run of one of these lies
+    /// around the frame, a run of one that began later in it.
+    around: usize,
 }
 
 /// A list the writer is inside.
@@ -282,19 +293,20 @@ pub struct SpacingWriter<'a, O: Output + ?Sized = Vec<u8>> {
     items: Vec<OpenItem>,
     /// Whether an open value waits for its first byte (`OpenItem::start`).
     marks: bool,
-    /// The changed nodes being written over their base slices, innermost
-    /// last, each with where its first byte stands once it is written, while
-    /// a render asks for where they land; and whether one waits for it.
-    over: Vec<(crate::types::NodeId, Option<usize>)>,
-    over_marks: bool,
+    /// How many changed nodes are being written over their base slices,
+    /// while a render asks for where values and records land.
+    over: usize,
     /// The sides whose entries are being written, while a render asks for
     /// where values and changed nodes land: a first or last byte that is a
     /// side's does not say whose value it lies in.
     sides: usize,
+    /// Whether an open frame waits for its first byte (`Frame::start`).
+    frame_marks: bool,
     /// Where the last byte that is not blank ends in the output, written
     /// while a value or a changed node was followed, and whether it is a
-    /// side's; none for one that did not reach the output.
-    last_own: Option<(usize, bool)>,
+    /// side's, and how many of the open frames, from the outermost, it lies
+    /// in (`Frame::around`); none for one that did not reach the output.
+    last_own: Option<(usize, bool, usize)>,
     /// Whether the text being written is a run of a base slice's bytes,
     /// which may start before an open value does.
     in_run: bool,
@@ -616,9 +628,9 @@ pub struct WrittenValue {
     pub out: std::ops::Range<usize>,
 }
 
-/// A changed node written over its base slice: the node, and the bytes of
-/// the output that are its own, from the first the slice or what fills it
-/// gave to where the slice was closed.
+/// A record written through a frame of its own: the record, and the bytes
+/// of the output that are its own, from the first that is not blank to the
+/// end of the last, between its outer sides.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct WrittenNode {
     pub node: crate::types::NodeId,
@@ -627,13 +639,15 @@ pub struct WrittenNode {
 
 /// What a render that asks for it leaves beside its output
 /// (`SpacingWriter::with_copies`): the bytes copied from a source as they
-/// are, in the order written, the values written anew, and the changed nodes
-/// written over their base slices, each when its slice closes.
+/// are, in the order written, the values of changed holders written anew,
+/// and each record written through a frame of its own
+/// (`RenderSink::name_frame`), a changed one over its base slice or a built
+/// one from its slots, when its frame closes.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Placed {
     pub copies: Vec<Copied>,
     pub values: Vec<WrittenValue>,
-    pub nodes: Vec<WrittenNode>,
+    pub frames: Vec<WrittenNode>,
 }
 
 impl Placed {
@@ -849,9 +863,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
             copies: None,
             items: Vec::new(),
             marks: false,
-            over: Vec::new(),
-            over_marks: false,
+            over: 0,
             sides: 0,
+            frame_marks: false,
             last_own: None,
             in_run: false,
             copying: None,
@@ -998,7 +1012,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// the value's. Answers whether the writer follows it.
     pub(crate) fn item_begin(&mut self, holder: crate::slot::NodeIdOrCoordinate<'_>, slot: &str, item: crate::types::ItemIndex) -> bool {
         let (Some(_), Ok(holder)) = (&self.copies, holder.key()) else { return false };
-        self.items.push(OpenItem { holder, slot: slot.into(), item, frames: 0, in_side: false, live: false, spliced: false, start: None, end: None, ends_in_side: false, around: self.over.len() });
+        self.items.push(OpenItem { holder, slot: slot.into(), item, frames: 0, in_side: false, live: false, spliced: false, start: None, end: None, ends_in_side: false, around: self.over });
         true
     }
 
@@ -1013,6 +1027,9 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// writes reaches the output; a sink that drops or copies in its place
     /// says no, and the value is then not recorded.
     pub(crate) fn item_live(&mut self, live: bool) {
+        if let Some(frame) = self.frames.last_mut().filter(|_| !live) {
+            frame.live = false;
+        }
         if let Some(item) = self.items.last_mut().filter(|item| item.frames == 1 && !item.in_side) {
             item.live = live;
             self.marks |= live && item.start.is_none();
@@ -1057,56 +1074,53 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
 
     /// A changed node starts to be written over its base slice, until
     /// `node_end`. Answers whether the writer follows it.
-    fn node_begin(&mut self, node: crate::slot::NodeIdOrCoordinate<'_>) -> bool {
-        let (Some(_), Ok(node)) = (&self.copies, node.key()) else { return false };
-        self.over.push((node, None));
-        self.over_marks = true;
-        true
+    fn node_begin(&mut self) -> bool {
+        if self.copies.is_some() {
+            self.over += 1;
+        }
+        self.copies.is_some()
     }
 
-    /// The node `node_begin` announced is written, when `written`: it is
-    /// recorded when its first byte and its end both reached the output.
-    fn node_end(&mut self, followed: bool, written: bool) {
-        if !followed {
-            return;
-        }
-        let end = self.last_own.and_then(|(end, in_side)| (!in_side).then_some(end));
-        let (Some((node, start)), Some(placed)) = (self.over.pop(), self.copies.as_mut()) else { return };
-        self.over_marks = self.over.iter().any(|(_, start)| start.is_none());
-        if let (true, Some(start), Some(end)) = (written, start, end) {
-            if start < end {
-                placed.nodes.push(WrittenNode { node, out: start..end });
-            }
+    /// The node `node_begin` announced is written.
+    fn node_end(&mut self, followed: bool) {
+        if followed {
+            self.over = self.over.saturating_sub(1);
         }
     }
 
-    /// The first byte of the changed nodes that wait for it is about to be
-    /// appended (`over_marks`): a node that starts where one it lies in does
-    /// starts with it.
-    fn mark_nodes(&mut self, at: Option<usize>) {
-        self.over_marks = false;
-        let at = at.filter(|_| self.sides == 0);
-        for (_, start) in self.over.iter_mut().filter(|(_, start)| start.is_none()) {
-            *start = at.or(Some(usize::MAX));
-        }
-    }
-
-    /// The first byte of each open value and changed node that waits for it
+    /// The first byte of each open value and named frame that waits for it
     /// stands at `at` of the output; nowhere, for text that does not reach
     /// it yet.
     fn mark_first(&mut self, at: Option<usize>) {
         if self.marks {
             self.mark_items(at);
         }
-        if self.over_marks {
-            self.mark_nodes(at);
+        if self.frame_marks {
+            let at = at.filter(|_| self.sides == 0);
+            let written = self.frames_written();
+            let (written, around) = self.frames.split_at_mut(written);
+            for frame in written.iter_mut().filter(|frame| frame.named.is_some() && frame.start.is_none()) {
+                frame.start = at.or(Some(usize::MAX));
+            }
+            self.frame_marks = around.iter().any(|frame| frame.named.is_some() && frame.start.is_none());
         }
+    }
+
+    /// How many of the open frames, from the outermost, the text being
+    /// written lies in: all of them, but for a run of a base slice's bytes,
+    /// which lies around each frame that opened after its node began.
+    fn frames_written(&self) -> usize {
+        if !self.in_run {
+            return self.frames.len();
+        }
+        let over = self.over;
+        self.frames.partition_point(|frame| frame.around < over)
     }
 
     /// The first byte of the open values that wait for it is about to be
     /// appended (`marks`).
     fn mark_items(&mut self, at: Option<usize>) {
-        let (run, over) = (self.in_run, self.over.len());
+        let (run, over) = (self.in_run, self.over);
         let mut waits = false;
         for item in self.items.iter_mut().filter(|item| item.frames > 0 && item.live && item.start.is_none()) {
             if run && over <= item.around {
@@ -1125,8 +1139,8 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// written lies in ends at `at` of the output; nowhere, for text that
     /// does not reach it yet.
     fn note_end(&mut self, at: Option<usize>) {
-        self.last_own = at.map(|at| (at, self.sides > 0));
-        let (run, over) = (self.in_run, self.over.len());
+        self.last_own = at.map(|at| (at, self.sides > 0, self.frames_written()));
+        let (run, over) = (self.in_run, self.over);
         for item in self.items.iter_mut().filter(|item| item.frames > 0 && item.live && !(run && over <= item.around)) {
             match at {
                 Some(at) => (item.end, item.ends_in_side) = (Some(at), self.sides > 0),
@@ -1139,9 +1153,7 @@ impl<'a, O: Output + ?Sized> SpacingWriter<'a, O> {
     /// writer that follows an open value or a changed node; none for one
     /// that follows neither, and for blank text.
     fn followed(&self, s: &[u8]) -> Option<(usize, usize)> {
-        if self.items.is_empty() && self.over.is_empty() {
-            return None;
-        }
+        self.copies.as_ref()?;
         let first = s.iter().position(|&byte| !is_blank(byte))?;
         Some((first, s.len() - s.iter().rev().take_while(|&&byte| is_blank(byte)).count()))
     }
@@ -2731,7 +2743,7 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn open_frame(&mut self, origin: Option<crate::slot::NodeIdOrCoordinate<'_>>) {
-        self.frames.push(Frame { origin: origin.map(crate::slot::NodeIdOrCoordinate::key), kind: origin.and_then(crate::slot::NodeIdOrCoordinate::own_kind), excess: self.excess });
+        self.frames.push(Frame { origin: origin.map(crate::slot::NodeIdOrCoordinate::key), kind: origin.and_then(crate::slot::NodeIdOrCoordinate::own_kind), excess: self.excess, start: None, live: true, named: None, around: self.over });
         self.item_frame_opened();
     }
 
@@ -2739,6 +2751,20 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
         self.item_frame_closed();
         if let Some(frame) = self.frames.pop() {
             self.excess = frame.excess;
+            let end = self.last_own.and_then(|(end, in_side, frames)| (!in_side && frames > self.frames.len()).then_some(end));
+            if let (Some(placed), Some(node), true, Some(start), Some(end)) = (self.copies.as_mut(), frame.named, frame.live, frame.start, end) {
+                if start < end {
+                    placed.frames.push(WrittenNode { node, out: start..end });
+                }
+            }
+        }
+    }
+
+    fn name_frame(&mut self, node: crate::types::NodeId) {
+        if let Some(frame) = self.frames.last_mut().filter(|_| self.copies.is_some()) {
+            frame.named = Some(node);
+            frame.start = None;
+            self.frame_marks = true;
         }
     }
 
@@ -2900,6 +2926,10 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
     }
 
     fn splice(&mut self, base: crate::layout::BaseSlice<'_>, body: &mut dyn FnMut(&mut dyn crate::render::RenderSink) -> crate::render::RenderResult) -> crate::render::RenderResult {
+        if let Some(frame) = self.frames.last_mut().filter(|frame| frame.named.is_some() && frame.named == base.at.key().ok()) {
+            frame.start = None;
+            self.frame_marks = true;
+        }
         let Some(sources) = self.sources.filter(|sources| !sources.reads_templates()) else { return body(self) };
         let slice = self.base_slice(base, sources)?;
         let anew = base.rows.whole || splice::adds_to_line(base.rows, slice.1, slice.2) && {
@@ -2910,9 +2940,9 @@ impl<O: Output + ?Sized> crate::render::RenderSink for SpacingWriter<'_, O> {
             return body(self);
         }
         self.item_spliced();
-        let followed = self.node_begin(base.at);
+        let followed = self.node_begin();
         let written = splice::Splice::write(self, sources, slice, base.rows, body);
-        self.node_end(followed, written.is_ok());
+        self.node_end(followed);
         written
     }
 
@@ -4838,7 +4868,7 @@ mod placed_tests {
     use super::{Copied, Placed};
 
     fn placed(copies: &[(usize, usize, usize)]) -> Placed {
-        let mut placed = Placed { copies: copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect(), values: Vec::new(), nodes: Vec::new() };
+        let mut placed = Placed { copies: copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect(), values: Vec::new(), frames: Vec::new() };
         placed.sort();
         placed
     }
