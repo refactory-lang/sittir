@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadCorpusEntries } from '../common.ts';
-import { runPortableRoundTrip } from '../portable-round-trip.ts';
+import { loadCorpusEntries, loadLanguageForGrammar, treeParser } from '../common.ts';
+import { runPortableRoundTrip, watchedTokens } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
 	csharp: 16,
@@ -48,6 +48,29 @@ describe('the portable round trip', () => {
 		expect(result).toMatchObject({ total: 2, pass: 2, astMatchPass: 2, carried: [], errors: [], astMismatches: [] });
 	});
 
+	it('matches a tree that differs only by a separator or a quote: the two read as one structure and no other token changes', async () => {
+		const result = await runPortableRoundTrip('python', [
+			{ name: 'trailing comma', source: 'x = [1, 2,]\n' },
+			{ name: 'quote', source: "x = f'a{b}'\n" },
+			{ name: 'written semicolon', source: 'x = 1;\n' }
+		]);
+		expect(result).toMatchObject({ total: 3, pass: 3, astMatchPass: 3, errors: [], astMismatches: [] });
+	});
+
+	it('counts a differing tree that loses a token or gains one, though the two read as one structure', async () => {
+		const python = await runPortableRoundTrip('python', [{ name: 'comment', source: 'x = 1  # one\n' }]);
+		expect(python).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'comment', stage: 'ast' }] });
+		const rust = await runPortableRoundTrip('rust', [{ name: 'crate visibility', source: 'crate mod foo;\n' }]);
+		expect(rust).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'crate visibility', stage: 'ast' }] });
+	});
+
+	it('counts a whitespace token the render changes: a leaf of the parse tree is a token whatever its text', async () => {
+		const java = await runPortableRoundTrip('java', [{ name: 'spaces after a text block opens', source: 'class A {\n  String s = """   \nx""";\n}\n' }]);
+		expect(java).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'spaces after a text block opens' }] });
+		const go = await runPortableRoundTrip('go', [{ name: 'statements on one line', source: 'package p\n\nfunc f() { a(); b() }\n' }]);
+		expect(go).toMatchObject({ total: 1, pass: 1, astMatchPass: 0, astMismatches: [{ entry: 'statements on one line' }] });
+	});
+
 	it('builds a form with no content back through its nullary builder', async () => {
 		const result = await runPortableRoundTrip('rust', [{ name: 'bare range', source: 'fn f() { ..; }' }]);
 		expect(result).toMatchObject({ total: 1, pass: 1, astMatchPass: 1, carried: [], errors: [], astMismatches: [] });
@@ -84,6 +107,27 @@ describe('the portable round trip', () => {
 
 	it('runs only for a grammar whose bindings give it a portable surface', async () => {
 		expect(await runPortableRoundTrip('scm', [{ name: 'node', source: '(a)' }])).toBeUndefined();
+	});
+});
+
+describe('the tokens a differing tree must keep', () => {
+	const tokensOf = async (grammar: string, source: string): Promise<readonly string[]> => {
+		using parser = treeParser(await loadLanguageForGrammar(grammar));
+		using tree = parser.parse(source);
+		return watchedTokens(tree.root);
+	};
+
+	it('are kept in order, so a comment that changes place counts', async () => {
+		const before = await tokensOf('typescript', '// @ts-expect-error\nf(a);\n// other\ng(b);\n');
+		const swapped = await tokensOf('typescript', '// other\nf(a);\n// @ts-expect-error\ng(b);\n');
+		expect([...swapped].sort()).toEqual([...before].sort());
+		expect(swapped).not.toEqual(before);
+	});
+
+	it('leave out the quotes of a delimiter pair, and keep a quote that opens no pair', async () => {
+		expect(await tokensOf('python', "x = f'a'\n")).toEqual(await tokensOf('python', 'x = f"a"\n'));
+		expect(await tokensOf('rust', "type X = T<'a>;\n")).toContain("'");
+		expect(await tokensOf('rust', 'const S: &str = r#"a"#;\n')).toEqual(['const', 'S', ':', '&', 'str', '=', 'r#', 'a', '#']);
 	});
 });
 
