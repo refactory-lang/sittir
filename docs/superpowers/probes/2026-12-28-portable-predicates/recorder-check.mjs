@@ -1,12 +1,13 @@
 // Exercise read-rules.mjs against the actual recorder and generated
 // selectors and slot tables. The tree, walk source and plan subjects are fixtures.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { queryFacet } from '../../../../packages/common/src/query.ts';
-import { holdTreeOn, mintTreeToken, registerTree } from '../../../../packages/common/src/tree-token.ts';
-import { holdsKinds } from '../../../../packages/common/src/language.ts';
-import { holds } from '../../../../packages/codegen/src/bindings/plan-holds.ts';
+import { queryFacet } from '../../../../packages/common/dist/query.js';
+import { holdTreeOn, mintTreeToken, registerTree } from '../../../../packages/common/dist/tree-token.js';
+import { holdsKinds } from '../../../../packages/common/dist/language.js';
+import { holds } from '../../../../packages/codegen/dist/bindings/plan-holds.js';
 import { TSKindId } from '../../../../packages/python/dist/kinds.js';
 import { portableKinds } from '../../../../packages/python/dist/portable/is.js';
 import { queryPaths } from '../../../../packages/python/dist/portable/query.js';
@@ -82,10 +83,10 @@ for (const kind of qualified.kinds) {
   check(qualified, row(kind, 'g', { [slot]: [id('g')] }), false);
 }
 check(qualified, id('f'), false);
-check(qualified, row(K.DottedName, 'f.g', { 0: [id('f')], 1: [id('g')] }), false);
+check(qualified, row(K.DottedName, 'f.g', { 0: [row(K.DottedName, 'f', { 1: [id('f')] })], 1: [id('g')] }), false);
 
 const attribute = name => row(K.Attribute, 'o.' + name, { 0: [id('o')], 1: [id(name)] });
-const list = args => row(K.ArgumentList, '()', { 0: [row(K.ArgumentListElements, '', { 0: args })] });
+const list = args => row(K.ArgumentList, '()', args.length ? { 0: [row(K.ArgumentListElements, '', { 0: args })] } : {});
 const call = (callee, args) => row(K.Call, callee.text + '(...)', { 0: [callee], 1: [list(args)] });
 const x = id('x');
 const f = id('f');
@@ -102,13 +103,14 @@ check(one, call(attribute('f'), [x, x]), false);
 check(one, call(attribute('g'), [x]), false);
 check(one, call(row(K.Subscript, 'o["f"]'), [x]), false);
 check(one, call(call(f, []), [x]), false);
+// Deliberately partial subject to test a missing slot in the evaluator.
 check(one, row(K.Call, 'f', { 0: [f] }), false);
 check(one, row(K.Call, 'f(x for x in xs)', { 0: [f], 1: [row(K.GeneratorExpression, '')] }), false);
 
 const typed = (name, type, kind = K.TypedParameter) =>
   row(kind, name, { 0: [id(name)], 1: [row(K.Type, type, { 0: [id(type)] })] });
 const fn = (...items) => row(K.FunctionDefinition, '', {
-  3: [row(K.Parameters, '', { 0: [row(K.ParametersElements, '', { 0: items })] })]
+  3: [row(K.Parameters, '', items.length ? { 0: [row(K.ParametersElements, '', { 0: items })] } : {})]
 });
 check(definitions, fn(typed('x', 'T')), true);
 check(definitions, fn(typed('x', 'T', K.TypedDefaultParameter)), true);
@@ -145,5 +147,21 @@ for (const lang of grammars) {
     if (refusal) assert.throws(run, error => error.message.includes(refusal));
     else assert.equal(run().plan.op, 'eq');
     console.log(lang, fn.name, refusal ?? 'recorded');
+  }
+}
+
+// Keep published excerpts in sync with the typed, native-tested examples.
+const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
+const examples = read('read-rules.mjs');
+const methods = read('methods.mjs').split('\n').map(line => line.trim());
+for (const doc of ['README.md', 'read-lowerings.md']) {
+  const blocks = [...read(doc).matchAll(/```js\n([\s\S]*?)\n```/g)];
+  assert.ok(blocks.length, `expected query examples in ${doc}`);
+  for (const [, block] of blocks) {
+    if (doc === 'README.md') {
+      for (const line of block.split('\n')) assert.ok(methods.includes(line.trim()), line);
+    } else {
+      for (const fn of block.split('\n\n')) assert.ok(examples.includes(fn), fn);
+    }
   }
 }
