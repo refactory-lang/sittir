@@ -459,9 +459,9 @@ The number of round-trip entries.
 
 The number of round-trip entries whose syntax tree matched.
 
-### `packages/tools/src/history.ts::ValidationRun::portableRoundTripCarried`
+### `packages/tools/src/history.ts::ValidationRun::portableRoundTripCarriedNodes`
 
-The number of round-trip entries that carried something past the structure.
+The number of nodes the reads keep whole in their structures, over every round-trip entry. A node kept because of a parse error is not counted. Samples recorded under `portableRoundTripCarried` counted the entries that keep a node, so the two do not compare.
 
 ### `packages/tools/src/history.ts::ValidationRun::builtRenderParseSpellingNormalized`
 
