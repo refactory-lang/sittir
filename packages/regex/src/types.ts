@@ -86,6 +86,20 @@ export type LeafStringMap = {
 	[TSKindId.Lt]: '<';
 	[TSKindId.LparenQmarkPEq]: '(?P=';
 	[TSKindId.Colon]: ':';
+	[TSKindId.PatternCharacter]: string;
+	[TSKindId.PosixClassName]: string;
+	[TSKindId.ClassCharacter]: string;
+	[TSKindId.Flags]: string;
+	[TSKindId.DecimalEscape]: string;
+	[TSKindId.CharacterClassEscapeText1]: string;
+	[TSKindId.CharacterClassEscapeText2]: string;
+	[TSKindId.UnicodeCharacterEscape]: string;
+	[TSKindId.UnicodePropertyValue]: string;
+	[TSKindId.UnicodePropertyName]: string;
+	[TSKindId.ControlEscape]: string;
+	[TSKindId.ControlLetterEscape]: string;
+	[TSKindId.GroupName]: string;
+	[TSKindId.DecimalDigits]: string;
 };
 
 export const KIND_NAMES: ReadonlyMap<number, string> = new Map([

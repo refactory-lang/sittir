@@ -18,10 +18,6 @@ export namespace Literal {
 				readonly suffix?: Slot<G, K, 'suffix', string>;
 				// r only
 			}
-			export interface Octal<G extends GrammarMap, K extends Under<'literal.number.integer.octal'> = 'literal.number.integer.octal'> {
-				readonly suffix?: Slot<G, K, 'suffix', string>;
-				// r only
-			}
 		}
 	}
 }

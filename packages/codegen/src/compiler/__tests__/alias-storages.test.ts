@@ -86,4 +86,9 @@ describe('the storages of an alias envelope', () => {
 	it('refuses several storages that do not include the word', () => {
 		expect(() => aliasEnvelopeStorages(rules as never, kindEntries as never, null)).toThrow(/alias envelope 'label' has 2 storages/);
 	});
+
+	it('reports none for a display over several tokens, which each stay a leaf of their own', () => {
+		const tokens = kindEntries.map((entry) => (entry.alias === true ? entry : { ...entry, terminal: true }));
+		expect(aliasEnvelopeStorages(rules as never, tokens as never, null).size).toBe(0);
+	});
 });

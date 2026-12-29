@@ -1,4 +1,5 @@
 import { armsDiffer } from '@sittir/model/arms';
+import { widestArms } from './widest-arms.ts';
 import type { AssembledAlias, AuthoredCompound } from './node-map.ts';
 import type { NodeMap } from '../types.ts';
 import { storageNodeOf, isAuthoredCompound } from './node-map.ts';
@@ -59,14 +60,14 @@ export function exclusiveArmsOf(node: FieldCarryingNode | AssembledAlias<FieldCa
 	}
 	const { armCount } = stamped[0]!.arms!;
 	const armIndexes = [...Array(armCount).keys()];
-	const shape = (index: number): { keys: string[]; needed: string[] } => ({
-		keys: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
-		needed: stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
-	});
-	const arms = armIndexes.map(shape).filter((arm, at, all) => all.findIndex((other) => other.keys.join() === arm.keys.join() && other.needed.join() === arm.needed.join()) === at);
+	const shape = (index: number): readonly [holds: readonly string[], needs: readonly string[]] => [
+		stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index)).map((slot) => slot.propertyName),
+		stamped.filter((slot) => slot.arms!.held.some((held) => held.arm === index && held.required)).map((slot) => slot.propertyName)
+	];
+	const arms = widestArms(armIndexes.map(shape));
 	const flags = new Set(stamped.filter((slot) => slot.storageInfo?.kind === 'boolean').map((slot) => slot.propertyName));
-	if (!armsDiffer(arms.map((arm) => [arm.keys.filter((key) => !flags.has(key)), arm.needed] as const))) return undefined;
-	return { keys: stamped.map((slot) => slot.propertyName), arms };
+	if (!armsDiffer(widestArms(arms.map(([holds, needs]) => [holds.filter((key) => !flags.has(key)), needs] as const)))) return undefined;
+	return { keys: stamped.map((slot) => slot.propertyName), arms: arms.map(([keys, needed]) => ({ keys, needed })) };
 }
 
 export function exclusiveArmsOfNode(node: AssembledNode): ExclusiveArms | undefined {

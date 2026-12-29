@@ -6,11 +6,6 @@ export namespace Declaration {
 			readonly override?: Modifier;
 			// t only
 		}
-		export namespace Field {
-			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.field.signature'> = 'declaration.member.field.signature'> {
-				readonly override?: Modifier;
-			}
-		}
 		export namespace Method {
 			export interface Signature<G extends GrammarMap, K extends Under<'declaration.member.method.signature'> = 'declaration.member.method.signature'> {
 				readonly override?: Modifier;
@@ -22,9 +17,5 @@ export namespace Declaration {
 				}
 			}
 		}
-	}
-	export interface Parameter<G extends GrammarMap, K extends Under<'declaration.parameter'> = 'declaration.parameter'> {
-		readonly override?: Modifier;
-		// t only
 	}
 }

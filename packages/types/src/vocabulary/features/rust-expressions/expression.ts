@@ -11,7 +11,7 @@ export namespace Expression {
 	}
 	export type Loop<G extends GrammarMap> = V.Statement.Loop.Any<G>;
 	export type Match<G extends GrammarMap> = V.Statement.Match<G>;
-	export type Return<G extends GrammarMap> = V.Statement.Return<G>;
+	export type Return<G extends GrammarMap> = V.Statement.Return.Any<G>;
 	export namespace Call {
 		export interface Qualified<G extends GrammarMap, K extends Under<'expression.call.qualified'> = 'expression.call.qualified'> extends SubKindOf<V.Expression.Call<G, K>, 'arguments' | 'callee'> {
 			// claimed by r

@@ -37,9 +37,9 @@ type Builders = any;
 
 const BUILT: Readonly<Record<string, (build: Builders) => readonly (readonly [made: unknown, written: string])[]>> = {
 	csharp: (build) => [
-		[build.memberAccessExpression({ expression: build.integerLiteral('1'), operator: '.', name: 'b' }), '1.b'],
+		[build.memberAccessExpression({ object: build.integerLiteral('1'), operator: '.', property: 'b' }), '1.b'],
 		[
-			build.returnStatement(build.memberAccessExpression({ expression: 'a1', operator: '.', name: 'b' })),
+			build.returnStatement(build.memberAccessExpression({ object: 'a1', operator: '.', property: 'b' })),
 			'return a1.b;'
 		]
 	],

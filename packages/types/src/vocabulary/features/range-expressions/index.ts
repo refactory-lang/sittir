@@ -1,7 +1,6 @@
 export type * from './expression.ts';
-export type * from './pattern.ts';
 
-/** Range expressions: a range of values written with its bounds. */
+/** Range expressions: a range of values written with its bounds, the last one left out. */
 export interface RangeExpressions {
 	readonly 'range-expressions': true;
 }

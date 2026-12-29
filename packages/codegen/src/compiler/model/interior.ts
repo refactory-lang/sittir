@@ -3,7 +3,7 @@ import { CHOICE, PATTERN, STRING } from '@sittir/model/rule-types'; // @rule-typ
 import { emitShapeFailure } from '../diagnostics/emit-diagnostics.ts';
 import { escapeRegexLiteral } from '../../util/word-matcher.ts';
 import { AbstractAssembledCompound, AssembledLexedPattern, AssembledNonterminal, AssembledPattern, isPatternValue, isRequired, storageNodeOf, type AssembledNode, type InteriorMember } from './node-map.ts';
-import { isTextLeaf, lexedContentSlot, slotLiteralValues } from './shared.ts';
+import { isTextLeaf, lexedContentSlot, registeredSlots, slotLiteralValues } from './shared.ts';
 import { anchoredLeafRegex } from './leaf-pattern.ts';
 import type { PortableDecimalParts } from '@sittir/types';
 import { asLexed, withoutCaptures } from '../../util/pattern-pieces.ts';
@@ -100,15 +100,16 @@ function walkInterior(node: AbstractAssembledCompound, members: readonly Interio
 			continue;
 		}
 		if (!('field' in member)) unsupported(node.kind, `member of type ${member.type} is neither template text nor a slot`);
-		const { field, value } = member;
+		const { field, value, coOptional } = member;
 		const slot = node.slots.find((s) => s.name === field);
 		if (slot === undefined) unsupported(node.kind, `member '${field}' names no slot of the kind`);
-		if (member.type === PATTERN && value !== undefined) out.push({ slot: slot.name, pattern: value, ...(isRequired(slot) ? {} : { optional: true as const }) });
+		const absent = coOptional === undefined ? !isRequired(slot) : !coOptional.required;
+		if (member.type === PATTERN && value !== undefined) out.push({ slot: slot.name, pattern: value, ...(absent ? { optional: true as const } : {}) });
 		else if (member.type === STRING && value !== undefined) out.push({ flag: slot.name, text: value });
 		else if (member.type === CHOICE && slot.values.length > 0 && slot.values.every(isPatternValue)) {
-			out.push({ slot: slot.name, pattern: slot.values[0]!.pattern, optional: true });
+			out.push({ slot: slot.name, pattern: slot.values[0]!.pattern, ...(coOptional?.required === true ? {} : { optional: true as const }) });
 		} else if (member.type === CHOICE) {
-			out.push({ enum: slot.name, values: [...new Set(slotLiteralValues(slot))], optional: !isRequired(slot) });
+			out.push({ enum: slot.name, values: [...new Set(slotLiteralValues(slot))], optional: absent });
 		} else unsupported(node.kind, `member '${field}' of type ${member.type} is not a pattern, a literal or an enum of literals`);
 	}
 	return out;
@@ -297,10 +298,15 @@ export interface BareInteriorText {
 	readonly number: NumberShape | undefined;
 }
 
+const holdsOnlyOptions = (node: AssembledNode): boolean => {
+	const storage = storageNodeOf(node);
+	return storage instanceof AbstractAssembledCompound && storage.slots.length > 0 && registeredSlots(storage).length === storage.slots.length;
+};
+
 export function bareInteriorText(kind: string, node: AssembledNode): BareInteriorText | undefined {
 	if (lexedContentSlot(node) !== undefined) return undefined;
 	const interior = interiorOf(node);
-	if (interior === undefined) return undefined;
+	if (interior === undefined || holdsOnlyOptions(node)) return undefined;
 	return { number: numberShape(interiorGuard(interior)) };
 }
 

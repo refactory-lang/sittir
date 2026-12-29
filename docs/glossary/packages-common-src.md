@@ -975,10 +975,6 @@ How the native query names a node it found that has a record of its own: the rec
 
 A value's kind, as the kind test and a query's slot entries read it: a node's numeric `$type`, or a bare kind id itself, since a keyword leaf reads as its kind id and the guards read it that way; anything else has none. A walk yields a node its read stores as a unit as that bare id, as a slot read stores it (`batches`), so its entry's kind is the id on every route; a coordinate's `$type` stays the shared stamp.
 
-### `packages/common/src/runtime.ts::coerceBitflagStorage`
-
-A bitflag slot's loose input as the number the slot stores: a number as it is (0 as absent), an array as the union of its items' bits, and a node or text as the bit of its text's position in `texts`. Absent, `false`, an unknown text or no bits at all store as `undefined`. The factories call it.
-
 ### `packages/common/src/runtime.ts::coerceBooleanKeywordStorage`
 
 A keyword-presence slot's loose input as what the slot stores: `true` for any present value (a non-empty array included) and `false` for absent, `false` or an empty array: a presence flag is always a boolean, never `undefined`. The factories call it for every keyword marker slot.
@@ -2052,6 +2048,14 @@ Runs a callback of `render` or `create` through the `attempt` of the engine's st
 ### `packages/common/src/create-engine.ts::releasing`
 
 A render handle whose text and save are the wrapped render's, written through `writeText`. It calls `release` once the text was made, because the text is kept and answers `toString`, `print` and `save` from then on. A handle that is disposed first disposes the wrapped render, then calls `release`, also when that first step throws. One that was only saved holds on to the node: each save is written from it anew.
+
+### `packages/common/src/create-engine.ts::textAdmitterOf`
+
+The handle's `admitText`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when the text a builder's parts make is not the text of its kind.
+
+### `packages/common/src/create-engine.ts::groupAdmitterOf`
+
+The handle's `admitGroup`, chosen once at assembly: `undefined` in the default mode, and in `'runtime'` mode a check that throws when a part of an optional group is given without one the group needs, naming both.
 
 ### `packages/common/src/verify-structure.ts::checkRow`
 
@@ -3239,7 +3243,7 @@ The refusal of a part of a draft that reaches anything but the builders of its o
 
 ### `packages/common/src/draft.ts::DraftSession`
 
-The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware, admission or `settle`, which take finished nodes. It reads the engine through the engine's own handle, so disposal reaches it.
+The constructions of one callback. It keeps each draft node's data in a `WeakMap`, made on the first construction, and the handle its builders run under. The handle is the callback's own: its `records` are the language's draft builders, so the dispatch of `factories/raw.ts` sends every nested build to them, and it carries none of the engine's middleware or `settle`, which take finished nodes, nor its `admit`, since a draft checks what it is given when it stages a node. It does carry the engine's `admitText` and `admitGroup`: the parts of an optional group are only complete in the builder that derives them, so a draft's builders check them as any other builder does. It reads the engine through the engine's own handle, so disposal reaches it.
 
 It also knows the parts of the draft the callback has been shown, and the item behind each (`show`, `partOf`). Its builders take such a part as a node.
 

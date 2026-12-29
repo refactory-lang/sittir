@@ -441,7 +441,7 @@ export default grammar(enrich(base), wire({
 	},
 
 	edits: {
-		parenthesized_list_splat: { 1: field('content') },
+		parenthesized_list_splat: [{ 1: field('content') }, { 'content:/(list_splat)': arm.default }],
 		list_splat_pattern: { 1: field('target') },
 		dictionary_splat_pattern: { 1: field('target') },
 		typed_parameter: { 0: field('name') },

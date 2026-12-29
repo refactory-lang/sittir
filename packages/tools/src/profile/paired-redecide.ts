@@ -22,7 +22,8 @@ const distinct = <T>(items: readonly T[], keyOf: (item: T) => string): T[] => [.
 
 const keyOfRow = (row: RowSummary): string => `${row.versus} ${row.grammar} ${row.row}`;
 
-function redecidedMarkdown(summary: PairedSummary, changes: readonly RowChange[]): string {
+function redecidedMarkdown(summary: PairedSummary, changes: readonly RowChange[], from: string): string {
+	const earlier = ('rebuilt' in summary && (summary.rebuilt as readonly unknown[]).length > 0) || summary.arena.some((reading) => !('figure' in reading));
 	const note = [
 		'# Paired run',
 		'',
@@ -33,9 +34,10 @@ function redecidedMarkdown(summary: PairedSummary, changes: readonly RowChange[]
 		'| grammar | row | versus | was | on pairs | now | on pairs |',
 		'|---|---|---|---|---|---|---|',
 		...changes.map((c) => `| ${c.grammar} | ${c.row} | ${c.versus} | ${c.from} | ${c.fromPairs} | ${c.to} | ${c.toPairs} |`),
-		''
+		'',
+		...(earlier ? [`The run's memory figures were recorded by an earlier runner and stand as written in ${join(from, 'summary.md')} and summary.json.`, ''] : [])
 	].join('\n');
-	return summaryMarkdown(summary).replace('# Paired run\n', () => note);
+	return summaryMarkdown(earlier ? { ...summary, arena: [] } : summary).replace('# Paired run\n', () => note);
 }
 
 export function redecide(from: string, into: string, seed = 1): RowChange[] {
@@ -106,6 +108,6 @@ export function redecide(from: string, into: string, seed = 1): RowChange[] {
 	const decided: PairedSummary = { ...summary, rows, values: values.medians() };
 	mkdirSync(into, { recursive: true });
 	writeFileSync(join(into, 'summary.json'), JSON.stringify(decided, null, 2) + '\n');
-	writeFileSync(join(into, 'summary.md'), redecidedMarkdown(decided, changes));
+	writeFileSync(join(into, 'summary.md'), redecidedMarkdown(decided, changes, from));
 	return changes;
 }

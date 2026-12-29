@@ -1,9 +1,9 @@
 export type * from './clause.ts';
-export type * from './declaration.ts';
 
 import type { Modules } from '../index.ts';
+import type { PathAliases } from '../path-aliases/index.ts';
 
-/** Import trees: several names imported through one shared path, and a whole package taken in by its name. */
-export interface ImportTrees extends Modules {
+/** Import trees: several names imported through one shared path. */
+export interface ImportTrees extends Modules, PathAliases {
 	readonly 'import-trees': true;
 }

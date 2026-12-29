@@ -1,5 +1,4 @@
 export type * from './declaration.ts';
-export type * from './expression.ts';
 
 import type { TypeAnnotations } from '../index.ts';
 

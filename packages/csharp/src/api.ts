@@ -5,6 +5,10 @@ import { nativeLanguageEngine, type ParsedRoot } from '@sittir/common/engine';
 import type { ir as looseIr } from './ir.js';
 import type { ir as strictIr } from './ir-strict.js';
 import { isMember, membersOf, type is } from './is.js';
+import { queryPaths, queryModifiers, querySlotModifiers } from './portable/query.js';
+import type { PortableIs, PortableKinds } from './portable/index.js';
+import type { portableBuild } from './portable/build.js';
+import type { CsharpMap } from './portable/map.js';
 import type { TSKindId } from './kinds.js';
 import type { FixedTextKindId, TypeKeyOf, NamespaceMap, CsharpNode, CsharpTypeMap } from './types.js';
 import type { IndentChar, Options } from './options.js';
@@ -21,8 +25,12 @@ export interface CsharpAPI extends LanguageAPI {
 		readonly default: typeof looseIr;
 		readonly strict: typeof strictIr;
 	};
-	readonly is: typeof is;
-	readonly kinds: typeof TSKindId;
+	readonly is: typeof is & {
+		readonly portable: PortableIs;
+	};
+	readonly kinds: typeof TSKindId & {
+		readonly portable: PortableKinds;
+	};
 	readonly types: KindTypes<TypeKeyOf, NamespaceMap>;
 	readonly root: CompilationUnitTree;
 	readonly node: CsharpNode;
@@ -31,6 +39,12 @@ export interface CsharpAPI extends LanguageAPI {
 	readonly options: Options & IndentOption<string, IndentChar>;
 	readonly indentChar: IndentChar;
 	readonly empty: CsharpTypeMap['empty'];
+	readonly portable: {
+		readonly map: CsharpMap;
+		readonly kinds: PortableKinds;
+		readonly is: PortableIs;
+		readonly build: typeof portableBuild;
+	};
 }
 
 export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<CsharpAPI>>({
@@ -52,7 +66,7 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 			{ open: '/*', close: '/', build: (text: string) => buildCommentArm2(text as `/*${string}/`, false) }
 		])
 	}),
-	rootKinds: Object.freeze([253]),
+	rootKinds: Object.freeze([256]),
 	querySlots,
 	querySlotPaths,
 	querySlotKinds,
@@ -62,5 +76,12 @@ export const hooks: LanguageHooks<CsharpAPI> = Object.freeze<LanguageHooks<Cshar
 	createNative: (options) => nativeLanguageEngine<CsharpAPI, IndentChar>(createRenderEngine(options)),
 	wrap: (root, tree) => wrapNode(root as CompilationUnitRoot & ParsedRoot, tree as TreeHandle),
 	hydrate: (node, tree) => hydrate(node, tree as TreeHandle),
-	view: viewNode
+	view: viewNode,
+	portableModules: Object.freeze({
+		build: () => import('./portable/build.js').then((m) => m.portableBuild),
+		project: () => import('./portable/project.js').then((m) => m.project)
+	}),
+	queryPaths,
+	queryModifiers,
+	querySlotModifiers
 });

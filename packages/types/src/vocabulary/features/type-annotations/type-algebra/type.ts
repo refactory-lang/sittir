@@ -12,16 +12,7 @@ export namespace Type {
 		}
 	}
 	export namespace Element {
-		export interface Tuple<G extends GrammarMap, K extends Under<'type.element.tuple'> = 'type.element.tuple'> extends SubKindOf<V.Type<G, K>> {
-			readonly $path: K;
-		}
 		export namespace Tuple {
-			export interface Member<G extends GrammarMap, K extends Under<'type.element.tuple.member'> = 'type.element.tuple.member'> extends SubKindOf<V.Type.Element.Tuple<G, K>> {
-				// claimed by t
-				readonly $path: K;
-				readonly name?: Slot<G, K, 'name', V.Identifier.Any<G> | V.Pattern.Element.Spread<G>>;
-				readonly type: Slot<G, K, 'type', V.Identifier.Any<G> | V.Type.Any<G>>;
-			}
 			export namespace Member {
 				export interface Optional<G extends GrammarMap, K extends Under<'type.element.tuple.member.optional'> = 'type.element.tuple.member.optional'> extends SubKindOf<V.Type.Element.Tuple.Member<G, K>, 'name'> {
 					// claimed by t
@@ -96,8 +87,6 @@ export namespace Type {
 			// claimed by t
 			export type Big<G extends GrammarMap> = Text<G, 'type.primitive.integral.big'>;
 		}
-		// claimed by t
-		export type Object<G extends GrammarMap> = Text<G, 'type.primitive.object'>;
 		// claimed by t
 		export type Symbol<G extends GrammarMap> = Text<G, 'type.primitive.symbol'>;
 		// claimed by t

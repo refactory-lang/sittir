@@ -72,6 +72,11 @@ export function lexedContentSlot(node: AssembledNode): AssembledNonterminal | un
 	return text.length === 1 && isRequired(text[0]!) ? text[0] : undefined;
 }
 
+export function bareTextSlot(node: AssembledNode): AssembledNonterminal | undefined {
+	const content = lexedContentSlot(node);
+	return content !== undefined && storageNodeOf(node).slots.every((slot) => slot === content || slot.registeredOption !== undefined || !isRequired(slot)) ? content : undefined;
+}
+
 export interface OwnTextLeaf {
 	readonly slot: AssembledNonterminal;
 	readonly open: string;
@@ -256,14 +261,14 @@ export function transparentContentKindNames(kinds: readonly string[], nodeMap: N
 export type FromBareInput = 'value' | 'elements';
 
 export function bareValueSlot(node: AssembledNode, nodeMap: NodeMap): AssembledNonterminal | undefined {
-	return resolveDirectFactorySlot(node, nodeMap) ?? lexedContentSlot(node);
+	return resolveDirectFactorySlot(node, nodeMap) ?? bareTextSlot(node);
 }
 
 export function fromBareInput(node: AssembledNode, nodeMap: NodeMap): FromBareInput | null {
 	if (storageNodeOf(node) instanceof AssembledList) return 'elements';
 	const shape = classifyFactoryShape(node, nodeMap);
 	if (shape === 'direct' || shape === 'forwarded') return 'value';
-	return lexedContentSlot(node) === undefined ? null : 'value';
+	return bareTextSlot(node) === undefined ? null : 'value';
 }
 
 export function classifyKindsForResolver(

@@ -97,6 +97,6 @@ describe('where a node goes in the grammars', () => {
 		expect(takerAt(rust, 'expression_statement', 'content', 'call_expression')).toBe('expression_statement_terminated');
 		const { nodeMap: csharp } = await emitReadyModel('csharp');
 		expect(takerAt(csharp, 'method_declaration', 'body', 'invocation_expression')).toBe('arrow_expression_clause');
-		expect(takerAt(csharp, 'query_expression', 'select_or_group_clause', 'invocation_expression')).toBe('select_clause');
+		expect(takerAt(csharp, 'query_expression', 'body', 'invocation_expression')).toBe('select_clause');
 	});
 });

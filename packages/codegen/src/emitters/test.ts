@@ -834,7 +834,7 @@ function stubCloses(
 function stubKindsOf(field: AssembledNonterminal, nodeMap: NodeMap): readonly string[] {
 	if (patternSlotDummy(field) !== undefined) return [];
 	const storageInfo = resolveFieldStorageInfo(field, nodeMap);
-	if (isTextEnum(storageInfo) || ['boolean', 'bitflag', 'kindEnum'].includes(storageInfo.kind)) return [];
+	if (isTextEnum(storageInfo) || ['boolean', 'kindEnum'].includes(storageInfo.kind)) return [];
 	return slotKindNames(field);
 }
 
@@ -879,7 +879,6 @@ function dummyValueForField(
 	}
 	if (storageInfo.kind === 'boolean') return booleanValue(true);
 	if (storageInfo.kind === 'count') return numberValue(1);
-	if (storageInfo.kind === 'bitflag') return assertedValue(numberValue(0), 'never');
 	if (storageInfo.kind === 'kindEnum') {
 		const enumKind = depth === 0 ? undefined : storageInfo.enumKinds[0];
 		if (enumKind !== undefined && hasCatalogEntry(kindEntries, enumKind)) return kindValue(enumKind, kindEntries, nodeMap);
@@ -1000,7 +999,6 @@ function dummyValue(
 	const kw = keywordPresenceKind(field, nodeMap);
 	if (kw === 'boolean') return booleanValue(true);
 	if (kw === 'count') return numberValue(1);
-	if (kw === 'bitflag') return assertedValue(numberValue(0), 'never');
 	if (strict) {
 		const storageInfo = resolveFieldStorageInfo(field, nodeMap);
 		const text = storageInfo.texts[0];

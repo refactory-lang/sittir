@@ -20,6 +20,9 @@ type AppName = Check<Same<App['name'], BoundTo<'function.name'> | undefined>>;
 type AppTarget = Check<Same<App['genericTarget'], BoundTo<'function'>>>;
 type FromReturn = Check<Same<FunctionResult, BoundTo<'returnType'> | undefined>>;
 type FromGetter = Check<Same<GetterResult, BoundTo<'type'> | undefined>>;
+type OperatorResult = Check<Same<Read.Declaration.Member.Operator<Core>['result'], BoundTo<'returnType'>>>;
+type PointerResult = Check<Same<Read.Type.Expression.Function.Pointer<Core>['result'], BoundTo<'returnType'>>>;
+type DelegateResult = Check<Same<Read.Declaration.Type.Delegate<Core>['result'], BoundTo<'returnType'>>>;
 type NotAnInput = Check<'result' extends keyof V.BuildInput<Core, 'declaration.function'> ? false : true>;
 type NotAChild = Check<'name' extends keyof V.Expression.Member<Core> ? false : true>;
 

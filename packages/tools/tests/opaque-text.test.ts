@@ -9,12 +9,22 @@ import { loadNodeModel } from '../src/validate/common.ts';
 
 const GRAMMARS = ['rust', 'typescript', 'python', 'java', 'csharp', 'go', 'regex', 'scm'] as const;
 
-/** The kinds whose slots may all be left out: a raw string's end needs only its hash marks, of which there may be none, and native code leaves the quotes of a string's start and end to the string that holds them. */
+/** The kinds whose slots may all be left out: a raw string's end needs only its hash marks, of which there may be none, native code leaves the quotes of a string's start and end to the string that holds them, and a C# delimiter or empty text has its fixed marks alone. */
 const PRINTED_WITHOUT_SLOTS: { readonly [grammar: string]: readonly (readonly [kind: string, text: string])[] } = {
 	rust: [['raw_string_literal_end', '"']],
 	python: [
 		['string_start', ''],
 		['string_end', '']
+	],
+	csharp: [
+		['verbatim_string_literal_text', '@""'],
+		['interpolation_raw_start', '$'],
+		['interpolation_start_quote', '"""'],
+		['interpolation_end_quote', '"""'],
+		['interpolation_open_brace', '{'],
+		['interpolation_close_brace', '}'],
+		['raw_string_start', '"""'],
+		['raw_string_end', '"""']
 	]
 };
 

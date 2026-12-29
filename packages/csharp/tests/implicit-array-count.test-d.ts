@@ -1,6 +1,6 @@
 /**
- * Type-level pin: C#'s implicit array holds its commas as a count. A build or loose input takes `commas` as a number
- * and may leave it out (a `repeat(',')` left out is 0), and the read gives a number.
+ * Type-level pin: C#'s implicit array has the rank an array creation has, a list with a hole for each dimension. A
+ * build or loose input gives it as holes, and the read gives the holes back.
  *
  * Compile-time only: `pnpm --filter @sittir/csharp type-check`.
  */
@@ -11,14 +11,8 @@ import type * as T from '../src/types.ts';
 type Config = T.ImplicitArrayCreationExpression.Config;
 type LooseConfig = T.ImplicitArrayCreationExpression.LooseConfig;
 
-export type ReadGivesANumber = Expect<Identical<ReturnType<T.ImplicitArrayCreationExpression['commas']>, number>>;
+export type ReadGivesTheHoles = Expect<Identical<Extract<ReturnType<T.ImplicitArrayCreationExpression['rank']>[number], null>, null>>;
 
-export function anInputTakesANumberOrLeavesItOut(
-	initializerExpression: Config['initializerExpression']
-): readonly [Config, LooseConfig, Config, LooseConfig] {
-	return [{ commas: 2, initializerExpression }, { commas: 2, initializerExpression }, { initializerExpression }, { initializerExpression }];
-}
-
-export function aGivenCountReadsAsANumber(config: Config, loose: LooseConfig): readonly (number | undefined)[] {
-	return [config.commas, loose.commas];
+export function anInputTakesHoles(initializerExpression: Config['initializerExpression'], loose: LooseConfig['initializerExpression']): readonly [Config['initializerExpression'], LooseConfig] {
+	return [initializerExpression, { rank: [null, null], initializerExpression: loose }];
 }

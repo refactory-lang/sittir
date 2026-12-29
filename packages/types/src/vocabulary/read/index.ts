@@ -84,6 +84,10 @@ export namespace Type {
 		}
 
 		export namespace Function {
+			export interface Pointer<G extends GrammarMap> extends V.Type.Expression.Function.Pointer<G>, HasResult<V.Type.Expression.Function.Pointer<G>['returnType']> {
+				readonly result: BoundTo<'returnType'>;
+			}
+
 			export interface Constructor<G extends GrammarMap> extends V.Type.Expression.Function.Constructor<G>, HasResult<V.Type.Expression.Function.Constructor<G>['type']> {
 				readonly result: BoundTo<'type'>;
 			}
@@ -101,6 +105,12 @@ export namespace Pattern {
 }
 
 export namespace Declaration {
+	export namespace Type {
+		export interface Delegate<G extends GrammarMap> extends V.Declaration.Type.Delegate<G>, HasResult<V.Declaration.Type.Delegate<G>['returnType']> {
+			readonly result: BoundTo<'returnType'>;
+		}
+	}
+
 	export interface Function<G extends GrammarMap> extends V.Declaration.Function<G>, HasResult<V.Declaration.Function<G>['returnType']> {
 		readonly result?: BoundTo<'returnType'>;
 	}
@@ -112,6 +122,10 @@ export namespace Declaration {
 	}
 
 	export namespace Member {
+		export interface Operator<G extends GrammarMap> extends V.Declaration.Member.Operator<G>, HasResult<V.Declaration.Member.Operator<G>['returnType']> {
+			readonly result: BoundTo<'returnType'>;
+		}
+
 		export interface Constructor<G extends GrammarMap> extends V.Declaration.Member.Constructor<G>, HasResult<V.Declaration.Member.Constructor<G>['returnType']> {
 			readonly result?: BoundTo<'returnType'>;
 		}

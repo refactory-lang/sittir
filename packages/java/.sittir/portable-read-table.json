@@ -224,6 +224,11 @@
 				297
 			]
 		},
+		"declaration.member.constructor.compact.protected.internal": {
+			"ids": [
+				297
+			]
+		},
 		"declaration.member.constructor.compact.public": {
 			"ids": [
 				297
@@ -236,6 +241,12 @@
 			]
 		},
 		"declaration.member.constructor.protected": {
+			"ids": [
+				297,
+				261
+			]
+		},
+		"declaration.member.constructor.protected.internal": {
 			"ids": [
 				297,
 				261
@@ -267,6 +278,11 @@
 				266
 			]
 		},
+		"declaration.member.field.protected.internal": {
+			"ids": [
+				266
+			]
+		},
 		"declaration.member.field.public": {
 			"ids": [
 				266
@@ -284,6 +300,11 @@
 			]
 		},
 		"declaration.member.method.protected": {
+			"ids": [
+				296
+			]
+		},
+		"declaration.member.method.protected.internal": {
 			"ids": [
 				296
 			]
@@ -311,6 +332,11 @@
 				296
 			]
 		},
+		"declaration.member.method.signature.abstract.protected.internal": {
+			"ids": [
+				296
+			]
+		},
 		"declaration.member.method.signature.abstract.public": {
 			"ids": [
 				270,
@@ -332,6 +358,11 @@
 				296
 			]
 		},
+		"declaration.member.method.signature.extern.protected.internal": {
+			"ids": [
+				296
+			]
+		},
 		"declaration.member.method.signature.extern.public": {
 			"ids": [
 				296
@@ -343,6 +374,11 @@
 			]
 		},
 		"declaration.member.method.signature.protected": {
+			"ids": [
+				296
+			]
+		},
+		"declaration.member.method.signature.protected.internal": {
 			"ids": [
 				296
 			]
@@ -373,6 +409,11 @@
 				296
 			]
 		},
+		"declaration.member.method.signature.static.extern.protected.internal": {
+			"ids": [
+				296
+			]
+		},
 		"declaration.member.method.signature.static.extern.public": {
 			"ids": [
 				296
@@ -384,6 +425,11 @@
 			]
 		},
 		"declaration.member.method.signature.static.protected": {
+			"ids": [
+				296
+			]
+		},
+		"declaration.member.method.signature.static.protected.internal": {
 			"ids": [
 				296
 			]
@@ -404,6 +450,11 @@
 			]
 		},
 		"declaration.member.method.static.protected": {
+			"ids": [
+				296
+			]
+		},
+		"declaration.member.method.static.protected.internal": {
 			"ids": [
 				296
 			]
@@ -479,6 +530,12 @@
 				267
 			]
 		},
+		"declaration.type.class.protected.internal": {
+			"ids": [
+				250,
+				267
+			]
+		},
 		"declaration.type.class.public": {
 			"ids": [
 				250,
@@ -500,6 +557,11 @@
 				267
 			]
 		},
+		"declaration.type.class.record.protected.internal": {
+			"ids": [
+				267
+			]
+		},
 		"declaration.type.class.record.public": {
 			"ids": [
 				267
@@ -516,6 +578,11 @@
 			]
 		},
 		"declaration.type.enum.protected": {
+			"ids": [
+				246
+			]
+		},
+		"declaration.type.enum.protected.internal": {
 			"ids": [
 				246
 			]
@@ -546,6 +613,11 @@
 				268
 			]
 		},
+		"declaration.type.interface.annotation.protected.internal": {
+			"ids": [
+				268
+			]
+		},
 		"declaration.type.interface.annotation.public": {
 			"ids": [
 				268
@@ -558,6 +630,12 @@
 			]
 		},
 		"declaration.type.interface.protected": {
+			"ids": [
+				268,
+				272
+			]
+		},
+		"declaration.type.interface.protected.internal": {
 			"ids": [
 				268,
 				272
@@ -3419,7 +3497,7 @@
 				]
 			},
 			{
-				"path": "declaration.type.enum.protected",
+				"path": "declaration.type.enum.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -3550,7 +3628,7 @@
 				]
 			},
 			{
-				"path": "declaration.type.class.protected",
+				"path": "declaration.type.class.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -3688,7 +3766,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.constructor.protected",
+				"path": "declaration.member.constructor.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -3819,7 +3897,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.field.protected",
+				"path": "declaration.member.field.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -3938,7 +4016,7 @@
 				]
 			},
 			{
-				"path": "declaration.type.class.record.protected",
+				"path": "declaration.type.class.record.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -4062,7 +4140,7 @@
 				]
 			},
 			{
-				"path": "declaration.type.interface.annotation.protected",
+				"path": "declaration.type.interface.annotation.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -4334,7 +4412,7 @@
 				]
 			},
 			{
-				"path": "declaration.type.interface.protected",
+				"path": "declaration.type.interface.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -4762,7 +4840,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.static.protected",
+				"path": "declaration.member.method.static.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -4829,7 +4907,7 @@
 				"refines": [
 					"declaration.member.method",
 					"declaration.member.method.static",
-					"declaration.member.method.protected"
+					"declaration.member.method.protected.internal"
 				]
 			},
 			{
@@ -4997,7 +5075,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.signature.static.extern.protected",
+				"path": "declaration.member.method.signature.static.extern.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -5077,14 +5155,14 @@
 				],
 				"refines": [
 					"declaration.member.method",
-					"declaration.member.method.static.protected",
+					"declaration.member.method.static.protected.internal",
 					"declaration.member.method.static",
-					"declaration.member.method.protected",
-					"declaration.member.method.signature.static.protected",
+					"declaration.member.method.protected.internal",
+					"declaration.member.method.signature.static.protected.internal",
 					"declaration.member.method.signature.static.extern",
-					"declaration.member.method.signature.extern.protected",
+					"declaration.member.method.signature.extern.protected.internal",
 					"declaration.member.method.signature.static",
-					"declaration.member.method.signature.protected",
+					"declaration.member.method.signature.protected.internal",
 					"declaration.member.method.signature.extern",
 					"declaration.member.method.signature"
 				]
@@ -5287,7 +5365,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.protected",
+				"path": "declaration.member.method.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -5461,7 +5539,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.signature.abstract.protected",
+				"path": "declaration.member.method.signature.abstract.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -5524,9 +5602,9 @@
 				],
 				"refines": [
 					"declaration.member.method",
-					"declaration.member.method.protected",
+					"declaration.member.method.protected.internal",
 					"declaration.member.method.signature.abstract",
-					"declaration.member.method.signature.protected",
+					"declaration.member.method.signature.protected.internal",
 					"declaration.member.method.signature"
 				]
 			},
@@ -5603,7 +5681,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.signature.static.protected",
+				"path": "declaration.member.method.signature.static.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -5666,11 +5744,11 @@
 				],
 				"refines": [
 					"declaration.member.method",
-					"declaration.member.method.static.protected",
+					"declaration.member.method.static.protected.internal",
 					"declaration.member.method.static",
-					"declaration.member.method.protected",
+					"declaration.member.method.protected.internal",
 					"declaration.member.method.signature.static",
-					"declaration.member.method.signature.protected",
+					"declaration.member.method.signature.protected.internal",
 					"declaration.member.method.signature"
 				]
 			},
@@ -5887,7 +5965,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.signature.extern.protected",
+				"path": "declaration.member.method.signature.extern.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -5950,8 +6028,8 @@
 				],
 				"refines": [
 					"declaration.member.method",
-					"declaration.member.method.protected",
-					"declaration.member.method.signature.protected",
+					"declaration.member.method.protected.internal",
+					"declaration.member.method.signature.protected.internal",
 					"declaration.member.method.signature.extern",
 					"declaration.member.method.signature"
 				]
@@ -6179,7 +6257,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.method.signature.protected",
+				"path": "declaration.member.method.signature.protected.internal",
 				"within": [],
 				"test": [
 					{
@@ -6225,7 +6303,7 @@
 				],
 				"refines": [
 					"declaration.member.method",
-					"declaration.member.method.protected",
+					"declaration.member.method.protected.internal",
 					"declaration.member.method.signature"
 				]
 			},
@@ -6396,7 +6474,7 @@
 				]
 			},
 			{
-				"path": "declaration.member.constructor.compact.protected",
+				"path": "declaration.member.constructor.compact.protected.internal",
 				"within": [],
 				"test": [
 					{
