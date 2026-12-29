@@ -4394,10 +4394,27 @@ function _resolve30(v: unknown, where: string): any {
 		return F.place44(v);
 	}
 	switch (typeof v) {
+		case 'number':
+			switch (v) {
+				case TSKindId.Super:
+				case TSKindId.Crate:
+				case TSKindId.SelfModule:
+					return F.place44(v);
+			}
+			break;
+		case 'string':
+			switch (v) {
+				case 'self':
+				case 'super':
+				case 'crate':
+					return _refuse(v, where, 'attribute_item, inner_attribute_item');
+			}
+			if (F._leafRe_buildIdentifier.test(v)) return coerceToAttributeItem(v as never);
+			break;
 		case 'object':
 			if (Array.isArray(v)) return coerceToAttributeItem(v as never);
 			if ('$type' in v) {
-				const tagged = _tagged75(v);
+				const tagged = _tagged75(v, where);
 				if (tagged !== undefined) return F.place44(tagged);
 			}
 			break;
@@ -8885,14 +8902,18 @@ function _tagged74(v: { readonly $type?: unknown; readonly text?: unknown }): an
 	}
 }
 
-function _tagged75(v: { readonly $type?: unknown; readonly text?: unknown }): any {
+function _tagged75(
+	v: {
+		readonly $type?: unknown;
+		readonly text?: unknown;
+	},
+	where: string
+): any {
 	switch (v.$type) {
-		case TSKindId.AttributeItem:
-			return coerceToAttributeItem(v as never);
 		case TSKindId.InnerAttributeItem:
 			return coerceToInnerAttributeItem(v as never);
-		case TSKindId.Attribute:
-			return coerceToAttribute(v as never);
+		default:
+			return _tagged67(v, where);
 	}
 }
 

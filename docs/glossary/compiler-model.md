@@ -8137,6 +8137,7 @@ The node kinds a slot takes besides those it holds, each with the one of the slo
 2. the only kind that takes it bare (`kindsTakenBare`), if it takes it by the text it writes around it (`takesNodeBare`); if not, no kind takes the node;
 3. the slot's declared default, when that takes it and holds no list;
 4. the kind an array builds at the slot (`arrayKindAt`), when the node can be one of its items (`kindsTakenAsItem`): the node alone is then a list of one.
+5. the slot's declared default again, when none of the slot's kinds takes the node itself and the default's own slot places it, at any depth (`kindsPlacedByDefault`): rust's `attributes: [x]` on a match arm is `#[x]`, a name inside a path inside an attribute.
 
 The chosen kind's own slot places the node again, so both steps are asked here: a node for which no kind can be chosen, or that the chosen kind can't place in turn, is left out. TypeScript's assignment target is the second case, since a unary expression could go into an object pattern or a non-null expression, both of which a target may be. Where the slot holds a kind only in a narrower form, the form decides what it takes (`narrowerFormsAt`).
 

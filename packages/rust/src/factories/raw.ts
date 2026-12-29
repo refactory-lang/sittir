@@ -2543,8 +2543,16 @@ export function place43<T>(value: T): T {
 
 export function place44<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.AttributeItem:
+		case TSKindId.InnerAttributeItem:
+			return value;
+		case TSKindId.Identifier:
+		case TSKindId.Super:
+		case TSKindId.Crate:
 		case TSKindId.Attribute:
-			return buildAttributeItem(value as never) as T;
+		case TSKindId.QualifiedIdentifier:
+		case TSKindId.SelfModule:
+			return buildAttributeItem(place3(value) as never) as T;
 		default:
 			return value;
 	}
