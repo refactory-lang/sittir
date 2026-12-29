@@ -2439,7 +2439,7 @@ function unreadBy(input: GrammarInput, kind: string, entry: ReadEntry, entries: 
 	return [...routed, ...beside].flatMap(({ path, slot, taken, tokens, whole }) => {
 		const held = concreteKinds(model, slot.kinds);
 		const kindTested = !slot.multiple && (guaranteed.present(path)?.length ?? 0) > 0;
-		if (kindTested || (whole && path.length > 1) || held.every((one) => fixedMembersOf(model, one).length > 0 || holdsLayoutAlone(input, one))) return [];
+		if (kindTested || (whole && path.length > 1) || (!slot.multiple && held.every((one) => fixedMembersOf(model, one).length > 0 || holdsLayoutAlone(input, one)))) return [];
 		const dropped = droppedAt(input, kind, path.at(-1)!.owner, slot);
 		const tested = testedTokens.get(pathText(path));
 		const told = (text: string): boolean => tokens.has(text) || dropped.tokens.has(text) || tested?.has(text) === true;

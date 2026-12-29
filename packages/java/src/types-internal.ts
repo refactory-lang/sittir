@@ -52,7 +52,7 @@ export interface FoldFacts {
 		readonly [TSKindId.AnnotatedType]: {
 			readonly attributes: {
 				readonly texts: {};
-				readonly leaf: never;
+				readonly leaf: MarkerAnnotation;
 			};
 			readonly type: {
 				readonly texts: {

@@ -132,7 +132,6 @@ describe('arm-crossing setters', () => {
 			...leaves
 		});
 		const { node, slot } = slotOf(nodeMap, 'input', 'items');
-		expect(slot.arms).toBeDefined();
 		expect(armRequiredSlot(node as never, node.slots, slot)).toBe(false);
 	});
 
@@ -173,7 +172,7 @@ describe('arms stamp', () => {
 		const assembled = assembledOf({ input: choice(field('value', sym('digits')), field('arguments', sym('word')), str(';')), ...leaves });
 		const kindEntries = collectKindEntries(assembled.nodeMap, assembled.generatedIdTables);
 		const surface = builtTypeSurfaceOf(assembled.nodeMap.nodes.get('input')!, assembled.nodeMap, kindEntries)!;
-		expect(surface.buildArgs).toContain("[['value', 'value'], ['arguments', 'arguments'], [never, never]]");
+		expect(surface.buildArgs).toContain("[['value', never], ['arguments', never]]");
 	});
 
 	it('stamps a choice whose arms hold the same slots but need different ones', () => {

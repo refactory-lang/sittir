@@ -14,6 +14,7 @@ import {
 	type AdmitsOnlyTightCtx,
 	surfaceNodeOf
 } from './node-map.ts';
+import { keywordPresenceKind } from './field-storage.ts';
 import { breaksStandAlone, carriageReturnsOf, edgeChars, endsWithLineBreak, opensLineEnd, patternDfa, requiresNonSpace } from './pattern-automaton.ts';
 import { lineEndingsOf } from './line-endings.ts';
 import { declaresWhitespace, depthMembersOf, layoutSymbolsOf } from './layout-kinds.ts';
@@ -277,13 +278,18 @@ export function innerKinds(ctx: InnerSideCtx): ReadonlySet<string> {
 	});
 }
 
+export function renderedInnerGap(node: AbstractAssembledCompound, ctx: InnerSideCtx): string | undefined {
+	const gaps = { ...ctx, rules: ctx.nodeMap.normalizedRules };
+	return node.innerSite(gaps)?.key ?? node.flagGap({ ...gaps, isFlag: (slot) => keywordPresenceKind(slot, ctx.nodeMap) !== null });
+}
+
 export function innerRegions(ctx: InnerSideCtx): ReadonlyMap<number, readonly string[]> {
 	const regions = new Map<number, readonly string[]>();
 	for (const node of ctx.nodeMap.nodes.values()) {
 		const nodeStorage = storageNodeOf(node);
 		const site = nodeStorage instanceof AbstractAssembledCompound ? nodeStorage.innerSite({ ...ctx, rules: ctx.nodeMap.normalizedRules }) : undefined;
 		if (site === undefined || node.kindId === undefined) continue;
-		const numbers = nodeStorage.slots.filter((slot) => ['count', 'bitflag'].includes(resolveFieldStorageInfo(slot, ctx.nodeMap).kind)).map((slot) => slot.storageKey);
+		const numbers = nodeStorage.slots.filter((slot) => resolveFieldStorageInfo(slot, ctx.nodeMap).kind === 'count').map((slot) => slot.storageKey);
 		regions.set(node.kindId, site.slots.filter((key) => !numbers.includes(key)));
 	}
 	return new Map([...regions].sort(([a], [b]) => a - b));

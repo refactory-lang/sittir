@@ -3,6 +3,7 @@ import { loadCorpusEntries, loadLanguageForGrammar, treeParser } from '../common
 import { runPortableRoundTrip, watchedTokens } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
+	csharp: 16,
 	go: 0,
 	java: 0,
 	python: 6,
@@ -11,6 +12,13 @@ const CARRIED_CEILING = {
 };
 
 const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
+	csharp: [
+		'constructor_declaration unread',
+		'function_pointer_type unread',
+		'interpolated_string_expression_raw unread',
+		'operator_declaration unread',
+		'preproc_if_in_top_level unclaimed'
+	],
 	go: [],
 	java: [],
 	python: [
@@ -23,6 +31,7 @@ const CARRIED_PAIRS: Record<keyof typeof CARRIED_CEILING, readonly string[]> = {
 };
 
 const PARSE_ERRORS: Record<keyof typeof CARRIED_CEILING, number> = {
+	csharp: 1,
 	go: 2,
 	java: 32,
 	python: 3,

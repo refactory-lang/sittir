@@ -273,7 +273,7 @@ export function rebuildFormatLoose() {
 								ts.build.requiredParameter({ name: 'editStart', type: ts.kinds.NumberKeyword }),
 								ts.build.requiredParameter({ name: 'delta', type: ts.kinds.NumberKeyword })
 							),
-							returnType: ts.build.identifier('FormatRecord'),
+							returnType: 'FormatRecord',
 							body: [
 								ts.build.lexicalDeclaration({
 									kind: ts.kinds.ConstKeyword,

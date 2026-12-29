@@ -537,6 +537,12 @@ export function place2<T>(value: T): T {
 		case TSKindId.InterpretedStringLiteral:
 			return buildImportSpec({ module: value } as never) as T;
 		case TSKindId.RawStringLiteralContent:
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.ImportSpecs:
 			return buildImportSpecList(place4(value) as never) as T;
 		default:
@@ -546,8 +552,18 @@ export function place2<T>(value: T): T {
 
 export function place3<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RawStringLiteral:
+		case TSKindId.InterpretedStringLiteral:
+			return value;
 		case TSKindId.RawStringLiteralContent:
 			return buildRawStringLiteral(value as never) as T;
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
+			return buildInterpretedStringLiteral(value as never) as T;
 		default:
 			return value;
 	}
@@ -558,6 +574,12 @@ export function place4<T>(value: T): T {
 		case TSKindId.ImportSpecs:
 			return value;
 		case TSKindId.RawStringLiteralContent:
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.ImportSpec:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.InterpretedStringLiteral:
@@ -660,7 +682,7 @@ export function place10<T>(value: T): T {
 			return value;
 		case TSKindId.ParenthesizedType:
 		case TSKindId.ParameterListElements:
-			return buildParameterList(place45(value) as never) as T;
+			return buildParameterList(place46(value) as never) as T;
 		case TSKindId.Identifier:
 		case TSKindId.BoolKeyword:
 		case TSKindId.StringKeyword:
@@ -817,7 +839,7 @@ export function place12<T>(value: T): T {
 		case TSKindId.ChannelTypeBidirectional:
 		case TSKindId.ChannelTypeSendOnly:
 		case TSKindId.ChannelTypeReceiveOnly:
-			return buildParameterList(place45(value) as never) as T;
+			return buildParameterList(place46(value) as never) as T;
 		default:
 			return value;
 	}
@@ -1956,6 +1978,12 @@ export function place35<T>(value: T): T {
 		case TSKindId.ImportSpec:
 			return value;
 		case TSKindId.RawStringLiteralContent:
+		case TSKindId.InterpretedStringLiteralContent:
+		case TSKindId.EscapeSequenceSimple:
+		case TSKindId.EscapeSequenceOctal:
+		case TSKindId.EscapeSequenceHex:
+		case TSKindId.EscapeSequenceUnicodeFixed:
+		case TSKindId.EscapeSequenceUnicodeWide:
 		case TSKindId.RawStringLiteral:
 		case TSKindId.InterpretedStringLiteral:
 			return buildImportSpec({ module: place3(value) } as never) as T;
@@ -2385,6 +2413,15 @@ export function place44<T>(value: T): T {
 	}
 }
 
+export function place45<T>(value: T): T {
+	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
+		case TSKindId.RawStringLiteralContent:
+			return buildRawStringLiteral(value as never) as T;
+		default:
+			return value;
+	}
+}
+
 export function placeRangeClause<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.RangeClauseBare:
@@ -2441,7 +2478,7 @@ export function placeRangeClause<T>(value: T): T {
 	}
 }
 
-export function place45<T>(value: T): T {
+export function place46<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterListElements:
 			return value;
@@ -2477,13 +2514,13 @@ export function place45<T>(value: T): T {
 		case TSKindId.ChannelTypeBidirectional:
 		case TSKindId.ChannelTypeSendOnly:
 		case TSKindId.ChannelTypeReceiveOnly:
-			return buildParameterListElements(place46(value) as never) as T;
+			return buildParameterListElements(place47(value) as never) as T;
 		default:
 			return value;
 	}
 }
 
-export function place46<T>(value: T): T {
+export function place47<T>(value: T): T {
 	switch (typeof value === 'number' ? value : (value as { readonly $type?: unknown } | null | undefined)?.$type) {
 		case TSKindId.ParameterDeclaration:
 			return value;

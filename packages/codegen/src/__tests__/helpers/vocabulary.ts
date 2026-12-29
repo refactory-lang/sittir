@@ -2,7 +2,7 @@ import type { Vocabulary, VocabularySlot } from '../../bindings/vocabulary.ts';
 
 export const EMPTY_VOCABULARY: Vocabulary = {
 	kinds: new Map(),
-	namespaces: new Set(), aliases: [],
+	namespaces: new Set(), nestedValues: new Set(), aliases: [],
 	shortened: new Set(),
 	subNamespaces: new Set(),
 	modifiers: new Set(),

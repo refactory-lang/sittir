@@ -6,21 +6,21 @@
  * Compile-time only: `pnpm --filter @sittir/typescript type-check`.
  */
 
-import type { ConfigSeat, OptionalConfigSeat, Seat } from '@sittir/types';
+import type { ConfigSeat, OptionalConfigSeat, RefusedWordsAt, Seat, ShadowedTextsAt } from '@sittir/types';
 import type { Expect, Identical } from '../../types/tests/support/coercer-is-its-seat.ts';
 import type { coerceToElseClause, coerceToSwitchDefault, coerceToYieldExpression } from '../src/factories/coerce.ts';
 import type * as T from '../src/types.ts';
 
-type ElseClauseSeat = ConfigSeat<T.ElseClause.Loose, ReturnType<typeof coerceToElseClause>>;
+type ElseClauseSeat = ConfigSeat<T.ElseClause.Loose, ReturnType<typeof coerceToElseClause>, false, RefusedWordsAt<T.ElseClause, 'body'> | ShadowedTextsAt<T.ElseClause, 'body'>>;
 
 export type ElseClauseIsItsSeat = Expect<Identical<typeof coerceToElseClause, ElseClauseSeat>>;
 
 export type YieldExpressionIsItsSeat = Expect<
-	Identical<typeof coerceToYieldExpression, OptionalConfigSeat<T.YieldExpression.Loose, ReturnType<typeof coerceToYieldExpression>>>
+	Identical<typeof coerceToYieldExpression, OptionalConfigSeat<T.YieldExpression.Loose, ReturnType<typeof coerceToYieldExpression>, false, RefusedWordsAt<T.YieldExpression, 'expression'> | ShadowedTextsAt<T.YieldExpression, 'expression'>>>
 >;
 
 export type SwitchDefaultIsItsSeat = Expect<
-	Identical<typeof coerceToSwitchDefault, Seat<T.SwitchDefault.LooseArgs, ReturnType<typeof coerceToSwitchDefault>>>
+	Identical<typeof coerceToSwitchDefault, Seat<T.SwitchDefault.LooseArgs, ReturnType<typeof coerceToSwitchDefault>, false, undefined, {}, never, ShadowedTextsAt<T.SwitchDefault, 'statements'>>>
 >;
 
 export function acceptsAndRefusesAsItsSeat(coerce: typeof coerceToElseClause, seat: ElseClauseSeat, config: T.ElseClause.LooseConfig): void {

@@ -178,7 +178,7 @@ describe('a C# directive inside an edited declaration', () => {
 		const root = engine.parse(`class A {\n    [Old]\n${directive}\n    public int Z;${closing}\n}\n`);
 		const field = [...root.$query().$descendants.ofType(engine.kinds.FieldDeclaration)][0] as any;
 		if (field === undefined) return expect.fail('the source reads no field declaration');
-		const text = String(field.$with.modifiers(...field.modifiers()));
+		const text = String(field.$with.modifiers(field.modifiers()));
 		expect(text).toMatch(/(^|\n)[ \t]*#/);
 		expect(text).not.toMatch(/[^ \t\n][ \t]*#/);
 	});

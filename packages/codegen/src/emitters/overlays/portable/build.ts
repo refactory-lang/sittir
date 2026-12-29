@@ -27,7 +27,7 @@ import type { VocabularyScalar } from '../../../bindings/vocabulary.ts';
 import type { NodeMap } from '../../../compiler/types.ts';
 import { forwardedTargetKind } from '../../../compiler/model/shared.ts';
 import { CHOICE, SEQ, STRING } from '@sittir/model/rule-types'; // @rule-type-consts
-import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
+import { AbstractAssembledCompound, AssembledLexedPattern, AssembledPattern, AssembledSupertype, AssembledBranch, AssembledEnvelope, buildableMembersOf, hasOptionalElements, holdsFixedText, isDelimiterToken, isMergeDisplay, isMultiple, isNodeRef, isNonEmpty, isPatternValue, isRequired, isTerminalValue, memberOf as canonicalMemberOf, slotFilledWhenOmitted, storageKindOfRef, storageKindOfValue, slotMinimum, storageNodeOf, surfaceNodeOf, valueParseKindsOf, type AssembledNode, type AssembledNonterminal, type NodeRef } from '../../../compiler/model/node-map.ts';
 import { storageKeyOf } from '@sittir/model/node-map';
 import { wrapperChainFor } from '../../../compiler/model/wrapper-chain.ts';
 import { includesNonEmpty, patternDfa } from '../../../compiler/model/pattern-automaton.ts';
@@ -43,6 +43,7 @@ import { membershipKindsOf } from '../../membership.ts';
 import { finalSeatOf } from '../../shared.ts';
 import { registeredSlots } from '../../../compiler/model/shared.ts';
 import { coOptionalBranchOfNode } from '../../../compiler/model/factories.ts';
+import { admitsOnlyWhitespace, lineEndingsOf } from '../../../compiler/model/line-endings.ts';
 import { lexedContentSlot } from '../../../compiler/model/shared.ts';
 import type { PickDiagnosticCode } from '../../../types/diagnostics.ts';
 import { resolveFieldStorageInfo } from '../../../compiler/model/field-storage.ts';
@@ -1560,9 +1561,10 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						: []
 				);
 			const required = new Set([...[...tested].filter((name) => survivors.some((fill) => fill.name === name)), ...alwaysReached(false)]);
+			const containersStand = (path: readonly SlotStep[]): boolean => path.slice(0, -1).every((step, i) => requiredSlot(step.owner, step.slot) || guaranteed.present(path.slice(0, i + 1)) !== undefined);
 			const readAsEmpty = (name: string): boolean => {
 				const own = completed.filter(({ slot }) => slot.name === name);
-				return own.length > 0 && own.every(({ slot, site }) => slot.list === true && slot.emptyContainer !== true && slot.minimum === undefined && site.path.length > 1);
+				return own.length > 0 && own.every(({ slot, site }) => slot.list === true && (slot.emptyContainer !== true || containersStand(site.path)) && slot.minimum === undefined && site.path.length > 1);
 			};
 			const standing = new Set(alwaysReached(true).filter((name) => !required.has(name) && readAsEmpty(name)));
 			const valueScalar = valueScalarOf(entry.vocab);
@@ -1660,7 +1662,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 						slots: anchoredSlots.map(splitting),
 						...(readOnly.length === 0 ? {} : { readOnly: readOnly.map(anchoring) }),
 						...(owners.length > 1 ? { owners } : {}),
-						presets: deepest,
+						presets: [...deepest, ...(config && mount === undefined ? omittedPresets(node, [...anchoredSlots, ...deepest, ...Object.values(flagSteps).flatMap((step) => step.presets ?? [])]) : [])],
 						modifiers: flagSteps,
 						...(entry.template === undefined || entry.claim.modifier !== undefined ? {} : { template: portableTemplate(entry.template) }),
 						...(readTexts === undefined ? {} : { readTexts }),
@@ -1676,6 +1678,16 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		return mounts.flatMap(({ builder, mounted, site }) => arms.map((arm): Arm => ({ ...arm, site, arm: { ...arm.arm, builder, mounted } })));
 	};
 
+	const omittedPresets = (node: AssembledNode, filled: readonly { readonly steps: readonly PortableSlotStep[] }[]): readonly PortablePreset[] => {
+		const storage = storageNodeOf(node);
+		if (!(storage instanceof AbstractAssembledCompound) || storage.argumentOptional(nodeMap)) return [];
+		const keys = new Set(filled.map(({ steps }) => steps[0]?.key));
+		return storage.configSlots.flatMap((slot) => {
+			if (keys.has(slot.propertyName) || !isRequired(slot) || holdsFixedText(slot) || !slotFilledWhenOmitted(slot, nodeMap)) return [];
+			const builder = admitted(slot).map(builderOf)[0];
+			return builder === undefined ? [] : [{ steps: [{ key: slot.propertyName }], builder }];
+		});
+	};
 	const claimedTextOf = (kind: string, path: string, claimed: readonly { readonly preset: PortablePreset }[], presets: readonly PortablePreset[]): string => {
 		const node = nodeMap.nodes.get(kind);
 		const [only, ...others] = presets;
@@ -1756,8 +1768,11 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 	const seated = new Set([...byPath.values()].flatMap((arms) => arms.flatMap(({ arm }) => arm.slots.flatMap(seatedAt))));
 	for (const [path, arms] of byPath) byPath.set(path, arms.filter(({ site, arm }) => site === undefined || seated.has(`${site[0]} ${site[1]} ${arm.kind}`)));
 	for (const [path, arms] of byPath) {
-		const lackedByAnother = (name: string): boolean => arms.some((arm) => arm.text === undefined && !builtSlots(arm.arm).some((slot) => slot.name === name));
-		byPath.set(path, arms.map((arm) => ({ ...arm, required: new Set([...arm.required, ...[...arm.standing].filter(lackedByAnother)]) })));
+		const routesOf = (arm: Arm, name: string): readonly PortableSlotRoute[] => builtSlots(arm.arm).filter((slot) => slot.name === name);
+		const toldByRequired = (arm: Arm, other: Arm): boolean => [...other.required].some((name) => !arm.required.has(name) && !routesOf(arm, name).some((slot) => slot.list === true));
+		const tells = (arm: Arm, name: string): boolean =>
+			arms.some((other) => other.text === undefined && routesOf(other, name).length === 0 && !(routesOf(arm, name).some((slot) => slot.emptyContainer === true) && toldByRequired(arm, other)));
+		byPath.set(path, arms.map((arm) => ({ ...arm, required: new Set([...arm.required, ...[...arm.standing].filter((name) => tells(arm, name))]) })));
 	}
 	const armed = new Set([...byPath.values()].flatMap((arms) => arms.map((arm) => arm.kind)));
 	const armlessDiagnostics = [...routes.readEntries]
@@ -2151,12 +2166,16 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		const accessors = holder.slots.filter((slot) => concreteKinds(model, slot.kinds).some((kind) => renderOnly(kind) && !routes.readEntries.has(kind))).map((slot) => slot.propertyName);
 		if (id !== undefined && accessors.length > 0) tokens.set(id, accessors);
 	}
+	const spellsOnly = (node: AssembledNode): node is AssembledLexedPattern => node.modelType === 'lexedPattern' && node.slots.length > 0 && node.slots.every((slot) => slot.registeredOption !== undefined || !isRequired(slot)) && !routes.readEntries.has(node.kind);
+	const { whitespace } = lineEndingsOf(nodeMap);
+	const holdsOnlyWhitespace = (slot: AssembledNonterminal): boolean => slot.values.length > 0 && slot.values.every((value) => isPatternValue(value) && admitsOnlyWhitespace(value.pattern, whitespace));
 	const delimiters = [...nodeMap.nodes.values()]
-		.filter(isDelimiterToken)
+		.filter((node) => isDelimiterToken(node) || spellsOnly(node))
 		.flatMap((token) => {
 			const id = typeOf(token.kind);
-			const meaning = token.slots.filter((slot) => slot.delimiterRole === 'input' || slot.delimiterRole === 'content').map((slot) => slot.propertyName);
-			const facet = token.slots.find((slot) => slot.contentLeaf !== undefined);
+			const telling = token.slots.filter((slot) => !holdsOnlyWhitespace(slot));
+			const meaning = telling.filter((slot) => (isDelimiterToken(token) ? slot.delimiterRole === 'input' || slot.delimiterRole === 'content' : slot.registeredOption === undefined)).map((slot) => slot.propertyName);
+			const facet = telling.find((slot) => slot.contentLeaf !== undefined);
 			const reads = facet?.contentLeaf === undefined ? undefined : typeOf(facet.contentLeaf);
 			if (facet !== undefined && reads === undefined) throw new Error(`portable build: '${token.kind}' holds content its leaf '${facet.contentLeaf}' reads, which has no kind id`);
 			const spelledFacets = token.slots.filter((slot) => slot.delimiterRole === 'input' || slot.delimiterRole === 'preferred');
@@ -2184,7 +2203,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 			return id === undefined ? [] : [[id, entry] as const];
 		})
 		.sort(([a], [b]) => a - b);
-	const admitsOnlyWhitespace = sortedIds([...nodeMap.nodes.values()].flatMap((node) => (node.admitsOnlyWhitespace ? (typeOf(node.kind) ?? []) : [])));
+	const whitespaceKinds = sortedIds([...nodeMap.nodes.values()].flatMap((node) => (node.admitsOnlyWhitespace ? (typeOf(node.kind) ?? []) : [])));
 	const folds = [...nodeMap.nodes.values()]
 		.flatMap((node) => {
 			const members = [...new Set((node.foldedKinds ?? []).flatMap((member) => (member.kindId === undefined || member.kindId === node.kindId ? [] : [member.kindId])))].sort((a, b) => a - b);
@@ -2224,7 +2243,7 @@ export function portableBuildTable({ routes, model, nodeMap, kindEntries, modifi
 		...(Object.keys(values).length === 0 ? {} : { values }),
 		...(tokens.size === 0 ? {} : { tokens: Object.fromEntries([...tokens].sort(([a], [b]) => a - b)) }),
 		...(delimiters.length === 0 ? {} : { delimiters: Object.fromEntries(delimiters) }),
-		...(admitsOnlyWhitespace.length === 0 ? {} : { admitsOnlyWhitespace }),
+		...(whitespaceKinds.length === 0 ? {} : { admitsOnlyWhitespace: whitespaceKinds }),
 		features,
 		...(folds.length === 0 ? {} : { folds: Object.fromEntries(folds) }),
 		slots,

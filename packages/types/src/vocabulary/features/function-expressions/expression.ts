@@ -6,7 +6,7 @@ export namespace Expression {
 		// claimed by t
 		readonly $path: K;
 		readonly name?: Slot<G, K, 'name', V.Identifier.Any<G>>;
-		readonly parameters: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
+		readonly parameters?: Slot<G, K, 'parameters', V.Declaration.Parameter.Any<G>>[];
 		readonly statements: Slot<G, K, 'statements', V.Statement.Any<G>>[];
 	}
 }

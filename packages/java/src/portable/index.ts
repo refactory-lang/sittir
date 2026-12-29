@@ -90,45 +90,57 @@ export interface PortableIds {
 	'declaration.member.constructor.compact': TSKindId.CompactConstructorDeclaration;
 	'declaration.member.constructor.compact.private': TSKindId.CompactConstructorDeclaration;
 	'declaration.member.constructor.compact.protected': TSKindId.CompactConstructorDeclaration;
+	'declaration.member.constructor.compact.protected.internal': TSKindId.CompactConstructorDeclaration;
 	'declaration.member.constructor.compact.public': TSKindId.CompactConstructorDeclaration;
 	'declaration.member.constructor.private': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
 	'declaration.member.constructor.protected': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
+	'declaration.member.constructor.protected.internal':
+		| TSKindId.CompactConstructorDeclaration
+		| TSKindId.ConstructorDeclaration;
 	'declaration.member.constructor.public': TSKindId.CompactConstructorDeclaration | TSKindId.ConstructorDeclaration;
 	'declaration.member.enum_member': TSKindId.EnumConstant;
 	'declaration.member.field': TSKindId.FieldDeclaration;
 	'declaration.member.field.private': TSKindId.FieldDeclaration;
 	'declaration.member.field.protected': TSKindId.FieldDeclaration;
+	'declaration.member.field.protected.internal': TSKindId.FieldDeclaration;
 	'declaration.member.field.public': TSKindId.FieldDeclaration;
 	'declaration.member.method': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.public': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method.signature': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.abstract':
 		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.abstract.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.abstract.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.abstract.public':
 		| TSKindId.AnnotationTypeElementDeclaration
 		| TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.extern': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.extern.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.extern.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.extern.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.extern.public': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.public': TSKindId.AnnotationTypeElementDeclaration | TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.extern': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.extern.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.extern.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.static.extern.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.extern.public': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.signature.static.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.signature.static.public': TSKindId.MethodDeclaration;
 	'declaration.member.method.static': TSKindId.MethodDeclaration;
 	'declaration.member.method.static.private': TSKindId.MethodDeclaration;
 	'declaration.member.method.static.protected': TSKindId.MethodDeclaration;
+	'declaration.member.method.static.protected.internal': TSKindId.MethodDeclaration;
 	'declaration.member.method.static.public': TSKindId.MethodDeclaration;
 	'declaration.member.static_block': TSKindId.StaticInitializer;
 	'declaration.module': TSKindId.ModuleDeclaration;
@@ -146,22 +158,27 @@ export interface PortableIds {
 	'declaration.type.class': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
 	'declaration.type.class.private': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
 	'declaration.type.class.protected': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
+	'declaration.type.class.protected.internal': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
 	'declaration.type.class.public': TSKindId.ClassDeclaration | TSKindId.RecordDeclaration;
 	'declaration.type.class.record': TSKindId.RecordDeclaration;
 	'declaration.type.class.record.private': TSKindId.RecordDeclaration;
 	'declaration.type.class.record.protected': TSKindId.RecordDeclaration;
+	'declaration.type.class.record.protected.internal': TSKindId.RecordDeclaration;
 	'declaration.type.class.record.public': TSKindId.RecordDeclaration;
 	'declaration.type.enum': TSKindId.EnumDeclaration;
 	'declaration.type.enum.private': TSKindId.EnumDeclaration;
 	'declaration.type.enum.protected': TSKindId.EnumDeclaration;
+	'declaration.type.enum.protected.internal': TSKindId.EnumDeclaration;
 	'declaration.type.enum.public': TSKindId.EnumDeclaration;
 	'declaration.type.interface': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
 	'declaration.type.interface.annotation': TSKindId.AnnotationTypeDeclaration;
 	'declaration.type.interface.annotation.private': TSKindId.AnnotationTypeDeclaration;
 	'declaration.type.interface.annotation.protected': TSKindId.AnnotationTypeDeclaration;
+	'declaration.type.interface.annotation.protected.internal': TSKindId.AnnotationTypeDeclaration;
 	'declaration.type.interface.annotation.public': TSKindId.AnnotationTypeDeclaration;
 	'declaration.type.interface.private': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
 	'declaration.type.interface.protected': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
+	'declaration.type.interface.protected.internal': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
 	'declaration.type.interface.public': TSKindId.AnnotationTypeDeclaration | TSKindId.InterfaceDeclaration;
 	'declaration.type_parameter': TSKindId.TypeParameter;
 	'declaration.variable':
@@ -877,41 +894,51 @@ export interface PortableTexts {
 	'declaration.member.constructor.compact': never;
 	'declaration.member.constructor.compact.private': never;
 	'declaration.member.constructor.compact.protected': never;
+	'declaration.member.constructor.compact.protected.internal': never;
 	'declaration.member.constructor.compact.public': never;
 	'declaration.member.constructor.private': never;
 	'declaration.member.constructor.protected': never;
+	'declaration.member.constructor.protected.internal': never;
 	'declaration.member.constructor.public': never;
 	'declaration.member.enum_member': never;
 	'declaration.member.field': never;
 	'declaration.member.field.private': never;
 	'declaration.member.field.protected': never;
+	'declaration.member.field.protected.internal': never;
 	'declaration.member.field.public': never;
 	'declaration.member.method': never;
 	'declaration.member.method.private': never;
 	'declaration.member.method.protected': never;
+	'declaration.member.method.protected.internal': never;
 	'declaration.member.method.public': never;
 	'declaration.member.method.signature': never;
 	'declaration.member.method.signature.abstract': never;
 	'declaration.member.method.signature.abstract.protected': never;
+	'declaration.member.method.signature.abstract.protected.internal': never;
 	'declaration.member.method.signature.abstract.public': never;
 	'declaration.member.method.signature.extern': never;
 	'declaration.member.method.signature.extern.private': never;
 	'declaration.member.method.signature.extern.protected': never;
+	'declaration.member.method.signature.extern.protected.internal': never;
 	'declaration.member.method.signature.extern.public': never;
 	'declaration.member.method.signature.private': never;
 	'declaration.member.method.signature.protected': never;
+	'declaration.member.method.signature.protected.internal': never;
 	'declaration.member.method.signature.public': never;
 	'declaration.member.method.signature.static': never;
 	'declaration.member.method.signature.static.extern': never;
 	'declaration.member.method.signature.static.extern.private': never;
 	'declaration.member.method.signature.static.extern.protected': never;
+	'declaration.member.method.signature.static.extern.protected.internal': never;
 	'declaration.member.method.signature.static.extern.public': never;
 	'declaration.member.method.signature.static.private': never;
 	'declaration.member.method.signature.static.protected': never;
+	'declaration.member.method.signature.static.protected.internal': never;
 	'declaration.member.method.signature.static.public': never;
 	'declaration.member.method.static': never;
 	'declaration.member.method.static.private': never;
 	'declaration.member.method.static.protected': never;
+	'declaration.member.method.static.protected.internal': never;
 	'declaration.member.method.static.public': never;
 	'declaration.member.static_block': never;
 	'declaration.module': never;
@@ -924,22 +951,27 @@ export interface PortableTexts {
 	'declaration.type.class': never;
 	'declaration.type.class.private': never;
 	'declaration.type.class.protected': never;
+	'declaration.type.class.protected.internal': never;
 	'declaration.type.class.public': never;
 	'declaration.type.class.record': never;
 	'declaration.type.class.record.private': never;
 	'declaration.type.class.record.protected': never;
+	'declaration.type.class.record.protected.internal': never;
 	'declaration.type.class.record.public': never;
 	'declaration.type.enum': never;
 	'declaration.type.enum.private': never;
 	'declaration.type.enum.protected': never;
+	'declaration.type.enum.protected.internal': never;
 	'declaration.type.enum.public': never;
 	'declaration.type.interface': never;
 	'declaration.type.interface.annotation': never;
 	'declaration.type.interface.annotation.private': never;
 	'declaration.type.interface.annotation.protected': never;
+	'declaration.type.interface.annotation.protected.internal': never;
 	'declaration.type.interface.annotation.public': never;
 	'declaration.type.interface.private': never;
 	'declaration.type.interface.protected': never;
+	'declaration.type.interface.protected.internal': never;
 	'declaration.type.interface.public': never;
 	'declaration.type_parameter': never;
 	'declaration.variable': never;
@@ -1194,10 +1226,20 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.constructor.compact.protected': {
 		readonly $path: 'declaration.member.constructor.compact.protected';
+		readonly internal: PortableKindsAt['declaration.member.constructor.compact.protected.internal'];
+	};
+	'declaration.member.constructor.compact.protected.internal': {
+		readonly $path: 'declaration.member.constructor.compact.protected.internal';
 	};
 	'declaration.member.constructor.compact.public': { readonly $path: 'declaration.member.constructor.compact.public' };
 	'declaration.member.constructor.private': { readonly $path: 'declaration.member.constructor.private' };
-	'declaration.member.constructor.protected': { readonly $path: 'declaration.member.constructor.protected' };
+	'declaration.member.constructor.protected': {
+		readonly $path: 'declaration.member.constructor.protected';
+		readonly internal: PortableKindsAt['declaration.member.constructor.protected.internal'];
+	};
+	'declaration.member.constructor.protected.internal': {
+		readonly $path: 'declaration.member.constructor.protected.internal';
+	};
 	'declaration.member.constructor.public': { readonly $path: 'declaration.member.constructor.public' };
 	'declaration.member.enum_member': { readonly $path: 'declaration.member.enum_member' };
 	'declaration.member.field': {
@@ -1207,7 +1249,11 @@ export interface PortableKindsAt {
 		readonly public: PortableKindsAt['declaration.member.field.public'];
 	};
 	'declaration.member.field.private': { readonly $path: 'declaration.member.field.private' };
-	'declaration.member.field.protected': { readonly $path: 'declaration.member.field.protected' };
+	'declaration.member.field.protected': {
+		readonly $path: 'declaration.member.field.protected';
+		readonly internal: PortableKindsAt['declaration.member.field.protected.internal'];
+	};
+	'declaration.member.field.protected.internal': { readonly $path: 'declaration.member.field.protected.internal' };
 	'declaration.member.field.public': { readonly $path: 'declaration.member.field.public' };
 	'declaration.member.method': {
 		readonly $path: 'declaration.member.method';
@@ -1218,7 +1264,11 @@ export interface PortableKindsAt {
 		readonly static: PortableKindsAt['declaration.member.method.static'];
 	};
 	'declaration.member.method.private': { readonly $path: 'declaration.member.method.private' };
-	'declaration.member.method.protected': { readonly $path: 'declaration.member.method.protected' };
+	'declaration.member.method.protected': {
+		readonly $path: 'declaration.member.method.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.protected.internal'];
+	};
+	'declaration.member.method.protected.internal': { readonly $path: 'declaration.member.method.protected.internal' };
 	'declaration.member.method.public': { readonly $path: 'declaration.member.method.public' };
 	'declaration.member.method.signature': {
 		readonly $path: 'declaration.member.method.signature';
@@ -1236,6 +1286,10 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.method.signature.abstract.protected': {
 		readonly $path: 'declaration.member.method.signature.abstract.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.signature.abstract.protected.internal'];
+	};
+	'declaration.member.method.signature.abstract.protected.internal': {
+		readonly $path: 'declaration.member.method.signature.abstract.protected.internal';
 	};
 	'declaration.member.method.signature.abstract.public': {
 		readonly $path: 'declaration.member.method.signature.abstract.public';
@@ -1251,12 +1305,22 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.method.signature.extern.protected': {
 		readonly $path: 'declaration.member.method.signature.extern.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.signature.extern.protected.internal'];
+	};
+	'declaration.member.method.signature.extern.protected.internal': {
+		readonly $path: 'declaration.member.method.signature.extern.protected.internal';
 	};
 	'declaration.member.method.signature.extern.public': {
 		readonly $path: 'declaration.member.method.signature.extern.public';
 	};
 	'declaration.member.method.signature.private': { readonly $path: 'declaration.member.method.signature.private' };
-	'declaration.member.method.signature.protected': { readonly $path: 'declaration.member.method.signature.protected' };
+	'declaration.member.method.signature.protected': {
+		readonly $path: 'declaration.member.method.signature.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.signature.protected.internal'];
+	};
+	'declaration.member.method.signature.protected.internal': {
+		readonly $path: 'declaration.member.method.signature.protected.internal';
+	};
 	'declaration.member.method.signature.public': { readonly $path: 'declaration.member.method.signature.public' };
 	'declaration.member.method.signature.static': {
 		readonly $path: 'declaration.member.method.signature.static';
@@ -1276,6 +1340,10 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.method.signature.static.extern.protected': {
 		readonly $path: 'declaration.member.method.signature.static.extern.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.signature.static.extern.protected.internal'];
+	};
+	'declaration.member.method.signature.static.extern.protected.internal': {
+		readonly $path: 'declaration.member.method.signature.static.extern.protected.internal';
 	};
 	'declaration.member.method.signature.static.extern.public': {
 		readonly $path: 'declaration.member.method.signature.static.extern.public';
@@ -1285,6 +1353,10 @@ export interface PortableKindsAt {
 	};
 	'declaration.member.method.signature.static.protected': {
 		readonly $path: 'declaration.member.method.signature.static.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.signature.static.protected.internal'];
+	};
+	'declaration.member.method.signature.static.protected.internal': {
+		readonly $path: 'declaration.member.method.signature.static.protected.internal';
 	};
 	'declaration.member.method.signature.static.public': {
 		readonly $path: 'declaration.member.method.signature.static.public';
@@ -1296,7 +1368,13 @@ export interface PortableKindsAt {
 		readonly public: PortableKindsAt['declaration.member.method.static.public'];
 	};
 	'declaration.member.method.static.private': { readonly $path: 'declaration.member.method.static.private' };
-	'declaration.member.method.static.protected': { readonly $path: 'declaration.member.method.static.protected' };
+	'declaration.member.method.static.protected': {
+		readonly $path: 'declaration.member.method.static.protected';
+		readonly internal: PortableKindsAt['declaration.member.method.static.protected.internal'];
+	};
+	'declaration.member.method.static.protected.internal': {
+		readonly $path: 'declaration.member.method.static.protected.internal';
+	};
 	'declaration.member.method.static.public': { readonly $path: 'declaration.member.method.static.public' };
 	'declaration.member.static_block': { readonly $path: 'declaration.member.static_block' };
 	'declaration.module': { readonly $path: 'declaration.module' };
@@ -1327,7 +1405,11 @@ export interface PortableKindsAt {
 		readonly record: PortableKindsAt['declaration.type.class.record'];
 	};
 	'declaration.type.class.private': { readonly $path: 'declaration.type.class.private' };
-	'declaration.type.class.protected': { readonly $path: 'declaration.type.class.protected' };
+	'declaration.type.class.protected': {
+		readonly $path: 'declaration.type.class.protected';
+		readonly internal: PortableKindsAt['declaration.type.class.protected.internal'];
+	};
+	'declaration.type.class.protected.internal': { readonly $path: 'declaration.type.class.protected.internal' };
 	'declaration.type.class.public': { readonly $path: 'declaration.type.class.public' };
 	'declaration.type.class.record': {
 		readonly $path: 'declaration.type.class.record';
@@ -1336,7 +1418,13 @@ export interface PortableKindsAt {
 		readonly public: PortableKindsAt['declaration.type.class.record.public'];
 	};
 	'declaration.type.class.record.private': { readonly $path: 'declaration.type.class.record.private' };
-	'declaration.type.class.record.protected': { readonly $path: 'declaration.type.class.record.protected' };
+	'declaration.type.class.record.protected': {
+		readonly $path: 'declaration.type.class.record.protected';
+		readonly internal: PortableKindsAt['declaration.type.class.record.protected.internal'];
+	};
+	'declaration.type.class.record.protected.internal': {
+		readonly $path: 'declaration.type.class.record.protected.internal';
+	};
 	'declaration.type.class.record.public': { readonly $path: 'declaration.type.class.record.public' };
 	'declaration.type.enum': {
 		readonly $path: 'declaration.type.enum';
@@ -1345,7 +1433,11 @@ export interface PortableKindsAt {
 		readonly public: PortableKindsAt['declaration.type.enum.public'];
 	};
 	'declaration.type.enum.private': { readonly $path: 'declaration.type.enum.private' };
-	'declaration.type.enum.protected': { readonly $path: 'declaration.type.enum.protected' };
+	'declaration.type.enum.protected': {
+		readonly $path: 'declaration.type.enum.protected';
+		readonly internal: PortableKindsAt['declaration.type.enum.protected.internal'];
+	};
+	'declaration.type.enum.protected.internal': { readonly $path: 'declaration.type.enum.protected.internal' };
 	'declaration.type.enum.public': { readonly $path: 'declaration.type.enum.public' };
 	'declaration.type.interface': {
 		readonly $path: 'declaration.type.interface';
@@ -1363,10 +1455,18 @@ export interface PortableKindsAt {
 	'declaration.type.interface.annotation.private': { readonly $path: 'declaration.type.interface.annotation.private' };
 	'declaration.type.interface.annotation.protected': {
 		readonly $path: 'declaration.type.interface.annotation.protected';
+		readonly internal: PortableKindsAt['declaration.type.interface.annotation.protected.internal'];
+	};
+	'declaration.type.interface.annotation.protected.internal': {
+		readonly $path: 'declaration.type.interface.annotation.protected.internal';
 	};
 	'declaration.type.interface.annotation.public': { readonly $path: 'declaration.type.interface.annotation.public' };
 	'declaration.type.interface.private': { readonly $path: 'declaration.type.interface.private' };
-	'declaration.type.interface.protected': { readonly $path: 'declaration.type.interface.protected' };
+	'declaration.type.interface.protected': {
+		readonly $path: 'declaration.type.interface.protected';
+		readonly internal: PortableKindsAt['declaration.type.interface.protected.internal'];
+	};
+	'declaration.type.interface.protected.internal': { readonly $path: 'declaration.type.interface.protected.internal' };
 	'declaration.type.interface.public': { readonly $path: 'declaration.type.interface.public' };
 	'declaration.type_parameter': { readonly $path: 'declaration.type_parameter' };
 	'declaration.variable': {
@@ -1940,6 +2040,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.constructor.compact.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.constructor.compact.protected.internal'] };
+	'declaration.member.constructor.compact.protected.internal': PortableGuard<
+		PortableIds['declaration.member.constructor.compact.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.compact.protected.internal']
 	> & {};
 	'declaration.member.constructor.compact.public': PortableGuard<
 		PortableIds['declaration.member.constructor.compact.public'],
@@ -1958,6 +2064,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.constructor.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.constructor.protected.internal'] };
+	'declaration.member.constructor.protected.internal': PortableGuard<
+		PortableIds['declaration.member.constructor.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.constructor.protected.internal']
 	> & {};
 	'declaration.member.constructor.public': PortableGuard<
 		PortableIds['declaration.member.constructor.public'],
@@ -1992,6 +2104,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.field.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.field.protected.internal'] };
+	'declaration.member.field.protected.internal': PortableGuard<
+		PortableIds['declaration.member.field.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.field.protected.internal']
 	> & {};
 	'declaration.member.field.public': PortableGuard<
 		PortableIds['declaration.member.field.public'],
@@ -2022,6 +2140,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.protected.internal'] };
+	'declaration.member.method.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.protected.internal']
 	> & {};
 	'declaration.member.method.public': PortableGuard<
 		PortableIds['declaration.member.method.public'],
@@ -2056,6 +2180,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.abstract.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.signature.abstract.protected.internal'] };
+	'declaration.member.method.signature.abstract.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.signature.abstract.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.abstract.protected.internal']
 	> & {};
 	'declaration.member.method.signature.abstract.public': PortableGuard<
 		PortableIds['declaration.member.method.signature.abstract.public'],
@@ -2084,6 +2214,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.extern.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.signature.extern.protected.internal'] };
+	'declaration.member.method.signature.extern.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.signature.extern.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.extern.protected.internal']
 	> & {};
 	'declaration.member.method.signature.extern.public': PortableGuard<
 		PortableIds['declaration.member.method.signature.extern.public'],
@@ -2102,6 +2238,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.signature.protected.internal'] };
+	'declaration.member.method.signature.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.signature.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.protected.internal']
 	> & {};
 	'declaration.member.method.signature.public': PortableGuard<
 		PortableIds['declaration.member.method.signature.public'],
@@ -2141,6 +2283,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.static.extern.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.signature.static.extern.protected.internal'] };
+	'declaration.member.method.signature.static.extern.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.extern.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.extern.protected.internal']
 	> & {};
 	'declaration.member.method.signature.static.extern.public': PortableGuard<
 		PortableIds['declaration.member.method.signature.static.extern.public'],
@@ -2159,6 +2307,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.signature.static.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.signature.static.protected.internal'] };
+	'declaration.member.method.signature.static.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.signature.static.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.signature.static.protected.internal']
 	> & {};
 	'declaration.member.method.signature.static.public': PortableGuard<
 		PortableIds['declaration.member.method.signature.static.public'],
@@ -2187,6 +2341,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.member.method.static.protected']
+	> & { readonly internal: PortableIsAt['declaration.member.method.static.protected.internal'] };
+	'declaration.member.method.static.protected.internal': PortableGuard<
+		PortableIds['declaration.member.method.static.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.member.method.static.protected.internal']
 	> & {};
 	'declaration.member.method.static.public': PortableGuard<
 		PortableIds['declaration.member.method.static.public'],
@@ -2272,6 +2432,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.class.protected']
+	> & { readonly internal: PortableIsAt['declaration.type.class.protected.internal'] };
+	'declaration.type.class.protected.internal': PortableGuard<
+		PortableIds['declaration.type.class.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.protected.internal']
 	> & {};
 	'declaration.type.class.public': PortableGuard<
 		PortableIds['declaration.type.class.public'],
@@ -2300,6 +2466,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.class.record.protected']
+	> & { readonly internal: PortableIsAt['declaration.type.class.record.protected.internal'] };
+	'declaration.type.class.record.protected.internal': PortableGuard<
+		PortableIds['declaration.type.class.record.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.class.record.protected.internal']
 	> & {};
 	'declaration.type.class.record.public': PortableGuard<
 		PortableIds['declaration.type.class.record.public'],
@@ -2328,6 +2500,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.enum.protected']
+	> & { readonly internal: PortableIsAt['declaration.type.enum.protected.internal'] };
+	'declaration.type.enum.protected.internal': PortableGuard<
+		PortableIds['declaration.type.enum.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.enum.protected.internal']
 	> & {};
 	'declaration.type.enum.public': PortableGuard<
 		PortableIds['declaration.type.enum.public'],
@@ -2367,6 +2545,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.interface.annotation.protected']
+	> & { readonly internal: PortableIsAt['declaration.type.interface.annotation.protected.internal'] };
+	'declaration.type.interface.annotation.protected.internal': PortableGuard<
+		PortableIds['declaration.type.interface.annotation.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.annotation.protected.internal']
 	> & {};
 	'declaration.type.interface.annotation.public': PortableGuard<
 		PortableIds['declaration.type.interface.annotation.public'],
@@ -2385,6 +2569,12 @@ export interface PortableIsAt {
 		JavaNode,
 		TSKindId,
 		PortableTexts['declaration.type.interface.protected']
+	> & { readonly internal: PortableIsAt['declaration.type.interface.protected.internal'] };
+	'declaration.type.interface.protected.internal': PortableGuard<
+		PortableIds['declaration.type.interface.protected.internal'],
+		JavaNode,
+		TSKindId,
+		PortableTexts['declaration.type.interface.protected.internal']
 	> & {};
 	'declaration.type.interface.public': PortableGuard<
 		PortableIds['declaration.type.interface.public'],

@@ -19,6 +19,7 @@ export namespace Pattern {
 					| V.Identifier.Any<G>
 					| V.Type.Expression.Instantiation.Turbofish<G>
 					| gate.In<G, features.JavaPatterns, V.Type.Expression.Instantiation<G>>
+					| gate.In<G, features.CsharpPatterns, V.Type.Any<G>>
 					| string
 				>;
 			}

@@ -39,7 +39,7 @@ import { wordCharAsciiTable } from '../util/word-matcher.ts';
 import type { NodeMap } from '../compiler/types.ts';
 import { isAsciiIdentifier } from '../util/identifier-shape.ts';
 import type { AssembledNode, RenderTemplateSurface, AssembledNonterminal, StorageNode } from '../compiler/model/node-map.ts';
-import type { ModelType } from '@sittir/model/node-model-members';
+import type { DelimiterFacets, ModelType } from '@sittir/model/node-model-members';
 import {
 	AbstractAssembledCompound,
 	AssembledPolymorph,
@@ -157,7 +157,7 @@ import type { Rule } from '@sittir/model/rule';
 import type { KindEntryLike } from '@sittir/model/symbol-table';
 import type { GrammarName } from '@sittir/model/grammars';
 import type { HelperSlotRead } from '../compiler/diagnostics/grammar-diagnostics.ts';
-import { continuationTriviaKinds, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
+import { continuationTriviaKinds, renderedInnerGap, triviaKinds, whitespaceTriviaKinds } from '../compiler/model/trivia.ts';
 import { RESERVED_SUPERTYPE_ENUM_NAMES, classifySlotForEmit, supertypeNodeKinds } from '../compiler/model/slot-kinds.ts';
 import { RUST_KEYWORDS, rustFieldIdent, rustTypeIdent } from '../util/rust-identifier.ts';
 import { compareOrdinal } from '../util/ordinal.ts';
@@ -784,6 +784,7 @@ function renderTypedBranchFn(
 	for (const flank of doubledFlanks(struct.body)) {
 		throw new Error(`render body for '${struct.kind}' emits two seams at one flank: ${flank}`);
 	}
+	const innerGap = nodeStorage instanceof AbstractAssembledCompound ? renderedInnerGap(nodeStorage, { nodeMap, ...(joins.tight === undefined ? {} : { tight: joins.tight }) }) : undefined;
 	const written = renderStatements(struct.body, {
 		field: rustFieldIdent,
 		optional: (name) => isOptionalField(struct, name),
@@ -802,7 +803,7 @@ function renderTypedBranchFn(
 			const f = struct.fields.find((field) => rustFieldIdent(field.name) === rustFieldIdent(name));
 			return f === undefined ? undefined : holderArmSeams(armSeams, node, f.name, shapeByName.get(f.name));
 		},
-		innerGap: (name) => nodeStorage instanceof AbstractAssembledCompound && nodeStorage.innerSite({ ...joins, rules: nodeMap.normalizedRules })?.key === name
+		innerGap: (name) => innerGap === name
 	});
 	return { kind: 'render', ...renderFunctionOf(node), views, body: [...written, ...joinsNextStatements(joins, node.kind)] };
 }
@@ -2977,10 +2978,16 @@ function renderNodeDataStruct(
 	};
 }
 
+function chosenDelimitersOf(node: StorageNode | undefined): DelimiterFacets | undefined {
+	const facets = node instanceof AbstractAssembledCompound ? node.delimiterFacets : undefined;
+	return facets !== undefined && (facets.arms.length > 0 || facets.run !== undefined) ? facets : undefined;
+}
+
 function delimitersOf(node: AssembledNode, kindEntries: readonly KindEnumEntry[]): PrepareFunctionInput['delimiters'] {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimiterFacets === undefined) return undefined;
-	const { arms, run, maxRun, closeLead, escape } = nodeStorage.delimiterFacets;
+	const chosen = chosenDelimitersOf(nodeStorage);
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || chosen === undefined) return undefined;
+	const { arms, run, maxRun, closeLead, escape } = chosen;
 	const { freeText } = nodeStorage;
 	const kindIdOf = (kind: string, role: string): number => {
 		const id = findKindEntry(kindEntries, kind)?.id;
@@ -3032,7 +3039,7 @@ function delimitedSlotsOf(node: AbstractAssembledCompound): DelimitedSlots {
 
 function delimitedPrepareFlags(node: AssembledNode, slot: AssembledNonterminal): Pick<PrepareFlags, 'delimiter' | 'bounded'> {
 	const nodeStorage = storageNodeOf(node);
-	if (!(nodeStorage instanceof AbstractAssembledCompound) || nodeStorage.delimiterFacets === undefined) return { delimiter: false, bounded: false };
+	if (!(nodeStorage instanceof AbstractAssembledCompound) || chosenDelimitersOf(nodeStorage) === undefined) return { delimiter: false, bounded: false };
 	const { open, close, content } = delimitedSlotsOf(nodeStorage);
 	return { delimiter: slot === open || slot === close, bounded: content.includes(slot) };
 }

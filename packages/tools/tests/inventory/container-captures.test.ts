@@ -85,7 +85,7 @@ describe('container captures', () => {
 		);
 		const built: Vocabulary = {
 			kinds,
-			namespaces: new Set(), aliases: [],
+			namespaces: new Set(), nestedValues: new Set(), aliases: [],
 			shortened: new Set(),
 			subNamespaces: new Set(),
 			modifiers: new Set(['async']),

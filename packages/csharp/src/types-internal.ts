@@ -3,8 +3,7 @@ import type {
 	GlobalStatement,
 	ExternAliasDirective,
 	UsingDirective,
-	GlobalAttribute,
-	AttributeList,
+	Attribute,
 	NamespaceDeclaration,
 	FileScopedNamespaceDeclaration,
 	ParameterList,
@@ -18,8 +17,6 @@ import type {
 	RefType,
 	TupleType,
 	AssignmentExpression,
-	PostfixUnaryExpression,
-	PrefixUnaryExpression,
 	PointerIndirectionExpression,
 	FromClause,
 	JoinClause,
@@ -28,13 +25,11 @@ import type {
 	WhereClause,
 	GroupClause,
 	SelectClause,
-	ConditionalAccessExpression,
 	CastExpression,
 	CheckedExpression,
 	InvocationExpression,
 	AwaitExpression,
 	ElementAccessExpression,
-	InterpolatedStringExpression,
 	Interpolation,
 	MemberAccessExpression,
 	ObjectCreationExpression,
@@ -55,31 +50,29 @@ import type {
 	RefvalueExpression,
 	StackallocExpression,
 	TupleExpression,
-	CharacterLiteral,
-	VerbatimStringLiteral,
 	PreprocIfInTopLevel,
 	PreprocIfInAttributeList,
 	PreprocParenthesizedExpression,
 	UnaryExpression,
 	PreprocBinaryExpression,
-	RealLiteralArm1,
-	RealLiteralArm2,
-	RealLiteralArm3,
-	RealLiteralArm4,
 	AnonymousObjectMemberDeclaratorArm,
+	ListAttribute,
 	ImplicitType,
 	PredefinedType,
 	BooleanLiteral,
 	Identifier,
-	IntegerLiteralArm1,
-	IntegerLiteralArm2,
-	IntegerLiteralArm3,
 	StringContent,
 	ThisKeyword,
 	BaseKeyword,
+	AttributeList,
 	TypeDeclaration,
 	Expression,
+	PostfixUnaryExpression,
+	PrefixUnaryExpression,
+	ConditionalAccessExpression,
+	InterpolatedStringExpression,
 	Literal,
+	CharacterLiteral,
 	IntegerLiteral,
 	EscapeSequence,
 	BoundByKindId,
@@ -90,7 +83,7 @@ export type * from './types.js';
 export type TopLevelItem =
 	| ExternAliasDirective
 	| UsingDirective
-	| GlobalAttribute
+	| ListAttribute.Global
 	| PreprocIfInTopLevel
 	| NamespaceDeclaration
 	| TypeDeclaration
@@ -104,7 +97,6 @@ export type Name = AliasQualifiedName | QualifiedName | Identifier | GenericName
 export type SimpleName = Identifier | GenericName;
 
 export type ArrayBaseType =
-	| ArrayType
 	| AliasQualifiedName
 	| QualifiedName
 	| Identifier
@@ -342,36 +334,51 @@ export interface FoldFacts {
 	readonly nodes: BoundByKindId;
 	readonly scalars: LeafScalarMap;
 	readonly slots: {
-		readonly [TSKindId.Argument]: {
-			readonly name: {
-				readonly texts: {};
-				readonly leaf: Identifier;
-			};
-			readonly content: {
+		readonly [TSKindId.ListAttribute]: {
+			readonly target: {
 				readonly texts: {
-					readonly null: TSKindId.NullLiteral;
-					readonly true: TSKindId.TrueKeyword;
-					readonly false: TSKindId.FalseKeyword;
+					readonly field: TSKindId.FieldKeyword;
+					readonly event: TSKindId.EventKeyword;
+					readonly method: TSKindId.MethodKeyword;
+					readonly param: TSKindId.ParamKeyword;
+					readonly property: TSKindId.PropertyKeyword;
+					readonly return: TSKindId.ReturnKeyword;
+					readonly type: TSKindId.TypeKeyword;
+					readonly typevar: TSKindId.TypevarKeyword;
+					readonly assembly: TSKindId.AssemblyKeyword;
+					readonly module: TSKindId.ModuleKeyword;
 				};
-				readonly leaf:
-					| IntegerLiteralArm1
-					| IntegerLiteralArm2
-					| IntegerLiteralArm3
-					| Identifier
-					| RealLiteralArm1
-					| RealLiteralArm2
-					| RealLiteralArm3
-					| RealLiteralArm4
-					| VerbatimStringLiteral;
+				readonly leaf: never;
+			};
+			readonly attributes: {
+				readonly texts: {};
+				readonly leaf: Attribute;
 			};
 		};
 	};
 }
 
 export interface SubBuilderRowKind {
+	attributeList: TSKindId.AttributeListPlain;
+	'attributeList.plain': TSKindId.AttributeListPlain;
+	'attributeList.targeted': TSKindId.ListAttribute;
+	characterLiteral: TSKindId.CharacterLiteralPlain;
+	'characterLiteral.escaped': TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteral.escaped.hex': TSKindId.CharacterLiteralEscapedHex;
+	'characterLiteral.escaped.simple': TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteral.escaped.unicodeFixed': TSKindId.CharacterLiteralEscapedUnicodeFixed;
+	'characterLiteral.escaped.unicodeWide': TSKindId.CharacterLiteralEscapedUnicodeWide;
+	'characterLiteral.plain': TSKindId.CharacterLiteralPlain;
+	characterLiteralEscaped: TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteralEscaped.hex': TSKindId.CharacterLiteralEscapedHex;
+	'characterLiteralEscaped.simple': TSKindId.CharacterLiteralEscapedSimple;
+	'characterLiteralEscaped.unicodeFixed': TSKindId.CharacterLiteralEscapedUnicodeFixed;
+	'characterLiteralEscaped.unicodeWide': TSKindId.CharacterLiteralEscapedUnicodeWide;
 	comment: TSKindId.CommentArm1;
 	'comment.arm1': TSKindId.CommentArm1;
 	'comment.arm2': TSKindId.CommentArm2;
+	'conditionalAccessExpression.member': TSKindId.ConditionalAccessExpressionMember;
+	'conditionalAccessExpression.subscript': TSKindId.ConditionalAccessExpressionSubscript;
 	'declaration.class': TSKindId.ClassDeclaration;
 	'declaration.constructor': TSKindId.ConstructorDeclaration;
 	'declaration.conversionOperator': TSKindId.ConversionOperatorDeclaration;
@@ -389,22 +396,32 @@ export interface SubBuilderRowKind {
 	'declaration.operator': TSKindId.OperatorDeclaration;
 	'declaration.preprocIf': TSKindId.PreprocIf;
 	'declaration.property': TSKindId.PropertyDeclaration;
-	'declaration.record': TSKindId.RecordDeclaration;
+	'declaration.record': TSKindId.RecordDeclarationClass;
+	'declaration.record.class': TSKindId.RecordDeclarationClass;
+	'declaration.record.struct': TSKindId.RecordDeclarationStruct;
 	'declaration.struct': TSKindId.StructDeclaration;
 	'declaration.usingDirective': TSKindId.UsingDirective;
 	'declarationListBody.withBody': TSKindId.DeclarationListBodyWithBody;
 	'declarationListBody.withoutBody': TSKindId.DeclarationListBodyWithoutBody;
 	'enumDeclaration.withBody': TSKindId.EnumDeclarationWithBody;
 	'enumDeclaration.withoutBody': TSKindId.EnumDeclarationWithoutBody;
-	escapeSequence: TSKindId.EscapeSequenceArm1;
-	'escapeSequence.arm1': TSKindId.EscapeSequenceArm1;
-	'escapeSequence.arm2': TSKindId.EscapeSequenceArm2;
-	'escapeSequence.arm3': TSKindId.EscapeSequenceArm3;
-	'escapeSequence.arm4': TSKindId.EscapeSequenceArm4;
-	integerLiteral: TSKindId.IntegerLiteralArm1;
-	'integerLiteral.arm1': TSKindId.IntegerLiteralArm1;
-	'integerLiteral.arm2': TSKindId.IntegerLiteralArm2;
-	'integerLiteral.arm3': TSKindId.IntegerLiteralArm3;
+	escapeSequence: TSKindId.EscapeSequenceSimple;
+	'escapeSequence.hex': TSKindId.EscapeSequenceHex;
+	'escapeSequence.simple': TSKindId.EscapeSequenceSimple;
+	'escapeSequence.unicodeFixed': TSKindId.EscapeSequenceUnicodeFixed;
+	'escapeSequence.unicodeWide': TSKindId.EscapeSequenceUnicodeWide;
+	gotoStatement: TSKindId.GotoStatementLabel;
+	'gotoStatement.case': TSKindId.GotoStatementCase;
+	'gotoStatement.default': TSKindId.GotoStatementDefault;
+	'gotoStatement.label': TSKindId.GotoStatementLabel;
+	integerLiteral: TSKindId.IntegerLiteralDecimal;
+	'integerLiteral.binary': TSKindId.IntegerLiteralBinary;
+	'integerLiteral.decimal': TSKindId.IntegerLiteralDecimal;
+	'integerLiteral.hex': TSKindId.IntegerLiteralHex;
+	interpolatedStringExpression: TSKindId.InterpolatedStringExpressionRegular;
+	'interpolatedStringExpression.raw': TSKindId.InterpolatedStringExpressionRaw;
+	'interpolatedStringExpression.regular': TSKindId.InterpolatedStringExpressionRegular;
+	'interpolatedStringExpression.verbatim': TSKindId.InterpolatedStringExpressionVerbatim;
 	pattern: TSKindId.ConstantPattern;
 	'pattern.and': TSKindId.AndPattern;
 	'pattern.constant': TSKindId.ConstantPattern;
@@ -419,13 +436,20 @@ export interface SubBuilderRowKind {
 	'pattern.relational': TSKindId.RelationalPattern;
 	'pattern.type': TSKindId.TypePattern;
 	'pattern.var': TSKindId.VarPattern;
-	realLiteral: TSKindId.RealLiteralArm4;
-	'realLiteral.arm1': TSKindId.RealLiteralArm1;
-	'realLiteral.arm2': TSKindId.RealLiteralArm2;
-	'realLiteral.arm3': TSKindId.RealLiteralArm3;
-	'realLiteral.arm4': TSKindId.RealLiteralArm4;
-	'recordBase.names': TSKindId.RecordBaseNames;
-	'recordBase.primaryConstructor': TSKindId.RecordBasePrimaryConstructor;
+	'postfixUnaryExpression.nonNull': TSKindId.PostfixUnaryExpressionNonNull;
+	'postfixUnaryExpression.update': TSKindId.PostfixUnaryExpressionUpdate;
+	prefixUnaryExpression: TSKindId.PrefixUnaryExpressionOperator;
+	'prefixUnaryExpression.operator': TSKindId.PrefixUnaryExpressionOperator;
+	'prefixUnaryExpression.reference': TSKindId.PrefixUnaryExpressionReference;
+	'prefixUnaryExpression.update': TSKindId.PrefixUnaryExpressionUpdate;
+	realLiteral: TSKindId.RealLiteralPoint;
+	'realLiteral.leadingPoint': TSKindId.RealLiteralLeadingPoint;
+	'realLiteral.point': TSKindId.RealLiteralPoint;
+	'realLiteral.scientific': TSKindId.RealLiteralScientific;
+	'realLiteral.suffixed': TSKindId.RealLiteralSuffixed;
+	recordDeclaration: TSKindId.RecordDeclarationClass;
+	'recordDeclaration.class': TSKindId.RecordDeclarationClass;
+	'recordDeclaration.struct': TSKindId.RecordDeclarationStruct;
 	statement: TSKindId.ExpressionStatement;
 	'statement.block': TSKindId.Block;
 	'statement.break': TSKindId.BreakStatement;
@@ -437,7 +461,10 @@ export interface SubBuilderRowKind {
 	'statement.fixed': TSKindId.FixedStatement;
 	'statement.for': TSKindId.ForStatement;
 	'statement.foreach': TSKindId.ForeachStatement;
-	'statement.goto': TSKindId.GotoStatement;
+	'statement.goto': TSKindId.GotoStatementLabel;
+	'statement.goto.case': TSKindId.GotoStatementCase;
+	'statement.goto.default': TSKindId.GotoStatementDefault;
+	'statement.goto.label': TSKindId.GotoStatementLabel;
 	'statement.if': TSKindId.IfStatement;
 	'statement.labeled': TSKindId.LabeledStatement;
 	'statement.localDeclaration': TSKindId.LocalDeclarationStatement;
@@ -452,24 +479,36 @@ export interface SubBuilderRowKind {
 	'statement.unsafe': TSKindId.UnsafeStatement;
 	'statement.using': TSKindId.UsingStatement;
 	'statement.while': TSKindId.WhileStatement;
-	'statement.yield': TSKindId.YieldStatement;
+	'statement.yield.break': TSKindId.YieldStatementBreak;
+	'statement.yield.return': TSKindId.YieldStatementReturn;
+	'switchSection.case': TSKindId.SwitchSectionCase;
+	'switchSection.default': TSKindId.SwitchSectionDefault;
 	'switchStatement.parenthesized': TSKindId.SwitchStatementParenthesized;
 	'switchStatement.tuple': TSKindId.SwitchStatementTuple;
 	'tuplePatternElement.discard': TSKindId.Discard;
 	'tuplePatternElement.identifier': TSKindId.Identifier;
 	'tuplePatternElement.tuplePattern': TSKindId.TuplePattern;
-	'typeArgumentList.bound': TSKindId.TypeArgumentListBound;
-	'typeArgumentList.unbound': TSKindId.TypeArgumentListUnbound;
 	'typeDeclaration.class': TSKindId.ClassDeclaration;
 	'typeDeclaration.delegate': TSKindId.DelegateDeclaration;
 	'typeDeclaration.enum.withBody': TSKindId.EnumDeclarationWithBody;
 	'typeDeclaration.enum.withoutBody': TSKindId.EnumDeclarationWithoutBody;
 	'typeDeclaration.interface': TSKindId.InterfaceDeclaration;
-	'typeDeclaration.record': TSKindId.RecordDeclaration;
+	'typeDeclaration.record': TSKindId.RecordDeclarationClass;
+	'typeDeclaration.record.class': TSKindId.RecordDeclarationClass;
+	'typeDeclaration.record.struct': TSKindId.RecordDeclarationStruct;
 	'typeDeclaration.struct': TSKindId.StructDeclaration;
 	typeParameterConstraint: TSKindId.TypeParameterConstraintDefault;
 	'typeParameterConstraint.class': TSKindId.TypeParameterConstraintClass;
 	'typeParameterConstraint.notnull': TSKindId.TypeParameterConstraintNotnull;
 	'typeParameterConstraint.struct': TSKindId.TypeParameterConstraintStruct;
 	'typeParameterConstraint.unmanaged': TSKindId.TypeParameterConstraintUnmanaged;
+	verbatimStringLiteral: TSKindId.VerbatimStringLiteralText;
+	'verbatimStringLiteral.bytes': TSKindId.VerbatimStringLiteralBytes;
+	'verbatimStringLiteral.text': TSKindId.VerbatimStringLiteralText;
+	'yieldStatement.break': TSKindId.YieldStatementBreak;
+	'yieldStatement.return': TSKindId.YieldStatementReturn;
 }
+
+export type GlobalAttribute = ListAttribute.Global;
+
+export type AttributeListTargeted = ListAttribute.Member;

@@ -108,8 +108,8 @@ rs.build.returnExpression({ expression: 'x', left: 'y' });
 // @ts-expect-error a slice type has no length
 rs.build.sliceType({ element: 'T', length: '3' });
 // @ts-expect-error `!a` has no left side
-cs.build.prefixUnaryExpression.bang({ expression: 'x', left: 'y' });
+cs.build.prefixUnaryExpression.operator.bang({ argument: 'x', left: 'y' });
 // @ts-expect-error `bounded` is a where predicate's key, and predicates are of several kinds
 rs.build.whereClause({ wherePredicates: [], bounded: 'T' });
-export const ownKeys = [ts.build.awaitExpression({ expression: 'x' }), rs.build.returnExpression({ expression: 'x' }), rs.build.sliceType({ element: 'T' }), rs.build.arrayType({ element: 'T', length: '3' }), cs.build.prefixUnaryExpression.bang({ expression: 'x' })];
+export const ownKeys = [ts.build.awaitExpression({ expression: 'x' }), rs.build.returnExpression({ expression: 'x' }), rs.build.sliceType({ element: 'T' }), rs.build.arrayType({ element: 'T', length: '3' }), cs.build.prefixUnaryExpression.operator.bang({ argument: 'x' })];
 export const heldKeys = ts.build.awaitExpression({ $type: ts.kinds.UnaryExpression, operator: '-', argument: 'x' });

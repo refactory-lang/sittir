@@ -6,6 +6,7 @@ import { TSKindId } from '../kinds.js';
 import type { Admit, NonEmptyArgs, TwoOrMoreArgs, NonEmptyArray, NumberBeside, WidenSlots } from '@sittir/types';
 import type { DelimitedSpec } from '@sittir/common/utils';
 import {
+	currentHandle,
 	wrapHoisted,
 	wrapHoistedEach,
 	isNodeOfKind,
@@ -134,6 +135,10 @@ export const _leafRe_buildStringFragment = /^(?:(?:[^"\\]+))$/u;
 export const _leafRe_buildMultilineStringFragment = /^(?:(?:(?:[^"\\]+)|(?:"([^"\\]|\\")*)))$/u;
 export const _leafRe_buildIdentifier = /^(?:(?:[\p{XID_Start}_$][\p{XID_Continue}\u00A2_$]*))$/u;
 export const _leafRe_buildTextBlockWhiteSpace = /^(?:(?:[ \t\f]+))$/u;
+export const _leafRe_buildDecimalFloatingPointLiteralPoint =
+	/^(?<integer>(?:[0-9]+(?:_+[0-9]+)*))\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))?(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*)))?(?<suffix>f|F|d|D)?$/su;
+export const _leafRe_buildDecimalFloatingPointLiteralLeadingPoint =
+	/^\.(?<fraction>(?:[0-9]+(?:_+[0-9]+)*))(?:(?<marker>e|E)(?<exponent_sign>-|\+)?(?<exponent>(?:[0-9]+(?:_+[0-9]+)*)))?(?<suffix>f|F|d|D)?$/su;
 export const _slotRe_buildDecimalIntegerLiteral_content = /^(?:(?:0|[1-9][0-9]*(_+[0-9]+)*))$/u;
 export const _slotRe_buildDecimalIntegerLiteral_suffix = /^(?:l|L)$/u;
 export const _slotRe_buildHexIntegerLiteral_radix_prefix = /^(?:0x|0X)$/u;
@@ -197,8 +202,8 @@ export const _delimited_buildBlockComment: DelimitedSpec = {
 export const _delimited_buildCharacterLiteralEscapedSimple: DelimitedSpec = {
 	kind: 'character_literal_escaped_simple',
 	id: TSKindId.CharacterLiteralEscapedSimple as const,
-	excluded: /[\u{a}\u{d}\u{27}\u{5c}]/u,
-	open: "'",
+	excluded: /[\u{a}\u{d}\u{27}]/u,
+	open: '\\',
 	close: "'",
 	host: 'class _H { Object _r = $r; }'
 };
@@ -2230,6 +2235,16 @@ export function buildDecimalFloatingPointLiteralPoint$data(
 		throw new Error(
 			`decimal_floating_point_literal_point.suffix: text does not match pattern: ${describeValue(_suffix)}`
 		);
+	currentHandle()?.admitGroup?.(
+		TSKindId.DecimalFloatingPointLiteralPoint,
+		{ marker: options?.marker, exponent: _exponent },
+		['exponent']
+	);
+	currentHandle()?.admitText?.(
+		TSKindId.DecimalFloatingPointLiteralPoint,
+		_leafRe_buildDecimalFloatingPointLiteralPoint,
+		`${_integer}.${_fraction ?? ''}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}${_suffix ?? ''}`
+	);
 	return { _integer, _fraction, _marker, _exponent_sign, _exponent, _suffix } as unknown as Pick<
 		T.DecimalFloatingPointLiteralPoint,
 		'_integer' | '_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'
@@ -2295,6 +2310,16 @@ export function buildDecimalFloatingPointLiteralLeadingPoint$data(
 		throw new Error(
 			`decimal_floating_point_literal_leading_point.suffix: text does not match pattern: ${describeValue(_suffix)}`
 		);
+	currentHandle()?.admitGroup?.(
+		TSKindId.DecimalFloatingPointLiteralLeadingPoint,
+		{ marker: options?.marker, exponent: _exponent },
+		['exponent']
+	);
+	currentHandle()?.admitText?.(
+		TSKindId.DecimalFloatingPointLiteralLeadingPoint,
+		_leafRe_buildDecimalFloatingPointLiteralLeadingPoint,
+		`.${_fraction}${_marker ?? ''}${_exponent_sign ?? ''}${_exponent ?? ''}${_suffix ?? ''}`
+	);
 	return { _fraction, _marker, _exponent_sign, _exponent, _suffix } as unknown as Pick<
 		T.DecimalFloatingPointLiteralLeadingPoint,
 		'_fraction' | '_marker' | '_exponent_sign' | '_exponent' | '_suffix'

@@ -245,7 +245,7 @@ export async function validateFrom(grammar: string): Promise<FromValidationResul
 	const storageKindOf = (kindId: number): string => storageKindNameFromId(kindId) ?? '';
 	const factoryStorageKind = (kindId: number): string | undefined => {
 		const storage = storageKindNameFromId(kindId);
-		return storage !== undefined && storage in fromMap && storage in factoryMap ? storage : undefined;
+		return storage !== undefined && storage in factoryMap ? storage : undefined;
 	};
 	const factoryKindNameFromId = (kindId: number): string | undefined => factoryStorageKind(kindId) ?? kindNameFromId(kindId);
 	const occurrenceKind = (node: TSNode): string =>

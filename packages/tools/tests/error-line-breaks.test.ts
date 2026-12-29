@@ -52,7 +52,7 @@ const UNCLOSED = {
 	},
 	csharp: {
 		source: '"abc\n\nint a;\nint b;\n',
-		edit: (root: any) => root.$with.topLevelItems(...[...root.topLevelItems()].toReversed()),
+		edit: (root: any) => root.$with.statements(...[...root.statements()].toReversed()),
 		edited: 'int b;\n"abc\n\nint a;\n'
 	}
 } as const;

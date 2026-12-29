@@ -540,7 +540,7 @@ The members of a supertype union whose `$with` setter for a slot admits a given 
 
 ### `packages/types/src/index.ts::UndefinedIfOptional`
 
-`undefined` for a key the node declares optional, `never` for a required one. `ConfigOf` appends it to the three keyword-presence arms (boolean keyword, bitflag, kind enum), so an explicit `undefined` is accepted exactly where the key itself may be omitted. The optional key keeps it spelled out because the types are published, and a consumer compiling with `exactOptionalPropertyTypes` must still be able to pass `{ key: undefined }` for an optional slot.
+`undefined` for a key the node declares optional, `never` for a required one. `ConfigOf` appends it to the two keyword-presence arms (boolean keyword, kind enum), so an explicit `undefined` is accepted exactly where the key itself may be omitted. The optional key keeps it spelled out because the types are published, and a consumer compiling with `exactOptionalPropertyTypes` must still be able to pass `{ key: undefined }` for an optional slot.
 
 ### `packages/types/src/index.ts::PlainBuilders`
 
@@ -922,6 +922,18 @@ The constructor of the async-await declaration.
 
 The constructor of the parametric-polymorphism declaration.
 
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-calls/expression.ts::Expression`
+
+The generic-calls expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-calls/expression.ts::Expression::Call`
+
+The `Call` namespace of generic calls: `expression.call` gains the slot `typeArguments`; `expression.call.member` gains the slot `typeArguments`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-calls/index.ts::GenericCalls`
+
+The generic-calls feature: a call states the type arguments of what it calls. C#, Go, Java, Rust and TypeScript compose it.
+
 ### `packages/types/src/vocabulary/features/type-annotations/declaration.ts::Declaration`
 
 The type-annotations declaration of the vocabulary.
@@ -929,6 +941,14 @@ The type-annotations declaration of the vocabulary.
 ### `packages/types/src/vocabulary/features/type-annotations/declaration.ts::Declaration::Member::Constructor`
 
 The constructor of the type-annotations declaration.
+
+### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/declaration.ts::Declaration`
+
+The definite-assignments declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/declaration.ts::Declaration::Member`
+
+The `Member` namespace of definite assignments: `declaration.member.field.definite` is a kind of its own; `declaration.member.property.definite` is a kind of its own.
 
 ### `packages/types/src/vocabulary/identifier.ts::IdentifierSynonyms::receiver`
 
@@ -1109,6 +1129,14 @@ Widens the slot input types of a factory signature, keyed by slot name. A slot n
 ### `packages/types/src/vocabulary/features/rust-declarations/clause.ts::Clause::Case`
 
 The match-arm clause of rust's declarations: an arm's `attributes`.
+
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Extension`
+
+The `declaration.extension` members under rust declarations: `declaration.extension` gains the modifier `unsafe`.
+
+### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Function`
+
+The `Function` namespace of rust declarations: `declaration.function.signature` gains the modifier `safe`.
 
 ### `packages/types/src/vocabulary/features/destructuring/python-destructuring/pattern.ts::Pattern::Expression::Binary::Arithmetic`
 
@@ -1428,7 +1456,7 @@ The value of a config's field without the texts that some form of the config tak
 
 ### `packages/types/src/node-surface.ts::ShadowsTexts`
 
-The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. It is a separate key from the words because a reserved word such as `this` stays buildable as text, while a member text does not build the member. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
+The texts a slot's enum arms spell where the slot also admits another arm that a bare text would build, carried by the slot's declared type under an optional key no value holds, as `RefusesWords` carries words, and read from the node's `__shadowedTexts__` table. A builder's parameter refuses a string literal equal to one of them, `'<text>' is a word this slot refuses: <path>`, and takes the member's kind id instead; a leaf node holding the text is not refused, and nor is a value typed `string`. The texts also hold the reserved words that build nothing at the slot. It is a separate key from the words because a word node is refused for every reserved word, while a text such as `this` may still build. `ShadowedTextsAt` reads the table by slot key; a coercer's declared input and the loose bag's string arms carry it. An object arm carries nothing, and `Configs` reads no primitive arm as a config shape, because `keyof string` holds `number` and would admit every numeric key.
 
 ### `packages/types/src/node-surface.ts::ShadowedTextsAt`
 
@@ -1556,6 +1584,18 @@ The static-storage feature.
 
 The static-storage keyword.
 
+### `packages/types/src/vocabulary/features/string-interpolation/format-specifiers/expression.ts::Expression`
+
+The format-specifiers expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/string-interpolation/format-specifiers/expression.ts::Expression::Interpolation`
+
+The `Interpolation` namespace of format specifiers: `expression.interpolation` gains the slot `formatSpec`; `expression.interpolation.format` is a kind of its own, with the slot `elements`. It is the text after the colon (C#'s `$"{x:N2}"`, python's `f"{x:.2f}"`).
+
+### `packages/types/src/vocabulary/features/string-interpolation/format-specifiers/index.ts::FormatSpecifiers`
+
+The format-specifiers feature: an interpolation says how its value is written. C# and Python compose it.
+
 ### `packages/types/src/vocabulary/identifier.ts::IdentifierSynonyms::qualified`
 
 The alternative spellings of a qualified identifier.
@@ -1568,13 +1608,37 @@ Omits the keys of a type that are registered, leaving the rest.
 
 A positional builder's argument tuples with a key removed from the options object the tuple leads with. A tuple whose options keep no key other than `$type` after the removal becomes `never`. A tuple that leads with a child rather than an options object is left unchanged.
 
-### `packages/types/src/vocabulary/features/range-expressions/expression.ts::Legacy`
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/expression.ts::Legacy`
 
 The legacy form of the inclusive range expression: a sub-kind of `Expression.Range.Inclusive`, with the `$kind` `expression.range.inclusive.legacy`, claimed by the `r` pattern.
 
-### `packages/types/src/vocabulary/features/range-expressions/pattern.ts::Legacy`
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/index.ts::InclusiveRanges`
+
+The inclusive-ranges feature: a range that holds its last value too, and a pattern that a range's values match. Rust composes it.
+
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/pattern.ts::Legacy`
 
 The legacy form of the inclusive range pattern: a sub-kind of `Pattern.Expression.Range.Inclusive`, with the `$kind` `pattern.expression.range.inclusive.legacy`, claimed by the `r` pattern.
+
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/pattern.ts::Pattern`
+
+The inclusive-ranges pattern of the vocabulary.
+
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/pattern.ts::Pattern::Expression`
+
+The `Expression` namespace of inclusive ranges: `pattern.expression.range` is a kind of its own, with the slots `end` and `start`; `pattern.expression.range.exclusive` is a kind of its own; `pattern.expression.range.inclusive` is a kind of its own; `pattern.expression.range.inclusive.legacy` is a kind of its own.
+
+### `packages/types/src/vocabulary/features/raw-strings/raw-interpolated-strings/index.ts::RawInterpolatedStrings`
+
+The raw-interpolated-strings feature: an interpolated string whose text escapes nothing. C# and Python compose it.
+
+### `packages/types/src/vocabulary/features/raw-strings/raw-interpolated-strings/literal.ts::Literal`
+
+The raw-interpolated-strings literal of the vocabulary.
+
+### `packages/types/src/vocabulary/features/raw-strings/raw-interpolated-strings/literal.ts::Literal::String`
+
+The `String` namespace of raw interpolated strings: `literal.string.interpolated.raw` is a kind of its own.
 
 ### `packages/types/src/vocabulary/features/c-strings/index.ts::CStrings`
 
@@ -1600,6 +1664,38 @@ The `c-strings` feature key of the C-strings vocabulary.
 
 The string member of the C-string literal namespace.
 
+### `packages/types/src/vocabulary/features/checked-arithmetic/declaration.ts::Declaration`
+
+The checked-arithmetic declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/declaration.ts::Declaration::Member`
+
+The `Member` namespace of checked arithmetic: `declaration.member.operator` gains the modifier `checked`.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/expression.ts::Expression`
+
+The checked-arithmetic expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/expression.ts::Expression::Checked`
+
+The `expression.checked` kind under checked arithmetic: `expression.checked` is a kind of its own, with the slot `expression`. C#'s `checked(a + b)`: an operation inside it that overflows throws.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/expression.ts::Expression::Unchecked`
+
+The `expression.unchecked` kind under checked arithmetic: `expression.unchecked` is a kind of its own, with the slot `expression`. C#'s `unchecked(a + b)`: an operation inside it that overflows wraps.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/index.ts::CheckedArithmetic`
+
+The checked-arithmetic feature: whether an operation that overflows its type throws. C# composes it.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/statement.ts::Statement`
+
+The checked-arithmetic statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/checked-arithmetic/statement.ts::Statement::Block`
+
+The `Block` namespace of checked arithmetic: `statement.block.checked` is a kind of its own; `statement.block.unchecked` is a kind of its own. They are C#'s `checked { … }` and `unchecked { … }`.
+
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-lambdas/expression.ts::Expression::Lambda`
 
 The lambda member of the generic-lambda expression namespace.
@@ -1607,6 +1703,18 @@ The lambda member of the generic-lambda expression namespace.
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-lambdas/index.ts::GenericLambdas::generic-lambdas`
 
 The `generic-lambdas` feature key of the generic-lambdas vocabulary.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-type-aliases/declaration.ts::Declaration`
+
+The generic-type-aliases declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-type-aliases/declaration.ts::Declaration::Type`
+
+The `Type` namespace of generic type aliases: `declaration.type.type_alias` gains the slot `typeParameters`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-type-aliases/index.ts::GenericTypeAliases`
+
+The generic-type-aliases feature: a type alias takes type parameters. Go, Python, Rust and TypeScript compose it.
 
 ### `packages/types/src/vocabulary/features/attributes/field-attributes/declaration.ts::Declaration::Parameter`
 
@@ -1728,6 +1836,18 @@ Asynchronous iteration: a loop that awaits each element of an asynchronous seque
 
 Asynchronous lambdas: a lambda or method signature that suspends at `await`.
 
+### `packages/types/src/vocabulary/features/async-await/async-resources/index.ts::AsyncResources`
+
+The async-resources feature: a resource statement that awaits as it opens and closes what it holds. C# and Python compose it.
+
+### `packages/types/src/vocabulary/features/async-await/async-resources/statement.ts::Statement`
+
+The async-resources statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/async-await/async-resources/statement.ts::Statement::Resource`
+
+The `statement.resource` members under async resources: `statement.resource` gains the modifier `async`.
+
 ### `packages/types/src/vocabulary/features/async-await/index.ts::AsyncAwait`
 
 Asynchronous functions: a function suspends at `await` until the value it awaits is ready.
@@ -1740,9 +1860,37 @@ Asynchronous programming: asynchronous functions and coroutines.
 
 Rust's argument holds `attributes`: an attribute on a closure's or function's argument.
 
+### `packages/types/src/vocabulary/features/rust-declarations/clause.ts::Clause::Bounds`
+
+The `Bounds` namespace of rust declarations: `clause.bounds.removed` is a kind of its own, with the slot `type`; `clause.bounds.use` is a kind of its own, with the slot `bounds`.
+
 ### `packages/types/src/vocabulary/features/attributes/index.ts::Attributes`
 
 Attributes: annotations on a declaration that are not evaluated.
+
+### `packages/types/src/vocabulary/features/attributes/standalone-attributes/index.ts::StandaloneAttributes`
+
+The standalone-attributes feature: an attribute that stands among a file's statements, on no declaration. C# and Rust compose it.
+
+### `packages/types/src/vocabulary/features/attributes/standalone-attributes/statement.ts::Statement`
+
+The standalone-attributes statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/attributes/standalone-attributes/statement.ts::Statement::Attribute`
+
+The `statement.attribute` name under standalone attributes: it stands for `V.Attribute.Any`, so every place that takes a statement takes it. C#'s `[assembly: X]` and rust's `#[x]` before no item read so.
+
+### `packages/types/src/vocabulary/features/attributes/struct-attributes/declaration.ts::Declaration`
+
+The struct-attributes declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/attributes/struct-attributes/declaration.ts::Declaration::Type`
+
+The `Type` namespace of struct attributes: `declaration.type.struct` gains the slot `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/struct-attributes/index.ts::StructAttributes`
+
+The struct-attributes feature: attributes on a struct. C# composes it.
 
 ### `packages/types/src/vocabulary/features/attributes/attribute.ts::Attribute`
 
@@ -1752,6 +1900,18 @@ An attribute's `path`, its name. `@(g)` has none, so it is optional.
 
 The feature of an attribute's parsed argument list, `arguments`. Python, typescript and java hold it; rust's input is a token tree, which isn't parsed.
 
+### `packages/types/src/vocabulary/features/attributes/attribute-targets/attribute.ts::Attribute`
+
+The attribute-targets attribute of the vocabulary.
+
+### `packages/types/src/vocabulary/features/attributes/attribute-targets/attribute.ts::Attribute::List`
+
+The `attribute.list` kind under attribute targets: `attribute.list` is a kind of its own, with the slots `attributes` and `target`. `target` is the word before the colon: C#'s `[return: NotNull]`, `[assembly: AssemblyVersion("1.0")]`.
+
+### `packages/types/src/vocabulary/features/attributes/attribute-targets/index.ts::AttributeTargets`
+
+The attribute-targets feature: a list of attributes says which part of the declaration it is on. C# composes it.
+
 ### `packages/types/src/vocabulary/features/attributes/attribute-arguments/attribute.ts::Attribute`
 
 An attribute's `arguments`. An item may be an attribute itself, since a java element value may be an annotation (`@A(@B)`).
@@ -1759,6 +1919,18 @@ An attribute's `arguments`. An item may be an attribute itself, since a java ele
 ### `packages/types/src/vocabulary/features/attributes/class-attributes/index.ts::ClassAttributes`
 
 The feature of `attributes` on a class, and on the constructor, methods and properties a class holds.
+
+### `packages/types/src/vocabulary/features/attributes/constant-attributes/declaration.ts::Declaration`
+
+The constant-attributes declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/attributes/constant-attributes/declaration.ts::Declaration::Constant`
+
+The `declaration.constant` members under constant attributes: `declaration.constant` gains the slot `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/constant-attributes/index.ts::ConstantAttributes`
+
+The constant-attributes feature: attributes on a constant. C# and Java compose it.
 
 ### `packages/types/src/vocabulary/features/attributes/class-attributes/declaration.ts::Declaration`
 
@@ -1900,45 +2072,65 @@ Higher-rank polymorphism: an interface extending `BoundedQuantification` with `'
 
 Bounded quantification: an interface extending `ParametricPolymorphism` with `'bounded-quantification': true`. It joins the declaration and element arms, and the bounds a type parameter must satisfy appear in its constraint and in where clauses.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/element.ts::Element::Predicate`
 
 The `element.predicate` node: one where predicate, rustc's `WherePredicate`, held in its declaration's `bounds`. Its `bounded` names what the predicate constrains, rustc's and syn's `bounded_ty`, its `bounds` list the constraints, and its `typeParameters` hold a `for<…>` binder's parameters. `fn f<T>() where T: Copy {}` reads `declaration.function{bounds: [element.predicate{bounded: T, bounds: [Copy]}]}`. No node stands for the where clause, as none stands for a bounds clause.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::Predicate::Lifetime`
+### `packages/types/src/vocabulary/features/rust-declarations/element.ts::Element::Predicate::Lifetime`
 
 The `element.predicate.lifetime` node: a where predicate on a lifetime, `'a: 'b`, rustc's `WhereRegionPredicate`, whose `bounded` admits only a lifetime and whose `bounds` list the lifetimes it outlives. `fn f<'a, 'b>() where 'a: 'b {}` reads `element.predicate.lifetime{bounded: 'a, bounds: ['b]}`.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::Enum`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Type::Enum`
 
 An enum declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Extension`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Extension`
 
 An extension declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Function`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Type`
+
+The `Type` namespace of item where clauses: `declaration.type.enum` gains the slot `bounds`; `declaration.type.type_alias` gains the slot `bounds`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/declaration.ts::Declaration::Function`
 
 A function declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Member::Method`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/declaration.ts::Declaration::Member`
+
+The `Member` namespace of where clauses: `declaration.member.method` gains the slot `bounds`; `declaration.member.method.signature` gains the slot `bounds`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/declaration.ts::Declaration::Member::Method`
 
 A method declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::TypeAlias`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/declaration.ts::Declaration::Type`
+
+The `Type` namespace of where clauses: `declaration.type.interface` gains the slot `bounds`; `declaration.type.struct` gains the slot `bounds`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/element.ts::Element`
+
+The where-clauses element of the vocabulary.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration::Type::TypeAlias`
 
 A type alias declaration whose where predicates sit in its `bounds`, from both of its places: before the `=` and after the aliased type. `split` counts those before the second place, as rustc_ast's `TyAliasWhereClauses` does; a read writes it when the trailing place holds a predicate. With no count a build writes every predicate at the leading place, the one place a free alias, an impl item and a trait item with a default all accept.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/declaration.ts::Declaration::Type::Union`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/index.ts::ItemWhereClauses`
 
-A union type declaration whose where predicates sit in its `bounds`, each an `Element.Predicate`.
+The item-where-clauses feature: an enumeration, an extension or a type alias bounds its type parameters in where clauses. Rust composes it.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/element.ts::Element::TypeArgument`
+### `packages/types/src/vocabulary/features/rust-declarations/element.ts::Element::TypeArgument`
 
 The `element.type_argument` node under where clauses: a type argument whose `bounds` slot lists its constraints, in the same node kinds as a type parameter's bounds.
 
-### `packages/types/src/vocabulary/features/parametric-polymorphism/bounded-quantification/where-clauses/index.ts::WhereClauses`
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/index.ts::WhereClauses`
 
-Where clauses: an interface extending `BoundedQuantification` with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list: each where predicate is an `Element.Predicate` in its declaration's `bounds`, and no node stands for the clause.
+Where clauses: an interface with `'where-clauses': true`. It places bounds on type parameters after the signature, separately from the parameter list: each where predicate is an `Element.Predicate` in its declaration's `bounds`, and no node stands for the clause.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/item-where-clauses/declaration.ts::Declaration`
+
+The item-where-clauses declaration of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/python-statements/clause.ts::Clause::Case::Match`
 
@@ -1951,6 +2143,14 @@ The cases Python's statements add slots to: `Clause.Case.Match`, whose suite hol
 ### `packages/types/src/vocabulary/features/python-statements/statement.ts::Statement::Delete`
 
 The `statement.delete` node, Python's `del` statement, claimed by the `p` claim tag. Its `expressions` slot lists the targets to delete, each an expression, identifier, literal or pattern.
+
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/expression.ts::Expression`
+
+The inclusive-ranges expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/range-expressions/inclusive-ranges/expression.ts::Expression::Range`
+
+The `Range` namespace of inclusive ranges: `expression.range.inclusive` is a kind of its own; `expression.range.inclusive.legacy` is a kind of its own.
 
 ### `packages/types/src/vocabulary/features/if-alternative/statement.ts::Statement::If`
 
@@ -2008,10 +2208,6 @@ The marks rust sets on a pattern: a binding taken by reference, exclusively or m
 
 The statement aliases of rust's declarations.
 
-### `packages/types/src/vocabulary/features/rust-declarations/statement.ts::Statement::Attribute`
-
-The alias `statement.attribute`, of `attribute`: rust's inner attribute stands as a statement.
-
 ### `packages/types/src/vocabulary/features/block-comments/comment.ts::Comment`
 
 The `Comment` namespace of block comments. It groups the `Block` arm. The namespace declares no slots of its own.
@@ -2027,6 +2223,18 @@ Type expressions: an interface marked `'type-expressions': true`. A type is read
 ### `packages/types/src/vocabulary/features/type-expressions/type.ts::Type`
 
 The `type` node read as an expression, claimed by the `prt` claim tag only. Its optional `content` slot holds the type.
+
+### `packages/types/src/vocabulary/features/type-patterns/index.ts::TypePatterns`
+
+The type-patterns feature: a pattern that a value of the type it names matches. C# composes it.
+
+### `packages/types/src/vocabulary/features/type-patterns/pattern.ts::Pattern`
+
+The type-patterns pattern of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-patterns/pattern.ts::Pattern::Instanceof`
+
+The `pattern.instanceof` kind under type patterns: `pattern.instanceof` is a kind of its own, with the slot `type`. It matches a value that is an instance of a type, and binds no name (C#'s `case int:`), the pattern's side of `expression.binary.membership.instanceof`.
 
 ### `packages/types/src/vocabulary/features/c-family-unary-operators/expression.ts::Expression`
 
@@ -2128,6 +2336,202 @@ The `Statement` namespace of counted loops. It groups the `Loop` namespace. The 
 
 The `Loop` namespace of counted loops. It groups the `Counted` arm, a loop whose `initializer`, `condition`, `increment` and `statements` slots may each be left out, since `for (;;)` writes none of the first three. The namespace declares no slots of its own.
 
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration`
+
+The csharp-declarations declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Constant`
+
+The `declaration.constant` members under csharp declarations: `declaration.constant` gains the modifier `hiding`. `hiding` is C#'s `new` on a member that hides one of its base type.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Function`
+
+The `declaration.function` members under csharp declarations: `declaration.function` gains the modifier `static`.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Member`
+
+The `Member` namespace of csharp declarations: `declaration.member.accessor.setter` gains the modifier `readonly`; `declaration.member.accessor.setter.init` is a kind of its own; `declaration.member.accessor.setter.init.signature` is a kind of its own; `declaration.member.accessor.getter` gains the modifier `readonly`; `declaration.member.constructor` gains the modifiers `static`, `unsafe` and `extern`; `declaration.member.destructor` gains the modifier `extern`; `declaration.member.operator` gains the modifiers `accessLevel`, `static`, `abstract`, `final`, `override`, `unsafe` and `virtual`; `declaration.member.event` gains the modifiers `final`, `hiding`, `override`, `partial`, `readonly`, `unsafe`, `virtual` and `extern`; `declaration.member.event.signature.abstract` is a kind of its own; `declaration.member.index` gains the modifiers `final`, `hiding`, `override`, `partial`, `readonly`, `unsafe`, `virtual` and `extern`; `declaration.member.index.signature.abstract` is a kind of its own; `declaration.member.field` gains the modifiers `fixed`, `hiding`, `required` and `unsafe`; `declaration.member.field.event` gains the modifiers `final`, `partial`, `virtual` and `extern`; `declaration.member.method` gains the modifiers `hiding` and `partial`; `declaration.member.property` gains the modifiers `final`, `hiding`, `partial`, `readonly`, `required`, `unsafe` and `extern`.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Module`
+
+The `Module` namespace of csharp declarations: `declaration.module.file_scoped` is a kind of its own. It is C#'s `namespace N;`, which holds the rest of its file.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Parameter`
+
+The `declaration.parameter` members under csharp declarations: `declaration.parameter` gains the modifiers `extension` and `scoped`.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Type`
+
+The `Type` namespace of csharp declarations: `declaration.type.delegate` is a kind of its own, with the slots `attributes`, `bounds`, `name`, `parameters`, `returnType` and `typeParameters` and the modifiers `hiding`, `unsafe` and `accessLevel`; `declaration.type.struct` gains the modifiers `byRefLike`, `hiding`, `partial`, `readonly` and `unsafe`; `declaration.type.struct.record` is a kind of its own; `declaration.type.class` gains the modifiers `hiding`, `partial` and `unsafe`; `declaration.type.enum` gains the modifier `hiding`; `declaration.type.interface` gains the modifiers `hiding` and `partial`.
+
+### `packages/types/src/vocabulary/features/csharp-declarations/declaration.ts::Declaration::Variable`
+
+The `declaration.variable` members under csharp declarations: `declaration.variable` gains the slot `length`. The slot is the length of a fixed-size buffer (C#'s `fixed int a[8]`).
+
+### `packages/types/src/vocabulary/features/csharp-declarations/index.ts::CsharpDeclarations`
+
+The csharp-declarations feature: delegates, record structs, file-scoped modules, init-only setters, and the modifiers no other language states on them. C# composes it.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/argument.ts::Argument`
+
+The csharp-expressions argument of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/argument.ts::Argument::Positional`
+
+The `argument.positional` kind under csharp expressions: `argument.positional` is a kind of its own, with the slots `parameter` and `value`. It is an attribute's argument given by its parameter's name (C#'s `[A(count: 1)]`), where `argument.named` sets a property (`[A(Count = 1)]`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression`
+
+The csharp-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Collection`
+
+The `Collection` namespace of csharp expressions: `expression.collection.list.bare` is a kind of its own; `expression.collection.list.inferred` is a kind of its own; `expression.collection.list.stack_allocated` is a kind of its own. `bare` is an initializer without a type (C#'s `int[] a = { 1 }`), `inferred` takes its element type from its items (`new[] { 1 }`), and `stack_allocated` is `stackalloc int[3]`.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Declaration`
+
+The `expression.declaration` kind under csharp expressions: `expression.declaration` is a kind of its own, with the slots `name` and `type`. It declares a variable where an operand stands (C#'s `out int x`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Function`
+
+The `expression.function` members under csharp expressions: `expression.function` gains the modifier `static`.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Interpolation`
+
+The `expression.interpolation` members under csharp expressions: `expression.interpolation` gains the slot `alignment`. The slot is the width the text is padded to (C#'s `$"{x,10}"`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Lambda`
+
+The `expression.lambda` members under csharp expressions: `expression.lambda` gains the slot `attributes`.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Makeref`
+
+The `expression.makeref` kind under csharp expressions: `expression.makeref` is a kind of its own, with the slot `expression`. It is C#'s `__makeref(x)`.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Reftype`
+
+The `expression.reftype` kind under csharp expressions: `expression.reftype` is a kind of its own, with the slot `expression`. It is C#'s `__reftype(r)`.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Refvalue`
+
+The `expression.refvalue` kind under csharp expressions: `expression.refvalue` is a kind of its own, with the slots `type` and `value`. It is C#'s `__refvalue(r, T)`.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Subscript`
+
+The `Subscript` namespace of csharp expressions: `expression.subscript.implicit` is a kind of its own, with no `object`. It is the index after `?` in C#'s `a?[0]`, which has no object of its own.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::Unary`
+
+The `Unary` namespace of csharp expressions: `expression.unary.from_end` is a kind of its own. It is an index counted from the end (C#'s `^1`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/expression.ts::Expression::With`
+
+The `expression.with` kind under csharp expressions: `expression.with` is a kind of its own, with the slots `fields` and `object`. It is a copy with changed members (C#'s `p with { X = 1 }`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/identifier.ts::Identifier`
+
+The csharp-expressions identifier of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/identifier.ts::Identifier::Instantiation`
+
+The `identifier.instantiation` name under csharp expressions: it stands for `V.Type.Expression.Instantiation.Any`, so every place that takes an identifier takes it. A generic name is a name in C#, as Roslyn's `GenericNameSyntax` is a `SimpleNameSyntax`, so it stands where a name or an expression does (`List<int>.Empty`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/identifier.ts::Identifier::Qualified`
+
+The `Qualified` namespace of csharp expressions: `identifier.qualified.alias` is a kind of its own. It is a name looked up in an alias (C#'s `global::System`).
+
+### `packages/types/src/vocabulary/features/csharp-expressions/index.ts::CsharpExpressions`
+
+The csharp-expressions feature: declarations and typed references as operands, copies with changed members, bare, inferred and stack-allocated lists, positions from the end, default values, and the alignment of an interpolation. C# composes it.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/literal.ts::Literal`
+
+The csharp-expressions literal of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-expressions/literal.ts::Literal::Default`
+
+The `literal.default` kind under csharp expressions: `literal.default` is a kind of its own, with the slot `type`. It is a type's default value (C#'s `default(int)` and `default`).
+
+### `packages/types/src/vocabulary/features/csharp-patterns/index.ts::CsharpPatterns`
+
+The csharp-patterns feature: the comparisons, the conjunction and the negation of patterns, and the name a structured pattern binds. C# composes it.
+
+### `packages/types/src/vocabulary/features/csharp-patterns/pattern.ts::Pattern`
+
+The csharp-patterns pattern of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-patterns/pattern.ts::Pattern::Constant`
+
+The `pattern.constant` name under csharp patterns: it stands for `V.Expression.Any`, so every place that takes a pattern takes it. A constant pattern is its expression, so no node stands around it (C#'s `case 1:`).
+
+### `packages/types/src/vocabulary/features/csharp-patterns/pattern.ts::Pattern::Expression`
+
+The `Expression` namespace of csharp patterns: `pattern.expression.call.construct` gains the slot `name`; `pattern.expression.collection.list` gains the slot `name`; `pattern.expression.binary.comparison.less` is a kind of its own, with the slot `right`; `pattern.expression.binary.comparison.less_equal` is a kind of its own, with the slot `right`; `pattern.expression.binary.comparison.greater` is a kind of its own, with the slot `right`; `pattern.expression.binary.comparison.greater_equal` is a kind of its own, with the slot `right`; `pattern.expression.binary.logical.and` is a kind of its own, with the slot `patterns`; `pattern.expression.unary.not` is a kind of its own, with the slot `argument`.
+
+### `packages/types/src/vocabulary/features/csharp-statements/clause.ts::Clause`
+
+The csharp-statements clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-statements/clause.ts::Clause::Case`
+
+The `Case` namespace of csharp statements: `clause.case.match` gains the slot `value`. The slot is what an arm of a switch expression gives (C#'s `1 => "one"`).
+
+### `packages/types/src/vocabulary/features/csharp-statements/index.ts::CsharpStatements`
+
+The csharp-statements feature: pinned variables, jumps between the cases of a switch, the end of a generator, and imports for a whole program. C# composes it.
+
+### `packages/types/src/vocabulary/features/csharp-statements/statement.ts::Statement`
+
+The csharp-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-statements/statement.ts::Statement::Fixed`
+
+The `statement.fixed` kind under csharp statements: `statement.fixed` is a kind of its own, with the slots `declaration` and `statements`. It pins a variable while its statements run (C#'s `fixed (int* p = a) { … }`).
+
+### `packages/types/src/vocabulary/features/csharp-statements/statement.ts::Statement::Goto`
+
+The `Goto` namespace of csharp statements: `statement.goto.case` is a kind of its own, with the slot `expression`, and no `label`; `statement.goto.default` is read as its text. They jump to a case of the switch around them (C#'s `goto case 1;` and `goto default;`).
+
+### `packages/types/src/vocabulary/features/csharp-statements/statement.ts::Statement::Import`
+
+The `statement.import` members under csharp statements: `statement.import` gains the modifiers `global` and `unsafe`. `global` is C#'s `global using`, an import for every file of the program.
+
+### `packages/types/src/vocabulary/features/csharp-statements/statement.ts::Statement::Return`
+
+The `Return` namespace of csharp statements: `statement.return.generator` is read as its text. It ends a generator (C#'s `yield break;`).
+
+### `packages/types/src/vocabulary/features/csharp-types/clause.ts::Clause`
+
+The csharp-types clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-types/clause.ts::Clause::Bounds`
+
+The `Bounds` namespace of csharp types: `clause.bounds.constructor` is read as its text; `clause.bounds.non_null` is read as its text; `clause.bounds.reference_type` is a kind of its own, with the modifier `nullable`; `clause.bounds.unmanaged` is read as its text; `clause.bounds.value_type` is read as its text. They are the bounds that name no type (C#'s `where T : class?`, `struct`, `notnull`, `unmanaged` and `new()`).
+
+### `packages/types/src/vocabulary/features/csharp-types/index.ts::CsharpTypes`
+
+The csharp-types feature: the bounds that name no type, decimals, scoped references and arrays with a list of lengths for each pair of brackets. C# composes it.
+
+### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type`
+
+The csharp-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Element`
+
+The `Element` namespace of csharp types: `type.element.dimension` gains `lengths`, one item for each dimension its pair of brackets has, a hole where it states no length (`[,]` holds two).
+
+### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Expression`
+
+The `Expression` namespace of csharp types: `type.expression.collection.list` gains the slots `lengths` and `dimensions`; `type.expression.function.pointer` gains the slot `callingConvention`; `type.expression.reference` gains the modifier `readonly`. `lengths` are those of the first pair of brackets, the outermost array, and `dimensions` the pairs after it, from the outside in: `int[][,]` is an array whose elements are arrays of two dimensions. `callingConvention` is a function pointer's (`delegate* unmanaged[Cdecl]<int, void>`).
+
+### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Primitive`
+
+The `Primitive` namespace of csharp types: `type.primitive.decimal` is read as its text.
+
+### `packages/types/src/vocabulary/features/csharp-types/type.ts::Type::Scoped`
+
+The `type.scoped` kind under csharp types: `type.scoped` is a kind of its own, with the slot `type`. It is a reference that may not leave its method (C#'s `scoped Span<int>`).
+
 ### `packages/types/src/vocabulary/features/error-propagation/statement.ts::Statement`
 
 The error-propagation statement of the vocabulary.
@@ -2220,6 +2624,18 @@ A union slots share: `Expression.Any`, `Argument.Any` and `Element.Spread.Any`. 
 
 A union slots share: `Expression.Any`, `Element.Spread.Any` and `Element.Attributed`. It is ungated, as a level is, and the elements of a list, a set and a tuple name it.
 
+### `packages/types/src/vocabulary/features/static-lambdas/expression.ts::Expression`
+
+The static-lambdas expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/static-lambdas/expression.ts::Expression::Lambda`
+
+The `expression.lambda` members under static lambdas: `expression.lambda` gains the modifier `static`.
+
+### `packages/types/src/vocabulary/features/static-lambdas/index.ts::StaticLambdas`
+
+The static-lambdas feature: a lambda that takes nothing from the code around it, or outlives it. C# and Rust compose it.
+
 ### `packages/types/src/vocabulary/features/syntactic-metaprogramming/declaration.ts::Declaration::Member`
 
 The alias syntactic-metaprogramming adds beneath `declaration.member`: a macro call in a type body.
@@ -2275,6 +2691,18 @@ The alias associated-types adds beneath `declaration.member`: an associated type
 ### `packages/types/src/vocabulary/features/type-annotations/python-type-forms/type.ts::Type::AnyWithExpression`
 
 The union a python annotation takes: a type, or, where the map composes python type forms, an expression, since a python annotation is an expression. Elsewhere the expression arm is `Missing`, so the other languages' annotations stay types. A type parameter's bounds and a generic's type arguments take it too.
+
+### `packages/types/src/vocabulary/features/type-annotations/raw-pointer-types/index.ts::RawPointerTypes`
+
+The raw-pointer-types feature: a pointer the language neither checks nor frees. C# and Rust compose it.
+
+### `packages/types/src/vocabulary/features/type-annotations/raw-pointer-types/type.ts::Type`
+
+The raw-pointer-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/raw-pointer-types/type.ts::Type::Expression`
+
+The `Expression` namespace of raw pointer types: `type.expression.reference.raw` is a kind of its own, with the modifier `writable`. It is C#'s `int*`.
 
 ### `packages/types/src/vocabulary/features/unsafe-code/declaration.ts::Declaration`
 
@@ -2470,6 +2898,14 @@ The members a form names in `O` alone, each typed `AtMostOneOf` its type. One th
 
 The scoped-visibility feature's marker: the `scoped-visibility` flag on a type that extends `Visibility`. The path it is limited to lives in the `path` slot of the level `Restricted` (`access-level.ts::AccessLevel`), not on this marker.
 
+### `packages/types/src/vocabulary/features/visibility/struct-visibility/declaration.ts::Declaration`
+
+The struct-visibility declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/visibility/struct-visibility/declaration.ts::Declaration::Type`
+
+The `Type` namespace of struct visibility: `declaration.type.struct` gains the modifier `accessLevel`.
+
 ### `packages/types/src/vocabulary/features/visibility/scoped-visibility/access-level.ts::AccessLevel`
 
 The `AccessLevel` namespace of scoped visibility: the value `Public.Restricted`, a declaration visible in the module its `path` names. Rust writes it `pub(super)`, or `pub(in a::b)`. A language without the feature has no such level.
@@ -2486,6 +2922,42 @@ The `AccessLevel` namespace of module visibility: the value `Public.Internal`, a
 
 The `AccessLevel` namespace of class visibility: the value `Protected`, a member its subclasses see. Its `K` names the declarations it applies to: a class's members, a constructor's parameters, and the types a class can hold.
 
+### `packages/types/src/vocabulary/features/visibility/union-visibility/access-level.ts::AccessLevel`
+
+The `AccessLevel` namespace of union visibility, which holds the level under `Protected`.
+
+### `packages/types/src/vocabulary/features/visibility/union-visibility/access-level.ts::AccessLevel::Protected`
+
+The `Protected` namespace of union visibility: the value `Protected.Internal`, a declaration open to the types derived from its type and to its whole compilation unit. C# writes it `protected internal` and Java `protected`, whose unit is the package.
+
+### `packages/types/src/vocabulary/features/visibility/union-visibility/index.ts::UnionVisibility`
+
+The union-visibility feature: a level that admits the readers of either of two others. C# and Java compose it. It extends no internal visibility, so a language with the union gains no `.public.internal`.
+
+### `packages/types/src/vocabulary/features/visibility/intersection-visibility/access-level.ts::AccessLevel`
+
+The `AccessLevel` namespace of intersection visibility, which holds the level under `Private`.
+
+### `packages/types/src/vocabulary/features/visibility/intersection-visibility/access-level.ts::AccessLevel::Private`
+
+The `Private` namespace of intersection visibility: the value `Private.Protected`, a declaration open only to the derived types of its own compilation unit. It is C#'s `private protected`.
+
+### `packages/types/src/vocabulary/features/visibility/intersection-visibility/index.ts::IntersectionVisibility`
+
+The intersection-visibility feature: a level that admits only the readers two others share. C# composes it.
+
+### `packages/types/src/vocabulary/features/visibility/file-visibility/access-level.ts::AccessLevel`
+
+The file-visibility accesslevel of the vocabulary.
+
+### `packages/types/src/vocabulary/features/visibility/file-visibility/access-level.ts::AccessLevel::Private`
+
+The `Private` namespace of file visibility: `access_level.private.file` gains . It is C#'s `file`: only the file the type is declared in.
+
+### `packages/types/src/vocabulary/features/visibility/file-visibility/index.ts::FileVisibility`
+
+The file-visibility feature: a level that shows a declaration to its own file only. C# composes it.
+
 ### `packages/types/src/vocabulary/features/visibility/access-level.ts::AccessLevel`
 
 The access levels every language with visibility has: `Public` and `Private`. A level is a value of the fact `accessLevel` (`utils.ts::PathFacts`), not a kind: a declaration that takes it has a path of its own for each level (`declaration.function.public`). Narrower features add the levels between them, each in its own `access-level.ts`.
@@ -2497,6 +2969,18 @@ The `AccessLevel` namespace of encapsulation: the value `PrivateName`, a member 
 ### `packages/types/src/vocabulary/features/foreign-function-interface/extern.ts::Extern`
 
 The one value of the fact `extern` (`utils.ts::PathFacts`): a function another language implements or calls. Rust's `extern "C" fn f()` reads as `declaration.function.extern` with the ABI in `abi`, and Java's `native void f()` as `declaration.member.method.signature.extern`, which names none.
+
+### `packages/types/src/vocabulary/features/foreign-function-interface/foreign-functions/foreign-modules/declaration.ts::Declaration`
+
+The foreign-modules declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/foreign-function-interface/foreign-functions/foreign-modules/declaration.ts::Declaration::Module`
+
+The `Module` namespace of foreign modules: `declaration.module.foreign` is a kind of its own, with the slot `abi`.
+
+### `packages/types/src/vocabulary/features/foreign-function-interface/foreign-functions/foreign-modules/index.ts::ForeignModules`
+
+The foreign-modules feature: a group of declarations that another language defines, and the interface they are called by. Rust composes it.
 
 ### `packages/types/src/vocabulary/features/foreign-function-interface/type.ts::Type`
 
@@ -2534,9 +3018,13 @@ Of the interfaces, a trait takes every access level.
 
 Modules take every access level. A module that only names a file or a package (`External`), a block of foreign functions (`Foreign`) and the global scope (`Global`) take none.
 
-### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Type::Struct`
+### `packages/types/src/vocabulary/features/visibility/struct-visibility/declaration.ts::Declaration::Type::Struct`
 
 Struct declarations take every access level, the tuple and unit ones included.
+
+### `packages/types/src/vocabulary/features/visibility/struct-visibility/index.ts::StructVisibility`
+
+The struct-visibility feature: an access level on a struct. C#, Go and Rust compose it.
 
 ### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Type::TypeAlias`
 
@@ -2544,7 +3032,11 @@ Type aliases take every access level. An associated type takes none, since the t
 
 ### `packages/types/src/vocabulary/features/rust-declarations/declaration.ts::Declaration::Type::Union`
 
-Untagged unions take every access level.
+Untagged unions take every access level, and where predicates in their `bounds`, each an `Element.Predicate`.
+
+### `packages/types/src/vocabulary/features/rust-declarations/element.ts::Element::Predicate`
+
+The `Predicate` namespace of rust declarations: `element.predicate.lifetime` is a kind of its own, with the slot `bounded`.
 
 ### `packages/types/src/vocabulary/features/visibility/top-level-visibility/declaration.ts::Declaration::Variable`
 
@@ -2774,37 +3266,81 @@ The class-literals literal feature.
 
 A class literal (JLS 15.8.2): the type it names, in `type` (`String`, `int`, `void`, `String[]`). `literal` belongs to no level, so `type` takes any type, and the literal sits wherever an expression does, as the object of a member access or a member reference (`String.class::getName`).
 
+### `packages/types/src/vocabulary/features/methods/classes/constructor-initializers/declaration.ts::Declaration`
+
+The constructor-initializers declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/constructor-initializers/declaration.ts::Declaration::Member`
+
+The `Member` namespace of constructor initializers: `declaration.member.constructor` gains the slot `initializer`. It is the call after the parameters (C#'s `C() : base(1)`).
+
+### `packages/types/src/vocabulary/features/methods/classes/constructor-initializers/index.ts::ConstructorInitializers`
+
+The constructor-initializers feature: a constructor's head calls another constructor. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/classes/destructors/declaration.ts::Declaration`
+
+The destructors declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/destructors/declaration.ts::Declaration::Member`
+
+The `Member` namespace of destructors: `declaration.member.destructor` is a kind of its own, with the slots `attributes`, `name` and `statements`. It is C#'s `~C() { … }`.
+
+### `packages/types/src/vocabulary/features/methods/classes/destructors/index.ts::Destructors`
+
+The destructors feature: what runs when an object ends. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/classes/explicit-overrides/accessor-overrides/declaration.ts::Declaration`
+
+The accessor-overrides declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/explicit-overrides/accessor-overrides/declaration.ts::Declaration::Member`
+
+The `Member` namespace of accessor overrides: `declaration.member.accessor.getter` gains the modifier `override`; `declaration.member.accessor.setter` gains the modifier `override`.
+
+### `packages/types/src/vocabulary/features/methods/classes/explicit-overrides/accessor-overrides/index.ts::AccessorOverrides`
+
+The accessor-overrides feature: a getter or a setter marked as overriding the one it replaces. Python and TypeScript compose it.
+
 ### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression`
 
 The array-creation-expressions expression of the vocabulary.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/expression.ts::Expression::Collection`
 
-The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. A length whose brackets have attributes of their own is a `type.element.dimension` that holds it (`new int @A [3]`). The namespace declares no kind of its own.
+The `Collection` namespace of array creation expressions. Its `List` member adds `lengths` to `expression.collection.list`: the length of each dimension an array creation gives (Java's `new int[3][4]`), as javac's `JCNewArray.dims`. A length whose brackets have attributes of their own is a `type.element.dimension` that holds it (`new int @A [3]`). Its `dimensions` are the pairs of brackets of a new array that give no length of their own: those after the lengths (`new int[3][]`), or all of them where an initializer follows. The namespace declares no kind of its own.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/index.ts::ArrayCreationExpressions`
 
-The array-creation-expressions feature: a new array, created with the length of each of its dimensions. It adds the `lengths` member of `expression.collection.list` and the `length` of a `type.element.dimension`. Java holds it, and on paper C# and C++.
+The array-creation-expressions feature: a new array, created with the length of each of its dimensions, and with one item for each pair of brackets behind those of the lengths. It gates the path `type.element.dimension` and adds the `lengths` and `dimensions` members of `expression.collection.list`. Java and C# hold it, and on paper C++.
 
 ### `packages/types/src/vocabulary/features/array-creation-expressions/type.ts::Type`
 
+What array creation adds to types: the kind `type.element.dimension`.
+
+### `packages/types/src/vocabulary/features/array-creation-expressions/type.ts::Type::Element`
+
+The `Element` namespace of array creation: `type.element.dimension` is one pair of brackets, a part of a type and no type by itself.
+
+### `packages/types/src/vocabulary/features/java-expressions/type.ts::Type`
+
 The dimension's member under array creation: `length`, the length its brackets give (Java's `new int @A [3]`).
+
+### `packages/types/src/vocabulary/features/java-expressions/type.ts::Type::Element`
+
+The `Element` namespace of java expressions: `type.element.dimension` gains the slot `length`.
 
 ### `packages/types/src/vocabulary/features/array-dimensions/index.ts::ArrayDimensions`
 
-The array-dimensions feature: pairs of brackets that stand apart from the element type, one item for each pair (Java's `int a[][]`, `int f()[]` and `new int[3][]`), and the attributes of a pair (`int @A []`). It gates the path `type.element.dimension`, adds the `dimensions` members, and gives an array type the `attributes` of its own pair. Java holds it, and on paper C# and C++.
+The array-dimensions feature: pairs of brackets that stand apart from the element type, one item for each pair (Java's `int a[][]` and `int f()[]`), and the attributes of a pair (`int @A []`). It adds the `dimensions` members of declarations and the `attributes` of a `type.element.dimension`, and gives an array type the `attributes` of its own pair. Java holds it, and on paper C++.
 
 ### `packages/types/src/vocabulary/features/array-dimensions/declaration.ts::Declaration`
 
 The members array dimensions add to declarations: `dimensions`, the pairs of brackets written after the name of a parameter, a variable or a method, which can't join the type written before it, each a `type.element.dimension`. Their number is the list's length.
 
-### `packages/types/src/vocabulary/features/array-dimensions/expression.ts::Expression`
-
-The member array dimensions add to `expression.collection.list`: `dimensions`, the pairs of brackets of a new array that give no length: those after the lengths (`new int[3][]`), or all of them where an initializer follows.
-
 ### `packages/types/src/vocabulary/features/array-dimensions/type.ts::Type`
 
-What array dimensions add to types. `type.element.dimension` is one pair of brackets with its `attributes`, a part of a type and no type by itself. `type.expression.collection.list` gains `attributes`, those of its own pair: `int @A [] @B []` is an array with `@A` whose elements are arrays with `@B`.
+What array dimensions add to types: `type.element.dimension` gains `attributes`. `type.expression.collection.list` gains `attributes`, those of its own pair: `int @A [] @B []` is an array with `@A` whose elements are arrays with `@B`.
 
 ### `packages/types/src/vocabulary/features/attributed-types/index.ts::AttributedTypes`
 
@@ -2829,6 +3365,58 @@ The `Collection` namespace of composite literals. Its `List` member adds an opti
 ### `packages/types/src/vocabulary/features/composite-literals/index.ts::CompositeLiterals`
 
 The composite-literals feature: a literal that names its type, then lists its elements in braces (Go's composite literal, Java's array creation with an initializer). It adds the `type` member of `expression.collection.list`.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/clause.ts::Clause`
+
+The comprehension-clauses clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/clause.ts::Clause::Comprehension`
+
+The `Comprehension` namespace of comprehension clauses: `clause.comprehension` is a kind of its own; `clause.comprehension.for` is a kind of its own, with the slots `iterable` and `target`; `clause.comprehension.if` is a kind of its own, with the slot `condition`.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/index.ts::ComprehensionClauses`
+
+The comprehension-clauses feature: the clauses that iterate over a source and filter it. C# and Python compose it.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/clause.ts::Clause`
+
+The query-expressions clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/clause.ts::Clause::Comprehension`
+
+The `Comprehension` namespace of query expressions: `clause.comprehension.group` is a kind of its own, with the slots `body` and `key`; `clause.comprehension.into` is a kind of its own, with the slots `body`, `clauses` and `target`; `clause.comprehension.join` is a kind of its own, with the slots `into`, `iterable`, `left`, `right`, `target` and `type`; `clause.comprehension.let` is a kind of its own, with the slots `name` and `value`; `clause.comprehension.sort` is a kind of its own, with the slot `orderings`; `clause.comprehension.for` gains the slot `type`. They are the clauses of a C# query, `join`, `let`, `group … by` and `into`.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/element.ts::Element`
+
+The query-expressions element of the vocabulary.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/element.ts::Element::Ordering`
+
+The `Ordering` namespace of query expressions: `element.ordering` is a kind of its own, with the slot `expression`; `element.ordering.ascending` is a kind of its own; `element.ordering.descending` is a kind of its own. One key of a C# query's `orderby`, in the order the keys apply.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/expression.ts::Expression`
+
+The query-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/expression.ts::Expression::Comprehension`
+
+The `Comprehension` namespace of query expressions: `expression.comprehension.query` is a kind of its own, with the slots `body`, `clauses` and `continuations`. It is C#'s `from x in xs where p select x`.
+
+### `packages/types/src/vocabulary/features/comprehension-clauses/query-expressions/index.ts::QueryExpressions`
+
+The query-expressions feature: a comprehension that also names, joins, sorts and groups. C# composes it.
+
+### `packages/types/src/vocabulary/features/conditional-casts/expression.ts::Expression`
+
+The conditional-casts expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/conditional-casts/expression.ts::Expression::Cast`
+
+The `Cast` namespace of conditional casts: `expression.cast.conditional` is a kind of its own, with the slots `expression` and `type`. It is C#'s `x as T`, which gives null where the value is of another type.
+
+### `packages/types/src/vocabulary/features/conditional-casts/index.ts::ConditionalCasts`
+
+The conditional-casts feature: a cast that gives nothing where the value is of another type. C# composes it.
 
 ### `packages/types/src/vocabulary/features/constant-parameters/declaration.ts::Declaration`
 
@@ -2890,9 +3478,33 @@ The `Declaration` namespace of declaration patterns, beneath `pattern.declaratio
 
 The alias `pattern.or`, of `pattern.expression.binary.logical.or`: an or-pattern, rust's `A | B` and python's `case A | B:`, is the pattern sub-grammar's logical or, as the host's `expression.binary.logical.or` is the expression's.
 
+### `packages/types/src/vocabulary/features/methods/accessors/abstract-accessors/declaration.ts::Declaration`
+
+The abstract-accessors declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/accessors/abstract-accessors/declaration.ts::Declaration::Member`
+
+The `Member` namespace of abstract accessors: `declaration.member.accessor.getter.signature.abstract` is a kind of its own; `declaration.member.accessor.setter.signature` gains the slot `parameter`; `declaration.member.accessor.setter.signature.abstract` is a kind of its own, with the slot `parameter`.
+
+### `packages/types/src/vocabulary/features/methods/accessors/abstract-accessors/index.ts::AbstractAccessors`
+
+The abstract-accessors feature: a signature names the parameter its setter takes, and an abstract class declares a getter or a setter that its derived classes write. TypeScript composes it.
+
 ### `packages/types/src/vocabulary/features/pattern-variables/pattern.ts::Pattern::Declaration`
 
 The `Declaration` namespace of match expressions' patterns. Its `Variable`, `pattern.declaration.variable`, is a pattern that binds a `name`: rust's `mut x`, `ref x`, `ref mut x` and `x @ p` and python's `case p as x`, which rustc reads as one `PatKind::Binding` and syn as one `PatIdent`. Pattern matching adds the subpattern `pattern?`, rust's declarations add the binding's `mutable`, `byReference` and the borrow's `exclusive`, and declaration patterns add the `type` a type pattern tests.
+
+### `packages/types/src/vocabulary/features/pointer-member-access/expression.ts::Expression`
+
+The pointer-member-access expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/pointer-member-access/expression.ts::Expression::Member`
+
+The `Member` namespace of pointer member access: `expression.member.pointer` is a kind of its own. It is C#'s `p->x`.
+
+### `packages/types/src/vocabulary/features/pointer-member-access/index.ts::PointerMemberAccess`
+
+The pointer-member-access feature: a member read through a pointer. C# composes it.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/declaration.ts::Declaration`
 
@@ -2942,6 +3554,18 @@ The `Type` namespace of enum conformance. Its `Enum` member adds `implements` to
 
 The enum-conformance feature: an enumeration declares the interfaces it implements. It extends interface conformance and enumerations, and adds the `implements` member of `declaration.type.enum`. Java holds it, and on paper Swift. C#'s enums name only an integral base type.
 
+### `packages/types/src/vocabulary/features/enumerations/enum-underlying-types/declaration.ts::Declaration`
+
+The enum-underlying-types declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/enumerations/enum-underlying-types/declaration.ts::Declaration::Type`
+
+The `Type` namespace of enum underlying types: `declaration.type.enum` gains the slot `underlyingType`. It is the type its members are stored as (C#'s `enum E : byte`).
+
+### `packages/types/src/vocabulary/features/enumerations/enum-underlying-types/index.ts::EnumUnderlyingTypes`
+
+The enum-underlying-types feature: an enumeration names the type that holds its values. C# composes it.
+
 ### `packages/types/src/vocabulary/features/exception-specifications/declaration.ts::Declaration`
 
 The exception-specifications declaration of the vocabulary.
@@ -2953,6 +3577,30 @@ The `Member` namespace of exception specifications. Its `Method` and `Constructo
 ### `packages/types/src/vocabulary/features/exception-specifications/index.ts::ExceptionSpecifications`
 
 The exception-specifications feature: the exception types a method or a constructor declares it may throw (Java's throws clause, Swift's typed throws). It adds the `thrown` member of `declaration.member.method` and `declaration.member.constructor`. Java holds it, and on paper Swift. C++'s dynamic exception specification isn't counted: C++17 removed it.
+
+### `packages/types/src/vocabulary/features/exceptions/exception-filters/clause.ts::Clause`
+
+The exception-filters clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/exceptions/exception-filters/clause.ts::Clause::Catch`
+
+The `clause.catch` members under exception filters: `clause.catch` gains the slot `guard`. The clause is taken only where the guard holds (C#'s `catch (E e) when (p)`).
+
+### `packages/types/src/vocabulary/features/exceptions/exception-filters/index.ts::ExceptionFilters`
+
+The exception-filters feature: a handler takes an exception only when a condition holds. C# composes it.
+
+### `packages/types/src/vocabulary/features/exceptions/throw-expressions/expression.ts::Expression`
+
+The throw-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/exceptions/throw-expressions/expression.ts::Expression::Throw`
+
+The `expression.throw` kind under throw expressions: `expression.throw` is a kind of its own, with the slot `expression`. It is C#'s `x ?? throw e`.
+
+### `packages/types/src/vocabulary/features/exceptions/throw-expressions/index.ts::ThrowExpressions`
+
+The throw-expressions feature: a throw stands where an expression does. C# composes it.
 
 ### `packages/types/src/vocabulary/features/explicit-fallthrough/index.ts::ExplicitFallthrough`
 
@@ -3128,7 +3776,7 @@ The java-declarations declaration of the vocabulary. A variable, a constant and 
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Member`
 
-The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor, which writes no parameters, with an access level (`.private`, `.protected`, `.public`). A constructor gains `receiver`, a method `split` and the flags `strictfp` and `synchronized`, a field the flag `transient`, an enum constant its `arguments` and the `members` of its body, and an annotation interface's method (`declaration.member.method.signature`) its `defaultValue`. `split` counts the method's `attributes` written before its type parameters (`@B <T> @A int f()`), since no annotation's kind tells its place. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
+The `Member` namespace of Java's declarations. `declaration.member.constructor.compact` is a record's compact constructor, which writes no parameters, with an access level (`.private`, `.protected.internal`, `.public`). A constructor gains `receiver`, a method `split` and the flags `strictfp` and `synchronized`, a field the flag `transient`, an enum constant its `arguments` and the `members` of its body, and an annotation interface's method (`declaration.member.method.signature`) its `defaultValue`. `split` counts the method's `attributes` written before its type parameters (`@B <T> @A int f()`), since no annotation's kind tells its place. The flags are named for javac's `Flags`. C# marks synchronization and serialization with attributes, so they are Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Parameter`
 
@@ -3136,7 +3784,7 @@ The `Parameter` namespace of Java's declarations. Its `Receiver` member adds `qu
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Type`
 
-The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`; a class nested in another gains `static`, and an enum `strictfp`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`), with an access level (`.private`, `.protected`, `.public`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
+The `Type` namespace of Java's declarations. A class and an interface gain the flags `sealed`, `nonSealed` and `strictfp`, and `permitting`, the types after `permits`; a class nested in another gains `static`, and an enum `strictfp`. `declaration.type.interface.annotation` is an annotation interface (Java's `@interface`), with an access level (`.private`, `.protected.internal`, `.public`). C#'s `sealed` is Java's `final`, another fact, so Java's `sealed` is Java's alone.
 
 ### `packages/types/src/vocabulary/features/java-declarations/declaration.ts::Declaration::Variable`
 
@@ -3245,6 +3893,18 @@ The `Type` namespace of records. Its `Class.Record` kind, `declaration.type.clas
 ### `packages/types/src/vocabulary/features/methods/classes/records/index.ts::Records`
 
 The records feature: a class declared by its components, from which the language derives its fields, its canonical constructor and its accessors (Java's records, C#'s records). It extends classes and gates the path `declaration.type.class.record`. Java holds it, and on paper C#.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-classes/declaration.ts::Declaration`
+
+The static-classes declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-classes/declaration.ts::Declaration::Type`
+
+The `Type` namespace of static classes: `declaration.type.class` gains the modifier `static`.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-classes/index.ts::StaticClasses`
+
+The static-classes feature: a class that takes no instance of its own or of the class around it. C# and Java compose it.
 
 ### `packages/types/src/vocabulary/features/modules/java-modules/clause.ts::Clause`
 
@@ -3426,6 +4086,18 @@ The `primitive-character-types` feature key of the primitive-character-types voc
 
 The primitive-character-types type namespace: the character type's text path.
 
+### `packages/types/src/vocabulary/features/type-annotations/primitive-object-types/index.ts::PrimitiveObjectTypes`
+
+The primitive-object-types feature: a built-in type that every object is of. C# and TypeScript compose it.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-object-types/type.ts::Type`
+
+The primitive-object-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/primitive-object-types/type.ts::Type::Primitive`
+
+The `Primitive` namespace of primitive object types: `type.primitive.object` is read as its text.
+
 ### `packages/types/src/vocabulary/features/type-annotations/primitive-types/primitive-sized-number-types/index.ts::PrimitiveSizedNumberTypes`
 
 The primitive-sized-number-types vocabulary feature: the numbers of a stated size built into a language, `type.primitive.floating.float32` and the 8, 16, 32 and 64-bit refinements of `type.primitive.integral`. It extends primitive types, whose `floating` the 32-bit type refines, and primitive integer types, whose `integral` the others refine. Java and rust compose it. Typescript doesn't, since its one number type states no size.
@@ -3498,6 +4170,18 @@ The `pattern.expression.parenthesized` node: a pattern in parentheses, which bin
 
 The `pattern.element.pair` node: one entry of a pattern that matches by key, binding what it finds under `key` to the pattern in `value`. Typescript's `{ a: x }` in a destructuring pattern reads it, and so does python's `"a": x` in a mapping pattern, `case {"a": x}:`, which holds its pairs as a dict expression holds its own. It belongs to the key-value-pairs feature, which python composes, rather than to destructuring. Its key takes `V.Pattern.AnyWithExpression | string`, as its value does, so python's number keys, negative or complex, fit without a slot whose type spells kinds of two sub-grammars.
 
+### `packages/types/src/vocabulary/features/labeled-statements/index.ts::LabeledStatements`
+
+The labeled-statements feature: a statement named by a label, for `break` and `continue` to name. C#, Go, Java and JavaScript compose it.
+
+### `packages/types/src/vocabulary/features/labeled-statements/statement.ts::Statement`
+
+The labeled-statements statement of the vocabulary.
+
+### `packages/types/src/vocabulary/features/labeled-statements/statement.ts::Statement::Labeled`
+
+The `statement.labeled` kind under labeled statements: `statement.labeled` is a kind of its own, with the slots `body` and `label`. It is `done: f();`, a statement a jump may name.
+
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/clause.ts::Clause::Import::Attributes::Legacy`
 
 The `clause.import.attributes.legacy` node: an import attribute clause written with `assert` where the current form writes `with`, as in `import j from './a.json' assert { type: 'json' };`. It holds the same `elements` as `clause.import.attributes`. tsc still parses the older keyword, keeps which one was written, and reports that `with` replaced it (TS2880), so a reread source keeps its keyword.
@@ -3538,6 +4222,14 @@ The `declaration.import.namespace` node: a whole module bound to one name, as in
 
 The feature of a grammar that binds a whole module to one name, after tsc's `NamespaceImport`. Go, python and typescript compose it.
 
+### `packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts::Declaration`
+
+The path-aliases declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts::Declaration::Import`
+
+The `Import` namespace of path aliases: `declaration.import.package` is a kind of its own, with the slots `module` and `name`; `declaration.import.specifier` gains the slot `path`. It is what the alias stands for (C#'s `using X = A.B;`).
+
 ### `packages/types/src/vocabulary/features/modules/import-aliases/named-imports/index.ts::NamedImports`
 
 The feature of a grammar that imports the exports of a module by name, each under its own name or another. Typescript and python compose it. Rust renames an import too, but what it renames is an item a path reaches, so it composes import aliases and import trees instead.
@@ -3566,9 +4258,13 @@ The namespace binding's `module` under import lists: the module this binding loa
 
 The import statement's `argument` under import trees: the one tree a rust `use` declares, a path, a renamed item, a list or a wildcard.
 
-### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import::Specifier`
+### `packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts::Declaration::Import::Specifier`
 
 The specifier's `path` under import trees: the item a qualified path reaches, set where the source renames it, as in rust's `use a::b as c`.
+
+### `packages/types/src/vocabulary/features/modules/path-aliases/index.ts::PathAliases`
+
+The path-aliases feature: an import gives a path a name of its own, or takes in a whole package by its name. C# and Rust compose it.
 
 ### `packages/types/src/vocabulary/features/modules/javascript-modules/statement.ts::Statement::Export::Assignment`
 
@@ -3630,6 +4326,26 @@ Type alias declarations under ambient declarations: the `ambient` flag says an a
 
 Variable declarations under ambient declarations: the `ambient` flag says a variable was declared with `declare`, as in typescript's `declare const x: number;`, which states that it exists without giving it a value.
 
+### `packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts::Expression`
+
+The annotated-function-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/function-expressions/function-expression-parameters/expression.ts::Expression::Function`
+
+The `expression.function` members under function expression parameters: `parameters`, required.
+
+### `packages/types/src/vocabulary/features/function-expressions/function-expression-parameters/index.ts::FunctionExpressionParameters`
+
+The function-expression-parameters feature: a function expression always writes its parameter list, empty or not. JavaScript and Go compose it. C# doesn't: `delegate { }` leaves the list out and converts to a delegate of any parameters, while `delegate() { }` takes none, so its `parameters` read `undefined` for the first and an empty list for the second.
+
+### `packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/expression.ts::Expression::Function`
+
+The `expression.function` members under annotated function expressions: `expression.function` gains the slot `returnType`.
+
+### `packages/types/src/vocabulary/features/type-annotations/annotated-function-expressions/index.ts::AnnotatedFunctionExpressions`
+
+The annotated-function-expressions feature: the type a function expression returns. TypeScript composes it.
+
 ### `packages/types/src/vocabulary/features/methods/accessors/auto-accessors/declaration.ts::Declaration::Member::Property`
 
 The `declaration.member.property` node: a property whose getter and setter the language writes over a field it keeps, typescript's `accessor x = 1`. It holds the `name` and the initial `value`; type annotations add its `type`, and access levels are kept in its path. A getter or a setter written out is an accessor (`declaration.member.accessor`), and a plain class field a `declaration.member.field`.
@@ -3638,17 +4354,105 @@ The `declaration.member.property` node: a property whose getter and setter the l
 
 The auto-accessors vocabulary feature: properties declared without writing their getter and setter. It defines `declaration.member.property`. It extends accessors, and accessor signatures extend it, since the property's signature forms are theirs. Python composes accessors and writes every one of them out, so it composes accessors alone.
 
-### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Field::Definite`
+### `packages/types/src/vocabulary/features/methods/accessors/events/declaration.ts::Declaration`
+
+The events declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/accessors/events/declaration.ts::Declaration::Member`
+
+The `Member` namespace of events: `declaration.member.event` is a kind of its own, with the slots `accessors`, `attributes`, `name` and `type` and the modifiers `static` and `accessLevel`; `declaration.member.field.event` is a kind of its own, with the slot `declarators`; `declaration.member.accessor.adder` is a kind of its own, with the slots `attributes` and `statements` and the modifier `accessLevel`; `declaration.member.accessor.adder.signature` is a kind of its own; `declaration.member.accessor.remover` is a kind of its own, with the slots `attributes` and `statements` and the modifier `accessLevel`; `declaration.member.accessor.remover.signature` is a kind of its own. `event` is C#'s `event F E { add { … } remove { … } }`, and `field.event` is one without accessors (`event F E;`).
+
+### `packages/types/src/vocabulary/features/methods/accessors/events/index.ts::Events`
+
+The events feature: a member that others add their handlers to. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/accessors/indexers/declaration.ts::Declaration`
+
+The indexers declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/accessors/indexers/declaration.ts::Declaration::Member`
+
+The `Member` namespace of indexers: `declaration.member.index` is a kind of its own, with the slots `accessors`, `attributes`, `parameters` and `type` and the modifier `accessLevel`. It is C#'s `int this[int i] { get; }`.
+
+### `packages/types/src/vocabulary/features/methods/accessors/indexers/index.ts::Indexers`
+
+The indexers feature: a member read and written by an index. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/accessors/named-accessors/declaration.ts::Declaration`
+
+The named-accessors declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/accessors/named-accessors/declaration.ts::Declaration::Member`
+
+The `Member` namespace of named accessors: `declaration.member.accessor.getter` gains the slot `name`; `declaration.member.accessor.setter` gains the slots `name` and `parameter`.
+
+### `packages/types/src/vocabulary/features/methods/accessors/named-accessors/index.ts::NamedAccessors`
+
+The named-accessors feature: an accessor states the name of the property it reads or writes, and a setter the parameter it takes. JavaScript and Python compose it.
+
+### `packages/types/src/vocabulary/features/methods/accessors/property-accessors/declaration.ts::Declaration`
+
+The property-accessors declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/accessors/property-accessors/declaration.ts::Declaration::Member`
+
+The `Member` namespace of property accessors: `declaration.member.property` gains the slot `accessors`.
+
+### `packages/types/src/vocabulary/features/methods/accessors/property-accessors/index.ts::PropertyAccessors`
+
+The property-accessors feature: a property holds its accessors in one body. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/classes/abstract-classes/abstract-fields/declaration.ts::Declaration`
+
+The abstract-fields declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/abstract-classes/abstract-fields/declaration.ts::Declaration::Member`
+
+The `Member` namespace of abstract fields: `declaration.member.field` gains the modifier `abstract`.
+
+### `packages/types/src/vocabulary/features/methods/classes/abstract-classes/abstract-fields/index.ts::AbstractFields`
+
+The abstract-fields feature: a class declares a field that its derived classes write. C# and TypeScript compose it.
+
+### `packages/types/src/vocabulary/features/methods/classes/base-lists/declaration.ts::Declaration`
+
+The base-lists declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/base-lists/declaration.ts::Declaration::Type`
+
+The `Type` namespace of base lists: `declaration.type.class` gains the slot `bases`. A list that doesn't say which base is a class and which an interface stays one list, in its order.
+
+### `packages/types/src/vocabulary/features/methods/classes/base-lists/index.ts::BaseLists`
+
+The base-lists feature: a class lists what it derives from in one list, which doesn't say which entry is a class and which an interface. C# and Python compose it.
+
+### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/declaration.ts::Declaration::Member::Field::Definite`
 
 The `declaration.member.field.definite` node: a class field with a definite assignment assertion, `x!: number;`, which tells the checker the field is assigned before use though no initializer shows it. It holds what a field holds. A variable carries the same assertion as the `definite` flag instead.
 
-### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Member::Property::Definite`
+### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/declaration.ts::Declaration::Member::Property::Definite`
 
 The `declaration.member.property.definite` node: a class's auto-accessor with a definite assignment assertion, `accessor x!: number;`, which tells the checker the property is assigned before use though no initializer shows it. It holds what a property holds.
 
-### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/declaration.ts::Declaration::Variable`
+### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/declaration.ts::Declaration::Variable`
 
-Variable declarations under non-null assertions: the `definite` flag says a variable carries a definite assignment assertion, `let x!: number;`, which tells the checker it is assigned before use. A class field carries the same assertion as the `Field.Definite` refinement instead, and an auto-accessor as `Property.Definite`.
+Variable declarations under definite assignments: the `definite` flag says a variable carries a definite assignment assertion, `let x!: number;`, which tells the checker it is assigned before use. A class field carries the same assertion as the `Field.Definite` refinement instead, and an auto-accessor as `Property.Definite`.
+
+### `packages/types/src/vocabulary/features/type-annotations/definite-assignments/index.ts::DefiniteAssignments`
+
+The definite-assignments feature: a declaration says that its variable has a value before its first use. TypeScript composes it.
+
+### `packages/types/src/vocabulary/features/type-annotations/function-pointer-types/index.ts::FunctionPointerTypes`
+
+The function-pointer-types feature: the type of a pointer to a function. C# composes it.
+
+### `packages/types/src/vocabulary/features/type-annotations/function-pointer-types/type.ts::Type`
+
+The function-pointer-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/function-pointer-types/type.ts::Type::Expression`
+
+The `Expression` namespace of function pointer types: `type.expression.function.pointer` is a kind of its own, with the slots `parameters` and `returnType`. It is C#'s `delegate*<int, void>`.
 
 ### `packages/types/src/vocabulary/features/type-annotations/non-null-assertions/expression.ts::Expression::Cast::NonNull`
 
@@ -3750,15 +4554,7 @@ The alias `type.intersection`, of `type.expression.binary.logical.and`: an inter
 
 The `type.expression.binary.logical.and` kind: an intersection type, typescript's `A & B`, the type sub-grammar's logical and, its members in one list, `types`. A lone `& B` reads a one-member intersection, as tsc's parser makes one. `type.intersection` is its alias.
 
-### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration`
-
-The import-trees declaration of the vocabulary.
-
-### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import`
-
-The `Import` namespace of import trees. It declares no kind of its own.
-
-### `packages/types/src/vocabulary/features/modules/import-trees/declaration.ts::Declaration::Import::Package`
+### `packages/types/src/vocabulary/features/modules/path-aliases/declaration.ts::Declaration::Import::Package`
 
 The `declaration.import.package` node: rust's `extern crate`, an item in rustc that binds a crate, the crate in `module` and the name it declares in `name` when renamed. `extern crate serde as s;` reads `{module: serde, name: s}`. Rust's bindings spell it `crate`, its synonym of `package`.
 
@@ -4022,6 +4818,18 @@ Kept apart from the language's other hooks, so a strict engine never loads the b
 
 The file-attributes feature: an attribute on a whole file or on the package it declares (Java's annotations in `package-info.java`). It adds the `attributes` member of `file`. Java holds it, and on paper C# (`[assembly: …]`) and rust (`#![…]`).
 
+### `packages/types/src/vocabulary/features/attributes/function-attributes/declaration.ts::Declaration`
+
+The function-attributes declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/attributes/function-attributes/declaration.ts::Declaration::Function`
+
+The `declaration.function` members under function attributes: `declaration.function` gains the slot `attributes`.
+
+### `packages/types/src/vocabulary/features/attributes/function-attributes/index.ts::FunctionAttributes`
+
+The function-attributes feature: attributes on a function that is no member. C# and Python compose it.
+
 ### `packages/types/src/vocabulary/features/attributes/file-attributes/file.ts::File`
 
 The file's member under file attributes: `attributes`, those on the file or on its package declaration.
@@ -4054,6 +4862,18 @@ The three notations of an imaginary integer besides the decimal one. Each is an 
 
 The members literal suffixes add to numbers: `suffix`, the letters after a number that name its type (Java's `1L` and `1.5f`, rust's `1u8`), on `literal.number.float`, `literal.number.integer` and the integer's binary, hexadecimal and octal notations.
 
+### `packages/types/src/vocabulary/features/literal-suffixes/octal-suffixes/index.ts::OctalSuffixes`
+
+The octal-suffixes feature: the type suffix on an octal literal. Java and Rust compose it.
+
+### `packages/types/src/vocabulary/features/literal-suffixes/octal-suffixes/literal.ts::Literal`
+
+The octal-suffixes literal of the vocabulary.
+
+### `packages/types/src/vocabulary/features/literal-suffixes/octal-suffixes/literal.ts::Literal::Number`
+
+The `Number` namespace of octal suffixes: `literal.number.integer.octal` gains the slot `suffix`.
+
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/wildcard-types/index.ts::WildcardTypes`
 
 The wildcard-types feature: a type argument that stands for any type, or for any type within a bound (Java's `?`, `? extends T` and `? super T`). It gates the path `type.wildcard`. Java holds it.
@@ -4061,6 +4881,26 @@ The wildcard-types feature: a type argument that stands for any type, or for any
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/wildcard-types/type.ts::Type`
 
 The `type.wildcard` type: its `upperBound` after `extends` or its `lowerBound` after `super`, never both, and its `attributes`, as javac's `JCWildcard`.
+
+### `packages/types/src/vocabulary/features/pattern-cases/clause.ts::Clause`
+
+The pattern-cases clause of the vocabulary.
+
+### `packages/types/src/vocabulary/features/pattern-cases/clause.ts::Clause::Case`
+
+The `Case` namespace of pattern cases: `clause.case.match` is a kind of its own, with the slots `guard` and `pattern`. It is a python `case`, a rust match arm or an arm of a C# switch expression.
+
+### `packages/types/src/vocabulary/features/pattern-cases/index.ts::PatternCases`
+
+The pattern-cases feature: a branch taken when its value matches a pattern and its guard holds. C#, Python and Rust compose it.
+
+### `packages/types/src/vocabulary/features/pattern-cases/pattern.ts::Pattern`
+
+The pattern-cases pattern of the vocabulary.
+
+### `packages/types/src/vocabulary/features/pattern-cases/pattern.ts::Pattern::Expression`
+
+The `Expression` namespace of pattern cases: `pattern.expression.binary.logical.or` is a kind of its own, with the slot `patterns`.
 
 ### `packages/types/src/vocabulary/features/visibility/interface-visibility/index.ts::InterfaceVisibility`
 
@@ -4122,6 +4962,18 @@ Function return types: a function states the type of its one result. It adds `de
 
 Function types: the type of a function, by its parameters and its result. It adds `type.expression.function`.
 
+### `packages/types/src/vocabulary/features/type-annotations/inferred-types/index.ts::InferredTypes`
+
+The inferred-types feature: a declaration writes that its type is the one its value has. C# composes it.
+
+### `packages/types/src/vocabulary/features/type-annotations/inferred-types/type.ts::Type`
+
+The inferred-types type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/inferred-types/type.ts::Type::Inferred`
+
+The `type.inferred` kind under inferred types: `type.inferred` is read as its text. It is a type left to the compiler (C#'s `var x = 1`).
+
 ### `packages/types/src/vocabulary/features/parametric-polymorphism/generic-function-types/index.ts::GenericFunctionTypes`
 
 Generic function types: the type of a function takes type parameters. It adds `type.expression.function.typeParameters` and `type.expression.function.constructor.typeParameters`.
@@ -4146,6 +4998,22 @@ Increment and decrement: an operator adds one to a variable, or takes one away. 
 
 Instantiation expressions: a generic value is given its type arguments without a call. It adds `expression.instantiation`.
 
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/class-where-clauses/declaration.ts::Declaration`
+
+The class-where-clauses declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/class-where-clauses/declaration.ts::Declaration::Type`
+
+The `Type` namespace of class where clauses: `declaration.type.class` gains the slot `bounds`.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/class-where-clauses/index.ts::ClassWhereClauses`
+
+The class-where-clauses feature: a class bounds its type parameters in where clauses. C# composes it.
+
+### `packages/types/src/vocabulary/features/parametric-polymorphism/where-clauses/declaration.ts::Declaration`
+
+The where-clauses declaration of the vocabulary.
+
 ### `packages/types/src/vocabulary/features/visibility/internal-visibility/index.ts::InternalVisibility`
 
 Internal visibility: a level that shows a declaration to its whole package and to nobody outside it. It adds `access_level.public.internal`.
@@ -4153,6 +5021,26 @@ Internal visibility: a level that shows a declaration to its whole package and t
 ### `packages/types/src/vocabulary/features/string-interpolation/interpolated-strings/index.ts::InterpolatedStrings`
 
 Interpolated strings: a string literal that holds expressions. It adds `literal.string.interpolated`.
+
+### `packages/types/src/vocabulary/features/struct-conformance/declaration.ts::Declaration`
+
+The struct-conformance declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/struct-conformance/declaration.ts::Declaration::Type`
+
+The `Type` namespace of struct conformance: `declaration.type.struct` gains the slot `implements`.
+
+### `packages/types/src/vocabulary/features/struct-conformance/index.ts::StructConformance`
+
+The struct-conformance feature: a struct declares the interfaces it implements. C# composes it.
+
+### `packages/types/src/vocabulary/features/structs/struct-field-initializers/element.ts::Element`
+
+The struct-field-initializers element of the vocabulary.
+
+### `packages/types/src/vocabulary/features/structs/struct-field-initializers/element.ts::Element::Struct`
+
+The `Struct` namespace of struct field initializers: `element.struct` is a kind of its own; `element.struct.field` is a kind of its own, with the slots `name` and `value`.
 
 ### `packages/types/src/vocabulary/features/type-annotations/intersection-types/index.ts::IntersectionTypes`
 
@@ -4170,6 +5058,42 @@ Method return types: a method states the type of its one result. It adds `declar
 
 New expressions: an operator that makes an instance of a class. It adds `expression.call.construct`.
 
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/inferred-construction/expression.ts::Expression`
+
+The inferred-construction expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/inferred-construction/expression.ts::Expression::Call`
+
+The `Call` namespace of inferred construction: `expression.call.construct.inferred` is a kind of its own, with no `callee`. It is C#'s `new(1)`.
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/inferred-construction/index.ts::InferredConstruction`
+
+The inferred-construction feature: a construction that leaves its type to the place it stands in. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/object-initializers/expression.ts::Expression`
+
+The object-initializers expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/object-initializers/expression.ts::Expression::Call`
+
+The `Call` namespace of object initializers: `expression.call.construct` gains the slot `initializers`. They are what stands in the braces (C#'s `new C { X = 1 }`).
+
+### `packages/types/src/vocabulary/features/methods/classes/new-expressions/object-initializers/index.ts::ObjectInitializers`
+
+The object-initializers feature: a construction sets members of the object it made. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/classes/primary-constructors/declaration.ts::Declaration`
+
+The primary-constructors declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/primary-constructors/declaration.ts::Declaration::Type`
+
+The `Type` namespace of primary constructors: `declaration.type.class` gains the slot `parameters`; `declaration.type.struct` gains the slot `parameters`. They are the parameters of the constructor the type's own head declares (C#'s `class C(int x)`).
+
+### `packages/types/src/vocabulary/features/methods/classes/primary-constructors/index.ts::PrimaryConstructors`
+
+The primary-constructors feature: a class or a struct takes its constructor's parameters in its head. C# and Java compose it.
+
 ### `packages/types/src/vocabulary/features/nullish-coalescing/index.ts::NullishCoalescing`
 
 Nullish coalescing: an operator gives its right side where the left one is null. It adds `expression.binary.coalesce`.
@@ -4177,6 +5101,26 @@ Nullish coalescing: an operator gives its right side where the left one is null.
 ### `packages/types/src/vocabulary/features/object-literals/index.ts::ObjectLiterals`
 
 Object literals: a value built from named members, without naming a type. It adds `expression.collection.object`.
+
+### `packages/types/src/vocabulary/features/operator-overloading/declaration.ts::Declaration`
+
+The operator-overloading declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/operator-overloading/declaration.ts::Declaration::Member`
+
+The `Member` namespace of operator overloading: `declaration.member.operator` is a kind of its own, with the slots `attributes`, `parameters`, `returnType` and `statements`; `declaration.member.operator.unary.not` is a kind of its own; `declaration.member.operator.unary.bitwise_not` is a kind of its own; `declaration.member.operator.update.increment` is a kind of its own; `declaration.member.operator.update.decrement` is a kind of its own; `declaration.member.operator.boolean.true` is a kind of its own; `declaration.member.operator.boolean.false` is a kind of its own; `declaration.member.operator.arithmetic.add` is a kind of its own; `declaration.member.operator.arithmetic.subtract` is a kind of its own; `declaration.member.operator.arithmetic.multiply` is a kind of its own; `declaration.member.operator.arithmetic.divide` is a kind of its own; `declaration.member.operator.arithmetic.modulo` is a kind of its own; `declaration.member.operator.bitwise.xor` is a kind of its own; `declaration.member.operator.bitwise.or` is a kind of its own; `declaration.member.operator.bitwise.and` is a kind of its own; `declaration.member.operator.shift.left` is a kind of its own; `declaration.member.operator.shift.right` is a kind of its own; `declaration.member.operator.shift.right_unsigned` is a kind of its own; `declaration.member.operator.comparison.equal` is a kind of its own; `declaration.member.operator.comparison.not_equal` is a kind of its own; `declaration.member.operator.comparison.greater` is a kind of its own; `declaration.member.operator.comparison.less` is a kind of its own; `declaration.member.operator.comparison.greater_equal` is a kind of its own; `declaration.member.operator.comparison.less_equal` is a kind of its own; `declaration.member.operator.conversion` is a kind of its own; `declaration.member.operator.conversion.explicit` is a kind of its own; `declaration.member.operator.conversion.implicit` is a kind of its own.
+
+### `packages/types/src/vocabulary/features/optional-chaining/optional-calls/expression.ts::Expression`
+
+The optional-calls expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/optional-chaining/optional-calls/expression.ts::Expression::Call`
+
+The `expression.call` members under optional calls: `expression.call` gains the modifier `optionalChain`.
+
+### `packages/types/src/vocabulary/features/optional-chaining/optional-calls/index.ts::OptionalCalls`
+
+The optional-calls feature: a call that yields nothing when what it calls is null. JavaScript composes it.
 
 ### `packages/types/src/vocabulary/features/type-annotations/object-types/index.ts::ObjectTypes`
 
@@ -4198,9 +5142,49 @@ Pattern variables: a name in a pattern binds the value it stands at. It adds `pa
 
 Primitive void types: the type of a function that gives no value. It adds `type.primitive.void`.
 
+### `packages/types/src/vocabulary/features/type-annotations/property-annotations/declaration.ts::Declaration`
+
+The property-annotations declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/property-annotations/declaration.ts::Declaration::Member`
+
+The `Member` namespace of property annotations: `declaration.member.property` gains the slot `type`.
+
+### `packages/types/src/vocabulary/features/type-annotations/property-annotations/index.ts::PropertyAnnotations`
+
+The property-annotations feature: the type a property holds. C# and TypeScript compose it.
+
 ### `packages/types/src/vocabulary/features/readonly-members/readonly-methods/index.ts::ReadonlyMethods`
 
 Readonly methods: a method marked as one that changes nothing. It adds `declaration.member.method.readonly` and `declaration.member.method.signature.readonly`.
+
+### `packages/types/src/vocabulary/features/reference-parameters/argument.ts::Argument`
+
+The reference-parameters argument of the vocabulary.
+
+### `packages/types/src/vocabulary/features/reference-parameters/argument.ts::Argument::Input`
+
+The `argument.input` kind under reference parameters: `argument.input` is a kind of its own. It is C#'s `in x`: the parameter reads the variable.
+
+### `packages/types/src/vocabulary/features/reference-parameters/argument.ts::Argument::InputOutput`
+
+The `argument.input_output` kind under reference parameters: `argument.input_output` is a kind of its own. It is C#'s `ref x`: the parameter reads and writes the variable.
+
+### `packages/types/src/vocabulary/features/reference-parameters/argument.ts::Argument::Output`
+
+The `argument.output` kind under reference parameters: `argument.output` is a kind of its own. It is C#'s `out x`: the parameter writes the variable.
+
+### `packages/types/src/vocabulary/features/reference-parameters/declaration.ts::Declaration`
+
+The reference-parameters declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/reference-parameters/declaration.ts::Declaration::Parameter`
+
+The `Parameter` namespace of reference parameters: `declaration.parameter.input` is a kind of its own; `declaration.parameter.input.variable` is a kind of its own; `declaration.parameter.output` is a kind of its own; `declaration.parameter.input_output` is a kind of its own. They are C#'s `in`, `ref readonly`, `ref` and `out` parameters.
+
+### `packages/types/src/vocabulary/features/reference-parameters/index.ts::ReferenceParameters`
+
+The reference-parameters feature: a parameter that names its argument's variable, to read it, to write it, or both, and the argument passed so. C# composes it.
 
 ### `packages/types/src/vocabulary/features/declarator-lists/reassignable-bindings/index.ts::ReassignableBindings`
 
@@ -4221,6 +5205,18 @@ Reference types: the type of a reference to a value, or of a pointer to one. It 
 ### `packages/types/src/vocabulary/features/sequence-expressions/index.ts::SequenceExpressions`
 
 Sequence expressions: several expressions evaluated in turn, the last one giving the value. It adds `expression.sequence`.
+
+### `packages/types/src/vocabulary/features/sizeof-expressions/expression.ts::Expression`
+
+The sizeof-expressions expression of the vocabulary.
+
+### `packages/types/src/vocabulary/features/sizeof-expressions/expression.ts::Expression::Unary`
+
+The `Unary` namespace of sizeof expressions: `expression.unary.sizeof` is a kind of its own, with the slot `argument`. It is the size of a type in bytes (C#'s `sizeof(int)`).
+
+### `packages/types/src/vocabulary/features/sizeof-expressions/index.ts::SizeofExpressions`
+
+The sizeof-expressions feature: the size a type takes in memory. C# composes it.
 
 ### `packages/types/src/vocabulary/features/type-annotations/sized-array-types/index.ts::SizedArrayTypes`
 
@@ -4246,13 +5242,77 @@ Static methods: a method called on the type, not on a value of it. It adds `decl
 
 Static properties: a property, an accessor or a field's signature that belongs to the class. It adds `declaration.member.field.signature.static`, `declaration.member.property.static`, `declaration.member.accessor.getter.static` and `declaration.member.accessor.setter.static`.
 
-### `packages/types/src/vocabulary/features/structs/struct-literals/struct-field-initializers/index.ts::StructFieldInitializers`
+### `packages/types/src/vocabulary/features/methods/classes/static-members/static-properties/static-accessors/declaration.ts::Declaration`
+
+The static-accessors declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-members/static-properties/static-accessors/declaration.ts::Declaration::Member`
+
+The `Member` namespace of static accessors: `declaration.member.accessor.getter` gains the modifier `static`; `declaration.member.accessor.setter` gains the modifier `static`.
+
+### `packages/types/src/vocabulary/features/methods/classes/static-members/static-properties/static-accessors/index.ts::StaticAccessors`
+
+The static-accessors feature: a getter or a setter that belongs to the class. JavaScript composes it.
+
+### `packages/types/src/vocabulary/features/structs/struct-field-initializers/index.ts::StructFieldInitializers`
 
 Struct field initializers: a struct literal gives each field its value by name. It adds `element.struct` and `element.struct.field`.
+
+### `packages/types/src/vocabulary/features/structs/struct-members/declaration.ts::Declaration`
+
+The struct-members declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/structs/struct-members/declaration.ts::Declaration::Type`
+
+The `Type` namespace of struct members: `declaration.type.struct` gains the slot `members`.
+
+### `packages/types/src/vocabulary/features/structs/struct-members/index.ts::StructMembers`
+
+The struct-members feature: a struct holds members of every kind a class does. C# composes it.
 
 ### `packages/types/src/vocabulary/features/methods/classes/superclass-references/index.ts::SuperclassReferences`
 
 Superclass references: an expression that names the superclass's part of the current instance. It adds `identifier.super`.
+
+### `packages/types/src/vocabulary/features/methods/classes/virtual-members/declaration.ts::Declaration`
+
+The virtual-members declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/classes/virtual-members/declaration.ts::Declaration::Member`
+
+The `Member` namespace of virtual members: `declaration.member.method` gains the modifier `virtual`; `declaration.member.property` gains the modifier `virtual`.
+
+### `packages/types/src/vocabulary/features/methods/classes/virtual-members/index.ts::VirtualMembers`
+
+The virtual-members feature: a member says that a derived class may override it. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/explicit-interface-implementations/declaration.ts::Declaration`
+
+The explicit-interface-implementations declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/explicit-interface-implementations/declaration.ts::Declaration::Member`
+
+The `Member` namespace of explicit interface implementations: `declaration.member.event` gains the slot `interface`; `declaration.member.index` gains the slot `interface`; `declaration.member.method` gains the slot `interface`; `declaration.member.operator` gains the slot `interface`; `declaration.member.property` gains the slot `interface`. It names the interface whose member this one implements (C#'s `void I.M()`).
+
+### `packages/types/src/vocabulary/features/methods/explicit-interface-implementations/index.ts::ExplicitInterfaceImplementations`
+
+The explicit-interface-implementations feature: a member names the interface whose member it is. C# composes it.
+
+### `packages/types/src/vocabulary/features/methods/expression-bodied-members/declaration.ts::Declaration`
+
+The expression-bodied-members declaration of the vocabulary.
+
+### `packages/types/src/vocabulary/features/methods/expression-bodied-members/declaration.ts::Declaration::Function`
+
+The `declaration.function` members under expression bodied members: `declaration.function` gains the slot `body`.
+
+### `packages/types/src/vocabulary/features/methods/expression-bodied-members/declaration.ts::Declaration::Member`
+
+The `Member` namespace of expression bodied members: `declaration.member.accessor.adder` gains the slot `body`; `declaration.member.accessor.getter` gains the slot `body`; `declaration.member.accessor.remover` gains the slot `body`; `declaration.member.accessor.setter` gains the slot `body`; `declaration.member.constructor` gains the slot `body`; `declaration.member.destructor` gains the slot `body`; `declaration.member.index` gains the slot `body`; `declaration.member.method` gains the slot `body`; `declaration.member.operator` gains the slot `body`; `declaration.member.property` gains the slot `body`. It is the expression after `=>` (C#'s `int F() => 1;`), where `statements` holds a block's.
+
+### `packages/types/src/vocabulary/features/methods/expression-bodied-members/index.ts::ExpressionBodiedMembers`
+
+The expression-bodied-members feature: a member's body is one expression, whose value it gives. C# composes it.
 
 ### `packages/types/src/vocabulary/features/visibility/top-level-visibility/index.ts::TopLevelVisibility`
 
@@ -4261,6 +5321,18 @@ Top-level visibility: functions, variables, structs and type aliases of a module
 ### `packages/types/src/vocabulary/features/type-annotations/tuple-types/index.ts::TupleTypes`
 
 Tuple types: the type of a fixed number of values, each with its own type. It adds `type.expression.collection.tuple`.
+
+### `packages/types/src/vocabulary/features/type-annotations/tuple-types/named-tuple-members/index.ts::NamedTupleMembers`
+
+The named-tuple-members feature: a tuple type names its members. C# and TypeScript compose it.
+
+### `packages/types/src/vocabulary/features/type-annotations/tuple-types/named-tuple-members/type.ts::Type`
+
+The named-tuple-members type of the vocabulary.
+
+### `packages/types/src/vocabulary/features/type-annotations/tuple-types/named-tuple-members/type.ts::Type::Element`
+
+The `Element` namespace of named tuple members: `type.element.tuple` is a kind of its own; `type.element.tuple.member` is a kind of its own, with the slots `name` and `type`. It is one member of a tuple type with its name (C#'s `(int count, string name)`).
 
 ### `packages/types/src/vocabulary/features/type-annotations/type-assertions/index.ts::TypeAssertions`
 
@@ -4285,3 +5357,15 @@ Unsigned shift: a right shift that fills with zeros, and its assignment. It adds
 ### `packages/types/src/vocabulary/features/variadic-parameters/index.ts::VariadicParameters`
 
 Variadic parameters: a function's last parameter takes any number of arguments. It adds `declaration.parameter.variadic`.
+
+### `packages/types/src/vocabulary/features/verbatim-strings/index.ts::VerbatimStrings`
+
+The verbatim-strings feature: a string whose text escapes nothing but its own quote. C# composes it.
+
+### `packages/types/src/vocabulary/features/verbatim-strings/literal.ts::Literal`
+
+The verbatim-strings literal of the vocabulary.
+
+### `packages/types/src/vocabulary/features/verbatim-strings/literal.ts::Literal::String`
+
+The `String` namespace of verbatim strings: `literal.string.bytes.verbatim` is a kind of its own, with no `elements`; `literal.string.interpolated.verbatim` is a kind of its own; `literal.string.verbatim` is a kind of its own, with no `elements`. They are C#'s `@"a\b"`, `$@"{x}"` and `@"a"u8`, where a backslash is text.
