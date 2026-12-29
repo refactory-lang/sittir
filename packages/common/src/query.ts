@@ -226,11 +226,14 @@ function carriedBy(context: Context, kind: number, flag: string): QueryPlan {
 	return { op: 'and', of: [{ op: 'is', self: true, types: [kind] }, plan] };
 }
 
-function slotFlagRef(context: Context, slot: string, path: SlotPath, kind: number, accessor: string): (flag: string) => Cond {
+function slotFlagRef(context: Context, slot: string, path: SlotPath, kind: number, accessor: string, among: readonly number[]): (flag: string) => Cond {
 	return (flag) => {
 		if (typeof flag !== 'string') refuse(`query: ${slot}.is takes the name of a modifier`);
 		const held = context.hooks.querySlotModifiers?.testOf(kind, accessor, flag);
-		if (held === undefined) refuse(`query: no kind ${slot} holds declares the modifier ${flag}`);
+		if (held === undefined) {
+			if (among.some((other) => context.hooks.querySlotModifiers?.testOf(other, accessor, flag) !== undefined)) return SKIPPED;
+			refuse(`query: no kind ${slot} holds declares the modifier ${flag}`);
+		}
 		if ('kind' in held) refuse(`query: ${flag} on ${kindLabel(context, held.kind)}, which ${slot} holds, depends on the node's context`);
 		const { types, kinds } = held;
 		return cond(
@@ -253,16 +256,18 @@ function shapeFlagRef(context: Context, slot: string): (flag: string) => Cond {
 
 type ItemCondition = ((item: ItemRecorder<unknown>) => Cond) | undefined;
 
-function itemsMeeting(context: Context, slot: string, path: SlotPath, kind: number, accessor: string): (condition?: ItemCondition) => Cond {
+function itemsMeeting(context: Context, slot: string, path: SlotPath, kind: number, accessor: string, among: readonly number[]): (condition?: ItemCondition) => Cond {
 	return (condition) => {
 		if (condition === undefined) return cond(heldAt(path, undefined, (subject) => ({ op: 'present', ...subject })));
 		if (typeof condition !== 'function') refuse(`query: ${slot}.some takes a callback that records a condition`);
 		const kinds = context.hooks.querySlotKinds(kind, accessor);
-		if (kinds.length === 0) refuse(`query: ${slot} holds texts, which have no slots to test; compare them with eq or match`);
+		const alternatives = [...new Set(among.flatMap((other) => context.hooks.querySlotKinds(other, accessor)))];
+		if (alternatives.length === 0) refuse(`query: ${slot} holds texts, which have no slots to test; compare them with eq or match`);
 		const about = kinds.flatMap((held) => {
-			const plan = aboutPlanOf(condition(recorder(context, held, kinds, slot)));
+			const plan = aboutPlanOf(condition(recorder(context, held, alternatives, slot)));
 			return plan === undefined ? [] : [[held, plan] as const];
 		});
+		if (about.length === 0 && alternatives.length > kinds.length) return SKIPPED;
 		if (about.length === 0) refuse(`query: no kind ${slot} holds has all the slots and modifiers its condition asks one item for`);
 		const arms = mergedArms(about);
 		const of = arms.length === 1 && about.length === kinds.length ? arms[0]!.plan : anyOf(arms.map(({ kinds: types, plan }): QueryPlan => ({ op: 'and', of: [{ op: 'is', self: true, types }, plan] })));
@@ -940,8 +945,8 @@ function presenceRef(slot: string, path: SlotPath, keyword: string): PresenceRef
 	});
 }
 
-const refOf = (context: Context, label: string, slot: QuerySlot, kind: number, accessor: string): SlotRef<string, unknown> | PresenceRef =>
-	slot.keyword === undefined ? slotRef(label, slot.path, slotFlagRef(context, label, slot.path, kind, accessor), itemsMeeting(context, label, slot.path, kind, accessor)) : presenceRef(label, slot.path, slot.keyword);
+const refOf = (context: Context, label: string, slot: QuerySlot, kind: number, accessor: string, among: readonly number[]): SlotRef<string, unknown> | PresenceRef =>
+	slot.keyword === undefined ? slotRef(label, slot.path, slotFlagRef(context, label, slot.path, kind, accessor, among), itemsMeeting(context, label, slot.path, kind, accessor, among)) : presenceRef(label, slot.path, slot.keyword);
 
 function shapeRef(slot: string, is: (flag: string) => Cond, some: (condition?: ItemCondition) => Cond): SlotRef<string, unknown> {
 	const text = slotRef(slot, NO_SLOT, is, some);
@@ -965,7 +970,7 @@ function recorder(context: Context, kind: number | undefined, among: readonly nu
 	const refFor = (key: string): SlotRef<string, unknown> | PresenceRef => {
 		if (known === undefined || kind === undefined) return shapeRef(key, shapeFlagRef(context, key), shapeSome(context, key));
 		const slot = known.get(key);
-		return slot === undefined ? SKIPPED_REF : refOf(context, `${owner}.${key}`, slot, kind, key);
+		return slot === undefined ? SKIPPED_REF : refOf(context, `${owner}.${key}`, slot, kind, key, among);
 	};
 	const refuseRecorder = (what: string): never =>
 		refuse(`query: ${what}; a condition reads slots and compares them (c.slot.eq / .match)`);
