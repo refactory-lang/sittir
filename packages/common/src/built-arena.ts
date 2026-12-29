@@ -1032,7 +1032,7 @@ export class Arena {
 
 	/** Whether no edit writes over the record at `at` on the route `link`: it is a parsed tree's, or it stands as its read left it. */
 	#isKept(at: number, link: Link | null | undefined): boolean {
-		return readOfLink(link) !== undefined || this.standsAsRead(at);
+		return readOfLink(link) !== undefined || (this.standsAsRead(at) && this.#countOf(at) !== 1);
 	}
 
 	/** Whether the record at `at` stands as its read left it, itself or in a copy: it names the bytes it was read from, and nothing in them was replaced (Rust's `stands_as_read`). */
@@ -1740,7 +1740,7 @@ export class Arena {
 		const record = this.#copyOf(at, kind, cacheOf(node), over);
 		const under = over === undefined ? 0 : this.#sideUnder(at);
 		const base = this.#baseFor(record, at);
-		const renewed = over === undefined || (changed && this.#spanIn(under)?.kept === true);
+		const renewed = over === undefined || this.standsAsRead(at) || (changed && this.#spanIn(under)?.kept === true);
 		record.data[record.base + 1] = renewed ? this.#sideOf({ ...this.#builtSideOf(at), base, ...(changed ? undefined : this.#keptText(at)) }) : under;
 		const moves = rewrites && !survives && this.#movable(node) !== undefined;
 		if (moves || (rewrites && !survives && this.#placedHere(node))) record.claim = this.#claim(node, this.#startIn(record));
