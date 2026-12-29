@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { loadCorpusEntries } from '../common.ts';
-import { runPortableRoundTrip } from '../portable-round-trip.ts';
+import { loadCorpusEntries, loadLanguageForGrammar, treeParser } from '../common.ts';
+import { runPortableRoundTrip, watchedTokens } from '../portable-round-trip.ts';
 
 const CARRIED_CEILING = {
 	go: 0,
@@ -98,6 +98,27 @@ describe('the portable round trip', () => {
 
 	it('runs only for a grammar whose bindings give it a portable surface', async () => {
 		expect(await runPortableRoundTrip('scm', [{ name: 'node', source: '(a)' }])).toBeUndefined();
+	});
+});
+
+describe('the tokens a differing tree must keep', () => {
+	const tokensOf = async (grammar: string, source: string): Promise<readonly string[]> => {
+		using parser = treeParser(await loadLanguageForGrammar(grammar));
+		using tree = parser.parse(source);
+		return watchedTokens(tree.root);
+	};
+
+	it('are kept in order, so a comment that changes place counts', async () => {
+		const before = await tokensOf('typescript', '// @ts-expect-error\nf(a);\n// other\ng(b);\n');
+		const swapped = await tokensOf('typescript', '// other\nf(a);\n// @ts-expect-error\ng(b);\n');
+		expect([...swapped].sort()).toEqual([...before].sort());
+		expect(swapped).not.toEqual(before);
+	});
+
+	it('leave out the quotes of a delimiter pair, and keep a quote that opens no pair', async () => {
+		expect(await tokensOf('python', "x = f'a'\n")).toEqual(await tokensOf('python', 'x = f"a"\n'));
+		expect(await tokensOf('rust', "type X = T<'a>;\n")).toContain("'");
+		expect(await tokensOf('rust', 'const S: &str = r#"a"#;\n')).toEqual(['const', 'S', ':', '&', 'str', '=', 'r#', 'a', '#']);
 	});
 });
 

@@ -42,17 +42,22 @@ export interface PortableRoundTripResult {
 const messageOf = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
 const SEPARATOR_TOKENS = new Set([',', ';']);
-const DELIMITER_TOKEN = /^[\p{L}#]*['"`]+#*$/u;
+const DELIMITER_TOKEN = /^[\p{L}#]*(['"`])\1*#*$/u;
 
-function tokenCounts(node: TSNode, atEdge = false, counts = new Map<string, number>()): ReadonlyMap<string, number> {
+const quoteOf = (node: TSNode): string | undefined => (node.childCount === 0 ? DELIMITER_TOKEN.exec(node.text)?.[1] : undefined);
+
+export function watchedTokens(node: TSNode, delimiter = false, tokens: string[] = []): readonly string[] {
 	if (node.childCount === 0) {
-		if (!node.isNamed && SEPARATOR_TOKENS.has(node.text)) return counts;
-		const token = atEdge && DELIMITER_TOKEN.test(node.text) ? node.text.replaceAll(/['"`]/g, '') : node.text;
-		if (token !== '') counts.set(token, (counts.get(token) ?? 0) + 1);
-		return counts;
+		if (!node.isNamed && SEPARATOR_TOKENS.has(node.text)) return tokens;
+		const token = delimiter ? node.text.replaceAll(/['"`]/g, '') : node.text;
+		if (token !== '') tokens.push(token);
+		return tokens;
 	}
-	for (let at = 0; at < node.childCount; at++) tokenCounts(node.child(at)!, at === 0 || at === node.childCount - 1, counts);
-	return counts;
+	const last = node.childCount - 1;
+	const opened = last > 0 ? quoteOf(node.child(0)!) : undefined;
+	const delimited = opened !== undefined && opened === quoteOf(node.child(last)!);
+	for (let at = 0; at <= last; at++) watchedTokens(node.child(at)!, delimited && (at === 0 || at === last), tokens);
+	return tokens;
 }
 
 function comparable(value: unknown): unknown {
@@ -89,7 +94,7 @@ export async function runPortableRoundTrip(grammar: string, entries: readonly Co
 	const excluded: ValidatorSkip[] = [];
 	const readsAlike = (structure: object, source: TSNode, rendered: string): boolean => {
 		using again = parser.parse(rendered);
-		return isDeepStrictEqual(tokenCounts(source), tokenCounts(again.root)) && isDeepStrictEqual(comparable(structure), comparable(portable.parse(rendered)));
+		return isDeepStrictEqual(watchedTokens(source), watchedTokens(again.root)) && isDeepStrictEqual(comparable(structure), comparable(portable.parse(rendered)));
 	};
 	for (const { name, source } of entries) {
 		const carries: PortableRoundTripCarry[] = [];

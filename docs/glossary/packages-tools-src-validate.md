@@ -1940,11 +1940,15 @@ The failures that stopped an entry. Each is a `portable-round-trip-error` row of
 
 The entries whose syntax tree did not match. Each is a `portable-round-trip-ast-mismatch` row of the validation report.
 
+### `packages/tools/src/validate/portable-round-trip.ts::watchedTokens`
+
+The tokens of a parse tree that a differing tree must keep, in order (see `runPortableRoundTrip`).
+
 ### `packages/tools/src/validate/portable-round-trip.ts::runPortableRoundTrip`
 
 Runs the round trip over a grammar's corpus entries and returns the result. The portable engine parses what it builds back: under arena storage a built record holds only nodes of its own engine, and a structure can keep a node. A strict engine parses each entry too, for the source's errors and to hear why a node is kept, which a portable parse doesn't say.
 
-An entry's tree matches when the reparsed render gives the same tree, or when a differing tree reads as an equal portable structure and no token is lost or gained; the second kind counts as spelling-normalized too. The tokens are the leaves of each parse tree with their exact text, a whitespace or line-break leaf included and a zero-width one not, without the grammar's unnamed `,` and `;` tokens and without the quote characters of a node's opening or closing token, whose prefix stays. A token gained counts against the match as a lost one does, since a change of spelling such as rust's `crate` built as `pub(crate)` loses none. Comments are tokens, so a dropped comment counts.
+An entry's tree matches when the reparsed render gives the same tree, or when a differing tree reads as an equal portable structure and has the same tokens in the same order; the second kind counts as spelling-normalized too. The tokens are the leaves of each parse tree with their exact text, a whitespace or line-break leaf included and a zero-width one not, without the grammar's unnamed `,` and `;` tokens and without the quote characters of a delimiter pair, which is a node's first and last token carrying the same quote; a prefix stays, and a quote that opens no pair, such as a rust lifetime's, stays. A token gained counts against the match as a lost one does, since a change of spelling such as rust's `crate` built as `pub(crate)` loses none. Comments are tokens, so a dropped or moved comment counts.
 
 ### `packages/tools/src/validate/portable-round-trip.ts::PortableRoundTripArmless`
 
