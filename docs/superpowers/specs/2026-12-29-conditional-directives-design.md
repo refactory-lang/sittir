@@ -2,7 +2,7 @@
 
 A C# file with `#if` is several source files in one, one for each choice of branches. sittir reads one of them at a time, in place.
 
-**Status:** the shape is approved by the user (2026-12-29). Nothing is built.
+**Status:** the shape is approved by the user (2026-12-29), except how far the refusal of edits reaches ([section 4](#4-edits)). Nothing is built.
 
 This document says how a source with conditional directives (`#if`, `#elif`, `#else`, `#endif`) is parsed, edited and read through the portable API. It is written for C#. C and C++ have the same directives, and what they need beyond it is in [section 7](#7-c-and-c).
 
@@ -51,6 +51,8 @@ A conditional may therefore stand anywhere that leaves valid code: around a para
 ## 4. Edits
 
 An edit never changes, moves or drops text that wasn't read.
+
+*Awaiting the user's confirmation:* the user chose "Outside the tree, edits refused", and the example with that choice was "adding a member to that class". The rule below is narrower: it refuses such an edit only beside the conditional. Nothing is built on it before the answer.
 
 - **An edit that would print the place of a conditional anew is refused,** and the error names its line. That is inserting, removing or reordering items on the two sides of it: whether a new member belongs before or after the `#if` isn't said by the tree.
 - **Every other edit goes through,** and the conditional is copied from the source with the text around it: a rename inside a method, a changed member, a member added elsewhere in the class. A parent of the changed node is printed anew only where it changed ([rendered text](2026-12-16-textref-rendered-text-design.md#formatting-the-changed-region)).
