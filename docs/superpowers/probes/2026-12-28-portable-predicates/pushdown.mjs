@@ -1,7 +1,6 @@
 // @ts-check
-// These are existing public conditions equivalent to particular proposed
-// expansions. Only the last Rust run adds a test-only specialization at the
-// native boundary. No production recorder or engine sources are modified.
+// Only the last Rust run injects a plan at the native boundary.
+// All public conditions here use existing query methods.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import python from '../../../../packages/python/dist/index.js';
@@ -87,30 +86,42 @@ for (const nodeStorage of /** @type {const} */ (['arena', 'object'])) {
     const P = py.kinds.portable;
     const nodes = root.$query().$descendants;
     const calls = nodes.ofType(P.expression.call);
-    const byName = calls.where(c => c.callee.eq('f'));
+    const byText = calls.where(c => c.callee.eq('f'));
+    const byPattern = calls.where(c => c.callee.match(/^f$/));
     const literal = nodes.ofType(py.kinds.Call).where(c => c.callee.eq('f'));
-    const exact = trace(root, 'exact', () => byName);
+    const exact = trace(root, 'exact', () => byText);
+    const pattern = trace(root, 'pattern', () => byPattern);
+    const grammarFirst = trace(root, 'grammar first', () => nodes.ofType(py.kinds.Call)
+      .ofType(P.expression.call).where(c => c.callee.eq('f')));
+    const portableFirst = trace(root, 'portable first', () => calls.ofType(py.kinds.Call)
+      .where(c => c.callee.eq('f')));
+    const testedFirst = trace(root, 'test first', () => literal.ofType(P.expression.call));
     const raw = trace(root, 'numeric', () => literal);
     const spelling = trace(root, 'whole spelling', () => calls.where(c => c.callee.eq('o.f')));
     const expanded = trace(root, 'expanded', () => calls.where(c =>
       c.callee.eq('f').or(c.callee.some(m => m.property.eq('f')))));
     const negated = trace(root, 'negated', () => calls.where(c =>
       c.callee.eq('f').or(c.callee.some(m => m.property.eq('f'))).not()));
+    const guardedNegative = trace(root, 'member selector negated', () => nodes.ofType(P.expression.call.member)
+      .where(c => c.callee.some(m => m.property.eq('f')).not()));
+    assert.deepEqual(guardedNegative.hits, ['f.g(3)']);
     const guarded = trace(root, 'member selector', () => nodes.ofType(P.expression.call.member)
       .where(c => c.callee.some(m => m.property.eq('f'))));
     assert.deepEqual(exact.hits, ['f(1)', 'f(6)']);
-    assert.deepEqual(raw.hits, exact.hits);
+    for (const result of [raw, pattern, grammarFirst, portableFirst, testedFirst]) {
+      assert.deepEqual(result.hits, exact.hits);
+    }
     assert.deepEqual(spelling.hits, ['o.f(2)']);
     assert.deepEqual(expanded.hits, ['f(1)', 'o.f(2)', 'get().f(5)', 'f(6)']);
     assert.deepEqual(negated.hits, ['f.g(3)', 'o["f"](4)', 'get()', 'f(6)(7)', 'g(8)']);
     assert.deepEqual(guarded.hits, ['o.f(2)', 'get().f(5)']);
-    for (const result of [exact, raw, spelling, expanded, negated]) {
+    for (const result of [exact, raw, pattern, grammarFirst, portableFirst, testedFirst, spelling, expanded, negated]) {
       assert.equal(result.planned, result.pages);
       assert.equal(result.delivered, result.hits.length);
       assert.equal(result.late, 0);
     }
     assert.ok(expanded.operations.has('or') && negated.operations.has('not'));
-    // Pin today's residual JS guard. Revisit this once selector guards push down.
+    // Pin the current JavaScript guard until it runs in the native walk.
     assert.equal(guarded.planned, 0);
     assert.equal(guarded.delivered, 9);
     assert.equal(guarded.late, 3);
