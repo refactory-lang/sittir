@@ -21,15 +21,16 @@ export function read(source: string) {
 	const [item] = file.statements ?? [];
 	if (item !== undefined) classes.build.statement.if({ condition: x, statements: [item] });
 	if (classes.is.statement.return(item)) {
-		// @ts-expect-error a node reads as the path too, and a node has no `$path`
+		// @ts-expect-error a node or a text reads as the path too, and neither has a `$path`
 		void item.$path;
+		if (typeof item === 'string') return item;
 		if (classes.isNode(item)) return item.$type;
 		const path: 'statement.return' | `statement.return.${string}` = item.$path;
 		return [path, item.expression] as const;
 	}
 	// @ts-expect-error a value outside the contract may have this path too, so only a guard looks into it
 	if (typeof item === 'object' && '$path' in item && item.$path === 'statement.return') return item.expression;
-	if (classes.is.expression.call(item) && !classes.isNode(item)) return item.callee;
+	if (classes.is.expression.call(item) && typeof item === 'object' && !classes.isNode(item)) return item.callee;
 	return undefined;
 }
 
@@ -64,4 +65,11 @@ export function aFailedGuardRulesOutNoNode(mixed: { readonly $type: number } | {
 	// @ts-expect-error the node is still there, so what is left is more than nothing
 	const gone: undefined = mixed;
 	return [stillMayBeANode, gone];
+}
+
+export function aTextOrKindIdStaysInTheNarrowedType(value: string | number | { readonly $path: `expression.${string}` }) {
+	if (!classes.is.expression.call(value)) return undefined;
+	// @ts-expect-error a text or a kind id may answer true, and neither has a `$path`
+	void value.$path;
+	return typeof value === 'object' ? value.callee : value;
 }

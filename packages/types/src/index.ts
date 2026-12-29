@@ -1742,3 +1742,4 @@ type NumericRefusals<I, Bare extends boolean | undefined, W extends Readonly<Rec
 export type RefuseNumeric<I, Bare extends boolean | undefined, W extends Readonly<Record<string, boolean>>> = [NumericRefusals<I, Bare, W>] extends [never]
 	? unknown
 	: { readonly refused: NumericRefusals<I, Bare, W> };
+export type { FeatureContract, NotBuiltBy, PathGuard, PathTree, Unnarrowed } from './vocabulary/contract.ts';

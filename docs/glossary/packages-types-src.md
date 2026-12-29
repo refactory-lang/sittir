@@ -2872,9 +2872,13 @@ The function that builds a path, or `NotBuiltBy` where a language with the contr
 
 What `build` holds at a path: the `$missing` marker where the contract lacks the feature, and `Builder` otherwise.
 
-### `packages/types/src/vocabulary/contract.ts::NodeArms`
+### `packages/types/src/vocabulary/contract.ts::Unnarrowed`
 
-The node members of a value's type, each marked with a class that has a private member. A guard that holds keeps them, since a node reads as a path without being its structure, so a slot that can hold one asks for `isNode` before a member is read. The mark keeps a failed guard from removing them: a type predicate removes from the other branch whatever is assignable to the asserted type, a plain node type is not assignable to a marked one, and a node that fails the guard is still a node.
+The mark on the members `KeptArms` keeps: a class with a private member, so no plain type is assignable to a marked one. It is exported from the package so that a consumer's own declarations can name it; a mark that is not exported stops `declaration` emit of any value a guard has narrowed.
+
+### `packages/types/src/vocabulary/contract.ts::KeptArms`
+
+The node, text and kind id members of a value's type, each marked `Unnarrowed`. A guard that holds keeps them, since any of them may answer true without being the path's structure, so a value that can be one is checked, with `isNode` or `typeof`, before a member is read. The mark keeps a failed guard from removing them: a type predicate removes from the other branch whatever is assignable to the asserted type, a plain type is not assignable to a marked one, and a value that fails the guard may still be any of them.
 
 ### `packages/types/src/vocabulary/contract.ts::TreeMode`
 
@@ -2886,7 +2890,7 @@ The vocabulary's paths nested by segment, augmented by the generated `augment.ts
 
 ### `packages/types/src/vocabulary/contract.ts::PathGuard`
 
-A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure, and to whatever nodes its type holds: a node reads as a path without being its structure, so a narrowed value that may still be a node is checked with `isNode` before a member is read. A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
+A guard over a contract. A node, kind id or text on its own, and an `unknown` value, get a plain `boolean`: a guard can say nothing about the members of a node or an id, and narrowing one would also rule it out where the guard fails. A value that may be a structure narrows to the path's structure, beside whatever nodes, texts and kind ids its type holds (`KeptArms`). A comparison of `$path` cannot narrow such a value, because the open type of a value outside the contract may hold the same path.
 
 ### `packages/types/src/vocabulary/contract.ts::PathAt`
 

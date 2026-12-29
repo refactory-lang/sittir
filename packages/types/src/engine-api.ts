@@ -770,8 +770,8 @@ export interface WithFeatures<C extends object = {}> extends EngineIdentity, Dis
 	/**
 	 * Per vocabulary path, a guard that holds for a node or a structure reading as it, and narrows a structure to the path's
 	 * members. A value outside `C` is looked into only through these: its `$path` alone does not say which members it has.
-	 * A node in the value's type stays in the narrowed type, since it reads as the path and is not the structure: check
-	 * {@link WithFeatures.isNode} before reading a member of a value that may be one.
+	 * A node, a text or a kind id in the value's type stays in the narrowed type, since it may read as the path and is not
+	 * the structure: rule it out, with {@link WithFeatures.isNode} or `typeof`, before reading a member of a value that may be one.
 	 */
 	readonly is: PathTree<FeatureContract<C>, 'is'>;
 }
