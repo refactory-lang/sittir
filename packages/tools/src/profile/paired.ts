@@ -242,8 +242,9 @@ export async function run(options: PairedOptions, seams: PairedSeams = {}): Prom
 	if (options.aa !== undefined && !(Number.isSafeInteger(options.aa) && options.aa > 0)) throw new Error(`--aa takes a positive whole number of pairs, not ${options.aa}`);
 	if (options.seed !== undefined && !Number.isSafeInteger(options.seed)) throw new Error(`--seed takes a whole number, not ${options.seed}`);
 	const comparisons = options.aa === undefined ? comparisonsOf(versions, options.versus) : [];
-	const stranger = options.ceilings?.find((name) => (options.aa === undefined ? !names.has(name) : name !== base.name));
-	if (stranger !== undefined) throw new Error(`--ceilings ${stranger} names no measured version`);
+	const arenaVersions = new Set((options.aa === undefined ? versions : [base]).filter((version) => version.storage === 'arena').map((version) => version.name));
+	const stranger = options.ceilings?.find((name) => !arenaVersions.has(name));
+	if (stranger !== undefined) throw new Error(`--ceilings ${stranger} names no measured arena version`);
 	if (options.aa === undefined && !comparisons.length) throw new Error('an A/B run needs a second version; an A/A run takes --aa <pairs>');
 	const bases = options.aa === undefined ? [...new Set(comparisons.map((comparison) => comparison.base))] : [base];
 	const grammars = options.grammars?.length ? [...options.grammars] : [...stableGrammars()];

@@ -915,7 +915,7 @@ describe("a paired run's rebuilt rows", () => {
 			{ version: 'master', judged: false, overCeiling: true },
 			{ version: 'feature', judged: true, overCeiling: false }
 		]);
-		await expect(run({ ...rebuiltOptions(harness(lowered).out, 'arena'), ceilings: ['nobody'] }, h.seams)).rejects.toThrow('--ceilings nobody names no measured version');
+		await expect(run({ ...rebuiltOptions(harness(lowered).out, 'arena'), ceilings: ['nobody'] }, h.seams)).rejects.toThrow('--ceilings nobody names no measured arena version');
 	});
 
 	it('fail a reference that reads no figure, though no ceiling holds it', async () => {
@@ -932,9 +932,15 @@ describe("a paired run's rebuilt rows", () => {
 		}
 	});
 
+	it('refuse a ceiling on an object version, which would leave the arena version beside it unjudged', async () => {
+		const h = harness({ time: () => 100 });
+		const mixed = { ...rebuiltOptions(h.out, 'arena'), versions: ['master=/t/master', 'feature=/t/feature@arena'], ceilings: ['master'] };
+		await expect(run(mixed, h.seams)).rejects.toThrow('--ceilings master names no measured arena version');
+	});
+
 	it('refuse, in an A/A run, a ceiling on a version the run does not measure', async () => {
 		const h = harness({ time: () => 100 });
-		await expect(run({ ...rebuiltOptions(h.out, 'arena'), aa: 1, ceilings: ['feature'] }, h.seams)).rejects.toThrow('--ceilings feature names no measured version');
+		await expect(run({ ...rebuiltOptions(h.out, 'arena'), aa: 1, ceilings: ['feature'] }, h.seams)).rejects.toThrow('--ceilings feature names no measured arena version');
 	});
 
 	it.each([
