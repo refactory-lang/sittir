@@ -185,7 +185,7 @@ For Rust place `f(1); o.f(2); a::f(3); f::g(4); o.0(5); f::<T>(6); a::f::<T>(7);
 
 Run the [shared-field queries](../specs/2026-12-25-queries-design.md#other-shared-fields) on the fixture vocabulary. These test the general compiler without committing to ship the three fields.
 
-- [ ] For `let g = a::f::<T>` assert that `genericTarget` is the same object as `function` and compares as `a::f`, while `name` compares as `f`. Check `type` on type and pattern instantiations, a member application, a nullable wrapper and a call whose type arguments are already separate.
+- [ ] For `let g = a::f::<T>` assert that `genericTarget` is the same object as `function` and compares as `a::f`, while `name` compares as `f`. Check `type` on type and pattern instantiations, a member application, a nullable wrapper and a call whose type arguments are already separate. Pair TypeScript and C# `Ns.Box<T>` in both storages. The outer type gives `Box` as its name in both. The TypeScript instantiation targets `Ns.Box`. In C# only the nested instantiation has `genericTarget`, and its value is `Box`.
 - [ ] Check `moduleSource` via `module` on a Python relative import, a TypeScript re-export, a Rust package import and individual Go entries. Check `source` on a TypeScript type import. A path-only import, an export without a module and a group with no single module supply none. Preserve the relative level, quotes and canonical source location.
 - [ ] Check `resultAnnotation` via `returnType` on functions, methods and call signatures and via `type` on getters. Test an omitted annotation and Go functions with one and two entries in `results`. Neither list becomes a scalar field.
 

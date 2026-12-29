@@ -948,11 +948,21 @@ interface AnnotatedGetter<G extends V.GrammarMap>
 | Shared field | Owner and local binding | What the read preserves |
 | --- | --- | --- |
 | `genericTarget` | `Expression.Instantiation` → `BoundTo<'function'>` | For Rust `let g = a::f::<T>` the whole `a::f` is the target. For TypeScript `const p = o.f<T>` it is `o.f`. On both forms `name` follows `function.name` to `f`. |
-| `genericTarget` | `Type.Expression.Instantiation` and `Pattern.Expression.Instantiation` → `BoundTo<'type'>` | `Ns.Box<T>` preserves `Ns.Box`. Rust's `a::None::<T>` pattern preserves `a::None`. `name` follows `type.name`. Inherit through `Turbofish`. Exclude `Nullable`, subscripts and ordinary calls. Rust `a::f::<T>()` can project as a qualified call with separate type arguments. Do not invent an instantiation node. |
+| `genericTarget` | `Type.Expression.Instantiation` and `Pattern.Expression.Instantiation` → `BoundTo<'type'>` | In TypeScript `type A = Ns.Box<T>`, the instantiation preserves `Ns.Box`. Rust's `a::None::<T>` pattern preserves `a::None`. `name` follows `type.name`. Inherit through `Turbofish`. Exclude `Nullable`, subscripts and ordinary calls. Rust `a::f::<T>()` can project as a qualified call with separate type arguments. Do not invent an instantiation node. |
 | `moduleSource` | `Statement.Import`, `Statement.Import.From`, `Statement.Export`, `Declaration.Import.{Alias,Namespace,Package}` and `Clause.Import.Wildcard` → `BoundTo<'module'>` on forms with that slot | Keep the full relative module in `from .pkg import a`, the written source of a re-export and the individual module of a Go import. A list of imports has no single source. In `extern crate my_crate as c`, `my_crate` is the source and `c` is the name. |
 | `moduleSource` | `Type.Expression.Call.Import` → `BoundTo<'source'>` | In `type T = import("m").Foo`, retain the literal source. `Foo` is the qualifier. No file resolution or fallback to a binding, argument, qualifier or path. |
 | `resultAnnotation` | `Declaration.Function`, `Declaration.Member.Method`, their signatures and `Declaration.Member.Signature.Call` → `BoundTo<'returnType'>` | A single written result in `function f(): T` or `(): T` gives `T`. An omitted annotation stays absent. |
 | `resultAnnotation` | `Declaration.Member.Accessor.Getter` and its signature → `BoundTo<'type'>` | `get x(): T` gives `T`. Leave the getter slot named `type`. No inference from a body or cast. Go's `results` remains a list even for `func f() int`. |
+
+**Check the owner before comparing targets.** Parsing the same type spelling in two grammars gives different structures. The following examples use the proposed `segment` spelling for the current qualified identifier's data slot.
+
+| Source and selected type | Route to the written name | Owner of `genericTarget` | Target value |
+| --- | --- | --- | --- |
+| TypeScript `type A = Ns.Box<T>`, right-hand type | Instantiation → `type` → qualified identifier → `segment` → `Box` | Outer instantiation | `Ns.Box` |
+| C# `class X { Ns.Box<T> x; }`, field type | Qualified identifier → `segment` → instantiation → `type` → `Box` | Instantiation inside the segment | `Box` |
+| Java `class X { Outer.@A Inner x; }`, field type | Qualified identifier → `segment` → attributed type → `type` → `Inner` | None | Absent |
+
+A portable `name` comparison reaches `Box` in both generic examples. A direct `genericTarget` binding preserves its owner's actual slot. It cannot climb to reconstruct a qualifier or make `genericTarget` a field on the enclosing qualified identifier.
 
 For these examples use `?` when the source or its feature can be absent. A shared field can be required on a more specific form. Add each binding in the feature that owns the source. A physical slot with unrelated meaning, such as `Clause.Import.Relative.module` inside the relative module, does not opt in. Keep existing common fields such as `parameters` and `object` as ordinary inherited fields. A single path cannot pick between `local`, `export` and `name` by context, expand grouped names, perform resolution or count arguments across wrappers. The [binary shifts](#inheritance-audit) already have a real parent with `left` and `right` and use the parent form of `BoundTo`.
 
