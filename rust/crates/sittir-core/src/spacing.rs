@@ -612,6 +612,60 @@ pub struct Placed {
     pub values: Vec<WrittenValue>,
 }
 
+impl Placed {
+    /// Puts the copies in the order of their source addresses, as `moved`
+    /// and `ends_moved` search them, and leaves out each that shares a byte
+    /// with another: bytes written to two places, as those of a node that
+    /// stands twice, do not say which place is whose.
+    pub fn sort(&mut self) {
+        self.copies.sort_unstable_by_key(|copy| (copy.from, copy.len));
+        let mut reached = 0;
+        let mut shared = vec![false; self.copies.len()];
+        for at in 0..self.copies.len() {
+            let Copied { from, len, .. } = self.copies[at];
+            if from < reached {
+                shared[at] = true;
+                if let Some(before) = self.copies[..at].iter().rposition(|copy| copy.from + copy.len > from) {
+                    shared[before..at].iter_mut().zip(&self.copies[before..at]).filter(|(_, copy)| copy.from + copy.len > from).for_each(|(shared, _)| *shared = true);
+                }
+            }
+            reached = reached.max(from + len);
+        }
+        let mut shared = shared.into_iter();
+        self.copies.retain(|_| !shared.next().unwrap_or(false));
+    }
+
+    /// The copy that holds the source byte at `at`, of sorted copies: the
+    /// one that starts last at or before it, when it reaches that far.
+    fn holding(&self, at: usize) -> Option<&Copied> {
+        let after = self.copies.partition_point(|copy| copy.from <= at);
+        self.copies[..after].last().filter(|copy| at < copy.from + copy.len)
+    }
+
+    /// Where the `len` source bytes at `from` lie in the output, when one
+    /// copy holds them all: they moved as one, by that copy's displacement.
+    /// None for bytes no copy holds whole, and for no bytes.
+    #[must_use]
+    pub fn moved(&self, from: usize, len: usize) -> Option<std::ops::Range<usize>> {
+        let last = from.checked_add(len.checked_sub(1)?)?;
+        let copy = self.holding(from).filter(|copy| last < copy.from + copy.len)?;
+        let out = copy.out + (from - copy.from);
+        Some(out..out + len)
+    }
+
+    /// Where a changed node over the `len` source bytes at `from` lies in
+    /// the output, when its first and its last byte were copied, each with
+    /// its own displacement, and stand in that order: what was replaced
+    /// between them lies between them. None otherwise, and for no bytes.
+    #[must_use]
+    pub fn ends_moved(&self, from: usize, len: usize) -> Option<std::ops::Range<usize>> {
+        let last = from.checked_add(len.checked_sub(1)?)?;
+        let (first, end) = (self.holding(from)?, self.holding(last)?);
+        let (start, end) = (first.out + (from - first.from), end.out + (last - end.from) + 1);
+        (start < end).then_some(start..end)
+    }
+}
+
 /// A value of a holder's slot while its template runs (`WrittenValue`).
 struct OpenItem {
     holder: crate::types::NodeId,
@@ -4629,5 +4683,60 @@ mod strength_tests {
             w.text("}").unwrap();
         });
         assert_eq!(out, "a }");
+    }
+}
+
+#[cfg(test)]
+mod placed_tests {
+    use super::{Copied, Placed};
+
+    fn placed(copies: &[(usize, usize, usize)]) -> Placed {
+        let mut placed = Placed { copies: copies.iter().map(|&(from, out, len)| Copied { from, out, len }).collect(), values: Vec::new() };
+        placed.sort();
+        placed
+    }
+
+    #[test]
+    fn bytes_one_copy_holds_move_by_its_displacement() {
+        let placed = placed(&[(1000, 0, 10), (1020, 14, 6), (5000, 30, 4)]);
+        assert_eq!(placed.moved(1000, 10), Some(0..10));
+        assert_eq!(placed.moved(1003, 4), Some(3..7));
+        assert_eq!(placed.moved(1022, 4), Some(16..20));
+        assert_eq!(placed.moved(5001, 2), Some(31..33), "bytes of another source");
+    }
+
+    #[test]
+    fn bytes_no_copy_holds_whole_do_not_move_as_one() {
+        let placed = placed(&[(1000, 0, 10), (1010, 10, 6)]);
+        assert_eq!(placed.moved(1008, 4), None, "they span two copies");
+        assert_eq!(placed.moved(1016, 1), None, "past the last copy");
+        assert_eq!(placed.moved(990, 5), None, "before the first copy");
+        assert_eq!(placed.moved(1000, 0), None, "no bytes");
+    }
+
+    #[test]
+    fn a_changed_node_moves_by_its_two_ends() {
+        let placed = placed(&[(1000, 0, 10), (1020, 14, 6)]);
+        assert_eq!(placed.ends_moved(1002, 22), Some(2..18), "ten bytes between became four");
+        assert_eq!(placed.ends_moved(1000, 26), Some(0..20));
+        assert_eq!(placed.ends_moved(1002, 5), Some(2..7), "both ends in one copy");
+        assert_eq!(placed.ends_moved(1002, 12), None, "its last byte was replaced");
+        assert_eq!(placed.ends_moved(1012, 10), None, "its first byte was replaced");
+    }
+
+    #[test]
+    fn ends_that_changed_places_do_not_bound_a_node() {
+        let placed = placed(&[(1000, 20, 10), (1020, 0, 6)]);
+        assert_eq!(placed.ends_moved(1002, 22), None);
+    }
+
+    #[test]
+    fn bytes_written_to_two_places_move_with_neither() {
+        let placed = placed(&[(1000, 0, 10), (1004, 40, 3), (2000, 50, 8), (2000, 70, 8), (3000, 90, 5)]);
+        assert_eq!(placed.moved(1005, 2), None);
+        assert_eq!(placed.moved(1008, 2), None, "the copy that shares bytes is left out whole");
+        assert_eq!(placed.moved(2001, 3), None, "a node that stands twice");
+        assert_eq!(placed.moved(3001, 3), Some(91..94), "a copy that shares none stays");
+        assert_eq!(placed.copies.len(), 1);
     }
 }
