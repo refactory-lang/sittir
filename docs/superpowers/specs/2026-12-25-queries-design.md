@@ -15,7 +15,7 @@ A query finds nodes in parsed code: in a file, below a node, or in a whole proje
 | [7. Edits at a hit](#7-edits-at-a-hit) | not built |
 | [8. Edits in a loop](#8-edits-in-a-loop) | not built |
 | [9. How a query runs](#9-how-a-query-runs) | the walk and the slot tests run in Rust; the rest is planned |
-| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with five known differences |
+| [10. Two evaluators, one meaning](#10-two-evaluators-one-meaning) | built, with two known differences |
 | [11. Later](#11-later) | |
 | [12. What must hold](#12-what-must-hold) | |
 
@@ -127,9 +127,10 @@ A condition is recorded: the function gets a stand-in for the node, calls its te
 | there, and not set | fails | holds | holds |
 | not on this form | fails | fails | holds |
 
-Three things are kept apart everywhere:
+Four things are kept apart everywhere:
 
 - **Nothing in the slot:** a missing value, an empty list, a keyword that isn't there. It has no items, and `count().eq(0)` holds. An empty string is one item.
+- **A hole in a list,** as in typescript's `[a, , b]`: the getter gives `null` for it, so it is an item. `count()` and `some()` include it, and places count past it: `b` is at 2. It has no text and is no node, so `eq` and `match` fail on it, and so does every condition inside `some`, `not` included.
 - **No such slot on this form.** Every test on it fails, `count().eq(0)` too. Only `not` around it holds.
 - **An error:** an unknown slot, a wrong value, a read that is over. It is reported, and no `not` turns it into a hit.
 
@@ -265,8 +266,6 @@ Where the two still differ, each stated in `query-open-differences.test.ts`:
 
 - a test for a trailing comma on a node that wraps its list, as in rust's `g(1u8, 2,)`: JavaScript finds it, Rust doesn't;
 - a word the grammar spells in more than one way, as the prefix of python's `UR'a'`: JavaScript reads the one spelling its accessor returns, `ur`, and Rust the text as it is written, which is right.
-
-In one case both differ from the getter: **a hole in a list,** as in typescript's `[a, , b]`. The getter gives `null` for it, so it is an item, and counts and places should include it. Both evaluators skip it. It concerns `Array.elements` in typescript, `ArrayRankSpecifier.expressions` and `ArrayType.rank` in C#, and `Alternation.terms` in regex.
 
 **Why two:** testing in JavaScript alone would send every candidate's text across, or read every candidate. On the measured files that costs up to 1.4 times and up to 16 times as much. The [measurements](../probes/2026-10-08-one-query-evaluator/README.md) have the numbers. Rust alone would cost a guard a call of 1.3 to 19 µs, against about 1 µs in JavaScript.
 

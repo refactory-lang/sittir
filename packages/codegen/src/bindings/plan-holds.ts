@@ -18,7 +18,7 @@ const NO_DELIMITERS = (): never => fail('query: a delimiter plan tests a list\'s
 export interface PlanSubjects {
 	readonly texts: (subject: QuerySubject & ItemPlace) => readonly string[];
 	readonly types?: (subject: QuerySubject) => readonly number[];
-	readonly children?: (subject: SlotSubject & ItemPlace) => readonly PlanSubjects[];
+	readonly children?: (subject: SlotSubject & ItemPlace) => readonly (PlanSubjects | undefined)[];
 	readonly empty?: (subject: SlotSubject) => boolean;
 	readonly count?: (subject: SlotSubject) => number | undefined;
 	readonly delimiters?: () => readonly number[];
@@ -34,7 +34,7 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 			return texts(plan).some((text) => pattern.test(text));
 		}
 		case 'present':
-			return texts(plan).length > 0;
+			return subjects.count === undefined ? texts(plan).length > 0 : (count(plan) ?? 0) > 0;
 		case 'absent':
 			return empty(plan);
 		case 'count': {
@@ -46,7 +46,7 @@ export function holds(plan: QueryPlan<QuerySubject>, subjects: PlanSubjects): bo
 		case 'is':
 			return types(plan).some((type) => plan.types.includes(type));
 		case 'child':
-			return anchoredValues(children(plan), plan.anchor).some((child) => holds(plan.of, child));
+			return anchoredValues(children(plan), plan.anchor).some((child) => child !== undefined && holds(plan.of, child));
 		case 'not':
 			return !holds(plan.of, subjects);
 		case 'and':
